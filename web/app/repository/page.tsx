@@ -11,5 +11,7 @@ export default async function RepositoryPage({
   const { program: programParam } = await searchParams
   const program = resolveProgram(programParam)
   if (!program) notFound()
-  redirect(`/planner${programQuery(program.id)}`)
+  const query = new URLSearchParams(programQuery(program.id))
+  query.set('panel', 'courses')
+  redirect(`/planner?${query}`)
 }

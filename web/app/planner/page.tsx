@@ -19,11 +19,12 @@ export const dynamic = 'force-dynamic'
 export default async function PlannerPage({
   searchParams,
 }: {
-  searchParams: Promise<{ program?: string }>
+  searchParams: Promise<{ program?: string; panel?: string }>
 }) {
-  const { program: programParam } = await searchParams
+  const { program: programParam, panel } = await searchParams
   const program = resolveProgram(programParam)
   if (!program) notFound()
+  const initialPanel = panel === 'courses' || panel === 'agent' ? panel : null
   const raw = await readBoardForProgramId(program.id)
   if (!raw) notFound()
   const repo = await adaptRepositoryWithSummaries(raw)
@@ -48,6 +49,8 @@ export default async function PlannerPage({
         ניתן לערוך ולשמור תוכניות. חלק מכללי התואר עדיין אינם נבדקים אוטומטית, ולכן יש לאמת את העמידה בדרישות מול הידיעון.
       </p>}
       <UnifiedPlannerWorkspace
+        key={`${program.id}:${initialPanel ?? 'board'}`}
+        initialPanel={initialPanel}
         degreeRequirements={adaptRequirements(raw)}
         degreeRules={(raw.metadata as { degree_rules?: DegreeRule[] })?.degree_rules}
         programId={program.id}
