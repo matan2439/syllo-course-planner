@@ -645,11 +645,13 @@ export class PlannerWorker {
    * monotonic-safe: it can never yield a worse or illegal plan than it started
    * from, so it is inert for any plan whose wanted courses are already placed,
    * genuinely unplaceable, or whose recovery would not improve the score. It is
-   * seeded ONLY from wantedCourseIds and deliberately kept out of
-   * requiredButUnplacedCourseIds (planner_goals.ts), whose set also feeds
-   * remainingMandatoryHours' degree-hour reservation budget — a wanted course
-   * is a preference, not a degree requirement, and must never distort mandatory
-   * reservation scoring for every plan.
+   * seeded ONLY from wantedCourseIds. enumerateActions now also proposes the
+   * chain (issue #75 opt-in in requiredButUnplacedCourseIds), but that opt-in
+   * is deliberately NOT used by remainingMandatoryHours' degree-hour
+   * reservation budget — a wanted course is a preference, not a degree
+   * requirement, and must never distort mandatory reservation scoring. This
+   * atomic bundle remains necessary because step()'s strict-improvement gate
+   * still cannot chain the two-step unlock one action at a time.
    */
   recoverUnplacedWantedCourses(by: Actor = 'worker'): void {
     // Slice 18A — HARD inclusions are recovered FIRST and are NOT subject to the
