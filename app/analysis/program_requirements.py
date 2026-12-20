@@ -352,6 +352,8 @@ def validate_program_plan(
     planned_ids: set[str] = set()
     planned_hours         = 0.0
     unknown_hours_ct      = 0
+    placements_by_id: dict[str, list[str]] = {}
+    annual_spans_by_id: dict[str, list[str] | None] = {}
 
     for sem in board.get("semesters", []):
         for course in sem.get("courses", []):
@@ -359,12 +361,51 @@ def validate_program_plan(
             if not cid:
                 continue
             norm = normalize_course_id(cid)
+            placements_by_id.setdefault(norm, []).append(sem.get("semester_id", ""))
+            # Annual (year-long) courses legitimately occupy both halves of
+            # one year: degree hours count once, with no duplicate warning.
+            if course.get("is_annual") is True or course.get("placement_policy") == "annual":
+                spans = course.get("spans_semesters")
+                spans = [x for x in spans if isinstance(x, str)] if isinstance(spans, list) else None
+                if norm not in annual_spans_by_id or spans:
+                    annual_spans_by_id[norm] = spans
+            # The same course placed twice counts once toward the hours quota.
+            if norm in planned_ids:
+                continue
             planned_ids.add(norm)
             hrs = course.get("weekly_hours")
             if hrs is not None:
                 planned_hours += hrs
             else:
                 unknown_hours_ct += 1
+
+    duplicate_warnings: list[str] = []
+    for norm, placements in placements_by_id.items():
+        if len(placements) < 2:
+            continue
+        semester_ids = list(dict.fromkeys(placements))
+        spans = annual_spans_by_id.get(norm)
+        if norm in annual_spans_by_id and spans:
+            is_annual_pair = (
+                all(sid in spans for sid in semester_ids)
+                and len(placements) == len(semester_ids)
+            )
+        elif norm in annual_spans_by_id:
+            first_half = next((sid for sid in semester_ids if sid.endswith("_semester_a")), "")
+            is_annual_pair = (
+                len(semester_ids) == 2 and len(placements) == 2
+                and first_half.startswith("year_")
+                and first_half.removesuffix("_semester_a").removeprefix("year_").isdigit()
+                and first_half.replace("_semester_a", "_semester_b") in semester_ids
+            )
+        else:
+            is_annual_pair = False
+        if is_annual_pair:
+            continue
+        duplicate_warnings.append(
+            f"שיבוץ כפול: הקורס {norm} מופיע {len(placements)} פעמים על הלוח "
+            f"({', '.join(semester_ids)}); הוא נספר פעם אחת בלבד במכסת השעות"
+        )
 
     completed_set  = {normalize_course_id(c) for c in completed_course_ids}
     all_course_ids = completed_set | planned_ids
@@ -436,7 +477,7 @@ def validate_program_plan(
             missing_required_categories.append(f"group:{group}")
 
     # ── Warnings ────────────────────────────────────────────────────────────
-    warnings: list[str] = []
+    warnings: list[str] = list(duplicate_warnings)
     if unknown_hours_ct > 0:
         warnings.append(
             f"חלק מהשעות אינן ידועות ולכן חישוב המכסה חלקי "

@@ -236,7 +236,13 @@
             },
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             }
           ]
         },
@@ -245,7 +251,13 @@
           "courses": [
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             },
             {
               "course_id": "0542-3780",
@@ -287,9 +299,9 @@
       "expected": {
         "valid": false,
         "total_required_hours": 185,
-        "planned_hours": 45.0,
+        "planned_hours": 41.0,
         "unknown_hours_courses": 0,
-        "remaining_hours": 140.0,
+        "remaining_hours": 144.0,
         "core_courses_total_min": 6,
         "core_courses_selected": 0,
         "core_courses_satisfied": false,
@@ -504,7 +516,13 @@
             },
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             },
             {
               "course_id": "0542-4120",
@@ -521,7 +539,13 @@
           "courses": [
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             },
             {
               "course_id": "0542-3780",
@@ -579,9 +603,9 @@
       "expected": {
         "valid": false,
         "total_required_hours": 185,
-        "planned_hours": 66.5,
+        "planned_hours": 62.5,
         "unknown_hours_courses": 0,
-        "remaining_hours": 118.5,
+        "remaining_hours": 122.5,
         "core_courses_total_min": 6,
         "core_courses_selected": 6,
         "core_courses_satisfied": true,
@@ -697,7 +721,13 @@
             },
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             }
           ]
         },
@@ -706,7 +736,13 @@
           "courses": [
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             },
             {
               "course_id": "0542-3780",
@@ -768,9 +804,9 @@
       "expected": {
         "valid": false,
         "total_required_hours": 185,
-        "planned_hours": 55.0,
+        "planned_hours": 51.0,
         "unknown_hours_courses": 1,
-        "remaining_hours": 130.0,
+        "remaining_hours": 134.0,
         "core_courses_total_min": 6,
         "core_courses_selected": 0,
         "core_courses_satisfied": false,
@@ -898,7 +934,13 @@
             },
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             }
           ]
         },
@@ -907,7 +949,13 @@
           "courses": [
             {
               "course_id": "0542-3792",
-              "weekly_hours": 4
+              "weekly_hours": 4,
+              "is_annual": true,
+              "placement_policy": "annual",
+              "spans_semesters": [
+                "year_3_semester_a",
+                "year_3_semester_b"
+              ]
             },
             {
               "course_id": "0542-3780",
@@ -949,9 +997,9 @@
       "expected": {
         "valid": false,
         "total_required_hours": 185,
-        "planned_hours": 45.0,
+        "planned_hours": 41.0,
         "unknown_hours_courses": 0,
-        "remaining_hours": 140.0,
+        "remaining_hours": 144.0,
         "core_courses_total_min": 6,
         "core_courses_selected": 6,
         "core_courses_satisfied": true,

@@ -653,3 +653,33 @@ test('whole-degree view: the companion and the + tile share the scrolling row, i
   expect(row.firstElementChild).toBe(earlier)
   expect(row.lastElementChild).toContainElement(add)
 })
+
+test('the same course in two semesters shows a clear Hebrew duplicate warning', () => {
+  const dup = { course_id: 'C-1', name_he: 'קורס לדוגמה', weekly_hours: 3.5, course_type: 'elective' }
+  render(<NativePlannerBoard board={vmFromPayload({
+    ...BOARD,
+    semesters: [
+      { semester_id: 'year_3_semester_a', courses: [dup] },
+      { semester_id: 'year_3_semester_b', courses: [] },
+      { semester_id: 'year_4_semester_a', courses: [dup] },
+      { semester_id: 'year_4_semester_b', courses: [] },
+    ],
+  })} />)
+  const alert = screen.getByRole('alert')
+  expect(alert).toHaveTextContent('אזהרה: הקורס ״קורס לדוגמה״ (C-1) מופיע יותר מפעם אחת על הלוח')
+  expect(alert).toHaveTextContent('שנה ג׳ — סמסטר א׳')
+  expect(alert).toHaveTextContent('שנה ד׳ — סמסטר א׳')
+  expect(alert).toHaveTextContent('נספר פעם אחת בלבד במכסת השעות')
+})
+
+test('an annual course in both halves of one year shows no duplicate warning', () => {
+  const annual = { course_id: 'ANN-1', name_he: 'קורס שנתי', weekly_hours: 4, course_type: 'mandatory', is_annual: true, placement_policy: 'annual' }
+  render(<NativePlannerBoard board={vmFromPayload({
+    ...BOARD,
+    semesters: [
+      { semester_id: 'year_3_semester_a', courses: [annual] },
+      { semester_id: 'year_3_semester_b', courses: [annual] },
+    ],
+  })} />)
+  expect(screen.queryByRole('alert')).toBeNull()
+})
