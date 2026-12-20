@@ -47,10 +47,20 @@ _mandatory_json = json.loads(_MANDATORY.read_text("utf-8"))
 _board_json     = json.loads(_BOARD.read_text("utf-8"))
 
 
+def _require_sqlite():
+    # data/database.sqlite is git-ignored (*.db/*.sqlite): absent in CI / fresh
+    # clones, where sqlite3 would silently create an empty file with no tables.
+    # Skip there (same pattern as other local-fixture suites); the assertions
+    # below still run wherever the real local DB exists.
+    if not _SQLITE.exists() or _SQLITE.stat().st_size == 0:
+        pytest.skip(f"Missing local fixture: {_SQLITE} (git-ignored)")
+
+
 # ── 1. SQLite course extraction ───────────────────────────────────────────────
 
 def test_extract_courses_from_sqlite_count_and_fields():
     """SQLite has 31 course records; each has required fields."""
+    _require_sqlite()
     courses = extract_courses_from_sqlite(_SQLITE)
     assert len(courses) == 31, f"Expected 31 SQLite courses, got {len(courses)}"
 
@@ -70,6 +80,7 @@ def test_extract_courses_from_sqlite_count_and_fields():
 
 def test_extract_courses_no_duplicate_course_ids():
     """course_id is unique across all extracted course records."""
+    _require_sqlite()
     courses = extract_courses_from_sqlite(_SQLITE)
     ids = [c["course_id"] for c in courses]
     assert len(ids) == len(set(ids)), "Duplicate course_ids found in SQLite extraction"
@@ -90,12 +101,14 @@ def test_extract_program_version_includes_board_json():
 
 def test_extract_course_groups_count():
     """All 113 course_groups rows are returned."""
+    _require_sqlite()
     groups, _ = extract_course_groups_from_sqlite(_SQLITE)
     assert len(groups) == 113, f"Expected 113 groups, got {len(groups)}"
 
 
 def test_extract_course_groups_year_enriched_from_courses():
     """Year is populated from the courses table for groups whose course is known."""
+    _require_sqlite()
     groups, warnings = extract_course_groups_from_sqlite(_SQLITE)
 
     # At least one group should have a resolved year (non-null)
@@ -111,6 +124,7 @@ def test_extract_course_groups_year_enriched_from_courses():
 
 def test_extract_course_groups_has_required_fields():
     """All group dicts carry the expected schema keys."""
+    _require_sqlite()
     groups, _ = extract_course_groups_from_sqlite(_SQLITE)
     required = {"course_id", "year", "semester", "group_number", "lecturer"}
     for g in groups:
@@ -194,6 +208,7 @@ def test_extract_program_courses_total_count():
 
 def test_full_courses_list_no_duplicates():
     """After combining SQLite + board stubs + mandatory stubs, course_ids are unique."""
+    _require_sqlite()
     sqlite_courses = extract_courses_from_sqlite(_SQLITE)
     known = {c["course_id"] for c in sqlite_courses}
     board_stubs = extract_course_stubs_from_board(_board_json, known)
@@ -211,6 +226,7 @@ def test_full_courses_list_no_duplicates():
 
 def test_grade_stats_no_duplicates_after_dedup():
     """Extracted grade_stats rows are deduplicated on (course_id, year, semester, moed)."""
+    _require_sqlite()
     stats = extract_grade_stats_from_sqlite(_SQLITE)
     assert len(stats) > 0, "Expected grade_stats rows from SQLite"
 
@@ -223,6 +239,7 @@ def test_grade_stats_no_duplicates_after_dedup():
 
 def test_syllabus_sources_are_unique_url_per_course():
     """extract_syllabus_sources deduplicates (course_id, url) pairs."""
+    _require_sqlite()
     groups, _ = extract_course_groups_from_sqlite(_SQLITE)
     sources = extract_syllabus_sources(groups)
 
@@ -234,6 +251,7 @@ def test_syllabus_sources_are_unique_url_per_course():
 
 def test_dry_run_returns_counts_without_db():
     """seed_all(dry_run=True) extracts and returns counts with no DB connection."""
+    _require_sqlite()
     fake_settings = MagicMock()
     fake_settings.database_url = ""
 
@@ -255,6 +273,7 @@ def test_dry_run_returns_counts_without_db():
 
 def test_dry_run_does_not_import_psycopg2(monkeypatch):
     """dry_run path never calls upsert_all, so psycopg2 is never needed."""
+    _require_sqlite()
     # Monkeypatching upsert_all to raise if called — should not be reached
     fake_settings = MagicMock()
     fake_settings.database_url = ""
