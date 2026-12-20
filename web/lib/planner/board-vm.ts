@@ -14,6 +14,7 @@
 import { SEMESTER_ORDER, GENERAL_ELECTIVE_CATEGORY_ID, type BoardVM } from '../board'
 import { fromHalfHours, isAnnualCourse } from '../../../shared/planner/model'
 import type { BoardModel } from '../../../shared/planner/model'
+import { duplicateCoursePlacements, duplicateCourseWarningHe } from './duplicate-courses'
 
 const YEAR_HE: Record<string, string> = {
   '1': 'א׳', '2': 'ב׳', '3': 'ג׳', '4': 'ד׳', '5': 'ה׳', '6': 'ו׳',
@@ -45,7 +46,7 @@ export function boardModelToVM(model: BoardModel): BoardVM {
       // Deferred (D1) — canonical board contract carries none of these yet:
       totalWeeklyHours: null,
       averageDifficulty: null,
-      warnings: [],
+      warnings: [] as string[],
       courses: s.courses.map((c) => {
         const catalogCourse = model.courseCatalog[c.courseId]
         // Stricter than a bare courseType check (course_type is documented as
@@ -77,5 +78,20 @@ export function boardModelToVM(model: BoardModel): BoardVM {
         }
       }),
     }))
-  return { semesters }
+  // A course placed in two semesters (other than an annual course spanning
+  // both halves of one year) is a duplicate: flag its cards and semesters so
+  // the board warns clearly instead of silently double-counting it.
+  const duplicates = duplicateCoursePlacements({ semesters })
+  if (duplicates.length === 0) return { semesters }
+  const warningByCourse = new Map(duplicates.map((d) => [d.courseId, duplicateCourseWarningHe(d)]))
+  return {
+    semesters: semesters.map((semester) => ({
+      ...semester,
+      warnings: duplicates
+        .filter((d) => d.semesterIds.includes(semester.id))
+        .map((d) => warningByCourse.get(d.courseId)!),
+      courses: semester.courses.map((course) =>
+        warningByCourse.has(course.id) ? { ...course, hasWarnings: true } : course),
+    })),
+  }
 }

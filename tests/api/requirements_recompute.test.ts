@@ -206,3 +206,56 @@ describe('generic group minimums end to end in TS', () => {
     expect(validateCandidate({ semesters: { year_3_semester_a: ids.slice(1) } }, model).unsatisfiedCategories).toEqual([]);
   });
 });
+
+describe('duplicate course placements', () => {
+  const block = {
+    total_required_hours: 20, core_courses_total_min: 0, mandatory_course_ids: [],
+    categories: [{ category_id: 'cat', name_he: 'קטגוריה', min_courses: 2, is_core: false, course_ids: ['DUP-1', 'OTHER-1'] }],
+  };
+  const boardWith = (repository: unknown[]) => ({
+    metadata: {
+      program_requirements_categories: block, program_requirements_validation: { valid: false },
+      completed_course_ids: [], program_repository_courses: repository,
+    },
+    semesters: [],
+  });
+
+  test('the same course in two semesters warns in Hebrew and counts once toward the quota', () => {
+    const board = boardWith([{ course_id: 'DUP-1', weekly_hours: 3 }]);
+    const once = recomputeRequirements(board, [{ semesterId: 'year_3_semester_a', courseIds: ['DUP-1'] }])!;
+    const twice = recomputeRequirements(board, [
+      { semesterId: 'year_3_semester_a', courseIds: ['DUP-1'] },
+      { semesterId: 'year_4_semester_a', courseIds: ['DUP-1'] },
+    ])!;
+    expect(twice.planned_hours).toBe(once.planned_hours);
+    expect(twice.planned_hours).toBe(3);
+    expect(twice.remaining_hours).toBe(17);
+    expect(twice.category_results[0]).toMatchObject({ selected_courses: ['DUP-1'], selected_count: 1 });
+    expect(twice.warnings).toContain(
+      'שיבוץ כפול: הקורס DUP-1 מופיע 2 פעמים על הלוח (year_3_semester_a, year_4_semester_a); הוא נספר פעם אחת בלבד במכסת השעות',
+    );
+  });
+
+  test('an annual course spanning both halves of one year counts once with no duplicate warning', () => {
+    const board = boardWith([{
+      course_id: 'DUP-1', weekly_hours: 4, is_annual: true,
+      spans_semesters: ['year_3_semester_a', 'year_3_semester_b'],
+    }]);
+    const result = recomputeRequirements(board, [
+      { semesterId: 'year_3_semester_a', courseIds: ['DUP-1'] },
+      { semesterId: 'year_3_semester_b', courseIds: ['DUP-1'] },
+    ])!;
+    expect(result.planned_hours).toBe(4);
+    expect(result.warnings.some((w) => w.includes('שיבוץ כפול'))).toBe(false);
+  });
+
+  test('a duplicated unknown-hours course is flagged once, not twice', () => {
+    const board = boardWith([]);
+    const result = recomputeRequirements(board, [
+      { semesterId: 'year_3_semester_a', courseIds: ['DUP-1'] },
+      { semesterId: 'year_4_semester_a', courseIds: ['DUP-1'] },
+    ])!;
+    expect(result.unknown_hours_courses).toBe(1);
+    expect(result.warnings.some((w) => w.includes('שיבוץ כפול'))).toBe(true);
+  });
+});
