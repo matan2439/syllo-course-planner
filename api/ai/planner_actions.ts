@@ -164,7 +164,7 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // same default this whole mechanism follows — every legal semester stays
   // offered rather than being wrongly filtered to nothing. Computed once,
   // up front, since both group 1 and group 1b need it.
-  const boundaries = requiredCourseSemesterBoundaries(state, model);
+  const boundaries = requiredCourseSemesterBoundaries(state, model, { includeWantedCoursePrereqChain: true });
   const withinBoundary = (a: PlannerMutation, boundary: number | undefined): boolean => {
     if (boundary === undefined || a.type !== 'ADD_COURSE') return true;
     return [a.semesterId, ...(a.alsoSemesterIds ?? [])]
@@ -192,7 +192,8 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
     actions.push(...addCourseActionsFor(model, id).filter(a => withinBoundary(a, boundary)));
   }
 
-  // 1b. unplaced PREREQUISITES of a reachable-but-unplaced mandatory course
+  // 1b. unplaced PREREQUISITES of a reachable-but-unplaced mandatory (or,
+  // issue #75, wanted) course
   // — unconditional, like group 1, NOT gated on group 4's "degree-hour fill,
   // only while short" condition. A prerequisite that's just an ordinary
   // elective on paper is still a structurally required stepping stone (the
@@ -206,7 +207,15 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // mandatory course ids themselves — skip those, group 1 (above) already
   // covers them, WITH the same boundary filter, now that round 23's finding
   // is fixed.
-  const requiredButUnplaced = requiredButUnplacedCourseIds(state, model);
+  // Issue #75: opt in to seeding from wantedCourseIds HERE (action
+  // enumeration only) so a wanted course's own prerequisite chain is
+  // proposed unconditionally, boundary-filtered like a mandatory chain.
+  // planner_goals' default (mandatory/hard only) still governs the
+  // reservation-budget scoring callers, so soft preferences never reserve
+  // degree capacity. The wanted course itself lands in this set too, so
+  // groups 2/3/4 below correctly skip re-proposing it (or its chain)
+  // unconstrained — group 1b's filtered proposals are the only ones.
+  const requiredButUnplaced = requiredButUnplacedCourseIds(state, model, { includeWantedCoursePrereqChain: true });
   for (const id of requiredButUnplaced) {
     if (model.requiredMandatoryCourseIds.includes(id)) continue;
     if (!consider(id)) continue;
