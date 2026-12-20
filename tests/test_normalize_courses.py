@@ -38,6 +38,15 @@ from normalize_courses_mechanical_2027 import (
 
 REPO_ROOT = Path(__file__).parent.parent
 TRACKED_OUTPUT = REPO_ROOT / 'data/import_reports/normalized_courses_mechanical_2027.json'
+BACKUP = REPO_ROOT / 'supabase_board_backup_2027_pre_sync.json'
+
+
+def _require_backup():
+    # The pipeline's input backup is git-ignored (local pre-sync snapshot):
+    # absent in CI / fresh clones. Skip there; assertions still run locally
+    # wherever the real backup exists.
+    if not BACKUP.exists():
+        pytest.skip(f"Missing local fixture: {BACKUP.name} (git-ignored)")
 
 
 def _tracked_output_digest() -> str:
@@ -188,6 +197,7 @@ def test_T11_full_pipeline_48_extractable_courses_have_semester_data(tmp_path):
     suite (test_supabase_normalize.py) reads as fixture input, so a test must
     never write to the default target.
     """
+    _require_backup()
     result = writeNormalizedCourseData(out_path=tmp_path / 'normalized.json')
     after = result['after']
 
@@ -209,6 +219,7 @@ def test_T12_not_offered_courses_have_correct_status(tmp_path):
 
     Writes to tmp_path — see T11 for why the default target is off-limits to tests.
     """
+    _require_backup()
     NOT_OFFERED = {
         '0542-4093', '0542-4124', '0542-4131', '0542-4132',
         '0542-4135', '0542-4191', '0542-4321', '0542-4322',
@@ -248,6 +259,7 @@ def test_T13_write_target_is_injectable_and_tracked_output_is_never_mutated(tmp_
     The fix is dependency injection, not after-the-fact cleanup: the caller
     chooses the target, and the production default is unchanged.
     """
+    _require_backup()
     before = _tracked_output_digest()
 
     out = tmp_path / 'normalized.json'
@@ -274,6 +286,7 @@ def test_T13b_tracked_output_survives_repeated_pipeline_runs(tmp_path):
     run does, via T11/T12/T13) must leave the tracked fixture untouched every
     time, so no other suite can inherit a rewritten file.
     """
+    _require_backup()
     before = _tracked_output_digest()
     for i in range(3):
         writeNormalizedCourseData(out_path=tmp_path / f'run_{i}.json')

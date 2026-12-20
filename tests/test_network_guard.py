@@ -8,7 +8,13 @@ pytest_plugins = ["pytester"]
 CONFTEST = (Path(__file__).parent / "conftest.py").read_text(encoding="utf-8")
 
 
-def test_outbound_http_fails_the_test_even_if_caught(pytester):
+def test_outbound_http_fails_the_test_even_if_caught(pytester, monkeypatch):
+    # Hermetic w.r.t. the host environment: with http(s)_proxy set, requests
+    # would connect to the proxy instead of 203.0.113.7 and the guard would
+    # (correctly) report the proxy address, not the TEST-NET target.
+    for var in ("http_proxy", "https_proxy", "all_proxy",
+                "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+        monkeypatch.delenv(var, raising=False)
     pytester.makeconftest(CONFTEST)
     pytester.makepyfile(test_inner="""
         import requests
