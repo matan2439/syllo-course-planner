@@ -9,6 +9,7 @@ import AlternativeBoardSwitcher from './AlternativeBoardSwitcher'
 import NativePlannerBoard from './NativePlannerBoard'
 import type { LegendCategory } from './CategoryLegend'
 import ProgressBadge, { type CategoryProgress } from './ProgressBadge'
+import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
 import { useLocale } from '../../locale/LocaleProvider'
 
 type Highlight = { semesterId: string; key: number } | null
@@ -94,7 +95,20 @@ export default function CurrentPlanSection({
     const hours = [...ids].reduce((sum, id) => sum + hoursOf(id), 0)
     return [c.id, { hours: Math.round(hours * 10) / 10, count: ids.size + (completedCategoryCounts[c.id] ?? 0) }]
   }))
-  const badge = <span data-highlight-id="progress" className="inline-flex"><ProgressBadge requirements={requirements} completedHours={completedHours} categoryProgress={categoryProgress} /></span>
+  // Over-quota explanation: split the server total into completed / locked
+  // mandatory / flexible hours from the shown placements (display sums only).
+  const quotaOverflow = requirements ? buildQuotaOverflowBreakdown({
+    plannedHours: requirements.plannedHours,
+    completedHours,
+    totalRequiredHours: requirements.totalRequiredHours,
+    placements: shown.semesters.flatMap((semester) => semester.courses.map((course) => ({
+      courseId: course.courseId,
+      hours: course.halfHours == null ? null : fromHalfHours(course.halfHours),
+      isMandatory: course.isMandatory || course.courseType === 'mandatory'
+        || shown.courseCatalog[course.courseId]?.isMandatory === true,
+    }))),
+  }) : null
+  const badge = <span data-highlight-id="progress" className="inline-flex"><ProgressBadge requirements={requirements} completedHours={completedHours} categoryProgress={categoryProgress} quotaOverflow={quotaOverflow} /></span>
   return (
     <section aria-label={t('התוכנית הנוכחית', 'Current plan')}>
       <div className="mb-3 flex items-baseline justify-between gap-2">
