@@ -361,6 +361,10 @@ def test_list_field_decides_current_vs_archive(program, env):
 
 
 def test_tochniot_policy_items_record_their_list(program):
+    cache = tau.RAW_DIR / f"tau_program_{program.source_ids['tcid']}_{program.source_year}.json"
+    if not cache.exists():
+        # data/raw_html/* is git-ignored (local TAU cache): absent in CI.
+        pytest.skip(f"Missing local fixture: {cache} (git-ignored)")
     items = [i for i in tau.tochniot_evidence(program, live=False, offline=True) if i.kind == "policy_text"]
     lists = {i.data["list"] for i in items}
     assert lists <= {"terms", "prev_newsletters"} and "terms" in lists
