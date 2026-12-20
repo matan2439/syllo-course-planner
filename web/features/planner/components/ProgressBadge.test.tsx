@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import ProgressBadge from './ProgressBadge'
 import { categoryAccentColor } from '../../courses/components/course-category'
 import type { RequirementsVM } from '../../../lib/requirements'
+import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
 
 const VM: RequirementsVM = {
   valid: false, plannedHours: 128.5, totalRequiredHours: 185, remainingHours: 56.5,
@@ -40,4 +41,49 @@ test('marks each category with a dot in its board color', () => {
   expect(container.querySelectorAll('li [aria-hidden="true"]')).toHaveLength(2)
   expect(categoryAccentColor('fluids')).toBe('var(--cat-fluids-accent)')
   expect(categoryAccentColor('unknown')).toBe('var(--text-muted)')
+})
+
+const OVERFLOW_VM: RequirementsVM = {
+  ...VM, valid: true, plannedHours: 92, remainingHours: 0,
+}
+const OVERFLOW = buildQuotaOverflowBreakdown({
+  plannedHours: 92, completedHours: 100, totalRequiredHours: 185,
+  placements: [
+    { courseId: 'M-1', hours: 70, isMandatory: true },
+    { courseId: 'E-1', hours: 22, isMandatory: false },
+  ],
+})
+
+test('192/185 shows the overflow on the badge instead of a satisfied state', () => {
+  render(<ProgressBadge requirements={OVERFLOW_VM} completedHours={100} quotaOverflow={OVERFLOW} />)
+  expect(screen.getByText('192/185 ש״ש')).toBeInTheDocument()
+  expect(screen.getByText('חריגה 7+')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /חריגה של 7 ש״ש מעל מכסת התואר/ })).toBeInTheDocument()
+})
+
+test('expanding an over-quota plan explains the split, including locked mandatory courses', () => {
+  render(<ProgressBadge requirements={OVERFLOW_VM} completedHours={100} quotaOverflow={OVERFLOW} />)
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.getByText('חריגה של 7 ש״ש מעל מכסת התואר')).toBeInTheDocument()
+  expect(screen.queryByText('נותרו 0 ש״ש')).not.toBeInTheDocument()
+  expect(screen.getByText('שעות שכבר הושלמו')).toBeInTheDocument()
+  expect(screen.getByText('100 ש״ש')).toBeInTheDocument()
+  expect(screen.getByText('קורסי חובה נעולים בתוכנית (1 קורסים)')).toBeInTheDocument()
+  expect(screen.getByText('70 ש״ש')).toBeInTheDocument()
+  expect(screen.getByText('קורסי בחירה וקורסים גמישים (1 קורסים)')).toBeInTheDocument()
+  expect(screen.getByText(/קורסי החובה הנעולים אינם ניתנים להסרה/)).toBeInTheDocument()
+  expect(screen.getByText(/להפחית לפחות 7 ש״ש/)).toBeInTheDocument()
+})
+
+test('when flexible hours cannot cover the overflow, the explanation says so', () => {
+  const stuck = buildQuotaOverflowBreakdown({
+    plannedHours: 192, completedHours: 0, totalRequiredHours: 185,
+    placements: [
+      { courseId: 'M-1', hours: 188, isMandatory: true },
+      { courseId: 'E-1', hours: 4, isMandatory: false },
+    ],
+  })
+  render(<ProgressBadge requirements={{ ...VM, plannedHours: 192, remainingHours: 0 }} quotaOverflow={stuck} />)
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.getByText(/גם הסרת כל הקורסים הגמישים \(4 ש״ש\) לא תספיק/)).toBeInTheDocument()
 })
