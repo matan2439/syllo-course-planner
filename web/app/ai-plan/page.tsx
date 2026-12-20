@@ -13,5 +13,7 @@ export default async function AiPlanPage({
   const { program: programParam } = await searchParams
   const program = resolveProgram(programParam)
   if (!program) notFound()
-  redirect(`/planner${programQuery(program.id)}`)
+  const query = new URLSearchParams(programQuery(program.id))
+  query.set('panel', 'agent')
+  redirect(`/planner?${query}`)
 }

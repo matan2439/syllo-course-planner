@@ -60,6 +60,7 @@ export type WindowBoard = { boardId: string; repo: RepositoryVM; semesterDestina
 export default function UnifiedPlannerWorkspace({
   programId,
   repo,
+  initialPanel = null,
   selectedCourseIds = [],
   onRequestAdd = () => undefined,
   semesterDestinations: programDestinations = DEFAULT_SEMESTER_DESTINATIONS,
@@ -69,6 +70,7 @@ export default function UnifiedPlannerWorkspace({
 }: {
   programId: string
   repo: RepositoryVM
+  initialPanel?: RailTab | null
   selectedCourseIds?: readonly string[]
   onRequestAdd?: (courseId: string) => void
   /** The board's real columns — where a course can be placed. */
@@ -116,7 +118,7 @@ export default function UnifiedPlannerWorkspace({
   const semesterDestinations = useMemo(
     () => withAddedSemesters(catalogDestinations, boardSemesterIds), [catalogDestinations, boardSemesterIds])
   // One rail, one open tab. `null` = closed, board only.
-  const [railTab, setRailTab] = useState<RailTab | null>(null)
+  const [railTab, setRailTab] = useState<RailTab | null>(initialPanel)
   // Anchored under the header avatar; null = closed. Kept mounted so the journey's portal survives.
   const [profileAnchor, setProfileAnchor] = useState<{ top: number; end: number } | null>(null)
   const profileRef = useRef<HTMLDivElement | null>(null)
@@ -498,6 +500,23 @@ export default function UnifiedPlannerWorkspace({
                   id={`workspace-tab-${tab.id}`}
                   aria-selected={railTab === tab.id}
                   aria-controls={`workspace-panel-${tab.id}`}
+                  tabIndex={railTab === tab.id ? 0 : -1}
+                  onKeyDown={(event) => {
+                    let next: RailTab
+                    switch (event.key) {
+                      case 'Home': next = 'courses'; break
+                      case 'End': next = 'agent'; break
+                      case 'ArrowLeft':
+                      case 'ArrowRight':
+                        // With two tabs, both directions wrap to the other tab in RTL and LTR.
+                        next = tab.id === 'courses' ? 'agent' : 'courses'
+                        break
+                      default: return
+                    }
+                    event.preventDefault()
+                    setRailTab(next)
+                    document.getElementById(`workspace-tab-${next}`)?.focus()
+                  }}
                   onClick={() => setRailTab(tab.id)}
                   className="planner-rail-tab" data-highlight-id={tab.id === 'courses' ? 'panel:courses' : 'panel:assistant'}
                 >
