@@ -15,7 +15,7 @@ test('public EE planner recognizes all 21 official early mandatory completions',
   expect(new Set(courses.map((c) => c.courseId)).size).toBe(21);
   expect(earlyYearCoursesFor('electrical_engineering_years_1_2_2027')).toEqual(courses);
   expect(earlyYearHoursById('electrical_engineering_2027'))
-    .toEqual(Object.fromEntries(courses.map((c) => [c.courseId, c.creditHours])));
+    .toEqual(Object.fromEntries(courses.map((c) => [c.courseId, c.weeklyHours])));
   expect(earlyYearCoursesFor('electrical_engineering_2025')).toEqual([]);
   for (const draft of PROGRAM_REGISTRY.filter((p) => p.status === 'draft' && p.id !== 'electrical_engineering_2027')) {
     expect(earlyYearCoursesFor(draft.id)).toEqual([]);

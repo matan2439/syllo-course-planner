@@ -64,6 +64,7 @@ const boardRequirementCategoryResultSchema = z
     category_id: z.string().min(1),
     name_he: z.string(),
     min_courses: z.number(),
+    is_core: z.boolean().optional(),
     selected_count: z.number(),
     satisfied: z.boolean(),
     missing_count: z.number(),

@@ -105,6 +105,8 @@ export interface BoardRequirementCategoryModel {
   categoryId: string;
   nameHe: string;
   minCourses: number;
+  /** Core categories feed the core-courses total; absent on older snapshots. */
+  isCore?: boolean;
   selectedCount: number;
   satisfied: boolean;
   missingCount: number;

@@ -450,6 +450,7 @@ def validate_program_plan(
             "name_he":         cat.get("name_he", cat_id),
             "min_courses":     min_c,
             "needs_review":    needs_rev,
+            "is_core":         cat_id in core_cat_ids,
             "selected_courses": selected,
             "selected_count":  count,
             "satisfied":       satisfied,

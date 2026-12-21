@@ -311,6 +311,7 @@
             "name_he": "קורסי ליבה — זורמים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -321,6 +322,7 @@
             "name_he": "קורסי ליבה — מוצקים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -331,6 +333,7 @@
             "name_he": "קורסי ליבה — מערכות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -341,6 +344,7 @@
             "name_he": "מעבדות מתקדמות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -351,6 +355,7 @@
             "name_he": "קורסי התמחות / בחירה נוספים",
             "min_courses": 0,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": true,
@@ -361,6 +366,7 @@
             "name_he": "קורסי שער רוח",
             "min_courses": 3,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -411,6 +417,7 @@
             "name_he": "קורסי ליבה — זורמים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -421,6 +428,7 @@
             "name_he": "קורסי ליבה — מוצקים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -431,6 +439,7 @@
             "name_he": "קורסי ליבה — מערכות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -441,6 +450,7 @@
             "name_he": "מעבדות מתקדמות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -451,6 +461,7 @@
             "name_he": "קורסי התמחות / בחירה נוספים",
             "min_courses": 0,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": true,
@@ -461,6 +472,7 @@
             "name_he": "קורסי שער רוח",
             "min_courses": 3,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -615,6 +627,7 @@
             "name_he": "קורסי ליבה — זורמים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4120",
               "0542-4123"
@@ -628,6 +641,7 @@
             "name_he": "קורסי ליבה — מוצקים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4220",
               "0542-4221"
@@ -641,6 +655,7 @@
             "name_he": "קורסי ליבה — מערכות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4420",
               "0542-4422"
@@ -654,6 +669,7 @@
             "name_he": "מעבדות מתקדמות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -664,6 +680,7 @@
             "name_he": "קורסי התמחות / בחירה נוספים",
             "min_courses": 0,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": true,
@@ -674,6 +691,7 @@
             "name_he": "קורסי שער רוח",
             "min_courses": 3,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -816,6 +834,7 @@
             "name_he": "קורסי ליבה — זורמים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -826,6 +845,7 @@
             "name_he": "קורסי ליבה — מוצקים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -836,6 +856,7 @@
             "name_he": "קורסי ליבה — מערכות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,
@@ -846,6 +867,7 @@
             "name_he": "מעבדות מתקדמות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [
               "0542-4391"
             ],
@@ -858,6 +880,7 @@
             "name_he": "קורסי התמחות / בחירה נוספים",
             "min_courses": 0,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [
               "0542-4124"
             ],
@@ -870,6 +893,7 @@
             "name_he": "קורסי שער רוח",
             "min_courses": 3,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [
               "0609-1003",
               "0609-1005",
@@ -1009,6 +1033,7 @@
             "name_he": "קורסי ליבה — זורמים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4120",
               "0542-4123"
@@ -1022,6 +1047,7 @@
             "name_he": "קורסי ליבה — מוצקים",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4220",
               "0542-4221"
@@ -1035,6 +1061,7 @@
             "name_he": "קורסי ליבה — מערכות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": true,
             "selected_courses": [
               "0542-4420",
               "0542-4422"
@@ -1048,6 +1075,7 @@
             "name_he": "מעבדות מתקדמות",
             "min_courses": 1,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [
               "0542-4391"
             ],
@@ -1060,6 +1088,7 @@
             "name_he": "קורסי התמחות / בחירה נוספים",
             "min_courses": 0,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": true,
@@ -1070,6 +1099,7 @@
             "name_he": "קורסי שער רוח",
             "min_courses": 3,
             "needs_review": false,
+            "is_core": false,
             "selected_courses": [],
             "selected_count": 0,
             "satisfied": false,

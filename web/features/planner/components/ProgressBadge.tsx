@@ -25,6 +25,16 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
   const { t } = useLocale()
   const [open, setOpen] = useState(false)
   if (!requirements) return null
+  // The core header must agree with the subcategory rows below it: those add
+  // named completed courses the server snapshot does not know, so sum the
+  // core rows the same way and never show less than the server counted.
+  const coreCategories = requirements.categories.filter((c) => c.isCore)
+  const coreSelected = coreCategories.length
+    ? Math.max(
+        requirements.core.selected,
+        coreCategories.reduce((sum, c) => sum + (categoryProgress[c.id]?.count ?? c.selectedCount), 0),
+      )
+    : requirements.core.selected
   const earned = Math.round((requirements.plannedHours + completedHours) * 10) / 10
   const remaining = Math.max(0, Math.round((requirements.remainingHours - completedHours) * 10) / 10)
   const satisfied = remaining <= 0 && !quotaOverflow
@@ -56,7 +66,7 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
             ) : (
               <span className="font-semibold">{t(`נותרו ${remaining} ש״ש`, `${remaining} weekly hours remaining`)}</span>
             )}
-            <span className="text-[var(--text-muted)]">{t('ליבה', 'Core')} {requirements.core.selected}/{requirements.core.min}</span>
+            <span className="text-[var(--text-muted)]">{t('ליבה', 'Core')} {coreSelected}/{requirements.core.min}</span>
           </div>
           {quotaOverflow ? (
             <QuotaOverflowExplanation overflow={quotaOverflow} />

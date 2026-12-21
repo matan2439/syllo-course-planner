@@ -34,6 +34,7 @@ type RawBoardPayload = {
     board_data_version: string;
     program_repository_courses?: RawCourse[];
     program_requirements_validation?: RawRequirementsValidation;
+    program_requirements_categories?: { categories?: Array<{ category_id: string; is_core?: boolean }> };
   };
   semesters: RawSemester[];
 };
@@ -105,7 +106,11 @@ function courseToModel(c: RawCourse, knownSemesterIds: string[]): BoardCourseMod
   };
 }
 
-export function requirementsToModel(v: RawRequirementsValidation): BoardRequirementsModel {
+export function requirementsToModel(
+  v: RawRequirementsValidation,
+  /** category_id → is_core from the board block, for snapshots shipped before category_results carried it. */
+  coreByCategoryId?: Readonly<Record<string, boolean>>,
+): BoardRequirementsModel {
   return {
     valid: v.valid,
     totalRequiredHours: v.total_required_hours,
@@ -118,6 +123,7 @@ export function requirementsToModel(v: RawRequirementsValidation): BoardRequirem
       category_id: string;
       name_he: string;
       min_courses: number;
+      is_core?: boolean;
       selected_count: number;
       satisfied: boolean;
       missing_count: number;
@@ -126,6 +132,9 @@ export function requirementsToModel(v: RawRequirementsValidation): BoardRequirem
       categoryId: c.category_id,
       nameHe: c.name_he,
       minCourses: c.min_courses,
+      ...((c.is_core ?? coreByCategoryId?.[c.category_id]) != null
+        ? { isCore: c.is_core ?? coreByCategoryId?.[c.category_id] }
+        : {}),
       selectedCount: c.selected_count,
       satisfied: c.satisfied,
       missingCount: c.missing_count,
@@ -174,7 +183,12 @@ export function boardResponseToModel(raw: unknown): BoardModel {
     semesters,
     courseCatalog,
     ...(parsed.metadata.program_requirements_validation
-      ? { requirementsValidation: requirementsToModel(parsed.metadata.program_requirements_validation) }
+      ? { requirementsValidation: requirementsToModel(
+          parsed.metadata.program_requirements_validation,
+          Object.fromEntries((parsed.metadata.program_requirements_categories?.categories ?? [])
+            .filter((c) => typeof c.is_core === 'boolean')
+            .map((c) => [c.category_id, c.is_core as boolean])),
+        ) }
       : {}),
   };
 }
