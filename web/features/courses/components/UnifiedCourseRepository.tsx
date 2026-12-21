@@ -221,7 +221,9 @@ export default function UnifiedCourseRepository({
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {course.weeklyHours != null && <Badge>{course.weeklyHours} {t('ש״ש', 'weekly hrs')}</Badge>}
-                      <Badge variant="neutral"><span dir="ltr">{course.id}</span></Badge>
+                      {course.isPlaceholder
+                        ? <Badge variant="neutral">{t('מציין מקום — בחרו קורס בהמשך', 'Placeholder — choose a course later')}</Badge>
+                        : <Badge variant="neutral"><span dir="ltr">{course.id}</span></Badge>}
                       {course.offered.map((semester) => <Badge key={semester}>{semesterLabel(semester)}</Badge>)}
                     </div>
                     <div className="mt-2"><RepositoryCourseEvidence course={course} /></div>

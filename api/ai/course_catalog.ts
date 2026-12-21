@@ -15,6 +15,7 @@
  */
 
 import { loadLocalBoardJson } from './board_loader';
+import { isGatewayPlaceholderId } from '../../shared/planner/gateway-placeholder';
 
 export const MECHANICAL_ENGINEERING_2027_PROGRAM_ID = 'mechanical_engineering_2027';
 export const ELECTRICAL_ENGINEERING_2027_PROGRAM_ID = 'electrical_engineering_2027';
@@ -47,6 +48,8 @@ export function extractCatalogCourses(board: any): CatalogCourse[] {
 
   const add = (raw: any, preferAsCanonical: boolean) => {
     if (!raw || typeof raw.course_id !== 'string') return;
+    // A שער רוח placeholder is a reserved slot, not a course with topics to infer.
+    if (isGatewayPlaceholderId(raw.course_id)) return;
     const courseId = raw.course_id;
     const incoming: CatalogCourse = {
       courseId,

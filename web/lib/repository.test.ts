@@ -134,3 +134,19 @@ test('explicit no-exam assessment does not get classified as an exam', () => {
   expect(repo.categories[0].courses[0]).toMatchObject({ assessment: { kind: 'project' } })
   expect(repo.categories[1].courses[0]).toMatchObject({ assessment: { kind: 'unknown' } })
 })
+
+test('שער רוח placeholder is flagged as such and its assessment stays unknown for filtering', () => {
+  const repo = adaptRepository({ semesters: [], metadata: { program_repository_courses: [
+    { course_id: 'shaar_ruach_placeholder_1', name_he: 'קורס שער רוח — טרם נבחר (מציין מקום 1)',
+      weekly_hours: 2, category_id: 'shaar_ruach', program_category_name_he: 'קורסי שער רוח',
+      offered_semesters: ['A', 'B'], difficulty_level: null, syllabus_url: null,
+      is_placeholder: true, syllabus_assessment_he: null },
+    { course_id: '0609-1003', name_he: 'קורס עם עבודה', weekly_hours: 2, category_id: 'shaar_ruach',
+      program_category_name_he: 'קורסי שער רוח', offered_semesters: ['A'], difficulty_level: null,
+      syllabus_url: null, syllabus_assessment_he: 'עבודת בית ייתכנו מטלות נוספות' },
+  ] } })
+  const [placeholder, paper] = repo.categories[0].courses
+  expect(placeholder).toMatchObject({ isPlaceholder: true, assessment: { kind: 'unknown' } })
+  expect(paper.isPlaceholder).toBeUndefined()
+  expect(paper.assessment?.kind).toBe('assignment')
+})

@@ -15,6 +15,7 @@ type RawRepoCourse = {
   difficulty_level: string | null
   syllabus_url: string | null
   is_mandatory?: boolean
+  is_placeholder?: boolean
   effective_allowed_semesters?: string[] | null
   assessment_type?: string | null
   assessment_text_raw?: string | null
@@ -48,6 +49,8 @@ export type RepoCourseVM = {
   difficulty: string | null
   syllabusUrl: string | null
   allowedSemesterIds?: string[]
+  /** A reserved slot not yet chosen (שער רוח placeholder), not an official course. */
+  isPlaceholder?: boolean
   assessment?: RepositoryAssessment
   gradeSummary?: RepositoryGradeSummary | null
 }
@@ -127,6 +130,7 @@ export function adaptRepository(raw: RawBoard, gradeSummaries: Readonly<Record<s
       difficulty: c.difficulty_level,
       syllabusUrl: c.syllabus_url,
       ...(Array.isArray(c.effective_allowed_semesters) ? { allowedSemesterIds: c.effective_allowed_semesters } : {}),
+      ...(c.is_placeholder ? { isPlaceholder: true } : {}),
       assessment: assessmentOf(c),
       gradeSummary: gradeSummaries[c.course_id] ?? boardGradeOf(c),
     })

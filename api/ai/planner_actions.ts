@@ -15,6 +15,7 @@ import {
   requiredButUnplacedCourseIds,
   requiredCourseSemesterBoundaries,
 } from './planner_goals';
+import { isGatewayPlaceholderId } from '../../shared/planner/gateway-placeholder';
 import {
   type ConstraintModel,
   type PlanState,
@@ -133,8 +134,12 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // further consideration) once it occupies EVERY one of its
   // spans_semesters — a partial placement (e.g. stale data predating atomic
   // annual handling, or any other split) must still be repairable.
+  // A שער רוח placeholder is a slot only the student reserves by hand; the
+  // automatic search must never place one instead of a real course. A placed
+  // placeholder still counts toward its category (candidateIds include it).
   const consider = (id: string) =>
-    !isFullyPlaced(state, model, placed, id) && !model.completedCourseIds.has(id) && !isExcluded(model, id);
+    !isGatewayPlaceholderId(id)
+    && !isFullyPlaced(state, model, placed, id) && !model.completedCourseIds.has(id) && !isExcluded(model, id);
 
   // 0. annual-elective-completeness repair — unconditional, independent of
   // degree-hour fill (group 4). A partially-placed is_annual course that is
