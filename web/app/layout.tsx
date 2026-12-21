@@ -23,11 +23,12 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
+        {/* Original Syllo mark artwork, downscaled by the image optimizer. */}
         <link
           id="syllo-favicon"
           rel="icon"
-          type="image/svg+xml"
-          href="/brand/logo-light.svg"
+          type="image/png"
+          href="/_next/image?url=%2Fbrand%2Fsyllo-mark-light.png&w=128&q=90"
         />
         {/* Seed the theme from the stored tau_theme before paint, so an explicit
             choice survives reload without a flash of the wrong theme.
@@ -35,7 +36,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('tau_contrast')==='high')document.documentElement.dataset.contrast='high';var t=localStorage.getItem('tau_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var i=document.getElementById('syllo-favicon');if(i)i.href=d?'/brand/logo-dark.svg':'/brand/logo-light.svg'}catch(e){}",
+              "try{if(localStorage.getItem('tau_contrast')==='high')document.documentElement.dataset.contrast='high';var t=localStorage.getItem('tau_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var i=document.getElementById('syllo-favicon');if(i)i.href=d?'/_next/image?url=%2Fbrand%2Fsyllo-mark-dark.png&w=128&q=90':'/_next/image?url=%2Fbrand%2Fsyllo-mark-light.png&w=128&q=90'}catch(e){}",
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: "try{var l=localStorage.getItem('tau_locale');if(l==='he'||l==='en'){document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr'}}catch(e){}" }} />
