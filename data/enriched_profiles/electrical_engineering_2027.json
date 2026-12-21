@@ -4,7 +4,7 @@
   "ontologyVersion": "1",
   "extractorVersion": "1",
   "extractorKind": "captured",
-  "generatedAt": "2026-11-19T09:35:49.929593.000Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "profiles": {
     "0510-6101": {
       "courseId": "0510-6101",
@@ -57,7 +57,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -72,9 +72,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0510-6102",
+          "capability": "communications",
+          "claim": "קידוד וגילוי בתקשורת ספרתית, כולל קיבול ערוצים ותיקון שגיאות, הם נושא הקורס.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "תוצאות עיקריות מתורת האינפורמציה: אנטרופיה ואינפורמציה, מודלים של ערוצים, משפט שנון-הרטלי וקיבול של ערוצים נפוצים;",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "תוצאות עיקריות מתורת האינפורמציה: אנטרופיה ואינפורמציה, מודלים של ערוצים, משפט שנון-הרטלי וקיבול של ערוצים נפוצים;",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 114
+            }
+          ]
+        },
+        {
+          "courseId": "0510-6102",
+          "capability": "signal_processing",
+          "claim": "גילוי אופטימלי במרחב האותות והסתברות שגיאה ברעש גאוסי מעידים על עיבוד אותות.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "חוקי החלטה וגילוי אופטימלי במרחב האותות; הסתברות שגיאה בערוץ עם רעש גאוסי לבן;",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "חוקי החלטה וגילוי אופטימלי במרחב האותות; הסתברות שגיאה בערוץ עם רעש גאוסי לבן;",
+              "section": "summary",
+              "startOffset": 115,
+              "endOffset": 193
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4009": {
       "courseId": "0512-4009",
@@ -82,7 +127,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -97,9 +142,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4009",
+          "capability": "computer_systems",
+          "claim": "אלגוריתמים מתקדמים בגרפים ותכנון לינארי הם יסוד חישובי הקרוב למערכות מחשב.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400901&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הקורס מכסה נושאים מתקדמים באלגוריתמים בגרפים.",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הקורס מכסה נושאים מתקדמים באלגוריתמים בגרפים.",
+              "section": "summary",
+              "startOffset": 77,
+              "endOffset": 122
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4100": {
       "courseId": "0512-4100",
@@ -242,7 +310,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -257,9 +325,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4163",
+          "capability": "communications",
+          "claim": "קודי תיקון שגיאות למידע משודר הם נושא הליבה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416301&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "קודים לתיקון שגיאות הם שיטות להגנה על מידע המשודר",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "קודים לתיקון שגיאות הם שיטות להגנה על מידע המשודר",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 49
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4164": {
       "courseId": "0512-4164",
@@ -377,7 +468,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -395,60 +486,73 @@
       "evidence": [
         {
           "courseId": "0512-4652",
-          "capability": "communications",
-          "claim": "keyword match: תקשורת אלחוטית",
-          "strength": 0.3,
+          "capability": "circuits_electronics",
+          "claim": "הקורס עוסק במפורש בתכן מעגלים אלקטרוניים משולבים לתדר גבוה.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "תקשורת אלחוטית",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "הקורס מספק ידע על אנליזה ותכן של מעגלים אלקטרוניים משולבים לעבודה בתדר גבוה",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "תקשורת אלחוטית",
-              "section": null,
-              "startOffset": 88,
-              "endOffset": 102
+              "excerpt": "הקורס מספק ידע על אנליזה ותכן של מעגלים אלקטרוניים משולבים לעבודה בתדר גבוה",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 75
             }
           ]
         },
         {
           "courseId": "0512-4652",
-          "capability": "circuits_electronics",
-          "claim": "keyword match: טרנזיסטור, מגבר",
+          "capability": "communications",
+          "claim": "יישומי תקשורת אלחוטית וחוטית מצוינים במפורש.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "לשימושים של תקשורת אלחוטית, תקשורת חוטית וחישה בתדרי רדיו",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "לשימושים של תקשורת אלחוטית, תקשורת חוטית וחישה בתדרי רדיו",
+              "section": "summary",
+              "startOffset": 76,
+              "endOffset": 133
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4652",
+          "capability": "electromagnetics",
+          "claim": "חזית RF ושידור/קליטה מרמזים על אלקטרומגנטיות/RF.",
           "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "טרנזיסטור ... מגבר",
+          "extractedEvidence": "בארכיטקטורות שידור וקליטה של Analog/RF frontend",
           "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "confidence": 0.65,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "טרנזיסטור",
-              "section": null,
-              "startOffset": 168,
-              "endOffset": 177
-            },
-            {
-              "excerpt": "מגבר",
-              "section": null,
-              "startOffset": 186,
-              "endOffset": 190
+              "excerpt": "בארכיטקטורות שידור וקליטה של Analog/RF frontend",
+              "section": "summary",
+              "startOffset": 214,
+              "endOffset": 261
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0510-6202": {
       "courseId": "0510-6202",
@@ -481,7 +585,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -500,30 +604,28 @@
         {
           "courseId": "0510-7255",
           "capability": "ml_ai",
-          "claim": "keyword match: Deep Learning",
-          "strength": 0.3,
+          "claim": "The syllabus explicitly names Deep Learning research as the course focus.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510725502&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "Deep Learning",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "interested in research in Deep Learning, Computer Vision, and Multimodal Models.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "Deep Learning",
-              "section": null,
-              "startOffset": 172,
-              "endOffset": 185
+              "excerpt": "interested in research in Deep Learning, Computer Vision, and Multimodal Models.",
+              "section": "summary",
+              "startOffset": 146,
+              "endOffset": 226
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4200": {
       "courseId": "0512-4200",
@@ -651,7 +753,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -669,54 +771,51 @@
       "evidence": [
         {
           "courseId": "0512-4296",
-          "capability": "signal_processing",
-          "claim": "keyword match: עיבוד אותות",
-          "strength": 0.3,
+          "capability": "circuits_electronics",
+          "claim": "כלי נגינה אלקטרוניים ואלקטרוניקה משולבים בקורס.",
+          "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429601&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "עיבוד אותות",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "כלי נגינה אלקטרוניים רבים 'לחקות' צלילים",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "עיבוד אותות",
-              "section": null,
-              "startOffset": 65,
-              "endOffset": 76
+              "excerpt": "כלי נגינה אלקטרוניים רבים 'לחקות' צלילים",
+              "section": "summary",
+              "startOffset": 136,
+              "endOffset": 176
             }
           ]
         },
         {
           "courseId": "0512-4296",
-          "capability": "circuits_electronics",
-          "claim": "keyword match: אלקטרוניקה",
-          "strength": 0.3,
+          "capability": "signal_processing",
+          "claim": "סינתזת צלילים ועיבוד אותות הם נושא הליבה.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429601&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "אלקטרוניקה",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "סינתזה של צלילי כלי נגינה הינה תחום רחב ומאתגר המשלב אלקטרוניקה, עיבוד אותות",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "אלקטרוניקה",
-              "section": null,
-              "startOffset": 53,
-              "endOffset": 63
+              "excerpt": "סינתזה של צלילי כלי נגינה הינה תחום רחב ומאתגר המשלב אלקטרוניקה, עיבוד אותות",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 76
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4603": {
       "courseId": "0512-4603",
@@ -799,7 +898,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -814,9 +913,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0510-6401",
+          "capability": "computer_systems",
+          "claim": "תכנון וניתוח אלגוריתמים הוא יסוד מדעי המחשב הקרוב ביותר ליכולת מערכות מחשב בתוכנית.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "מטרת הקורס הינה חשיפה לטכניקות מתקדמות בתכנון וניתוח ריגורוזי של אלגוריתמים",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "מטרת הקורס הינה חשיפה לטכניקות מתקדמות בתכנון וניתוח ריגורוזי של אלגוריתמים",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 75
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-1820": {
       "courseId": "0512-1820",
@@ -1029,7 +1151,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1048,30 +1170,50 @@
         {
           "courseId": "0512-4365",
           "capability": "ml_ai",
-          "claim": "keyword match: למידת מכונה",
-          "strength": 0.3,
+          "claim": "שילוב למידת מכונה בבקרת MPC נלמד כנושא משני.",
+          "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436501&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "למידת מכונה",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "שיטות של בקרת MPC שולבו עם טכניקות של למידת מכונה",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "למידת מכונה",
-              "section": null,
-              "startOffset": 386,
+              "excerpt": "שיטות של בקרת MPC שולבו עם טכניקות של למידת מכונה",
+              "section": "summary",
+              "startOffset": 348,
               "endOffset": 397
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4365",
+          "capability": "signal_processing",
+          "claim": "אמידת מערכת ותורת השערוך מרמזות על עיבוד אותות.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436501&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "טכניקות של אופטימיזציה, אמידת מערכת (system id), תורת השערוך",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "טכניקות של אופטימיזציה, אמידת מערכת (system id), תורת השערוך",
+              "section": "summary",
+              "startOffset": 192,
+              "endOffset": 252
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0542-4621": {
       "courseId": "0542-4621",
@@ -1154,7 +1296,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1169,9 +1311,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4502",
+          "capability": "energy_power",
+          "claim": "הקורס עוסק במפורש במנועים חשמליים ובהינע חשמלי.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512450201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "מטרת הקורס - להקנות לסטודנט כלים לבחירת מנועים חשמליים לעבודה אמינה ויציבה.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "מטרת הקורס - להקנות לסטודנט כלים לבחירת מנועים חשמליים לעבודה אמינה ויציבה.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 75
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4503": {
       "courseId": "0512-4503",
@@ -1279,7 +1444,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1297,31 +1462,73 @@
       "evidence": [
         {
           "courseId": "0512-4510",
-          "capability": "ml_ai",
-          "claim": "keyword match: בינה מלאכותית",
-          "strength": 0.3,
+          "capability": "energy_power",
+          "claim": "הקורס עוסק במפורש ברשתות אנרגיה חכמות ובהספק.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "בינה מלאכותית",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "קורס עקרונות רשתות אנרגיה חכמות הינו המפגש בין הנדסת חשמל ואנרגיה למדע הנתונים.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "בינה מלאכותית",
-              "section": null,
-              "startOffset": 561,
-              "endOffset": 574
+              "excerpt": "קורס עקרונות רשתות אנרגיה חכמות הינו המפגש בין הנדסת חשמל ואנרגיה למדע הנתונים.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 79
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4510",
+          "capability": "ml_ai",
+          "claim": "שימוש בכלי בינה מלאכותית ומדע נתונים מרמז חזק על ml_ai כתחום משני.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "ולומדים לרתום כלי בינה מלאכותית לעבודה הנדסית מקצועית",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "ולומדים לרתום כלי בינה מלאכותית לעבודה הנדסית מקצועית",
+              "section": "summary",
+              "startOffset": 543,
+              "endOffset": 596
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4510",
+          "capability": "signal_processing",
+          "claim": "שיערוך מצב וזיהוי מדידות שגויות מרמזים על עיבוד אותות/שיערוך.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "ניטור בזמן אמת עם SCADA וסינכרופאזורים (PMU), ושיערוך מצב בעזרת ריבועים פחותים משוקללים",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "ניטור בזמן אמת עם SCADA וסינכרופאזורים (PMU), ושיערוך מצב בעזרת ריבועים פחותים משוקללים",
+              "section": "summary",
+              "startOffset": 286,
+              "endOffset": 373
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0510-6610": {
       "courseId": "0510-6610",
@@ -1479,7 +1686,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1494,9 +1701,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4862",
+          "capability": "communications",
+          "claim": "תקשורת אלקטרומגנטית מצוינת כיישום מרכזי של גלים.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "המידע ההנדסי עשוי להיות קשור לתקשורת (אקוסטית או אלקטרומגנטית)",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "המידע ההנדסי עשוי להיות קשור לתקשורת (אקוסטית או אלקטרומגנטית)",
+              "section": "summary",
+              "startOffset": 104,
+              "endOffset": 166
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4862",
+          "capability": "electromagnetics",
+          "claim": "הקורס עוסק במפורש בהתפשטות גלים, קרינה ופיזור.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הדגש בקורס הוא על מערכות הנדסיות של קרינה, התפשטות בתווך חופשי או בתווך מורכב",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הדגש בקורס הוא על מערכות הנדסיות של קרינה, התפשטות בתווך חופשי או בתווך מורכב",
+              "section": "summary",
+              "startOffset": 338,
+              "endOffset": 415
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0510-6701": {
       "courseId": "0510-6701",
@@ -1529,7 +1781,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1545,6 +1797,50 @@
         "computer_systems"
       ],
       "evidence": [
+        {
+          "courseId": "0512-4165",
+          "capability": "circuits_electronics",
+          "claim": "טרנזיסטורים ביפולאריים ואלקטרוניקה אנלוגית הם מטרת הקורס.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הכרות טובה עם טרנזיסטורים ביפולאריים (כולל מודלים)",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הכרות טובה עם טרנזיסטורים ביפולאריים (כולל מודלים)",
+              "section": "summary",
+              "startOffset": 221,
+              "endOffset": 271
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4165",
+          "capability": "energy_power",
+          "claim": "דרגות יציאה להספק גבוה מרמזות בחוזקה על אלקטרוניקת הספק.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "דרגות יציאה להספקים גבוהים, תכנון פיזור חום",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "דרגות יציאה להספקים גבוהים, תכנון פיזור חום",
+              "section": "summary",
+              "startOffset": 347,
+              "endOffset": 390
+            }
+          ]
+        },
         {
           "courseId": "0512-4165",
           "capability": "vlsi",
@@ -1567,40 +1863,10 @@
               "endOffset": 102
             }
           ]
-        },
-        {
-          "courseId": "0512-4165",
-          "capability": "circuits_electronics",
-          "claim": "keyword match: טרנזיסטור, אלקטרוניקה",
-          "strength": 0.6,
-          "sourceType": "official_syllabus",
-          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
-          "sourceAuthority": "tau_official_syllabus",
-          "sourceYear": 2026,
-          "extractedEvidence": "טרנזיסטור ... אלקטרוניקה",
-          "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
-          "retrievedAt": null,
-          "evidenceSpans": [
-            {
-              "excerpt": "טרנזיסטור",
-              "section": null,
-              "startOffset": 235,
-              "endOffset": 244
-            },
-            {
-              "excerpt": "אלקטרוניקה",
-              "section": null,
-              "startOffset": 327,
-              "endOffset": 337
-            }
-          ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0512-4700": {
       "courseId": "0512-4700",
@@ -1608,7 +1874,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1623,9 +1889,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4700",
+          "capability": "circuits_electronics",
+          "claim": "תהליכי ייצור מיקרואלקטרוניקה והתקנים מצוינים במפורש.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "נצילות ואמינות התקנים מיקרואלקטרוניים",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "נצילות ואמינות התקנים מיקרואלקטרוניים",
+              "section": "summary",
+              "startOffset": 267,
+              "endOffset": 304
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4700",
+          "capability": "vlsi",
+          "claim": "פוטוליטוגרפיה ותהליכי ייצור סיליקון מרמזים חזק על VLSI.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "פוטוליטוגרפיה, ציפויים מוליכים, מגעים חשמליים",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "פוטוליטוגרפיה, ציפויים מוליכים, מגעים חשמליים",
+              "section": "summary",
+              "startOffset": 220,
+              "endOffset": 265
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4702": {
       "courseId": "0512-4702",
@@ -1633,7 +1944,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1648,9 +1959,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4702",
+          "capability": "bioelectronics",
+          "claim": "Course explicitly focuses on bio-electronics and physiological monitoring.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "The course will focus on electromechanical transducers, thermometers, chemicals and bio-electronics",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "The course will focus on electromechanical transducers, thermometers, chemicals and bio-electronics",
+              "section": "summary",
+              "startOffset": 362,
+              "endOffset": 461
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4702",
+          "capability": "optics_photonics",
+          "claim": "Optical sensing is listed among sensing modalities.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "sensing through various physical effects: electro-mechanical, electrophysiological, chemical, bio-impedance, optical and more",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "sensing through various physical effects: electro-mechanical, electrophysiological, chemical, bio-impedance, optical and more",
+              "section": "summary",
+              "startOffset": 235,
+              "endOffset": 360
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4705": {
       "courseId": "0512-4705",
@@ -1683,7 +2039,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1698,9 +2054,76 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4802",
+          "capability": "circuits_electronics",
+          "claim": "שילוב התקנים במעגלי מיקרוגל מרמז על מעגלים אלקטרוניים.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "ועד לשיקולי תכנון בשילוב ההתקן כרכיב במעגלי מיקרוגל טיפוסיים",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "ועד לשיקולי תכנון בשילוב ההתקן כרכיב במעגלי מיקרוגל טיפוסיים",
+              "section": "summary",
+              "startOffset": 201,
+              "endOffset": 261
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4802",
+          "capability": "communications",
+          "claim": "יישומי תקשורת ומכ\"ם מצוינים כדוגמאות מרכזיות.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "לדוגמא במערכות תקשורת ומכ\"ם",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "לדוגמא במערכות תקשורת ומכ\"ם",
+              "section": "summary",
+              "startOffset": 109,
+              "endOffset": 136
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4802",
+          "capability": "electromagnetics",
+          "claim": "הקורס עוסק במפורש בהתקני מיקרוגל.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הקורס עוסק בהתקני מיקרוגל פסיביים ואקטיביים בגישה הנדסית",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הקורס עוסק בהתקני מיקרוגל פסיביים ואקטיביים בגישה הנדסית",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 56
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4800": {
       "courseId": "0512-4800",
@@ -1738,7 +2161,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1756,37 +2179,51 @@
       "evidence": [
         {
           "courseId": "0512-4804",
-          "capability": "quantum_engineering",
-          "claim": "keyword match: קוונטי, קיוביט",
-          "strength": 0.6,
+          "capability": "electromagnetics",
+          "claim": "גלים אלקטרומגנטיים ומהודי מיקרוגל מצוינים במפורש.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480401&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "קוונטי ... קיוביט",
-          "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "extractedEvidence": "הקורס נפתח בתיאור קוונטי מעשי של גלים אלקטרומגנטיים",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "קוונטי",
-              "section": null,
-              "startOffset": 19,
-              "endOffset": 25
-            },
+              "excerpt": "הקורס נפתח בתיאור קוונטי מעשי של גלים אלקטרומגנטיים",
+              "section": "summary",
+              "startOffset": 168,
+              "endOffset": 219
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4804",
+          "capability": "quantum_engineering",
+          "claim": "הקורס עוסק במפורש בקיוביטים מוליכי-על ובהנדסה קוונטית.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "טכנולוגיית המיקרוגל ולתשתית המדידה המאפשרות שליטה (drive) וקריאה (readout) של קיוביטים מוליכי?על",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
             {
-              "excerpt": "קיוביט",
-              "section": null,
-              "startOffset": 132,
-              "endOffset": 138
+              "excerpt": "טכנולוגיית המיקרוגל ולתשתית המדידה המאפשרות שליטה (drive) וקריאה (readout) של קיוביטים מוליכי?על",
+              "section": "summary",
+              "startOffset": 54,
+              "endOffset": 150
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0512-4861": {
       "courseId": "0512-4861",
@@ -1794,7 +2231,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1812,37 +2249,51 @@
       "evidence": [
         {
           "courseId": "0512-4861",
-          "capability": "electromagnetics",
-          "claim": "keyword match: אנטנה, אנטנות",
+          "capability": "communications",
+          "claim": "תכונות שידור וקליטה של אנטנות מרמזות חזק על תקשורת.",
           "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486101&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "אנטנה ... אנטנות",
+          "extractedEvidence": "תכונות אנטנה בשידור: עקום קרינה, כיווניות, אימפדנס כניסה, הגבר, נצילות וקיטוב.",
           "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "אנטנה",
-              "section": null,
-              "startOffset": 6,
-              "endOffset": 11
-            },
+              "excerpt": "תכונות אנטנה בשידור: עקום קרינה, כיווניות, אימפדנס כניסה, הגבר, נצילות וקיטוב.",
+              "section": "summary",
+              "startOffset": 169,
+              "endOffset": 247
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4861",
+          "capability": "electromagnetics",
+          "claim": "הקורס עוסק במפורש באנטנות, קרינה ושדות.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הגדרת אנטנה, עקרון השקילות (אקוויוולנטיות), מעגל שקול בשידור. אינטגרל קרינה",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
             {
-              "excerpt": "אנטנות",
-              "section": null,
-              "startOffset": 360,
-              "endOffset": 366
+              "excerpt": "הגדרת אנטנה, עקרון השקילות (אקוויוולנטיות), מעגל שקול בשידור. אינטגרל קרינה",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 75
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0512-4138": {
       "courseId": "0512-4138",
@@ -1850,7 +2301,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1865,9 +2316,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4138",
+          "capability": "bioelectronics",
+          "claim": "The syllabus explicitly covers neural devices, brain-machine interfaces and implants.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512413801&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "Electronic devices for neural applications are currently used in a variety of fields ranging from basic research, testing of toxicity of materials, brain-machine interfaces",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "Electronic devices for neural applications are currently used in a variety of fields ranging from basic research, testing of toxicity of materials, brain-machine interfaces",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 172
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4138",
+          "capability": "circuits_electronics",
+          "claim": "Design and development of electronic neural devices implies electronic circuits expertise.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512413801&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "electrical engineers have been one of the most dominant engines in the design and development of these devices.",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "electrical engineers have been one of the most dominant engines in the design and development of these devices.",
+              "section": "summary",
+              "startOffset": 335,
+              "endOffset": 446
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0555-2106": {
       "courseId": "0555-2106",
@@ -1925,7 +2421,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1940,9 +2436,76 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0555-4520",
+          "capability": "bioelectronics",
+          "claim": "Biomedical imaging applications (MRI, CT, US) strongly imply bioelectronics relevance.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "יישומים ביו-רפואיים: אנליזה של מדדים גאומטריים ושערוך מדדי היצרות בתמונות רנטגן של עורקים (Quantitative Coronary Analysis), סגמנטציה ואפיון רקמות (Tissue Charac",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "יישומים ביו-רפואיים: אנליזה של מדדים גאומטריים ושערוך מדדי היצרות בתמונות רנטגן של עורקים (Quantitative Coronary Analysis), סגמנטציה ואפיון רקמות (Tissue Charac",
+              "section": "summary",
+              "startOffset": 277,
+              "endOffset": 437
+            }
+          ]
+        },
+        {
+          "courseId": "0555-4520",
+          "capability": "ml_ai",
+          "claim": "Probabilistic tools for image representation and analysis strongly imply statistical inference methods.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "כלים הסתברותיים לייצוג וניתוח מידע בתמונה. רגיסטרציה של תמונות (registration and fusion) . כימות מדדים ויזואליים ככלי עזר בדיאגנוס",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "כלים הסתברותיים לייצוג וניתוח מידע בתמונה. רגיסטרציה של תמונות (registration and fusion) . כימות מדדים ויזואליים ככלי עזר בדיאגנוס",
+              "section": "summary",
+              "startOffset": 110,
+              "endOffset": 240
+            }
+          ]
+        },
+        {
+          "courseId": "0555-4520",
+          "capability": "signal_processing",
+          "claim": "Computerized medical image analysis and segmentation are core image/signal processing topics.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "אנאליזה ממוחשבת של תמונות רפואיות. סגמנטציה של תמונות: גילוי שפות, תכונות תוך-אזוריות, אופרטורים מורפולוגיים. כלים הסתברותיים לייצוג וניתוח מידע בתמונה. רגיסטרצ",
+          "inferenceLevel": "explicit",
+          "confidence": 0.92,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "אנאליזה ממוחשבת של תמונות רפואיות. סגמנטציה של תמונות: גילוי שפות, תכונות תוך-אזוריות, אופרטורים מורפולוגיים. כלים הסתברותיים לייצוג וניתוח מידע בתמונה. רגיסטרצ",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 160
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0555-4550": {
       "courseId": "0555-4550",
@@ -1975,7 +2538,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -1990,9 +2553,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0555-4560",
+          "capability": "bioelectronics",
+          "claim": "Course explicitly addresses cardiac electrical activity and biomedical detection/treatment of arrhythmias.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555456001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "תעשיית הביו-רפואה מקדישה מאמצים רבים על מנת לזהות הפרעות קצב וטיפול בהן. בחלקו הראשון, הקורס יתמקד בהכרת מבנה הלב, יצירת הפוטנציאל החשמלי בלב על ידי פוטנציאל פעולה והולכת",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "תעשיית הביו-רפואה מקדישה מאמצים רבים על מנת לזהות הפרעות קצב וטיפול בהן. בחלקו הראשון, הקורס יתמקד בהכרת מבנה הלב, יצירת הפוטנציאל החשמלי בלב על ידי פוטנציאל פעולה והולכת",
+              "section": "summary",
+              "startOffset": 155,
+              "endOffset": 325
+            }
+          ]
+        },
+        {
+          "courseId": "0555-4560",
+          "capability": "signal_processing",
+          "claim": "Analysis of electrical activity and action-potential propagation strongly implies bio-signal processing.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555456001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הפרעות קצב לב הינו מצב פתולוגי בו הפעילות החשמלית בלב היא לא סדירה, מהירה או איטית מהמצופה. חלק מהפרעות אלו אינן מסוכנות אך חלקן יכולות ליצור נזק משמע",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הפרעות קצב לב הינו מצב פתולוגי בו הפעילות החשמלית בלב היא לא סדירה, מהירה או איטית מהמצופה. חלק מהפרעות אלו אינן מסוכנות אך חלקן יכולות ליצור נזק משמע",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 150
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0509-1815": {
       "courseId": "0509-1815",
@@ -2075,7 +2683,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2091,6 +2699,28 @@
         "computer_systems"
       ],
       "evidence": [
+        {
+          "courseId": "0581-3122",
+          "capability": "computer_systems",
+          "claim": "Building simulation tools and theoretical models strongly implies computational systems skills.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312201&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "terials science. You'll explore how powerful simulation tools and theoretical models can be built from fundamental scientific principles and used to u",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "terials science. You'll explore how powerful simulation tools and theoretical models can be built from fundamental scientific principles and used to u",
+              "section": "summary",
+              "startOffset": 131,
+              "endOffset": 281
+            }
+          ]
+        },
         {
           "courseId": "0581-3122",
           "capability": "optics_photonics",
@@ -2116,8 +2746,7 @@
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0321-3818": {
       "courseId": "0321-3818",
@@ -2125,7 +2754,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2143,37 +2772,51 @@
       "evidence": [
         {
           "courseId": "0321-3818",
-          "capability": "quantum_engineering",
-          "claim": "keyword match: קוונטי, קיוביט",
+          "capability": "optics_photonics",
+          "claim": "אינטראקציית אור-חומר היא נושא טכני מרכזי בקורס, המעיד על אופטיקה קוונטית.",
           "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381801&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "קוונטי ... קיוביט",
+          "extractedEvidence": "נפתח את השפה הבסיסית של קיוביטים, אינטראקציית אור?חומר, דה-קוהרנטיות, שזירה ושערים קוונטיים,",
           "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "קוונטי",
-              "section": null,
-              "startOffset": 59,
-              "endOffset": 65
-            },
+              "excerpt": "נפתח את השפה הבסיסית של קיוביטים, אינטראקציית אור?חומר, דה-קוהרנטיות, שזירה ושערים קוונטיים,",
+              "section": "summary",
+              "startOffset": 88,
+              "endOffset": 180
+            }
+          ]
+        },
+        {
+          "courseId": "0321-3818",
+          "capability": "quantum_engineering",
+          "claim": "הסילבוס מציג במפורש עיבוד מידע קוונטי וחומרה לחישוב קוונטי כנושא המרכזי.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381801&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הקורס מציג את העקרונות הפיזיקליים העומדים בבסיס עיבוד מידע קוונטי וחומרה לחישוב קוונטי.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
             {
-              "excerpt": "קיוביט",
-              "section": null,
-              "startOffset": 112,
-              "endOffset": 118
+              "excerpt": "הקורס מציג את העקרונות הפיזיקליים העומדים בבסיס עיבוד מידע קוונטי וחומרה לחישוב קוונטי.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 87
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0321-3819": {
       "courseId": "0321-3819",
@@ -2206,7 +2849,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2224,31 +2867,73 @@
       "evidence": [
         {
           "courseId": "0510-5004",
-          "capability": "quantum_engineering",
-          "claim": "keyword match: קוונטי",
-          "strength": 0.3,
+          "capability": "electromagnetics",
+          "claim": "קוונטיזציה של השדה האלקטרומגנטי ותיאור מעטפת השדה החשמלי מעידים על אלקטרומגנטיות.",
+          "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "קוונטי",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "קוונטיזציה של השדה האלקטרומגנטי.",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "קוונטי",
-              "section": null,
+              "excerpt": "קוונטיזציה של השדה האלקטרומגנטי.",
+              "section": "summary",
               "startOffset": 84,
-              "endOffset": 90
+              "endOffset": 116
+            }
+          ]
+        },
+        {
+          "courseId": "0510-5004",
+          "capability": "optics_photonics",
+          "claim": "אינטראקציית אור-חומר, הד פוטוני ומניפולציה של אור קוונטי הם נושאי ליבה באופטיקה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "אינטרקציה של אור וחומר במודל סמי קלאסי, אוסילציות רבי, הד פוטוני ואינטרפרומטר רמזי.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "אינטרקציה של אור וחומר במודל סמי קלאסי, אוסילציות רבי, הד פוטוני ואינטרפרומטר רמזי.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 83
+            }
+          ]
+        },
+        {
+          "courseId": "0510-5004",
+          "capability": "quantum_engineering",
+          "claim": "הסילבוס מפרט במפורש מודל קוונטי מלא של אינטראקציית אור-חומר ושזירה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "קוונטיזציה של השדה האלקטרומגנטי. אינטרקציה של אור וחומר במודל קוונטי מלא.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "קוונטיזציה של השדה האלקטרומגנטי. אינטרקציה של אור וחומר במודל קוונטי מלא.",
+              "section": "summary",
+              "startOffset": 84,
+              "endOffset": 157
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4125": {
       "courseId": "0512-4125",
@@ -2256,7 +2941,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2272,6 +2957,28 @@
         "computer_systems"
       ],
       "evidence": [
+        {
+          "courseId": "0512-4125",
+          "capability": "communications",
+          "claim": "Quantum-key distribution is a communication application discussed in the course.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412501&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "A few uses such as quantum-key distribution and computation are discussed, as well as the factors that limit them.",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "A few uses such as quantum-key distribution and computation are discussed, as well as the factors that limit them.",
+              "section": "summary",
+              "startOffset": 269,
+              "endOffset": 383
+            }
+          ]
+        },
         {
           "courseId": "0512-4125",
           "capability": "optics_photonics",
@@ -2294,11 +3001,32 @@
               "endOffset": 94
             }
           ]
+        },
+        {
+          "courseId": "0512-4125",
+          "capability": "quantum_engineering",
+          "claim": "The syllabus explicitly targets applied quantum phenomena and quantum technologies.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412501&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "The course targets applied quantum phenomena. It is designed to provide students basic knowledge on the topic of quantum technologies, and its consequences.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "The course targets applied quantum phenomena. It is designed to provide students basic knowledge on the topic of quantum technologies, and its consequences.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 156
+            }
+          ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0509-4010": {
       "courseId": "0509-4010",
@@ -2381,7 +3109,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2399,31 +3127,73 @@
       "evidence": [
         {
           "courseId": "0512-4820",
-          "capability": "signal_processing",
-          "claim": "keyword match: עיבוד אותות",
-          "strength": 0.3,
+          "capability": "communications",
+          "claim": "תקשורת לוויינים מצוינת במפורש בין נושאי הקורס.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "עיבוד אותות",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "תקשורת לוויינים, עיבוד אותות על גבי הלוויין ובתחנת הקרקע",
+          "inferenceLevel": "explicit",
+          "confidence": 0.85,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "עיבוד אותות",
-              "section": null,
+              "excerpt": "תקשורת לוויינים, עיבוד אותות על גבי הלוויין ובתחנת הקרקע",
+              "section": "summary",
+              "startOffset": 365,
+              "endOffset": 421
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4820",
+          "capability": "energy_power",
+          "claim": "המרת אנרגיה בחלל מרמזת על אנרגיה/הספק כנושא משני.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "בקרה תרמית והמרת אנרגיה בחלל, מהפכת החלל החדש וננו-לוויינים",
+          "inferenceLevel": "derived",
+          "confidence": 0.6,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "בקרה תרמית והמרת אנרגיה בחלל, מהפכת החלל החדש וננו-לוויינים",
+              "section": "summary",
+              "startOffset": 434,
+              "endOffset": 493
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4820",
+          "capability": "signal_processing",
+          "claim": "עיבוד אותות מצוין במפורש בין נושאי הקורס.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "עיבוד אותות על גבי הלוויין ובתחנת הקרקע, סביבת חלל",
+          "inferenceLevel": "explicit",
+          "confidence": 0.85,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "עיבוד אותות על גבי הלוויין ובתחנת הקרקע, סביבת חלל",
+              "section": "summary",
               "startOffset": 382,
-              "endOffset": 393
+              "endOffset": 432
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4706": {
       "courseId": "0512-4706",
@@ -2561,7 +3331,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2576,9 +3346,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0510-6404",
+          "capability": "ml_ai",
+          "claim": "הקורס סוקר במפורש מודלים תיאורטיים של אלגוריתמי למידה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "אלגוריתמי למידה נהפכו בשנים האחרונות לכלי חיוני באוסף של משימות כמו ראייה חישובית, עיבוד שפה, ועוד.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "אלגוריתמי למידה נהפכו בשנים האחרונות לכלי חיוני באוסף של משימות כמו ראייה חישובית, עיבוד שפה, ועוד.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 99
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4265": {
       "courseId": "0512-4265",
@@ -2616,7 +3409,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2631,9 +3424,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4266",
+          "capability": "ml_ai",
+          "claim": "אבטחת מודלי שפה גדולים היא נושא הליבה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426601&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "אבטחה ובטיחות של מודלי שפה גדולים (LLMs)",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "אבטחה ובטיחות של מודלי שפה גדולים (LLMs)",
+              "section": "summary",
+              "startOffset": 12,
+              "endOffset": 52
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4290": {
       "courseId": "0512-4290",
@@ -2671,7 +3487,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2686,9 +3502,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4291",
+          "capability": "computer_systems",
+          "claim": "Android/OpenCV implementation implies computer systems skills.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "Introduction to Android and OpenCV, Intensity transformations",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "Introduction to Android and OpenCV, Intensity transformations",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 61
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4291",
+          "capability": "signal_processing",
+          "claim": "Image filtering, detection and warping are core lab topics.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "Spatial filtering, Detection + Image warping",
+          "inferenceLevel": "explicit",
+          "confidence": 0.85,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "Spatial filtering, Detection + Image warping",
+              "section": "summary",
+              "startOffset": 63,
+              "endOffset": 107
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4490": {
       "courseId": "0512-4490",
@@ -2696,7 +3557,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2715,36 +3576,50 @@
         {
           "courseId": "0512-4490",
           "capability": "computer_systems",
-          "claim": "keyword match: RISC, ארכיטקטורת מחשב",
+          "claim": "ארכיטקטורת מחשבים וסימולטור מעבד הם נושא הליבה.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "מושגי יסוד בארכיטקטורת מחשבים באמצעות פיתוח מעשי של סימולטור למעבד RISC",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "מושגי יסוד בארכיטקטורת מחשבים באמצעות פיתוח מעשי של סימולטור למעבד RISC",
+              "section": "summary",
+              "startOffset": 31,
+              "endOffset": 102
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4490",
+          "capability": "vlsi",
+          "claim": "תכנון צנרת ו-Verilog מרמזים בחוזקה על VLSI.",
           "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449001&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "RISC ... ארכיטקטורת מחשב",
+          "extractedEvidence": "מודלים מדויקים לפי מחזורי שעון, תכנון צנרת העיבוד, והתנסות בשפת ורילוג",
           "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "RISC",
-              "section": null,
-              "startOffset": 98,
-              "endOffset": 102
-            },
-            {
-              "excerpt": "ארכיטקטורת מחשב",
-              "section": null,
-              "startOffset": 43,
-              "endOffset": 58
+              "excerpt": "מודלים מדויקים לפי מחזורי שעון, תכנון צנרת העיבוד, והתנסות בשפת ורילוג",
+              "section": "summary",
+              "startOffset": 151,
+              "endOffset": 221
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0512-4491": {
       "courseId": "0512-4491",
@@ -2752,7 +3627,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2767,9 +3642,54 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4491",
+          "capability": "communications",
+          "claim": "מימוש פרוטוקולי TCP/IP הוא עבודת המעבדה המרכזית.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "מימוש חלקים מסוויטת הפרוטוקולים TCP/IP, החל משכבה 2",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "מימוש חלקים מסוויטת הפרוטוקולים TCP/IP, החל משכבה 2",
+              "section": "summary",
+              "startOffset": 105,
+              "endOffset": 156
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4491",
+          "capability": "computer_systems",
+          "claim": "מימוש מערכתי בשפת C מרמז על מערכות מחשב.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "המימוש בשפת C (או ++C)",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "המימוש בשפת C (או ++C)",
+              "section": "summary",
+              "startOffset": 297,
+              "endOffset": 319
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4492": {
       "courseId": "0512-4492",
@@ -2857,7 +3777,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2872,9 +3792,32 @@
         "energy_power",
         "computer_systems"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "courseId": "0512-4390",
+          "capability": "computer_systems",
+          "claim": "Embedded PC and microcontroller implementation is core lab work.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512439001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "Implementing algorithms in python and C++ using the platforms embedded pc and microcontroller",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "Implementing algorithms in python and C++ using the platforms embedded pc and microcontroller",
+              "section": "summary",
+              "startOffset": 264,
+              "endOffset": 357
+            }
+          ]
+        }
+      ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z"
+      "createdAt": "2026-12-21"
     },
     "0512-4590": {
       "courseId": "0512-4590",
@@ -2957,7 +3900,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -2976,36 +3919,50 @@
         {
           "courseId": "0512-4790",
           "capability": "circuits_electronics",
-          "claim": "keyword match: MOSFET, BJT",
+          "claim": "המעבדה עוסקת במפורש בהתקני מוליכים למחצה, BJT ו-MOSFET.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479001&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "במעבדה זו נכיר לעומק התקני מוליכים למחצה.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "במעבדה זו נכיר לעומק התקני מוליכים למחצה.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 41
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4790",
+          "capability": "optics_photonics",
+          "claim": "גלאי אור ותאי שמש מרמזים על אופטו-אלקטרוניקה.",
           "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479001&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "MOSFET ... BJT",
+          "extractedEvidence": "לאחר מכן נבחן תכונות התקנים: קבל MOS , טרנסיטורים מסוג BJT ו- MOSFET, גלאי אור ותאי שמש.",
           "inferenceLevel": "derived",
-          "confidence": 0.6,
-          "termCount": 2,
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "MOSFET",
-              "section": null,
-              "startOffset": 218,
-              "endOffset": 224
-            },
-            {
-              "excerpt": "BJT",
-              "section": null,
-              "startOffset": 211,
-              "endOffset": 214
+              "excerpt": "לאחר מכן נבחן תכונות התקנים: קבל MOS , טרנסיטורים מסוג BJT ו- MOSFET, גלאי אור ותאי שמש.",
+              "section": "summary",
+              "startOffset": 156,
+              "endOffset": 244
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "medium"
+      "createdAt": "2026-12-21"
     },
     "0512-4890": {
       "courseId": "0512-4890",
@@ -3063,7 +4020,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -3082,30 +4039,50 @@
         {
           "courseId": "0512-4791",
           "capability": "circuits_electronics",
-          "claim": "keyword match: טרנזיסטור",
-          "strength": 0.3,
+          "claim": "עבודה ברמת הטרנזיסטור מצוינת במפורש.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479101&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "טרנזיסטור",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "ברמת הלוגיקה, הטרנזיסטור ועריכת המסכות",
+          "inferenceLevel": "explicit",
+          "confidence": 0.85,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "טרנזיסטור",
-              "section": null,
-              "startOffset": 257,
-              "endOffset": 266
+              "excerpt": "ברמת הלוגיקה, הטרנזיסטור ועריכת המסכות",
+              "section": "summary",
+              "startOffset": 242,
+              "endOffset": 280
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4791",
+          "capability": "vlsi",
+          "claim": "המעבדה עוסקת במפורש בתכנון וסימולציה של מעגלים משולבים כולל עריכת מסכות.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479101&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הסטודנטים בקורס יתכננו ויסמלצו פעולה של מעגלים משולבים דיגיטליים, אנלוגים ורדיו מסוגים שונים",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הסטודנטים בקורס יתכננו ויסמלצו פעולה של מעגלים משולבים דיגיטליים, אנלוגים ורדיו מסוגים שונים",
+              "section": "summary",
+              "startOffset": 148,
+              "endOffset": 240
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4126": {
       "courseId": "0512-4126",
@@ -3113,7 +4090,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -3131,31 +4108,51 @@
       "evidence": [
         {
           "courseId": "0512-4126",
-          "capability": "quantum_engineering",
-          "claim": "keyword match: קוונטי",
-          "strength": 0.3,
+          "capability": "computer_systems",
+          "claim": "ממשק ושליטה במחשב אמיתי מעידים על מערכות מחשב בהקשר קוונטי.",
+          "strength": 0.6,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412601&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "קוונטי",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "ממשק ושליטה במחשב קוונטי אמיתי וביצוע מדידות קוונטיות.",
+          "inferenceLevel": "derived",
+          "confidence": 0.7,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "קוונטי",
-              "section": null,
-              "startOffset": 38,
-              "endOffset": 44
+              "excerpt": "ממשק ושליטה במחשב קוונטי אמיתי וביצוע מדידות קוונטיות.",
+              "section": "summary",
+              "startOffset": 20,
+              "endOffset": 74
+            }
+          ]
+        },
+        {
+          "courseId": "0512-4126",
+          "capability": "quantum_engineering",
+          "claim": "המעבדה מספקת במפורש ניסיון בשליטה במחשב קוונטי אמיתי ובמדידות קוונטיות.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412601&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "המעבדה מספקת נסיון בממשק ושליטה במחשב קוונטי אמיתי וביצוע מדידות קוונטיות.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "המעבדה מספקת נסיון בממשק ושליטה במחשב קוונטי אמיתי וביצוע מדידות קוונטיות.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 74
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-4013": {
       "courseId": "0512-4013",
@@ -5563,7 +6560,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -5579,6 +6576,28 @@
         "computer_systems"
       ],
       "evidence": [
+        {
+          "courseId": "0512-3514",
+          "capability": "circuits_electronics",
+          "claim": "תכנון מעגלים חשמליים המממשים פונקציות לוגיות הוא נושא הליבה של הקורס.",
+          "strength": 0.9,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512351401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "הקורס נועד להקנות לסטודנטים ידע עיוני ומעשי במבנה, בעקרונות הפעולה ובכללי התכנון של מעגלים חשמליים המממשים פונקציות לוגיות.",
+          "inferenceLevel": "explicit",
+          "confidence": 0.95,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "הקורס נועד להקנות לסטודנטים ידע עיוני ומעשי במבנה, בעקרונות הפעולה ובכללי התכנון של מעגלים חשמליים המממשים פונקציות לוגיות.",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 123
+            }
+          ]
+        },
         {
           "courseId": "0512-3514",
           "capability": "energy_power",
@@ -5601,11 +6620,32 @@
               "endOffset": 230
             }
           ]
+        },
+        {
+          "courseId": "0512-3514",
+          "capability": "vlsi",
+          "claim": "שערים לוגיים, מתנדים ורכיבי זיכרון הם אבני בניין של מערכות ספרתיות משולבות.",
+          "strength": 0.6,
+          "sourceType": "official_syllabus",
+          "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512351401&year=2026",
+          "sourceAuthority": "tau_official_syllabus",
+          "sourceYear": 2026,
+          "extractedEvidence": "במסגרת הקורס נלמדות אבני הבניין המרכזיות של מערכות ספרתיות, ובהן שערים לוגיים, מתנדים, רכיבי זיכרון,",
+          "inferenceLevel": "derived",
+          "confidence": 0.65,
+          "retrievedAt": null,
+          "evidenceSpans": [
+            {
+              "excerpt": "במסגרת הקורס נלמדות אבני הבניין המרכזיות של מערכות ספרתיות, ובהן שערים לוגיים, מתנדים, רכיבי זיכרון,",
+              "section": "summary",
+              "startOffset": 124,
+              "endOffset": 224
+            }
+          ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-3581": {
       "courseId": "0512-3581",
@@ -5613,7 +6653,7 @@
       "schemaVersion": "1",
       "ontologyVersion": "1",
       "extractorVersion": "1",
-      "extractorName": "deterministic-v1",
+      "extractorName": "muse-stage2-review-v1",
       "extractorKind": "captured",
       "evaluatedCapabilities": [
         "signal_processing",
@@ -5632,30 +6672,28 @@
         {
           "courseId": "0512-3581",
           "capability": "circuits_electronics",
-          "claim": "keyword match: אלקטרוניקה",
-          "strength": 0.3,
+          "claim": "מעבדת אלקטרוניקה עם מכשירי מדידה היא הכשרה מעשית במעגלים אלקטרוניים.",
+          "strength": 0.9,
           "sourceType": "official_syllabus",
           "sourceUrl": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358101&year=2026",
           "sourceAuthority": "tau_official_syllabus",
           "sourceYear": 2026,
-          "extractedEvidence": "אלקטרוניקה",
-          "inferenceLevel": "estimated",
-          "confidence": 0.3,
-          "termCount": 1,
+          "extractedEvidence": "מעבדה ראשונה באלקטרוניקה, בלימודי הנדסת חשמל ואלקטרוניקה: הכרת מכשירי מדידה (אוסצילוסקופ, מחולל אותות, ספקי כוח, DVM).",
+          "inferenceLevel": "explicit",
+          "confidence": 0.9,
           "retrievedAt": null,
           "evidenceSpans": [
             {
-              "excerpt": "אלקטרוניקה",
-              "section": null,
-              "startOffset": 14,
-              "endOffset": 24
+              "excerpt": "מעבדה ראשונה באלקטרוניקה, בלימודי הנדסת חשמל ואלקטרוניקה: הכרת מכשירי מדידה (אוסצילוסקופ, מחולל אותות, ספקי כוח, DVM).",
+              "section": "summary",
+              "startOffset": 0,
+              "endOffset": 118
             }
           ]
         }
       ],
       "quarantined": [],
-      "createdAt": "2026-11-19T09:35:49.929593.000Z",
-      "extractorConfidenceLabel": "low"
+      "createdAt": "2026-12-21"
     },
     "0512-3582": {
       "courseId": "0512-3582",

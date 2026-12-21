@@ -1,0 +1,1965 @@
+[
+  {
+    "courseId": "0321-3819",
+    "capability": "quantum_engineering",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus content; claim rests mainly on course name",
+    "claim": {
+      "courseId": "0321-3819",
+      "capability": "quantum_engineering",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [
+        {
+          "excerpt": "לתלמידי שנה ג ותארים מתקדמים בפיזיקה, וכן לתלמידי כימיה, הנדסת חשמל ומדעי מחשב",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "שם הקורס מעיד על אינפורמציה ואלגוריתמים קוונטיים, אך תוכן הסילבוס אינו מפרט נושאים.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus content; claim rests mainly on course name"
+    }
+  },
+  {
+    "courseId": "0368-3065",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus content; claim rests mainly on course name",
+    "claim": {
+      "courseId": "0368-3065",
+      "capability": "computer_systems",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [
+        {
+          "excerpt": "ראו פרטים באנגלית בהמשך, ופרטים נוספים באתר הקורס: https://infosec.cs.tau.ac.il",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "שם הקורס ואתר הקורס מעידים על אבטחת מידע, אך תוכן הסילבוס אינו מפרט נושאים.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus content; claim rests mainly on course name"
+    }
+  },
+  {
+    "courseId": "0509-1815",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0509-1815",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס מכיל בתוכו פרקים בכימיה כללית, כימיה אנליטית וכימיה פיסיקלית.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס כימיה בסיסית להנדסה הוא ידע יסוד הנדסי כללי, ללא תחום חשמל ייעודי.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0509-4010",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0509-4010",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.3,
+      "evidenceSpans": [
+        {
+          "excerpt": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "section": null,
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "שם הקורס מעיד על פרויקט ננו-לוויינים בין-תחומי, אך תוכן הסילבוס אינו מפרט נושאים.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus content; claim rests mainly on course name"
+    }
+  },
+  {
+    "courseId": "0510-7255",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.6; single incidental mention",
+    "claim": {
+      "courseId": "0510-7255",
+      "capability": "signal_processing",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "Deep Learning, Computer Vision, and Multimodal Models",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Computer Vision is named as a research area, a weak indirect signal for signal processing.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.6; single incidental mention"
+    }
+  },
+  {
+    "courseId": "0512-3010",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0512-3010",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.85,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס מאפשר להתנסות בעבודה אינטרדיסציפלינרית הנדסית אמיתית, תוך שילוב תחומי ידע שונים לכדי פיתוח מערכת מורכבת אחת.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "פרויקט בין-תחומי עם מיומנויות רכות הוא הכשרה הנדסית כללית במפורש.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0512-3010",
+    "capability": "signal_processing",
+    "reviewReason": "no excerpt verbatim in normalizedContent (20-200 chars)",
+    "claim": {
+      "courseId": "0512-3010",
+      "capability": "signal_processing",
+      "relationship": "secondary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.7,
+      "evidenceSpans": [
+        {
+          "excerpt": "ידע ממגוון רחב של תחומים כגון: חומרה, פיסיקה, עיבוד אותות,",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "עיבוד אותות נמנה במפורש בין תחומי הידע הנדרשים לפרויקטים.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0512-3010",
+    "capability": "computer_systems",
+    "reviewReason": "no excerpt verbatim in normalizedContent (20-200 chars)",
+    "claim": {
+      "courseId": "0512-3010",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.65,
+      "evidenceSpans": [
+        {
+          "excerpt": "תחומים כגון: חומרה, פיסיקה, עיבוד אותות, אלגוריתמיקה ותכנות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "חומרה, אלגוריתמיקה ותכנות נמנים בין תחומי הידע הנדרשים לפרויקטים.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0512-3526",
+    "capability": "electromagnetics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus content; claim rests mainly on course name",
+    "claim": {
+      "courseId": "0512-3526",
+      "capability": "electromagnetics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [
+        {
+          "excerpt": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "section": null,
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "שם הקורס מעיד על תמסורת גלים ומערכות מפולגות, אך תוכן הסילבוס אינו מפרט נושאים.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus content; claim rests mainly on course name"
+    }
+  },
+  {
+    "courseId": "0512-3542",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: ambiguous capability mapping: no control_systems in EE program scope",
+    "claim": {
+      "courseId": "0512-3542",
+      "capability": "signal_processing",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.6,
+      "evidenceSpans": [
+        {
+          "excerpt": "A series of 8 lab experiments introduce the students to practical aspects of control engineering.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        },
+        {
+          "excerpt": "design or tune a controller for a given system to achieve the tracking of a desired position, velocity or a desired configuration of the closed-loop system.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Control engineering with closed-loop feedback is mapped to signal/systems, the closest EE capability.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "ambiguous capability mapping: no control_systems in EE program scope"
+    }
+  },
+  {
+    "courseId": "0512-3543",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: ambiguous capability mapping: no control_systems in EE program scope",
+    "claim": {
+      "courseId": "0512-3543",
+      "capability": "signal_processing",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.65,
+      "evidenceSpans": [
+        {
+          "excerpt": "אפיון מערכות משוב בתחום הזמן ובתחום התדר, שגיאת מצב מתמיד ושגיאה חולפת, ניתוח מערכת מסדר שני.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        },
+        {
+          "excerpt": "מבנה וחשיבות של מערכות משוב, מבנה קלאסי של מערכת משוב לינארית, בדיקה אלגברית של יציבותה.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "ניתוח מערכות משוב בתחום הזמן והתדר הוא תורת אותות ומערכות, הקרובה ביותר בתוכנית חשמל.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "ambiguous capability mapping: no control_systems in EE program scope"
+    }
+  },
+  {
+    "courseId": "0512-3582",
+    "capability": "circuits_electronics",
+    "reviewReason": "flagged needsHumanReview: confidence 0.55 < 0.6; sparse truncated syllabus content",
+    "claim": {
+      "courseId": "0512-3582",
+      "capability": "circuits_electronics",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.55,
+      "evidenceSpans": [
+        {
+          "excerpt": "מעבדה באלקטרוניקה B במעבדה זו הסטודנטים מתנסים במימוש ובבדיקה של -",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "מעבדת אלקטרוניקה במימוש ובדיקה מעידה על מעגלים אלקטרוניים, אך התיאור קטוע.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.55 < 0.6; sparse truncated syllabus content"
+    }
+  },
+  {
+    "courseId": "0512-4009",
+    "capability": "communications",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.6; networks are physical, biological and social, not only communication",
+    "claim": {
+      "courseId": "0512-4009",
+      "capability": "communications",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "גרפים ממדלים באופן טבעי יחסים ותהליכים ברשתות פיזיקליות, ביולוגיות וחברתיות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "מידול רשתות וזרימה מקסימלית הוא אות חלש ועקיף לתקשורת, שכן הרשתות אינן רק רשתות תקשורת.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.6; networks are physical, biological and social, not only communication"
+    }
+  },
+  {
+    "courseId": "0512-4125",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.6; single incidental mention",
+    "claim": {
+      "courseId": "0512-4125",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "quantum-key distribution and computation are discussed,",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Quantum computation is mentioned as one discussed use, a weak signal for computer systems.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.6; single incidental mention"
+    }
+  },
+  {
+    "courseId": "0512-4163",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.6; incidental mention only",
+    "claim": {
+      "courseId": "0512-4163",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "פגמים פיזיים באמצעי אחסון, או תקלות בהתקני זיכרון",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "אחסון וזיכרון מוזכרים רק כהקשר לשגיאות.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.6; incidental mention only"
+    }
+  },
+  {
+    "courseId": "0512-4266",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.6; weak indirect signal",
+    "claim": {
+      "courseId": "0512-4266",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "מתקפות על מערכות RAG וסוכנים",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "מערכות RAG וסוכנים מוזכרים כהקשר יישומי בלבד.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.6; weak indirect signal"
+    }
+  },
+  {
+    "courseId": "0512-4291",
+    "capability": "ml_ai",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.6; weak indirect signal",
+    "claim": {
+      "courseId": "0512-4291",
+      "capability": "ml_ai",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "Scribble based segmentation + Image editing",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Segmentation is only a weak ML signal without stated learning methods.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.6; weak indirect signal"
+    }
+  },
+  {
+    "courseId": "0512-4360",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: confidence 0.40 < 0.6; sparse syllabus with prerequisites only",
+    "claim": {
+      "courseId": "0512-4360",
+      "capability": "signal_processing",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [
+        {
+          "excerpt": "Prerequisites: Introduction to Control Theory; Random Signals & Noise",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Only prerequisite names are given; random signals is a weak signal.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.40 < 0.6; sparse syllabus with prerequisites only"
+    }
+  },
+  {
+    "courseId": "0512-4365",
+    "capability": "energy_power",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.6; application mention only",
+    "claim": {
+      "courseId": "0512-4365",
+      "capability": "energy_power",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "שימושים נרחבים בנהיגה אוטונומית, ניהול אנרגיה, רובוטיקה",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "ניהול אנרגיה מוזכר רק כיישום אפשרי.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.6; application mention only"
+    }
+  },
+  {
+    "courseId": "0512-4390",
+    "capability": "ml_ai",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.6; weak indirect signal",
+    "claim": {
+      "courseId": "0512-4390",
+      "capability": "ml_ai",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "learn how to implement simple and advanced autonomy",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Autonomy alone is a weak ML signal; no learning methods named.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.6; weak indirect signal"
+    }
+  },
+  {
+    "courseId": "0512-4400",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.30 < 0.6; sparse syllabus, name only",
+    "claim": {
+      "courseId": "0512-4400",
+      "capability": "computer_systems",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.3,
+      "evidenceSpans": [
+        {
+          "excerpt": "Weekly Hours: 4 (2 lecture, 2 recitation) Credit Points: 3",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Course name indicates computer structure but syllabus has no topics.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.30 < 0.6; sparse syllabus, name only"
+    }
+  },
+  {
+    "courseId": "0512-4402",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.55 < 0.6; sparse syllabus, prerequisites only",
+    "claim": {
+      "courseId": "0512-4402",
+      "capability": "computer_systems",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.55,
+      "evidenceSpans": [
+        {
+          "excerpt": "Prerequisites: Data structures and algorithms; Computer organization, C programming",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Prerequisites imply computer systems; course name is operating systems.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.55 < 0.6; sparse syllabus, prerequisites only"
+    }
+  },
+  {
+    "courseId": "0512-4461",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.30 < 0.6; sparse syllabus, name only",
+    "claim": {
+      "courseId": "0512-4461",
+      "capability": "computer_systems",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.3,
+      "evidenceSpans": [
+        {
+          "excerpt": "קוד הקורס: 0512.4461 שעות: 4 ש\"ס",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "שם הקורס מרמז על ארכיטקטורת מחשבים אך אין נושאים בסילבוס.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.30 < 0.6; sparse syllabus, name only"
+    }
+  },
+  {
+    "courseId": "0512-4603",
+    "capability": "optics_photonics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4603",
+      "capability": "optics_photonics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [],
+      "rationale": "שם הקורס מעיד על הדמייה ועיבוד אופטי אך תוכן הסילבוס דליל (בוילרפלייט בלבד).",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4603",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4603",
+      "capability": "signal_processing",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [],
+      "rationale": "שם הקורס מזכיר עיבוד אופטי של נתונים אך אין תוכן סילבוס לאימות.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4605",
+    "capability": "optics_photonics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4605",
+      "capability": "optics_photonics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [],
+      "rationale": "שם הקורס מעיד על אינטראקציית אור-חומר אך תוכן הסילבוס דליל.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4605",
+    "capability": "quantum_engineering",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, ambiguous quantum relevance",
+    "claim": {
+      "courseId": "0512-4605",
+      "capability": "quantum_engineering",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.3,
+      "evidenceSpans": [],
+      "rationale": "אינטראקציית אור-חומר עשויה לכלול היבטים קוונטיים אך אין תוכן לאימות.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, ambiguous quantum relevance"
+    }
+  },
+  {
+    "courseId": "0512-4660",
+    "capability": "optics_photonics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4660",
+      "capability": "optics_photonics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [],
+      "rationale": "שם הקורס מעיד על אופטיקה קלאסית אך תוכן הסילבוס דליל.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4690",
+    "capability": "optics_photonics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: only lab title and assessment details",
+    "claim": {
+      "courseId": "0512-4690",
+      "capability": "optics_photonics",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.65,
+      "evidenceSpans": [
+        {
+          "excerpt": "מעבדה מתקדמת באלקטרואופטיקה - 05124690 שעות: 4 ש\"ס",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "כותרת המעבדה מציינת אלקטרואופטיקה במפורש, אך התוכן דליל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: only lab title and assessment details"
+    }
+  },
+  {
+    "courseId": "0512-4704",
+    "capability": "optics_photonics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4704",
+      "capability": "optics_photonics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [],
+      "rationale": "שם הקורס מעיד על התקנים אופטו-אלקטרוניים אך תוכן הסילבוס דליל.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4704",
+    "capability": "circuits_electronics",
+    "reviewReason": "flagged needsHumanReview: sparse syllabus: boilerplate only, claim based on course name without verbatim evidence",
+    "claim": {
+      "courseId": "0512-4704",
+      "capability": "circuits_electronics",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [],
+      "rationale": "התקנים אופטו-אלקטרוניים מרמזים על התקני מוליכים למחצה אך אין תוכן לאימות.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "sparse syllabus: boilerplate only, claim based on course name without verbatim evidence"
+    }
+  },
+  {
+    "courseId": "0512-4790",
+    "capability": "energy_power",
+    "reviewReason": "flagged needsHumanReview: confidence 0.40 < 0.60",
+    "claim": {
+      "courseId": "0512-4790",
+      "capability": "energy_power",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.4,
+      "evidenceSpans": [
+        {
+          "excerpt": "טרנסיטורים מסוג BJT ו- MOSFET, גלאי אור ותאי שמש",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "תאי שמש הם אות חלש בלבד לאנרגיה/הספק במעבדת התקנים.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.40 < 0.60"
+    }
+  },
+  {
+    "courseId": "0512-4791",
+    "capability": "communications",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.60",
+    "claim": {
+      "courseId": "0512-4791",
+      "capability": "communications",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "מעגלים משולבים דיגיטליים, אנלוגים ורדיו מסוגים שונים, ברמת הלוגיקה",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "מעגלי רדיו הם אות חלש לתקשורת בהקשר מעבדת מעגלים משולבים.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.60"
+    }
+  },
+  {
+    "courseId": "0512-4862",
+    "capability": "signal_processing",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.60",
+    "claim": {
+      "courseId": "0512-4862",
+      "capability": "signal_processing",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "או לחישה (מכ\"ם, סונאר, מערכות דימות רפואי וסיסמולוגי)",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "חישה ודימות הם אות חלש לעיבוד אותות בקורס גלים.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.60"
+    }
+  },
+  {
+    "courseId": "0512-4890",
+    "capability": "electromagnetics",
+    "reviewReason": "flagged needsHumanReview: confidence 0.35 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0512-4890",
+      "capability": "electromagnetics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [
+        {
+          "excerpt": "שעות: 3 ש\"ס משקל: 1.5 \n אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Course name indicates a microwave lab, but syllabus content is boilerplate only with no topic detail.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.35 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0542-4621",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0542-4621",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.75,
+      "evidenceSpans": [
+        {
+          "excerpt": "דות ורקע. מטריצות טרנספורמציה הומוגנית. קינמטיקה ישירה והפוכה של רובוטים. ייצוג דנויט הרטנברג. תנועה דיפרנציאלית ומהירויות. אנליזה דינמית וכוחות. תכנו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Robot kinematics, dynamics and trajectory planning are general engineering topics outside the EE capability list.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0542-4621",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0542-4621",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "ת. אנליזה דינמית וכוחות. תכנון מסלולים. מבוא לבקרת מניפולטור",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Manipulator control gives only a weak indirect signal toward computer/embedded systems.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0555-2106",
+    "capability": "bioelectronics",
+    "reviewReason": "flagged needsHumanReview: confidence 0.50 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0555-2106",
+      "capability": "bioelectronics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.5,
+      "evidenceSpans": [
+        {
+          "excerpt": "היסודות האנטומיים והפיזיולוגים של גוף האדם, כגון מערכת העצבים, לב וכלי דם, נשימה, כליה ועיכול. מטרות: הכרת מבנה ותפקוד מערכות גוף אלה. הכרת האינטרקצי",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Human physiology foundations support bioelectronics study, but no electronics content is stated.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.50 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0555-3240",
+    "capability": "electromagnetics",
+    "reviewReason": "no excerpt verbatim in normalizedContent (20-200 chars)",
+    "claim": {
+      "courseId": "0555-3240",
+      "capability": "electromagnetics",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "ללמוד על אינטראקציית שדות אלקטרומגנטיים וגלים עם רקמות ותנועה אקראית של פוטונים בתווך לא מסודר. ידע \n בחינה סופית ייתכנו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Syllabus explicitly covers interaction of electromagnetic fields and waves with tissues.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0555-3240",
+    "capability": "optics_photonics",
+    "reviewReason": "no excerpt verbatim in normalizedContent (20-200 chars)",
+    "claim": {
+      "courseId": "0555-3240",
+      "capability": "optics_photonics",
+      "relationship": "secondary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.7,
+      "evidenceSpans": [
+        {
+          "excerpt": "לקטרומגנטיים וגלים עם רקמות ותנועה אקראית של פוטונים בתווך לא מסודר. ידע \n בחינה סופית יית",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Random motion of photons in a disordered medium strongly implies optics/photonics content.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0555-3240",
+    "capability": "bioelectronics",
+    "reviewReason": "no excerpt verbatim in normalizedContent (20-200 chars)",
+    "claim": {
+      "courseId": "0555-3240",
+      "capability": "bioelectronics",
+      "relationship": "secondary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.65,
+      "evidenceSpans": [
+        {
+          "excerpt": "למוד על אינטראקציית שדות אלקטרומגנטיים וגלים עם רקמות ותנועה אקראית של פוטונים בתווך לא מסודר. ידע \n בחינה סופ",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Wave interaction with biological tissues strongly implies a biomedical electronics context.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0555-4282",
+    "capability": "bioelectronics",
+    "reviewReason": "flagged needsHumanReview: confidence 0.35 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0555-4282",
+      "capability": "bioelectronics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [
+        {
+          "excerpt": "Please see attached PDF. \n Project Students may be required",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Course name indicates an advanced bioelectronics lab, but content only refers to an attached PDF.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.35 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0555-4570",
+    "capability": "bioelectronics",
+    "reviewReason": "flagged needsHumanReview: confidence 0.35 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0555-4570",
+      "capability": "bioelectronics",
+      "relationship": "primary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.35,
+      "evidenceSpans": [
+        {
+          "excerpt": "Please see attache PDF. \n Final Exam Students may be require",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Course name indicates engineering introduction to MRI, but content only refers to an attached PDF.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.35 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0581-1111",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0581-1111",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקניית כלים בסיסיים במדע והנדסת החומרים למהנדס המכאני לצורך שיפור הביצועים ותכנון מכאני. הקורס יכלול את הפרקים הבאים: מבנה החומר, מנגנוני חיזוק, תכונו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Introductory materials science and engineering fundamentals for mechanical design are general engineering content.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0581-3121",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0581-3121",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.7,
+      "evidenceSpans": [
+        {
+          "excerpt": "sh. The main theme of this Course is how the behavior of a material emerges from the interactions between its atoms. \n Final Exam Students m",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Material behavior emerging from atomic interactions is general physics/materials fundamentals.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0581-3122",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0581-3122",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.6,
+      "inferenceLevel": "derived",
+      "confidence": 0.8,
+      "evidenceSpans": [
+        {
+          "excerpt": "the fundamental concepts and practical applications of computational methods in materials science. You'll explore how powerful simulation tools and theoretical models can",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Computational methods in materials science are general engineering/science fundamentals.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0608-1010",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0608-1010",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "המונח 'קוויר' (queer), בעברו, שימש כמילת גנאי לציון שונות מינית ו/או מגדרית. כיום ומזה מספר עשורים, 'קוויר' הוא תווית מחייבת (affirmative) של שונות מי",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0608-1110",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0608-1110",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקריאה הפמיניסטית לשינוי רדיקלי במעמדן ובתפיסתן של נשים בחברה הביאה עמה את הצורך לחשוב מחדש על עקרונות ומושגי-יסוד שנתקבעו בתפיסת העולם המערבית. הקורס",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0608-1152",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0608-1152",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בשנת 1991 יוצאות תלמה ולואיז למסע משותף שבמהלכו הן נעות בין היותן קורבנות לאלימות ל'עברייניות' הבורחות מפני המשטרה. כל מה שיש להן זה החברות ביניהן ושו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0608-1177",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0608-1177",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בעולם קפיטליסטי, משאבים כלכליים משפיעים מאוד על קביעת סדרי עדיפויות מדינתיים וחברתיים, המוצגים לעיתים קרובות כרציונלים, טבעיים ונייטרלים. חוקרות וחוקר",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1002",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1002",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מטרתו של הקורס לסקור גישות פילוסופיות מרכזיות למדע, בעיקר בזמן ולאחר המהפכה המדעית של המאה ה17 ולאחר המהפכה במדעים הפיזיקליים במאה ה20. הקורס יכלול בי",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1003",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1003",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "\"מהי תרבות? בין מערב למזרח\" הוא שיעור מבוא המציג את מושג התרבות מתוך ניסיון להבנה מחודשת של יחסי מערב ומזרח, ומתוך התמודדות עם מושגים נוספים: תרבות וצ",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1004",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1004",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס יעסוק בשימושים שונים של טכנולוגיות תקשוב (תקשורת מחשבים) בתהליכי הוראה. הטכנולוגיה יכולה לספק הזדמנויות רבות להעצמת תהליכי הוראה מסוגים שונים -",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Teaching and technology in the knowledge era is a general education topic.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1004",
+    "capability": "computer_systems",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.60; sparse or ambiguous evidence",
+    "claim": {
+      "courseId": "0609-1004",
+      "capability": "computer_systems",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "יעסוק בשימושים שונים של טכנולוגיות תקשוב (תקשורת מחשבים) בתהליכי הוראה. הטכנולוגיה יכולה לספק הזדמנויות רבות להעצמת תהליכי הוראה",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "Use of ICT in teaching gives only a weak indirect signal toward computer systems.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.60; sparse or ambiguous evidence"
+    }
+  },
+  {
+    "courseId": "0609-1005",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1005",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מבוא כללי לתולדות המזרח התיכון הקדום מראשית תרבויות הכתב באלף השלישי לפני הספירה ועד הכיבוש ההלניסטי בסוף האלף הראשון לספירה. מבט על יינתן על ההתפתחוי",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1006",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1006",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "המגילות שנמצאו במערות קומראן, במצוק הצופה על צפון ים המלח, מייצגות אוסף עצום של ספרים מימי הבית השני. חלק מהמגילות מתארות חיים של עדה מתבודדת, על תקנו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1007",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1007",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "החקירה היא אחת מצורות הסיפור הפופולריות ביותר, מאז הועלה \"אדיפוס המלך\" על במת התיאטרון ביוון העתיקה ועד לסיפורים הבלשיים של ימינו. בקורס זה נתעמק בכמה",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1008",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1008",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס מהווה מבוא למדיטציית מיינדפולנס ויעסוק בבסיס הפילוסופי וההיסטורי של התרגול כפי שהתפתח בבודהיזם ההודי, לצד התפתחויות עכשוויות במדע המערבי, הכוללו",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0609-1009",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0609-1009",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "תיאור הקורס: מערכות הבריאות והישגי הרפואה במאה ה-21 הם תולדה של רצף היסטורי ארוך, המורכב מתגליות פורצות דרך לצד כישלונות מהדהדים. כדי להבין את יסודות",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "General education humanities/social-science course with no EE capability content stated.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0627-1010",
+    "capability": "ml_ai",
+    "reviewReason": "flagged needsHumanReview: confidence 0.45 < 0.6; single incidental AI mention in a linguistics course, ambiguous as ml_ai capability",
+    "claim": {
+      "courseId": "0627-1010",
+      "capability": "ml_ai",
+      "relationship": "secondary",
+      "strength": 0.3,
+      "inferenceLevel": "estimated",
+      "confidence": 0.45,
+      "evidenceSpans": [
+        {
+          "excerpt": "ה, קוגניציה כללית, ומוח? והאם בינה מלאכותית באמת יודעת שפה כמו בני אדם? בקורס זה נציג את",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "הקורס מזכיר בינה מלאכותית רק כשאלה על ידיעת שפה בהקשר בלשני, לא כנושא ליבה של למידת מכונה.",
+      "unsupportedOrAmbiguous": true,
+      "needsHumanReview": true,
+      "reviewReason": "confidence 0.45 < 0.6; single incidental AI mention in a linguistics course, ambiguous as ml_ai capability"
+    }
+  },
+  {
+    "courseId": "0631-3496",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0631-3496",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מבוא להכרת בניין הספרות הקלאסית בשפה הערבית: ממסדיה ? דוגמת שירת ערב העתיקה ותמורות האסלאם, וכן השפעות הגות יוון, תרבות פרס והודו, וכו' ? ועד לעילית ה",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0662-1011",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0662-1011",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס מציג את דפוסי המחשבה האנושיים כפי שהתפתחו לאורך ההיסטוריה של הרעיונות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0662-2620",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0662-2620",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בקורס נעלה סוגיות שונות בניהול אתוס ובתיקון דימוי הנבנה בשיח של אישים בתקשורת.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0669-6175",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0669-6175",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "לימודי אדם-חיה (Human-Animal Studies) עוסקים במרחבים שבעלי חיים תופסים בעולמות החברתיים והתרבותיים האנושיים, ובאינטראקציות שיש לבני אדם עימם.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0671-1031",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0671-1031",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "הקורס מציע מבוא מקיף להיסטוריה, לתרבות ולארכיאולוגיה של אנטוליה באלף השני לפנה\"ס.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0671-1045",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0671-1045",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "קורס זה יעניק לך רקע כללי להיסטוריה ולתרבות של מצרים העתיקה בין 4000 לפנה??ס עד בערך 1000 לפנה??ס.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0671-1091",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0671-1091",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "קורס מבוא לשפה החזותית בדרום-מערב אסיה מראשית העיור באלף הרביעי לפני הספירה ועד אמצע האלף הראשון לפני הספירה.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0671-1238",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0671-1238",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בקורס הזה תלמדו מימוניות בסיסיות לניתוח טקסטים עתיקים ואומנות עתיקה בתור מקורות להבנת היסטוריה עתיקה ותרבות בימי קדם.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0671-2649",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0671-2649",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "כיצד נראה הצבא הרומי במזרח, ומה אנו יכולים ללמוד עליו מן הממצאים הארכאולוגיים ומן המקורות ההיסטוריים? בקורס נבחן את הצבא הרומי בארץ ישראל דרך מגוון עד",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0672-1102",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0672-1102",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "האיליאדה באה לעולם בלא מחבר והתקבלה בחברה שלא היה בה קהל קוראים, חברה שלא היו לה מושגים של שירה או של פרוזה, גם לא של בדיון (פיקשן) או ביקורת הספרות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0672-1109",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0672-1109",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "המיתולוגיה היוונית רוויה סיפורים על אלים, גיבורים ודמויות ססגוניות, אשר עיצבו את דמיונם של בני יוון העתיקה והותירו חותם עמוק על התרבות המערבית כולה.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0672-1202",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0672-1202",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מטרת הקורס היא להציג בפני התלמידים את עולמה העשיר והמגוון של הספרות הרומית הקלאסית, וכן את הרקע התרבותי, ההיסטורי והספרותי שממנו צמחה.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0677-1514",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0677-1514",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "קורס זה הוא החלק הראשון מתוך השיעור על משפט אייכמן שיתנהל במהלך שני הסמסטרים.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0687-1113",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0687-1113",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מדוע יפן מכונה \"ארץ השמש העולה\"? מהי משמעות המילה \"סמוראי\"? מה עומד מאחורי הרומן הראשון בעולם \"מעשה גנג'י\" ומתי תאטרון הקבוקי הגיח לעולם? באלפיים השני",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0687-1115",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0687-1115",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "שיעור המבוא (סמסטר א' וב') עוסק בהתפתחותה של הציוויליזציה בתת היבשת ההודית, החל ממקורותיה הקדומים ועד לזמננו.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0723-2022",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0723-2022",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "מטרת הקורס היא להקנות היכרות עם מושגי יסוד, תיאוריות ושיטות מחקר העוסקים בגיל ההתבגרות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0723-2047",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0723-2047",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "כולנו רוצים לחנך למצוינות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "0723-2052",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "0723-2052",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בעידן הניאו-ליברלי, מערכות חינוך ציבוריות נמצאות תחת לחץ מתמיד להשתנות, להתייעל, ללמוד, ולהיפתח להשפעה מגורמים חיצוניים, כמו ארגונים לא ממשלתיים וחברות פרטיות.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "1880-0710",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "1880-0710",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "בני אדם לומדים לאורך כל חייהם.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  },
+  {
+    "courseId": "1880-0901",
+    "capability": "general",
+    "reviewReason": "capability 'general' outside program scope",
+    "claim": {
+      "courseId": "1880-0901",
+      "capability": "general",
+      "relationship": "primary",
+      "strength": 0.9,
+      "inferenceLevel": "explicit",
+      "confidence": 0.9,
+      "evidenceSpans": [
+        {
+          "excerpt": "משבר האקלים איננו רק נושא מחקר אלא בעיקר בעיה בוערת שמשפיעה על כל היבט של חיינו.",
+          "section": "summary",
+          "startOffset": -1,
+          "endOffset": -1
+        }
+      ],
+      "rationale": "קורס השכלה כללית במדעי הרוח, החברה או החינוך, ללא תוכן ייעודי בהנדסת חשמל.",
+      "unsupportedOrAmbiguous": false,
+      "needsHumanReview": false,
+      "reviewReason": null
+    }
+  }
+]
