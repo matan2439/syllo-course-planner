@@ -26,9 +26,8 @@ export default function RootLayout({
         <link
           id="syllo-favicon"
           rel="icon"
-          type="image/png"
-          sizes="920x568"
-          href="/brand/syllo-mark-light.png"
+          type="image/svg+xml"
+          href="/brand/logo-light.svg"
         />
         {/* Seed the theme from the stored tau_theme before paint, so an explicit
             choice survives reload without a flash of the wrong theme.
@@ -36,7 +35,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('tau_contrast')==='high')document.documentElement.dataset.contrast='high';var t=localStorage.getItem('tau_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var i=document.getElementById('syllo-favicon');if(i)i.href=d?'/brand/syllo-mark-dark.png':'/brand/syllo-mark-light.png'}catch(e){}",
+              "try{if(localStorage.getItem('tau_contrast')==='high')document.documentElement.dataset.contrast='high';var t=localStorage.getItem('tau_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var i=document.getElementById('syllo-favicon');if(i)i.href=d?'/brand/logo-dark.svg':'/brand/logo-light.svg'}catch(e){}",
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: "try{var l=localStorage.getItem('tau_locale');if(l==='he'||l==='en'){document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr'}}catch(e){}" }} />

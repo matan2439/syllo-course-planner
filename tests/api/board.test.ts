@@ -72,6 +72,7 @@ function makeRes() {
   const res = {} as any;
   res.status = jest.fn().mockReturnValue(res);
   res.json   = jest.fn().mockReturnValue(res);
+  res.setHeader = jest.fn().mockReturnValue(res);
   return res as import('@vercel/node').VercelResponse;
 }
 
@@ -172,6 +173,9 @@ describe('GET /api/board/[programId] handler', () => {
     const res = makeRes();
     await handler(makeReq('mechanical_engineering_2027'), res);
     expect((res.status as jest.Mock).mock.calls[0][0]).toBe(200);
+    // Published boards are identical for everyone: CDN-cacheable, so a phone
+    // load does not open a fresh DB connection every time.
+    expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', expect.stringContaining('s-maxage=300'));
     const body = (res.json as jest.Mock).mock.calls[0][0];
     expect(body).toHaveProperty('semesters');
     expect(body.metadata).toHaveProperty('board_data_version'); // real snapshot, adapter-parseable

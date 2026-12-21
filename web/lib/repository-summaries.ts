@@ -51,7 +51,21 @@ async function readPrerequisiteDetails(): Promise<Record<string, RepositoryPrere
   } catch { return {} } // absent catalog: every course stays 'unknown', never "אין דרישות קדם"
 }
 
+// The adapted catalog is a pure function of the (cached, immutable) board and
+// the committed grade snapshots, so compute it once per board object instead
+// of re-summarizing every course's grades on each planner request.
+const adaptedCache = new WeakMap<RawBoard, Promise<RepositoryVM>>()
+
 export async function adaptRepositoryWithSummaries(rawBoard: RawBoard): Promise<RepositoryVM> {
+  let cached = adaptedCache.get(rawBoard)
+  if (!cached) {
+    cached = adaptRepositoryWithSummariesUncached(rawBoard)
+    adaptedCache.set(rawBoard, cached)
+  }
+  return cached
+}
+
+async function adaptRepositoryWithSummariesUncached(rawBoard: RawBoard): Promise<RepositoryVM> {
   // שער רוח placeholders are virtual catalog entries injected at board-load
   // time; the API paths already inject them, and the UI repository must too,
   // otherwise students cannot reserve a שער רוח slot by hand.

@@ -2,10 +2,10 @@ export type BrandLogoVariant = 'mark' | 'wordmark'
 
 const assets = {
   mark: {
-    light: '/brand/syllo-mark-light.png',
-    dark: '/brand/syllo-mark-dark.png',
-    width: 920,
-    height: 568,
+    light: '/brand/logo-light.svg',
+    dark: '/brand/logo-dark.svg',
+    width: 64,
+    height: 32,
   },
   wordmark: {
     light: '/brand/syllo-wordmark-light.png',
@@ -15,7 +15,9 @@ const assets = {
   },
 } as const
 
-/** Theme-aware Syllo mark or wordmark, cropped directly from the supplied artwork. */
+/** Theme-aware Syllo mark or wordmark. Assets ship at display size (~3x for retina) as WebP:
+ *  the 920px PNG originals cost ~736KB on every page for a 26px header mark;
+ *  the mark is now the 680-byte SVG already in public/brand. */
 export default function BrandLogo({
   size = 28,
   variant = 'mark',
