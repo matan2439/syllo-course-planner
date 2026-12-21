@@ -574,7 +574,7 @@ export default function UnifiedPlannerWorkspace({
         role="dialog"
         aria-label={t('הפרופיל שלי', 'My profile')}
         hidden={!profileAnchor}
-        style={profileAnchor ? { top: profileAnchor.top, insetInlineEnd: profileAnchor.end } : undefined}
+        style={profileAnchor ? { top: profileAnchor.top, insetInlineEnd: profileAnchor.end, maxHeight: `calc(100dvh - ${profileAnchor.top}px - var(--planner-bottom-bar-offset, 0px) - 0.5rem)` } : undefined}
         className="planner-profile-popover"
       >
         <h2 className="mb-3 text-base font-bold">{t('הפרופיל שלי', 'My profile')}</h2>

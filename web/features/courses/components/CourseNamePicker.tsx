@@ -6,7 +6,8 @@
  * are kept as chips. Resolves names to canonical ids for the planner. Reuses the
  * shared fuzzy matcher (course-name-match.ts) so every search bar ranks alike.
  */
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { useDismissOnOutside } from '../../shell/use-dismiss-on-outside'
 import { rankCourseMatches } from '../../../../shared/search/course-name-match'
 import { useLocale } from '../../locale/LocaleProvider'
 
@@ -32,6 +33,12 @@ export default function CourseNamePicker({
 }) {
   const { t, dir } = useLocale()
   const [q, setQ] = useState('')
+  const [dismissed, setDismissed] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const dismiss = useCallback(() => setDismissed(true), [])
+  // The suggestion list floats over the next control (e.g. Save); a tap
+  // elsewhere or Escape must close it instead of being blocked by it.
+  useDismissOnOutside(!dismissed && q.trim().length > 0, rootRef, dismiss)
 
   const matches = useMemo(() => {
     if (!q.trim()) return []
@@ -46,20 +53,20 @@ export default function CourseNamePicker({
   return (
     <div className="flex flex-col gap-1 text-xs text-[var(--text-muted)]" dir={dir}>
       {label}
-      <div className="relative">
+      <div ref={rootRef} className="relative">
         <input
           name={inputName}
           aria-label={label}
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => { setQ(e.target.value); setDismissed(false) }}
           placeholder={placeholder ?? t('הקלידו שם קורס…', 'Type a course name…')}
           className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-sm text-[var(--text)]"
         />
-        {matches.length > 0 && (
+        {!dismissed && matches.length > 0 && (
           <ul
             role="listbox"
             aria-label={t(`${label} — הצעות`, `${label} — suggestions`)}
-            className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-lg"
+            className="absolute inset-x-0 top-full z-30 mt-1 max-h-[min(14rem,40dvh)] w-full overflow-y-auto overscroll-contain rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-lg"
           >
             {matches.map((m) => (
               <li key={m.item.id} role="option" aria-selected="false">

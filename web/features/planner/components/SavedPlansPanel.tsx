@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SavedPlan } from '../../../../shared/planner/student-workspace';
 import { compareSavedPlans } from '../lib/saved-plans';
 import { useLocale } from '../../locale/LocaleProvider';
@@ -20,6 +20,22 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
   const [deleting, setDeleting] = useState(false);
   const [open, setOpen] = useState<'notes' | 'compare' | null>(null);
   useEffect(() => { setName(active?.name ?? ''); setDeleting(false); }, [active?.id, active?.name]);
+  // The actions menu floats over the board; a tap elsewhere must close it
+  // instead of landing on a menu that covers the semester columns.
+  const actionsRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      const el = actionsRef.current;
+      if (el?.open && !el.contains(event.target as Node)) el.open = false;
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && actionsRef.current?.open) actionsRef.current.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', onKey); };
+  }, []);
+  const closeActions = () => { if (actionsRef.current) actionsRef.current.open = false; };
   const rename = () => {
     if (active && name.trim() && name.trim() !== active.name) onChange({ ...active, name: name.trim() });
     else setName(active?.name ?? '');
@@ -42,14 +58,14 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
         <input aria-label={t('שם התוכנית הפעילה', 'Active plan name')} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} onBlur={rename}
           disabled={busy || !ready} className="w-full min-w-28 rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium hover:border-[var(--border)] focus:border-[var(--purple)] focus:outline-none disabled:opacity-50" />
       </form>}
-      {active && <details className="relative">
-        <summary aria-label={t('פעולות לתוכנית', 'Plan actions')} className="cursor-pointer list-none rounded-md border border-[var(--border)] px-2.5 py-1 text-sm text-[var(--text-muted)] hover:border-[var(--purple)] [&::-webkit-details-marker]:hidden">⋯</summary>
-        <div role="group" aria-label={t('פעולות לתוכנית', 'Plan actions')} className="absolute end-0 top-full z-30 mt-1 flex w-56 flex-col items-stretch gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-panel)] p-2 text-xs text-[var(--text-muted)] shadow-[var(--shadow-premium)]">
+      {active && <details ref={actionsRef} className="relative">
+        <summary aria-label={t('פעולות לתוכנית', 'Plan actions')} className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[var(--border)] px-2.5 py-1 text-sm text-[var(--text-muted)] hover:border-[var(--purple)] [&::-webkit-details-marker]:hidden">⋯</summary>
+        <div role="group" aria-label={t('פעולות לתוכנית', 'Plan actions')} className="absolute end-0 top-full z-40 mt-1 flex max-h-[calc(100dvh-10rem)] w-56 max-w-[calc(100vw-2rem)] flex-col overflow-y-auto overscroll-contain items-stretch gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-panel)] p-2 text-xs text-[var(--text-muted)] shadow-[var(--shadow-premium)]">
         <span title={t('עומס שיא ידוע', 'Known peak load')}>{new Set(active.semesters.flatMap((semester) => semester.courseIds)).size} {t('קורסים', 'courses')} · {peakLoad} {t('ש״ש שיא', 'peak h/week')}</span>
-        <button type="button" className={button} aria-pressed={open === 'notes'} onClick={() => setOpen(open === 'notes' ? null : 'notes')}>{t('הערות', 'Notes')}</button>
-        <button type="button" className={button} disabled={busy || !ready || plans.length >= 30} onClick={() => onDuplicate(active)}>{t('שכפל', 'Duplicate')}</button>
-        {plans.length > 1 && <button type="button" className={button} aria-pressed={open === 'compare'} onClick={() => setOpen(open === 'compare' ? null : 'compare')}>{t('השווה', 'Compare')}</button>}
-        <button type="button" className={button} aria-label={t('מחק תוכנית', 'Delete plan')} disabled={busy || !ready || plans.length <= 1} onClick={() => setDeleting(true)}>{t('מחק', 'Delete')}</button>
+        <button type="button" className={button} aria-pressed={open === 'notes'} onClick={() => { closeActions(); setOpen(open === 'notes' ? null : 'notes'); }}>{t('הערות', 'Notes')}</button>
+        <button type="button" className={button} disabled={busy || !ready || plans.length >= 30} onClick={() => { closeActions(); onDuplicate(active); }}>{t('שכפל', 'Duplicate')}</button>
+        {plans.length > 1 && <button type="button" className={button} aria-pressed={open === 'compare'} onClick={() => { closeActions(); setOpen(open === 'compare' ? null : 'compare'); }}>{t('השווה', 'Compare')}</button>}
+        <button type="button" className={button} aria-label={t('מחק תוכנית', 'Delete plan')} disabled={busy || !ready || plans.length <= 1} onClick={() => { closeActions(); setDeleting(true); }}>{t('מחק', 'Delete')}</button>
         </div>
       </details>}
     </div>
