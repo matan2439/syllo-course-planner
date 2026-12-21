@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { RequirementsVM } from '../../../lib/requirements'
 import { categoryAccentColor } from '../../courses/components/course-category'
 import { useLocale } from '../../locale/LocaleProvider'
+import { useDismissOnOutside } from '../../shell/use-dismiss-on-outside'
 import type { QuotaOverflowBreakdown } from '../lib/quota-overflow'
 
 /** Hours and course count toward one requirement category, including completed courses. */
@@ -24,6 +25,9 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
 }) {
   const { t } = useLocale()
   const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+  useDismissOnOutside(open, rootRef, close)
   if (!requirements) return null
   // The core header must agree with the subcategory rows below it: those add
   // named completed courses the server snapshot does not know, so sum the
@@ -39,10 +43,14 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
   const remaining = Math.max(0, Math.round((requirements.remainingHours - completedHours) * 10) / 10)
   const satisfied = remaining <= 0 && !quotaOverflow
   return (
-    <div className="relative">
+    <div ref={rootRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          const rect = rootRef.current?.getBoundingClientRect()
+          if (rect) document.documentElement.style.setProperty('--header-popover-top', `${rect.bottom + 8}px`)
+          setOpen((v) => !v)
+        }}
         aria-expanded={open}
         aria-label={quotaOverflow
           ? t(`התקדמות בתוכנית — ${earned} מתוך ${requirements.totalRequiredHours} ש״ש, חריגה של ${quotaOverflow.overflowHours} ש״ש מעל מכסת התואר`, `Plan progress — ${earned} of ${requirements.totalRequiredHours} weekly hours, ${quotaOverflow.overflowHours} over the degree quota`)
@@ -59,7 +67,7 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
         )}
       </button>
       {open && (
-        <div className="absolute end-0 z-20 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-premium)] backdrop-blur-sm">
+        <div className="header-popover absolute end-0 z-50 mt-2 max-h-[calc(100dvh-8rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-premium)] backdrop-blur-sm">
           <div className="flex items-baseline justify-between gap-2 text-xs">
             {quotaOverflow ? (
               <span className="font-semibold text-rose-500">{t(`חריגה של ${quotaOverflow.overflowHours} ש״ש מעל מכסת התואר`, `${quotaOverflow.overflowHours} weekly hours over the degree quota`)}</span>

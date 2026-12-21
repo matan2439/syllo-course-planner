@@ -135,6 +135,14 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
     }
   }
 
+  // Escape closes the dialog like the backdrop tap does.
+  useEffect(() => {
+    if (phase.kind === 'idle') return
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setPhase({ kind: 'idle' }) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [phase.kind])
+
   if (phase.kind === 'idle') {
     return trigger ? <button type="button" className={LINK} onClick={() => void open()}>קניית קרדיטים</button> : null
   }
@@ -144,10 +152,10 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
     <div role="dialog" aria-modal="true" aria-label="קניית קרדיטים" data-testid="buy-credits"
-      className="max-h-[90vh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-5 text-sm shadow-[var(--shadow-premium)]">
+      className="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-5 text-sm shadow-[var(--shadow-premium)]">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-base font-bold text-[var(--text)]">קניית קרדיטים</h2>
-        <button type="button" aria-label="סגירה" onClick={close} className="rounded-full px-2 text-lg leading-none text-[var(--text-muted)] hover:text-[var(--text)]">×</button>
+        <button type="button" aria-label="סגירה" onClick={close} className="flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-lg leading-none text-[var(--text-muted)] hover:text-[var(--text)]">×</button>
       </div>
       <p className="text-xs text-[var(--text-muted)]">כל תשובה של העוזר החכם עולה קרדיט אחד.</p>
       {phase.kind === 'loading' && <p className="text-xs text-[var(--text-muted)]">טוען חבילות…</p>}

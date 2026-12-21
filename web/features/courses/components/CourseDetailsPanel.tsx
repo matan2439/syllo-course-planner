@@ -98,7 +98,7 @@ export default function CourseDetailsPanel({
             nextFocus.focus()
           }
         }}
-        className="course-detail-panel relative flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] backdrop-blur-sm shadow-[var(--shadow-premium)]"
+        className="course-detail-panel relative flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] backdrop-blur-sm shadow-[var(--shadow-premium)]"
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
           <div className="min-w-0">
@@ -115,7 +115,7 @@ export default function CourseDetailsPanel({
             type="button"
             onClick={onClose}
             aria-label="סגור"
-            className="shrink-0 rounded-full px-2 py-1 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 py-1 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
           >
             ✕
           </button>

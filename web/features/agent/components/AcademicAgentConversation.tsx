@@ -356,7 +356,7 @@ export default function AcademicAgentConversation({
   return (
     <AiPaywall access={aiAccess}>
     <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full flex-col">
-      <Card className="flex min-h-[32rem] flex-1 flex-col overflow-hidden p-0">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0 lg:min-h-[32rem]">
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-[var(--purple-strong)] text-sm text-white">✦</span>
@@ -396,7 +396,7 @@ export default function AcademicAgentConversation({
         role="log"
         aria-label="תמליל שיחה עם עוזר התכנון"
         aria-live="polite"
-        className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-4"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4"
       >
         {resumed && transcript.length > 0 && (
           <details data-testid="academic-agent-resumed" className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">

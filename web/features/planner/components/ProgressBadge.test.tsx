@@ -101,3 +101,16 @@ test('when flexible hours cannot cover the overflow, the explanation says so', (
   fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
   expect(screen.getByText(/גם הסרת כל הקורסים הגמישים \(4 ש״ש\) לא תספיק/)).toBeInTheDocument()
 })
+
+test('the expanded panel closes on an outside tap and on Escape, so it cannot block the board', () => {
+  render(<><ProgressBadge requirements={VM} /><button type="button">מתחת לפאנל</button></>)
+  const badge = screen.getByRole('button', { name: /התקדמות בתוכנית/ })
+  fireEvent.click(badge)
+  expect(screen.getByText('זורמים')).toBeInTheDocument()
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'מתחת לפאנל' }))
+  expect(screen.queryByText('זורמים')).not.toBeInTheDocument()
+  fireEvent.click(badge)
+  expect(screen.getByText('זורמים')).toBeInTheDocument()
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(screen.queryByText('זורמים')).not.toBeInTheDocument()
+})

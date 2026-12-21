@@ -88,7 +88,7 @@ export default function SiteTour({ steps, autoStart = false }: { steps: readonly
     ? { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }
     : fitsBelow ? { top: rect.bottom + pad + 10, insetInlineStart: 16 }
     : fitsAbove ? { bottom: window.innerHeight - rect.top + pad + 10, insetInlineStart: 16 }
-    : { bottom: 16, insetInlineStart: 16 }
+    : { bottom: 'calc(1rem + var(--planner-bottom-bar-offset, 0px))', insetInlineStart: 16 }
 
   return (
     <div className="site-tour" dir={dir}>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useAuth } from './AuthProvider'
 import BuyCredits from '../billing/BuyCredits'
 import { OPEN_ACCOUNT_EVENT, openBuyCredits } from '../billing/ai_access'
@@ -10,6 +10,7 @@ import LanguageSwitcher from '../locale/LanguageSwitcher'
 import { startTour } from '../tour/SiteTour'
 import { Avatar } from './ProfileIdentityCard'
 import { useProfileIdentity } from './profile-identity'
+import { useDismissOnOutside } from '../shell/use-dismiss-on-outside'
 
 const CHIP =
   'rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]'
@@ -190,6 +191,11 @@ export default function AccountButton() {
   const auth = useAuth()
   const { t, dir } = useLocale()
   const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+  // A tap anywhere else (or Escape) closes the popover instead of being
+  // swallowed by a panel floating over the page's buttons.
+  useDismissOnOutside(open, rootRef, close)
   const user = auth.user
   const { identity } = useProfileIdentity()
   // AI panels ask the account menu to open (sign in to use paid AI).
@@ -201,11 +207,13 @@ export default function AccountButton() {
   const accountAvailable = auth.enabled && !auth.loading
   const toggle = () => {
     if (open) { setOpen(false); return }
+    const rect = rootRef.current?.getBoundingClientRect()
+    if (rect) document.documentElement.style.setProperty('--header-popover-top', `${rect.bottom + 8}px`)
     if (auth.user) auth.refreshCreditBalance()
     if (!requestProfilePanel()) setOpen(true)
   }
   return (
-    <div className="relative" data-tour="profile-button">
+    <div ref={rootRef} className="relative" data-tour="profile-button">
       {user ? (
         <button
           type="button"
@@ -227,7 +235,7 @@ export default function AccountButton() {
           role="dialog"
           aria-label={user ? t('החשבון שלי', 'My account') : accountAvailable ? t('התחברות לחשבון', 'Sign in to your account') : t('הפרופיל שלי', 'My profile')}
           dir={dir}
-          className="absolute end-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-4 text-sm shadow-[var(--shadow-premium)]"
+          className="header-popover absolute end-0 top-full z-50 mt-2 max-h-[calc(100dvh-8rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-4 text-sm shadow-[var(--shadow-premium)]"
         >
           <AccountPanel onDone={() => setOpen(false)} />
         </div>
