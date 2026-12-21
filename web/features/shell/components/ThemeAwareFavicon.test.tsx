@@ -1,13 +1,18 @@
 import { render, waitFor } from '@testing-library/react'
 import ThemeAwareFavicon from './ThemeAwareFavicon'
 
+const LIGHT =
+  '/_next/image?url=%2Fbrand%2Fsyllo-mark-light.png&w=128&q=90'
+const DARK =
+  '/_next/image?url=%2Fbrand%2Fsyllo-mark-dark.png&w=128&q=90'
+
 function faviconHref() {
   return document.getElementById('syllo-favicon')?.getAttribute('href')
 }
 
 beforeEach(() => {
   document.documentElement.dataset.theme = 'dark'
-  document.head.innerHTML = '<link id="syllo-favicon" rel="icon" type="image/svg+xml" href="/brand/logo-light.svg">'
+  document.head.innerHTML = `<link id="syllo-favicon" rel="icon" type="image/png" href="${LIGHT}">`
 })
 
 afterEach(() => {
@@ -18,8 +23,8 @@ afterEach(() => {
 test('keeps the browser icon aligned with explicit theme changes', async () => {
   render(<ThemeAwareFavicon />)
 
-  await waitFor(() => expect(faviconHref()).toBe('/brand/logo-dark.svg'))
+  await waitFor(() => expect(faviconHref()).toBe(DARK))
 
   document.documentElement.dataset.theme = 'light'
-  await waitFor(() => expect(faviconHref()).toBe('/brand/logo-light.svg'))
+  await waitFor(() => expect(faviconHref()).toBe(LIGHT))
 })

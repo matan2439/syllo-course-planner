@@ -11,9 +11,13 @@ function resolvedTheme(): Theme {
 }
 
 function faviconFor(theme: Theme) {
-  return theme === 'dark'
-    ? '/brand/logo-dark.svg'
-    : '/brand/logo-light.svg'
+  // Original Syllo mark artwork (never a substitute logo), downscaled by the
+  // Next image optimizer so the tab icon is not a 358KB download.
+  const mark =
+    theme === 'dark'
+      ? '/brand/syllo-mark-dark.png'
+      : '/brand/syllo-mark-light.png'
+  return `/_next/image?url=${encodeURIComponent(mark)}&w=128&q=90`
 }
 
 /** Keeps the browser tab icon in step with both automatic and manual themes. */
