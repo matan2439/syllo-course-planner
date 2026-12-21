@@ -51,11 +51,21 @@ export type RepositoryPrerequisite = { id: string; name: string | null }
  * none; 'unknown' — no verified answer, which must never render as "אין דרישות קדם".
  */
 export type PrerequisiteStatusVM = 'verified' | 'verified_none' | 'unknown'
+/**
+ * The verified prerequisite expression with its AND/OR structure intact, so
+ * eligibility checks never flatten "א או ב" into "א וגם ב".
+ */
+export type PrerequisiteExpressionVM =
+  | { course: RepositoryPrerequisite }
+  | { all: PrerequisiteExpressionVM[] }
+  | { any: PrerequisiteExpressionVM[] }
 export type RepositoryPrerequisiteDetails = {
   status: PrerequisiteStatusVM
   prerequisites: RepositoryPrerequisite[]
   /** Faithful Hebrew rendering of the AND/OR expression, e.g. "א וגם (ב או ג)". */
   label: string | null
+  /** The same expression as a tree; null unless status is 'verified'. */
+  expression: PrerequisiteExpressionVM | null
 }
 
 export type RepoCourseVM = {
@@ -66,6 +76,7 @@ export type RepoCourseVM = {
   prerequisites?: RepositoryPrerequisite[]
   prerequisiteStatus?: PrerequisiteStatusVM
   prerequisitesLabel?: string | null
+  prerequisiteExpression?: PrerequisiteExpressionVM | null
   offered: string[]
   difficulty: string | null
   syllabusUrl: string | null
@@ -146,6 +157,14 @@ function flattenExpression(expr: PrerequisiteExpression | null | undefined, name
   for (const child of 'all' in expr ? expr.all : expr.any) flattenExpression(child, names, out, seen)
 }
 
+function expressionVM(expr: PrerequisiteExpression, names: Record<string, string>): PrerequisiteExpressionVM {
+  if ('course' in expr) return { course: { id: expr.course, name: names[expr.course] ?? null } }
+  const op = 'all' in expr ? 'all' : 'any'
+  const children = (op === 'all' ? (expr as { all: PrerequisiteExpression[] }).all : (expr as { any: PrerequisiteExpression[] }).any)
+    .map((child) => expressionVM(child, names))
+  return op === 'all' ? { all: children } : { any: children }
+}
+
 function expressionLabel(expr: PrerequisiteExpression, names: Record<string, string>, parentOp?: 'all' | 'any'): string {
   if ('course' in expr) return names[expr.course] ?? expr.course
   const op = 'all' in expr ? 'all' : 'any'
@@ -170,11 +189,15 @@ export function prerequisiteDetailsFromCatalog(
     const prerequisites: RepositoryPrerequisite[] = []
     flattenExpression(record?.expression, names, prerequisites, new Set())
     if (record?.status === 'verified' && prerequisites.length > 0 && record.expression) {
-      details[courseId] = { status: 'verified', prerequisites, label: expressionLabel(record.expression, names) }
+      details[courseId] = {
+        status: 'verified', prerequisites,
+        label: expressionLabel(record.expression, names),
+        expression: expressionVM(record.expression, names),
+      }
     } else if (record?.status === 'verified_none') {
-      details[courseId] = { status: 'verified_none', prerequisites: [], label: null }
+      details[courseId] = { status: 'verified_none', prerequisites: [], label: null, expression: null }
     } else {
-      details[courseId] = { status: 'unknown', prerequisites: [], label: null }
+      details[courseId] = { status: 'unknown', prerequisites: [], label: null, expression: null }
     }
   }
   return details
@@ -182,7 +205,7 @@ export function prerequisiteDetailsFromCatalog(
 
 function rawPrerequisiteDetails(course: RawRepoCourse): RepositoryPrerequisiteDetails {
   // A שער רוח placeholder is a virtual slot, not an official course: no prerequisites by construction.
-  if (course.is_placeholder) return { status: 'verified_none', prerequisites: [], label: null }
+  if (course.is_placeholder) return { status: 'verified_none', prerequisites: [], label: null, expression: null }
   const source = course.prerequisite_details ?? course.prerequisites ?? []
   const prerequisites = source
     .map((p) => typeof p === 'string'
@@ -191,9 +214,10 @@ function rawPrerequisiteDetails(course: RawRepoCourse): RepositoryPrerequisiteDe
     .filter((p) => p.id)
   // An empty board list proves nothing (placed courses ship [] even with real
   // prerequisites), so only a non-empty list is a verified answer here.
+  // A flat board list is an AND of its entries (no OR structure is shipped).
   return prerequisites.length
-    ? { status: 'verified', prerequisites, label: null }
-    : { status: 'unknown', prerequisites: [], label: null }
+    ? { status: 'verified', prerequisites, label: null, expression: { all: prerequisites.map((course) => ({ course })) } }
+    : { status: 'unknown', prerequisites: [], label: null, expression: null }
 }
 
 export function adaptRepository(
@@ -229,6 +253,7 @@ export function adaptRepository(
       prerequisites: prereq.prerequisites,
       prerequisiteStatus: prereq.status,
       prerequisitesLabel: prereq.label,
+      prerequisiteExpression: prereq.expression,
       offered: c.offered_semesters ?? [],
       difficulty: c.difficulty_level,
       syllabusUrl: c.syllabus_url,

@@ -174,6 +174,14 @@ test('carries credits and verified prerequisites (with OR label) into the reposi
     { id: '0542-2600', name: 'תרמודינמיקה (1)' },
   ])
   expect(byId['0542-4123'].prerequisitesLabel).toBe('מכניקת הזורמים (1) וגם (מעבר חום או תרמודינמיקה (1))')
+  // The AND/OR structure survives into the VM so eligibility checks keep the OR.
+  expect(byId['0542-4123'].prerequisiteExpression).toEqual({ all: [
+    { course: { id: '0542-2500', name: 'מכניקת הזורמים (1)' } },
+    { any: [
+      { course: { id: '0542-3620', name: 'מעבר חום' } },
+      { course: { id: '0542-2600', name: 'תרמודינמיקה (1)' } },
+    ] },
+  ] })
   expect(byId['0542-4120']).toMatchObject({ credits: 3.5, prerequisiteStatus: 'verified_none', prerequisites: [] })
   // none_listed is NOT verified-none: the UI must not claim "אין דרישות קדם".
   expect(byId['0542-4460']).toMatchObject({ credits: null, prerequisiteStatus: 'unknown', prerequisites: [] })

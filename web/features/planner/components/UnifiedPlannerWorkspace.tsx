@@ -245,6 +245,16 @@ export default function UnifiedPlannerWorkspace({
     if (tab === 'profile') openProfile()
     else if (tab) setRailTab(tab)
   }
+  // Verified prerequisite facts for this window's repository, so a manual add
+  // can warn about unmet prerequisites (unknown data never warns). The catalog
+  // loads lazily, so before it arrives there is simply nothing to warn from.
+  const prerequisiteInfoByCourseId = useMemo(() => Object.fromEntries(
+    (boardRepo?.categories ?? []).flatMap((category) => category.courses).map((course) => [course.id, {
+      status: course.prerequisiteStatus ?? 'unknown' as const,
+      prerequisites: course.prerequisites ?? [],
+      expression: course.prerequisiteExpression ?? null,
+    }]),
+  ), [boardRepo])
   const [manualAddIntent, setManualAddIntent] = useState<ManualAddIntent | null>(null)
   useEffect(() => setManualAddIntent(null), [boardId]) // a pending add targets the previous board's columns
   const [committedCourseIds, setCommittedCourseIds] = useState<readonly string[]>(selectedCourseIds)
@@ -470,6 +480,7 @@ export default function UnifiedPlannerWorkspace({
             onAcademicContextMissing={reloadForOwner}
             initializePlanningContext
             manualAddIntent={manualAddIntent}
+            prerequisiteInfoByCourseId={prerequisiteInfoByCourseId}
             onManualAddSettled={() => setManualAddIntent(null)}
             onManualAddCancelled={() => setManualAddIntent(null)}
             onCommittedCourseIdsChange={setCommittedCourseIds}

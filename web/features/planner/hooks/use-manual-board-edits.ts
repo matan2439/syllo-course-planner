@@ -9,6 +9,10 @@ import { applyCommittedBoard } from '../../../lib/planner/apply-plan'
 import { uuidv4 } from '../../../lib/ai-session-token'
 import type { defaultEstablishPlanningContext } from '../lib/api-defaults'
 import type { ChatMsg, ManualAddIntent } from '../types'
+import {
+  missingPrerequisitesForAdd,
+  type CoursePrerequisiteInfo, type MissingPrerequisites,
+} from '../lib/prerequisite-warning'
 
 const SAVE_FAILED_HE = 'שמירת העריכה נכשלה. הלוח הנוכחי לא השתנה.'
 
@@ -25,6 +29,7 @@ export function useManualBoardEdits({
   loadedAcademicContext, proposal, buildRequest, convProfileRef, establishPlanningContextFn, editBoardFn,
   contextVersion, contextReady,
   showRejectedDrop, showJustPlaced, setMessages, onCommittedCourseIdsChange, onManualAddSettled, onEditCommitted,
+  prerequisiteInfoByCourseId = {}, completedCourseIds = [], currentlyTakingCourseIds = [], onManualAddCancelled,
 }: {
   programId: string
   current: BoardModel | null
@@ -47,9 +52,18 @@ export function useManualBoardEdits({
   onManualAddSettled?: () => void
   /** Called once per edit the server accepted. */
   onEditCommitted: () => void
+  /** Verified prerequisite facts per course (repository VM); absent = unknown, never warned about. */
+  prerequisiteInfoByCourseId?: Readonly<Record<string, CoursePrerequisiteInfo>>
+  completedCourseIds?: readonly string[]
+  currentlyTakingCourseIds?: readonly string[]
+  /** The student backed out of a warned add that has no semester choice to return to. */
+  onManualAddCancelled?: () => void
 }) {
   const [manualEditPhase, setManualEditPhase] = useState<'idle' | 'saving'>('idle')
   const [manualEditError, setManualEditError] = useState<string | null>(null)
+  // A manual add paused on a verified-prerequisite warning. Warning, not a
+  // block: confirming re-runs the same add with the warning acknowledged.
+  const [prerequisiteWarning, setPrerequisiteWarning] = useState<MissingPrerequisites | null>(null)
   const manualEditKeyRef = useRef<{ identity: string; operationId: string } | null>(null)
   const editInFlightRef = useRef(false)
   const submittedIntentRef = useRef<ManualAddIntent | null>(null)
@@ -102,9 +116,28 @@ export function useManualBoardEdits({
     onCommittedCourseIdsChange?.(board.semesters.flatMap((semester) => semester.courseIds))
   }
 
-  const commitManualAdd = async (semesterId: string, requestedCourseId?: string) => {
+  const commitManualAdd = async (
+    semesterId: string,
+    requestedCourseId?: string,
+    options?: { prerequisiteWarningAcknowledged?: boolean },
+  ) => {
     const courseId = requestedCourseId ?? manualAddIntent?.courseId
     if (!current || !courseId || editInFlightRef.current) return
+    if (!options?.prerequisiteWarningAcknowledged) {
+      const warning = missingPrerequisitesForAdd({
+        courseId,
+        info: prerequisiteInfoByCourseId[courseId],
+        targetSemesterId: semesterId,
+        semesters: current.semesters.map((semester) => ({
+          semesterId: semester.semesterId,
+          courseIds: semester.courses.map((course) => course.courseId),
+        })),
+        completedCourseIds,
+        currentlyTakingCourseIds,
+      })
+      if (warning) { setPrerequisiteWarning(warning); return }
+    }
+    setPrerequisiteWarning(null)
     const operationId = beginEdit('add_course', courseId, semesterId)
     let result: ManualBoardEditResult
     try {
@@ -218,6 +251,31 @@ export function useManualBoardEdits({
     }
   }
 
+  const confirmPrerequisiteWarning = () => {
+    const warning = prerequisiteWarning
+    if (!warning) return
+    setPrerequisiteWarning(null)
+    void commitManualAdd(warning.semesterId, warning.courseId, { prerequisiteWarningAcknowledged: true })
+  }
+
+  const cancelPrerequisiteWarning = () => {
+    const warning = prerequisiteWarning
+    setPrerequisiteWarning(null)
+    // With several semester choices the student returns to picking one (a
+    // later semester may satisfy the prerequisite); otherwise the add is off.
+    const returnsToChoice = warning && manualAddIntent?.courseId === warning.courseId
+      && manualAddIntent.semesterIds.length > 1
+    if (!returnsToChoice) onManualAddCancelled?.()
+  }
+
+  // A warning belongs to the add that raised it; a new intent for another
+  // course supersedes it instead of leaving a stale prompt on screen.
+  useEffect(() => {
+    if (prerequisiteWarning && manualAddIntent && manualAddIntent.courseId !== prerequisiteWarning.courseId) {
+      setPrerequisiteWarning(null)
+    }
+  }, [manualAddIntent, prerequisiteWarning])
+
   // Choosing a destination is the action. A second confirmation adds no
   // information; ask only when multiple semester choices remain. Remember the
   // intent object so rerenders and StrictMode effect replay cannot submit twice.
@@ -229,5 +287,8 @@ export function useManualBoardEdits({
     void commitManualAdd(manualAddIntent.semesterIds[0], manualAddIntent.courseId)
   }, [manualAddIntent, current, manualEditPhase, contextReady])
 
-  return { manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange }
+  return {
+    manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange,
+    prerequisiteWarning, confirmPrerequisiteWarning, cancelPrerequisiteWarning,
+  }
 }

@@ -160,3 +160,62 @@ test('a network retry keeps its key while a different edit receives its own key'
   expect(editBoardFn.mock.calls[0][0].operation_id).toBe(editBoardFn.mock.calls[1][0].operation_id)
   expect(editBoardFn.mock.calls[1][0].operation_id).not.toBe(editBoardFn.mock.calls[2][0].operation_id)
 })
+
+const prereqInfo = {
+  NEW: {
+    status: 'verified' as const,
+    prerequisites: [{ id: 'PRE', name: 'קורס קדם' }],
+    expression: { all: [{ course: { id: 'PRE', name: 'קורס קדם' } }] },
+  },
+}
+
+test('adding a course with an unmet verified prerequisite warns first and adds only on "add anyway"', async () => {
+  const editBoardFn = jest.fn(async () => success(['BASE', 'NEW'], []))
+  render(<NativePlannerJourney {...deps()} manualAddIntent={{ courseId: 'NEW', semesterIds: [A] }}
+    prerequisiteInfoByCourseId={prereqInfo} editBoardFn={editBoardFn} />)
+  const warning = await screen.findByRole('alertdialog', { name: /אזהרת דרישות קדם/ })
+  expect(within(warning).getByText(/קורס קדם \(PRE\)/)).toBeInTheDocument()
+  expect(editBoardFn).not.toHaveBeenCalled()
+  fireEvent.click(within(warning).getByRole('button', { name: 'הוסף בכל זאת' }))
+  await waitFor(() => expect(editBoardFn).toHaveBeenCalledTimes(1))
+  expect(editBoardFn).toHaveBeenCalledWith(expect.objectContaining({ operation: 'add_course', course_id: 'NEW', semester_id: A }))
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+test('cancelling the prerequisite warning adds nothing and clears the add intent', async () => {
+  const editBoardFn = jest.fn(async () => success(['BASE', 'NEW'], []))
+  const cancelled = jest.fn()
+  render(<NativePlannerJourney {...deps()} manualAddIntent={{ courseId: 'NEW', semesterIds: [A] }}
+    prerequisiteInfoByCourseId={prereqInfo} editBoardFn={editBoardFn} onManualAddCancelled={cancelled} />)
+  const warning = await screen.findByRole('alertdialog', { name: /אזהרת דרישות קדם/ })
+  fireEvent.click(within(warning).getByRole('button', { name: 'ביטול הוספת קורס' }))
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  expect(editBoardFn).not.toHaveBeenCalled()
+  expect(cancelled).toHaveBeenCalledTimes(1)
+})
+
+test('no warning when the prerequisite is already on the board in an earlier semester', async () => {
+  const editBoardFn = jest.fn(async () => success(['BASE'], ['NEW']))
+  render(<NativePlannerJourney {...deps()} manualAddIntent={{ courseId: 'NEW', semesterIds: [B] }}
+    prerequisiteInfoByCourseId={{ NEW: { ...prereqInfo.NEW,
+      prerequisites: [{ id: 'BASE', name: 'קורס קיים' }],
+      expression: { all: [{ course: { id: 'BASE', name: 'קורס קיים' } }] } } }}
+    editBoardFn={editBoardFn} />)
+  await waitFor(() => expect(editBoardFn).toHaveBeenCalledTimes(1))
+  expect(screen.queryByRole('alertdialog')).toBeNull()
+})
+
+test('cancelling the warning after picking among several semesters returns to the semester choice', async () => {
+  const editBoardFn = jest.fn(async () => success(['BASE'], ['NEW']))
+  const cancelled = jest.fn()
+  render(<NativePlannerJourney {...deps()} manualAddIntent={{ courseId: 'NEW', semesterIds: [A, B] }}
+    prerequisiteInfoByCourseId={prereqInfo} editBoardFn={editBoardFn} onManualAddCancelled={cancelled} />)
+  fireEvent.click(await screen.findByRole('button', { name: /הוסף אל.*סמסטר ב׳/ }))
+  const warning = await screen.findByRole('alertdialog', { name: /אזהרת דרישות קדם/ })
+  expect(editBoardFn).not.toHaveBeenCalled()
+  fireEvent.click(within(warning).getByRole('button', { name: 'ביטול הוספת קורס' }))
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  expect(screen.getByRole('button', { name: /הוסף אל.*סמסטר ב׳/ })).toBeInTheDocument()
+  expect(editBoardFn).not.toHaveBeenCalled()
+  expect(cancelled).not.toHaveBeenCalled()
+})
