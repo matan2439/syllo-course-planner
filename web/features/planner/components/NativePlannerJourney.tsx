@@ -39,6 +39,8 @@ import AgentContextStatus from './AgentContextStatus'
 import CurrentPlanSection from './CurrentPlanSection'
 import { BoardError, BoardLoading } from './BoardStatus'
 import ManualAddPrompt from './ManualAddPrompt'
+import PrerequisiteWarningPrompt from './PrerequisiteWarningPrompt'
+import type { CoursePrerequisiteInfo } from '../lib/prerequisite-warning'
 import AgentPreferencePanel from './AgentPreferencePanel'
 import { adaptRequirementsFromModel, type RequirementsVM } from '../../../lib/requirements'
 import { GATEWAY_CATEGORY_ID } from '../../courses/components/course-category'
@@ -101,6 +103,7 @@ export default function NativePlannerJourney({
   companion,
   degreeSemesterIds,
   onRequestAddCourse,
+  prerequisiteInfoByCourseId,
 }: {
   programId: string
   getBoardFn?: (programId: string) => Promise<BoardModel>
@@ -145,6 +148,8 @@ export default function NativePlannerJourney({
   degreeSemesterIds?: readonly string[]
   /** Opens the course catalog from an empty semester's add-course CTA. */
   onRequestAddCourse?: (semesterId: string) => void
+  /** Verified prerequisite facts per repository course, for the manual-add warning. */
+  prerequisiteInfoByCourseId?: Readonly<Record<string, CoursePrerequisiteInfo>>
 }) {
   const { t } = useLocale()
   // ── the board ─────────────────────────────────────────────────────────────
@@ -292,12 +297,20 @@ export default function NativePlannerJourney({
   })
   const {
     manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange,
+    prerequisiteWarning, confirmPrerequisiteWarning, cancelPrerequisiteWarning,
   } = useManualBoardEdits({
     programId, current, setCurrent, boardVersion, setBoardVersion, manualAddIntent,
     loadedAcademicContext, proposal, buildRequest, convProfileRef, establishPlanningContextFn, editBoardFn,
     contextVersion: `${statusVersion}:${preferenceVersion}`, contextReady: academicContextPhase !== 'loading',
     showRejectedDrop, showJustPlaced, setMessages, onCommittedCourseIdsChange, onManualAddSettled,
     onEditCommitted: () => setManualRevision((value) => value + 1),
+    prerequisiteInfoByCourseId,
+    // Explicitly reported completions count even before the whole status is
+    // confirmed: they are evidence the prerequisite is met, and a false
+    // warning is worse than none here.
+    completedCourseIds: completedCourseIdsOf(academicStatus),
+    currentlyTakingCourseIds: currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus),
+    onManualAddCancelled,
   })
   // Degrees that run long: only the program's own board grows past its columns — a two-year
   // window board is followed by the next window's board instead.
@@ -400,7 +413,16 @@ export default function NativePlannerJourney({
             {manualEditError}
           </p>
         )}
-        {manualAddIntent && manualAddIntent.semesterIds.length !== 1 && (
+        {prerequisiteWarning && (
+          <PrerequisiteWarningPrompt
+            warning={prerequisiteWarning}
+            courseName={current.courseCatalog[prerequisiteWarning.courseId]?.nameHe ?? prerequisiteWarning.courseId}
+            saving={manualEditPhase === 'saving'}
+            onConfirm={confirmPrerequisiteWarning}
+            onCancel={cancelPrerequisiteWarning}
+          />
+        )}
+        {!prerequisiteWarning && manualAddIntent && manualAddIntent.semesterIds.length !== 1 && (
           <ManualAddPrompt
             intent={manualAddIntent}
             courseName={current.courseCatalog[manualAddIntent.courseId]?.nameHe ?? manualAddIntent.courseId}
