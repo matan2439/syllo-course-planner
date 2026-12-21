@@ -107,9 +107,14 @@ export function degreeYearsForBoard(
   return DEGREE_YEARS.filter((year) => year <= last || year === chosen)
 }
 
-/** The one place that maps the student's year to the visible window. Unknown year → the default. */
+/**
+ * The one place that maps the student's year to the visible window. An unknown
+ * year means a new visitor who has not told us where they are yet: they start
+ * at the beginning of the degree (Years 1–2), not on the Years 3+ board. A
+ * saved years view or a known profile year still wins over this default.
+ */
 export function semesterWindowForDegreeYear(year: DegreeYear | null | undefined): SemesterWindow {
-  if (!year) return DEFAULT_SEMESTER_WINDOW
+  if (!year) return 'early'
   return year <= 2 ? 'early' : 'late'
 }
 

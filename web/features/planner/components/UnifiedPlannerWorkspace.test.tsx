@@ -258,13 +258,13 @@ describe('UnifiedPlannerWorkspace — semester window', () => {
       tab.getAttribute('data-semester-id'), tab.textContent,
     ])
 
-  test('defaults to the late-degree window: the four Year 3/4 tabs, whatever columns the board has', () => {
+  test('a new visitor (no known year) defaults to Years 1–2, not Years 3+', () => {
     renderWorkspace({ semesterDestinations: [{ id: 'year_3_semester_a', label: 'שנה ג׳ — סמסטר א׳' }] })
     expect(scheduleTabs()).toEqual([
-      ['year_3_semester_a', 'שנה ג׳ — סמסטר א׳'],
-      ['year_3_semester_b', 'שנה ג׳ — סמסטר ב׳'],
-      ['year_4_semester_a', 'שנה ד׳ — סמסטר א׳'],
-      ['year_4_semester_b', 'שנה ד׳ — סמסטר ב׳'],
+      ['year_1_semester_a', 'שנה א׳ — סמסטר א׳'],
+      ['year_1_semester_b', 'שנה א׳ — סמסטר ב׳'],
+      ['year_2_semester_a', 'שנה ב׳ — סמסטר א׳'],
+      ['year_2_semester_b', 'שנה ב׳ — סמסטר ב׳'],
     ])
   })
 
@@ -279,10 +279,10 @@ describe('UnifiedPlannerWorkspace — semester window', () => {
       expect(tabIds()).toEqual(expected)
     })
 
-  test('an unreadable stored year falls back to the default window', () => {
+  test('an unreadable stored year falls back to the new-visitor window (Years 1–2)', () => {
     localStorage.setItem('syllo_current_degree_year', '7')
     renderWorkspace()
-    expect(tabIds()).toEqual(LATE)
+    expect(tabIds()).toEqual(EARLY)
   })
 
   test('the window picks the board: Years 1–2 plan on the program’s window board, Years 3–4 on its own', () => {
@@ -292,7 +292,8 @@ describe('UnifiedPlannerWorkspace — semester window', () => {
     }
     renderWorkspace({ windowBoards: { early } })
     const journey = () => screen.getByTestId('agent-journey')
-    expect(journey()).toHaveAttribute('data-program', 'mechanical_engineering_2027')
+    // New visitor: Years 1–2 window board first.
+    expect(journey()).toHaveAttribute('data-program', 'mechanical_engineering_years_1_2_2027')
     fireEvent.change(screen.getByRole('combobox', { name: 'השנה שלי בתואר' }), { target: { value: '2' } })
     expect(journey()).toHaveAttribute('data-program', 'mechanical_engineering_years_1_2_2027')
     fireEvent.change(screen.getByRole('combobox', { name: 'השנה שלי בתואר' }), { target: { value: '3' } })
@@ -371,6 +372,14 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     unmount()
     renderWorkspace()
     expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull()
+  })
+
+  test('"מתחיל/ה שנה א׳" needs no assistant: Year 1 + Years 1–2 view, card gone', () => {
+    renderWorkspace()
+    fireEvent.click(screen.getByRole('button', { name: 'מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳' }))
+    expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull()
+    expect(localStorage.getItem('syllo_current_degree_year')).toBe('1')
+    expect(localStorage.getItem('syllo_years_view_mechanical_engineering_2027')).toBe('early')
   })
 
   test('"סמנו קורסים שהשלמתי" opens the profile and "לא עכשיו" just dismisses', () => {
