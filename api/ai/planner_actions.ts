@@ -137,8 +137,13 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // A שער רוח placeholder is a slot only the student reserves by hand; the
   // automatic search must never place one instead of a real course. A placed
   // placeholder still counts toward its category (candidateIds include it).
+  // A currently-taking course is frozen: on-board it stays in its home slot
+  // (validation exempts exactly that placement), off-board it must never be
+  // proposed (rule 2a). No action group below may add/move/remove/replace it.
+  const isCurrentlyTaking = (id: string) => model.currentlyPlannedCourseIds?.has(id) === true;
   const consider = (id: string) =>
     !isGatewayPlaceholderId(id)
+    && !isCurrentlyTaking(id)
     && !isFullyPlaced(state, model, placed, id) && !model.completedCourseIds.has(id) && !isExcluded(model, id);
 
   // 0. annual-elective-completeness repair — unconditional, independent of
@@ -158,6 +163,7 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
     model.categories.some(cat => cat.candidateIds.includes(id));
   for (const [id, p] of model.profiles) {
     if (!p.is_annual || !placed.has(id) || isFullyPlaced(state, model, placed, id)) continue;
+    if (isCurrentlyTaking(id)) continue;
     if (classifiedElsewhere(id)) continue;
     actions.push(...addCourseActionsFor(model, id));
   }
@@ -298,7 +304,7 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
 
   // 5. balance — move a movable placed course to another legal semester.
   for (const id of placed) {
-    if (!isMovable(model, id)) continue;
+    if (!isMovable(model, id) || isCurrentlyTaking(id)) continue;
     const here = semesterOf(state, id);
     for (const sem of legalSemestersFor(model, id)) {
       if (sem !== here) actions.push({ type: 'MOVE_COURSE', courseId: id, toSemester: sem });
@@ -308,7 +314,7 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // 6. replace — swap a low-preference placed course for a higher-preference unplaced one.
   //    Only for the top-3 worst-scoring placed movable courses; top-3 replacements each.
   const scoredPlaced = [...placed]
-    .filter(id => isMovable(model, id))
+    .filter(id => isMovable(model, id) && !isCurrentlyTaking(id))
     .map(id => ({ id, pref: preferenceScore(model, id) }))
     .sort((a, b) => a.pref - b.pref)  // worst first
     .slice(0, 3);
@@ -319,6 +325,7 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
     const candidates = [...model.profiles.entries()]
       .filter(([inId, p]) =>
         !placed.has(inId) &&
+        !isCurrentlyTaking(inId) &&
         !model.completedCourseIds.has(inId) &&
         !isExcluded(model, inId) &&
         !p.does_not_count_as_engineering_elective &&

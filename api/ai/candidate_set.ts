@@ -475,6 +475,7 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
       .sort((a, b) => potential(b) - potential(a) || (a < b ? -1 : a > b ? 1 : 0));
     const outgoing = [...placed]
       .filter((id) => !baseline.model.profiles.get(id)?.is_mandatory
+        && !baseline.model.currentlyPlannedCourseIds?.has(id)
         && !baseline.model.mustIncludeCourseIds?.has(id) && pinnedHome[id] === undefined)
       .sort((a, b) => potential(a) - potential(b) || (a < b ? -1 : a > b ? 1 : 0));
 
@@ -640,6 +641,7 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
       .sort();
     const outgoing = [...placed]
       .filter((id) => !baseline.model.profiles.get(id)?.is_mandatory
+        && !baseline.model.currentlyPlannedCourseIds?.has(id)
         && !baseline.model.mustIncludeCourseIds?.has(id)
         && pinnedHome[id] === undefined
         && homesOf(id).length === 1)

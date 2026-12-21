@@ -22,15 +22,16 @@
  *   - a placed course's prerequisites are completed, currently taken, or
  *     placed in a strictly earlier semester.
  *
- * FINDING (2026-12-21, documented xfail below — not hidden): when the student
- * is currently taking a MANDATORY course that sits on the board (the common
- * mid-degree case), the planner returns only the remaining mandatory courses
- * (~50ms echo path): no electives are filled, and a wanted elective makes the
- * whole plan blocked instead of being placed. The same request without the
- * currently-taking mandatory fills 28 courses and places the wanted course.
- * The property above still holds (the failure is explicit, never silent),
- * but the plan quality defect is pinned by the test.failing case; when it is
- * fixed, that test turns red and must be promoted to a regular test.
+ * FINDING (2026-12-21, fixed): when the student was currently taking a
+ * MANDATORY course that sits on the board (the common mid-degree case), the
+ * planner returned only the remaining mandatory courses (~50ms echo path):
+ * no electives were filled, and a wanted elective made the whole plan
+ * blocked instead of being placed. Root cause: rule-2a validation flagged
+ * the course's pre-existing board-home placement in every candidate state,
+ * so the search had zero legal actions. Fixed by exempting exactly that
+ * home placement (inProgressHomeSemesters) and freezing currently-taking
+ * courses in action enumeration; the regression case below is now a
+ * regular test.
  *
  * Deterministic: mulberry32 with a fixed seed builds the profile matrix, the
  * handler runs in dev-bypass mode against the local board — no DB, no paid
@@ -414,9 +415,9 @@ describe('planner property: no silent hard-constraint violation (live mechanical
       for (const sem of allowed!) expect(SEMESTER_ORDER).toContain(sem);
     }
   });
-  // Documented xfail for the finding in the header: currently-taking a
-  // mandatory board course must not stop elective filling / wanted placement.
-  test.failing('currently-taking mandatory still fills electives and places wanted', async () => {
+  // Regression for the finding in the header: currently-taking a mandatory
+  // board course must not stop elective filling / wanted placement.
+  test('currently-taking mandatory still fills electives and places wanted', async () => {
     const profile: Profile = {
       name: 'finding-current-mandatory',
       completed: MANDATORY.slice(0, 2),
@@ -430,6 +431,13 @@ describe('planner property: no silent hard-constraint violation (live mechanical
     expect(res._body.blocked).toBe(false);
     const placed = (res._body.semesters ?? []).flatMap((s: any) => s.course_ids ?? []);
     expect(placed).toContain('0542-4135');
+    // The currently-taking mandatory stays exactly in its board home slot(s).
+    for (const s of res._body.semesters ?? []) {
+      if ((s.course_ids ?? []).includes(MANDATORY[2])) {
+        expect(BOARD_HOME.get(MANDATORY[2])?.has(s.semester_id)).toBe(true);
+      }
+    }
+    expect(placed).toContain(MANDATORY[2]);
     // Electives filled beyond the remaining mandatory set.
     expect(new Set(placed).size).toBeGreaterThan(MANDATORY.length);
   });

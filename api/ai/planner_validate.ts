@@ -50,6 +50,7 @@ export function buildValidationContext(
   return {
     completedCourseIds: model.completedCourseIds,
     currentlyPlannedCourseIds: model.currentlyPlannedCourseIds,
+    inProgressHomeSemesters: model.inProgressHomeSemesters,
     courses,
     maxHoursPerSemester: model.maxHoursPerSemester,
     pinnedCourseIds: model.pinnedCourseIds,

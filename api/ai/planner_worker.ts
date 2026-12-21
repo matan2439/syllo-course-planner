@@ -302,6 +302,9 @@ export class PlannerWorker {
     if (this.isExcluded(courseId)) {
       return this.recordReject(courseId, 'הקורס סומן כלא-זמין (חריגה מפורשת) ולכן לא ישובץ.', by);
     }
+    if (this.model.currentlyPlannedCourseIds?.has(courseId)) {
+      return this.recordReject(courseId, 'הקורס נלמד כעת ולכן לא ישובץ מחדש.', by);
+    }
     // Annual (year-long) courses must be placed in every spanned semester
     // atomically, never split into a single semester — the same rule
     // enumerateActions applies for the search, reused here so a direct
@@ -347,10 +350,18 @@ export class PlannerWorker {
   }
 
   removeCourse(courseId: string, by: Actor = 'worker'): MutationResult {
+    // A currently-taking course on the board stays in its home slot; the
+    // planner never removes/moves/replaces it (see planner_actions freeze).
+    if (this.model.currentlyPlannedCourseIds?.has(courseId)) {
+      return this.recordReject(courseId, 'הקורס נלמד כעת ולכן לא יוסר מהתוכנית.', by);
+    }
     return this.tryApply({ type: 'REMOVE_COURSE', courseId }, 'REMOVE_COURSE', 'הסרת קורס מיותר', by);
   }
 
   moveCourse(courseId: string, toSemester: string, by: Actor = 'worker'): MutationResult {
+    if (this.model.currentlyPlannedCourseIds?.has(courseId)) {
+      return this.recordReject(courseId, 'הקורס נלמד כעת ולכן לא יוזז מהסמסטר שלו.', by);
+    }
     return this.tryApply({ type: 'MOVE_COURSE', courseId, toSemester }, 'MOVE_COURSE', 'איזון עומס בין סמסטרים', by);
   }
 
@@ -360,6 +371,9 @@ export class PlannerWorker {
     }
     if (this.isExcluded(inId)) {
       return this.recordReject(inId, 'הקורס המוצע סומן כלא-זמין.', by);
+    }
+    if (this.model.currentlyPlannedCourseIds?.has(inId) || this.model.currentlyPlannedCourseIds?.has(outId)) {
+      return this.recordReject(inId, 'קורס הנלמד כעת לא יוחלף ולא ישובץ מחדש.', by);
     }
     const sem = semesterId ?? this.semesterOfLocal(outId) ?? bestLegalSemester(this.state, this.model, inId);
     if (!sem) return this.recordReject(inId, 'לא נמצא סמסטר חוקי להחלפה.', by);

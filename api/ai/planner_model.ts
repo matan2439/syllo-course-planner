@@ -37,6 +37,13 @@ export interface BuildModelOptions {
   /** course_ids the user is currently taking/in-progress (must not be re-proposed by the planner). */
   currentlyPlannedCourseIds?: string[];
   /**
+   * Board home semester_ids per currently-taking course already placed on
+   * the student's board (see ConstraintModel.inProgressHomeSemesters).
+   * Entries for ids that are not recognized currently-taking courses, and
+   * semester ids outside the board, are dropped.
+   */
+  inProgressHomeSemesters?: Record<string, string[]>;
+  /**
    * Slice 18A — HARD inclusion (`must_include_course_ids`), what the user-facing
    * "wanted" picker feeds under current product policy. Kept STRICTLY separate
    * from `wantedCourseIds` (the soft `prefer_course_ids` channel) so a hard
@@ -172,6 +179,12 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   // the student added past them. This is the ONE merge every validator, planner and agent reads.
   const added = addedSemesterIds(boardJson, opts.extraSemesterIds ?? []);
   const knownSemesterIds = [...boardSemesterIds(boardJson), ...added];
+  const inProgressHomeSemesters: Record<string, string[]> = {};
+  for (const [id, semesters] of Object.entries(opts.inProgressHomeSemesters ?? {})) {
+    if (!currentlyPlannedCourseIds.has(id)) continue;
+    const homes = uniq(semesters.filter(sem => knownSemesterIds.includes(sem)));
+    if (homes.length) inProgressHomeSemesters[id] = homes;
+  }
   if (added.length) for (const profile of profiles.values()) extendOfferingToAdded(profile, added);
 
   // Program requirements — degree hours + category requirements, from metadata.
@@ -274,6 +287,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
     knownSemesterIds,
     completedCourseIds,
     currentlyPlannedCourseIds,
+    ...(Object.keys(inProgressHomeSemesters).length ? { inProgressHomeSemesters } : {}),
     requiredMandatoryCourseIds,
     categories,
     academicProgress,
