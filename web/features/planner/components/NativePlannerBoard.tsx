@@ -24,7 +24,7 @@ import { semesterLabel } from '../../locale/semester-label'
  * as everything else, instead of a separately-styled block elsewhere on the
  * page. A year-pair with no annual course simply has no row 2.
  */
-export default function NativePlannerBoard({ board, legendCategories = [], onRemoveCourse, onAddCourse, onMoveCourse, onSelectCourse, mutationPending = false, activeDrag, rejectedSemesterId, rejectedDropKey, justPlacedSemesterId, justPlacedKey, onDragStateChange, readOnly = false, editableCourseIds, onAddSemester, removableSemesterIds, onRemoveSemester, chrome = true, companion, projectedSemesterIds }: {
+export default function NativePlannerBoard({ board, legendCategories = [], onRemoveCourse, onAddCourse, onMoveCourse, onSelectCourse, mutationPending = false, activeDrag, rejectedSemesterId, rejectedDropKey, justPlacedSemesterId, justPlacedKey, onDragStateChange, readOnly = false, editableCourseIds, onAddSemester, removableSemesterIds, onRemoveSemester, chrome = true, companion, projectedSemesterIds, onRequestAddCourse }: {
   /** Semesters of an academic year whose official timetable is not published: labelled as estimates. */
   projectedSemesterIds?: ReadonlySet<string>
   board: BoardVM
@@ -57,6 +57,8 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
   chrome?: boolean
   /** Another window's columns shown in the same scrolling row, before or after this board's own. */
   companion?: { placement: 'before' | 'after'; node: ReactNode }
+  /** Opens the course catalog from an empty semester's add-course CTA. */
+  onRequestAddCourse?: (semesterId: string) => void
 }) {
   const { t, locale } = useLocale()
   if (board.semesters.length === 0) {
@@ -74,20 +76,18 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
         return (
           <div
             key={pair.start}
-            className="grid shrink-0 flex-1"
-            style={{
-              gridTemplateColumns: `repeat(${pair.semesters.length}, minmax(17rem, 1fr))`,
-              // A flex item is allowed to shrink below its grid tracks unless
-              // it owns an explicit minimum. Keep each year-pair as wide as
-              // its two semester columns; the outer shell then scrolls on
-              // narrow screens instead of allowing paired grids to overlap.
-              minWidth: `${17 * pair.semesters.length}rem`,
-            }}
+            // Column width/min-width live in globals.css (.planner-year-pair)
+            // so phones can widen each semester to 82vw with scroll-snap
+            // while wider screens keep the 17rem columns. The pair owns an
+            // explicit minimum there: a flex item may otherwise shrink below
+            // its grid tracks and paired grids would overlap instead of the
+            // outer shell scrolling.
+            className={`planner-year-pair planner-year-pair-${pair.semesters.length} grid shrink-0 flex-1`}
           >
             {pair.semesters.map((s, j) => {
               const isLastOverall = pair.start + j === board.semesters.length - 1
               return (
-                <div key={`${s.id}-header`} style={{ gridColumn: j + 1, gridRow: 1 }} className={`min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
+                <div key={`${s.id}-header`} style={{ gridColumn: j + 1, gridRow: 1 }} className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
                   <SemesterColumnHeader
                     semester={s}
                     onRemove={!readOnly && onRemoveSemester && removableSemesterIds?.has(s.id) && !mutationPending
@@ -110,7 +110,7 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
               <div
                 role="listitem"
                 key={s.id}
-                className={`min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}
+                className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}
                 style={{ gridColumn: j + 1, gridRow: band ? 3 : 2 }}
               >
                 <SemesterColumn
@@ -127,6 +127,7 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
                   justPlaced={justPlacedSemesterId === s.id}
                   justPlacedKey={justPlacedKey}
                   onDragStateChange={readOnly ? undefined : onDragStateChange}
+                  onRequestAddCourse={readOnly ? undefined : onRequestAddCourse}
                 />
               </div>
               )
@@ -152,7 +153,13 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
         </ul>
       </div>
     )}
-    <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+    {board.semesters.length > 1 && (
+      <p className="planner-board-scroll-hint">
+        <span aria-hidden="true">⇄</span>
+        {t('החליקו לצדדים כדי לעבור בין הסמסטרים', 'Swipe sideways to move between semesters')}
+      </p>
+    )}
+    <div className="planner-board-scroll overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
     <div
       role="list"
       aria-label={t('לוח סמסטרים', 'Semester board')}

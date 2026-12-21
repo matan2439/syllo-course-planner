@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import WeeklyScheduleGrid, { type GridBlock } from './WeeklyScheduleGrid';
+import WeeklyScheduleGrid, { blockLanes, type GridBlock } from './WeeklyScheduleGrid';
 
 const BLOCKS: GridBlock[] = [
   {
@@ -52,4 +52,35 @@ test('each course gets its own accent, shared by all of its blocks', () => {
   expect(accent(a)).not.toBe('');
   expect(accent(a)).toBe(accent(b));
   expect(accent(c)).not.toBe(accent(a));
+});
+
+
+test('overlapping blocks on a day split the column into lanes instead of hiding each other', () => {
+  const blocks: GridBlock[] = [
+    { ...BLOCKS[0], key: 'a', slot: { day: 'א', start: '10:00', end: '12:00' } },
+    { ...BLOCKS[0], key: 'b', courseId: 'other', slot: { day: 'א', start: '11:00', end: '13:00' } },
+    // Back-to-back with the first block (and another day): no overlap, full width.
+    { ...BLOCKS[0], key: 'c', courseId: 'third', slot: { day: 'ב', start: '12:00', end: '14:00' } },
+    { ...BLOCKS[0], key: 'd', courseId: 'fourth', slot: { day: 'א', start: '13:00', end: '14:00' } },
+  ];
+  const lanes = blockLanes(blocks);
+  expect(lanes.get('a')).toEqual({ lane: 0, lanes: 2 });
+  expect(lanes.get('b')).toEqual({ lane: 1, lanes: 2 });
+  expect(lanes.get('c')).toEqual({ lane: 0, lanes: 1 });
+  expect(lanes.get('d')).toEqual({ lane: 0, lanes: 1 });
+});
+
+test('a chain of overlaps shares one lane count; disjoint ends reuse the first lane', () => {
+  const blocks: GridBlock[] = [
+    { ...BLOCKS[0], key: 'a', slot: { day: 'א', start: '08:00', end: '10:00' } },
+    { ...BLOCKS[0], key: 'b', courseId: 'other', slot: { day: 'א', start: '09:00', end: '11:00' } },
+    { ...BLOCKS[0], key: 'c', courseId: 'third', slot: { day: 'א', start: '10:00', end: '12:00' } },
+    { ...BLOCKS[0], key: 'd', courseId: 'fourth', slot: { day: 'א', start: '09:30', end: '10:30' } },
+  ];
+  const lanes = blockLanes(blocks);
+  expect(lanes.get('a')).toEqual({ lane: 0, lanes: 3 });
+  expect(lanes.get('b')).toEqual({ lane: 1, lanes: 3 });
+  expect(lanes.get('d')).toEqual({ lane: 2, lanes: 3 });
+  // Starts exactly when 'a' ends, so it reuses lane 0 within the same cluster.
+  expect(lanes.get('c')).toEqual({ lane: 0, lanes: 3 });
 });

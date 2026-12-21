@@ -24,6 +24,7 @@ export default function SemesterColumn({
   justPlacedKey,
   onDragStateChange,
   editableCourseIds,
+  onRequestAddCourse,
 }: {
   semester: SemesterVM
   index: number
@@ -44,6 +45,8 @@ export default function SemesterColumn({
   onDragStateChange?: (drag: PlannerDragPayload | null) => void
   /** Preview-only additions cannot mutate the committed plan. */
   editableCourseIds?: ReadonlySet<string>
+  /** Opens the course catalog so a course can be added (empty-semester CTA; drag is not discoverable on phones). */
+  onRequestAddCourse?: (semesterId: string) => void
 }) {
   const { t, locale } = useLocale()
   const [dragState, setDragState] = useState<'allowed' | 'invalid' | 'unknown' | null>(null)
@@ -160,7 +163,20 @@ export default function SemesterColumn({
       {/* semester.courses (not bodyCourses) so an annual-only semester — shown
           via the spanning card above, not here — never falsely reports empty. */}
       {semester.courses.length === 0 ? (
-        <EmptyState>{t('אין קורסים משובצים', 'No courses scheduled')}</EmptyState>
+        <div className="flex flex-col gap-2">
+          <EmptyState>{t('אין קורסים משובצים', 'No courses scheduled')}</EmptyState>
+          {onRequestAddCourse && (
+            <button
+              type="button"
+              disabled={mutationPending}
+              onClick={() => onRequestAddCourse(semester.id)}
+              aria-label={t(`הוספת קורס ל${semesterLabel(semester.id, semester.title, locale)}`, `Add a course to ${semesterLabel(semester.id, semester.title, locale)}`)}
+              className="min-h-[2.75rem] rounded-xl border-2 border-dashed border-[color-mix(in_srgb,var(--purple)_55%,var(--border))] px-3 py-2 text-sm font-bold text-[var(--purple-strong)] hover:border-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
+            >
+              + {t('הוספת קורס', 'Add a course')}
+            </button>
+          )}
+        </div>
       ) : (
         bodyCourses.map((c) => <CourseCard
           key={c.id} course={c}

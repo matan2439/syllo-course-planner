@@ -484,6 +484,7 @@ export default function UnifiedPlannerWorkspace({
             onCurrentDegreeYearChange={setCurrentDegreeYear}
             activeDrag={activeDrag}
             onDragStateChange={setActiveDrag}
+            onRequestAddCourse={() => setRailTab('courses')}
           />
         </div>
 

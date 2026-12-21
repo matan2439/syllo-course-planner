@@ -524,6 +524,24 @@ body {
 .planner-setup-dismiss { color: var(--text-muted); }
 .planner-setup-primary:focus-visible, .planner-setup-secondary:focus-visible, .planner-setup-dismiss:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
+/* Semester board columns: 17rem each on wider screens. On phones one
+   semester fills most of the viewport (82vw) with the next peeking in from
+   the side, and the board snaps column-by-column instead of stopping
+   mid-column with two half-cut semesters. */
+.planner-year-pair-1 { grid-template-columns: minmax(17rem, 1fr); min-width: 17rem; }
+.planner-year-pair-2 { grid-template-columns: repeat(2, minmax(17rem, 1fr)); min-width: 34rem; }
+.planner-board-scroll-hint { display: none; }
+@media (max-width: 640px) {
+  .planner-board-scroll { scroll-snap-type: x proximity; }
+  .planner-year-pair-1 { grid-template-columns: 82vw; min-width: 82vw; }
+  .planner-year-pair-2 { grid-template-columns: repeat(2, 82vw); min-width: 164vw; }
+  .planner-semester-cell { scroll-snap-align: start; }
+  .planner-board-scroll-hint {
+    display: flex; align-items: center; gap: .4rem;
+    font-size: .75rem; color: var(--text-muted);
+  }
+}
+
 /* Phone bottom tab bar (hidden on larger screens). Floating panels read this
    offset so they stop above the bar instead of covering its buttons. */
 :root { --planner-bottom-bar-offset: 0px; }
