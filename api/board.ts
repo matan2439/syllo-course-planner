@@ -21,6 +21,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import postgres from 'postgres';
 import { loadLocalBoardJson } from './ai/board_loader';
 import { isPublicDraftPlanner, isServableProgramId } from '../shared/programs';
+import { withGatewayPlaceholders } from '../shared/planner/gateway-placeholder';
 
 // ── Parsing ───────────────────────────────────────────────────────────────────
 
@@ -98,7 +99,7 @@ export function mergePublishedGatewayCatalog(
   const publishedMetadata = published?.metadata;
   const gatewayCourses = (publishedMetadata?.program_repository_courses ?? [])
     .filter((course: any) => course?.category_id === 'shaar_ruach');
-  if (!gatewayCourses.length) return board;
+  if (!gatewayCourses.length) return withGatewayPlaceholders(board);
 
   const metadata = board.metadata ?? {};
   const gatewayIds = new Set(gatewayCourses.map((course: any) => course.course_id));
@@ -110,7 +111,7 @@ export function mergePublishedGatewayCatalog(
   const categories = (requirements?.categories ?? [])
     .filter((category: any) => category?.category_id !== 'shaar_ruach');
 
-  return {
+  return withGatewayPlaceholders({
     ...board,
     metadata: {
       ...metadata,
@@ -127,7 +128,7 @@ export function mergePublishedGatewayCatalog(
         ? { board_data_version: publishedMetadata.board_data_version }
         : {}),
     },
-  };
+  });
 }
 
 // ── Handler ───────────────────────────────────────────────────────────────────

@@ -236,11 +236,13 @@ describe('GET /api/board/[programId] handler', () => {
     const res = makeRes();
     await handler(makeReq('mechanical_engineering_2027'), res);
     const body = (res.json as jest.Mock).mock.calls[0][0] as typeof MOCK_BOARD;
-    expect(body.metadata.program_repository_courses).toHaveLength(144);
+    // 144 catalog courses + 3 virtual שער רוח placeholders (one per required course).
+    expect(body.metadata.program_repository_courses).toHaveLength(147);
     const shaarRuach = body.metadata.program_repository_courses.filter(
       (course: any) => course.category_id === 'shaar_ruach',
     );
-    expect(shaarRuach).toHaveLength(88);
+    expect(shaarRuach.filter((course: any) => !course.is_placeholder)).toHaveLength(88);
+    expect(shaarRuach.filter((course: any) => course.is_placeholder)).toHaveLength(3);
     expect(shaarRuach.every((course: any) => course.weekly_hours === 2)).toBe(true);
   });
 

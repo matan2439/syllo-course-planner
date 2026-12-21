@@ -10,6 +10,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { isServableProgramId } from '../../shared/programs';
+import { withGatewayPlaceholders } from '../../shared/planner/gateway-placeholder';
 
 const BOARDS_DIR = join(__dirname, '..', '..', 'data', 'boards');
 
@@ -17,7 +18,8 @@ export function loadLocalBoardJson(programId: string): any | null {
   if (!isServableProgramId(programId)) return null; // drafts are never served
   const filePath = join(BOARDS_DIR, `${programId}.json`);
   try {
-    return JSON.parse(readFileSync(filePath, 'utf8'));
+    // Virtual שער רוח placeholder slots ride along with the catalog (never in the data file).
+    return withGatewayPlaceholders(JSON.parse(readFileSync(filePath, 'utf8')));
   } catch {
     return null;
   }
