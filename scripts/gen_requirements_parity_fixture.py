@@ -26,8 +26,16 @@ BOARD = os.path.join(ROOT, "data", "boards", "mechanical_engineering_2027.json")
 OUT = os.path.join(ROOT, "tests", "api", "fixtures", "requirements_parity.json")
 
 
-def _course(course_id: str, hours: float | None) -> dict:
-    return {"course_id": course_id, "weekly_hours": hours}
+def _course(course_id: str, hours: float | None, source: dict | None = None) -> dict:
+    course = {"course_id": course_id, "weekly_hours": hours}
+    # Preserve annual-course identity: a year-long course spanning both
+    # halves of a year counts once toward the quota, without a duplicate
+    # warning — the parity cases must carry that signal like the real board.
+    if source and (source.get("is_annual") is True or source.get("placement_policy") == "annual"):
+        for key in ("is_annual", "placement_policy", "spans_semesters"):
+            if source.get(key) is not None:
+                course[key] = source[key]
+    return course
 
 
 def main() -> None:
@@ -36,7 +44,8 @@ def main() -> None:
     with open(BOARD, encoding="utf-8") as fh:
         real_board = json.load(fh)
     real_semesters = [
-        {"semester_id": s["semester_id"], "courses": [_course(c["course_id"], c.get("weekly_hours")) for c in s["courses"]]}
+        {"semester_id": s["semester_id"],
+         "courses": [_course(c["course_id"], c.get("weekly_hours"), c) for c in s["courses"]]}
         for s in real_board["semesters"]
     ]
     pools = {c["category_id"]: c["course_ids"] for c in block["categories"]}

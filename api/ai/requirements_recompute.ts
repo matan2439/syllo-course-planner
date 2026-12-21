@@ -102,9 +102,18 @@ export function recomputeRequirements(
 
   // Weekly hours per course: what is on the base board first, then the elective universe.
   const hoursById = new Map<string, number | null>();
+  // Annual (year-long) courses legitimately occupy both halves of one year:
+  // their degree hours count once, with no duplicate warning.
+  const annualSpansById = new Map<string, string[] | null>();
   const remember = (course: any) => {
     if (!course?.course_id) return;
     const id = normalizeCourseIdLikePython(String(course.course_id));
+    if (course.is_annual === true || course.placement_policy === 'annual') {
+      const spans = Array.isArray(course.spans_semesters)
+        ? course.spans_semesters.filter((x: unknown): x is string => typeof x === 'string')
+        : null;
+      if (!annualSpansById.has(id) || (spans && spans.length)) annualSpansById.set(id, spans);
+    }
     if (hoursById.has(id) && hoursById.get(id) !== null) return;
     hoursById.set(id, typeof course.weekly_hours === 'number' ? course.weekly_hours : null);
   };
@@ -112,17 +121,38 @@ export function recomputeRequirements(
   for (const course of meta.program_repository_courses ?? []) remember(course);
 
   const plannedIds = new Set<string>();
+  const placementsById = new Map<string, string[]>();
   let plannedHours = 0;
   let unknownHoursCount = 0;
   for (const semester of semesters) {
     for (const rawId of semester.courseIds) {
       if (!rawId) continue;
       const id = normalizeCourseIdLikePython(rawId);
+      const placements = placementsById.get(id) ?? [];
+      placements.push(semester.semesterId);
+      placementsById.set(id, placements);
+      // The same course placed twice counts once toward the hours quota.
+      if (plannedIds.has(id)) continue;
       plannedIds.add(id);
       const hours = hoursById.get(id);
       if (typeof hours === 'number') plannedHours += hours;
       else unknownHoursCount += 1;
     }
+  }
+  const duplicateWarnings: string[] = [];
+  for (const [id, placements] of placementsById) {
+    if (placements.length < 2) continue;
+    const semesterIds = [...new Set(placements)];
+    const spans = annualSpansById.get(id);
+    const isAnnualPair = annualSpansById.has(id) && (spans && spans.length
+      ? semesterIds.every((semesterId) => spans.includes(semesterId)) && placements.length === semesterIds.length
+      : semesterIds.length === 2 && placements.length === 2 &&
+        /^year_(\d+)_semester_a$/.test(semesterIds.find((x) => x.endsWith('_semester_a')) ?? '') &&
+        semesterIds.includes((semesterIds.find((x) => x.endsWith('_semester_a')) ?? '').replace('_semester_a', '_semester_b')));
+    if (isAnnualPair) continue;
+    duplicateWarnings.push(
+      `שיבוץ כפול: הקורס ${id} מופיע ${placements.length} פעמים על הלוח (${semesterIds.join(', ')}); הוא נספר פעם אחת בלבד במכסת השעות`,
+    );
   }
 
   const completed = new Set<string>((meta.completed_course_ids ?? []).map((c: string) => normalizeCourseIdLikePython(String(c))));
@@ -182,7 +212,7 @@ export function recomputeRequirements(
       satisfied, missing_count: Math.max(0, minimum - selected.length) };
   });
 
-  const warnings: string[] = [];
+  const warnings: string[] = [...duplicateWarnings];
   if (unknownHoursCount > 0) {
     warnings.push(`חלק מהשעות אינן ידועות ולכן חישוב המכסה חלקי (${unknownHoursCount} קורסים ללא שעות)`);
   }

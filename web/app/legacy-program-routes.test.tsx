@@ -18,11 +18,13 @@ describe('retired read-only routes', () => {
   test.each([
     ['board', BoardPage],
     ['repository', RepositoryPage],
-  ])('%s redirects to the planner and keeps a registered program', async (_name, Page) => {
+  ])('%s redirects to the planner and keeps a registered program', async (name, Page) => {
     await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow('NEXT_REDIRECT:/planner')
+    expect(redirect).toHaveBeenCalledWith(name === 'repository' ? '/planner?panel=courses' : '/planner')
     await expect(Page({
       searchParams: Promise.resolve({ program: 'mechanical_engineering_2025' }),
     })).rejects.toThrow('NEXT_REDIRECT:/planner?program=mechanical_engineering_2025')
+    expect(redirect).toHaveBeenCalledWith('/planner?program=mechanical_engineering_2025' + (name === 'repository' ? '&panel=courses' : ''))
   })
 
   test.each([

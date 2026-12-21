@@ -171,6 +171,48 @@ describe('PlannerWorker — goal-driven convergence', () => {
     expect(Math.max(...Object.values(w.getState().semesterLoads))).toBeLessThanOrEqual(26);
   });
 
+  it('recovers a wanted course stranded by its own unplaced prerequisite once degree hours are met (issue #75)', () => {
+    // Regression test restored at the worker level: the original issue #75
+    // test lived in planner_orchestrator.test.ts and was deleted with the
+    // retired LLM loop (8468cb4), leaving recoverUnplacedWantedCourses
+    // without coverage. Degree hours are already met by MAND + FLU1, so
+    // enumerateActions' degree-fill group never offers PREREQ (a plain
+    // elective, neither mandatory nor a category candidate), and WANTED
+    // itself fails strict-timing legality while PREREQ is missing — only
+    // the atomic bundle recovery in run() can place both.
+    const profiles = new Map<string, CourseProfile>();
+    profiles.set('MAND', profile('MAND', {
+      is_mandatory: true, course_type: 'mandatory', placement_policy: 'fixed',
+      recommended_semester: 'year_3_semester_a',
+      effective_allowed_semesters: ['year_3_semester_a'], hours: 5,
+    }));
+    profiles.set('FLU1', profile('FLU1', { category_id: 'fluids', hours: 4 }));
+    profiles.set('PREREQ', profile('PREREQ', { hours: 4 }));
+    profiles.set('WANTED', profile('WANTED', { hours: 4, is_wanted: true, prerequisites: ['PREREQ'] }));
+    const m: ConstraintModel = {
+      profiles, knownSemesterIds: SEMS,
+      completedCourseIds: new Set(),
+      requiredMandatoryCourseIds: ['MAND'],
+      categories: [{ id: 'fluids', name: 'זורמים', required: 1, candidateIds: ['FLU1'] }],
+      degreeRequiredHours: 9, priorHours: 0,
+      maxHoursPerSemester: 22, hardCap: 26,
+      disallowedCourseIds: new Set(), pinnedCourseIds: new Set(),
+      wantedCourseIds: new Set(['WANTED']),
+    };
+    const start: PlanState = emptyState(SEMS);
+    start.semesters['year_3_semester_a'] = ['MAND'];
+    start.semesters['year_3_semester_b'] = ['FLU1'];
+    const w = new PlannerWorker(m, start);
+    w.run();
+    const placed = placedCourseIds(w.getPlan());
+    expect(placed).toContain('PREREQ');
+    expect(placed).toContain('WANTED');
+    // Strict timing: the prerequisite lands in a strictly earlier semester.
+    expect(SEMS.indexOf(semesterOf(w.getPlan(), 'PREREQ')!))
+      .toBeLessThan(SEMS.indexOf(semesterOf(w.getPlan(), 'WANTED')!));
+    expect(w.validateCandidate().valid).toBe(true);
+  });
+
   it('places a hard-but-required course rather than stopping short (completion over difficulty, test 6)', () => {
     // EASY alone (4h) cannot reach the 8h target; HARD (difficulty 5) is required
     // to complete. High difficulty must never block a needed placement.

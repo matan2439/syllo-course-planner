@@ -24,23 +24,23 @@ describe('canonical planner entry routes', () => {
     ['plan', PlanPage],
     ['ai-plan', AiPlanPage],
     ['planner/native', NativePlannerPage],
-  ])('%s redirects to the canonical planner', async (_name, Page) => {
+  ])('%s redirects to the canonical planner', async (name, Page) => {
     await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow(
       'NEXT_REDIRECT:/planner',
     )
-    expect(redirect).toHaveBeenCalledWith('/planner')
+    expect(redirect).toHaveBeenCalledWith(name === 'ai-plan' ? '/planner?panel=agent' : '/planner')
   })
 
   test.each([
     ['plan', PlanPage],
     ['ai-plan', AiPlanPage],
     ['planner/native', NativePlannerPage],
-  ])('%s preserves a registered program selection', async (_name, Page) => {
+  ])('%s preserves a registered program selection', async (name, Page) => {
     await expect(Page({
       searchParams: Promise.resolve({ program: 'mechanical_engineering_2025' }),
     })).rejects.toThrow('NEXT_REDIRECT:/planner?program=mechanical_engineering_2025')
     expect(redirect).toHaveBeenCalledWith(
-      '/planner?program=mechanical_engineering_2025',
+      '/planner?program=mechanical_engineering_2025' + (name === 'ai-plan' ? '&panel=agent' : ''),
     )
   })
 

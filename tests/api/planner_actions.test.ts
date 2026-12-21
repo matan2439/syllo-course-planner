@@ -3,6 +3,7 @@
  */
 
 import { enumerateActions } from '../../api/ai/planner_actions';
+import { requiredButUnplacedCourseIds } from '../../api/ai/planner_goals';
 import { PlannerWorker } from '../../api/ai/planner_worker';
 import { type ConstraintModel, emptyState } from '../../api/ai/planner_types';
 import type { CourseProfile } from '../../api/ai/course_profile';
@@ -365,5 +366,127 @@ describe('enumerateActions — required-prerequisite ADDs are restricted to usef
       .map(a => (a as any).semesterId);
 
     expect(prereqAdds).toEqual(['year_3_semester_a']);
+  });
+});
+
+describe('enumerateActions — wanted course prerequisite chain (issue #75)', () => {
+  // Issue #75: a wanted (soft) course whose own prerequisite is an ordinary
+  // elective was never proposed once degree hours were already met — group 3
+  // offers the wanted course (illegal without its prerequisite) and group 4
+  // (the only group that could offer the bare prerequisite) is gated off.
+  // PlannerWorker's finishing bundle recovery covers run() convergence, but
+  // enumerateActions itself (lookahead rollout, beam/policy consumers) must
+  // also offer the chain, boundary-filtered like group 1b, WITHOUT seeding
+  // remainingMandatoryHours' reservation budget (planner_goals default).
+  it('proposes the prerequisite of an unplaced wanted course even when degree hours are already met, only at useful semesters', () => {
+    const profiles = new Map<string, CourseProfile>();
+    profiles.set('FILLER', profile('FILLER', { hours: 9 }));
+    profiles.set('WANTED', profile('WANTED', {
+      hours: 4, is_wanted: true,
+      effective_allowed_semesters: ['year_3_semester_b'], prerequisites: ['PREREQ'],
+    }));
+    // PREREQ is useful only in year_3_semester_a (strictly before WANTED's
+    // semester); year_4_semester_a can never satisfy the ordering.
+    profiles.set('PREREQ', profile('PREREQ', {
+      hours: 4, effective_allowed_semesters: ['year_3_semester_a', 'year_4_semester_a'],
+    }));
+
+    const m = baseModel({
+      profiles,
+      wantedCourseIds: new Set(['WANTED']),
+      degreeRequiredHours: 9, // already met by FILLER — group 4 is gated off
+    });
+    const state = emptyState(SEMS);
+    state.semesters['year_3_semester_a'] = ['FILLER'];
+
+    const actions = enumerateActions(state, m);
+    const prereqAdds = actions
+      .filter(a => a.type === 'ADD_COURSE' && (a as any).courseId === 'PREREQ')
+      .map(a => (a as any).semesterId);
+    expect(prereqAdds).toEqual(['year_3_semester_a']);
+    // The wanted course itself is still proposed exactly once per legal semester.
+    const wantedAdds = actions
+      .filter(a => a.type === 'ADD_COURSE' && (a as any).courseId === 'WANTED')
+      .map(a => (a as any).semesterId);
+    expect(new Set(wantedAdds).size).toBe(wantedAdds.length);
+    expect(wantedAdds.length).toBeGreaterThan(0);
+  });
+
+  it('proposes the full transitive prerequisite chain of a wanted course', () => {
+    const profiles = new Map<string, CourseProfile>();
+    profiles.set('FILLER', profile('FILLER', { hours: 9 }));
+    profiles.set('WANTED', profile('WANTED', {
+      hours: 4, is_wanted: true,
+      effective_allowed_semesters: ['year_4_semester_b'], prerequisites: ['MID'],
+    }));
+    profiles.set('MID', profile('MID', {
+      hours: 4, effective_allowed_semesters: ['year_4_semester_a'], prerequisites: ['BASE'],
+    }));
+    profiles.set('BASE', profile('BASE', {
+      hours: 4, effective_allowed_semesters: ['year_3_semester_b'],
+    }));
+
+    const m = baseModel({
+      profiles,
+      wantedCourseIds: new Set(['WANTED']),
+      degreeRequiredHours: 9,
+    });
+    const state = emptyState(SEMS);
+    state.semesters['year_3_semester_a'] = ['FILLER'];
+
+    const addIds = enumerateActions(state, m)
+      .filter(a => a.type === 'ADD_COURSE')
+      .map(a => (a as any).courseId);
+    expect(addIds).toContain('MID');
+    expect(addIds).toContain('BASE');
+  });
+
+  it('worker recovers wanted course + prerequisite end-to-end after both were removed (degree hours met)', () => {
+    const profiles = new Map<string, CourseProfile>();
+    profiles.set('MAND', profile('MAND', {
+      is_mandatory: true, hours: 5, course_type: 'mandatory', placement_policy: 'fixed',
+      effective_allowed_semesters: ['year_3_semester_a'],
+    }));
+    profiles.set('FLU1', profile('FLU1', { hours: 4 }));
+    profiles.set('PREREQ', profile('PREREQ', { hours: 4 }));
+    profiles.set('WANTED', profile('WANTED', {
+      hours: 4, is_wanted: true, prerequisites: ['PREREQ'],
+    }));
+
+    const m = baseModel({
+      profiles,
+      requiredMandatoryCourseIds: ['MAND'],
+      wantedCourseIds: new Set(['WANTED']),
+      degreeRequiredHours: 9, // MAND + FLU1 already meet it
+    });
+    const state = emptyState(SEMS);
+    state.semesters['year_3_semester_a'] = ['MAND', 'FLU1'];
+
+    const worker = new PlannerWorker(m, state, { lookahead: false });
+    worker.run(500, 'greedy');
+    const placed = Object.values(worker.getPlan().semesters).flat();
+    expect(placed).toContain('PREREQ');
+    expect(placed).toContain('WANTED');
+    expect(worker.validateCandidate().valid).toBe(true);
+  });
+});
+
+describe('requiredButUnplacedCourseIds — wanted chain is opt-in only (issue #75)', () => {
+  it('default (reservation-budget) seeding excludes a soft wanted chain; opt-in includes it', () => {
+    const profiles = new Map<string, CourseProfile>();
+    profiles.set('WANTED', profile('WANTED', {
+      hours: 4, is_wanted: true,
+      effective_allowed_semesters: ['year_3_semester_b'], prerequisites: ['PREREQ'],
+    }));
+    profiles.set('PREREQ', profile('PREREQ', {
+      hours: 4, effective_allowed_semesters: ['year_3_semester_a'],
+    }));
+    const m = baseModel({ profiles, wantedCourseIds: new Set(['WANTED']), degreeRequiredHours: 9 });
+    const state = emptyState(SEMS);
+    // remainingMandatoryHours / category reservation call the default — a soft
+    // preference must not reserve degree capacity.
+    expect([...requiredButUnplacedCourseIds(state, m)]).toEqual([]);
+    expect([...requiredButUnplacedCourseIds(state, m, { includeWantedCoursePrereqChain: true })].sort())
+      .toEqual(['PREREQ', 'WANTED']);
   });
 });

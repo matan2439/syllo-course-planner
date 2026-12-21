@@ -28,6 +28,9 @@ _FIXTURE_HTML  = Path("tests/fixtures/tau_course_details_fixture.html")
 
 @pytest.fixture(scope="module")
 def gql_body() -> list[dict]:
+    if not _GQL_CACHE.exists():
+        # data/raw_html/* is git-ignored (local TAU cache): absent in CI.
+        pytest.skip(f"Missing local fixture: {_GQL_CACHE} (git-ignored)")
     raw = json.loads(_GQL_CACHE.read_text(encoding="utf-8-sig"))
     return raw["data"]["results"]["body"]
 
@@ -394,7 +397,7 @@ def test_enrich_board_dry_run_no_write(tmp_path):
     board_copy = tmp_path / "board.json"
     shutil.copy(_BOARD_PATH, board_copy)
     before = board_copy.read_text(encoding="utf-8")
-    enrich_board(board_path=board_copy, dry_run=True, tcid="8715", shana="2026")
+    enrich_board(board_path=board_copy, dry_run=True, tcid="8715", shana="2026", offline=True)  # hermetic: no cache in CI, never fetch
     after = board_copy.read_text(encoding="utf-8")
     assert before == after, "dry_run must not modify the board JSON"
 

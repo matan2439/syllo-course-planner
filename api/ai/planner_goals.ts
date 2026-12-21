@@ -542,7 +542,11 @@ function isMandatoryCourseReachable(
  * mandatory course (or a course that's itself in
  * `requiredMandatoryCourseIds` and also someone else's prerequisite).
  */
-export function requiredButUnplacedCourseIds(state: PlanState, model: ConstraintModel): Set<string> {
+export function requiredButUnplacedCourseIds(
+  state: PlanState,
+  model: ConstraintModel,
+  opts: { includeWantedCoursePrereqChain?: boolean } = {},
+): Set<string> {
   const placed = new Set(placedCourseIds(state));
   const seen = new Set<string>();
 
@@ -567,10 +571,25 @@ export function requiredButUnplacedCourseIds(state: PlanState, model: Constraint
   // it here is what makes `enumerateActions`' group 1b propose it (and its
   // prerequisite chain) UNCONDITIONALLY — including once raw degree hours are
   // already met, which is exactly the case the old best-effort g5 path could
-  // never recover from. Deliberately NOT extended to `wantedCourseIds`, which
-  // stays a soft preference and must not distort mandatory reservation scoring
-  // (see PlannerWorker.recoverUnplacedWantedCourses' own docstring).
-  for (const id of [...model.requiredMandatoryCourseIds, ...(model.mustIncludeCourseIds ?? [])]) {
+  // never recover from.
+  //
+  // Issue #75 — `wantedCourseIds` (soft preference) is seeded ONLY when the
+  // caller opts in (`includeWantedCoursePrereqChain`), which only
+  // `enumerateActions` does: without it, a wanted course whose own
+  // prerequisite is an ordinary elective becomes permanently unplaceable in
+  // the action space once degree hours are met (group 3 offers the wanted
+  // course, illegal without its prerequisite; group 4, the only group that
+  // could offer the bare prerequisite, is gated off). The default stays
+  // mandatory/hard-only so `remainingMandatoryHours`' reservation budget and
+  // category-reservation scoring are byte-identical — a soft preference must
+  // never reserve degree capacity. PlannerWorker's atomic bundle recovery
+  // remains as the strict-improvement finishing pass on top of this.
+  const seedIds = [
+    ...model.requiredMandatoryCourseIds,
+    ...(model.mustIncludeCourseIds ?? []),
+    ...(opts.includeWantedCoursePrereqChain ? model.wantedCourseIds : []),
+  ];
+  for (const id of seedIds) {
     if (model.completedCourseIds.has(id)) continue;
     if (model.currentlyPlannedCourseIds?.has(id)) continue;
     if (isFullyPlaced(state, model, placed, id)) continue;
@@ -630,7 +649,11 @@ export function requiredButUnplacedCourseIds(state: PlanState, model: Constraint
  * "unconstrained," the same bias-toward-reachable default used everywhere
  * else here, never as "definitely unreachable."
  */
-export function requiredCourseSemesterBoundaries(state: PlanState, model: ConstraintModel): Map<string, number> {
+export function requiredCourseSemesterBoundaries(
+  state: PlanState,
+  model: ConstraintModel,
+  opts: { includeWantedCoursePrereqChain?: boolean } = {},
+): Map<string, number> {
   const placed = new Set(placedCourseIds(state));
   const boundaries = new Map<string, number>();
 
@@ -656,8 +679,16 @@ export function requiredCourseSemesterBoundaries(state: PlanState, model: Constr
   };
 
   // Same seeding as requiredButUnplacedCourseIds above — a hard user inclusion's
-  // prerequisites need the identical ordering boundaries.
-  for (const id of [...model.requiredMandatoryCourseIds, ...(model.mustIncludeCourseIds ?? [])]) {
+  // prerequisites need the identical ordering boundaries, and (issue #75,
+  // opt-in only) a wanted course's prerequisite chain needs them too, so
+  // enumerateActions never offers its prerequisite at a semester that could
+  // never satisfy the wanted course's strict-timing ordering.
+  const seedIds = [
+    ...model.requiredMandatoryCourseIds,
+    ...(model.mustIncludeCourseIds ?? []),
+    ...(opts.includeWantedCoursePrereqChain ? model.wantedCourseIds : []),
+  ];
+  for (const id of seedIds) {
     if (model.completedCourseIds.has(id)) continue;
     if (model.currentlyPlannedCourseIds?.has(id)) continue;
     if (isFullyPlaced(state, model, placed, id)) continue;

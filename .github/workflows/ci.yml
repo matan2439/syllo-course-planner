@@ -30,7 +30,6 @@ jobs:
       # for a pre-existing, already-tracked reason. Remove continue-on-error
       # once #16 is resolved and this job's own diff is what should gate merges.
       - name: Run pytest (known pre-existing failures — see issue #16, non-blocking)
-        continue-on-error: true
         run: python -m pytest --tb=short -q
 
   # ── TypeScript API tests (root api/) ────────────────────────────────────────

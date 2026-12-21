@@ -81,6 +81,24 @@ describe('UnifiedPlannerWorkspace', () => {
     expect(toggle).toHaveFocus()
   })
 
+  test('moves keyboard focus and selection together across the RTL tools', () => {
+    renderWorkspace()
+    fireEvent.click(screen.getByRole('button', { name: 'פתח כלי תכנון' }))
+    const courses = screen.getByRole('tab', { name: 'קורסים' })
+    const agent = screen.getByRole('tab', { name: 'עוזר AI' })
+    courses.focus()
+    for (const [key, target, other] of [
+      ['ArrowLeft', agent, courses], ['ArrowRight', courses, agent],
+      ['End', agent, courses], ['Home', courses, agent],
+    ] as const) {
+      fireEvent.keyDown(other, { key })
+      expect(target).toHaveFocus()
+      expect(target).toHaveAttribute('tabindex', '0')
+      expect(other).toHaveAttribute('tabindex', '-1')
+      expect(screen.getByRole('tabpanel', { name: target.textContent! })).toBeVisible()
+    }
+  })
+
   test('renders one journey, one repository and one rail in one iframe-free RTL workspace', () => {
     const { container } = renderWorkspace()
 

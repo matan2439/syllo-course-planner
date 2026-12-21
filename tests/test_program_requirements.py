@@ -230,6 +230,34 @@ def test_remaining_hours_zero_when_exceeds():
     assert r["remaining_hours"] == 0.0
 
 
+def test_duplicate_course_warns_and_counts_once_toward_quota():
+    prog = _prog(total_hours=20, categories=[_cat("A", "קטגוריה A", 2, ["C1", "C2"])])
+    board = _board(
+        ("year_3_semester_a", [("C1", 3.0)]),
+        ("year_4_semester_a", [("C1", 3.0)]),
+    )
+    r = validate_program_plan(board, prog, [])
+    assert r["planned_hours"] == pytest.approx(3.0)
+    assert r["remaining_hours"] == pytest.approx(17.0)
+    assert r["category_results"][0]["selected_count"] == 1
+    assert any("שיבוץ כפול" in w and "C1" in w and "פעם אחת בלבד במכסת השעות" in w
+               for w in r["warnings"])
+
+
+def test_annual_course_counts_once_without_duplicate_warning():
+    prog = _prog(total_hours=20)
+    annual = {"course_id": "ANN1", "weekly_hours": 4.0, "prerequisites": [],
+              "is_annual": True,
+              "spans_semesters": ["year_3_semester_a", "year_3_semester_b"]}
+    board = {"semesters": [
+        {"semester_id": "year_3_semester_a", "courses": [dict(annual)]},
+        {"semester_id": "year_3_semester_b", "courses": [dict(annual)]},
+    ]}
+    r = validate_program_plan(board, prog, [])
+    assert r["planned_hours"] == pytest.approx(4.0)
+    assert not any("שיבוץ כפול" in w for w in r["warnings"])
+
+
 # ---------------------------------------------------------------------------
 # 4. Unknown hours warning
 # ---------------------------------------------------------------------------

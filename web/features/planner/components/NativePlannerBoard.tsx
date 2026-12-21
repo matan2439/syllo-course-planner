@@ -7,6 +7,7 @@ import { EmptyState } from '../../../components/ui'
 import type { BoardVM, CourseVM } from '../../../lib/board'
 import type { PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { annualBandsOf } from '../../../lib/planner/annual-bands'
+import { duplicateCoursePlacements, duplicateCourseWarningHe } from '../../../lib/planner/duplicate-courses'
 import { useLocale } from '../../locale/LocaleProvider'
 import { semesterLabel } from '../../locale/semester-label'
 
@@ -136,8 +137,21 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
   </>
   if (!chrome) return columns
 
+  const duplicates = duplicateCoursePlacements(board)
   return (
     <div className="flex flex-col gap-2">
+    {duplicates.length > 0 && (
+      <div role="alert" className="rounded-xl border border-amber-400/60 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+        <ul className="flex flex-col gap-1">
+          {duplicates.map((duplicate) => (
+            <li key={duplicate.courseId}>
+              {t(duplicateCourseWarningHe(duplicate),
+                `Warning: "${duplicate.name}" (${duplicate.courseId}) appears more than once on the board (${duplicate.semesterTitles.join(', ')}). It counts only once toward the hours quota; remove one placement.`)}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
     <div
       role="list"
