@@ -49,3 +49,12 @@ test('plan-actions menu is viewport-pinned on phones and stops above the bottom 
   const header = mobile.match(/\.header-popover\s*\{([^}]*)\}/s)[1];
   expect(header).toContain('var(--planner-bottom-bar-offset)');
 });
+
+test('header popovers size from their measured top, not a fixed 8rem guess', () => {
+  for (const f of ['web/features/auth/AccountButton.tsx', 'web/features/planner/components/ProgressBadge.tsx']) {
+    const src = read(f);
+    expect(src).toContain('--header-popover-top');
+    expect(src).toContain('max-h-[calc(100dvh-var(--header-popover-top,8rem)-0.5rem)]');
+    expect(src).not.toContain('max-h-[calc(100dvh-8rem)]');
+  }
+});

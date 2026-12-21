@@ -235,7 +235,7 @@ export default function AccountButton() {
           role="dialog"
           aria-label={user ? t('החשבון שלי', 'My account') : accountAvailable ? t('התחברות לחשבון', 'Sign in to your account') : t('הפרופיל שלי', 'My profile')}
           dir={dir}
-          className="header-popover absolute end-0 top-full z-50 mt-2 max-h-[calc(100dvh-8rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-4 text-sm shadow-[var(--shadow-premium)]"
+          className="header-popover absolute end-0 top-full z-50 mt-2 max-h-[calc(100dvh-var(--header-popover-top,8rem)-0.5rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border)] bg-[var(--surface-panel)] p-4 text-sm shadow-[var(--shadow-premium)]"
         >
           <AccountPanel onDone={() => setOpen(false)} />
         </div>
