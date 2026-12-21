@@ -169,7 +169,7 @@ export default function CompletedCoursesPanel({
                     checked={value.statuses[c.courseId] === 'completed'}
                     onChange={(e) => setMany([c.courseId], e.target.checked)} />
                   <span className="min-w-0 flex-1">{c.nameHe}</span>
-                  <span className="shrink-0 text-[var(--text-muted)]">{c.creditHours} {t('ש״ש', 'weekly hours')}</span>
+                  <span className="shrink-0 text-[var(--text-muted)]">{c.weeklyHours} {t('ש״ש', 'weekly hours')}</span>
                 </label>
               ))}
             </fieldset>

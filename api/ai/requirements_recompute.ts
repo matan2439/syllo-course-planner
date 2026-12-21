@@ -28,6 +28,7 @@ export type RecomputedRequirements = {
     name_he: string;
     min_courses: number;
     needs_review: boolean;
+    is_core: boolean;
     selected_courses: string[];
     selected_count: number;
     satisfied: boolean;
@@ -156,7 +157,11 @@ export function recomputeRequirements(
   }
 
   const completed = new Set<string>((meta.completed_course_ids ?? []).map((c: string) => normalizeCourseIdLikePython(String(c))));
-  const allCourseIds = new Set<string>([...completed, ...plannedIds]);
+  // Named completed / currently-taking courses are progress toward their
+  // category and the core total, not only toward group unions: a completed
+  // core course must move the core header, not just its subcategory row.
+  const identified = identifiedProgress.map((c) => normalizeCourseIdLikePython(String(c)));
+  const allCourseIds = new Set<string>([...completed, ...plannedIds, ...identified]);
 
   const mandatoryIds = (block.mandatory_course_ids as string[]).map((c) => normalizeCourseIdLikePython(String(c)));
   const missingMandatory = mandatoryIds.filter((id) => !allCourseIds.has(id));
@@ -178,6 +183,7 @@ export function recomputeRequirements(
       name_he: cat.name_he ?? cat.category_id,
       min_courses: minCourses,
       needs_review: needsReview,
+      is_core: cat.is_core,
       selected_courses: selected,
       selected_count: count,
       satisfied,

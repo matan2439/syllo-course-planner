@@ -267,7 +267,7 @@ def write_early_year_index(boards_dir: Path = BOARDS_DIR, path: Path = EARLY_YEA
                 "courseId": course["course_id"],
                 "nameHe": course["name_he"],
                 "semesterId": semester["semester_id"],
-                "creditHours": course.get("credits") or 0,
+                "weeklyHours": course.get("weekly_hours") or 0,
             }
             for semester in board["semesters"]
             for course in semester["courses"]

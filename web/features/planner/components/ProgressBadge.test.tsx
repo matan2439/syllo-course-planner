@@ -35,6 +35,20 @@ test('shows hours per category and counts completed courses toward the minimum',
   expect(screen.getByText('3/3', { exact: false })).toHaveTextContent('הושלם 3/3')
 })
 
+test('a named completed core course moves the core header, not only its subcategory row', () => {
+  const vm: RequirementsVM = {
+    ...VM,
+    categories: [
+      { ...VM.categories[0], isCore: true },
+      VM.categories[1],
+    ],
+  }
+  render(<ProgressBadge requirements={vm} categoryProgress={{ fluids: { hours: 3.5, count: 1 } }} />)
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.getByText('ליבה 1/6')).toBeInTheDocument()
+  expect(screen.getByText('1/1', { exact: false })).toHaveTextContent('הושלם 1/1')
+})
+
 test('marks each category with a dot in its board color', () => {
   const { container } = render(<ProgressBadge requirements={VM} />)
   fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))

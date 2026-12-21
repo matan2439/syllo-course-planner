@@ -23,8 +23,12 @@ export interface EarlyYearCourse {
   nameHe: string
   /** The program's own early-year semester bucket (grouping/display only). */
   semesterId: string
-  /** Authoritative credit hours — the only source for completed-credit accounting. */
-  creditHours: number
+  /**
+   * Authoritative weekly hours (ש״ש) — the degree-quota unit, and the only
+   * source for completed-credit accounting. Not נק״ז credits: mixing the two
+   * undercounts completed Years 1–2 credit against the weekly-hours quota.
+   */
+  weeklyHours: number
 }
 
 export interface EarlyYearSemester {
@@ -65,9 +69,9 @@ export function earlyYearCoursesFor(programId: string): EarlyYearCourse[] {
   return family ? index[family] : []
 }
 
-/** Authoritative credit hours by course id for a program's early years. */
+/** Authoritative weekly hours by course id for a program's early years. */
 export function earlyYearHoursById(programId: string): Record<string, number> {
   const out: Record<string, number> = {}
-  for (const c of earlyYearCoursesFor(programId)) out[c.courseId] = c.creditHours
+  for (const c of earlyYearCoursesFor(programId)) out[c.courseId] = c.weeklyHours
   return out
 }

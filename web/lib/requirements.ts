@@ -11,6 +11,7 @@ type RawCategoryResult = {
   category_id: string
   name_he: string
   min_courses: number
+  is_core?: boolean
   selected_count: number
   satisfied: boolean
   missing_count: number
@@ -34,6 +35,8 @@ export type RequirementCategoryVM = {
   id: string
   title: string
   minCourses: number
+  /** Core categories feed the core-courses total; absent on older snapshots. */
+  isCore?: boolean
   selectedCount: number
   satisfied: boolean
   missingCount: number
@@ -72,6 +75,7 @@ export function adaptRequirements(raw: RawBoard): RequirementsVM | null {
       id: c.category_id,
       title: c.name_he,
       minCourses: c.min_courses,
+      ...(c.is_core != null ? { isCore: c.is_core } : {}),
       selectedCount: c.selected_count,
       satisfied: c.satisfied,
       missingCount: c.missing_count,
@@ -98,6 +102,7 @@ export function adaptRequirementsFromModel(model: BoardModel): RequirementsVM | 
     core: { selected: v.coreCoursesSelected, min: v.coreCoursesTotalMin, satisfied: v.coreCoursesSatisfied },
     categories: v.categories.map((c) => ({
       id: c.categoryId, title: c.nameHe, minCourses: c.minCourses,
+      ...(c.isCore != null ? { isCore: c.isCore } : {}),
       selectedCount: c.selectedCount, satisfied: c.satisfied, missingCount: c.missingCount,
       selectedCourseIds: c.selectedCourseIds ?? [],
     })),
