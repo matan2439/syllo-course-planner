@@ -90,3 +90,14 @@ test('drops falsy prerequisite ids and keeps only real ones', () => {
   });
   expect(vm.prerequisites).toEqual([{ id: '0542-3001', name: 'מכניקה' }]);
 });
+
+test('passes prerequisite status and label through from the repository VM', () => {
+  const vm = buildCourseDetails({
+    id: '0542-4123', name: 'תהליכי מעבר חום וחומר', weeklyHours: 4, credits: 4,
+    prerequisites: [{ id: '0542-2500', name: 'מכניקת הזורמים (1)' }],
+    prerequisiteStatus: 'verified',
+    prerequisitesLabel: 'מכניקת הזורמים (1)',
+  } as never);
+  expect(vm).toMatchObject({ credits: 4, weeklyHours: 4, prerequisiteStatus: 'verified', prerequisitesLabel: 'מכניקת הזורמים (1)' });
+  expect(buildCourseDetails({ course_id: 'x' }).prerequisiteStatus).toBe('unknown');
+});

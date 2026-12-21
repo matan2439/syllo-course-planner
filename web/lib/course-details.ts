@@ -8,7 +8,9 @@
  *
  * Pure presentation mapping: no selection, eligibility, scoring or board logic.
  */
-import type { RepositoryAssessment, RepositoryGradeSummary } from './repository'
+import type { PrerequisiteStatusVM, RepositoryAssessment, RepositoryGradeSummary } from './repository'
+
+export type { PrerequisiteStatusVM }
 
 export type CoursePrereq = { id: string; name: string | null }
 
@@ -20,6 +22,10 @@ export type CourseDetailsVM = {
   category: string | null
   offered: string[]
   prerequisites: CoursePrereq[]
+  /** 'unknown' (default) must never render as "אין דרישות קדם" — only 'verified_none' may. */
+  prerequisiteStatus?: PrerequisiteStatusVM
+  /** Faithful AND/OR rendering from the official catalog, when available. */
+  prerequisitesLabel?: string | null
   syllabusUrl: string | null
   assessment?: RepositoryAssessment
   gradeSummary?: RepositoryGradeSummary | null
@@ -46,6 +52,8 @@ export type RawCourseDetails = {
   offered?: string[] | null
   prerequisite_details?: RawPrereq[] | null
   prerequisites?: Array<string | RawPrereq> | null
+  prerequisiteStatus?: PrerequisiteStatusVM | null
+  prerequisitesLabel?: string | null
   syllabus_url?: string | null
   syllabusUrl?: string | null
   assessment?: RepositoryAssessment
@@ -67,6 +75,7 @@ function normalizePrereqs(raw: RawCourseDetails): CoursePrereq[] {
 
 export function buildCourseDetails(raw: RawCourseDetails): CourseDetailsVM {
   const id = raw.course_id ?? raw.id ?? ''
+  const prerequisites = normalizePrereqs(raw)
   return {
     id,
     // Real data ships name_he: null rows — never let a null/empty name render.
@@ -75,7 +84,10 @@ export function buildCourseDetails(raw: RawCourseDetails): CourseDetailsVM {
     credits: raw.credits ?? null,
     category: raw.program_category_name_he ?? raw.category ?? null,
     offered: raw.offered_semesters ?? raw.offered ?? [],
-    prerequisites: normalizePrereqs(raw),
+    prerequisites,
+    prerequisiteStatus:
+      raw.prerequisiteStatus ?? (prerequisites.length > 0 ? 'verified' : 'unknown'),
+    prerequisitesLabel: raw.prerequisitesLabel ?? null,
     syllabusUrl: raw.syllabus_url ?? raw.syllabusUrl ?? null,
     ...(raw.assessment ? { assessment: raw.assessment } : {}),
     ...(raw.gradeSummary !== undefined ? { gradeSummary: raw.gradeSummary } : {}),

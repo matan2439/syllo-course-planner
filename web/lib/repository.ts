@@ -16,6 +16,9 @@ type RawRepoCourse = {
   syllabus_url: string | null
   is_mandatory?: boolean
   is_placeholder?: boolean
+  credits?: number | null
+  prerequisite_details?: Array<{ course_id?: string | null; name_he?: string | null }> | null
+  prerequisites?: Array<string | { course_id?: string | null; id?: string | null; name_he?: string | null; name?: string | null }> | null
   effective_allowed_semesters?: string[] | null
   assessment_type?: string | null
   assessment_text_raw?: string | null
@@ -41,10 +44,28 @@ export type RepositoryGradeSummary = {
   sources: Array<{ label: string; url: string | null; snapshotAt?: string | null }>
 }
 
+export type RepositoryPrerequisite = { id: string; name: string | null }
+/**
+ * What the official prerequisite catalog (data/prerequisites/tau.json) proves:
+ * 'verified' — prerequisites are listed; 'verified_none' — the registrar holds
+ * none; 'unknown' — no verified answer, which must never render as "אין דרישות קדם".
+ */
+export type PrerequisiteStatusVM = 'verified' | 'verified_none' | 'unknown'
+export type RepositoryPrerequisiteDetails = {
+  status: PrerequisiteStatusVM
+  prerequisites: RepositoryPrerequisite[]
+  /** Faithful Hebrew rendering of the AND/OR expression, e.g. "א וגם (ב או ג)". */
+  label: string | null
+}
+
 export type RepoCourseVM = {
   id: string
   name: string
   weeklyHours: number | null
+  credits?: number | null
+  prerequisites?: RepositoryPrerequisite[]
+  prerequisiteStatus?: PrerequisiteStatusVM
+  prerequisitesLabel?: string | null
   offered: string[]
   difficulty: string | null
   syllabusUrl: string | null
@@ -102,7 +123,84 @@ function boardGradeOf(course: RawRepoCourse): RepositoryGradeSummary | null {
   }
 }
 
-export function adaptRepository(raw: RawBoard, gradeSummaries: Readonly<Record<string, RepositoryGradeSummary | null>> = {}): RepositoryVM {
+type PrerequisiteExpression =
+  | { course: string }
+  | { all: PrerequisiteExpression[] }
+  | { any: PrerequisiteExpression[] }
+
+type RawPrerequisiteRecord = {
+  status?: string | null
+  expression?: PrerequisiteExpression | null
+  course_names?: Record<string, string> | null
+}
+
+function flattenExpression(expr: PrerequisiteExpression | null | undefined, names: Record<string, string>, out: RepositoryPrerequisite[], seen: Set<string>) {
+  if (!expr) return
+  if ('course' in expr) {
+    if (expr.course && !seen.has(expr.course)) {
+      seen.add(expr.course)
+      out.push({ id: expr.course, name: names[expr.course] ?? null })
+    }
+    return
+  }
+  for (const child of 'all' in expr ? expr.all : expr.any) flattenExpression(child, names, out, seen)
+}
+
+function expressionLabel(expr: PrerequisiteExpression, names: Record<string, string>, parentOp?: 'all' | 'any'): string {
+  if ('course' in expr) return names[expr.course] ?? expr.course
+  const op = 'all' in expr ? 'all' : 'any'
+  const joined = ('all' in expr ? expr.all : expr.any)
+    .map((child) => expressionLabel(child, names, op))
+    .join(op === 'all' ? ' וגם ' : ' או ')
+  return parentOp && parentOp !== op ? `(${joined})` : joined
+}
+
+/**
+ * Pure mapping of the committed official prerequisite catalog
+ * (data/prerequisites/tau.json `courses`) to per-course display details.
+ * Only 'verified' / 'verified_none' are official answers; every other status
+ * (none_listed, not_in_catalog, missing) stays 'unknown'.
+ */
+export function prerequisiteDetailsFromCatalog(
+  courses: Readonly<Record<string, RawPrerequisiteRecord>> | null | undefined,
+): Record<string, RepositoryPrerequisiteDetails> {
+  const details: Record<string, RepositoryPrerequisiteDetails> = {}
+  for (const [courseId, record] of Object.entries(courses ?? {})) {
+    const names = record?.course_names ?? {}
+    const prerequisites: RepositoryPrerequisite[] = []
+    flattenExpression(record?.expression, names, prerequisites, new Set())
+    if (record?.status === 'verified' && prerequisites.length > 0 && record.expression) {
+      details[courseId] = { status: 'verified', prerequisites, label: expressionLabel(record.expression, names) }
+    } else if (record?.status === 'verified_none') {
+      details[courseId] = { status: 'verified_none', prerequisites: [], label: null }
+    } else {
+      details[courseId] = { status: 'unknown', prerequisites: [], label: null }
+    }
+  }
+  return details
+}
+
+function rawPrerequisiteDetails(course: RawRepoCourse): RepositoryPrerequisiteDetails {
+  // A שער רוח placeholder is a virtual slot, not an official course: no prerequisites by construction.
+  if (course.is_placeholder) return { status: 'verified_none', prerequisites: [], label: null }
+  const source = course.prerequisite_details ?? course.prerequisites ?? []
+  const prerequisites = source
+    .map((p) => typeof p === 'string'
+      ? { id: p, name: null }
+      : { id: p.course_id ?? ('id' in p ? p.id : null) ?? '', name: p.name_he ?? ('name' in p ? p.name : null) ?? null })
+    .filter((p) => p.id)
+  // An empty board list proves nothing (placed courses ship [] even with real
+  // prerequisites), so only a non-empty list is a verified answer here.
+  return prerequisites.length
+    ? { status: 'verified', prerequisites, label: null }
+    : { status: 'unknown', prerequisites: [], label: null }
+}
+
+export function adaptRepository(
+  raw: RawBoard,
+  gradeSummaries: Readonly<Record<string, RepositoryGradeSummary | null>> = {},
+  prerequisiteDetails: Readonly<Record<string, RepositoryPrerequisiteDetails>> = {},
+): RepositoryVM {
   const courses = (raw.metadata?.program_repository_courses ??
     []) as RawRepoCourse[]
 
@@ -121,11 +219,16 @@ export function adaptRepository(raw: RawBoard, gradeSummaries: Readonly<Record<s
       byId.set(catId, cat)
       categories.push(cat) // first-appearance order, as shipped by the data
     }
+    const prereq = prerequisiteDetails[c.course_id] ?? rawPrerequisiteDetails(c)
     cat.courses.push({
       id: c.course_id,
       // Real data has rows with name_he: null — never let null reach the UI
       name: c.name_he ?? `קורס ${c.course_id}`,
       weeklyHours: c.weekly_hours,
+      credits: typeof c.credits === 'number' && Number.isFinite(c.credits) ? c.credits : null,
+      prerequisites: prereq.prerequisites,
+      prerequisiteStatus: prereq.status,
+      prerequisitesLabel: prereq.label,
       offered: c.offered_semesters ?? [],
       difficulty: c.difficulty_level,
       syllabusUrl: c.syllabus_url,

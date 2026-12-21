@@ -1,0 +1,28 @@
+import { render, screen } from '@testing-library/react'
+import CourseDetailsPanel from './CourseDetailsPanel'
+import type { CourseDetailsVM } from '../../../lib/course-details'
+
+const base: CourseDetailsVM = {
+  id: '0542-4123', name: 'תהליכי מעבר חום וחומר', weeklyHours: 4, credits: 4,
+  category: null, offered: ['B'], prerequisites: [{ id: '0542-2500', name: 'מכניקת הזורמים (1)' }],
+  prerequisiteStatus: 'verified', prerequisitesLabel: 'מכניקת הזורמים (1)', syllabusUrl: null,
+}
+
+test('shows verified prerequisites, credits and weekly hours instead of "אין דרישות קדם"', () => {
+  render(<CourseDetailsPanel course={base} onClose={() => {}} />)
+  expect(screen.getByText(/מכניקת הזורמים \(1\)/)).toBeInTheDocument()
+  expect(screen.queryByText('אין דרישות קדם')).not.toBeInTheDocument()
+  expect(screen.getByText('4 נ״ז')).toBeInTheDocument()
+  expect(screen.getByText('4 ש״ש')).toBeInTheDocument()
+})
+
+test('unknown prerequisite data is not presented as "אין דרישות קדם"', () => {
+  render(<CourseDetailsPanel course={{ ...base, prerequisites: [], prerequisiteStatus: 'unknown', prerequisitesLabel: null }} onClose={() => {}} />)
+  expect(screen.queryByText('אין דרישות קדם')).not.toBeInTheDocument()
+  expect(screen.getByText(/לא ידוע/)).toBeInTheDocument()
+})
+
+test('verified-none still shows "אין דרישות קדם"', () => {
+  render(<CourseDetailsPanel course={{ ...base, prerequisites: [], prerequisiteStatus: 'verified_none', prerequisitesLabel: null }} onClose={() => {}} />)
+  expect(screen.getByText('אין דרישות קדם')).toBeInTheDocument()
+})

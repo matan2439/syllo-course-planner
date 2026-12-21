@@ -3,7 +3,7 @@
  * → grouped view model for the Next-native read-only repository surface.
  * Pure presentation mapping; no selection/eligibility logic.
  */
-import { adaptRepository } from './repository';
+import { adaptRepository, prerequisiteDetailsFromCatalog } from './repository';
 
 const rawBoard = {
   semesters: [],
@@ -149,4 +149,32 @@ test('שער רוח placeholder is flagged as such and its assessment stays unkn
   expect(placeholder).toMatchObject({ isPlaceholder: true, assessment: { kind: 'unknown' } })
   expect(paper.isPlaceholder).toBeUndefined()
   expect(paper.assessment?.kind).toBe('assignment')
+})
+
+test('carries credits and verified prerequisites (with OR label) into the repository VM', () => {
+  const details = prerequisiteDetailsFromCatalog({
+    '0542-4123': {
+      status: 'verified',
+      expression: { all: [{ course: '0542-2500' }, { any: [{ course: '0542-3620' }, { course: '0542-2600' }] }] },
+      course_names: { '0542-2500': 'מכניקת הזורמים (1)', '0542-3620': 'מעבר חום', '0542-2600': 'תרמודינמיקה (1)' },
+    },
+    '0542-4120': { status: 'verified_none', expression: null },
+    '0542-4460': { status: 'none_listed', expression: null },
+  })
+  const repo = adaptRepository({ semesters: [], metadata: { program_repository_courses: [
+    { ...rawBoard.metadata.program_repository_courses[2], credits: 4 },
+    { ...rawBoard.metadata.program_repository_courses[0], credits: 3.5 },
+    { ...rawBoard.metadata.program_repository_courses[1] },
+  ] } }, {}, details)
+  const byId = Object.fromEntries(repo.categories.flatMap((c) => c.courses).map((c) => [c.id, c]))
+  expect(byId['0542-4123']).toMatchObject({ credits: 4, prerequisiteStatus: 'verified' })
+  expect(byId['0542-4123'].prerequisites).toEqual([
+    { id: '0542-2500', name: 'מכניקת הזורמים (1)' },
+    { id: '0542-3620', name: 'מעבר חום' },
+    { id: '0542-2600', name: 'תרמודינמיקה (1)' },
+  ])
+  expect(byId['0542-4123'].prerequisitesLabel).toBe('מכניקת הזורמים (1) וגם (מעבר חום או תרמודינמיקה (1))')
+  expect(byId['0542-4120']).toMatchObject({ credits: 3.5, prerequisiteStatus: 'verified_none', prerequisites: [] })
+  // none_listed is NOT verified-none: the UI must not claim "אין דרישות קדם".
+  expect(byId['0542-4460']).toMatchObject({ credits: null, prerequisiteStatus: 'unknown', prerequisites: [] })
 })
