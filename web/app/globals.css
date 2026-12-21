@@ -27,6 +27,21 @@
     linear-gradient(135deg, #FAFAFC 0%, #EEF0F5 48%, #D6CCFF 100%);
   --syllo-bg-duration: 28s;
 
+  /* Overlay stacking scale — the ONLY z-index values floating UI may use.
+     Board content is auto/0; every bar/popover/drawer sits on this ladder so
+     a menu can never paint under the board, a banner, or another bar.
+     Ancestors with backdrop-filter/transform create stacking contexts, so a
+     popover's own z-index only competes inside its ancestor: the ancestor
+     itself (toolbar, header) must carry the ladder value. */
+  --z-toolbar: 30;      /* planner toolbar + its plan-actions menu */
+  --z-rail: 40;         /* courses/assistant rail */
+  --z-bottom-bar: 45;   /* phone bottom tab bar */
+  --z-header: 50;       /* site header + account/progress popovers */
+  --z-profile: 60;      /* profile popover */
+  --z-modal: 80;        /* course details modal */
+  --z-tour: 90;         /* site tour */
+  --z-top-modal: 100;   /* buy-credits / admin dialogs */
+
   --cat-fluids-accent:  #0E7490; --cat-fluids-bg:  rgba(8,145,178,.12);
   --cat-solids-accent:  #B45309; --cat-solids-bg:  rgba(217,119,6,.12);
   --cat-systems-accent: #6D28D9; --cat-systems-bg: rgba(124,58,237,.11);
@@ -192,18 +207,21 @@ body {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
-.rise   { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* backwards, not both: a retained fill keeps transform/opacity applied,
+   holding every .rise element in its own stacking context forever. */
+.rise   { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
 .rise-1 { animation-delay: 0.06s; }
 .rise-2 { animation-delay: 0.12s; }
 .rise-3 { animation-delay: 0.18s; }
 
 /* ── Route transition (Next template.tsx remounts per navigation) ── */
 @keyframes route-fade {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
-/* backwards, not both: a forwards-filled transform animation keeps the wrapper a
-   containing block, which anchors every position:fixed panel to the page instead of the viewport. */
+/* Opacity only, backwards fill: a transform here would make the wrapper the
+   containing block for every position:fixed bar/popover during the entrance,
+   anchoring them to the page instead of the viewport (bars jumping/stacking). */
 .route-fade { animation: route-fade 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
 
 /* ── Course details modal: one subtle scale+fade entrance (Emil restraint for
@@ -217,13 +235,18 @@ body {
 .course-detail-panel   { animation: detail-panel-in 0.16s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 
 /* ── Unified academic workbench ── */
-.planner-workbench { position: relative; min-height: 32rem; }
+/* Board containment: card backdrop-blurs, .rise columns and highlight rings
+   can never escape above the toolbar/header/bottom bar. The rail lives
+   inside and is contained with it (it docks beside / replaces the board);
+   profile popover, tour and bottom bar are outside and keep their ladder
+   values. */
+.planner-workbench { position: relative; z-index: 0; isolation: isolate; min-height: 32rem; }
 .planner-board-canvas { min-width: 0; width: 100%; }
 .planner-board-canvas .planner-journey { display: block; }
 .planner-board-canvas .planner-board-region { width: 100%; }
 .planner-rail {
   position: fixed;
-  z-index: 40;
+  z-index: var(--z-rail);
   top: 6rem;
   bottom: 1rem;
   inset-inline-start: 1rem;
@@ -267,7 +290,13 @@ body {
 }
 .planner-rail-tab:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 .planner-toolbar {
-  /* Part of the board's frame: it scrolls with the board instead of floating over it. */
+  /* Part of the board's frame: it scrolls with the board instead of floating over it.
+     position+z-index are load-bearing: backdrop-filter makes this a stacking
+     context, so without them the following board/setup banner (later in the
+     DOM, with their own transforms/backdrops) paint OVER the plan-actions
+     menu inside the toolbar no matter what z-index the menu itself has. */
+  position: relative;
+  z-index: var(--z-toolbar);
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
   padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 1rem;
   background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px);
@@ -285,7 +314,7 @@ body {
 .planner-rail-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
 .planner-rail-body[hidden] { display: none; }
 .planner-profile-popover {
-  position: fixed; z-index: 60; width: min(24rem, calc(100vw - 1rem));
+  position: fixed; z-index: var(--z-profile); width: min(24rem, calc(100vw - 1rem));
   max-height: calc(100dvh - 5rem); overscroll-behavior: contain; overflow-y: auto; padding: 1rem;
   border: 1px solid var(--border); border-radius: 1rem;
   background: var(--surface-panel); box-shadow: var(--shadow-premium);
@@ -568,7 +597,7 @@ body {
   .planner-rail[data-open="true"] { animation: none; }
   .planner-rail [data-drag-handle] { display: none; }
   .planner-bottom-bar {
-    position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
+    position: fixed; z-index: var(--z-bottom-bar); left: 0; right: 0; bottom: 0;
     display: flex; gap: .25rem; padding: .4rem .75rem calc(.4rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--border);
     background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px);
@@ -589,6 +618,16 @@ body {
   .header-popover {
     position: fixed; inset-inline: 1rem; width: auto;
     top: var(--header-popover-top, 8rem);
+    max-height: calc(100dvh - var(--header-popover-top, 8rem) - var(--planner-bottom-bar-offset) - .5rem);
+  }
+  /* Plan-actions menu: anchored absolute it can run off the phone edge or
+     under the bottom bar depending where the ⋯ button wrapped. Pin it to
+     the viewport under the button (JS sets --plan-menu-top), full-width
+     inset, stopping above the bottom bar. */
+  .plan-actions-menu {
+    position: fixed; inset-inline: 1rem; width: auto; max-width: none;
+    top: var(--plan-menu-top, 10rem);
+    max-height: calc(100dvh - var(--plan-menu-top, 10rem) - var(--planner-bottom-bar-offset) - .5rem);
   }
   /* iOS Safari zooms (and shifts fixed bars) when a focused field is <16px. */
   input, select, textarea { font-size: 16px !important; }
@@ -810,7 +849,7 @@ body {
 :root[data-contrast='high'] .syllo-bg { display: none; }
 
 /* ── Site tour ── */
-.site-tour { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.site-tour { position: fixed; inset: 0; z-index: var(--z-tour); pointer-events: none; }
 .site-tour-backdrop { position: fixed; inset: 0; background: rgba(10, 8, 25, .55); pointer-events: auto; }
 .site-tour-spotlight { position: fixed; border-radius: .75rem; box-shadow: 0 0 0 9999px rgba(10, 8, 25, .55); outline: 2px solid var(--purple); transition: all .2s ease; }
 .site-tour-card { position: fixed; width: min(22rem, calc(100vw - 2rem)); max-height: calc(100dvh - var(--planner-bottom-bar-offset, 0px) - 2rem); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface-panel); color: var(--text); padding: 1rem; box-shadow: var(--shadow-premium); }

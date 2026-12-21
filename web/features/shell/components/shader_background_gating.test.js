@@ -31,11 +31,23 @@ test('ShaderGradientBackground gates the WebGL scene on the lightweight prop', (
   expect(bg).toContain('className="syllo-bg"');
 });
 
-test('phones and constrained devices skip WebGL and keep the CSS gradient', () => {
+test('phones keep the animated background at reduced pixel density', () => {
   const bg = read('web/features/shell/components/ShaderGradientBackground.tsx');
-  expect(bg).toContain("(max-width: 1023px)");
+  // Compact/coarse devices select the low-density tier, they are NOT banned:
+  // the moving background is brand identity (Matan, 2026-12-21/22).
+  expect(bg).toContain("(max-width: 1023px), (pointer: coarse)");
+  expect(bg).toContain('pixelDensity={compactDevice ? 0.6 : 1}');
+  // Only explicit data-saver / very low memory / reduced motion stay CSS-only.
   expect(bg).toContain('saveData');
+  expect(bg).toContain('deviceMemory <= 2');
   expect(bg).toMatch(/!constrainedDevice/);
+  expect(bg).toMatch(/!reducedMotion/);
+  const constrained = bg.slice(bg.indexOf('setConstrainedDevice('), bg.indexOf('setConstrainedDevice(') + 300);
+  expect(constrained).not.toContain('max-width');
+  expect(constrained).not.toContain('pointer: coarse');
+  // Mount is deferred to idle and pauses when the tab is hidden.
+  expect(bg).toContain('requestIdleCallback');
+  expect(bg).toContain('visibilitychange');
   expect(bg).toContain('className="syllo-bg"');
 });
 

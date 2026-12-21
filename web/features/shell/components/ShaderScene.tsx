@@ -30,7 +30,7 @@ const PALETTE = {
   light: { color1: '#D6CCFF', color2: '#EEF0F5', color3: '#FAFAFC', brightness: 1 },
 } as const
 
-export default function ShaderScene({ theme }: { theme: 'dark' | 'light' }) {
+export default function ShaderScene({ theme, pixelDensity = 1, animate = true }: { theme: 'dark' | 'light'; pixelDensity?: number; animate?: boolean }) {
   const p = PALETTE[theme]
   return (
     <WebGLBoundary>
@@ -38,11 +38,12 @@ export default function ShaderScene({ theme }: { theme: 'dark' | 'light' }) {
         // Fill the fixed, clipped .syllo-bg parent; never intercept input.
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
         pointerEvents="none"
-        pixelDensity={1}
+        pixelDensity={pixelDensity}
+        powerPreference="low-power"
       >
         <ShaderGradient
           type="waterPlane"
-          animate="on"
+          animate={animate ? 'on' : 'off'}
           color1={p.color1}
           color2={p.color2}
           color3={p.color3}
