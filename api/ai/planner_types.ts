@@ -54,6 +54,17 @@ export interface ConstraintModel {
   completedCoursesKnown?: boolean;
   /** Courses the user is currently taking/in-progress (already accounted for as prior progress; must not be re-proposed). Always set by buildConstraintModel (defaults to empty); optional here so hand-built fixtures don't need to supply it. */
   currentlyPlannedCourseIds?: Set<string>;
+  /**
+   * Where each currently-taking course already sits on the student's board
+   * (course_id -> semester_ids), captured from the request's plan_context.
+   * The real board legitimately keeps a currently-taking course visible in
+   * its placed slot, so that exact placement is NOT a rule-2a re-proposal:
+   * validation exempts it, and the search freezes it (never adds/moves/
+   * removes/replaces a currently-taking course). A currently-taking course
+   * absent here (off-board) must still never be proposed. Optional so
+   * hand-built fixtures need not supply it; absent = no exemption.
+   */
+  inProgressHomeSemesters?: Readonly<Record<string, readonly string[]>>;
   /** Not-completed mandatory course_ids that must appear in the plan. */
   requiredMandatoryCourseIds: string[];
   /**

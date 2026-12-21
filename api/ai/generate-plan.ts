@@ -309,6 +309,19 @@ export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?
     completedCourseIds: (ctx?.personal_status?.completed ?? []).map((c: any) => c.course_id),
     completedCountByCategory: completedCategoryCountsFromContext(ctx),
     currentlyPlannedCourseIds: effectiveCurrentlyTakingIds,
+    // A currently-taking course the board already shows in its home slot is
+    // kept in place, not re-proposed (rule 2a exemption — see
+    // ConstraintModel.inProgressHomeSemesters). Derived from the same ctx
+    // placements planContextToState seeds the search with.
+    inProgressHomeSemesters: Object.fromEntries(
+      effectiveCurrentlyTakingIds.map((id: string) => [
+        id,
+        ((ctx?.semesters ?? []) as any[])
+          .filter((s) => (s?.courses ?? []).some((c: any) => c?.course_id === id))
+          .map((s) => s?.id)
+          .filter((sem: unknown): sem is string => typeof sem === 'string'),
+      ]),
+    ),
     // Slice 18A — current product policy: the user-facing "wanted" picker is a
     // HARD `must_include` constraint, and the "avoided" picker a HARD
     // `must_exclude` one (already resolveHardExcludedCourseIds, below). The two
@@ -1044,10 +1057,9 @@ function recoveryCandidateActions(
   // below is meant to exempt), but also MOVE/REMOVE/REPLACE-out of an
   // ALREADY-placed one (e.g. FLU). The real production search
   // (PlannerWorker.step()) can never actually relocate or remove such a
-  // course either — its own validate() call rejects any resulting state
-  // that still contains it anywhere BUT its original placement, the same
-  // way it rejects re-adding one that was never placed (see this codebase's
-  // separate, tracked follow-up finding on PlannerWorker.step() itself) — so
+  // course either — enumerateActions freezes currently-taking courses and
+  // validation exempts only their original board-home placement, the same
+  // way it rejects re-adding one that was never placed — so
   // a recovery this rollout only finds by moving/removing a currently-taking
   // course is not one production can ever actually perform, and must not be
   // reported as "recoverable." Guaranteeing every candidate leaves every

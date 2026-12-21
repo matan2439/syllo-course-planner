@@ -207,6 +207,14 @@ export interface PlanValidationContext {
   currentlyPlannedCourseIds?: Set<string>;
   /** Manual boards may display current enrollment; AI proposals still omit it. */
   allowInProgressPlacement?: boolean;
+  /**
+   * Board home semester_ids per currently-taking course already placed on
+   * the student's board. Keeping such a course in its home slot is the
+   * documented in-progress semantics, not a rule-2a re-proposal — only that
+   * exact placement is exempt; the same course anywhere else (or an
+   * off-board currently-taking course anywhere) still errors.
+   */
+  inProgressHomeSemesters?: Readonly<Record<string, readonly string[]>>;
   /** Per-course info used for hours/effective-semester/prerequisite checks. */
   courses: Record<string, PlanValidationCourseInfo>;
   /** Maximum total weekly hours allowed per semester (from user preferences). */
@@ -368,7 +376,13 @@ export function validatePlanProposal(
 
       // 2a. currently_taking/planned course must not be (re-)proposed — it is
       // already accounted for as prior progress (Phase 1 proposal-dedup).
-      else if (!ctx.allowInProgressPlacement && ctx.currentlyPlannedCourseIds?.has(courseId)) {
+      // Exempt only its pre-existing board home placement (see
+      // inProgressHomeSemesters): without this, every candidate state the
+      // search builds inherits the same error and no action is ever legal,
+      // so a mid-degree student got back only the remaining mandatory
+      // courses with no electives filled.
+      else if (!ctx.allowInProgressPlacement && ctx.currentlyPlannedCourseIds?.has(courseId)
+        && !ctx.inProgressHomeSemesters?.[courseId]?.includes(sem.semester_id)) {
         errors.push(`קורס ${cName} ${CURRENTLY_TAKING_REUSE_ERROR_MARKER} ולא ניתן להציע אותו שוב (ב${semName}).`);
       }
 
