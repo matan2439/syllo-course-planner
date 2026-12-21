@@ -2,9 +2,12 @@
  * Program registry for the Next picker (web/lib/programs.ts): pure data +
  * resolution helpers; no planner logic.
  */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import {
   DEFAULT_PROGRAM_ID,
   getProgram,
+  isProgramAvailable,
   listProgramFamilies,
   programQuery,
   resolveProgram,
@@ -55,4 +58,35 @@ test('programQuery is empty for the default and a query string otherwise', () =>
   expect(programQuery('mechanical_engineering_2025')).toBe(
     '?program=mechanical_engineering_2025'
   );
+});
+
+test('availability matches the shipped planner boards, not registry status', () => {
+  const all = listProgramFamilies().flatMap((f) => [
+    f.defaultProgram,
+    ...f.archivePrograms,
+  ]);
+  for (const p of all) {
+    const boardShips = existsSync(
+      path.join(__dirname, '..', '..', 'data', 'boards', `${p.id}.json`),
+    );
+    expect({ id: p.id, available: p.available }).toEqual({
+      id: p.id,
+      available: boardShips,
+    });
+  }
+  // Live in the registry but no board ships: must not be linked as openable.
+  expect(getProgram('mechanical_engineering_2025')).toMatchObject({
+    status: 'live',
+    available: false,
+  });
+  expect(
+    getProgram('mechanical_engineering_biomedical_track_2025'),
+  ).toMatchObject({ status: 'live', available: false });
+  expect(isProgramAvailable('mechanical_engineering_2025')).toBe(false);
+  expect(isProgramAvailable(undefined)).toBe(false);
+  // Draft but explicitly public, with a shipped board.
+  expect(getProgram('electrical_engineering_2027')).toMatchObject({
+    status: 'draft',
+    available: true,
+  });
 });

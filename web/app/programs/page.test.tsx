@@ -6,20 +6,39 @@ jest.mock('../../features/shell/components/ProductShell', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }))
 
-const SHIPPED = new Set(['mechanical_engineering_2027'])
-jest.mock('../../lib/board-data', () => ({
-  readBoardForProgramId: jest.fn(async (id: string) => (SHIPPED.has(id) ? {} : null)),
-}))
-
 describe('/programs', () => {
-  it('offers only programs whose board ships, linking to the planner', async () => {
+  it('links only available programs to the planner', async () => {
     render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
 
     const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
-    expect(links).toEqual(['/universities', '/planner']) // change university, then the one shipped program
-    // The 2025 archive version and the biomedical track have no board here.
-    expect(screen.queryByText(/גרסה קודמת/)).toBeNull()
-    expect(screen.queryByText(/ביו-רפואית/)).toBeNull()
+    expect(links).toEqual([
+      '/universities', // change university
+      '/planner', // mechanical 2027 (default program, no query)
+      '/planner?program=electrical_engineering_2027',
+    ])
+    // No dead-end links to programs whose board does not ship.
+    expect(links.some((href) => href?.includes('2025'))).toBe(false)
+  })
+
+  it('shows live programs without data as unavailable instead of hiding them', async () => {
+    render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
+
+    // Biomedical family card stays visible, marked unavailable, not a link.
+    expect(screen.getByText('מגמה בהנדסה ביו-רפואית')).toBeInTheDocument()
+    expect(
+      screen.getByText(/הנתונים של תוכנית זו עדיין אינם זמינים/),
+    ).toBeInTheDocument()
+    // Mechanical 2025 archive version is named, marked unavailable, unlinked.
+    expect(screen.getByText('גרסה קודמת · 2025 — לא זמינה כרגע')).toBeInTheDocument()
+    expect(screen.getAllByText(/לא זמינה כרגע/).length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('marks the draft electrical program and does not repeat its name as description', async () => {
+    render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
+
+    expect(screen.getByText('בפיתוח · בקרוב')).toBeInTheDocument()
+    expect(screen.getAllByText('תוכנית חד-חוגית בהנדסת חשמל')).toHaveLength(1)
+    expect(screen.getByText(/חלק מכללי התואר עדיין אינם נבדקים/)).toBeInTheDocument()
   })
 
   it('does not create a separate explorer as a substitute for a degree planner', async () => {
@@ -27,7 +46,10 @@ describe('/programs', () => {
     process.env.ENABLE_EE_EXPLORER = '1'
     try {
       render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
-      expect(screen.queryByRole('link', { name: /הנדסת חשמל/ })).toBeNull()
+      const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
+      expect(links.some((href) => href?.includes('explorer'))).toBe(false)
+      // Electrical opens the real planner, marked as a draft above.
+      expect(links).toContain('/planner?program=electrical_engineering_2027')
     } finally {
       if (previous === undefined) delete process.env.ENABLE_EE_EXPLORER
       else process.env.ENABLE_EE_EXPLORER = previous
