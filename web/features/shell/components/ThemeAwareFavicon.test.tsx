@@ -7,7 +7,7 @@ function faviconHref() {
 
 beforeEach(() => {
   document.documentElement.dataset.theme = 'dark'
-  document.head.innerHTML = '<link id="syllo-favicon" rel="icon" type="image/png" href="/brand/syllo-mark-light.png">'
+  document.head.innerHTML = '<link id="syllo-favicon" rel="icon" type="image/svg+xml" href="/brand/logo-light.svg">'
 })
 
 afterEach(() => {
@@ -18,8 +18,8 @@ afterEach(() => {
 test('keeps the browser icon aligned with explicit theme changes', async () => {
   render(<ThemeAwareFavicon />)
 
-  await waitFor(() => expect(faviconHref()).toBe('/brand/syllo-mark-dark.png'))
+  await waitFor(() => expect(faviconHref()).toBe('/brand/logo-dark.svg'))
 
   document.documentElement.dataset.theme = 'light'
-  await waitFor(() => expect(faviconHref()).toBe('/brand/syllo-mark-light.png'))
+  await waitFor(() => expect(faviconHref()).toBe('/brand/logo-light.svg'))
 })

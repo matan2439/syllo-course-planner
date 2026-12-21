@@ -67,13 +67,25 @@ export default function ShaderGradientBackground({
 }) {
   const [mounted, setMounted] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [constrainedDevice, setConstrainedDevice] = useState(false)
   useEffect(() => {
     setMounted(true)
     setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    // Phones get the CSS gradient only: downloading three.js and running a
+    // full-screen WebGL shader behind a dense planner is the single biggest
+    // mobile cost on the site, and the CSS layer already carries the look.
+    // Same for data-saver / very low-memory devices at any size.
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
+    setConstrainedDevice(
+      window.matchMedia('(max-width: 1023px)').matches
+      || window.matchMedia('(pointer: coarse)').matches
+      || nav.connection?.saveData === true
+      || (nav.deviceMemory !== undefined && nav.deviceMemory <= 2),
+    )
   }, [])
   const theme = useEffectiveTheme()
 
-  const showShader = mounted && !lightweight && !reducedMotion
+  const showShader = mounted && !lightweight && !reducedMotion && !constrainedDevice
 
   return (
     <div aria-hidden className="syllo-bg">

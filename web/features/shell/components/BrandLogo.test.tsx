@@ -9,10 +9,10 @@ test('renders the compact infinity mark at its intrinsic aspect ratio by default
 
   const light = logo.querySelector('.syllo-brand-asset-light')
   const dark = logo.querySelector('.syllo-brand-asset-dark')
-  expect(light).toHaveAttribute('src', '/brand/syllo-mark-light.png')
-  expect(dark).toHaveAttribute('src', '/brand/syllo-mark-dark.png')
-  expect(light).toHaveAttribute('width', '920')
-  expect(light).toHaveAttribute('height', '568')
+  expect(light).toHaveAttribute('src', '/brand/logo-light.svg')
+  expect(dark).toHaveAttribute('src', '/brand/logo-dark.svg')
+  expect(light).toHaveAttribute('width', '64')
+  expect(light).toHaveAttribute('height', '32')
   expect(light).toHaveStyle({
     width: 'auto',
     height: '30px',

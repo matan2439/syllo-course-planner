@@ -33,22 +33,36 @@ export async function readBoardForProgram(
  * Mechanical Engineering repository while API mutations validate the fixture.
  * Fail closed for unsafe or missing ids; never fall back to another program.
  */
+// Board JSON is committed data: it cannot change within a deployment, so a
+// warm server instance parses each board once instead of re-reading and
+// re-parsing ~600KB on every planner request (the main TTFB cost on phones).
+// Callers must not mutate the returned board (withGatewayPlaceholders and the
+// repository adapters already treat it as read-only).
+const boardCache = new Map<string, Promise<RawBoard | null>>()
+
 export async function readBoardForProgramId(
   programId: string
 ): Promise<RawBoard | null> {
   if (!/^[A-Za-z0-9_-]+$/.test(programId)) return null
-  try {
-    const file = path.resolve(
-      process.cwd(),
-      '..',
-      'data',
-      'boards',
-      `${programId}.json`
-    )
-    return JSON.parse(await readFile(file, 'utf8')) as RawBoard
-  } catch {
-    return null
+  let cached = boardCache.get(programId)
+  if (!cached) {
+    cached = (async () => {
+      try {
+        const file = path.resolve(
+          process.cwd(),
+          '..',
+          'data',
+          'boards',
+          `${programId}.json`
+        )
+        return JSON.parse(await readFile(file, 'utf8')) as RawBoard
+      } catch {
+        return null
+      }
+    })()
+    boardCache.set(programId, cached)
   }
+  return cached
 }
 
 /** Shared page subtitle: program identity, as shipped by the registry. */

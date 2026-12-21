@@ -31,6 +31,14 @@ test('ShaderGradientBackground gates the WebGL scene on the lightweight prop', (
   expect(bg).toContain('className="syllo-bg"');
 });
 
+test('phones and constrained devices skip WebGL and keep the CSS gradient', () => {
+  const bg = read('web/features/shell/components/ShaderGradientBackground.tsx');
+  expect(bg).toContain("(max-width: 1023px)");
+  expect(bg).toContain('saveData');
+  expect(bg).toMatch(/!constrainedDevice/);
+  expect(bg).toContain('className="syllo-bg"');
+});
+
 test('/planner explicitly keeps the product background for the unified workspace', () => {
   const page = read('web/app/planner/page.tsx');
   expect(page).toContain('preferLightweightBackground={false}');

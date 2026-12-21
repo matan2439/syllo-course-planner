@@ -152,6 +152,15 @@ export default async function handler(
   }
 }
 
+// The published program board is the same for every visitor and changes only
+// when a new board is published, so let the CDN serve it instead of opening a
+// fresh DB connection on every phone's planner load. Short s-maxage bounds how
+// stale a freshly published board can be; SWR keeps loads fast meanwhile.
+function sendBoard(res: VercelResponse, board: unknown): void {
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+  res.status(200).json(board);
+}
+
 async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'GET') {
     res.status(405).json({ error: 'Method not allowed' });
@@ -181,7 +190,7 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
 
   if (isPublicDraftPlanner(rawId)) {
     const board = loadLocalBoardJson(rawId);
-    if (board) { res.status(200).json(board); return; }
+    if (board) { sendBoard(res, board); return; }
     res.status(404).json({ error: 'Planner board is not available.', code: 'NOT_FOUND' });
     return;
   }
@@ -198,7 +207,7 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
   // genuine 404 below — it does not fall back.
   if (!dbUrl) {
     const local = loadLocalBoardJson(rawId);
-    if (local) { res.status(200).json(local); return; }
+    if (local) { sendBoard(res, local); return; }
     res.status(503).json({
       error: 'DATABASE_URL is not configured on this server.',
       code: 'NO_DATABASE_URL',
@@ -211,7 +220,7 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
     board = await queryBoardJson(dbUrl, parsed.base, parsed.year);
   } catch (err) {
     const local = loadLocalBoardJson(rawId);
-    if (local) { res.status(200).json(local); return; }
+    if (local) { sendBoard(res, local); return; }
     res.status(503).json({
       error: 'Database query failed.',
       code: 'DB_ERROR',
@@ -224,7 +233,7 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
     // A board published only as a committed file (e.g. a program's Years 1–2
     // window board) is served from that file; anything else is a genuine 404.
     const local = loadLocalBoardJson(rawId);
-    if (local) { res.status(200).json(local); return; }
+    if (local) { sendBoard(res, local); return; }
     res.status(404).json({
       error: `Program "${rawId}" not found or board data not yet populated.`,
       code: 'NOT_FOUND',
@@ -232,5 +241,5 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
     return;
   }
 
-  res.status(200).json(mergePublishedGatewayCatalog(board, loadLocalBoardJson(rawId)));
+  sendBoard(res, mergePublishedGatewayCatalog(board, loadLocalBoardJson(rawId)));
 }

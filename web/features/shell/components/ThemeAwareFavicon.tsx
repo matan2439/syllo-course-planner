@@ -12,8 +12,8 @@ function resolvedTheme(): Theme {
 
 function faviconFor(theme: Theme) {
   return theme === 'dark'
-    ? '/brand/syllo-mark-dark.png'
-    : '/brand/syllo-mark-light.png'
+    ? '/brand/logo-dark.svg'
+    : '/brand/logo-light.svg'
 }
 
 /** Keeps the browser tab icon in step with both automatic and manual themes. */
