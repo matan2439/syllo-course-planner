@@ -12,13 +12,14 @@ jest.mock('../../features/shell/components/ProductShell', () => ({
 
 jest.mock('../../features/planner/components/UnifiedPlannerWorkspace', () => ({
   __esModule: true,
-  default: ({ programId, repo }: { programId: string; repo: unknown }) => (
-    <div data-testid="unified-workspace">{programId}:{JSON.stringify(repo)}</div>
+  default: ({ programId, repo, windowBoards }: { programId: string; repo?: unknown; windowBoards: unknown }) => (
+    <div data-testid="unified-workspace">{programId}:{repo ? 'repo-shipped' : 'no-repo'}:{JSON.stringify(windowBoards)}</div>
   ),
 }))
 
 type FixtureBoard = {
   metadata: {
+    start_year: number
     program_repository_courses: Array<{
       course_id: string
       name_he: string
@@ -26,16 +27,17 @@ type FixtureBoard = {
       is_mandatory: boolean
     }>
   }
-  semesters: never[]
+  semesters: Array<{ semester_id: string }>
 }
 
 const readBoardForProgramId = jest.fn<Promise<FixtureBoard | null>, [string]>(async (_programId: string) => ({
   metadata: {
+    start_year: 3,
     program_repository_courses: [
       { course_id: 'MECH-1', name_he: 'קורס מכונות', weekly_hours: 4, is_mandatory: false },
     ],
   },
-  semesters: [],
+  semesters: [{ semester_id: 'year_3_semester_a' }],
 }))
 
 jest.mock('../../lib/board-data', () => ({
@@ -57,7 +59,13 @@ describe('canonical public planner route', () => {
     }))
 
     expect(readBoardForProgramId).toHaveBeenCalledWith('mechanical_engineering_2027')
-    expect(screen.getByTestId('unified-workspace')).toHaveTextContent('MECH-1')
+    // The catalogs load lazily from /api/repository/<boardId>: the page ships
+    // only each window's board id and columns, never the courses themselves.
+    const workspace = screen.getByTestId('unified-workspace')
+    expect(workspace).toHaveTextContent('no-repo')
+    expect(workspace).not.toHaveTextContent('MECH-1')
+    expect(workspace).toHaveTextContent('mechanical_engineering_years_1_2_2027')
+    expect(workspace).toHaveTextContent('year_3_semester_a')
     expect(container.querySelector('iframe')).not.toBeInTheDocument()
   })
 
