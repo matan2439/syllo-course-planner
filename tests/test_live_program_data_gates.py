@@ -48,16 +48,21 @@ KNOWN_NO_COMMITTED_DATA = {
 # assessment_type is an AI-only field and is null everywhere today (pinned as such by
 # test_pdf_program.py), so the assessment datum that exists is the syllabus text
 # (syllabus_assessment_he). The main (Years 3-4) board carries it for every mandatory
-# course; the Years 1-2 board schema carries no syllabus/assessment fields at all,
-# so exactly its mandatory courses are missing it. Shrink as early-years enrichment
-# lands; do not add courses here to silence a regression on the main board.
+# course; the Years 1-2 board builder carries no syllabus/assessment fields for its
+# mandatory courses, so they are missing it unless evidence already in the repo fills
+# them: 0509-1815 and 0581-1111 were closed that way on 2026-12-21 (same-course
+# records in the electrical-engineering boards, sourced from the official TAU 2026
+# syllabus pages; curation overlay keeps them across rebuilds). The remaining 21 have
+# no assessment evidence anywhere in the repo -- see docs/data-gaps.md for what closes
+# each. Shrink as early-years enrichment lands; do not add courses here to silence a
+# regression on the main board.
 KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
     "mechanical_engineering_2027": {
-        "0509-1624", "0509-1645", "0509-1646", "0509-1647", "0509-1815",
+        "0509-1624", "0509-1645", "0509-1646", "0509-1647",
         "0509-1829", "0509-1834", "0509-2805", "0509-2843", "0509-2844",
         "0509-2846", "0512-1205", "0542-1510", "0542-1800", "0542-1810",
         "0542-1820", "0542-1821", "0542-2110", "0542-2200", "0542-2600",
-        "0542-3804", "0581-1111", "0581-1132",
+        "0542-3804", "0581-1132",
     },
 }
 
@@ -80,8 +85,11 @@ KNOWN_CROSS_WINDOW_PLACEMENT = {
 # data/prerequisites/tau.json referenced_courses but no longer exist in the TAU
 # catalog (retired course numbers the registrar still lists as prerequisites).
 # Some have an approved equivalence in data/prerequisites/equivalences.json
-# (0509-1510, 0509-1824, 0509-1843, 0509-1845, 0542-1830); 0509-1846, 0512-2507
-# and 0671-1035 have none, so a student cannot satisfy them by number as listed.
+# (0509-1510, 0509-1824, 0509-1843, 0509-1845, 0542-1830). 0509-1846, 0512-2507
+# and 0671-1035 have none and need none: in every requirement that lists them the
+# registrar also lists a current alternative in the same "any" group (0509-1646 /
+# 0509-1746, 0512-2830 and 0671-1045 respectively -- docs/data-audit/catalog-audit.md
+# section 4, "No mapping needed"), so the prerequisite is satisfiable as listed.
 # Pinned so a new retired reference is a visible finding, not a silent one.
 KNOWN_RETIRED_EXTERNAL_PREREQS = {
     "mechanical_engineering_2027": {

@@ -9291,5 +9291,81 @@
     "built": "high",
     "retire": "post_migration",
     "reason": "early board built 2026-09-28 (8c7d12f1) before the facts snapshot covered Years 1-2 courses (added by degree.py refresh, 2026-11-04); offering stays as published (unverified) until the post-migration update"
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1815",
+    "field": "syllabus_assessment_he",
+    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "built_missing": true,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1815",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026",
+    "built_missing": true,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1815",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026",
+    "built": null,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1815",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026"
+    ],
+    "built": [],
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1111",
+    "field": "syllabus_assessment_he",
+    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "built_missing": true,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1111",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026",
+    "built_missing": true,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1111",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026",
+    "built": null,
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1111",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026"
+    ],
+    "built": [],
+    "retire": null,
+    "reason": "assessment copied 2026-12-21 from the same course's record in data/boards/electrical_engineering_2027.json, whose syllabus_source_url is the official TAU 2026 syllabus page (also ims.syllabus_url in data/official/tau_course_facts_2026.json); the Years 1-2 builder carries no syllabus fields for mandatory courses, so without this overlay the datum is lost on rebuild. See docs/data-gaps.md."
   }
 ]
