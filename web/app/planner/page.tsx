@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation'
 import { readBoardForProgramId } from '../../lib/board-data'
 import { resolveProgram } from '../../lib/programs'
-import { adaptRepositoryWithSummaries } from '../../lib/repository-summaries'
 import { semesterTitleHe } from '../../lib/planner/board-vm'
 import { SEMESTER_WINDOWS, windowBoardIdFor } from '../../lib/planner/semester-window'
 import type { RawBoard } from '../../lib/board'
@@ -15,7 +14,10 @@ export const metadata = { title: 'מרחב התכנון — Syllo' }
 export const dynamic = 'force-dynamic'
 
 // Canonical public planner: one React workspace owns the board, repository and
-// Academic Decision Agent.
+// Academic Decision Agent. The course catalogs are NOT shipped here: both year
+// windows' catalogs plus their server-rendered cards were most of this page's
+// ~686KB HTML, for a panel that starts closed. The workspace loads the visible
+// window's catalog from /api/repository/<boardId> when the panel first opens.
 export default async function PlannerPage({
   searchParams,
 }: {
@@ -27,7 +29,6 @@ export default async function PlannerPage({
   const initialPanel = panel === 'courses' || panel === 'agent' ? panel : null
   const raw = await readBoardForProgramId(program.id)
   if (!raw) notFound()
-  const repo = await adaptRepositoryWithSummaries(raw)
   const destinationsOf = (board: RawBoard) => board.semesters.map((semester) => ({
     id: semester.semester_id,
     label: semesterTitleHe(semester.semester_id),
@@ -36,7 +37,7 @@ export default async function PlannerPage({
   const windowBoards = Object.fromEntries((await Promise.all(SEMESTER_WINDOWS.map(async (window) => {
     const boardId = windowBoardIdFor(program.id, window, raw.metadata?.start_year)
     const board = boardId === program.id ? raw : await readBoardForProgramId(boardId)
-    return board ? [[window, { boardId, repo: board === raw ? repo : await adaptRepositoryWithSummaries(board), semesterDestinations: destinationsOf(board) }]] : []
+    return board ? [[window, { boardId, semesterDestinations: destinationsOf(board) }]] : []
   }))).flat())
 
   return (
@@ -54,7 +55,6 @@ export default async function PlannerPage({
         degreeRequirements={adaptRequirements(raw)}
         degreeRules={(raw.metadata as { degree_rules?: DegreeRule[] })?.degree_rules}
         programId={program.id}
-        repo={repo}
         semesterDestinations={destinationsOf(raw)}
         windowBoards={windowBoards}
       />

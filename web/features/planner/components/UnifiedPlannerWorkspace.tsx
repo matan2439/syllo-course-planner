@@ -17,6 +17,7 @@ import WeeklyScheduleDrawer from '../../schedule/components/WeeklyScheduleDrawer
 import type { PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { LAST_PROGRAM_KEY } from '../../shell/last-program'
 import { scheduleSlotsForBoard, semesterWindowForDegreeYear, semesterWindowSlots, withAddedSemesters, type SemesterWindow } from '../../../lib/planner/semester-window'
+import { fetchRepository } from '../../../lib/planner/repository-client'
 import { useCurrentDegreeYear } from '../hooks/use-current-degree-year'
 import { useCompletedStudies } from '../hooks/use-completed-studies'
 import { useAuth } from '../../auth/AuthProvider'
@@ -54,8 +55,13 @@ const YEARS_VIEWS: ReadonlyArray<{ id: YearsView; he: string; en: string }> = [
   { id: 'all', he: 'כל התואר', en: 'Whole degree' },
 ]
 
-/** The board a two-year window plans over, with its course repository and columns. */
-export type WindowBoard = { boardId: string; repo: RepositoryVM; semesterDestinations: readonly SemesterDestination[] }
+/**
+ * The board a two-year window plans over, with its columns. The course catalog
+ * is loaded lazily from /api/repository/<boardId> when the courses panel first
+ * opens (both windows' catalogs in the page HTML were most of its weight);
+ * `repo` is only for callers that already hold it, e.g. the agent preview.
+ */
+export type WindowBoard = { boardId: string; repo?: RepositoryVM; semesterDestinations: readonly SemesterDestination[] }
 
 export default function UnifiedPlannerWorkspace({
   programId,
@@ -69,7 +75,8 @@ export default function UnifiedPlannerWorkspace({
   degreeRequirements,
 }: {
   programId: string
-  repo: RepositoryVM
+  /** Catalog for the program's own board when the caller already holds it; otherwise fetched on first open. */
+  repo?: RepositoryVM
   initialPanel?: RailTab | null
   selectedCourseIds?: readonly string[]
   onRequestAdd?: (courseId: string) => void
@@ -106,8 +113,26 @@ export default function UnifiedPlannerWorkspace({
   // The board's columns as the journey reports them, including semesters the student added past the window.
   const [semesterCourses, setSemesterCourses] = useState<Array<{ semesterId: string; courseIds: string[] }>>([])
   const boardSemesterIds = useMemo(() => semesterCourses.map((s) => s.semesterId), [semesterCourses])
-  const { boardId, repo: boardRepo, semesterDestinations: catalogDestinations } =
+  const { boardId, repo: suppliedRepo, semesterDestinations: catalogDestinations } =
     windowBoards[semesterWindow] ?? { boardId: programId, repo, semesterDestinations: programDestinations }
+  // Catalogs fetched on demand, kept per board so switching year windows back is instant.
+  const [fetchedRepos, setFetchedRepos] = useState<Record<string, RepositoryVM>>({})
+  const [repoLoadFailed, setRepoLoadFailed] = useState<Record<string, boolean>>({})
+  const repoRequests = useRef<Set<string>>(new Set())
+  const boardRepo = suppliedRepo ?? (boardId === programId ? repo : undefined) ?? fetchedRepos[boardId]
+  const loadRepo = useCallback((id: string) => {
+    if (repoRequests.current.has(id)) return
+    repoRequests.current.add(id)
+    fetchRepository(id).then(
+      (loaded) => setFetchedRepos((old) => ({ ...old, [id]: loaded })),
+      () => setRepoLoadFailed((old) => ({ ...old, [id]: true })),
+    ).finally(() => repoRequests.current.delete(id))
+  }, [])
+  const prefetchRepo = () => { if (!boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId) }
+  const retryRepo = () => {
+    setRepoLoadFailed((old) => ({ ...old, [boardId]: false }))
+    loadRepo(boardId)
+  }
   // Every semester the degree's published boards hold, so the year picker spans the whole degree.
   const degreeSemesterIds = useMemo(
     () => [...programDestinations, ...Object.values(windowBoards).flatMap((w) => w?.semesterDestinations ?? [])].map((d) => d.id),
@@ -119,6 +144,14 @@ export default function UnifiedPlannerWorkspace({
     () => withAddedSemesters(catalogDestinations, boardSemesterIds), [catalogDestinations, boardSemesterIds])
   // One rail, one open tab. `null` = closed, board only.
   const [railTab, setRailTab] = useState<RailTab | null>(initialPanel)
+  // The catalog renders (and loads) only once the courses panel has been opened;
+  // before that it would be hundreds of KB of hidden cards in the initial HTML.
+  // Once opened it stays mounted, so search/filters survive closing the rail.
+  const [coursesOpened, setCoursesOpened] = useState(initialPanel === 'courses')
+  useEffect(() => { if (railTab === 'courses') setCoursesOpened(true) }, [railTab])
+  useEffect(() => {
+    if (railTab === 'courses' && !boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId)
+  }, [railTab, boardId, boardRepo, repoLoadFailed, loadRepo])
   // Anchored under the header avatar; null = closed. Kept mounted so the journey's portal survives.
   const [profileAnchor, setProfileAnchor] = useState<{ top: number; end: number } | null>(null)
   const profileRef = useRef<HTMLDivElement | null>(null)
@@ -227,7 +260,7 @@ export default function UnifiedPlannerWorkspace({
   if (railTab) lastTab.current = railTab
 
   const requestAdd = (courseId: string, semesterId?: string) => {
-    const course = boardRepo.categories.flatMap((category) => category.courses).find((item) => item.id === courseId)
+    const course = boardRepo?.categories.flatMap((category) => category.courses).find((item) => item.id === courseId)
     const offered = new Set((course?.offered ?? []).map((value) => value.toLowerCase()))
     const semesterIds = semesterDestinations
       .map(({ id }) => id)
@@ -353,6 +386,7 @@ export default function UnifiedPlannerWorkspace({
           aria-expanded={railTab !== null}
           aria-label={railTab ? t('סגור כלי תכנון', 'Close planning tools') : t('פתח כלי תכנון', 'Open planning tools')}
           onClick={() => (railTab ? closeRail() : setRailTab(lastTab.current))}
+          onPointerEnter={prefetchRepo} onFocus={prefetchRepo}
           className="planner-drawer-toggle" data-tour="tools-toggle" data-highlight-id="button:planning-tools"
         >
           <span aria-hidden="true">☰</span>
@@ -543,7 +577,17 @@ export default function UnifiedPlannerWorkspace({
             hidden={railTab !== 'courses'}
             className="planner-rail-body"
           >
-            <UnifiedCourseRepository
+            {coursesOpened && !boardRepo && (repoLoadFailed[boardId] ? (
+              <div role="alert" className="flex flex-col items-start gap-2 p-4 text-sm">
+                <p>{t('לא הצלחנו לטעון את מאגר הקורסים.', 'Could not load the course catalog.')}</p>
+                <button type="button" onClick={retryRepo} className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+                  {t('נסו שוב', 'Try again')}
+                </button>
+              </div>
+            ) : (
+              <p role="status" className="p-4 text-sm text-[var(--text-muted)]">{t('טוען את מאגר הקורסים…', 'Loading the course catalog…')}</p>
+            ))}
+            {coursesOpened && boardRepo && <UnifiedCourseRepository
               key={scopeKey}
               repo={boardRepo}
               savedSearches={searchLibrary?.scope === scopeKey ? searchLibrary.value.searches : []}
@@ -554,7 +598,7 @@ export default function UnifiedPlannerWorkspace({
               semesterDestinations={semesterDestinations}
               onRequestAdd={requestAdd}
               onDragStateChange={setActiveDrag}
-            />
+            />}
           </div>
           <div
             id="workspace-panel-agent"
@@ -602,6 +646,8 @@ export default function UnifiedPlannerWorkspace({
             data-view={item.key}
             data-highlight-id={item.key === 'courses' ? 'panel:courses' : item.key === 'agent' ? 'panel:assistant' : `view:${item.key}`}
             onClick={item.go}
+            onPointerEnter={item.key === 'courses' ? prefetchRepo : undefined}
+            onFocus={item.key === 'courses' ? prefetchRepo : undefined}
             aria-current={item.active ? 'page' : undefined}
             className="planner-bottom-tab"
           >
