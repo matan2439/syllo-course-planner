@@ -37,8 +37,9 @@ test.each([[1, 'early'], [2, 'early'], [3, 'late'], [4, 'late']] as const)(
     expect(semesterWindowForDegreeYear(year)).toBe(window)
   })
 
-test('an unknown year keeps the default window', () => {
-  expect(semesterWindowForDegreeYear(null)).toBe(DEFAULT_SEMESTER_WINDOW)
+test('an unknown year (new visitor) starts at Years 1–2, not Years 3+', () => {
+  expect(semesterWindowForDegreeYear(null)).toBe('early')
+  expect(semesterWindowForDegreeYear(undefined)).toBe('early')
 })
 
 describe('resolveSelectedSemester', () => {
