@@ -100,6 +100,7 @@ export default function NativePlannerJourney({
   onPrepareRestore,
   companion,
   degreeSemesterIds,
+  onRequestAddCourse,
 }: {
   programId: string
   getBoardFn?: (programId: string) => Promise<BoardModel>
@@ -142,6 +143,8 @@ export default function NativePlannerJourney({
   companion?: { placement: 'before' | 'after'; node: ReactNode }
   /** Semesters of every published board of the degree (year picker span); defaults to this board's own. */
   degreeSemesterIds?: readonly string[]
+  /** Opens the course catalog from an empty semester's add-course CTA. */
+  onRequestAddCourse?: (semesterId: string) => void
 }) {
   const { t } = useLocale()
   // ── the board ─────────────────────────────────────────────────────────────
@@ -431,6 +434,7 @@ export default function NativePlannerJourney({
             .map((semester) => semester.semesterId))}
           onRemoveSemester={(semesterId) => void commitSemesterChange('remove_semester', semesterId)}
           companion={companion}
+          onRequestAddCourse={onRequestAddCourse}
           projectedSemesterIds={projectedSemesterIds}
           legendCategories={degreeRequirements?.categories}
           completedCredit={academicStatus.confirmed ? Object.fromEntries(completedCourseIdsOf(academicStatus).flatMap((id) => {

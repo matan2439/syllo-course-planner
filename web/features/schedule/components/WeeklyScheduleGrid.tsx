@@ -26,6 +26,47 @@ function toMinutes(hhmm: string): number {
   return h * 60 + m
 }
 
+/**
+ * Side-by-side lanes for blocks that overlap in time on the same day, so a
+ * clash shows both courses instead of one hiding the other. Blocks are
+ * grouped into overlap clusters (a chain A–B–C where A and C are disjoint
+ * still shares one lane count, keeping widths stable down the cluster);
+ * inside a cluster each block takes the first lane free at its start.
+ * Back-to-back blocks (end == start) do not overlap.
+ */
+export function blockLanes(blocks: readonly GridBlock[]): Map<string, { lane: number; lanes: number }> {
+  const result = new Map<string, { lane: number; lanes: number }>()
+  for (const day of DAYS) {
+    const dayBlocks = blocks
+      .filter((block) => block.slot.day === day)
+      .sort((a, b) => toMinutes(a.slot.start) - toMinutes(b.slot.start)
+        || toMinutes(a.slot.end) - toMinutes(b.slot.end)
+        || a.key.localeCompare(b.key))
+    let cluster: GridBlock[] = []
+    let clusterEnd = -Infinity
+    const flush = () => {
+      const laneEnds: number[] = []
+      const assigned = cluster.map((block) => {
+        const start = toMinutes(block.slot.start)
+        let lane = laneEnds.findIndex((end) => end <= start)
+        if (lane === -1) { lane = laneEnds.length; laneEnds.push(0) }
+        laneEnds[lane] = Math.max(toMinutes(block.slot.end), start)
+        return { key: block.key, lane }
+      })
+      for (const { key, lane } of assigned) result.set(key, { lane, lanes: laneEnds.length })
+      cluster = []
+      clusterEnd = -Infinity
+    }
+    for (const block of dayBlocks) {
+      if (cluster.length > 0 && toMinutes(block.slot.start) >= clusterEnd) flush()
+      cluster.push(block)
+      clusterEnd = Math.max(clusterEnd, toMinutes(block.slot.end))
+    }
+    flush()
+  }
+  return result
+}
+
 /** One distinct accent per course, evenly spaced around the hue wheel from the brand purple. */
 function courseAccents(blocks: readonly GridBlock[]): Map<string, string> {
   const ids = [...new Set(blocks.map((block) => block.courseId))]
@@ -36,6 +77,7 @@ export default function WeeklyScheduleGrid({ blocks }: { blocks: GridBlock[] }) 
   const { locale, dir, t } = useLocale()
   const gridStartMinutes = HOURS[0] * 60
   const accents = courseAccents(blocks)
+  const lanes = blockLanes(blocks)
 
   return (
     <div className="weekly-grid-wrapper overflow-x-auto" dir={dir}>
@@ -110,6 +152,7 @@ export default function WeeklyScheduleGrid({ blocks }: { blocks: GridBlock[] }) 
               ((toMinutes(block.slot.end) - toMinutes(block.slot.start)) / 60) * ROW_HEIGHT,
               16,
             )
+            const { lane, lanes: laneCount } = lanes.get(block.key) ?? { lane: 0, lanes: 1 }
             return (
               <div
                 key={block.key}
@@ -120,8 +163,8 @@ export default function WeeklyScheduleGrid({ blocks }: { blocks: GridBlock[] }) 
                   '--block-accent': accents.get(block.courseId),
                   top: `${top}px`,
                   height: `${height}px`,
-                  insetInlineStart: `calc(${GUTTER_WIDTH} + ${dayIndex} * (100% - ${GUTTER_WIDTH}) / 6)`,
-                  width: `calc((100% - ${GUTTER_WIDTH}) / 6)`,
+                  insetInlineStart: `calc(${GUTTER_WIDTH} + (${dayIndex} + ${lane} / ${laneCount}) * (100% - ${GUTTER_WIDTH}) / 6)`,
+                  width: `calc((100% - ${GUTTER_WIDTH}) / ${6 * laneCount})`,
                 } as CSSProperties}
               >
                 <div className="font-semibold truncate">{block.courseName}</div>

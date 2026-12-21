@@ -40,7 +40,7 @@ export default function CurrentPlanSection({
   current, previewBoard, diffMarkers, alternatives, selectedAlternativeId, onSelectAlternative, stale,
   commitManualRemove, commitManualAdd, commitManualMove, selectBoardCourse, manualEditPhase,
   activeDrag, rejectedDrop, justPlaced, onDragStateChange, completedCredit, completedCategoryCounts = {}, priorHours,
-  onAddSemester, removableSemesterIds, onRemoveSemester, companion, legendCategories, projectedSemesterIds,
+  onAddSemester, removableSemesterIds, onRemoveSemester, companion, legendCategories, projectedSemesterIds, onRequestAddCourse,
 }: {
   projectedSemesterIds?: ReadonlySet<string>
   current: BoardModel
@@ -73,6 +73,8 @@ export default function CurrentPlanSection({
   onRemoveSemester?: (semesterId: string) => void
   /** Another window's read-only columns in the same scrolling row ("whole degree" view). */
   companion?: { placement: 'before' | 'after'; node: ReactNode }
+  /** Opens the course catalog from an empty semester's add-course CTA. */
+  onRequestAddCourse?: (semesterId: string) => void
 }) {
   const { t } = useLocale()
   // The progress badge lives in the shell's top bar when the page provides the slot; inline otherwise.
@@ -152,6 +154,8 @@ export default function CurrentPlanSection({
         onRemoveSemester={previewBoard ? undefined : onRemoveSemester}
         companion={companion}
         projectedSemesterIds={projectedSemesterIds}
+        // Adding starts from the catalog, which edits the committed board — not while previewing.
+        onRequestAddCourse={previewBoard ? undefined : onRequestAddCourse}
       />
     </section>
 

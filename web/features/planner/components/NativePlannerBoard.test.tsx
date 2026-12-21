@@ -108,10 +108,14 @@ test('uses a continuous horizontally scrollable semester table', () => {
   const { container } = render(<NativePlannerBoard board={vmFromPayload(BOARD)} />)
   const list = container.querySelector('[role="list"]') as HTMLElement
   expect(list.parentElement?.className).toMatch(/overflow-x-auto/)
+  expect(list.parentElement).toHaveClass('planner-board-scroll')
   // Each year-pair is its own small grid (so an annual course's spanning
   // card can sit between the pair's headers and its two course lists); the
-  // outer list itself just lays those pair-grids side by side.
-  expect(list.querySelectorAll('[style*="grid-template-columns"]').length).toBeGreaterThan(0)
+  // outer list itself just lays those pair-grids side by side. Column
+  // widths live in globals.css so phones get 82vw snap columns.
+  expect(list.querySelectorAll('.planner-year-pair').length).toBeGreaterThan(0)
+  // Every semester header/body cell is a phone scroll-snap target.
+  expect(list.querySelectorAll('.planner-semester-cell')).toHaveLength(4)
 })
 
 test('each year-pair retains the width of both semester columns instead of collapsing into the next pair', () => {
@@ -124,11 +128,13 @@ test('each year-pair retains the width of both semester columns instead of colla
     ],
   }
   const { container } = render(<NativePlannerBoard board={vmFromPayload(fourSemesterBoard)} />)
-  const pairs = [...container.querySelectorAll('[style*="grid-template-columns"]')] as HTMLElement[]
+  const pairs = [...container.querySelectorAll('.planner-year-pair')] as HTMLElement[]
 
   expect(pairs).toHaveLength(2)
   for (const pair of pairs) {
-    expect(pair.style.minWidth).toBe('34rem')
+    // globals.css gives a two-semester pair min-width: 2 x column width,
+    // so it never collapses below its two semester columns.
+    expect(pair).toHaveClass('planner-year-pair-2')
     expect(pair).toHaveClass('shrink-0')
   }
 })
@@ -682,4 +688,18 @@ test('an annual course in both halves of one year shows no duplicate warning', (
     ],
   })} />)
   expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test('an empty semester offers an add-course CTA that reports its semester', () => {
+  const onRequestAddCourse = jest.fn()
+  render(<NativePlannerBoard board={vmFromPayload(BOARD)} onRequestAddCourse={onRequestAddCourse} />)
+  fireEvent.click(screen.getByRole('button', { name: 'הוספת קורס לשנה ג׳ — סמסטר ב׳' }))
+  expect(onRequestAddCourse).toHaveBeenCalledWith('year_3_semester_b')
+  // The swipe hint is rendered for the phone layout (CSS hides it wider).
+  expect(screen.getByText('החליקו לצדדים כדי לעבור בין הסמסטרים')).toBeInTheDocument()
+})
+
+test('a read-only board shows no add-course CTA', () => {
+  render(<NativePlannerBoard board={vmFromPayload(BOARD)} readOnly onRequestAddCourse={jest.fn()} />)
+  expect(screen.queryByRole('button', { name: /הוספת קורס/ })).toBeNull()
 })
