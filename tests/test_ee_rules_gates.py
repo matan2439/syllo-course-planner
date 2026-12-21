@@ -1,0 +1,164 @@
+"""Data gates for the documented EE (electrical_engineering_2027) rules.
+
+These tests pin what main already declares/enforces so a board rebuild or a
+spec edit cannot silently drop or weaken a rule. They deliberately do NOT
+claim the 14 open audit items (docs/ee-rules-triage.md) are enforced: every
+one of them must stay ``enforced_by: none`` until its blocker is resolved.
+EE stays draft; nothing here promotes it.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+
+SPEC = json.loads(
+    (DATA / "degrees/tau/electrical_engineering/2027/spec.json").read_text(encoding="utf-8")
+)
+BOARDS = {
+    name: json.loads((DATA / "boards" / file).read_text(encoding="utf-8"))
+    for name, file in (
+        ("main", "electrical_engineering_2027.json"),
+        ("early", "electrical_engineering_years_1_2_2027.json"),
+    )
+}
+RULES = {r["rule_id"]: r for r in SPEC["course_rules"]}
+
+# The five definite overlap pairs from the PR #142 audit (the sixth,
+# excl-0512-4506-as-printed, is self-referential and stays unresolved).
+DEFINITE_OVERLAP_PAIRS = {
+    "excl-0512-4264-0368-3235": {"0512-4264", "0368-3235"},
+    "excl-0512-1820-0368-2161": {"0512-1820", "0368-2161"},
+    "excl-0512-4400-0512-4495": {"0512-4400", "0512-4495"},
+    "excl-0512-4402-0368-2162": {"0512-4402", "0368-2162"},
+    "excl-0512-4861-0512-4860": {"0512-4861", "0512-4860"},
+}
+
+# The 14 open audit items: none may be silently flipped to enforced.
+OPEN_AUDIT_ITEMS = [
+    "core-four-distinct-tracks",
+    "labs-two-distinct-tracks",
+    "english-two-courses",
+    "excl-0512-4506-as-printed",
+    "cohort-spring-0512-4162",
+    "year-0509-4010",
+    "year-0512-3000",
+    "cohort-0512-4013",
+    "load-min-75pct-approval",
+    "duration-extension",
+    "graduate-courses-max-2-per-semester",
+    "prereq-before-or-concurrent",
+    "year-progression",
+    "prereq-conditional-reserve-or-eligible-student",
+]
+
+
+def board_rules(board):
+    return {r["rule_id"]: r for r in board["metadata"]["degree_rules"]}
+
+
+def test_ee_stays_draft():
+    programs = json.loads((DATA / "config/programs.json").read_text(encoding="utf-8"))
+    entries = programs if isinstance(programs, list) else programs["programs"]
+    ee = next(p for p in entries if p["id"] == "electrical_engineering_2027")
+    assert ee["status"] == "draft"
+
+
+def test_main_board_carries_every_spec_rule_verbatim():
+    main = board_rules(BOARDS["main"])
+    assert set(main) == set(RULES)
+    for rule_id, rule in RULES.items():
+        carried = main[rule_id]
+        for field in ("kind", "course_ids", "params", "enforced_by"):
+            assert carried[field] == rule[field], (rule_id, field)
+
+
+def test_both_windows_encode_the_five_definite_overlap_pairs():
+    for name, board in BOARDS.items():
+        carried = board_rules(board)
+        for rule_id, pair in DEFINITE_OVERLAP_PAIRS.items():
+            assert rule_id in carried, (name, rule_id)
+            assert set(carried[rule_id]["course_ids"]) == pair, (name, rule_id)
+            assert carried[rule_id]["kind"] == "mutually_exclusive"
+
+
+def test_self_referential_overlap_is_not_inferred():
+    rule = RULES["excl-0512-4506-as-printed"]
+    # The printed note names 0512-4506 itself; 0512-4507 must not be guessed.
+    assert rule["course_ids"] == ["0512-4506"]
+    assert "0512-4507" not in rule["course_ids"]
+    assert rule["enforced_by"] == "none"
+
+
+def test_track_minimum_and_core_rule_are_consistent():
+    assert SPEC["group_minimums"]["track"] == 12
+    group_results = BOARDS["main"]["metadata"]["program_requirements_validation"]["group_results"]
+    track = next(g for g in group_results if g["group"] == "track")
+    assert track["min_courses"] == 12
+
+    core = RULES["core-four-distinct-tracks"]
+    assert core["params"]["min_courses"] == 4
+    assert core["params"]["min_distinct_categories"] == 4
+    assert core["params"]["within_track_courses_min"] == 12
+    assert core["params"]["labs_excluded_from_track_count"] is True
+    members = core["params"]["category_members"]
+    union = set().union(*(set(v) for v in members.values()))
+    assert union == set(core["course_ids"])
+
+
+def test_lab_route_data_is_consistent():
+    labs = RULES["labs-two-distinct-tracks"]
+    assert labs["params"]["min_courses"] == 2
+    assert labs["params"]["min_distinct_categories"] == 2
+    assert labs["params"]["same_track_requires_third_lab"] is True
+    assert labs["params"]["third_lab_counts_toward_theory_credits"] is False
+    members = labs["params"]["category_members"]
+    union = set().union(*(set(v) for v in members.values()))
+    assert union == set(labs["course_ids"])
+
+    advanced = next(c for c in SPEC["categories"] if c["category_id"] == "advanced_labs")
+    assert advanced["min_courses"] == 2
+    # Every advanced-labs category course is countable by the rule. The one
+    # rule course outside the category (0512-4190, communications) is a
+    # documented gap: counting it toward the distinct-track route while it
+    # cannot satisfy the category minimum needs a source check.
+    assert set(advanced["course_ids"]) <= set(labs["course_ids"])
+    assert set(labs["course_ids"]) - set(advanced["course_ids"]) == {"0512-4190"}
+
+
+def test_hardware_lab_window_declared_in_both_windows():
+    for name, board in BOARDS.items():
+        rule = board_rules(board)["window-0512-4013"]
+        assert rule["enforced_by"] == "board", name
+        assert rule["params"] == {"semesters": [2, 3], "max_courses": 1}, name
+
+
+def test_open_audit_items_stay_unenforced_until_unblocked():
+    for rule_id in OPEN_AUDIT_ITEMS:
+        assert RULES[rule_id]["enforced_by"] == "none", rule_id
+
+
+def test_early_window_rule_gap_is_exactly_the_documented_set():
+    """The years 1-2 board carries only a subset of spec rules.
+
+    Pinning the exact missing set (see docs/ee-rules-triage.md) means any
+    change to window coverage is a deliberate, reviewed diff -- in
+    particular cohort-0512-4013, whose course lives in this window.
+    """
+    early = board_rules(BOARDS["early"])
+    for rule_id, rule in early.items():
+        for field in ("kind", "course_ids", "params", "enforced_by"):
+            assert rule[field] == RULES[rule_id][field], (rule_id, field)
+    assert set(RULES) - set(early) == {
+        "cohort-0512-4013",
+        "cohort-spring-0512-4162",
+        "core-four-distinct-tracks",
+        "duration-8-semesters",
+        "duration-extension",
+        "english-two-courses",
+        "graduate-courses-max-2-per-semester",
+        "labs-two-distinct-tracks",
+        "load-min-75pct-approval",
+        "prereq-before-or-concurrent",
+        "prereq-conditional-reserve-or-eligible-student",
+    }
