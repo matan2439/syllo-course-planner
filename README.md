@@ -1,78 +1,60 @@
-# TAU Course Planner
+# Syllo — TAU Course Planner
 
-A course planning tool for Tel Aviv University students, built with FastAPI, SQLite, and vanilla HTML/CSS/JS.
+Syllo (https://syllo.cc) is a Hebrew-first, RTL degree-planning tool for Tel Aviv University students: an interactive semester board, a course repository, quota and prerequisite checks, and an AI planning assistant whose recommendations are grounded in the course data in this repo.
 
-## Semester Board Viewer
+## Programs
 
-An interactive drag-and-drop course planning board with Hebrew-first RTL UI.
+The single registry is `data/config/programs.json` (read by `shared/programs.ts` and `app/degrees/registry.py`). Current status:
 
-### How to open
+| Program | Status |
+|---|---|
+| Mechanical Engineering 2027 | live |
+| Mechanical Engineering 2025 | live |
+| Mechanical Engineering — Biomedical Track 2025 | live |
+| Electrical Engineering 2027 | draft (not published) |
 
-The planner is the Next.js app in `web/` (see `web/README.md`):
+A program is published only after passing the data-quality gates: completeness (semester/hours/assessment), quota consistency, and planner tests. Draft programs stay unpublished until then.
 
-```bash
-cd web && npm install && npm run dev
-```
+## Running locally
 
-Then open `http://localhost:3001/planner`. Start `vercel dev` in the repo root
-first if you need the `/api/*` endpoints (board, AI planning).
-
-### Features
-
-- **Program selection screen** — choose your degree program (currently: Mechanical Engineering 2025)
-- **Hebrew RTL layout** — full right-to-left interface with Hebrew labels and semester names
-- **Course repository sidebar** — courses grouped by category (mandatory / available electives / blocked electives / missing data), with collapsible accordion sections
-- **Drag-and-drop planning board** — move courses between semesters; state persists across sessions via `localStorage`
-- **Expandable course cards** — click any card to reveal prerequisites, warnings, and source information
-- **Workload progress bars** — per-semester hour totals color-coded: green (0–10h), amber (10–16h), red (16+h)
-- **Mandatory course locking** — program-mandated courses show a lock badge; click to temporarily unlock for repositioning
-- **Dark mode** — toggle with the moon/sun button in the header
-- **Blocked course drag toggle** — enable dragging of prerequisite-blocked courses to plan ahead
-
-### Data sources
-
-| File | Purpose |
-|------|---------|
-| `data/parsed_json/mechanical_semester_board.json` | Auto-generated semester plan (required) |
-| `data/parsed_json/mechanical_electives_profile_audit.json` | Electives audit with block/eligibility info (optional) |
-| `data/programs/mechanical_engineering_2025.json` | Program structure with mandatory courses per semester |
-
-### Generating the semester board
+The planner is the Next.js app in `web/` (see `web/README.md` for routes and structure):
 
 ```bash
-python -m app.analysis.semester_board \
-  --plan data/parsed_json/mechanical_electives_profile_audit.json \
-  --program-json data/programs/mechanical_engineering_2025.json \
-  --output data/parsed_json/mechanical_semester_board.json
+npm ci            # repo-root deps (api/ + shared/)
+cd web && npm ci && npm run dev
 ```
 
-## Current limitations
+Then open `http://localhost:3001/planner`. Start `vercel dev` in the repo root first if you need the `/api/*` endpoints (board, AI planning).
 
-- **AI assistant panel is a mock** — the chat panel in the sidebar accepts input but does not connect to any model. AI responses must be grounded in local DB/JSON data only; hallucinated course recommendations are not safe for academic planning.
-- **Single program** — only Mechanical Engineering 2025 is wired up. The UI is built to support multiple programs (see `PROGRAMS` registry in the HTML); adding a new program requires a board JSON and an entry in `PROGRAMS`.
-- **No real program categories** — course categories (mandatory/elective) come from the program JSON and the semester board generator. Future plan: scrape TAU study-program pages to populate `data/programs/*.json` automatically.
+## Tests
+
+CI (`.github/workflows/ci.yml`) runs all three suites on every PR, and all are blocking:
+
+```bash
+python -m pytest --tb=short -q   # Python (app/, data pipelines)
+npm test -- --no-coverage        # TypeScript API tests (tests/api)
+npm run typecheck                # API type-check
+cd web && npm run typecheck && npm test -- --ci && npm run build
+```
 
 ## Project structure
 
 ```
-app/
-  analysis/
-    semester_board.py     # Board generation logic + CLI
-data/
-  programs/               # Program structure JSONs (mandatory courses)
-  parsed_json/            # Generated board and audit JSONs
-  raw/                    # Raw scraped data
-web/                      # Next.js frontend (planner UI)
-api/                      # Vercel serverless functions (board, AI planning)
-tests/
-  test_semester_board.py  # 76 tests for board generation logic
+web/       Next.js frontend (planner UI) — see web/README.md
+api/       Vercel serverless functions (board, AI planning, billing)
+shared/    Code shared by web/ and api/ (programs registry, planner)
+app/       Python: degree data, ingestion adapters, analysis
+data/      Program registry, boards, course catalogs, official sources
+scripts/   Data pipelines, audits, enrichment
+tests/     Python tests; tests/api/ holds the TypeScript API tests
+docs/      Design and audit documents
 ```
 
-## Running tests
+## Data principles
 
-```bash
-python -m pytest tests/ -q
-```
+- Official sources win: course fields come from the TAU catalog/syllabi with provenance; a field without a source is a quality flag, not a silent value.
+- A course not offered in the current catalog year keeps `offered_in_year=false` and no invented semester.
+- AI output is never the source of truth for planning-relevant fields; it must be grounded in repo data and validated before use.
 
 ---
 
