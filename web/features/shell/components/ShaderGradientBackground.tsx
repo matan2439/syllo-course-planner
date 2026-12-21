@@ -18,7 +18,9 @@ import { useEffect, useState } from 'react'
  *
  * `lightweight` (set by ProductShell via preferLightweightBackground) skips WebGL
  * entirely and shows only the CSS gradient, for routes whose content covers the
- * background anyway.
+ * background anyway. Phones/coarse pointers keep the animated shader at a
+ * reduced pixel density; only data-saver, very low memory, or
+ * prefers-reduced-motion devices stay CSS-only.
  */
 
 // Client-only: three.js / @react-three/fiber need window + a WebGL context, so
@@ -68,20 +70,47 @@ export default function ShaderGradientBackground({
   const [mounted, setMounted] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [constrainedDevice, setConstrainedDevice] = useState(false)
+  const [compactDevice, setCompactDevice] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
   useEffect(() => {
-    setMounted(true)
-    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    // Phones get the CSS gradient only: downloading three.js and running a
-    // full-screen WebGL shader behind a dense planner is the single biggest
-    // mobile cost on the site, and the CSS layer already carries the look.
-    // Same for data-saver / very low-memory devices at any size.
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
-    setConstrainedDevice(
-      window.matchMedia('(max-width: 1023px)').matches
-      || window.matchMedia('(pointer: coarse)').matches
-      || nav.connection?.saveData === true
-      || (nav.deviceMemory !== undefined && nav.deviceMemory <= 2),
-    )
+    // Defer the three.js chunk + shader compile until the browser is idle so
+    // the animated background never competes with first paint / hydration.
+    // The CSS gradient (same palette) is the first paint in the meantime.
+    let idleId: number | undefined
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(() => setMounted(true), { timeout: 1200 })
+    } else {
+      timeoutId = setTimeout(() => setMounted(true), 350)
+    }
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const compactMq = window.matchMedia('(max-width: 1023px), (pointer: coarse)')
+    const read = () => {
+      setReducedMotion(motionMq.matches)
+      setCompactDevice(compactMq.matches)
+      // The animated background is brand identity: phones get it too, at a
+      // reduced render resolution (see pixelDensity below). Only devices
+      // that explicitly ask to save data, or have very little memory, stay
+      // on the CSS gradient alone.
+      const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
+      setConstrainedDevice(
+        nav.connection?.saveData === true
+        || (nav.deviceMemory !== undefined && nav.deviceMemory <= 2),
+      )
+    }
+    read()
+    motionMq.addEventListener('change', read)
+    compactMq.addEventListener('change', read)
+    const onVisibility = () => setPageVisible(!document.hidden)
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      if (idleId !== undefined) window.cancelIdleCallback(idleId)
+      if (timeoutId !== undefined) clearTimeout(timeoutId)
+      motionMq.removeEventListener('change', read)
+      compactMq.removeEventListener('change', read)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
   const theme = useEffectiveTheme()
 
@@ -89,7 +118,7 @@ export default function ShaderGradientBackground({
 
   return (
     <div aria-hidden className="syllo-bg">
-      {showShader && <ShaderScene theme={theme} />}
+      {showShader && <ShaderScene theme={theme} pixelDensity={compactDevice ? 0.6 : 1} animate={pageVisible} />}
     </div>
   )
 }

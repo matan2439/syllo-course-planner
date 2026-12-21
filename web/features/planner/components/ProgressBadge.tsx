@@ -67,7 +67,7 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
         )}
       </button>
       {open && (
-        <div className="header-popover absolute end-0 z-50 mt-2 max-h-[calc(100dvh-8rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-premium)] backdrop-blur-sm">
+        <div className="header-popover absolute end-0 top-full z-50 mt-2 max-h-[calc(100dvh-8rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-premium)] backdrop-blur-sm">
           <div className="flex items-baseline justify-between gap-2 text-xs">
             {quotaOverflow ? (
               <span className="font-semibold text-rose-500">{t(`חריגה של ${quotaOverflow.overflowHours} ש״ש מעל מכסת התואר`, `${quotaOverflow.overflowHours} weekly hours over the degree quota`)}</span>
