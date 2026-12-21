@@ -2,8 +2,8 @@ import { PROGRAM_REGISTRY, isServableProgramId, type ProgramEntry } from '../../
 
 /**
  * UI view of the degree registry (data/config/programs.json). Drafts are
- * hidden; live and archived programs are listed. Pure data + resolution
- * helpers, no planner logic.
+ * hidden unless explicitly public (publicPlanner); live and archived
+ * programs are listed. Pure data + resolution helpers, no planner logic.
  */
 
 export type ProgramVM = {
@@ -13,6 +13,25 @@ export type ProgramVM = {
   year: string
   description: string
   boardJsonFile: string
+  status: ProgramEntry['status']
+  /** False when no planner board ships for this program: /planner 404s. */
+  available: boolean
+}
+
+/**
+ * Programs whose planner board actually ships (data/boards/<id>.json).
+ * Registry status alone does not mean openable: mechanical 2025 and the
+ * biomedical track are `live` but have no board, so linking to their
+ * planner is a dead end. Keep in sync with data/boards/ —
+ * programs.test.ts verifies this set against the filesystem.
+ */
+const SHIPPED_BOARD_PROGRAM_IDS = new Set([
+  'mechanical_engineering_2027',
+  'electrical_engineering_2027',
+])
+
+export function isProgramAvailable(id: string | undefined): boolean {
+  return id !== undefined && SHIPPED_BOARD_PROGRAM_IDS.has(id)
 }
 
 export type ProgramFamilyVM = {
@@ -32,6 +51,8 @@ function toVM(e: ProgramEntry): ProgramVM {
     year: e.yearLabelHe,
     description: e.descriptionHe,
     boardJsonFile: e.boardJsonFile,
+    status: e.status,
+    available: isProgramAvailable(e.id),
   }
 }
 

@@ -14,15 +14,28 @@ const SECONDARY =
 /** Landing calls to action. A returning student (a remembered program) goes straight back to their plan. */
 export default function LandingCtas() {
   const [remembered, setRemembered] = useState<string | null>(null)
+  const [rememberedUnavailable, setRememberedUnavailable] = useState(false)
   const accountProgramId = useAuth().profile?.program_id ?? null
   useEffect(() => {
     try {
       // Signed in: the account's program (any device) wins over this device's memory.
       const id = accountProgramId ?? localStorage.getItem(LAST_PROGRAM_KEY)
-      if (id && resolveProgram(id)) setRemembered(id)
+      const program = id ? resolveProgram(id) : null
+      // A remembered program with no shipped board would 404 in /planner;
+      // send the student to the picker, where it is marked unavailable.
+      if (program?.available) setRemembered(program.id)
+      else if (program) setRememberedUnavailable(true)
     } catch { /* storage unavailable: behave as a first visit */ }
   }, [accountProgramId])
 
+  if (rememberedUnavailable) {
+    return (
+      <>
+        <Link href="/programs" className={PRIMARY}>בחירת תוכנית</Link>
+        <span className={SECONDARY}>התוכנית הקודמת שלך אינה זמינה כרגע</span>
+      </>
+    )
+  }
   if (remembered) {
     return (
       <>
