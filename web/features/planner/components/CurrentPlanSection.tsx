@@ -10,6 +10,7 @@ import NativePlannerBoard from './NativePlannerBoard'
 import type { LegendCategory } from './CategoryLegend'
 import ProgressBadge, { type CategoryProgress } from './ProgressBadge'
 import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
+import { completedHoursBeyondBoard } from '../lib/completed-credit'
 import { useLocale } from '../../locale/LocaleProvider'
 
 type Highlight = { semesterId: string; key: number } | null
@@ -38,7 +39,7 @@ function withDiffMarkers(board: ReturnType<typeof boardModelToVM>, markers?: Rea
 export default function CurrentPlanSection({
   current, previewBoard, diffMarkers, alternatives, selectedAlternativeId, onSelectAlternative, stale,
   commitManualRemove, commitManualAdd, commitManualMove, selectBoardCourse, manualEditPhase,
-  activeDrag, rejectedDrop, justPlaced, onDragStateChange, completedCredit, completedCategoryCounts = {},
+  activeDrag, rejectedDrop, justPlaced, onDragStateChange, completedCredit, completedCategoryCounts = {}, priorHours,
   onAddSemester, removableSemesterIds, onRemoveSemester, companion, legendCategories, projectedSemesterIds,
 }: {
   projectedSemesterIds?: ReadonlySet<string>
@@ -65,6 +66,8 @@ export default function CurrentPlanSection({
   completedCredit?: Readonly<Record<string, number>>
   /** Category id → completed courses the student counted without naming them (e.g. שער רוח). */
   completedCategoryCounts?: Readonly<Record<string, number>>
+  /** Entered prior-hours total, incl. any hours-only exemption (e.g. Rover 2 ש״ש); see completed-credit.ts. */
+  priorHours?: number | null
   onAddSemester?: () => void
   removableSemesterIds?: ReadonlySet<string>
   onRemoveSemester?: (semesterId: string) => void
@@ -77,8 +80,7 @@ export default function CurrentPlanSection({
   useEffect(() => { setProgressSlot(document.getElementById('shell-progress-slot')) }, [])
   const shown = previewBoard ?? current
   const onBoard = new Set(shown.semesters.flatMap((semester) => semester.courses.map((course) => course.courseId)))
-  const completedHours = Object.entries(completedCredit ?? {})
-    .reduce((sum, [id, hours]) => sum + (onBoard.has(id) ? 0 : hours), 0)
+  const completedHours = completedHoursBeyondBoard({ completedCredit, onBoardIds: onBoard, priorHours })
   const requirements = adaptRequirementsFromModel(shown)
   // Per category: the courses the server counted on the board, plus completed courses the catalog files
   // under that category, plus unnamed completed ones. Only display sums; the rules stay server-side.
