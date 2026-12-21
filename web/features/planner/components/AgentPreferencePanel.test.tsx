@@ -33,6 +33,32 @@ test('picking a שער רוח assessment type reaches the plan request preferenc
   expect(request.preferences).toEqual({ gateway_assessment_types: ['paper'] })
 })
 
+test('the profile documents how to represent exemptions (course, שער רוח, hours-only)', () => {
+  render(
+    <AgentPreferencePanel
+      programId="mechanical_engineering_2027" pickerCourses={[]} catalogHoursById={{}}
+      academicStatus={EMPTY_ACADEMIC_STATUS} updateAcademicStatus={() => undefined}
+      maxHours="" setMaxHours={() => undefined} priorHours="" setPriorHours={() => undefined}
+      gatewayCategory={gateway as never}
+      wantIds={[]} setWantIds={() => undefined} excludeIds={[]} setExcludeIds={() => undefined}
+      gatewayAssessments={[]} setGatewayAssessments={() => undefined}
+      exclusionsNoneConfirmed={false} setExclusionsNoneConfirmed={() => undefined}
+      updatePreferenceVersion={() => undefined} onProfileChange={() => undefined}
+      proposal={null} stale={false} alwaysOpen part="studies"
+    />,
+  )
+  const section = screen.getByRole('region', { name: 'פטורים' })
+  // Course exemption -> mark the course as completed.
+  expect(within(section).getByText(/פטור מקורס ספציפי/)).toBeTruthy()
+  // שער רוח exemption -> the completed-count input covers it.
+  expect(within(section).getByText(/פטור שער רוח/)).toBeTruthy()
+  // Hours-only exemption (Rover) -> prior-hours total, with the total-not-additive caveat.
+  expect(within(section).getByText(/רובר/)).toBeTruthy()
+  expect(within(section).getByText(/סך השעות/)).toBeTruthy()
+  // Honest about the missing first-class exemption record.
+  expect(within(section).getByText(/אין עדיין רישום פטור נפרד/)).toBeTruthy()
+})
+
 test('the profile asks for the current year in the degree (שנה א׳–ו׳) and reports it as a number', () => {
   const onCurrentDegreeYearChange = jest.fn()
   render(

@@ -424,6 +424,7 @@ export default function NativePlannerJourney({
           justPlaced={justPlaced}
           onDragStateChange={onDragStateChange}
           completedCategoryCounts={completedCategoryCounts}
+          priorHours={priorHours.trim() && Number.isFinite(Number(priorHours)) ? Number(priorHours) : null}
           onAddSemester={addableSemesterId ? () => void commitSemesterChange('add_semester', addableSemesterId) : undefined}
           removableSemesterIds={new Set(current.semesters
             .filter((semester) => semester.courses.length === 0 && !catalogSemesterIds.includes(semester.semesterId))
