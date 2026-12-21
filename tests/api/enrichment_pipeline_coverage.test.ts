@@ -62,7 +62,7 @@ test.each(['electrical_engineering_2027', 'mechanical_engineering_2027'])(
       expect(p.schemaVersion).toBe('1');
       expect(p.ontologyVersion).toBe('1');
       expect(p.extractorVersion).toBe('1');
-      expect(['captured-review-v1', 'deterministic-v1']).toContain(p.extractorName);
+      expect(['captured-review-v1', 'deterministic-v1', 'muse-stage2-review-v1']).toContain(p.extractorName);
       expect(Array.isArray(p.evaluatedCapabilities)).toBe(true);
       expect(Array.isArray(p.evidence)).toBe(true);
       // All evidence items must have required fields
@@ -228,9 +228,11 @@ test('deterministic-v1 evidence items include termCount metadata', () => {
   }
 });
 
-test('derived-level (0.6) evidence has termCount ≥ 2 or very short content', () => {
+test('derived-level (0.6) deterministic evidence has termCount ≥ 2 or very short content', () => {
+  // termCount is deterministic-extractor metadata; Stage 2 semantic evidence
+  // grounds derived claims in verbatim spans instead (checked at merge time).
   const cache = loadEnrichedProfileCache('electrical_engineering_2027')!;
-  for (const p of Object.values(cache.profiles)) {
+  for (const p of Object.values(cache.profiles).filter((p) => p.extractorName === 'deterministic-v1')) {
     for (const ev of p.evidence) {
       if (ev.inferenceLevel === 'derived') {
         // Either termCount >= 2, or the content is very short (<100 chars)
@@ -266,4 +268,29 @@ test('hand-reviewed profiles do not have extractorConfidenceLabel set automatica
       expect(label).not.toBe('low');
     }
   }
+});
+
+// ── 8. Stage 2 EE semantic enrichment (2026-12-21) ──────────────────────────
+
+test('Stage 2 EE profiles: evidence excerpts verbatim in normalized syllabus', () => {
+  const cache = loadEnrichedProfileCache('electrical_engineering_2027')!;
+  const courses = boardCourses(EE_BOARD);
+  const stage2 = Object.values(cache.profiles).filter(
+    (p) => p.extractorName === 'muse-stage2-review-v1',
+  );
+  expect(stage2.length).toBeGreaterThanOrEqual(30);
+  let explicit = 0;
+  for (const p of stage2) {
+    expect(p.extractorKind).toBe('captured'); // agent-reviewed, not live API
+    const snap = buildSyllabusSnapshot(courses[p.courseId], 'electrical_engineering_2027');
+    expect(p.snapshotHash).toBe(snap.contentHash);
+    for (const ev of p.evidence) {
+      if (ev.inferenceLevel === 'explicit') explicit += 1;
+      for (const span of (ev as any).evidenceSpans ?? []) {
+        expect(snap.normalizedContent).toContain(span.excerpt);
+      }
+    }
+  }
+  // Stage 1 had 14 explicit EE evidence items total; Stage 2 must not regress.
+  expect(explicit).toBeGreaterThanOrEqual(30);
 });

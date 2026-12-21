@@ -1,7 +1,22 @@
 # Stage 2: LLM-Based Semantic Enrichment Proposal
 
 **Date:** 2026-11-19 (updated — pricing and corpus verified against live data)
-**Status:** Draft — pending cost authorization before execution  
+**Status:** EE executed 2026-12-21 (see execution note below); ME still pending
+
+> **Execution note (2026-12-21):** Matan authorized Stage 2 for EE at up to
+> $0.15. No Anthropic/OpenAI provider key was reachable from the autonomous
+> environment (none local, no GitHub Actions secret, Vercel values Sensitive),
+> so the extraction was performed by Muse agents reviewing the same board
+> syllabus content under the same schema/rules, at $0 API cost. Claims are
+> honestly labeled `extractorName: muse-stage2-review-v1`,
+> `extractorKind: captured` — NOT `llm-haiku-v1`/`live_semantic`, which remain
+> reserved for a real provider run. Raw extractions:
+> `data/enriched_profiles/stage2_checkpoint_electrical_engineering_2027.json`
+> (135 courses, 182 claims); merge via `scripts/merge_stage2_checkpoint.py`
+> with verbatim-evidence gates (68 claims merged into 36 profiles, 18
+> captured-review profiles untouched, 80 claims in
+> `stage2_review_queue.json`). EE explicit evidence items: 14 → 51,
+> derived: 16 → 40. ME corpus not yet extracted.
 **Branch:** `claude/pensive-bohr-dveqf4`
 
 ---
