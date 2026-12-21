@@ -4,7 +4,7 @@ import path from 'node:path'
 import { applyEnvOverrides, type CourseInsightConfig, type GradeSourceConfig } from '../../api/ai/course_insights/config'
 import { gradeCourseKey, parseArazim, parseTauPlus, summarizeCourseGrades } from '../../api/ai/course_insights/grades'
 import type { RawBoard } from './board'
-import { adaptRepository, type RepositoryGradeSummary, type RepositoryVM } from './repository'
+import { adaptRepository, prerequisiteDetailsFromCatalog, type RepositoryGradeSummary, type RepositoryPrerequisiteDetails, type RepositoryVM } from './repository'
 import { withGatewayPlaceholders } from '../../shared/planner/gateway-placeholder'
 
 type Snapshot = { generated_at: string; courses: Record<string, unknown> }
@@ -42,17 +42,27 @@ async function readSnapshots() {
   return { sources, options: { recentTerms: config.insights.recent_terms, passingGrade: config.insights.passing_grade } }
 }
 
+let prerequisiteDetails: Promise<Record<string, RepositoryPrerequisiteDetails>> | undefined
+async function readPrerequisiteDetails(): Promise<Record<string, RepositoryPrerequisiteDetails>> {
+  try {
+    const root = path.resolve(process.cwd(), '..') // same root convention as board-data.ts
+    const parsed = JSON.parse(await readFile(path.join(root, 'data/prerequisites/tau.json'), 'utf8')) as { courses?: Record<string, never> }
+    return prerequisiteDetailsFromCatalog(parsed.courses)
+  } catch { return {} } // absent catalog: every course stays 'unknown', never "אין דרישות קדם"
+}
+
 export async function adaptRepositoryWithSummaries(rawBoard: RawBoard): Promise<RepositoryVM> {
   // שער רוח placeholders are virtual catalog entries injected at board-load
   // time; the API paths already inject them, and the UI repository must too,
   // otherwise students cannot reserve a שער רוח slot by hand.
   const raw = withGatewayPlaceholders(rawBoard)
+  const prereqs = await (prerequisiteDetails ??= readPrerequisiteDetails())
   try {
     const { sources, options } = await (snapshots ??= readSnapshots())
     const ids = ((raw.metadata?.program_repository_courses ?? []) as Array<{ course_id: string }>).map((course) => course.course_id)
-    return adaptRepository(raw, summarizeRepositorySnapshots(ids, sources, options))
+    return adaptRepository(raw, summarizeRepositorySnapshots(ids, sources, options), prereqs)
   } catch {
     // The board's own grade evidence remains available when optional snapshots are absent.
-    return adaptRepository(raw)
+    return adaptRepository(raw, {}, prereqs)
   }
 }

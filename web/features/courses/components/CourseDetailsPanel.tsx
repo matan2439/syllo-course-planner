@@ -148,7 +148,13 @@ export default function CourseDetailsPanel({
 
           <Field label="דרישות קדם">
             {course.prerequisites.length === 0 ? (
-              <span className="text-[var(--text-muted)]">אין דרישות קדם</span>
+              course.prerequisiteStatus === 'verified_none' ? (
+                <span className="text-[var(--text-muted)]">אין דרישות קדם</span>
+              ) : (
+                <span className="text-[var(--text-muted)]">לא ידוע — לא נמצא מידע מאומת על דרישות קדם לקורס זה</span>
+              )
+            ) : course.prerequisitesLabel ? (
+              <span className="text-[var(--text-muted)]">{course.prerequisitesLabel}</span>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {course.prerequisites.map((p) => (
