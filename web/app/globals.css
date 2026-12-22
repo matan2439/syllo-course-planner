@@ -38,6 +38,7 @@
   --z-bottom-bar: 45;   /* phone bottom tab bar */
   --z-header: 50;       /* site header + account/progress popovers */
   --z-profile: 60;      /* profile popover */
+  --z-picker: 70;       /* portalled course-picker list (lives in rail/profile) */
   --z-modal: 80;        /* course details modal */
   --z-tour: 90;         /* site tour */
   --z-top-modal: 100;   /* buy-credits / admin dialogs */

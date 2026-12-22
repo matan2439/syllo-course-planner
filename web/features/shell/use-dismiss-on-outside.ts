@@ -10,13 +10,18 @@ import { useEffect, type RefObject } from 'react'
  */
 export function useDismissOnOutside(
   open: boolean,
-  ref: RefObject<HTMLElement | null>,
+  // One element, or several when the floating part is portalled to <body>
+  // (then it is no longer a DOM descendant of its trigger, and a tap on it
+  // must still count as "inside" or it would dismiss before the click).
+  ref: RefObject<HTMLElement | null> | RefObject<HTMLElement | null>[],
   onDismiss: () => void,
 ) {
   useEffect(() => {
     if (!open) return
+    const refs = Array.isArray(ref) ? ref : [ref]
     const onPointerDown = (event: PointerEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) onDismiss()
+      const inside = refs.some((r) => r.current?.contains(event.target as Node))
+      if (!inside) onDismiss()
     }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onDismiss()
