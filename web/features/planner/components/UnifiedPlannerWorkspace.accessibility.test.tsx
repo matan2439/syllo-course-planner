@@ -152,7 +152,7 @@ test('separate catalog/AI buttons control their panels; Escape returns focus to 
   const ai = screen.getByRole('button', { name: 'פתח עוזר AI' })
 
   fireEvent.click(toggle)
-  expect(within(screen.getByRole('complementary', RAIL)).getByRole('button', { name: 'סגור את מאגר הקורסים' })).toBeInTheDocument()
+  expect(within(screen.getByRole('complementary', RAIL)).getByRole('button', { name: 'סגור את מאגר הקורסים' })).toHaveFocus()
   fireEvent.click(ai)
 
   const rail = screen.getByRole('complementary', RAIL)
@@ -164,6 +164,7 @@ test('separate catalog/AI buttons control their panels; Escape returns focus to 
   fireEvent.keyDown(document, { key: 'Escape' })
 
   expect(ai).toHaveAttribute('aria-expanded', 'false')
+  expect(ai).toHaveFocus()
 })
 
 test('the rail is inert and absent from accessible navigation while closed', async () => {

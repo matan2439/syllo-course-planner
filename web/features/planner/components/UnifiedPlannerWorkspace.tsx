@@ -301,8 +301,8 @@ export default function UnifiedPlannerWorkspace({
       document.querySelector<HTMLButtonElement>(`.planner-bottom-tab[data-view="${mainTab}"]`)?.focus()
     } else {
       // Focus returns to the button that owns the panel that was open.
-      document.querySelector<HTMLButtonElement>(`[data-rail-button="${openPanel}"]`)?.focus()
-        ?? toggleRef.current?.focus()
+      const ownerButton = document.querySelector<HTMLButtonElement>(`[data-rail-button="${openPanel}"]`)
+      ;(ownerButton ?? toggleRef.current)?.focus()
     }
   }
 
