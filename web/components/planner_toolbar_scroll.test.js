@@ -41,7 +41,7 @@ test('chat panel never scrolls itself; the transcript is the one scroll region',
   expect(css).toMatch(/#workspace-panel-agent\s*\{[^}]*overflow:\s*hidden/);
   expect(css).toMatch(/#workspace-panel-agent \.planner-agent-region\s*\{[^}]*min-height:\s*0/);
   // Bounded desktop rail height gives the flex chain something to fill.
-  expect(css).toContain('height: calc(100dvh - 6rem);');
+  expect(css).toContain('height: calc(100dvh - 11rem);');
   // No minimum card height forcing the chat taller than its panel.
   expect(conversation).not.toContain('lg:min-h-[32rem]');
   expect(conversation).toContain('flex h-full min-h-0 flex-col');

@@ -591,8 +591,11 @@ body {
     bottom: auto;
     inset-inline-start: auto;
     width: auto;
-    height: calc(100dvh - 6rem);
-    max-height: calc(100dvh - 6rem);
+    /* Header + toolbar sit above the docked rail before it sticks, so a
+       full-viewport height would push the chat composer below the fold on
+       short desktop windows; reserve their space. */
+    height: calc(100dvh - 11rem);
+    max-height: calc(100dvh - 11rem);
     transform: none;
   }
   .planner-workbench[data-rail-open="true"][data-drag-active="true"] .planner-rail { pointer-events: auto; }
