@@ -108,6 +108,28 @@
   }
 }
 
+/* ── Phones (<640px, below Tailwind's sm): board cards drop their
+      backdrop blur (see Card in components/ui.tsx) because 20+ live
+      blurs over the animated background cost a compositing pass each.
+      A more opaque --surface compensates so cards keep the same
+      frosted read and text contrast; it stays translucent (alpha < 1)
+      so the animated background still shows through. Desktop/tablet
+      tokens above are untouched, and the high-contrast tokens further
+      down keep winning (higher specificity, later in the file). ── */
+@media (max-width: 639px) {
+  :root {
+    --surface: rgba(255, 255, 255, 0.88);
+  }
+  :root[data-theme='dark'] {
+    --surface: rgba(23, 26, 35, 0.82);
+  }
+}
+@media (max-width: 639px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface: rgba(23, 26, 35, 0.82);
+  }
+}
+
 /* ── Category accents — a fine edge marker distinguishes study areas while
       preserving the planner's quiet, uniform card surface. ── */
 .card-cat-fluids,

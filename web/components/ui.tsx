@@ -16,7 +16,14 @@ export function Card({
   return (
     <div
       style={style}
-      className={`rounded-xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-sm ${className}`}
+      // Phone widths (<640px) get no backdrop blur: the board renders
+      // 20+ of these cards at once and each blur is a compositing pass
+      // over the animated background. globals.css raises --surface
+      // opacity on phones to compensate, so the cards keep the same
+      // frosted read (and the animated background still shows through).
+      // sm and up keep the original blur exactly. Single floating
+      // surfaces (popovers, modals, header) keep their own blur.
+      className={`rounded-xl border border-[var(--border)] bg-[var(--surface)] sm:backdrop-blur-sm ${className}`}
     >
       {children}
     </div>
