@@ -11,15 +11,49 @@ import { validatePlanProposal, type PlanValidationContext, type PlanProposal } f
 import { getLegalSemesters, type CourseLegalityInfo } from './completion_analysis';
 import { type ConstraintModel, type PlanState, placedCourseIds } from './planner_types';
 import { assessCompleteness, missingMustIncludeCourseIds } from './planner_goals';
-import { evaluateDegreeRules } from '../../shared/planner/degree-rules';
+import { evaluateDegreeRules, type DegreeRule, type DegreeRuleResult } from '../../shared/planner/degree-rules';
+import {
+  classifyDegreeRule,
+  degreeRulePlannerSeverity,
+  type DegreeRuleClassification,
+} from '../../shared/planner/degree-rule-schema';
 import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
 
-export function degreeRuleResults(state: PlanState, model: ConstraintModel) {
-  return evaluateDegreeRules(model.degreeRules ?? [], {
+/** One evaluated degree rule, annotated from the declarative schema
+ * (shared/planner/degree-rule-schema.ts): the recorded `kind` and how the
+ * schema classifies the rule. Consumers decide severity from the schema
+ * (`degreeRulePlannerSeverity`) instead of re-deriving kind checks. */
+export interface DegreeRulePlannerResult extends DegreeRuleResult {
+  readonly kind: string | undefined;
+  readonly classification: DegreeRuleClassification | undefined;
+}
+
+// Classification depends only on the recorded rule, and validatePlanState is
+// the search's hot path, so memoize per rule object (the model's rules are
+// fixed during planning).
+const classificationCache = new WeakMap<DegreeRule, DegreeRuleClassification>();
+function classifyDegreeRuleCached(rule: DegreeRule): DegreeRuleClassification {
+  let cached = classificationCache.get(rule);
+  if (!cached) classificationCache.set(rule, cached = classifyDegreeRule(rule));
+  return cached;
+}
+
+export function degreeRuleResults(state: PlanState, model: ConstraintModel): DegreeRulePlannerResult[] {
+  const rules = model.degreeRules ?? [];
+  return evaluateDegreeRules(rules, {
     placements: Object.entries(state.semesters).flatMap(([semesterId, ids]) => ids.map(courseId => ({ semesterId, courseId }))),
     completedCourseIds: model.completedCourseIds,
     currentCourseIds: model.currentlyPlannedCourseIds,
     exclusionCourseIds: model.degreeRuleExclusionCourseIds,
+  }).map(result => {
+    // First definition with this id wins, exactly as the severity lookup
+    // behaved before the schema annotation existed.
+    const definition = rules.find(r => r.rule_id === result.rule_id);
+    return {
+      ...result,
+      kind: definition?.kind,
+      classification: definition ? classifyDegreeRuleCached(definition) : undefined,
+    };
   });
 }
 // Type-only — erased at compile time, so this does NOT create a runtime
@@ -119,12 +153,15 @@ export function validatePlanState(
     for (const violation of enforcement.officialDataExceptions) res.warnings.push(violation.messageHe);
   }
   for (const rule of degreeRuleResults(state, model)) {
-    const definition = model.degreeRules?.find(r => r.rule_id === rule.rule_id);
+    // Severity comes from the declarative schema: degree-wide selection
+    // minima describe completeness, not whether a draft may be edited, so
+    // their failure warns; timing and exclusion failures are placement
+    // errors; anything needing review warns. See degreeRulePlannerSeverity.
+    const severity = degreeRulePlannerSeverity(rule.kind, rule.status);
+    if (!severity) continue;
     const message = `${rule.rule_id}: ${rule.explanation}`;
-    // Degree-wide selection minima describe completeness, not whether a draft
-    // may be edited. Timing and exclusion violations are placement errors.
-    if (rule.status === 'fail' && definition?.kind !== 'distinct_categories') res.errors.push(message);
-    else if (rule.status !== 'pass') res.warnings.push(message);
+    if (severity === 'error') res.errors.push(message);
+    else res.warnings.push(message);
   }
   return { valid: res.errors.length === 0, errors: res.errors, warnings: res.warnings };
 }

@@ -24,7 +24,7 @@
  * in sync until one generates the other. See docs/generalized-rules-engine.md
  * for the full mapping and the remaining steps.
  */
-import type { DegreeRule } from './degree-rules';
+import type { DegreeRule, DegreeRuleStatus } from './degree-rules';
 
 /** Every rule kind a DegreeSpec may record (mirrors app/degrees/spec.py). */
 export const DEGREE_RULE_KINDS = [
@@ -66,6 +66,41 @@ export const EARLY_WINDOW_DEGREE_RULE_KINDS = [
   'year_restriction',
   'offering_window',
 ] as const;
+
+/** Evaluated kinds whose failure describes degree completeness (a selection
+ * minimum not yet met), not an illegal placement. A draft plan may stay
+ * editable while one of these fails; it just cannot be certified complete.
+ * Every other evaluated kind (exclusion, timing) is a placement rule: its
+ * failure is a hard error in planner validation. This is the single source
+ * for that split — consumers read it instead of re-deriving kind checks. */
+export const COMPLETENESS_DEGREE_RULE_KINDS = [
+  'distinct_categories',
+] as const;
+
+export type CompletenessDegreeRuleKind = (typeof COMPLETENESS_DEGREE_RULE_KINDS)[number];
+
+export function isCompletenessDegreeRuleKind(
+  value: unknown,
+): value is CompletenessDegreeRuleKind {
+  return typeof value === 'string' &&
+    (COMPLETENESS_DEGREE_RULE_KINDS as readonly string[]).includes(value);
+}
+
+/** How planner validation surfaces one evaluated rule: a placement-rule
+ * failure is an `error`, a completeness failure or any `needs_review`
+ * (unsupported, malformed, unresolved, unmodeled conditions) is a
+ * `warning`, and a pass surfaces as neither (`null`). An unknown or missing
+ * kind keeps the historical behavior: a failure is an error. */
+export type DegreeRulePlannerSeverity = 'error' | 'warning' | null;
+
+export function degreeRulePlannerSeverity(
+  kind: string | undefined,
+  status: DegreeRuleStatus,
+): DegreeRulePlannerSeverity {
+  if (status === 'pass') return null;
+  if (status === 'fail' && !isCompletenessDegreeRuleKind(kind)) return 'error';
+  return 'warning';
+}
 
 /** Params the evaluator interprets per evaluated kind. Any other param on a
  * rule of that kind is an unmodeled condition: it blocks pass, never fail. */

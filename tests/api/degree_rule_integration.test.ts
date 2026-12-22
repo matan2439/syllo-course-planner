@@ -1,5 +1,5 @@
 import { buildConstraintModel } from '../../api/ai/planner_model';
-import { validateCandidate, validatePlanState } from '../../api/ai/planner_validate';
+import { degreeRuleResults, validateCandidate, validatePlanState } from '../../api/ai/planner_validate';
 import { addCourseActionsFor } from '../../api/ai/planner_actions';
 import { boardResponseToModel } from '../../shared/planner/adapters';
 import eeMainBoard from '../../data/boards/electrical_engineering_2027.json';
@@ -69,4 +69,57 @@ test('generated EE boards restrict hardware lab placement before the degree rule
       expect(result.valid).toBe((allowed as readonly string[]).includes(semesterId));
     }
   }
+});
+
+describe('planner_validate consumes the declarative schema (zero behavior change)', () => {
+  // A is year_3_semester_a = study-semester ordinal 5.
+  const cases: {
+    name: string; rule: Record<string, unknown>; placed: string[];
+    status: string; classification: string; severity: 'error' | 'warning' | null;
+  }[] = [
+    { name: 'exclusion pass', placed: ['ONE'], status: 'pass', classification: 'evaluated', severity: null,
+      rule: { rule_id: 'r', kind: 'mutually_exclusive', course_ids: ['ONE', 'TWO'], params: {} } },
+    { name: 'exclusion fail is a placement error', placed: ['ONE', 'TWO'], status: 'fail', classification: 'evaluated', severity: 'error',
+      rule: { rule_id: 'r', kind: 'mutually_exclusive', course_ids: ['ONE', 'TWO'], params: {} } },
+    { name: 'compound exclusion still fails as an error', placed: ['ONE', 'TWO'], status: 'fail', classification: 'evaluated_with_unmodeled_params', severity: 'error',
+      rule: { rule_id: 'r', kind: 'mutually_exclusive', course_ids: ['ONE', 'TWO'], params: { min_average: 85 } } },
+    { name: 'compound exclusion without overlap needs review', placed: ['ONE'], status: 'needs_review', classification: 'evaluated_with_unmodeled_params', severity: 'warning',
+      rule: { rule_id: 'r', kind: 'mutually_exclusive', course_ids: ['ONE', 'TWO'], params: { min_average: 85 } } },
+    { name: 'malformed exclusion needs review', placed: ['ONE'], status: 'needs_review', classification: 'malformed', severity: 'warning',
+      rule: { rule_id: 'r', kind: 'mutually_exclusive', course_ids: ['ONE'], params: {} } },
+    { name: 'year restriction fail is a placement error', placed: ['ONE'], status: 'fail', classification: 'evaluated', severity: 'error',
+      rule: { rule_id: 'r', kind: 'year_restriction', course_ids: ['ONE'], params: { years: [4] } } },
+    { name: 'year restriction pass', placed: ['ONE'], status: 'pass', classification: 'evaluated', severity: null,
+      rule: { rule_id: 'r', kind: 'year_restriction', course_ids: ['ONE'], params: { years: [3] } } },
+    { name: 'offering window fail is a placement error', placed: ['ONE'], status: 'fail', classification: 'evaluated', severity: 'error',
+      rule: { rule_id: 'r', kind: 'offering_window', course_ids: ['ONE'], params: { semesters: [8] } } },
+    { name: 'offering window cap fail is a placement error', placed: ['ONE'], status: 'fail', classification: 'evaluated', severity: 'error',
+      rule: { rule_id: 'r', kind: 'offering_window', course_ids: ['ONE', 'TWO'], params: { semesters: [5], max_courses: 0 } } },
+    { name: 'distinct categories fail only warns (completeness)', placed: ['ONE'], status: 'fail', classification: 'evaluated', severity: 'warning',
+      rule: { rule_id: 'r', kind: 'distinct_categories', course_ids: ['ONE', 'TWO'],
+        params: { min_courses: 2, min_distinct_categories: 2, category_members: { a: ['ONE'], b: ['TWO'] } } } },
+    { name: 'distinct categories pass', placed: ['ONE', 'TWO'], status: 'pass', classification: 'evaluated', severity: null,
+      rule: { rule_id: 'r', kind: 'distinct_categories', course_ids: ['ONE', 'TWO'],
+        params: { min_courses: 2, min_distinct_categories: 2, category_members: { a: ['ONE'], b: ['TWO'] } } } },
+    { name: 'unresolved alternative needs review', placed: ['ONE', 'TWO'], status: 'needs_review', classification: 'unresolved_alternative', severity: 'warning',
+      rule: { rule_id: 'r', kind: 'distinct_categories', course_ids: ['ONE', 'TWO'],
+        params: { min_courses: 2, min_distinct_categories: 2, category_members: { a: ['ONE'], b: ['TWO'] },
+          same_track_requires_third_lab: true } } },
+    { name: 'unsupported kind needs review', placed: ['ONE'], status: 'needs_review', classification: 'unsupported_kind', severity: 'warning',
+      rule: { rule_id: 'r', kind: 'language_requirement', course_ids: ['ONE'], params: { min_courses: 2 } } },
+  ];
+
+  test.each(cases)('$name', ({ rule, placed, status, classification, severity }) => {
+    const m = model([rule]);
+    const state = { semesters: { [A]: placed } };
+    const [annotated] = degreeRuleResults(state, m);
+    expect(annotated).toMatchObject({ rule_id: 'r', kind: rule.kind, status, classification });
+    const result = validatePlanState(state, m);
+    const mentions = (messages: string[]) => messages.some(message => message.startsWith('r: '));
+    expect(mentions(result.errors)).toBe(severity === 'error');
+    expect(mentions(result.warnings)).toBe(severity === 'warning');
+    expect(result.valid).toBe(severity !== 'error');
+    // A non-pass rule of any severity still blocks candidate certification.
+    expect(validateCandidate(state, m).complete).toBe(status === 'pass');
+  });
 });

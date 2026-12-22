@@ -1,9 +1,12 @@
 import { evaluateDegreeRules, type DegreeRule } from '../../shared/planner/degree-rules';
 import {
+  COMPLETENESS_DEGREE_RULE_KINDS,
   DEGREE_RULE_KINDS,
   EARLY_WINDOW_DEGREE_RULE_KINDS,
   EVALUATED_DEGREE_RULE_KINDS,
   classifyDegreeRule,
+  degreeRulePlannerSeverity,
+  isCompletenessDegreeRuleKind,
   isDegreeRuleKind,
   summarizeDegreeRules,
   validateDegreeRule,
@@ -152,5 +155,26 @@ describe('degree rule schema', () => {
     // pinned here so it cannot happen by accident.
     expect((meSpec.ui as Record<string, unknown>).validate_course_rules).toBeUndefined();
     expect((meMainBoard.metadata as Record<string, unknown>).degree_rules).toBeUndefined();
+  });
+
+  test('planner severity matches the pre-schema planner_validate split for every kind and status', () => {
+    // The legacy inline rule in planner_validate, kept here as the oracle:
+    // fail + not distinct_categories => error; any other non-pass => warning.
+    const legacy = (kind: string | undefined, status: string) =>
+      status === 'fail' && kind !== 'distinct_categories' ? 'error'
+        : status !== 'pass' ? 'warning' : null;
+    const kinds: (string | undefined)[] = [...DEGREE_RULE_KINDS, undefined, 'future_rule'];
+    for (const kind of kinds) {
+      for (const status of ['pass', 'fail', 'needs_review'] as const) {
+        expect(degreeRulePlannerSeverity(kind, status)).toBe(legacy(kind, status));
+      }
+    }
+    // The completeness split is exactly the evaluated kinds that are not
+    // placement (early-window) kinds.
+    expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
+    for (const kind of EVALUATED_DEGREE_RULE_KINDS) {
+      expect(isCompletenessDegreeRuleKind(kind))
+        .toBe(!(EARLY_WINDOW_DEGREE_RULE_KINDS as readonly string[]).includes(kind));
+    }
   });
 });

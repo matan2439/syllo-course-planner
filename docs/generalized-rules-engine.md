@@ -17,7 +17,7 @@ to live by this work; every program still passes its own live gate
 | Boards | `data/boards/<program>.json`, `..._years_1_2_...json` | `metadata.degree_rules` (verbatim spec rules), `metadata.program_requirements_categories` (categories + group minimums), repository courses |
 | Early window | `scripts/build_early_years_board.py` | Carries only `mutually_exclusive` / `year_restriction` / `offering_window` rules |
 | Evaluator | `shared/planner/degree-rules.ts` | Pure, generic `evaluateDegreeRules(rules, context)` → pass / fail / needs_review per rule |
-| Planner | `api/ai/planner_model.ts`, `planner_validate.ts`, `planner_goals.ts` | Categories + group minimums become `CategoryReq` goals; degree rules become placement errors (except `distinct_categories` fail = warning); goals are generic over the constraint model |
+| Planner | `api/ai/planner_model.ts`, `planner_validate.ts`, `planner_goals.ts` | Categories + group minimums become `CategoryReq` goals; degree-rule severity comes from the schema (`degreeRulePlannerSeverity`: placement kinds fail as errors, `distinct_categories` fail = warning); goals are generic over the constraint model |
 | Checks | `app/degrees/checks/consistency.py` | `check_rules_enforced` (any `enforced_by: none` fails), board-carries-requirements, totals, plannability |
 
 ## Already data-driven (no per-program code)
@@ -54,9 +54,11 @@ to live by this work; every program still passes its own live gate
    still read `none` and fail `check_rules_enforced`. Updating that is a
    release-gate semantics decision (see `docs/ee-rules-triage.md`).
 4. **Kind lists are duplicated as literals**: early-window kinds in
-   `build_early_years_board.py`, the `distinct_categories`-is-a-warning rule
-   in `planner_validate.ts`, offering-window handling in
-   `app/degrees/offering_windows.py` and `check_rules_enforced`.
+   `build_early_years_board.py`, offering-window handling in
+   `app/degrees/offering_windows.py` and `check_rules_enforced`. (The
+   `distinct_categories`-is-a-warning rule in `planner_validate.ts` now reads
+   `COMPLETENESS_DEGREE_RULE_KINDS` / `degreeRulePlannerSeverity` from the
+   schema, with an equivalence test against the legacy inline split.)
 5. **`core` group is special-cased** in `spec.py` (`core_courses_total_min`
    legacy key) and in the consistency check; every other group is generic.
 6. **Category `min_credits` is emitted but enforced nowhere** (the
@@ -102,10 +104,14 @@ layer the next steps build on.
 
 ## Next steps, in order (estimate)
 
-1. **Consume the schema** (1 small PR): `planner_validate` and the UI read
-   classification instead of re-deriving kind checks; mirror
-   `EARLY_WINDOW_DEGREE_RULE_KINDS` in Python from one source (or generate
-   one side from the other) and add a cross-language sync test.
+1. **Consume the schema** (in progress): `planner_validate` now reads
+   severity and classification from the schema
+   (`degreeRulePlannerSeverity`, annotated `degreeRuleResults`) with
+   equivalence tests proving zero behavior change. Remaining in this step:
+   the UI reads classification instead of its own kind labels where it
+   decides state, and mirror `EARLY_WINDOW_DEGREE_RULE_KINDS` in Python from
+   one source (or generate one side from the other) with a cross-language
+   sync test.
 2. **Decide ME rule carriage + `enforced_by` semantics** (decision, then
    1 PR): flipping ME `validate_course_rules` is a visible behavior change
    (two rules start warning/failing in the planner); adding an
