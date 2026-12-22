@@ -154,8 +154,9 @@ describe('UnifiedPlannerWorkspace', () => {
 
   test('no duplicate AI entry: one AI button, one catalog button, no rail tab strip', () => {
     renderWorkspace()
-    expect(screen.getAllByRole('button', { name: /עוזר AI/ })).toHaveLength(1)
-    expect(screen.getAllByRole('button', { name: /מאגר הקורסים/ })).toHaveLength(1)
+    // Exact names: the phone bottom bar carries its own short labels in the DOM.
+    expect(screen.getAllByRole('button', { name: 'פתח עוזר AI' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: 'פתח מאגר הקורסים' })).toHaveLength(1)
     fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
     expect(screen.queryByRole('tab', { name: 'עוזר AI' })).toBeNull()
     expect(screen.queryByRole('tab', { name: 'קורסים' })).toBeNull()
