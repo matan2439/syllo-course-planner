@@ -488,7 +488,7 @@ export default function NativePlannerJourney({
         aria-hidden={agentOpen === false}
         inert={agentOpen === false}
         data-open={agentOpen ?? true}
-        className="planner-agent-region order-1 flex flex-col gap-4 lg:order-2"
+        className="planner-agent-region order-1 flex min-h-0 flex-1 flex-col gap-4 lg:order-2"
       >
         {onCloseAgent && (
           <button

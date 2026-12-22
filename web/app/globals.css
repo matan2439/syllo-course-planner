@@ -334,8 +334,32 @@ body {
 }
 .planner-years select:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 .planner-board-canvas[hidden], .planner-weekly-panel[hidden] { display: none; }
-.planner-rail-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
+.planner-rail-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; }
 .planner-rail-body[hidden] { display: none; }
+/* The chat panel itself never scrolls: the transcript inside it is the one
+   scroll region, with the composer pinned under it. Before this the panel
+   body and the transcript were both overflow-y:auto with no bounded height
+   between them, so the transcript grew to its content and its
+   overscroll-contain trapped the mouse wheel — desktop chat scrolling was
+   dead. The height chain rail > panel > agent region > card > transcript
+   is bounded at every step (min-height: 0 + flex) so the transcript really
+   overflows and scrolls. */
+#workspace-panel-agent { display: flex; flex-direction: column; overflow: hidden; padding: .75rem; }
+#workspace-panel-agent[hidden] { display: none; }
+#workspace-panel-agent .planner-agent-region { flex: 1 1 auto; min-height: 0; }
+.planner-rail-title { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; }
+/* Panel actions grouped at the far end of the toolbar, separated from the
+   view switch and plan context — navigation on one side, actions on the
+   other, as in other planning tools. */
+.planner-toolbar-actions {
+  display: flex; align-items: center; gap: .5rem; flex: 0 0 auto;
+  margin-inline-start: auto; padding-inline-start: .75rem;
+  border-inline-start: 1px solid var(--border);
+}
+.planner-drawer-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--purple) 14%, transparent);
+  color: var(--purple-strong); border-color: var(--purple);
+}
 .planner-profile-popover {
   position: fixed; z-index: var(--z-profile); width: min(24rem, calc(100vw - 1rem));
   max-height: calc(100dvh - 5rem); overscroll-behavior: contain; overflow-y: auto; padding: 1rem;
@@ -567,6 +591,7 @@ body {
     bottom: auto;
     inset-inline-start: auto;
     width: auto;
+    height: calc(100dvh - 6rem);
     max-height: calc(100dvh - 6rem);
     transform: none;
   }
@@ -641,8 +666,7 @@ body {
   :root { --planner-bottom-bar-offset: calc(3.9rem + env(safe-area-inset-bottom)); }
   .planner-workbench[data-rail-open="true"] .planner-main { display: none; }
   .planner-rail-header { gap: .3rem; padding: .6rem .65rem; }
-  .planner-rail-header [role="tab"] { min-height: 44px; min-width: 44px; }
-  .planner-rail-header [role="tablist"] { flex: 1; min-width: 0; gap: 0; }
+  .planner-rail-header .planner-drawer-close { min-height: 44px; }
   .planner-rail-tab { white-space: nowrap; padding: .35rem .35rem; font-size: .75rem; }
   .planner-rail {
     position: relative;
@@ -665,8 +689,9 @@ body {
   .planner-bottom-tab { flex: 1; min-height: 44px; border-radius: .75rem; padding: .55rem .25rem; font-size: .8rem; font-weight: 700; color: var(--text-muted); }
   .planner-bottom-tab[aria-current="page"] { background: color-mix(in srgb, var(--purple) 14%, transparent); color: var(--purple-strong); }
   .planner-bottom-tab:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-  /* The bottom bar replaces the view switch and the rail toggle on phones; plan slots and years stay. */
-  .planner-toolbar .planner-main-tabs, .planner-toolbar .planner-drawer-toggle { display: none; }
+  /* The bottom bar replaces the view switch and both panel actions on
+     phones (catalog + AI live there); plan slots and years stay. */
+  .planner-toolbar .planner-main-tabs, .planner-toolbar .planner-toolbar-actions { display: none; }
   /* Clearance so the fixed bottom bar never covers the last controls, the
      agent composer at the rail's foot, or the footer links below the board. */
   .planner-workbench { padding-bottom: calc(var(--planner-bottom-bar-offset) + 1rem); }

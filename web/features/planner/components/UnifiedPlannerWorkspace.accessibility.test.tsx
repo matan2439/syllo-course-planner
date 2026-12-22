@@ -36,7 +36,7 @@ const emptyRepo = { categories: [], totalCourses: 0 }
 test('course details escapes the scrolling rail so its backdrop covers the workspace', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repositoryWithDetails} />)
   await screen.findByText('תכן מכני (1)')
-  fireEvent.click(screen.getByRole('button', { name: 'פתח כלי תכנון' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
   const trigger = screen.getByRole('button', { name: 'פרטים על בקרה מודרנית' })
   trigger.focus()
   fireEvent.click(trigger)
@@ -54,9 +54,9 @@ test('course details escapes the scrolling rail so its backdrop covers the works
 test('an Escape already handled by a nested surface does not close the rail', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repositoryWithDetails} />)
   await screen.findByText('תכן מכני (1)')
-  const repositoryToggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
+  const repositoryToggle = screen.getByRole('button', { name: 'פתח מאגר הקורסים' })
   fireEvent.click(repositoryToggle)
-  const close = screen.getByRole('button', { name: 'סגור סרגל כלים' })
+  const close = screen.getByRole('button', { name: 'סגור את מאגר הקורסים' })
   // Next's document-root event delegation can deliver an already-handled event
   // to another document listener; cancelling a dialog must not dismiss its owner.
   const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
@@ -71,7 +71,7 @@ test('an Escape already handled by a nested surface does not close the rail', as
 test.each([false, true])('course details wraps Tab inside the dialog (shift=%s)', async (shiftKey) => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repositoryWithDetails} />)
   await screen.findByText('תכן מכני (1)')
-  fireEvent.click(screen.getByRole('button', { name: 'פתח כלי תכנון' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
   fireEvent.click(screen.getByRole('button', { name: 'פרטים על בקרה מודרנית' }))
   const closeButtons = within(screen.getByRole('dialog', { name: 'פרטי קורס' }))
     .getAllByRole('button', { name: 'סגור' })
@@ -91,7 +91,7 @@ test.each(['Escape', 'close button', 'backdrop'] as const)(
   async (method) => {
     render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repositoryWithDetails} />)
     await screen.findByText('תכן מכני (1)')
-    const repositoryToggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
+    const repositoryToggle = screen.getByRole('button', { name: 'פתח מאגר הקורסים' })
     fireEvent.click(repositoryToggle)
     const trigger = screen.getByRole('button', { name: 'פרטים על בקרה מודרנית' })
     trigger.focus()
@@ -111,25 +111,25 @@ test.each(['Escape', 'close button', 'backdrop'] as const)(
   },
 )
 
-test('switching tabs keeps both panels mounted, so search text survives', async () => {
+test('switching panels keeps both mounted, so search text survives', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
-  fireEvent.click(screen.getByRole('button', { name: 'פתח כלי תכנון' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
   const search = within(screen.getByRole('complementary', RAIL)).getByRole('searchbox')
   fireEvent.change(search, { target: { value: 'תכן' } })
 
-  fireEvent.click(screen.getByRole('tab', { name: 'עוזר AI' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח עוזר AI' }))
   expect(screen.getByRole('complementary', { name: 'עוזר אקדמי' })).toBeInTheDocument()
-  expect(screen.queryByRole('searchbox')).toBeNull()
+  expect(document.getElementById('workspace-panel-courses')).toHaveAttribute('hidden')
 
-  fireEvent.click(screen.getByRole('tab', { name: 'קורסים' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
   expect(within(screen.getByRole('complementary', RAIL)).getByRole('searchbox')).toHaveValue('תכן')
 })
 
 test('Escape closes the rail without also invoking the native search clear action', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
-  const toggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
+  const toggle = screen.getByRole('button', { name: 'פתח מאגר הקורסים' })
   fireEvent.click(toggle)
   const search = within(screen.getByRole('complementary', RAIL)).getByRole('searchbox')
   fireEvent.change(search, { target: { value: 'תכן' } })
@@ -145,30 +145,32 @@ test('Escape closes the rail without also invoking the native search clear actio
   expect(search).toHaveValue('תכן')
 })
 
-test('one toggle controls the rail, and the assistant renders inside it', async () => {
+test('separate catalog/AI buttons control their panels; Escape returns focus to the AI button', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
-  const toggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
+  const toggle = screen.getByRole('button', { name: 'פתח מאגר הקורסים' })
+  const ai = screen.getByRole('button', { name: 'פתח עוזר AI' })
 
   fireEvent.click(toggle)
-  expect(screen.getByRole('button', { name: 'סגור סרגל כלים' })).toHaveFocus()
-  fireEvent.click(screen.getByRole('tab', { name: 'עוזר AI' }))
+  expect(within(screen.getByRole('complementary', RAIL)).getByRole('button', { name: 'סגור את מאגר הקורסים' })).toHaveFocus()
+  fireEvent.click(ai)
 
   const rail = screen.getByRole('complementary', RAIL)
-  expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toBe(rail)
+  expect(document.getElementById(ai.getAttribute('aria-controls')!)).toBe(rail)
   expect(within(rail).getByRole('complementary', { name: 'עוזר אקדמי' })).toBeInTheDocument()
-  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  expect(ai).toHaveAttribute('aria-expanded', 'true')
+  expect(toggle).toHaveAttribute('aria-expanded', 'false')
 
   fireEvent.keyDown(document, { key: 'Escape' })
 
-  expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  expect(toggle).toHaveFocus()
+  expect(ai).toHaveAttribute('aria-expanded', 'false')
+  expect(ai).toHaveFocus()
 })
 
 test('the rail is inert and absent from accessible navigation while closed', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
-  const toggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
+  const toggle = screen.getByRole('button', { name: 'פתח מאגר הקורסים' })
   const rail = document.getElementById(toggle.getAttribute('aria-controls')!)!
 
   expect(rail).toHaveAttribute('inert')
@@ -196,8 +198,8 @@ test('the header opens the profile with the student facts; planning answers live
   expect(within(profile).queryByRole('textbox', { name: 'מגבלת שעות שבועיות' })).toBeNull()
   expect(screen.queryByRole('tab', { name: 'הפרופיל שלי' })).toBeNull()
 
-  fireEvent.click(screen.getByRole('button', { name: 'פתח כלי תכנון' }))
-  fireEvent.click(screen.getByRole('tab', { name: 'עוזר AI' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
+  fireEvent.click(screen.getByRole('button', { name: 'פתח עוזר AI' }))
   const context = screen.getByTestId('academic-agent-context')
   expect(within(context).getByText('התשובות ששמרתי לעוזר')).toBeInTheDocument()
   expect(within(context).getByRole('textbox', { name: 'מגבלת שעות שבועיות', hidden: true })).toBeInTheDocument()

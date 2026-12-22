@@ -39,10 +39,8 @@ const MAIN_TABS: ReadonlyArray<{ id: MainTab; label: string }> = [
 ]
 
 // The profile is a popover under the header's profile button (OPEN_PROFILE_EVENT), never a rail tab.
-const TABS: ReadonlyArray<{ id: RailTab; label: string }> = [
-  { id: 'courses', label: 'קורסים' },
-  { id: 'agent', label: 'עוזר AI' },
-]
+// The course catalog and the AI assistant are separate panels with separate
+// toolbar buttons — no tab strip inside the rail duplicating those entries.
 const MAIN_PANEL_ID: Record<MainTab, string> = { board: 'workspace-panel-journey', schedule: 'workspace-panel-weekly', bidding: 'workspace-panel-bidding' }
 const MAIN_TAB_EN: Record<MainTab, string> = { board: 'Semester board', schedule: 'Weekly timetable', bidding: 'Bidding planner' }
 
@@ -280,9 +278,7 @@ export default function UnifiedPlannerWorkspace({
   const [biddingSlot, setBiddingSlot] = useState<HTMLElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
   const railCloseRef = useRef<HTMLButtonElement | null>(null)
-  const lastTab = useRef<RailTab>('courses')
   const railWasOpen = useRef(false)
-  if (railTab) lastTab.current = railTab
 
   const requestAdd = (courseId: string, semesterId?: string) => {
     const course = boardRepo?.categories.flatMap((category) => category.courses).find((item) => item.id === courseId)
@@ -299,11 +295,14 @@ export default function UnifiedPlannerWorkspace({
   }
 
   const closeRail = () => {
+    const openPanel = railTab
     setRailTab(null)
     if (window.matchMedia?.('(max-width: 1023px)').matches) {
       document.querySelector<HTMLButtonElement>(`.planner-bottom-tab[data-view="${mainTab}"]`)?.focus()
     } else {
-      toggleRef.current?.focus()
+      // Focus returns to the button that owns the panel that was open.
+      const ownerButton = document.querySelector<HTMLButtonElement>(`[data-rail-button="${openPanel}"]`)
+      ;(ownerButton ?? toggleRef.current)?.focus()
     }
   }
 
@@ -401,36 +400,11 @@ export default function UnifiedPlannerWorkspace({
     >
 
       <h1 className="sr-only">{t('מרחב התכנון', 'Planning workspace')}</h1>
-      {/* One toolbar: view, plan slot, years and the courses/assistant rail. Everything else lives in its view. */}
+      {/* Toolbar layout (one bar, three groups): view switch, plan context
+          (saved plans + years), then the two panel actions grouped at the
+          far end — course catalog (secondary) and AI assistant (primary).
+          Each action opens its own panel; nothing else leads to them. */}
       <div className="planner-toolbar">
-        {/* First in the bar = the side the tools rail opens on (right in Hebrew). */}
-        <button
-          ref={toggleRef}
-          type="button"
-          aria-controls="workspace-rail"
-          aria-expanded={railTab !== null}
-          aria-label={railTab ? t('סגור כלי תכנון', 'Close planning tools') : t('פתח כלי תכנון', 'Open planning tools')}
-          onClick={() => (railTab ? closeRail() : setRailTab(lastTab.current))}
-          onPointerEnter={prefetchRepo} onFocus={prefetchRepo}
-          className="planner-drawer-toggle" data-tour="tools-toggle" data-highlight-id="button:planning-tools"
-        >
-          <span aria-hidden="true">☰</span>
-          <span>{t('כלי תכנון', 'Planning tools')}</span>
-        </button>
-        {/* The assistant is a first-class entry point, not buried behind the
-            tools toggle: one click opens its rail tab (guests/non-paying
-            students land on the same sign-in/purchase screen inside it). */}
-        <button
-          type="button"
-          aria-controls="workspace-rail"
-          aria-expanded={railTab === 'agent'}
-          aria-label={railTab === 'agent' ? t('סגור עוזר AI', 'Close AI assistant') : t('פתח עוזר AI', 'Open AI assistant')}
-          onClick={() => (railTab === 'agent' ? closeRail() : setRailTab('agent'))}
-          className="planner-ai-button" data-tour="ai-button" data-highlight-id="panel:assistant"
-        >
-          <span aria-hidden="true">✦</span>
-          <span>{t('עוזר AI', 'AI assistant')}</span>
-        </button>
         <div role="tablist" aria-label={t('תצוגת תכנון', 'Planning view')} className="planner-main-tabs" data-tour="main-tabs">
           {MAIN_TABS.map((tab) => (
             <button
@@ -464,6 +438,32 @@ export default function UnifiedPlannerWorkspace({
             </select>
           </label>
         )}
+        <div className="planner-toolbar-actions">
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-controls="workspace-rail"
+            aria-expanded={railTab === 'courses'}
+            aria-label={railTab === 'courses' ? t('סגור מאגר הקורסים', 'Close course catalog') : t('פתח מאגר הקורסים', 'Open course catalog')}
+            onClick={() => (railTab === 'courses' ? closeRail() : setRailTab('courses'))}
+            onPointerEnter={prefetchRepo} onFocus={prefetchRepo}
+            className="planner-drawer-toggle" data-tour="tools-toggle" data-rail-button="courses" data-highlight-id="button:course-catalog"
+          >
+            <span aria-hidden="true">▦</span>
+            <span>{t('מאגר הקורסים', 'Course catalog')}</span>
+          </button>
+          <button
+            type="button"
+            aria-controls="workspace-rail"
+            aria-expanded={railTab === 'agent'}
+            aria-label={railTab === 'agent' ? t('סגור עוזר AI', 'Close AI assistant') : t('פתח עוזר AI', 'Open AI assistant')}
+            onClick={() => (railTab === 'agent' ? closeRail() : setRailTab('agent'))}
+            className="planner-ai-button" data-tour="ai-button" data-rail-button="agent" data-highlight-id="panel:assistant"
+          >
+            <span aria-hidden="true">✦</span>
+            <span>{t('עוזר AI', 'AI assistant')}</span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -573,43 +573,13 @@ export default function UnifiedPlannerWorkspace({
           className="planner-rail min-w-0"
         >
           <div className="planner-rail-header">
-            <div role="tablist" aria-label={t('כלי תכנון', 'Planning tools')} className="flex gap-1">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`workspace-tab-${tab.id}`}
-                  aria-selected={railTab === tab.id}
-                  aria-controls={`workspace-panel-${tab.id}`}
-                  tabIndex={railTab === tab.id ? 0 : -1}
-                  onKeyDown={(event) => {
-                    let next: RailTab
-                    switch (event.key) {
-                      case 'Home': next = 'courses'; break
-                      case 'End': next = 'agent'; break
-                      case 'ArrowLeft':
-                      case 'ArrowRight':
-                        // With two tabs, both directions wrap to the other tab in RTL and LTR.
-                        next = tab.id === 'courses' ? 'agent' : 'courses'
-                        break
-                      default: return
-                    }
-                    event.preventDefault()
-                    setRailTab(next)
-                    document.getElementById(`workspace-tab-${next}`)?.focus()
-                  }}
-                  onClick={() => setRailTab(tab.id)}
-                  className="planner-rail-tab" data-highlight-id={tab.id === 'courses' ? 'panel:courses' : 'panel:assistant'}
-                >
-                  {t(tab.label, tab.id === 'courses' ? 'Courses' : 'AI assistant')}
-                </button>
-              ))}
-            </div>
+            <h2 id="workspace-rail-title" className="planner-rail-title">
+              {railTab === 'agent' ? t('עוזר AI', 'AI assistant') : t('מאגר הקורסים', 'Course catalog')}
+            </h2>
             <button
               ref={railCloseRef}
               type="button"
-              aria-label={t('סגור סרגל כלים', 'Close tools panel')}
+              aria-label={railTab === 'agent' ? t('סגור את עוזר ה־AI', 'Close the AI assistant panel') : t('סגור את מאגר הקורסים', 'Close the course catalog panel')}
               onClick={closeRail}
               className="planner-drawer-close"
             >
@@ -619,8 +589,8 @@ export default function UnifiedPlannerWorkspace({
 
           <div
             id="workspace-panel-courses"
-            role="tabpanel"
-            aria-labelledby="workspace-tab-courses"
+            role="region"
+            aria-labelledby="workspace-rail-title"
             hidden={railTab !== 'courses'}
             className="planner-rail-body"
           >
@@ -649,8 +619,8 @@ export default function UnifiedPlannerWorkspace({
           </div>
           <div
             id="workspace-panel-agent"
-            role="tabpanel"
-            aria-labelledby="workspace-tab-agent"
+            role="region"
+            aria-labelledby="workspace-rail-title"
             hidden={railTab !== 'agent'}
             ref={setAgentSlot}
             className="planner-rail-body"
@@ -683,7 +653,7 @@ export default function UnifiedPlannerWorkspace({
         {[
           { key: 'board', label: 'לוח', active: mainTab === 'board' && railTab === null, go: () => { setMainTab('board'); setRailTab(null) } },
           { key: 'schedule', label: 'מערכת', active: mainTab === 'schedule' && railTab === null, go: () => { setMainTab('schedule'); setRailTab(null) } },
-          { key: 'courses', label: 'קורסים', active: railTab === 'courses', go: () => setRailTab('courses') },
+          { key: 'courses', label: 'מאגר', active: railTab === 'courses', go: () => setRailTab('courses') },
           { key: 'agent', label: 'עוזר AI', active: railTab === 'agent', go: () => setRailTab('agent') },
           { key: 'bidding', label: 'בידינג', active: mainTab === 'bidding' && railTab === null, go: () => { setMainTab('bidding'); setRailTab(null) } },
         ].map((item) => (
@@ -698,7 +668,7 @@ export default function UnifiedPlannerWorkspace({
             aria-current={item.active ? 'page' : undefined}
             className="planner-bottom-tab"
           >
-            {t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'AI assistant' } as Record<string,string>)[item.key])}
+            {t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Catalog', agent: 'AI assistant' } as Record<string,string>)[item.key])}
           </button>
         ))}
       </nav>
