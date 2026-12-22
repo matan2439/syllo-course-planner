@@ -37,6 +37,7 @@ import type { CourseProfile } from '../course_profile';
 import { coursePathway } from '../course_pathways';
 import { OBJECTIVE_IDS, setObjective, objectiveOrder } from '../../../shared/planner/planning-session';
 import { loadPrerequisiteCatalog, withEquivalences } from '../prerequisites';
+import { classifyVerifiedPrerequisites } from '../prerequisite_enforcement';
 
 export const AGENT_TOOL_NAMES = [
   'get_student_context', 'record_completed_courses', 'get_requirements_gap', 'search_courses', 'get_course_details',
@@ -133,6 +134,8 @@ function validationSummary(session: PlanningSession) {
     missing_mandatory_course_ids: report.missingMandatory,
     unsatisfied_category_ids: report.unsatisfiedCategories,
     missing_wanted_course_ids: report.missingMustInclude,
+    prerequisite_blocking_he: report.prerequisiteBlockingHe,
+    prerequisite_official_data_exceptions_he: report.prerequisiteOfficialDataExceptionsHe,
     semester_loads: semesterLoads(session),
   };
 }
@@ -421,7 +424,7 @@ export function buildAgentTools() {
 
     tool({
       name: 'get_course_pathway',
-      description: 'The academic path around one course, from the OFFICIAL prerequisite data: what it requires (AND/OR, and which parts the student has not met), and which courses it leads to (courses that officially require it), with whether each is offered this year. Use it to build a coherent specialization: after an anchor course, look at leads_to for the natural continuation, and say so plainly when a continuation exists but is not offered. Advisory in this version: the planner does not enforce these prerequisites yet, so check unmet_prerequisites yourself before recommending a course. Read-only.',
+      description: 'The academic path around one course, from the OFFICIAL prerequisite data: what it requires (AND/OR, and which parts the student has not met), and which courses it leads to (courses that officially require it), with whether each is offered this year. Use it to build a coherent specialization: after an anchor course, look at leads_to for the natural continuation, and say so plainly when a continuation exists but is not offered. Verified prerequisites are enforced by the planner: a course whose verified prerequisite is unmet cannot be placed in a valid proposal, so check unmet_prerequisites before recommending one. Read-only.',
       parameters: z.object({ course_id: courseId }),
       execute: observed('get_course_pathway', (session, { course_id }: { course_id: string }) => {
         if (!session.model.profiles.has(course_id)) return { course_id, known: false };
@@ -665,24 +668,32 @@ export function buildAgentTools() {
         session.worker = new PlannerWorker(session.model, cloneState(selected?.state ?? set.legacyState), { topN: 6, rolloutSteps: 80 });
         const outOfScope = session.outOfScopePlacements();
         const invalidLock = session.hasInvalidLockedPlacement();
-        // Shadow-mode prerequisite warnings: courses the AI placed that have unmet prerequisites.
-        // Prerequisites are advisory only — the planner does not enforce them — but the agent must
-        // tell the student about any that affect near-term plans (include in tradeoffs_he).
-        const prereqWarnings: Array<{ course_id: string; name_he: string | null; semester_id: string; unmet_prereq_ids: string[] }> = [];
-        const prereqCatalog = loadPrerequisiteCatalog();
-        if (prereqCatalog) {
-          const committedIds = new Set(session.committedPlacements().keys());
-          const completedIds = session.model.completedCourseIds;
-          for (const [semId, ids] of Object.entries(session.worker.getPlan().semesters)) {
-            for (const id of ids) {
-              if (committedIds.has(id) || completedIds.has(id)) continue;
-              const status = prerequisiteStatus(session.worker, id, semId);
-              if (status.missing_course_ids.length > 0) {
-                prereqWarnings.push({ course_id: id, name_he: nameOf(session, id), semester_id: semId, unmet_prereq_ids: status.missing_course_ids });
-              }
-            }
-          }
-        }
+        // Verified official prerequisites BLOCK: the search already avoids
+        // creating a blocking violation, so anything classified blocking
+        // here (e.g. pre-placed by the student) makes the draft invalid —
+        // validation.errors_he names it. Official-data exceptions (registrar
+        // inconsistency / inherited from the committed board) are disclosed,
+        // never blocking.
+        const enforcement = classifyVerifiedPrerequisites(session.worker.getPlan(), session.model);
+        const prereqWarnings = [...enforcement.blocking, ...enforcement.officialDataExceptions].map((v) => ({
+          course_id: v.courseId,
+          name_he: nameOf(session, v.courseId),
+          semester_id: v.semesterId,
+          classification: v.classification,
+          message_he: v.messageHe,
+        }));
+        // Why evidence scoring preferred these electives: syllabus text that
+        // matched a stated interest, plus cited external sources when used.
+        const placedNow = new Set(placedCourseIds(session.worker.getPlan()));
+        const evidenceRows = [...(session.model.courseEvidenceById ?? [])]
+          .filter(([id]) => placedNow.has(id))
+          .map(([id, fit]) => ({
+            course_id: id,
+            name_he: nameOf(session, id),
+            matched_areas: fit.matchedAreas,
+            matched_in_syllabus_he: fit.matchedInSyllabus,
+            ...(fit.externalSources.length ? { external_sources: fit.externalSources } : {}),
+          }));
         return {
           accepted: Boolean(selected) && !invalidLock,
           ...(invalidLock ? { reason: 'A committed course breaks an availability rule (lock_conflicts with blocks_validity). The rest of the board was planned around it, so this is a PARTIAL plan: it is not fully valid. You may submit it — it will be labelled as unresolved — but you must explain the conflict and its valid alternatives and let the student decide; never describe it as a valid plan.' } : {}),
@@ -698,7 +709,8 @@ export function buildAgentTools() {
           ...(session.lockConflicts.length ? { lock_conflicts: lockConflictRows(session), lock_conflicts_note: LOCK_CONFLICT_NOTE } : {}),
           plan: planSummary(session),
           ...(session.projectedPlacements().length ? { projected_placements: session.projectedPlacements(), offering_note: OFFERING_NOTE } : {}),
-          ...(prereqWarnings.length ? { prerequisite_warnings: prereqWarnings, prerequisite_note: 'Prerequisites are advisory only — the planner placed these courses anyway. For each warning, tell the student by course name which prerequisites are unmet and in which semester, and include it in tradeoffs_he if it affects near-term plans.' } : {}),
+          ...(prereqWarnings.length ? { prerequisite_warnings: prereqWarnings, prerequisite_note: 'Verified official prerequisites are BLOCKING, not advisory: a classification=blocking entry means the plan is NOT valid until the prerequisite is completed, placed earlier, or the course is delayed/removed — say so plainly and include it in tradeoffs_he. classification=official_data_exception is a registrar/program data inconsistency (or inherited from the committed board): it does not block, but disclose it by name and suggest checking with the program secretariat.' } : {}),
+          ...(evidenceRows.length ? { evidence_fit: evidenceRows, evidence_note: 'These electives scored on syllabus evidence: matched_in_syllabus_he quotes the official syllabus text matching the student interest; external_sources, when present, are the cited sources behind the boost. Quote the match when explaining the choice.' } : {}),
           validation: validationSummary(session),
         };
       }),

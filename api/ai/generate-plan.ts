@@ -129,6 +129,9 @@ import { GATEWAY_ASSESSMENT_TYPES, gatewayAssessmentMismatchIds } from './gatewa
 import { databaseUrl } from '../db_env';
 import { loadBoardWithAddedSemesters } from './student_semesters';
 import { shadowPrerequisiteAudit } from './prerequisites';
+import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
+import { applySnapshotGrades, buildCourseEvidenceFit } from './course_evidence_scoring';
+import type { AcademicFocusArea } from './academic_interest_profile';
 import { resolveCompletedCourseKnowledge, isCompletedCoursesKnown } from './academic_status_knowledge';
 
 export const preferencesSchema = z.object({
@@ -295,8 +298,20 @@ function withGatewayAssessmentExclusions(board: any, ctx: any, prefs: Preference
   return blocked.length ? [...new Set([...(hard ?? []), ...blocked])] : hard;
 }
 
+export interface BuildModelAiOptions {
+  /**
+   * This model produces/validates a NEW AI proposal: verified official
+   * prerequisites block (with official-data exceptions disclosed), snapshot
+   * grades fill difficulty scoring, and syllabus evidence fit ranks legal
+   * alternatives. Manual board editing never sets this.
+   */
+  aiProposal?: boolean;
+  /** Stated focus areas for syllabus-evidence scoring (aiProposal only). */
+  focusAreas?: ReadonlyArray<{ area: AcademicFocusArea; weight?: number }>;
+}
+
 /** Build the model from board_json (full universe). board is always non-null here. */
-export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?: string, currentlyPlannedCourseIds?: string[], courseFitById?: Map<string, number>, distributionPolicy?: DistributionPolicy, onBoardCourseIds?: Iterable<string>): ConstraintModel {
+export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?: string, currentlyPlannedCourseIds?: string[], courseFitById?: Map<string, number>, distributionPolicy?: DistributionPolicy, onBoardCourseIds?: Iterable<string>, aiOptions?: BuildModelAiOptions): ConstraintModel {
   // Phase 0 — identity metadata only; parseProgramVersionId is the same parser
   // already used above to route the board_json lookup, reused here for the
   // model's programId/catalogYear. No institutionId source exists yet.
@@ -352,6 +367,19 @@ export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?
   model.unearnedInProgressHours = inProgress.currentlyTakingHours;
   model.impliedInProgressHours = inProgress.impliedHours;
   model.completedCoursesKnown = isCompletedCoursesKnown(resolveCompletedCourseKnowledge(ctx?.personal_status));
+  if (aiOptions?.aiProposal) {
+    model.enforceVerifiedPrerequisites = true;
+    // The board the AI starts from: violations already on it are inherited
+    // official-data exceptions, not blocking AI-introduced violations.
+    model.prerequisiteBaseline = initialState;
+    // Historical grades from the committed snapshots (no network) so the
+    // difficulty/comfort tiebreaker sees grade risk catalog-wide.
+    applySnapshotGrades(model.profiles.values());
+    if (aiOptions.focusAreas?.length) {
+      const evidence = buildCourseEvidenceFit(model.profiles.values(), aiOptions.focusAreas);
+      if (evidence.size) model.courseEvidenceById = evidence;
+    }
+  }
   return model;
 }
 
@@ -731,58 +759,43 @@ function legalityGate(
     .filter(e =>
       !e.includes(OVERLOAD_ERROR_MARKER) &&
       !e.includes(ANNUAL_PARTIAL_PLACEMENT_MARKER) &&
-      !e.includes(CURRENTLY_TAKING_REUSE_ERROR_MARKER),
+      !e.includes(CURRENTLY_TAKING_REUSE_ERROR_MARKER) &&
+      // Verified-prerequisite blocks have their own named gate below.
+      !e.startsWith('תנאי קדם רשמי לא מולא:'),
     )
     .map(e => `${LEGALITY_VIOLATION_ERROR_PREFIX} ${e}`);
 }
 
 /**
- * Stage 2 of prerequisite enforcement — flip verified violations from the
- * structured tau.json catalog (AND/OR trees, `status: "verified"`) to
- * blocking errors, closing the same "computed-but-discarded validation
- * signal" gap every other gate here addresses for its own check.
+ * Verified official prerequisites (AND/OR, `status: "verified"`) BLOCK a new
+ * AI proposal — no env flag, no shadow mode. The classification (blocking
+ * vs official-data exception vs advisory) lives in
+ * prerequisite_enforcement.ts: a violation the planner could have prevented
+ * blocks with a Hebrew explanation naming the missing prerequisite; a
+ * registrar/program inconsistency (D1–D3 class: every alternative outside
+ * this program, sources disagreeing, or the violation already on the
+ * baseline board/official skeleton) is disclosed as an exception and never
+ * blocks building a plan; unverified records and unknown completion
+ * history stay advisory.
  *
- * Stage 1 (Priority 5, PR #152) already adds soft warnings_he entries for
- * these exact violations in toProposal(); this gate adds matching hard
- * blocking errors so a plan with an unmet verified prerequisite is blocked
- * (blocked:true), never just warned.
- *
- * Uses LEGALITY_VIOLATION_ERROR_PREFIX so academic_decision_runtime.ts's
- * cause-attribution classifies this as a legality violation — the same
- * treatment legalityGate applies to flat-prereq violations from
- * validatePlanState.
- *
- * Only fires for status === 'verified' entries — the same set Stage 1 warns
- * about — and fully respects course equivalences and completedCourseIds (via
- * shadowPrerequisiteAudit's own loadEquivalences / catalog calls).
+ * The search itself already avoids blocking violations (validatePlanState
+ * rejects mutations that create them on AI-proposal models); this gate is
+ * the final named check on the emitted proposal, e.g. for a course the
+ * client pre-placed. Uses LEGALITY_VIOLATION_ERROR_PREFIX so
+ * academic_decision_runtime.ts's cause-attribution classifies it as a
+ * legality violation.
  */
 export function prerequisiteVerifiedGate(
   semesters: Array<{ semester_id: string; course_ids: string[] }>,
   model: ConstraintModel,
 ): string[] {
-  // Guarded behind AI_PREREQ_ENFORCEMENT_STAGE2 for staged rollout.
-  if (process.env.AI_PREREQ_ENFORCEMENT_STAGE2 !== 'true') return [];
-  // Guard 2: only enforce when the student's completion history is known.
-  // A missing or unrecognized `completed_knowledge` marker means the history
-  // was never explicitly provided — an empty `completedCourseIds` in that
-  // state means "never asked", not "nothing completed". Enforcing on unknown
-  // history produces false positives for real students (e.g. a year-3 student
-  // whose year-1/2 completions have not yet been recorded in this planning
-  // context). `buildModel` sets `completedCoursesKnown` from the wire marker;
-  // unit-test fixtures that supply explicit completion data set it to `true`.
-  if (!model.completedCoursesKnown) return [];
-  const audit = shadowPrerequisiteAudit({
-    semesters: semesters.map(s => ({ semesterId: s.semester_id, courseIds: s.course_ids })),
-    completedCourseIds: model.completedCourseIds,
-    programId: model.programId,
-  });
-  const errors: string[] = [];
-  for (const block of audit.wouldBlock) {
-    if (block.status !== 'verified') continue;
-    const courseName = model.profiles.get(block.courseId)?.name_he ?? block.courseId;
-    errors.push(`${LEGALITY_VIOLATION_ERROR_PREFIX} דרישת הקדם לא מולאה עבור ${courseName}.`);
-  }
-  return errors;
+  const state: PlanState = {
+    semesters: Object.fromEntries(model.knownSemesterIds.map(id => [
+      id, semesters.find(s => s.semester_id === id)?.course_ids ?? [],
+    ])),
+  };
+  return classifyVerifiedPrerequisites(state, model).blocking
+    .map(v => `${LEGALITY_VIOLATION_ERROR_PREFIX} ${v.messageHe}`);
 }
 
 /**
@@ -1446,34 +1459,33 @@ export function toProposal(
   // report.warnings === validatePlanState(finalState, model, pinnedHome).warnings
   warnings_he.push(...report.warnings);
 
-  // Priority 5 (Stage 1) — surface verified prerequisite violations from the
-  // structured tau.json catalog as soft warnings_he. The planner already
-  // enforces flat profiles.prerequisites; this catches additional violations
-  // the richer AND/OR data sees that the flat list misses. Stage 2 (Priority
-  // 6) flips these same violations to blocking errors via
-  // prerequisiteVerifiedGate in the blockingErrors array below.
-  const prereqAudit = shadowPrerequisiteAudit({
-    semesters: semesters.map(s => ({ semesterId: s.semester_id, courseIds: s.course_ids })),
-    completedCourseIds: model.completedCourseIds,
-    programId: model.programId,
-  });
-  for (const block of prereqAudit.wouldBlock) {
-    if (block.status !== 'verified') continue;
-    const auditCourseName = model.profiles.get(block.courseId)?.name_he ?? block.courseId;
-    for (const alternatives of block.unmetPrerequisites) {
-      const prereqNames = alternatives
-        .map(id => model.profiles.get(id)?.name_he ?? id)
-        .join(' או ');
-      warnings_he.push(`קדם-קורס חסר: ${auditCourseName} דורש ${prereqNames}.`);
+  // Verified official prerequisites: blocking violations and official-data
+  // exceptions are both named here in Hebrew (blocking ones also appear as
+  // blocking errors via prerequisiteVerifiedGate; exceptions never block).
+  // With unknown completion history nothing blocks, and the audit stays a
+  // soft advisory warning, exactly as before.
+  if (model.completedCoursesKnown) {
+    const enforcement = classifyVerifiedPrerequisites(finalState, model);
+    for (const v of [...enforcement.blocking, ...enforcement.officialDataExceptions]) {
+      if (!warnings_he.includes(v.messageHe)) warnings_he.push(v.messageHe);
     }
-    for (const alternatives of block.unmetCorequisites) {
-      const prereqNames = alternatives
-        .map(id => model.profiles.get(id)?.name_he ?? id)
-        .join(' או ');
-      warnings_he.push(`קו-קורס חסר: ${auditCourseName} מחייב לימוד במקביל עם ${prereqNames}.`);
+  } else {
+    const prereqAudit = shadowPrerequisiteAudit({
+      semesters: semesters.map(s => ({ semesterId: s.semester_id, courseIds: s.course_ids })),
+      completedCourseIds: model.completedCourseIds,
+      programId: model.programId,
+    });
+    for (const block of prereqAudit.wouldBlock) {
+      if (block.status !== 'verified') continue;
+      const auditCourseName = model.profiles.get(block.courseId)?.name_he ?? block.courseId;
+      for (const alternatives of [...block.unmetPrerequisites, ...block.unmetCorequisites]) {
+        const prereqNames = alternatives
+          .map(id => model.profiles.get(id)?.name_he ?? id)
+          .join(' או ');
+        warnings_he.push(`קדם-קורס חסר: ${auditCourseName} דורש ${prereqNames}.`);
+      }
     }
   }
-
   // Codex review finding (PR #62, round 13, continued): report.valid (above)
   // — and therefore the caller-supplied rationale_he (PlannerWorker.explain()'s
   // summary_he for the default path, deterministicRationale for the agentic
@@ -1753,7 +1765,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
   }
 
-  const model = buildModel(board, effectivePlanContext, effectivePreferences, program_id, currentlyPlannedCourseIds, courseFitById, distributionPolicy);
+  // Syllabus-evidence scoring inputs: every focus area the student stated,
+  // free-text-interpreted or structured. Local syllabus text only.
+  const evidenceFocusAreas = [
+    ...(interpretedIntent?.focusAreas ?? []),
+    ...normalizedAcademicInterestProfile.focusAreas.map(f => ({ area: f.area, weight: f.weight })),
+  ];
+  const aiModelOptions = { aiProposal: true, focusAreas: evidenceFocusAreas };
+  const model = buildModel(board, effectivePlanContext, effectivePreferences, program_id, currentlyPlannedCourseIds, courseFitById, distributionPolicy, undefined, aiModelOptions);
   const initialState = planContextToState(effectivePlanContext, model);
   const pinnedHome = buildPinnedHome(model, initialState);
   const modelCfg = resolveModel();
@@ -1836,7 +1855,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     const candidateSet = generateCandidateSet({
       buildModel: (p) =>
-        buildModel(board, effectivePlanContext, effectivePreferences, program_id, currentlyPlannedCourseIds, courseFitById, p === 'neutral' ? undefined : p),
+        buildModel(board, effectivePlanContext, effectivePreferences, program_id, currentlyPlannedCourseIds, courseFitById, p === 'neutral' ? undefined : p, undefined, aiModelOptions),
       policy: pref,
       initialState,
       profileVersion: preference_profile?.version ?? 0,

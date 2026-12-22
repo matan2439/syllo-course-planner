@@ -7,6 +7,7 @@
 
 import type { CourseProfile } from './course_profile';
 import type { AcademicProgress } from './academic_progress';
+import type { CourseEvidenceFit } from './course_evidence_scoring';
 import type { DegreeRule } from '../../shared/planner/degree-rules';
 
 /** An elective/requirement category the plan must satisfy. */
@@ -145,6 +146,26 @@ export interface ConstraintModel {
    * => no fit preference expressed, and scoring is byte-identical to before.
    */
   courseFitById?: Map<string, number>;
+  /**
+   * Deterministic evidence fit (local syllabus interest match + cited
+   * external-evidence boost; see course_evidence_scoring.ts). Summed into the
+   * same interest_fit slot as courseFitById, below legality/completion/
+   * preferences. Absent/empty => scoring byte-identical to before.
+   */
+  courseEvidenceById?: Map<string, CourseEvidenceFit>;
+  /**
+   * True only for models built to produce/validate a NEW AI proposal:
+   * verified official prerequisites then block (prerequisite_enforcement.ts).
+   * Manual board editing never sets this, so existing student plans keep
+   * their current validation.
+   */
+  enforceVerifiedPrerequisites?: boolean;
+  /**
+   * The board the AI started from (committed board / official skeleton).
+   * A verified-prerequisite violation already present here is an inherited
+   * official-data exception, not a blocking AI-introduced violation.
+   */
+  prerequisiteBaseline?: PlanState;
   /** Phase 0 — institution identity. Left undefined until a real multi-institution source exists. */
   institutionId?: string;
   /** Phase 0 — program identity, derived from the request's program_id where already parsed. */

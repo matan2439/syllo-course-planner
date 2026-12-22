@@ -31,6 +31,11 @@ export async function validateAuthoritativeCandidate(input: {
     undefined,
     undefined,
     distributionPolicy,
+    undefined,
+    // Applying an AI proposal re-validates verified prerequisites: a NEW
+    // blocking violation refuses the apply; one already on the committed
+    // board is filtered by the existing-error diff below.
+    { aiProposal: true },
   );
   const state = {
     semesters: Object.fromEntries(model.knownSemesterIds.map((semesterId) => [

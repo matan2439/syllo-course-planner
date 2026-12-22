@@ -95,8 +95,7 @@ const S2_PROFILE  = minProfile(SOLIDS2, 'מכאניקה 2', 3);
 // ── Section A: unit tests via prerequisiteVerifiedGate directly ──────────────
 
 describe('prerequisiteVerifiedGate (Stage 2) — unit tests', () => {
-  beforeEach(() => { process.env.AI_PREREQ_ENFORCEMENT_STAGE2 = 'true'; });
-  afterEach(() => { delete process.env.AI_PREREQ_ENFORCEMENT_STAGE2; });
+  // Enforcement is unconditional now (no AI_PREREQ_ENFORCEMENT_STAGE2 flag).
 
   test('1. verified unmet prerequisite returns a LEGALITY_VIOLATION blocking error', () => {
     const model = minModel([FE_PROFILE, S1_PROFILE, S2_PROFILE], 3);
@@ -106,7 +105,7 @@ describe('prerequisiteVerifiedGate (Stage 2) — unit tests', () => {
     const err = errors.find(e => e.includes('שיטות אלמנטים סופיים'));
     expect(err).toBeDefined();
     expect(err).toContain(LEGALITY_VIOLATION_ERROR_PREFIX);
-    expect(err).toContain('דרישת הקדם לא מולאה עבור');
+    expect(err).toContain('תנאי קדם רשמי לא מולא');
   });
 
   test('2. prerequisite in a strictly earlier semester: FE is not blocked (no FE error)', () => {
@@ -169,7 +168,7 @@ describe('prerequisiteVerifiedGate (Stage 2) — unit tests', () => {
     const state: PlanState = { semesters: { s1: [FE], s2: [] } };
     const EMPTY_STATE: PlanState = { semesters: { s1: [], s2: [] } };
     const { warnings_he } = toProposal(state, model, EMPTY_STATE, {}, 'done');
-    const warn = warnings_he.find(w => w.includes('קדם-קורס חסר') && w.includes('שיטות אלמנטים סופיים'));
+    const warn = warnings_he.find(w => w.includes('תנאי קדם רשמי לא מולא') && w.includes('שיטות אלמנטים סופיים'));
     expect(warn).toBeDefined();
 
     const semesters = [{ semester_id: 's1', course_ids: [FE] }, { semester_id: 's2', course_ids: [] }];
@@ -250,13 +249,11 @@ describe('generate-plan — Stage 2: verified prerequisite violation blocks the 
   beforeEach(() => {
     process.env.AI_DEV_MODE = 'true';
     process.env.AI_DEV_BYPASS_QUOTA = 'true';
-    process.env.AI_PREREQ_ENFORCEMENT_STAGE2 = 'true';
   });
   afterEach(() => {
     delete process.env.AI_DEV_MODE;
     delete process.env.AI_DEV_BYPASS_QUOTA;
     delete process.env.AI_USE_AGENTIC_PLANNER;
-    delete process.env.AI_PREREQ_ENFORCEMENT_STAGE2;
   });
 
   test('1. FE pre-placed with no verified prereq: plan is blocked with a Hebrew error naming the course', async () => {
@@ -271,9 +268,9 @@ describe('generate-plan — Stage 2: verified prerequisite violation blocks the 
       e.includes(LEGALITY_VIOLATION_ERROR_PREFIX) && e.includes('שיטות אלמנטים סופיים'),
     );
     expect(err).toBeDefined();
-    // Stage 1 warning must ALSO still fire (soft and hard coexist).
+    // The proposal itself also names the blocking prerequisite in Hebrew.
     const warn = b.warnings_he.find((w: string) =>
-      w.includes('קדם-קורס חסר') && w.includes('שיטות אלמנטים סופיים'),
+      w.includes('תנאי קדם רשמי לא מולא') && w.includes('שיטות אלמנטים סופיים'),
     );
     expect(warn).toBeDefined();
   });

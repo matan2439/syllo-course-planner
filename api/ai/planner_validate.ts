@@ -12,6 +12,7 @@ import { getLegalSemesters, type CourseLegalityInfo } from './completion_analysi
 import { type ConstraintModel, type PlanState, placedCourseIds } from './planner_types';
 import { assessCompleteness, missingMustIncludeCourseIds } from './planner_goals';
 import { evaluateDegreeRules } from '../../shared/planner/degree-rules';
+import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
 
 export function degreeRuleResults(state: PlanState, model: ConstraintModel) {
   return evaluateDegreeRules(model.degreeRules ?? [], {
@@ -73,6 +74,23 @@ export interface StateValidation {
   warnings: string[];
 }
 
+// validatePlanState is the search's hot path; the enforcement classification
+// depends only on the placements (the model is fixed during planning), so
+// memoize per model by placement signature, bounded.
+const enforcementCache = new WeakMap<ConstraintModel, Map<string, ReturnType<typeof classifyVerifiedPrerequisites>>>();
+function classifyVerifiedPrerequisitesCached(state: PlanState, model: ConstraintModel) {
+  let bySignature = enforcementCache.get(model);
+  if (!bySignature) enforcementCache.set(model, bySignature = new Map());
+  const signature = model.knownSemesterIds.map(id => (state.semesters[id] ?? []).join(',')).join('|');
+  let cached = bySignature.get(signature);
+  if (!cached) {
+    if (bySignature.size >= 1024) bySignature.clear();
+    cached = classifyVerifiedPrerequisites(state, model);
+    bySignature.set(signature, cached);
+  }
+  return cached;
+}
+
 export function validatePlanState(
   state: PlanState,
   model: ConstraintModel,
@@ -89,6 +107,17 @@ export function validatePlanState(
     requirements_status: [],
   };
   const res = validatePlanProposal(proposal, ctx ?? buildValidationContext(model, pinnedHome));
+  // Verified official prerequisites (AND/OR) block NEW AI proposals only.
+  // Manual editing builds models without the flag and is unchanged; a
+  // violation inherited from the baseline board / official skeleton, or one
+  // no placement in this program could cure, is disclosed as an
+  // official-data exception warning instead of blocking (see
+  // prerequisite_enforcement.ts for the classification rules).
+  if (model.enforceVerifiedPrerequisites) {
+    const enforcement = classifyVerifiedPrerequisitesCached(state, model);
+    for (const violation of enforcement.blocking) res.errors.push(violation.messageHe);
+    for (const violation of enforcement.officialDataExceptions) res.warnings.push(violation.messageHe);
+  }
   for (const rule of degreeRuleResults(state, model)) {
     const definition = model.degreeRules?.find(r => r.rule_id === rule.rule_id);
     const message = `${rule.rule_id}: ${rule.explanation}`;
@@ -129,6 +158,10 @@ export interface CandidateReport {
    * plan can trade away.
    */
   missingMustInclude: string[];
+  /** Hebrew messages for verified-prerequisite violations that BLOCK this AI proposal. */
+  prerequisiteBlockingHe: string[];
+  /** Hebrew messages for official-data prerequisite exceptions (disclosed, never blocking). */
+  prerequisiteOfficialDataExceptionsHe: string[];
 }
 
 /**
@@ -285,11 +318,16 @@ export function validateCandidate(
   const legal = legality.valid;
   const complete = degreeMet && missingMandatory.length === 0 && unsatisfiedCategories.length === 0 && unresolvedDegreeRules.length === 0;
   const valid = legal && complete && disallowedPlaced.length === 0 && missingMustInclude.length === 0;
+  const enforcement = model.enforceVerifiedPrerequisites
+    ? classifyVerifiedPrerequisitesCached(state, model)
+    : { blocking: [], officialDataExceptions: [] };
 
   return {
     valid, legal, complete,
     errors, warnings: legality.warnings,
-    constraintsChecked: ['degree_hours', 'mandatory', 'category', 'prerequisites', 'semester_load', 'offering', 'disallowed', 'must_include', 'duplicates'],
+    constraintsChecked: ['degree_hours', 'mandatory', 'category', 'prerequisites', 'verified_prerequisites', 'semester_load', 'offering', 'disallowed', 'must_include', 'duplicates'],
     degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, disallowedPlaced, overCapSemesters, missingMustInclude,
+    prerequisiteBlockingHe: enforcement.blocking.map(v => v.messageHe),
+    prerequisiteOfficialDataExceptionsHe: enforcement.officialDataExceptions.map(v => v.messageHe),
   };
 }

@@ -35,6 +35,7 @@ import {
 } from './planner_types';
 import { ABSOLUTE_MAX_REASONABLE } from './load_constants';
 import { getLegalSemesters, type CourseLegalityInfo } from './completion_analysis';
+import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
 
 export const GOAL_STACK = [
   'degree_completion',
@@ -890,6 +891,22 @@ export function mandatoryPlaced(state: PlanState, model: ConstraintModel): numbe
   return model.requiredMandatoryCourseIds.filter(id => isFullyPlaced(state, model, placed, id)).length;
 }
 
+
+const blockingCountCache = new WeakMap<ConstraintModel, Map<string, number>>();
+function blockingPrerequisiteCount(state: PlanState, model: ConstraintModel): number {
+  if (!model.enforceVerifiedPrerequisites || !model.completedCoursesKnown) return 0;
+  let bySignature = blockingCountCache.get(model);
+  if (!bySignature) blockingCountCache.set(model, bySignature = new Map());
+  const signature = model.knownSemesterIds.map(id => (state.semesters[id] ?? []).join(',')).join('|');
+  let count = bySignature.get(signature);
+  if (count === undefined) {
+    if (bySignature.size >= 1024) bySignature.clear();
+    count = classifyVerifiedPrerequisites(state, model).blocking.length;
+    bySignature.set(signature, count);
+  }
+  return count;
+}
+
 /**
  * Lexicographic score vector (higher = better at each position), one entry per
  * goal in GOAL_STACK order.
@@ -989,10 +1006,15 @@ export function scorePlan(state: PlanState, model: ConstraintModel): number[] {
   const catTotal = model.categories.length;
   const g2b = catTotal > 0 ? categoriesSatisfied(state, model) / catTotal : 1;
 
-  // 3. legality — penalize semesters over the hard cap and over the user cap.
+  // 3. legality — penalize semesters over the hard cap and over the user cap,
+  //    and verified-prerequisite blocking violations on AI-proposal models,
+  //    so the search is rewarded for repairing a violation it inherited
+  //    (ordering/adding the prerequisite, delaying the dependent course)
+  //    instead of stopping with an invalid plan. Official-data exceptions
+  //    carry no penalty. Cached per placement signature (scorePlan is hot).
   const overHard = loads.filter(h => h > model.hardCap).length;
   const overUser = loads.filter(h => h > model.maxHoursPerSemester).length;
-  const g3 = -(overHard * 10 + overUser);
+  const g3 = -(overHard * 10 + overUser) - 10 * blockingPrerequisiteCount(state, model);
 
   // 4a. balance (peak) — minimize the heaviest semester's load (minimum user
   //     burden). Peak is taken over ALL semesters (empty ones count as 0), so a
@@ -1035,6 +1057,11 @@ export function scorePlan(state: PlanState, model: ConstraintModel): number[] {
   //     supplied, so plans without interest signals are byte-identical to before.
   let gFit = 0;
   if (model.courseFitById) for (const cid of placed) gFit += model.courseFitById.get(cid) ?? 0;
+  // Deterministic evidence fit (local syllabus interest match + cited
+  // external-evidence boost; course_evidence_scoring.ts) ranks in the same
+  // slot, so it can tip a choice between legal alternatives but never
+  // outweigh completion, requirements, legality or explicit preferences.
+  if (model.courseEvidenceById) for (const cid of placed) gFit += model.courseEvidenceById.get(cid)?.score ?? 0;
 
   // 6. difficulty / comfort — lower total comfort cost preferred (tiebreaker;
   //    grade-risky courses lose ties but are never barred from filling hours).

@@ -555,7 +555,15 @@ export class PlanningSession {
       // The committed board, not the stored context, decides which courses are already placed.
       ((this.input.committedContext.semesters ?? []) as any[])
         .flatMap((s) => (s?.courses ?? []).map((c: any) => c?.course_id)),
+      // New AI proposal: verified prerequisites block, syllabus/grade
+      // evidence ranks legal alternatives (see prerequisite_enforcement.ts
+      // and course_evidence_scoring.ts).
+      { aiProposal: true, focusAreas: focus },
     );
+    // The baseline for inherited violations is the committed board itself:
+    // a verified-prerequisite violation already on it is an official-data
+    // exception to disclose, never a reason the AI cannot plan around it.
+    this.model.prerequisiteBaseline = planContextToState(this.input.committedContext, this.model);
     this.applyLocks();
     this.applyScope();
   }

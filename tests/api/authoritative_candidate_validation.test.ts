@@ -57,6 +57,7 @@ describe('authoritative stored-candidate revalidation', () => {
 
     expect(buildModel).toHaveBeenCalledWith(
       expect.anything(), expect.anything(), preferences, 'program', undefined, undefined, 'compact',
+      undefined, { aiProposal: true },
     );
     expect(validatePlanState).toHaveBeenCalledWith({
       semesters: { s1: ['A'], s2: [] },
