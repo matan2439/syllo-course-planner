@@ -566,6 +566,22 @@ body {
   .planner-year-pair-1 { grid-template-columns: 82vw; min-width: 82vw; }
   .planner-year-pair-2 { grid-template-columns: repeat(2, 82vw); min-width: 164vw; }
   .planner-semester-cell { scroll-snap-align: start; }
+  /* An annual course spans both semester columns, so on phones its card
+     would be 164vw wide: the name/badges sit on one screen and the remove
+     button on the next, and neither semester view shows it whole. Cap the
+     band at one semester column (82vw) and stick it to the inline-start
+     edge of the board scroller, so the full card stays visible and
+     tappable whichever semester is snapped into view; it scrolls away
+     with its year-pair. Where sticky is unsupported it simply stays
+     anchored over semester A, still fully on screen. Desktop keeps the
+     full two-column span. */
+  .planner-annual-band {
+    position: sticky;
+    inset-inline-start: 0;
+    justify-self: start;
+    width: 82vw;
+    max-width: 82vw;
+  }
   .planner-board-scroll-hint {
     display: flex; align-items: center; gap: .4rem;
     font-size: .75rem; color: var(--text-muted);

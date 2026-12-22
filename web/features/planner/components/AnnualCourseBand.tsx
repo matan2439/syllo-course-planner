@@ -14,7 +14,7 @@ export default function AnnualCourseBand({ course, onRemove, onSelect }: {
   onSelect?: (course: CourseVM) => void
 }) {
   return (
-    <div style={{ gridColumn: '1 / span 2' }} className="min-w-0 px-3 pt-3">
+    <div style={{ gridColumn: '1 / span 2' }} className="planner-annual-band min-w-0 px-3 pt-3">
       <CourseCard course={course} onRemove={onRemove} onSelect={onSelect} />
     </div>
   )

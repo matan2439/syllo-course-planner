@@ -586,6 +586,9 @@ test('an annual course renders once, as one card spanning both of its year\'s se
   // exact same CourseCard as everything else, spanning both columns of its
   // year, positioned right under the headers rather than in a separate block.
   expect(screen.getAllByText('קורס שנתי')).toHaveLength(1)
+  // The band carries the class globals.css caps at one 82vw column on
+  // phones, so the card is never 164vw wide there.
+  expect(screen.getByText('קורס שנתי').closest('.planner-annual-band')).not.toBeNull()
   expect(screen.getByText('שנתי (א׳+ב׳)')).toBeInTheDocument()
   expect(screen.getByText('קורס שנתי').closest('[draggable]')).toHaveAttribute('draggable', 'false')
 })
