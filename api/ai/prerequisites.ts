@@ -3,9 +3,11 @@
  * evaluator every consumer uses. Data: data/prerequisites/tau.json, built by
  * scripts/ingest_prerequisites.py.
  *
- * SHADOW MODE ONLY for now: nothing in the planner or the validators blocks on this
- * yet. `shadowPrerequisiteAudit` reports what strict enforcement WOULD block, so
- * coverage and correctness can be reviewed per program before it is switched on.
+ * Enforcement: verified records BLOCK new AI proposals (see
+ * prerequisite_enforcement.ts for the blocking / official-data-exception /
+ * advisory classification). `shadowPrerequisiteAudit` remains the shared
+ * evaluator underneath that classification and for advisory reporting.
+ * Manual board editing does not enforce this layer.
  *
  * A missing record is `unknown` — never "no prerequisites".
  */
@@ -46,6 +48,8 @@ export interface PrerequisiteRecord {
   sources_disagree?: boolean;
   /** Which official pages the record was built from. */
   sources?: string[];
+  /** Hebrew names of referenced prerequisite courses, when the ingest captured them. */
+  course_names?: Record<string, string>;
   /** This academic year's official catalog listing. */
   catalog?: { year: number; found: boolean; name_he: string | null; semesters: string[] };
 }
