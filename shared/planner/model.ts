@@ -245,6 +245,8 @@ export interface GeneratedPlanModel {
     requirementsValidation?: BoardRequirementsModel
     /** Weekly hours per semester with the server's cap verdicts. */
     semesterLoads?: Array<{ semesterId: string; hours: number; overUserCap: boolean; overHardCap: boolean }>
+    /** Degree total as the engine validated it; the preview badge shows this verbatim. */
+    degreeHours?: number
   }>
   /**
    * M7 — how several confirmed grounded objectives were combined for this

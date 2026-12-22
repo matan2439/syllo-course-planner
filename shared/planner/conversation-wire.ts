@@ -186,6 +186,8 @@ const conversationAlternativeSchema = z.object({
     over_user_cap: z.boolean(),
     over_hard_cap: z.boolean(),
   }).strict()).max(64).optional(),
+  /** Degree total as the engine validated it (prior + in-progress + placed, deduplicated). */
+  degree_hours: z.number().nonnegative().optional(),
 }).strict()
 
 const conversationProposalSchema = z.object({

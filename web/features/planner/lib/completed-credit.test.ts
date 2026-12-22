@@ -1,4 +1,4 @@
-import { completedHoursBeyondBoard } from './completed-credit'
+import { alignPreviewRequirements, completedHoursBeyondBoard } from './completed-credit'
 
 test('named completed courses off the board count toward the quota badge', () => {
   expect(completedHoursBeyondBoard({
@@ -39,4 +39,20 @@ test('missing or invalid prior hours fall back to the named completed hours', ()
   expect(completedHoursBeyondBoard({
     completedCredit: undefined, onBoardIds: new Set(), priorHours: 2,
   })).toBe(2)
+})
+
+test('preview badge lands on the engine-validated degree total, not planned + prior again', () => {
+  // Live regression: planned snapshot over the augmented board (189 incl. credit
+  // already in the entered prior) + beyond-board credit showed 189/185 for a plan
+  // the engine validated at 185/185. Aligned, planned + completed == degreeHours.
+  const requirements = { plannedHours: 181, remainingHours: 4, totalRequiredHours: 185 }
+  const aligned = alignPreviewRequirements(requirements, 8, 185)
+  expect(aligned.plannedHours + 8).toBe(185)
+  expect(aligned.remainingHours - 8).toBe(0)
+  // A genuinely over-quota proposal stays over: the badge must still flag it.
+  const over = alignPreviewRequirements(requirements, 8, 189)
+  expect(over.plannedHours + 8).toBe(189)
+  // No server total (older payloads) leaves the snapshot untouched.
+  expect(alignPreviewRequirements(requirements, 8, null)).toBe(requirements)
+  expect(alignPreviewRequirements(requirements, 8, undefined)).toBe(requirements)
 })

@@ -10,7 +10,7 @@ import NativePlannerBoard from './NativePlannerBoard'
 import type { LegendCategory } from './CategoryLegend'
 import ProgressBadge, { type CategoryProgress } from './ProgressBadge'
 import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
-import { completedHoursBeyondBoard } from '../lib/completed-credit'
+import { alignPreviewRequirements, completedHoursBeyondBoard } from '../lib/completed-credit'
 import { useLocale } from '../../locale/LocaleProvider'
 
 type Highlight = { semesterId: string; key: number } | null
@@ -41,7 +41,10 @@ export default function CurrentPlanSection({
   commitManualRemove, commitManualAdd, commitManualMove, selectBoardCourse, manualEditPhase,
   activeDrag, rejectedDrop, justPlaced, onDragStateChange, completedCredit, completedCategoryCounts = {}, priorHours,
   onAddSemester, removableSemesterIds, onRemoveSemester, companion, legendCategories, projectedSemesterIds, onRequestAddCourse,
+  previewDegreeHours,
 }: {
+  /** Degree total the server engine validated for the previewed alternative; badge shows it verbatim. */
+  previewDegreeHours?: number | null
   projectedSemesterIds?: ReadonlySet<string>
   current: BoardModel
   legendCategories?: readonly LegendCategory[]
@@ -83,7 +86,12 @@ export default function CurrentPlanSection({
   const shown = previewBoard ?? current
   const onBoard = new Set(shown.semesters.flatMap((semester) => semester.courses.map((course) => course.courseId)))
   const completedHours = completedHoursBeyondBoard({ completedCredit, onBoardIds: onBoard, priorHours })
-  const requirements = adaptRequirementsFromModel(shown)
+  const adaptedRequirements = adaptRequirementsFromModel(shown)
+  // Previewing a proposal: the badge must show the total the engine validated,
+  // not planned(augmented board) + entered prior, which double-counts credit.
+  const requirements = adaptedRequirements && previewBoard
+    ? alignPreviewRequirements(adaptedRequirements, completedHours, previewDegreeHours)
+    : adaptedRequirements
   // Per category: the courses the server counted on the board, plus completed courses the catalog files
   // under that category, plus unnamed completed ones. Only display sums; the rules stay server-side.
   const hoursOf = (id: string) => {
@@ -105,7 +113,14 @@ export default function CurrentPlanSection({
     plannedHours: requirements.plannedHours,
     completedHours,
     totalRequiredHours: requirements.totalRequiredHours,
-    placements: shown.semesters.flatMap((semester) => semester.courses.map((course) => ({
+    // While previewing, placements the proposal would remove/move away stay drawn
+    // on the overlay but are not part of the proposal — keep them out of the split.
+    placements: shown.semesters.flatMap((semester) => semester.courses
+      .filter((course) => {
+        const marker = previewBoard ? diffMarkers?.[`${semester.semesterId}|${course.courseId}`] : undefined
+        return marker !== 'removed' && marker !== 'moving'
+      })
+      .map((course) => ({
       courseId: course.courseId,
       hours: course.halfHours == null ? null : fromHalfHours(course.halfHours),
       isMandatory: course.isMandatory || course.courseType === 'mandatory'

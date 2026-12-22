@@ -434,6 +434,7 @@ export default function NativePlannerJourney({
         <CurrentPlanSection
           current={current}
           previewBoard={previewBoard}
+          previewDegreeHours={previewBoard ? selectedAlternative?.degreeHours ?? null : null}
           diffMarkers={diffMarkers}
           alternatives={undefined /* the switcher lives with the proposal, in the assistant panel */}
           selectedAlternativeId={selectedAlternativeId}

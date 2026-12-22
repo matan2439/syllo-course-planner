@@ -34,3 +34,28 @@ export function completedHoursBeyondBoard(input: {
   const beyond = Math.max(namedOffBoard, prior - namedOnBoard, 0)
   return Math.round(beyond * 10) / 10
 }
+
+/**
+ * Align the preview badge with the degree total the server engine validated.
+ *
+ * The badge normally shows plannedHours + completedHoursBeyondBoard, but for a
+ * proposal preview the planned snapshot is recomputed over the augmented board
+ * (completed/unknown committed courses re-added for preservation, unnamed
+ * completed credit inside planned hours) while the entered prior total already
+ * contains that same credit — adding the two double-counted it (a plan the
+ * engine validated at 185/185 previewed as 189/185). When the server sends the
+ * validated total, planned/remaining are shifted so the badge arithmetic lands
+ * on it exactly, and the quota-overflow split reconciles with the same total.
+ */
+export function alignPreviewRequirements<T extends {
+  plannedHours: number
+  remainingHours: number
+  totalRequiredHours: number
+}>(requirements: T, completedHours: number, degreeHours: number | null | undefined): T {
+  if (typeof degreeHours !== 'number' || !Number.isFinite(degreeHours)) return requirements
+  return {
+    ...requirements,
+    plannedHours: Math.round((degreeHours - completedHours) * 10) / 10,
+    remainingHours: Math.round((Math.max(0, requirements.totalRequiredHours - degreeHours) + completedHours) * 10) / 10,
+  }
+}
