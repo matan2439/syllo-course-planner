@@ -200,17 +200,24 @@ export default function AccountButton() {
   useDismissOnOutside(open, rootRef, close)
   const user = auth.user
   const { identity } = useProfileIdentity()
+  // The popover's max-height is derived from --header-popover-top, so measure
+  // it on every open path — including the programmatic one below, which used
+  // to inherit a stale value (or the 8rem fallback) and could overflow the
+  // viewport, cutting off the Google button at the panel's foot.
+  const measurePopoverTop = useCallback(() => {
+    const rect = rootRef.current?.getBoundingClientRect()
+    if (rect) document.documentElement.style.setProperty('--header-popover-top', `${Math.max(8, rect.bottom + 8)}px`)
+  }, [])
   // AI panels ask the account menu to open (sign in to use paid AI).
   useEffect(() => {
-    const onOpen = () => { if (!requestProfilePanel()) setOpen(true) }
+    const onOpen = () => { if (!requestProfilePanel()) { measurePopoverTop(); setOpen(true) } }
     window.addEventListener(OPEN_ACCOUNT_EVENT, onOpen)
     return () => window.removeEventListener(OPEN_ACCOUNT_EVENT, onOpen)
-  }, [])
+  }, [measurePopoverTop])
   const accountAvailable = auth.enabled && !auth.loading
   const toggle = () => {
     if (open) { setOpen(false); return }
-    const rect = rootRef.current?.getBoundingClientRect()
-    if (rect) document.documentElement.style.setProperty('--header-popover-top', `${rect.bottom + 8}px`)
+    measurePopoverTop()
     if (auth.user) auth.refreshCreditBalance()
     if (!requestProfilePanel()) setOpen(true)
   }

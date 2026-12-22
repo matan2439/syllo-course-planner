@@ -160,9 +160,16 @@ export default function UnifiedPlannerWorkspace({
   const openProfile = useCallback(() => {
     const rect = document.querySelector('[data-tour="profile-button"]')?.getBoundingClientRect()
     const rtl = document.documentElement.dir !== 'ltr'
+    // The panel is fixed and its max-height is derived from this top, so the
+    // top must stay inside the viewport: opened programmatically (setup card,
+    // assistant sign-in prompt) while the page is scrolled, the header avatar
+    // can sit above the viewport and an unclamped top would push the panel —
+    // and its Google sign-in button — past the bottom edge.
+    const rawTop = rect ? rect.bottom + 8 : 64
+    const top = Math.min(Math.max(8, rawTop), Math.max(8, window.innerHeight - 240))
     setProfileAnchor(rect
-      ? { top: rect.bottom + 8, end: Math.max(8, rtl ? rect.left : window.innerWidth - rect.right) }
-      : { top: 64, end: 16 })
+      ? { top, end: Math.max(8, rtl ? rect.left : window.innerWidth - rect.right) }
+      : { top, end: 16 })
   }, [])
   const [mainTab, setMainTab] = useState<MainTab>('board')
   // First-visit setup card: shown until the student acts on it or dismisses it (remembered per program).
@@ -245,6 +252,14 @@ export default function UnifiedPlannerWorkspace({
     if (tab === 'profile') openProfile()
     else if (tab) setRailTab(tab)
   }
+  // Visible confirmation after applying the Years 1–2 skeleton: without it the
+  // setup card simply vanished and nothing said the skeleton was on the board.
+  const [skeletonNotice, setSkeletonNotice] = useState(false)
+  useEffect(() => {
+    if (!skeletonNotice) return
+    const timer = setTimeout(() => setSkeletonNotice(false), 8000)
+    return () => clearTimeout(timer)
+  }, [skeletonNotice])
   // Verified prerequisite facts for this window's repository, so a manual add
   // can warn about unmet prerequisites (unknown data never warns). The catalog
   // loads lazily, so before it arrives there is simply nothing to warn from.
@@ -450,13 +465,19 @@ export default function UnifiedPlannerWorkspace({
               <h2 className="text-sm font-bold">{t('בואו נתחיל: איפה אתם בתואר?', 'Let’s start: where are you in your degree?')}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => { setCurrentDegreeYear(1); chooseYearsView('early'); finishSetup() }} className="planner-setup-primary">{t('מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳', 'Starting Year 1 — show the Years 1–2 skeleton')}</button>
+              <button type="button" onClick={() => { setCurrentDegreeYear(1); chooseYearsView('early'); finishSetup(); setSkeletonNotice(true) }} className="planner-setup-primary">{t('מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳', 'Starting Year 1 — show the Years 1–2 skeleton')}</button>
               <button type="button" onClick={() => finishSetup('agent')} className="planner-setup-secondary">{t('ספרו לעוזר', 'Tell the assistant')}</button>
               <button type="button" onClick={() => finishSetup('profile')} className="planner-setup-secondary">{t('סמנו קורסים שהשלמתי', 'Mark completed courses')}</button>
               <button type="button" onClick={() => { finishSetup(); startTour() }} className="planner-setup-secondary">{t('סיור באתר', 'Site tour')}</button>
               <button type="button" onClick={() => finishSetup()} className="planner-setup-dismiss">{t('לא עכשיו', 'Not now')}</button>
             </div>
           </section>
+        )}
+        {skeletonNotice && mainTab === 'board' && (
+          <p role="status" className="planner-setup-notice">
+            <span>{t('מוצג שלד שנים א׳–ב׳ — קורסי החובה של השנתיים הראשונות כבר על הלוח. אפשר לערוך, להוסיף קורסים, או לעבור לתצוגת כל התואר.', 'Showing the Years 1–2 skeleton — the first two years’ mandatory courses are on the board. You can edit, add courses, or switch to the whole-degree view.')}</span>
+            <button type="button" aria-label={t('סגירת האישור', 'Dismiss confirmation')} onClick={() => setSkeletonNotice(false)}>✕</button>
+          </p>
         )}
         <div
           id="workspace-panel-journey"
