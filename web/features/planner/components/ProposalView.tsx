@@ -53,11 +53,11 @@ export default function ProposalView({
   const totalHours = semesterLoads?.reduce((sum, load) => sum + load.hours, 0)
   const explanation = intentOutcome && (intentOutcome.honored.length + intentOutcome.partiallyHonored.length + intentOutcome.unmet.length + intentOutcome.notesHe.length) > 0
 
+  // Bounded height + own scroll region: the proposal sits under the chat in a
+  // height-bounded panel, so an unbounded proposal used to cover the chat and
+  // its send button and leave the transcript unreachable. The chat (flex-1,
+  // min-h-0) keeps the rest of the panel; this panel scrolls inside itself.
   return (
-    {/* Bounded height + own scroll region: the proposal sits under the chat in a
-        height-bounded panel, so an unbounded proposal used to cover the chat and
-        its send button and leave the transcript unreachable. The chat (flex-1,
-        min-h-0) keeps the rest of the panel; this panel scrolls inside itself. */}
     <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
       <header className="flex flex-col gap-1.5">
         <h2 className="text-sm font-bold tracking-tight">הצעת תוכנית</h2>
