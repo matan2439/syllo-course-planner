@@ -1,0 +1,125 @@
+# Generalized rules engine — mapping and first layer
+
+Roadmap stage 2 (after launch gate, EE live + ME TAU; before CS, Technion,
+BGU/Hebrew). Goal: a new program is added by writing its spec data, not by
+adding program-specific code. This document maps how program rules are
+represented today (main `c6a33e6`), what is already data-driven, what is still
+hardcoded per program, and the smallest safe extraction. No program is opened
+to live by this work; every program still passes its own live gate
+(data completeness, quota consistency, planner tests) before opening.
+
+## How rules are represented today
+
+| Layer | Where | Shape |
+| --- | --- | --- |
+| Spec (source of truth) | `data/degrees/<inst>/<base>/<year>/spec.json`, schema `app/degrees/spec.py` | `DegreeSpec`: mandatory courses, categories (`min_courses`, `min_credits`, `group`), `group_minimums`, general requirement, `course_rules[]` (`rule_id`, `kind` of 13, `course_ids`, free-form `params`, `source_ids`, `enforced_by: board\|none`, `note`), known gaps, coverage |
+| Spec → builder | `spec_to_program` in `app/degrees/spec.py` | Rebuilds the legacy enriched-program dict; `course_rules` are emitted **only if** `ui.validate_course_rules` is set |
+| Boards | `data/boards/<program>.json`, `..._years_1_2_...json` | `metadata.degree_rules` (verbatim spec rules), `metadata.program_requirements_categories` (categories + group minimums), repository courses |
+| Early window | `scripts/build_early_years_board.py` | Carries only `mutually_exclusive` / `year_restriction` / `offering_window` rules |
+| Evaluator | `shared/planner/degree-rules.ts` | Pure, generic `evaluateDegreeRules(rules, context)` → pass / fail / needs_review per rule |
+| Planner | `api/ai/planner_model.ts`, `planner_validate.ts`, `planner_goals.ts` | Categories + group minimums become `CategoryReq` goals; degree rules become placement errors (except `distinct_categories` fail = warning); goals are generic over the constraint model |
+| Checks | `app/degrees/checks/consistency.py` | `check_rules_enforced` (any `enforced_by: none` fails), board-carries-requirements, totals, plannability |
+
+## Already data-driven (no per-program code)
+
+- **Evaluator**: 4 of 13 kinds are interpreted generically —
+  `mutually_exclusive` (overlap pairs, incl. reported external counterparts),
+  `distinct_categories` (category minimum with distinct-track matching, e.g.
+  EE core 4-from-4, lab route), `year_restriction`, `offering_window`
+  (incl. `max_courses`). Unknown params block pass but never fail;
+  unknown kinds are `needs_review`, never a fabricated pass.
+- **Category and group minimums**: spec categories + `group_minimums`
+  (ME `core: 6`, EE `track: 12`) flow to board metadata and become planner
+  goals and requirement results (`requirements_recompute.ts`,
+  `program_requirements.py`) without program branches.
+- **Planner goals**: hours target, mandatory set, category minima and load
+  caps all come from the board/model; "185" survives only in comments.
+- **Degree length**: `spec.degree_years` (3–6) sets board windows.
+
+## Still hardcoded or asymmetric
+
+1. **Rule carriage is opt-in per program.** EE sets
+   `ui.validate_course_rules: true`, so all 21 spec rules ride its boards and
+   reach the evaluator, planner validation and UI. ME does not set it, so its
+   14 spec rules — including two the evaluator could already check
+   (`window-0542-2500`, `year-0509-4010`) — never reach a board. The flag
+   lives in the untyped `ui` dict, named like a UI concern.
+2. **No typed rule schema on the TS side.** `DegreeRule.kind` is `string` and
+   `params` is `Record<string, unknown>`; the 13-kind registry exists only as
+   a Python `Literal`, and per-kind param shapes exist only as branches
+   inside the evaluator. Nothing can classify a rule (evaluated / compound /
+   malformed / unsupported) without running it.
+3. **`enforced_by` has no evaluator value.** It is `board | none`, so rules
+   the shared evaluator demonstrably enforces (the five EE overlap pairs)
+   still read `none` and fail `check_rules_enforced`. Updating that is a
+   release-gate semantics decision (see `docs/ee-rules-triage.md`).
+4. **Kind lists are duplicated as literals**: early-window kinds in
+   `build_early_years_board.py`, the `distinct_categories`-is-a-warning rule
+   in `planner_validate.ts`, offering-window handling in
+   `app/degrees/offering_windows.py` and `check_rules_enforced`.
+5. **`core` group is special-cased** in `spec.py` (`core_courses_total_min`
+   legacy key) and in the consistency check; every other group is generic.
+6. **Category `min_credits` is emitted but enforced nowhere** (the
+   board-carries check flags it); minimums are course-count only.
+7. **9 kinds have no evaluator** (`equivalent_to`,
+   `prerequisite_substitute`, `cohort_restriction`, `annual`,
+   `general_requirement_exemption`, `language_requirement`, `load_limit`,
+   `study_duration`, `prerequisite_policy`). Most are blocked on missing
+   student/data models (cohort, average, approvals, language of instruction),
+   not on code shape — see the EE triage table.
+8. **Program-keyed code outside rules**: interest-profile resolver selection
+   (`generate_plan_interest_evaluation.ts`, falls back to ME), EE explorer
+   page imports, program registry/defaults and the EE servable flag. A CS
+   program needs entries in each, though none of them is rule logic.
+
+## Current rule inventory (pinned by tests)
+
+| Program | Rules | Evaluated | Compound (unmodeled params) | Unresolved alternative | Malformed | Unsupported kind | On board |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EE 2027 | 21 | 7 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`) | 2 (core, `year-0509-4010`) | 1 (labs) | 2 (4506 self-reference, year-progression) | 9 | main 21, early 10 |
+| ME 2027 | 14 | 2 (`window-0542-2500`, `year-0509-4010`) | 0 | 0 | 1 (year-progression) | 11 | none |
+
+## This change: schema layer only, zero behavior change
+
+`shared/planner/degree-rule-schema.ts` adds the missing typed contract
+without touching the evaluator or any existing file:
+
+- `DEGREE_RULE_KINDS` (13, mirrors `app/degrees/spec.py`),
+  `EVALUATED_DEGREE_RULE_KINDS` (4), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
+  `SUPPORTED_RULE_PARAMS` per evaluated kind.
+- `validateDegreeRule` / `classifyDegreeRule` / `summarizeDegreeRules`:
+  structural validation plus the five-way classification above. Shape checks
+  mirror the evaluator's malformed branches one-for-one.
+- `tests/api/degree_rule_schema.test.ts` pins the EE/ME inventory above,
+  proves classification agrees with `evaluateDegreeRules` on every real rule
+  (unsupported/malformed/unresolved always `needs_review`; compound never
+  passes; evaluated passes on an empty plan), names the unmodeled params that
+  block pass, and pins today's board carriage (EE verbatim on both boards,
+  ME absent) so flipping ME cannot happen by accident.
+
+What a user sees differently on the live site: nothing. This is the contract
+layer the next steps build on.
+
+## Next steps, in order (estimate)
+
+1. **Consume the schema** (1 small PR): `planner_validate` and the UI read
+   classification instead of re-deriving kind checks; mirror
+   `EARLY_WINDOW_DEGREE_RULE_KINDS` in Python from one source (or generate
+   one side from the other) and add a cross-language sync test.
+2. **Decide ME rule carriage + `enforced_by` semantics** (decision, then
+   1 PR): flipping ME `validate_course_rules` is a visible behavior change
+   (two rules start warning/failing in the planner); adding an
+   `enforced_by: evaluator` value lets `check_rules_enforced` pass honestly
+   for the overlap pairs. Both need the owner's call.
+3. **Remove the `core` special case** (1 PR, board-byte-identical proof):
+   emit every group minimum through the generic path once the legacy reader
+   accepts it.
+4. **New kinds one at a time**, each gated on its data model, in likely
+   order: `annual` / `study_duration` (board-shape only), `load_limit`
+   (needs full-load baseline + approvals), `language_requirement` (needs
+   language-of-instruction data), `cohort_restriction` (needs intake-cohort
+   model). Each is a small PR: schema params + evaluator branch + golden
+   tests on real spec data.
+5. **CS program as the generalization proof**: spec + categories + rules
+   only; any new program-keyed code it forces is the remaining hardcoded
+   surface to extract. Still behind its own live gate before opening.
