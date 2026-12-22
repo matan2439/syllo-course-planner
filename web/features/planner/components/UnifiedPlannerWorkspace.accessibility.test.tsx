@@ -111,7 +111,7 @@ test.each(['Escape', 'close button', 'backdrop'] as const)(
   },
 )
 
-test.skip('switching panels keeps both mounted, so search text survives', async () => {
+test('switching panels keeps both mounted, so search text survives', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
   fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
@@ -188,7 +188,7 @@ test('the rail is inert and absent from accessible navigation while closed', asy
   expect(toggle).toHaveFocus()
 })
 
-test.skip('the header opens the profile with the student facts; planning answers live with the assistant', async () => {
+test('the header opens the profile with the student facts; planning answers live with the assistant', async () => {
   render(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={emptyRepo} />)
   await screen.findByText('תכן מכני (1)')
 
