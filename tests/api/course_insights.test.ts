@@ -266,7 +266,7 @@ describe('buildCourseSuggestions', () => {
       _note: 'ignored',
       grade_trend_up: 'עלה מ-{older} ל-{recent} ב{name}',
       grades: 'ממוצע {mean} ב{name}',
-      syllabus_topic: '{name} ו{topic}',
+      course_content: 'מה לומדים ב{name}?',
       prerequisites: 'מוכן ל{name}?',
       no_syllabus: 'אין סילבוס ל{name}',
       no_grades: 'אין ציונים ל{name}',
@@ -282,7 +282,7 @@ describe('buildCourseSuggestions', () => {
     expect(buildCourseSuggestions({ name: 'תכן', grades, syllabus, hasPrerequisites: true }, config)).toEqual([
       `עלה מ-${grades.trend?.older_mean} ל-${grades.trend?.recent_mean} בתכן`,
       `ממוצע ${grades.overall?.mean} בתכן`,
-      'תכן ותכן',
+      'מה לומדים בתכן?',
     ])
     expect(buildCourseSuggestions({ name: 'ריק', grades: null, syllabus: null, hasPrerequisites: false }, config))
       .toEqual(['אין סילבוס לריק', 'אין ציונים לריק'])

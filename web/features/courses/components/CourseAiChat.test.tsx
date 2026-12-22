@@ -1,3 +1,5 @@
+import { courseInsights } from '../../../../api/ai/course-insights'
+import { summarizeCourseGrades } from '../../../../api/ai/course_insights/grades'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import CourseAiChat, { type CourseAskRequest } from './CourseAiChat'
 import type { CourseDetailsVM } from '../../../lib/course-details'
@@ -81,4 +83,40 @@ test('a failed request shows a Hebrew error and leaves no half-turn in the histo
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'שלח ›' })) })
   expect(await screen.findByText('בסדר')).toBeInTheDocument()
   expect(askFn.mock.calls[1][0].history).toEqual([])
+})
+
+test.each([false, true])('insights chips send a neutral grading question (earlier catalog: %s)', async earlier => {
+  const result = await courseInsights('BETA', 'test_program_intent_2027', {
+    grades: async () => summarizeCourseGrades('BETA', [], { recentTerms: 1, passingGrade: 60 }),
+    syllabus: async (course_id, board) => ({
+      course_id, board: { ...board, topics_he: ['תנודות 62%'], assessment_he: 'בחינה 73%' },
+      live: earlier ? { source_url: 'https://example.invalid/catalog', academic_year: 2025, from_earlier_year: true,
+        sections: [{ title: 'תוכן', text: 'תנודות' }], assignments_he: ['עבודה 81%'], links: [], lecturers: [], teaching_method: [] } : null,
+      live_unavailable_reason: null,
+    }),
+  })
+  const question = 'איך נקבע הציון בבטא?'
+  expect(result.suggestions_he).toContain(question)
+  expect(result.suggestions_he.filter(text => text.startsWith('מה לומדים'))).toEqual([
+    earlier ? 'מה לומדים בבטא לפי הסילבוס של 2025?' : 'מה לומדים בבטא?',
+  ])
+  expect(result.suggestions_he.join(' ')).not.toMatch(/62%|73%|81%/)
+  const context = { plan_context: { semesters: [] } }
+  const before = JSON.stringify(context)
+  const originalFetch = global.fetch
+  const fetchMock = jest.fn(async (_url: RequestInfo | URL, _init?: RequestInit) =>
+    ({ ok: false, status: 503, json: async () => ({}) }) as Response)
+  global.fetch = fetchMock
+  try {
+    render(<CourseAiChat programId="test_program_intent_2027" course={{ ...course, id: 'BETA', name: 'בטא' }}
+      suggestions={result.suggestions_he} getStudentContext={() => context} />)
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: new RegExp(question.slice(0, -1)) })) })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/ai/course-planner')
+    expect(JSON.parse(String(init?.body))).toMatchObject({ message: question, course_id: 'BETA', history: [], plan_context: context.plan_context })
+    expect(JSON.stringify(context)).toBe(before)
+  } finally {
+    global.fetch = originalFetch
+  }
 })
