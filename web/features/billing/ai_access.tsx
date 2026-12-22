@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import { CREDITS_PER_REPLY } from '../../../shared/billing/pricing'
+import { paddleClientConfigured } from './paddle-client'
 
 /**
  * Client-side gate for paid AI panels. The server (api/ai/metering.ts) is the
@@ -18,7 +19,15 @@ const reveal = (event: string) => {
   window.dispatchEvent(new Event(CLOSE_PANELS_EVENT))
   window.dispatchEvent(new Event(event))
 }
-export const openBuyCredits = () => reveal(BUY_CREDITS_EVENT)
+/** Shown wherever buying is offered while no checkout is configured yet. */
+export const BUY_CREDITS_UNAVAILABLE_HE = 'רכישת קרדיטים תיפתח בקרוב'
+/** False until a checkout is configured; buy buttons then explain instead of acting. */
+export const creditsPurchaseAvailable = () => paddleClientConfigured()
+export const openBuyCredits = () => {
+  // No checkout to open: do not close the drawer/panel for a dialog that will not appear.
+  if (!creditsPurchaseAvailable()) return
+  reveal(BUY_CREDITS_EVENT)
+}
 export const openAccount = () => reveal(OPEN_ACCOUNT_EVENT)
 
 /** signed_out / never_purchased: first-time users → full paywall; no_credits: ran out → inline notice. */
@@ -54,6 +63,7 @@ const PAYWALL: Record<'signed_out' | 'never_purchased', { title: string; text: s
 export function AiPaywall({ access, children }: { access: AiAccess; children: ReactNode }) {
   if (access !== 'signed_out' && access !== 'never_purchased') return <>{children}</>
   const copy = PAYWALL[access]
+  const unavailable = access === 'never_purchased' && !creditsPurchaseAvailable()
   return (
     // One grid cell for both layers: the area is at least as tall as the card, so the
     // card never overflows a short host (e.g. the chat at the bottom of a course panel).
@@ -64,10 +74,12 @@ export function AiPaywall({ access, children }: { access: AiAccess; children: Re
           className="w-full max-w-xs space-y-3 rounded-2xl border border-[var(--purple)]/40 bg-[var(--surface-panel)] p-5 text-center shadow-[var(--shadow-premium)]">
           <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--purple-strong)] text-white" aria-hidden="true">✦</span>
           <p className="text-base font-bold text-[var(--text)]">{copy.title}</p>
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">{copy.text}</p>
-          <button type="button" onClick={copy.onClick}
-            className="w-full rounded-lg bg-[var(--purple-strong)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--purple)]">
-            {copy.action}
+          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+            {unavailable ? `העוזר עובד עם קרדיטים: כל תשובה עולה ${perReply}. ${BUY_CREDITS_UNAVAILABLE_HE}.` : copy.text}
+          </p>
+          <button type="button" onClick={copy.onClick} disabled={unavailable}
+            className="w-full rounded-lg bg-[var(--purple-strong)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--purple)] disabled:cursor-not-allowed disabled:opacity-60">
+            {unavailable ? BUY_CREDITS_UNAVAILABLE_HE : copy.action}
           </button>
         </div>
       </div>
@@ -78,11 +90,13 @@ export function AiPaywall({ access, children }: { access: AiAccess; children: Re
 /** Returning users who ran out of credits: the panel stays visible, with a top-up prompt. */
 export function AiAccessNotice({ access }: { access: AiAccess }) {
   if (access !== 'no_credits') return null
+  const unavailable = !creditsPurchaseAvailable()
   return (
     <div data-testid="ai-access-notice" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--purple)]/40 bg-[var(--purple)]/10 px-3 py-2 text-xs text-[var(--text)]">
       <span>{`נגמרו הקרדיטים. כל תשובה של העוזר החכם עולה ${perReply}.`}</span>
-      <button type="button" onClick={openBuyCredits} className="rounded-full bg-[var(--purple-strong)] px-3 py-1 font-semibold text-white hover:bg-[var(--purple)]">
-        קניית קרדיטים
+      <button type="button" onClick={openBuyCredits} disabled={unavailable}
+        className="rounded-full bg-[var(--purple-strong)] px-3 py-1 font-semibold text-white hover:bg-[var(--purple)] disabled:cursor-not-allowed disabled:opacity-60">
+        {unavailable ? BUY_CREDITS_UNAVAILABLE_HE : 'קניית קרדיטים'}
       </button>
     </div>
   )
