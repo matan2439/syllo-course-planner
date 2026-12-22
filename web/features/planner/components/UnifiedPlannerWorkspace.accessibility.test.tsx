@@ -198,6 +198,7 @@ test('the header opens the profile with the student facts; planning answers live
   expect(within(profile).queryByRole('textbox', { name: 'מגבלת שעות שבועיות' })).toBeNull()
   expect(screen.queryByRole('tab', { name: 'הפרופיל שלי' })).toBeNull()
 
+  fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
   fireEvent.click(screen.getByRole('button', { name: 'פתח עוזר AI' }))
   const context = screen.getByTestId('academic-agent-context')
   expect(within(context).getByText('התשובות ששמרתי לעוזר')).toBeInTheDocument()

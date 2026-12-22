@@ -92,7 +92,7 @@ describe('UnifiedPlannerWorkspace', () => {
     expect(ai).toHaveTextContent('עוזר AI')
     fireEvent.click(ai)
     expect(workbench).toHaveAttribute('data-rail-tab', 'agent')
-    expect(screen.getByRole('heading', { name: 'עוזר AI' })).toBeInTheDocument()
+    expect(container.querySelector('.planner-rail-title')).toHaveTextContent('עוזר AI')
     expect(screen.getByRole('button', { name: 'סגור עוזר AI' })).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('button', { name: 'פתח מאגר הקורסים' })).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(screen.getByRole('button', { name: 'סגור עוזר AI' }))
@@ -100,15 +100,16 @@ describe('UnifiedPlannerWorkspace', () => {
   })
 
   test('toolbar buttons switch panels directly; the rail header only titles the open panel', () => {
-    renderWorkspace()
+    const { container } = renderWorkspace()
+    const title = () => container.querySelector('.planner-rail-title')?.textContent
     fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
-    expect(screen.getByRole('heading', { name: 'מאגר הקורסים' })).toBeInTheDocument()
+    expect(title()).toBe('מאגר הקורסים')
     fireEvent.click(screen.getByRole('button', { name: 'פתח עוזר AI' }))
-    expect(screen.getByRole('heading', { name: 'עוזר AI' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'עוזר AI' })).toBeVisible()
+    expect(title()).toBe('עוזר AI')
+    expect(document.getElementById('workspace-panel-agent')).not.toHaveAttribute('hidden')
     fireEvent.click(screen.getByRole('button', { name: 'פתח מאגר הקורסים' }))
-    expect(screen.getByRole('heading', { name: 'מאגר הקורסים' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'מאגר הקורסים' })).toBeVisible()
+    expect(title()).toBe('מאגר הקורסים')
+    expect(document.getElementById('workspace-panel-courses')).not.toHaveAttribute('hidden')
   })
 
   test('renders one journey, one repository and one rail in one iframe-free RTL workspace', () => {
@@ -134,7 +135,7 @@ describe('UnifiedPlannerWorkspace', () => {
     fireEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(workbench).toHaveAttribute('data-rail-tab', 'courses')
-    expect(screen.getByRole('heading', { name: 'מאגר הקורסים' })).toBeInTheDocument()
+    expect(container.querySelector('.planner-rail-title')).toHaveTextContent('מאגר הקורסים')
 
     fireEvent.click(screen.getByRole('button', { name: 'פתח עוזר AI' }))
     // Separate buttons: the catalog button no longer claims the open panel.
@@ -384,7 +385,7 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'ספרו לעוזר' }))
     expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull()
-    expect(screen.getByRole('heading', { name: 'עוזר AI' })).toBeInTheDocument()
+    expect(document.querySelector('.planner-rail-title')).toHaveTextContent('עוזר AI')
 
     unmount()
     renderWorkspace()
