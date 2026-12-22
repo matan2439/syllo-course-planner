@@ -402,6 +402,20 @@ export default function UnifiedPlannerWorkspace({
           <span aria-hidden="true">☰</span>
           <span>{t('כלי תכנון', 'Planning tools')}</span>
         </button>
+        {/* The assistant is a first-class entry point, not buried behind the
+            tools toggle: one click opens its rail tab (guests/non-paying
+            students land on the same sign-in/purchase screen inside it). */}
+        <button
+          type="button"
+          aria-controls="workspace-rail"
+          aria-expanded={railTab === 'agent'}
+          aria-label={railTab === 'agent' ? t('סגור עוזר AI', 'Close AI assistant') : t('פתח עוזר AI', 'Open AI assistant')}
+          onClick={() => (railTab === 'agent' ? closeRail() : setRailTab('agent'))}
+          className="planner-ai-button" data-tour="ai-button" data-highlight-id="panel:assistant"
+        >
+          <span aria-hidden="true">✦</span>
+          <span>{t('עוזר AI', 'AI assistant')}</span>
+        </button>
         <div role="tablist" aria-label={t('תצוגת תכנון', 'Planning view')} className="planner-main-tabs" data-tour="main-tabs">
           {MAIN_TABS.map((tab) => (
             <button
@@ -649,7 +663,7 @@ export default function UnifiedPlannerWorkspace({
           { key: 'board', label: 'לוח', active: mainTab === 'board' && railTab === null, go: () => { setMainTab('board'); setRailTab(null) } },
           { key: 'schedule', label: 'מערכת', active: mainTab === 'schedule' && railTab === null, go: () => { setMainTab('schedule'); setRailTab(null) } },
           { key: 'courses', label: 'קורסים', active: railTab === 'courses', go: () => setRailTab('courses') },
-          { key: 'agent', label: 'עוזר', active: railTab === 'agent', go: () => setRailTab('agent') },
+          { key: 'agent', label: 'עוזר AI', active: railTab === 'agent', go: () => setRailTab('agent') },
           { key: 'bidding', label: 'בידינג', active: mainTab === 'bidding' && railTab === null, go: () => { setMainTab('bidding'); setRailTab(null) } },
         ].map((item) => (
           <button
@@ -663,7 +677,7 @@ export default function UnifiedPlannerWorkspace({
             aria-current={item.active ? 'page' : undefined}
             className="planner-bottom-tab"
           >
-            {t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'Assistant' } as Record<string,string>)[item.key])}
+            {t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'AI assistant' } as Record<string,string>)[item.key])}
           </button>
         ))}
       </nav>

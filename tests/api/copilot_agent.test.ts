@@ -799,6 +799,18 @@ describe('context-sensitive intake: soft preferences and multi-turn state', () =
       .toMatchObject({ accepted: true })
   })
 
+  test('intake_skip alone (no course answers at all) unlocks build_plan — light intake', async () => {
+    // "רק תבנה לי תוכנית" must reach building with defaults: neither the
+    // preferred/avoided gate nor the direction/workload gate may block it.
+    const session = await newSession({})
+    expect(session.preferredCoursesKnown()).toBe(false)
+    expect(session.excludedCoursesKnown()).toBe(false)
+    await callTool(session, 'update_preferences', { ...noPrefs, intake_skip: true })
+    expect(session.intakeSkipped()).toBe(true)
+    expect(await callTool(session, 'build_plan', { only_years: null, start_over: null }))
+      .toMatchObject({ accepted: true })
+  })
+
   test('focus_areas alone satisfies direction intake', async () => {
     const session = await newSession(COURSE_PREFS_ONLY)
     await callTool(session, 'update_preferences', { ...noPrefs, focus_areas: ['robotics'] })

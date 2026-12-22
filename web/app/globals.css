@@ -337,6 +337,18 @@ body {
 }
 .planner-toolbar .planner-drawer-toggle { flex: 0 0 auto; }
 .planner-drawer-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+/* Visible AI entry point inside the toolbar flow — no floating layer, so it
+   keeps the toolbar's --z-toolbar rung and never overlaps the rail/bottom bar.
+   Stays visible on phones (only the view switch + tools toggle hide there). */
+.planner-ai-button {
+  display: inline-flex; align-items: center; gap: .4rem; flex: 0 0 auto;
+  border: 1px solid transparent; border-radius: 999px;
+  background: var(--purple-strong); color: #fff;
+  padding: .45rem .95rem; font-size: .82rem; font-weight: 800; white-space: nowrap;
+}
+.planner-ai-button:hover { filter: brightness(1.08); }
+.planner-ai-button[aria-expanded="true"] { background: color-mix(in srgb, var(--purple) 18%, transparent); color: var(--purple-strong); border-color: var(--purple); }
+.planner-ai-button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 .planner-drawer-close {
   display: inline-flex;
   align-items: center;

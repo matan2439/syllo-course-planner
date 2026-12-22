@@ -412,7 +412,13 @@ export default function AcademicAgentConversation({
           <div className="m-auto flex max-w-sm flex-col items-center gap-3 text-center">
             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-[var(--purple-strong)] text-lg text-white">✦</span>
             <p className="text-sm font-semibold">איך אפשר לעזור בתכנון התואר?</p>
-            <p className="text-xs text-[var(--text-muted)]">ספרו מה כבר השלמתם ומה חשוב לכם — העוזר יבנה תוכנית שעומדת בכללי התואר.</p>
+            <p className="text-xs text-[var(--text-muted)]">אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.</p>
+            {/* Light intake by default: one prominent skip straight to building.
+                The exact phrase is what the server instructions map to intake_skip. */}
+            <button type="button" disabled={blocked} onClick={() => void submit('רק תבנה לי תוכנית')}
+              className="rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+              רק תבנה לי תוכנית
+            </button>
             <div className="flex flex-wrap justify-center gap-2">
               {[
                 'סיימתי את שנים א׳–ב׳. תבנה לי תוכנית',

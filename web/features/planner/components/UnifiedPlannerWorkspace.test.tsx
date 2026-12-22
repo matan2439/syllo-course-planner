@@ -75,13 +75,24 @@ describe('UnifiedPlannerWorkspace', () => {
   test('has one opening control for the rail and returns focus on Escape', () => {
     renderWorkspace()
     expect(screen.queryByRole('tab', { name: 'עוזר אקדמי' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'פתח עוזר AI' })).toBeNull()
     const toggle = screen.getByRole('button', { name: 'פתח כלי תכנון' })
     fireEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(toggle).toHaveFocus()
+  })
+
+  test('the visible AI button opens the assistant rail in one click from the board', () => {
+    const { container } = renderWorkspace()
+    const workbench = container.querySelector('.planner-workbench')
+    const ai = screen.getByRole('button', { name: 'פתח עוזר AI' })
+    expect(ai).toHaveTextContent('עוזר AI')
+    fireEvent.click(ai)
+    expect(workbench).toHaveAttribute('data-rail-tab', 'agent')
+    expect(screen.getByRole('tab', { name: 'עוזר AI' })).toHaveAttribute('aria-selected', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'סגור עוזר AI' }))
+    expect(workbench).toHaveAttribute('data-rail-open', 'false')
   })
 
   test('moves keyboard focus and selection together across the RTL tools', () => {
@@ -410,7 +421,7 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     const workbench = container.querySelector('.planner-workbench')!
     const tab = (name: string) => Array.from(bar.querySelectorAll('button')).find((b) => b.textContent === name)!
 
-    fireEvent.click(tab('עוזר'))
+    fireEvent.click(tab('עוזר AI'))
     expect(workbench).toHaveAttribute('data-rail-tab', 'agent')
     fireEvent.click(tab('קורסים'))
     expect(workbench).toHaveAttribute('data-rail-tab', 'courses')

@@ -12,6 +12,14 @@ const requestContext = {
   preferenceDigest: 'pref_1',
 }
 
+test('light intake: "רק תבנה לי תוכנית" is the prominent first action and sends the skip phrase', async () => {
+  const send = jest.fn(async (_request: { transcript: unknown }) => ({ outcome: 'conversation', message_he: 'בונה.', events: [] } satisfies ConversationResponse))
+  render(<AcademicAgentConversation {...requestContext} sendConversationFn={send} />)
+  fireEvent.click(screen.getByRole('button', { name: 'רק תבנה לי תוכנית' }))
+  await waitFor(() => expect(send).toHaveBeenCalledTimes(1))
+  expect(send.mock.calls[0][0].transcript).toEqual([{ role: 'user', text: 'רק תבנה לי תוכנית' }])
+})
+
 test('an edited academic context retires an old Build offer without losing the transcript', async () => {
   let finish!: (response: ConversationResponse) => void
   const send = () => new Promise<ConversationResponse>((resolve) => { finish = resolve })
