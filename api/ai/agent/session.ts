@@ -227,6 +227,11 @@ export class PlanningSession {
     return resolveHardExcludedCourseIds(this.preferences as { disallowed_course_ids?: string[] }) !== undefined;
   }
 
+  /** The student explicitly asked to skip intake ("רק תבנה לי תוכנית") and build with defaults. */
+  intakeSkipped(): boolean {
+    return (this.preferences as Record<string, unknown>)[INTAKE_SKIP_KEY] === true;
+  }
+
   /**
    * True for a genuinely new planning session: no prior planning decisions and no restored
    * session. A returning student (even if starting over) has prior context and should not be
@@ -269,10 +274,11 @@ export class PlanningSession {
       || prefs[INTAKE_SKIP_KEY] === true;
   }
 
-  /** True when the student has given enough intake context for a first plan. */
+  /** True when the student has given enough intake context for a first plan, or skipped intake. */
   intakeComplete(): boolean {
-    return this.preferredCoursesKnown() && this.excludedCoursesKnown()
-      && (this.intakeDirectionKnown() || this.intakeWorkloadKnown());
+    return this.intakeSkipped()
+      || (this.preferredCoursesKnown() && this.excludedCoursesKnown()
+        && (this.intakeDirectionKnown() || this.intakeWorkloadKnown()));
   }
 
   excludedCoursesAsked(): number {

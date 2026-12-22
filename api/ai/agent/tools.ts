@@ -611,7 +611,10 @@ export function buildAgentTools() {
         start_over: z.boolean().nullable().describe('true = discard the draft and plan again from the committed board; null/false = refine the current draft'),
       }),
       execute: observed('build_plan', (session, args: { only_years?: number[] | null; start_over?: boolean | null }) => {
-        const missing = [
+        // Light intake: an explicit "רק תבנה לי תוכנית" (intake_skip) bypasses
+        // BOTH intake gates and builds with reasonable defaults; the detailed
+        // questions stay available afterwards as refinements.
+        const missing = session.intakeSkipped() ? [] : [
           ...(session.preferredCoursesKnown() ? [] : ['preferred_courses']),
           ...(session.excludedCoursesKnown() ? [] : ['avoided_courses']),
         ];
