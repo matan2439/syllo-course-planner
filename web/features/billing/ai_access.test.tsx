@@ -5,6 +5,8 @@ import CreditsChip from './CreditsChip'
 import { BUY_CREDITS_EVENT, CLOSE_PANELS_EVENT, OPEN_ACCOUNT_EVENT, openAccount, openBuyCredits } from './ai_access'
 import CourseDetailsPanel from '../courses/components/CourseDetailsPanel'
 
+beforeEach(() => { process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN = 'test_token' })
+
 let mockAuth: Record<string, unknown>
 jest.mock('../auth/AuthProvider', () => ({ useAuth: () => mockAuth }))
 
@@ -120,4 +122,43 @@ test('an open course panel closes when a sign-in / buy button asks for it', () =
   render(<CourseDetailsPanel course={course} onClose={onClose} programId="p" insightsFetch={async () => null as never} />)
   fireEvent.click(screen.getByRole('button', { name: 'התחברות' }))
   expect(onClose).toHaveBeenCalled()
+})
+
+test('no checkout configured: paywall button is disabled with an explanation and closes nothing', () => {
+  delete process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+  mockAuth = { ...base, user: { id: 'u' }, profile: { role: 'user', billing_exempt: false }, creditBalance: 0, hasPurchased: false }
+  chat()
+  const closed = jest.fn()
+  const buy = jest.fn()
+  window.addEventListener(CLOSE_PANELS_EVENT, closed)
+  window.addEventListener(BUY_CREDITS_EVENT, buy)
+  const button = screen.getByRole('button', { name: 'רכישת קרדיטים תיפתח בקרוב' })
+  expect(button).toBeDisabled()
+  expect(screen.getByTestId('ai-paywall')).not.toHaveTextContent('זמינים מיד')
+  fireEvent.click(button)
+  openBuyCredits() // even a direct call must not close the drawer for a dialog that cannot open
+  expect(closed).not.toHaveBeenCalled()
+  expect(buy).not.toHaveBeenCalled()
+  window.removeEventListener(CLOSE_PANELS_EVENT, closed)
+  window.removeEventListener(BUY_CREDITS_EVENT, buy)
+})
+
+test('no checkout configured: ran-out notice and header chip explain instead of acting', () => {
+  delete process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+  mockAuth = { ...base, user: { id: 'u' }, profile: { role: 'user', billing_exempt: false }, creditBalance: 0, hasPurchased: true }
+  chat()
+  const closed = jest.fn()
+  window.addEventListener(CLOSE_PANELS_EVENT, closed)
+  const button = screen.getByRole('button', { name: 'רכישת קרדיטים תיפתח בקרוב' })
+  expect(button).toBeDisabled()
+  fireEvent.click(button)
+  expect(closed).not.toHaveBeenCalled()
+  window.removeEventListener(CLOSE_PANELS_EVENT, closed)
+
+  mockAuth = { ...base, user: { id: 'u' }, profile: { role: 'user', billing_exempt: false }, creditBalance: 48, hasPurchased: true }
+  render(<CreditsChip />)
+  const chip = screen.getByTestId('credits-chip')
+  expect(chip).toHaveTextContent('48')
+  expect(chip.tagName).not.toBe('BUTTON') // balance only, not a dead button
+  expect(chip).toHaveAttribute('title', 'רכישת קרדיטים תיפתח בקרוב')
 })

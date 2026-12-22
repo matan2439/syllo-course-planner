@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BUY_CREDITS_EVENT } from './ai_access'
+import { BUY_CREDITS_EVENT, BUY_CREDITS_UNAVAILABLE_HE } from './ai_access'
 import { LEGAL_VERSIONS, PURCHASE_DISCLOSURE_HE } from '../../../shared/billing/legal_versions'
 import { loadPaddle, paddleClientConfigured, type PaddleEventData } from './paddle-client'
 
@@ -87,7 +87,12 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
     return () => window.removeEventListener(BUY_CREDITS_EVENT, onOpen)
   })
 
-  if (!paddleClientConfigured()) return null
+  if (!paddleClientConfigured()) {
+    // No checkout configured: say so instead of a dead button (or nothing at all).
+    return trigger
+      ? <button type="button" disabled className={`${LINK} cursor-not-allowed`}>{BUY_CREDITS_UNAVAILABLE_HE}</button>
+      : null
+  }
 
   const onPaddleEvent = (event: PaddleEventData) => {
     if (event.name === 'checkout.completed' && event.data?.transaction_id) {

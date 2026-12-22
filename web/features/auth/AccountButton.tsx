@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useAuth } from './AuthProvider'
 import BuyCredits from '../billing/BuyCredits'
-import { OPEN_ACCOUNT_EVENT, openBuyCredits } from '../billing/ai_access'
+import { BUY_CREDITS_UNAVAILABLE_HE, OPEN_ACCOUNT_EVENT, creditsPurchaseAvailable, openBuyCredits } from '../billing/ai_access'
 import { useLocale } from '../locale/LocaleProvider'
 import LanguageSwitcher from '../locale/LanguageSwitcher'
 import { startTour } from '../tour/SiteTour'
@@ -113,7 +113,9 @@ export function AccountPanel({ onDone = () => undefined, showTour = false }: { o
         )}
         {!auth.profile?.billing_exempt && (
           <>
-            <button type="button" className={PRIMARY + ' w-full'} onClick={() => { onDone(); openBuyCredits() }}>{t('קניית קרדיטים', 'Buy credits')}</button>
+            {creditsPurchaseAvailable()
+              ? <button type="button" className={PRIMARY + ' w-full'} onClick={() => { onDone(); openBuyCredits() }}>{t('קניית קרדיטים', 'Buy credits')}</button>
+              : <button type="button" disabled className={PRIMARY + ' w-full cursor-not-allowed'}>{t(BUY_CREDITS_UNAVAILABLE_HE, 'Credit purchases opening soon')}</button>}
             <Link href="/refund-policy" className="block text-center text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">{t('מדיניות החזרים ובקשת החזר', 'Refund policy and requests')}</Link>
           </>
         )}

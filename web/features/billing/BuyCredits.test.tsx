@@ -33,9 +33,17 @@ beforeEach(() => {
   jest.useRealTimers()
 })
 
-test('hidden entirely when Paddle is not configured', () => {
+test('no checkout configured: the trigger explains instead of being a dead button', () => {
   delete process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
-  const { container } = render(<BuyCredits onBalanceChanged={() => {}} />)
+  global.fetch = jest.fn() as never
+  render(<BuyCredits onBalanceChanged={() => {}} />)
+  const button = screen.getByRole('button', { name: 'רכישת קרדיטים תיפתח בקרוב' })
+  expect(button).toBeDisabled()
+  fireEvent.click(button)
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(global.fetch).not.toHaveBeenCalled()
+  // The dialog host (trigger={false}) still renders nothing on its own.
+  const { container } = render(<BuyCredits onBalanceChanged={() => {}} trigger={false} />)
   expect(container).toBeEmptyDOMElement()
 })
 
