@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { AuthProvider } from './AuthProvider'
 import AccountButton from './AccountButton'
+import { OPEN_ACCOUNT_EVENT } from '../billing/ai_access'
 import { reconcileProfile, type Profile } from './profile-repository'
 import { CURRENT_DEGREE_YEAR_KEY, useCurrentDegreeYear } from '../planner/hooks/use-current-degree-year'
 import { LAST_PROGRAM_KEY } from '../shell/last-program'
@@ -96,6 +97,20 @@ describe('signed out', () => {
     fireEvent.click(screen.getByText('year-4'))
     expect(localStorage.getItem(CURRENT_DEGREE_YEAR_KEY)).toBe('4')
     expect(raw.from).not.toHaveBeenCalled()
+  })
+
+  test('programmatic open (AI sign-in prompt) measures the popover top so its dvh max-height fits', async () => {
+    const { client } = fakeSupabase()
+    renderApp(client)
+    const entry = await screen.findByRole('button', { name: 'התחברות' })
+    // A stale measured top from another header popover must not survive.
+    document.documentElement.style.setProperty('--header-popover-top', '999px')
+    entry.parentElement!.getBoundingClientRect = () => ({ top: 20, bottom: 52, left: 0, right: 80, width: 80, height: 32, x: 0, y: 20, toJSON: () => ({}) }) as DOMRect
+    act(() => { window.dispatchEvent(new CustomEvent(OPEN_ACCOUNT_EVENT)) })
+    const dialog = await screen.findByRole('dialog', { name: 'התחברות לחשבון' })
+    expect(document.documentElement.style.getPropertyValue('--header-popover-top')).toBe('60px')
+    expect(dialog.className).toContain('overflow-y-auto')
+    expect(screen.getByRole('button', { name: 'המשך עם Google' })).toBeInTheDocument()
   })
 
   test('sign-up that needs confirmation replaces the form with a clear "check your email" panel', async () => {

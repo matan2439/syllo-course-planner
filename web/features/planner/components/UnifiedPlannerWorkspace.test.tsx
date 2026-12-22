@@ -391,6 +391,49 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     expect(localStorage.getItem('syllo_years_view_mechanical_engineering_2027')).toBe('early')
   })
 
+  test('applying the Years 1–2 skeleton shows a visible confirmation that dismisses', () => {
+    jest.useFakeTimers()
+    try {
+      renderWorkspace()
+      fireEvent.click(screen.getByRole('button', { name: 'מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳' }))
+      const notice = screen.getByRole('status')
+      expect(notice).toHaveTextContent('מוצג שלד שנים א׳–ב׳')
+      // Auto-dismisses so it never becomes permanent clutter over the board.
+      act(() => { jest.advanceTimersByTime(8000) })
+      expect(screen.queryByText(/מוצג שלד שנים א׳–ב׳/)).toBeNull()
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  test('the skeleton confirmation can be closed by hand', () => {
+    renderWorkspace()
+    fireEvent.click(screen.getByRole('button', { name: 'מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳' }))
+    expect(screen.getByText(/מוצג שלד שנים א׳–ב׳/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'סגירת האישור' }))
+    expect(screen.queryByText(/מוצג שלד שנים א׳–ב׳/)).toBeNull()
+  })
+
+  test('profile panel opened while scrolled stays inside the viewport (dvh height, internal scroll)', () => {
+    // Header avatar above the viewport, as when the page is scrolled down and
+    // the panel opens from the setup card / assistant prompt.
+    const avatar = document.createElement('div')
+    avatar.dataset.tour = 'profile-button'
+    avatar.getBoundingClientRect = () => ({ top: -540, bottom: -500, left: 900, right: 940, width: 40, height: 40, x: 900, y: -540, toJSON: () => ({}) }) as DOMRect
+    document.body.appendChild(avatar)
+    try {
+      renderWorkspace()
+      fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים שהשלמתי' }))
+      const panel = screen.getByRole('dialog', { name: 'הפרופיל שלי' })
+      expect(panel).not.toHaveAttribute('hidden')
+      expect(panel.style.top).toBe('8px')
+      expect(panel.style.maxHeight).toContain('100dvh')
+      expect(panel.style.maxHeight).toContain('8px')
+    } finally {
+      avatar.remove()
+    }
+  })
+
   test('"סמנו קורסים שהשלמתי" opens the profile and "לא עכשיו" just dismisses', () => {
     const { unmount } = renderWorkspace()
     fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים שהשלמתי' }))

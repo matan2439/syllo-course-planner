@@ -114,3 +114,34 @@ test('the expanded panel closes on an outside tap and on Escape, so it cannot bl
   fireEvent.keyDown(document, { key: 'Escape' })
   expect(screen.queryByText('זורמים')).not.toBeInTheDocument()
 })
+
+test('Years 1–2 window (98/98, core min 0, שער רוח min 0) shows no misleading 0/0 counters', () => {
+  const early: RequirementsVM = {
+    valid: true, plannedHours: 98, totalRequiredHours: 98, remainingHours: 0,
+    core: { selected: 0, min: 0, satisfied: true },
+    categories: [
+      { id: 'shaar_ruach', title: 'קורסי שער רוח', minCourses: 0, selectedCount: 0, satisfied: true, missingCount: 0, selectedCourseIds: [] },
+    ],
+    warnings: [], explanation: null,
+  }
+  render(<ProgressBadge requirements={early} />)
+  expect(screen.getByText('98/98 ש״ש')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.queryByText(/ליבה/)).not.toBeInTheDocument()
+  expect(screen.queryByText('0/0')).not.toBeInTheDocument()
+  expect(screen.getByText('קורסי שער רוח')).toBeInTheDocument()
+  expect(screen.getByText('לא נדרש בשלב זה')).toBeInTheDocument()
+})
+
+test('a category with no minimum still shows a real chosen count', () => {
+  const vm: RequirementsVM = {
+    ...VM,
+    categories: [
+      { id: 'other_specialization', title: 'קורסי התמחות', minCourses: 0, selectedCount: 2, satisfied: true, missingCount: 0, selectedCourseIds: ['A', 'B'] },
+    ],
+  }
+  render(<ProgressBadge requirements={vm} />)
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.getByText('2')).toBeInTheDocument()
+  expect(screen.queryByText('לא נדרש בשלב זה')).not.toBeInTheDocument()
+})

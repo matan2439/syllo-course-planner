@@ -575,6 +575,15 @@ body {
 .planner-setup-secondary { border: 1px solid var(--border); background: var(--surface); }
 .planner-setup-dismiss { color: var(--text-muted); }
 .planner-setup-primary:focus-visible, .planner-setup-secondary:focus-visible, .planner-setup-dismiss:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+/* Confirmation banner after applying the Years 1–2 skeleton (auto-dismisses). */
+.planner-setup-notice {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;
+  margin-bottom: .75rem; padding: .7rem 1rem; font-size: .85rem;
+  border: 1px solid color-mix(in srgb, #10b981 45%, var(--border)); border-radius: 1rem;
+  background: color-mix(in srgb, #10b981 10%, var(--surface));
+}
+.planner-setup-notice button { flex-shrink: 0; padding: 0 .25rem; color: var(--text-muted); }
+.planner-setup-notice button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
 /* Semester board columns: 17rem each on wider screens. On phones one
    semester fills most of the viewport (82vw) with the next peeking in from

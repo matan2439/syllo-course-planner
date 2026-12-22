@@ -74,7 +74,12 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
             ) : (
               <span className="font-semibold">{t(`נותרו ${remaining} ש״ש`, `${remaining} weekly hours remaining`)}</span>
             )}
-            <span className="text-[var(--text-muted)]">{t('ליבה', 'Core')} {coreSelected}/{requirements.core.min}</span>
+            {/* A window with no core requirement yet (Years 1–2: min 0) shows no
+                core counter at all — "ליבה 0/0" next to a full hours total reads
+                as a contradiction, not as "not required at this stage". */}
+            {requirements.core.min > 0 && (
+              <span className="text-[var(--text-muted)]">{t('ליבה', 'Core')} {coreSelected}/{requirements.core.min}</span>
+            )}
           </div>
           {quotaOverflow ? (
             <QuotaOverflowExplanation overflow={quotaOverflow} />
@@ -93,7 +98,10 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
                   {progress && <span className="shrink-0 tabular-nums text-[var(--text-muted)]">{progress.hours} {t('ש״ש', 'weekly hours')}</span>}
                   <span className={`shrink-0 tabular-nums font-medium ${done ? 'text-emerald-500' : c.minCourses > 0 ? 'text-amber-500' : 'text-[var(--text-muted)]'}`}>
                     {done && <span className="sr-only">{t('הושלם ', 'Completed ')}</span>}
-                    {c.minCourses > 0 ? `${count}/${c.minCourses}` : count}
+                    {/* No minimum in this window and nothing chosen yet (e.g. שער רוח
+                        in Years 1–2): say so instead of a bare, alarming "0". A real
+                        count still shows even without a minimum. */}
+                    {c.minCourses > 0 ? `${count}/${c.minCourses}` : count > 0 ? count : t('לא נדרש בשלב זה', 'Not required yet')}
                   </span>
                 </li>
               )
