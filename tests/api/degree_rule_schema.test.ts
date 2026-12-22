@@ -1,0 +1,156 @@
+import { evaluateDegreeRules, type DegreeRule } from '../../shared/planner/degree-rules';
+import {
+  DEGREE_RULE_KINDS,
+  EARLY_WINDOW_DEGREE_RULE_KINDS,
+  EVALUATED_DEGREE_RULE_KINDS,
+  classifyDegreeRule,
+  isDegreeRuleKind,
+  summarizeDegreeRules,
+  validateDegreeRule,
+} from '../../shared/planner/degree-rule-schema';
+import eeSpec from '../../data/degrees/tau/electrical_engineering/2027/spec.json';
+import meSpec from '../../data/degrees/tau/mechanical_engineering/2027/spec.json';
+import eeMainBoard from '../../data/boards/electrical_engineering_2027.json';
+import eeEarlyBoard from '../../data/boards/electrical_engineering_years_1_2_2027.json';
+import meMainBoard from '../../data/boards/mechanical_engineering_2027.json';
+
+const eeRules = eeSpec.course_rules as unknown as DegreeRule[];
+const meRules = meSpec.course_rules as unknown as DegreeRule[];
+const byClassification = (rules: DegreeRule[], classification: string) =>
+  rules.filter(r => classifyDegreeRule(r) === classification).map(r => r.rule_id);
+
+describe('degree rule schema', () => {
+  test('kind registry mirrors the spec schema and nests evaluated/early kinds', () => {
+    expect(DEGREE_RULE_KINDS).toHaveLength(13);
+    expect(new Set(DEGREE_RULE_KINDS).size).toBe(13);
+    for (const kind of EVALUATED_DEGREE_RULE_KINDS) expect(isDegreeRuleKind(kind)).toBe(true);
+    for (const kind of EARLY_WINDOW_DEGREE_RULE_KINDS) {
+      expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
+    }
+    // Degree-wide minima never ride an early window board.
+    expect(EARLY_WINDOW_DEGREE_RULE_KINDS).not.toContain('distinct_categories');
+    expect(isDegreeRuleKind('future_rule')).toBe(false);
+  });
+
+  test('every real EE and ME rule is a known kind with a sound recorded shape', () => {
+    for (const rule of [...eeRules, ...meRules]) {
+      expect(isDegreeRuleKind(rule.kind)).toBe(true);
+      const validation = validateDegreeRule(rule);
+      // Malformed here means "recorded but not interpretable" (the 4506
+      // self-reference, the global year-progression), never a broken record:
+      // those two are the only rules allowed to carry issues.
+      if (!['excl-0512-4506-as-printed', 'year-progression'].includes(rule.rule_id)) {
+        expect(validation.issues).toEqual([]);
+        expect(validation.valid).toBe(true);
+      }
+    }
+  });
+
+  test('EE classification is pinned: 7 evaluated, 2 compound, 1 unresolved, 2 malformed, 9 unsupported', () => {
+    expect(summarizeDegreeRules(eeRules)).toEqual({
+      evaluated: 7,
+      evaluated_with_unmodeled_params: 2,
+      unresolved_alternative: 1,
+      malformed: 2,
+      unsupported_kind: 9,
+    });
+    expect(byClassification(eeRules, 'evaluated')).toEqual([
+      'excl-0512-4264-0368-3235',
+      'excl-0512-1820-0368-2161',
+      'excl-0512-4400-0512-4495',
+      'excl-0512-4402-0368-2162',
+      'excl-0512-4861-0512-4860',
+      'year-0512-3000',
+      'window-0512-4013',
+    ]);
+    expect(byClassification(eeRules, 'evaluated_with_unmodeled_params')).toEqual([
+      'core-four-distinct-tracks',
+      'year-0509-4010',
+    ]);
+    expect(byClassification(eeRules, 'unresolved_alternative')).toEqual(['labs-two-distinct-tracks']);
+    expect(byClassification(eeRules, 'malformed')).toEqual([
+      'excl-0512-4506-as-printed',
+      'year-progression',
+    ]);
+  });
+
+  test('ME classification is pinned: 2 evaluated, 1 malformed, 11 unsupported', () => {
+    expect(summarizeDegreeRules(meRules)).toEqual({
+      evaluated: 2,
+      evaluated_with_unmodeled_params: 0,
+      unresolved_alternative: 0,
+      malformed: 1,
+      unsupported_kind: 11,
+    });
+    expect(byClassification(meRules, 'evaluated')).toEqual(['window-0542-2500', 'year-0509-4010']);
+  });
+
+  test('classification agrees with the evaluator on every real rule', () => {
+    for (const rule of [...eeRules, ...meRules]) {
+      const classification = classifyDegreeRule(rule);
+      const contexts = [
+        {},
+        { completedCourseIds: rule.course_ids },
+        { placements: rule.course_ids.map(courseId => ({ courseId, semesterId: 7 })) },
+      ];
+      const statuses = contexts.map(c => evaluateDegreeRules([rule], c)[0].status);
+      if (classification === 'unsupported_kind' || classification === 'malformed' ||
+          classification === 'unresolved_alternative') {
+        expect(statuses).toEqual(['needs_review', 'needs_review', 'needs_review']);
+      } else if (classification === 'evaluated_with_unmodeled_params') {
+        expect(statuses).not.toContain('pass');
+      } else {
+        // Evaluated exclusion/timing rules do not require taking a course.
+        expect(statuses[0]).toBe('pass');
+      }
+    }
+  });
+
+  test('unmodeled params are named, so a compound rule shows what blocks pass', () => {
+    const core = eeRules.find(r => r.rule_id === 'core-four-distinct-tracks')!;
+    expect([...validateDegreeRule(core).unmodeledParams].sort()).toEqual([
+      'labs_excluded_from_track_count',
+      'within_track_courses_min',
+    ]);
+    const year = eeRules.find(r => r.rule_id === 'year-0509-4010')!;
+    expect([...validateDegreeRule(year).unmodeledParams].sort()).toEqual([
+      'admission_interview',
+      'min_average',
+    ]);
+  });
+
+  test('synthetic malformed and unknown rules classify like the evaluator treats them', () => {
+    const rule = (kind: string, course_ids: string[], params: Record<string, unknown> = {}): DegreeRule =>
+      ({ rule_id: 'test-rule', kind, course_ids, params });
+    expect(classifyDegreeRule(rule('mutually_exclusive', ['a']))).toBe('malformed');
+    expect(classifyDegreeRule(rule('mutually_exclusive', ['a', 'a']))).toBe('malformed');
+    expect(classifyDegreeRule(rule('mutually_exclusive', ['a', 'b']))).toBe('evaluated');
+    expect(classifyDegreeRule(rule('year_restriction', ['a'], { rule: 'progression' }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('offering_window', ['a'], {}))).toBe('malformed');
+    expect(classifyDegreeRule(rule('distinct_categories', ['a'], {
+      min_courses: 1, min_distinct_categories: 1, category_members: { x: ['b'] },
+    }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('language_requirement', [], { min_courses: 2 })))
+      .toBe('unsupported_kind');
+    expect(validateDegreeRule(rule('future_rule', [])).valid).toBe(false);
+    expect(validateDegreeRule(null).classification).toBe('malformed');
+    expect(validateDegreeRule({ rule_id: '', kind: 'mutually_exclusive', course_ids: ['a', 'b'] }).valid)
+      .toBe(false);
+  });
+
+  test('board carriage today: EE spec rules ride both boards, ME rules ride none', () => {
+    // EE opted in via ui.validate_course_rules; its main board carries every
+    // spec rule verbatim and the early board only early-window kinds.
+    expect(eeSpec.ui.validate_course_rules).toBe(true);
+    expect(eeMainBoard.metadata.degree_rules).toEqual(eeSpec.course_rules);
+    expect(eeEarlyBoard.metadata.degree_rules).toHaveLength(10);
+    for (const rule of eeEarlyBoard.metadata.degree_rules) {
+      expect(EARLY_WINDOW_DEGREE_RULE_KINDS as readonly string[]).toContain(rule.kind);
+    }
+    // ME has not opted in, so its two evaluated rules never reach the
+    // planner. Flipping this is a behavior change and a product decision,
+    // pinned here so it cannot happen by accident.
+    expect((meSpec.ui as Record<string, unknown>).validate_course_rules).toBeUndefined();
+    expect((meMainBoard.metadata as Record<string, unknown>).degree_rules).toBeUndefined();
+  });
+});
