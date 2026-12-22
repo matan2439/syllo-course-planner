@@ -355,8 +355,8 @@ export default function AcademicAgentConversation({
 
   return (
     <AiPaywall access={aiAccess}>
-    <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full flex-col">
-      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0 lg:min-h-[32rem]">
+    <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full min-h-0 flex-col">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-[var(--purple-strong)] text-sm text-white">✦</span>
