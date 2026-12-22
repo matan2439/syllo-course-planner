@@ -4,7 +4,7 @@ import { HIGHLIGHT_EVENT } from '../../shared/planner/ui-highlight'
  * Point at an element anywhere on the site: scroll it into view and make it glow for a moment.
  *
  * Any element opts in with `data-highlight-id="<target>"` (e.g. `course:0509-1234`, `filter:grade`,
- * `button:planning-tools`). Nothing is wired per screen: before looking for the element, a cancelable
+ * `button:course-catalog`). Nothing is wired per screen: before looking for the element, a cancelable
  * `syllo:highlight` event is fired on `window` with `{ target }`, so whoever owns a hidden element
  * (a closed panel, another tab) can bring it on screen first.
  *

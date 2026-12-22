@@ -4,7 +4,7 @@
  * `catalog-course:<id>` (catalog row); the rest are the named targets below.
  */
 export const UI_HIGHLIGHT_TARGETS = [
-  'button:planning-tools',
+  'button:course-catalog',
   'view:schedule', 'view:bidding',
   'panel:courses', 'panel:assistant',
   'saved-plans', 'years-view', 'progress', 'proposal',

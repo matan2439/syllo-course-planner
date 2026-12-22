@@ -447,7 +447,7 @@ export default function UnifiedPlannerWorkspace({
             aria-label={railTab === 'courses' ? t('סגור מאגר הקורסים', 'Close course catalog') : t('פתח מאגר הקורסים', 'Open course catalog')}
             onClick={() => (railTab === 'courses' ? closeRail() : setRailTab('courses'))}
             onPointerEnter={prefetchRepo} onFocus={prefetchRepo}
-            className="planner-drawer-toggle" data-tour="tools-toggle" data-rail-button="courses" data-highlight-id="panel:courses"
+            className="planner-drawer-toggle" data-tour="tools-toggle" data-rail-button="courses" data-highlight-id="button:course-catalog"
           >
             <span aria-hidden="true">▦</span>
             <span>{t('מאגר הקורסים', 'Course catalog')}</span>
