@@ -186,3 +186,27 @@ test('carries credits and verified prerequisites (with OR label) into the reposi
   // none_listed is NOT verified-none: the UI must not claim "אין דרישות קדם".
   expect(byId['0542-4460']).toMatchObject({ credits: null, prerequisiteStatus: 'unknown', prerequisites: [] })
 })
+
+test('a course in several EE tracks is listed under each track, not only its primary category', () => {
+  // Real EE board: declared track membership (program_requirements_categories)
+  // is multi-track, while each repository row carries one primary category_id.
+  // Grouping by the primary alone showed ml_ai 4/10 and vlsi 3/7.
+  const eeBoard = require('../../data/boards/electrical_engineering_2027.json');
+  const repo = adaptRepository(eeBoard);
+  const counts = Object.fromEntries(repo.categories.map((c) => [c.id, c.courses.length]));
+  expect(counts).toMatchObject({
+    communications: 12, signal_processing: 11, computer_systems: 12,
+    control_autonomous: 6, energy_renewables: 9, optics_photonics: 9,
+    devices_nanoelectronics: 8, electromagnetics_radiation: 5,
+    bioelectronics: 7, electronic_materials: 6, quantum: 5,
+    multidisciplinary: 5, vlsi: 7, ml_ai: 10,
+    advanced_labs: 15, hardware_exposure_elective: 1, shaar_ruach: 88,
+  });
+  // Every declared member is present, and totalCourses stays the unique count.
+  const declared = eeBoard.metadata.program_requirements_categories.categories;
+  for (const category of declared) {
+    const shown = repo.categories.find((c) => c.id === category.category_id);
+    expect(shown?.courses.map((c) => c.id).sort()).toEqual([...category.course_ids].sort());
+  }
+  expect(repo.totalCourses).toBe(eeBoard.metadata.program_repository_courses.length);
+});

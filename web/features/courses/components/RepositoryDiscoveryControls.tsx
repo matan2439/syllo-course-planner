@@ -88,7 +88,8 @@ export default function RepositoryDiscoveryControls({ repo, filters, onChange, q
   const gradeActive = filters.minGrade != null || filters.maxGrade != null
   const activeCount = (filters.categoryIds?.length ?? 0) + (filters.semesters?.length ?? 0) + (filters.assessments?.length ?? 0) + Number(gradeActive) + Number(!!filters.favoritesOnly)
   // Counts respect the search and other facets; each facet keeps its own alternatives available.
-  const count = (patch: Partial<RepositoryFilters>) => filterRepository(repo, query, { ...filters, favoriteIds, ...patch }).reduce((sum, category) => sum + category.courses.length, 0)
+  // Unique courses: a multi-track course appears under each of its tracks.
+  const count = (patch: Partial<RepositoryFilters>) => new Set(filterRepository(repo, query, { ...filters, favoriteIds, ...patch }).flatMap((category) => category.courses.map((course) => course.id))).size
   const categoryCounts = new Map(filterRepository(repo, query, { ...filters, favoriteIds, categoryIds: undefined }).map((category) => [category.id, category.courses.length]))
   const setGrade = (bound: 'minGrade' | 'maxGrade', raw: string) => {
     if (raw === '') { update({ [bound]: undefined }); return }
