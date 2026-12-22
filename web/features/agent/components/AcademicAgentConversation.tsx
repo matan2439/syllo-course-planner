@@ -355,7 +355,10 @@ export default function AcademicAgentConversation({
 
   return (
     <AiPaywall access={aiAccess}>
-    <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full min-h-0 flex-col">
+    {/* flex-1 + min-h-0 (not just h-full): the proposal panel is a flex sibling
+        below the chat, so the chat must share the bounded panel height with it
+        instead of demanding 100% and pushing the composer out of view. */}
+    <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full min-h-0 flex-1 flex-col">
       <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex items-center gap-2">
@@ -576,7 +579,7 @@ export default function AcademicAgentConversation({
         <div ref={logEndRef} />
       </div>
 
-      <form onSubmit={(event) => { event.preventDefault(); void submit(draft) }} className="space-y-2 border-t border-[var(--border)] p-3">
+      <form onSubmit={(event) => { event.preventDefault(); void submit(draft) }} className="shrink-0 space-y-2 border-t border-[var(--border)] p-3">
         <AiAccessNotice access={aiAccess} />
         <label htmlFor="academic-agent-message" className="sr-only">הודעה לעוזר האקדמי</label>
         <div className="flex items-end gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 focus-within:border-[var(--purple)]/60">

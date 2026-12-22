@@ -488,7 +488,7 @@ export default function NativePlannerJourney({
         aria-hidden={agentOpen === false}
         inert={agentOpen === false}
         data-open={agentOpen ?? true}
-        className="planner-agent-region order-1 flex min-h-0 flex-1 flex-col gap-4 lg:order-2"
+        className="planner-agent-region order-1 flex min-h-0 flex-1 flex-col gap-4 overflow-hidden lg:order-2"
       >
         {onCloseAgent && (
           <button
@@ -538,7 +538,9 @@ export default function NativePlannerJourney({
           onProposalReady={acceptConversationProposal}
           onShowProposal={() => {
             // The proposal sits right under the conversation, in this same panel.
-            document.getElementById('plan-proposal')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            // block:'nearest' — the proposal is already in this panel; scrolling
+            // overflow-hidden ancestors to 'start' shoved the chat/composer out of view.
+            document.getElementById('plan-proposal')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
           }}
           courseNameById={Object.fromEntries([
             ...earlyYearCoursesFor(programId).map((course) => [course.courseId, course.nameHe]),

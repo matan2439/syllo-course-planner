@@ -54,7 +54,11 @@ export default function ProposalView({
   const explanation = intentOutcome && (intentOutcome.honored.length + intentOutcome.partiallyHonored.length + intentOutcome.unmet.length + intentOutcome.notesHe.length) > 0
 
   return (
-    <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="flex scroll-mt-24 flex-col gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
+    {/* Bounded height + own scroll region: the proposal sits under the chat in a
+        height-bounded panel, so an unbounded proposal used to cover the chat and
+        its send button and leave the transcript unreachable. The chat (flex-1,
+        min-h-0) keeps the rest of the panel; this panel scrolls inside itself. */}
+    <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
       <header className="flex flex-col gap-1.5">
         <h2 className="text-sm font-bold tracking-tight">הצעת תוכנית</h2>
         <div aria-label="סיכום ההצעה" className="flex flex-wrap gap-1.5 text-xs">
@@ -179,7 +183,9 @@ export default function ProposalView({
           </div>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        // Sticky within the proposal's own scroll region: apply/reject stay reachable
+        // without scrolling the whole proposal first.
+        <div className="sticky bottom-0 flex flex-wrap gap-2 bg-[var(--surface-panel)] py-2">
           {/* The label stays STABLE while a request is in flight; `disabled` + `aria-busy` carry the state. */}
           <button type="button" onClick={() => (removed.length > 0 ? setConfirmingRemoval(true) : onApply())} disabled={!canApply} aria-busy={applying || undefined}
             title={canApply ? undefined : 'לא ניתן להחיל הצעה חסומה, שגויה או מיושנת'}
