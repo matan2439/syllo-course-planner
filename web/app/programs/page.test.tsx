@@ -12,12 +12,35 @@ describe('/programs', () => {
 
     const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(links).toEqual([
-      '/universities', // change university
+      // No "שינוי" university link while a single university is supported.
       '/planner', // mechanical 2027 (default program, no query)
       '/planner?program=electrical_engineering_2027',
     ])
     // No dead-end links to programs whose board does not ship.
     expect(links.some((href) => href?.includes('2025'))).toBe(false)
+  })
+
+  it('does not badge a "current program" for a visitor without one', async () => {
+    render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
+    expect(screen.queryByText('תוכנית נוכחית')).not.toBeInTheDocument()
+  })
+
+  it('badges the current program only when one is actually selected', async () => {
+    render(
+      await ProgramsPage({
+        searchParams: Promise.resolve({ program: 'electrical_engineering_2027' }),
+      }),
+    )
+    expect(screen.getAllByText('תוכנית נוכחית')).toHaveLength(1)
+  })
+
+  it('does not badge the default program for an unknown program id', async () => {
+    render(
+      await ProgramsPage({
+        searchParams: Promise.resolve({ program: 'no_such_program' }),
+      }),
+    )
+    expect(screen.queryByText('תוכנית נוכחית')).not.toBeInTheDocument()
   })
 
   it('shows live programs without data as unavailable instead of hiding them', async () => {

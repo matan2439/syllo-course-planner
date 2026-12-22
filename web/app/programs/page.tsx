@@ -1,13 +1,12 @@
 import Link from 'next/link'
 import {
-  getProgram,
   listProgramFamilies,
   programQuery,
   type ProgramFamilyVM,
 } from '../../lib/programs'
 import ProductShell from '../../features/shell/components/ProductShell'
 import { Badge, Card } from '../../components/ui'
-import { getUniversity } from '../../lib/universities'
+import { getUniversity, UNIVERSITIES } from '../../lib/universities'
 
 export const metadata = { title: 'בחירת תוכנית — Syllo' }
 
@@ -17,7 +16,7 @@ function ProgramFamilyCard({
   index,
 }: {
   family: ProgramFamilyVM
-  currentId: string
+  currentId: string | null
   index: number
 }) {
   const isCurrent =
@@ -125,8 +124,19 @@ export default async function ProgramsPage({
   const { program: programParam, university: universityParam } = await searchParams
   // ponytail: every program is TAU's today; filter families by university when a second one lands.
   const university = getUniversity(universityParam)
-  const currentId = getProgram(programParam).id
   const families = listProgramFamilies()
+  // "תוכנית נוכחית" only when the visitor actually arrived with a program;
+  // a fresh visitor has no current program, and an unknown id must not
+  // silently badge the default program.
+  const currentId =
+    programParam &&
+    families.some(
+      (f) =>
+        f.defaultProgram.id === programParam ||
+        f.archivePrograms.some((p) => p.id === programParam),
+    )
+      ? programParam
+      : null
 
   return (
     <ProductShell
@@ -138,7 +148,9 @@ export default async function ProgramsPage({
         {/* eslint-disable-next-line @next/next/no-img-element -- a static brand tile */}
         <img src={university.logo} alt="" width={28} height={28} className="h-7 w-7" />
         <span className="font-semibold">{university.nameHe}</span>
-        <Link href="/universities" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">שינוי</Link>
+        {UNIVERSITIES.length > 1 && (
+          <Link href="/universities" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">שינוי</Link>
+        )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {families.map((f, i) => (
