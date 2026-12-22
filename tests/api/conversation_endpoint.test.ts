@@ -538,6 +538,95 @@ test('each proposal alternative carries the degree requirements it would leave, 
   expect(withoutSnapshot.body.proposal.alternatives[0]).not.toHaveProperty('requirements_validation')
 })
 
+test('preview numbers use the engine basis: completed/unnamed credit is not double-counted', async () => {
+  // Regression (live check 22.12.2026): a plan the engine validated at the quota
+  // previewed 4 ש״ש over it, with a semester flagged over the hard cap. The wire
+  // semesters re-add unmanaged committed courses (completed DONE-1) for board
+  // preservation; loads and the degree total must still be computed plan-only,
+  // exactly as validate_plan does. Scenario: NEW-1 added, OLD-1 removed, annual
+  // ANN-1 in both semesters (degree hours once), DONE-1 completed on the board,
+  // 2 unnamed שער רוח courses whose 4 ש״ש already sit in the entered prior total.
+  const preferences = { max_weekly_hours: 22, disallowed_course_ids: [] }
+  const board = {
+    semesters: [
+      { semester_id: 'semester_a', courses: [] },
+      { semester_id: 'semester_b', courses: [] },
+    ],
+    metadata: {
+      completed_course_ids: [],
+      program_requirements_validation: { valid: false },
+      program_requirements_categories: {
+        total_required_hours: 15, core_courses_total_min: 1, mandatory_course_ids: [],
+        categories: [
+          { category_id: 'core_a', name_he: 'ליבה', min_courses: 1, needs_review: false, is_core: true, course_ids: ['NEW-1'] },
+          { category_id: 'gateway', name_he: 'שער רוח', min_courses: 2, needs_review: false, is_core: false, course_ids: ['GATE-1', 'GATE-2'] },
+        ],
+      },
+      program_repository_courses: [
+        { course_id: 'DONE-1', name_he: 'הושלם', weekly_hours: 4, is_mandatory: false },
+        { course_id: 'OLD-1', name_he: 'יוסר', weekly_hours: 5, is_mandatory: false },
+        { course_id: 'NEW-1', name_he: 'חדש', weekly_hours: 3, is_mandatory: false },
+        { course_id: 'ANN-1', name_he: 'שנתי', weekly_hours: 4, is_mandatory: false, is_annual: true, spans_semesters: ['semester_a', 'semester_b'] },
+        { course_id: 'GATE-1', name_he: 'שער 1', weekly_hours: 2, is_mandatory: false },
+        { course_id: 'GATE-2', name_he: 'שער 2', weekly_hours: 2, is_mandatory: false },
+      ],
+    },
+  }
+  const handler = createConversationHandler({
+    resolveModel: () => ({ model: {} as any, name: 'test-model' } as any),
+    loadBoard: async () => ({
+      ownerId: 'server-owner', programId: validBody.program_id, version: 'bv_1',
+      semesters: [
+        { semesterId: 'semester_a', courseIds: ['DONE-1', 'OLD-1'] },
+        { semesterId: 'semester_b', courseIds: [] },
+      ],
+      updatedAt: 1,
+    } as any),
+    loadAcademicContext: async () => ({
+      ownerId: 'server-owner', programId: validBody.program_id,
+      digest: validBody.academic_status_digest,
+      personalStatus: {
+        completed: [{ course_id: 'DONE-1' }],
+        completed_knowledge: { status: 'known', provenance: 'explicit_user' },
+      },
+      // Entered prior total 8 = DONE-1 (4) + 2 unnamed שער רוח (4).
+      planContext: {
+        total_hours_progress: { known_completed_hours: 8 },
+        completed_category_counts: { gateway: 2 },
+      },
+      preferences, updatedAt: 1,
+    }),
+    loadProgramBoard: () => board as any,
+    runAgent: async () => ({
+      outcome: 'proposal', messageHe: 'הכנתי חלופה.', summaryHe: '', tradeoffsHe: [],
+      events: [{ type: 'assistant_message', text_he: 'הכנתי חלופה.' }],
+      draftPlan: { semesters: { semester_a: ['NEW-1', 'ANN-1'], semester_b: ['ANN-1'] } },
+      validation: { valid: true },
+    } as any),
+    putProposal: jest.fn(async (record: any) => record),
+  })
+  const res = response()
+  await handler({
+    method: 'POST', headers: { cookie: `syllo_owner=${'x'.repeat(43)}` },
+    body: { ...validBody, preference_digest: preferenceDigest(preferences) },
+  } as any, res)
+
+  expect(res.statusCode).toBe(200)
+  const alternative = res.body.proposal.alternatives[0]
+  // Board preservation still holds: DONE-1 stays on the wire board, OLD-1 is removed.
+  expect(alternative.semesters[0].course_ids).toEqual(expect.arrayContaining(['NEW-1', 'ANN-1', 'DONE-1']))
+  expect(alternative.semesters[0].course_ids).not.toContain('OLD-1')
+  // Load is plan-only: 3+4 in semester_a (DONE-1's 4 do not inflate it), 4 in semester_b.
+  expect(alternative.semester_loads).toEqual([
+    { semester_id: 'semester_a', hours: 7, over_user_cap: false, over_hard_cap: false },
+    { semester_id: 'semester_b', hours: 4, over_user_cap: false, over_hard_cap: false },
+  ])
+  // Degree total as validated: prior 8 + placed NEW-1 3 + ANN-1 4 (once) = 15/15,
+  // not planned(augmented+unnamed) + prior again.
+  expect(alternative.degree_hours).toBe(15)
+  expect(conversationResponseSchema.safeParse(res.body).success).toBe(true)
+})
+
 test('with Accept: application/x-ndjson, tool events and reply text stream live before the result line', async () => {
   const preferences = { max_weekly_hours: 22 }
   const handler = createConversationHandler({

@@ -48,6 +48,7 @@ import type { AcademicContextRecord } from './academic_context_store';
 import type { AcademicContextStore } from './academic_context_store';
 import { loadLocalBoardJson } from './board_loader';
 import { completedCategoryCountsFromContext, identifiedCourseIdsFromContext, recomputeRequirements } from './requirements_recompute';
+import { degreeHours } from './planner_goals';
 import type { PreferenceProfile } from './preference_model';
 import { applyConversationClarificationAnswers, withCompletedCredit } from './conversation_clarification';
 import { DeterministicProposalExplanationCapability } from './proposal_explanation';
@@ -591,6 +592,14 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             .filter((id) => !inPlan.has(id) && isUnmanaged(id));
           return { semester_id, course_ids: unmanaged.length ? [...course_ids, ...unmanaged] : course_ids };
         });
+      // Plan-only semesters per candidate (before augmentSemesters re-adds unmanaged
+      // committed courses for board preservation). Preview numbers — semester loads
+      // and degree hours — are computed from these, on the same basis the planner
+      // engine validates (worker semesterLoads / degreeHours): a completed course
+      // re-added to the wire board must not inflate a future semester's load, and
+      // its hours already sit in priorHours, so counting it again in the preview
+      // total double-counts it against the degree quota.
+      const planOnlyByCandidate = new Map<string, Array<{ semester_id: string; course_ids: string[] }>>();
       const hoursFor = (courseId: string) => model.profiles.get(courseId)?.hours ?? 0;
       const workloadFor = (semesters: Array<{ semesterId: string; courseIds: string[] }>) => {
         const loads = semesters.map((semester) =>
@@ -621,6 +630,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         differences_he: [],
         workload: workloadFor(agentSemesters),
       };
+      planOnlyByCandidate.set(agentAlternative.candidate_id, agentSemesters.map((semester) => ({
+        semester_id: semester.semesterId, course_ids: [...semester.courseIds],
+      })));
       let wireAlternatives: ConversationProposal['alternatives'] = [agentAlternative];
       try {
         // Planner alternatives from the agent's last build_plan search, offered
@@ -642,6 +654,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
               const semesters = alternative.semesters.map((semester) => ({
                 semesterId: semester.semesterId, courseIds: [...semester.courseIds],
               }));
+              planOnlyByCandidate.set(alternative.candidateId, semesters.map((semester) => ({
+                semester_id: semester.semesterId, course_ids: [...semester.courseIds],
+              })));
               return {
                 candidate_id: alternative.candidateId,
                 normalized_identity: candidateIdentity(semesters),
@@ -687,15 +702,27 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         const requirements = recomputeRequirements(programBoard, alternative.semesters.map((semester) => ({
           semesterId: semester.semester_id, courseIds: semester.course_ids,
         })), completedCategoryCountsFromContext(context), identifiedCourseIdsFromContext(context));
-        // Per-semester load and the server's cap verdicts (the student's own cap and the hard cap).
-        const semesterLoads = alternative.semesters.map((semester) => {
+        // Per-semester load and the server's cap verdicts (the student's own cap and the hard
+        // cap), from the plan-only semesters — the same basis validate_plan reports. The
+        // augmented wire semesters also carry unmanaged committed courses (completed /
+        // unknown) that are not taken in that semester and must not inflate its load.
+        const planOnly = planOnlyByCandidate.get(alternative.candidate_id) ?? alternative.semesters;
+        const semesterLoads = planOnly.map((semester) => {
           const hours = [...new Set(semester.course_ids)].reduce((sum, courseId) => sum + hoursFor(courseId), 0);
           return {
             semester_id: semester.semester_id, hours,
             over_user_cap: hours > model.maxHoursPerSemester, over_hard_cap: hours > model.hardCap,
           };
         });
-        return { ...alternative, semester_loads: semesterLoads, ...(requirements ? { requirements_validation: requirements } : {}) };
+        // The degree total exactly as the engine validated it (prior + in-progress +
+        // placed, annual/count-once deduplicated). The preview badge shows THIS number
+        // instead of re-deriving a total from the augmented board plus entered prior
+        // hours, which double-counted completed/unnamed credit already inside prior.
+        const degree_hours = Math.round(degreeHours(
+          { semesters: Object.fromEntries(planOnly.map((semester) => [semester.semester_id, [...semester.course_ids]])) },
+          model,
+        ) * 10) / 10;
+        return { ...alternative, semester_loads: semesterLoads, degree_hours, ...(requirements ? { requirements_validation: requirements } : {}) };
       });
       const recommended = wireAlternatives.find((alternative) => alternative.recommended) ?? wireAlternatives[0];
       const decision = new DeterministicCandidateDecisionCapability().decide({

@@ -41,6 +41,7 @@ export function conversationProposalToModel(input: ConversationProposal): Genera
         semesterId: load.semester_id, hours: load.hours, overUserCap: load.over_user_cap, overHardCap: load.over_hard_cap,
       })),
     } : {}),
+    ...(typeof alternative.degree_hours === 'number' ? { degreeHours: alternative.degree_hours } : {}),
     ...(alternative.requirements_validation
       ? { requirementsValidation: requirementsToModel(alternative.requirements_validation) } : {}),
   }))

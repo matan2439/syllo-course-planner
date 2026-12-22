@@ -58,7 +58,12 @@ export default function ProposalCard({
           <p className="font-semibold text-amber-800 dark:text-amber-200">לא כובד במלואו:</p>
           <ul className="mt-1 flex flex-col gap-0.5 text-[var(--text-muted)]">
             {tradeoffs.map((line, i) => (
-              <li key={i}>• {line}</li>
+              // Tradeoffs are agent prose: render markdown links/bold like the chat
+              // does, never raw "[label](https://…)" text.
+              <li key={i} className="flex gap-1.5">
+                <span aria-hidden="true">•</span>
+                <ChatText text={line} className="min-w-0 flex-1 text-xs" />
+              </li>
             ))}
           </ul>
         </div>
