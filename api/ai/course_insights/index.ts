@@ -93,10 +93,13 @@ export function buildCourseSuggestions(
   } else {
     signals.add('no_grades');
   }
-  if (topics.length) { signals.add('syllabus_topic'); values.topic = topics[0]; }
-  if (live?.sections.length) { signals.add('syllabus_content'); values.year = live.academic_year; }
-  const assignment = live?.assignments_he[0] ?? syllabus?.board.assessment_he;
-  if (assignment) { signals.add('assignments'); values.assignment = assignment.length > 40 ? `${assignment.slice(0, 40)}…` : assignment; }
+  if (live?.sections.length) {
+    signals.add('syllabus_content');
+    values.year = live.academic_year;
+  } else if (hasSyllabus) {
+    signals.add('course_content');
+  }
+  if (live?.assignments_he.some(Boolean) || syllabus?.board.assessment_he) signals.add('assignments');
   if (input.hasPrerequisites) signals.add('prerequisites');
   if (!hasSyllabus) signals.add('no_syllabus');
 
