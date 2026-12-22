@@ -98,9 +98,10 @@ export default function UnifiedCourseRepository({
     window.addEventListener(HIGHLIGHT_EVENT, reveal)
     return () => window.removeEventListener(HIGHLIGHT_EVENT, reveal)
   })
-  const shown = filtered.reduce((sum, category) => sum + category.courses.length, 0)
+  // A course in several tracks appears under each; count it once here.
+  const shown = new Set(filtered.flatMap((category) => category.courses.map((course) => course.id))).size
   const status = t(`מוצגים ${shown} מתוך ${repo.totalCourses} קורסים`, `Showing ${shown} of ${repo.totalCourses} courses`)
-  const compared = repo.categories.flatMap((category) => category.courses.map((course) => ({ ...course, category: category.title }))).filter((course) => compareIds.includes(course.id))
+  const compared = [...new Map(repo.categories.flatMap((category) => category.courses.map((course) => ({ ...course, category: category.title }))).filter((course) => compareIds.includes(course.id)).map((course) => [course.id, course])).values()]
   const semesterLabel = (semester: string) => ({ a: t('סמסטר א׳', 'Semester A'), b: t('סמסטר ב׳', 'Semester B'), summer: t('קיץ', 'Summer') }[repositorySemester(semester)] ?? semester)
   const draggingCourse = draggingCourseId
     ? repo.categories.flatMap((category) => category.courses).find((course) => course.id === draggingCourseId)

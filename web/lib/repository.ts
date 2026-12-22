@@ -231,20 +231,33 @@ export function adaptRepository(
   const categories: RepoCategoryVM[] = []
   const byId = new Map<string, RepoCategoryVM>()
 
-  for (const c of courses) {
-    const catId = c.category_id ?? 'uncategorized'
-    let cat = byId.get(catId)
-    if (!cat) {
-      cat = {
-        id: catId,
-        title: c.program_category_name_he ?? 'קורסים נוספים',
-        courses: [],
+  // A course can belong to several categories/tracks (EE: 25 courses sit in
+  // more than one track). The board's declared membership
+  // (program_requirements_categories[].course_ids) is the source of truth;
+  // the per-course category_id is only its primary category, so grouping by
+  // it alone undercounts every non-primary track (ml_ai showed 4 of 10,
+  // vlsi 3 of 7). Courses in no declared category keep their primary one.
+  const declared = ((raw.metadata?.program_requirements_categories as
+    { categories?: Array<{ category_id?: string; name_he?: string; course_ids?: string[] }> } | undefined)
+    ?.categories ?? []).filter((c) => c?.category_id)
+  const memberships = new Map<string, Array<{ id: string; title: string }>>()
+  for (const category of declared) {
+    for (const courseId of category.course_ids ?? []) {
+      const list = memberships.get(courseId) ?? []
+      if (!list.some((entry) => entry.id === category.category_id)) {
+        list.push({ id: category.category_id as string, title: category.name_he ?? 'קורסים נוספים' })
       }
-      byId.set(catId, cat)
-      categories.push(cat) // first-appearance order, as shipped by the data
+      memberships.set(courseId, list)
     }
+  }
+
+  for (const c of courses) {
+    const targets = memberships.get(c.course_id) ?? [{
+      id: c.category_id ?? 'uncategorized',
+      title: c.program_category_name_he ?? 'קורסים נוספים',
+    }]
     const prereq = prerequisiteDetails[c.course_id] ?? rawPrerequisiteDetails(c)
-    cat.courses.push({
+    const course: RepoCourseVM = {
       id: c.course_id,
       // Real data has rows with name_he: null — never let null reach the UI
       name: c.name_he ?? `קורס ${c.course_id}`,
@@ -261,7 +274,16 @@ export function adaptRepository(
       ...(c.is_placeholder ? { isPlaceholder: true } : {}),
       assessment: assessmentOf(c),
       gradeSummary: gradeSummaries[c.course_id] ?? boardGradeOf(c),
-    })
+    }
+    for (const target of targets) {
+      let cat = byId.get(target.id)
+      if (!cat) {
+        cat = { id: target.id, title: target.title, courses: [] }
+        byId.set(target.id, cat)
+        categories.push(cat) // first-appearance order, as shipped by the data
+      }
+      cat.courses.push(course)
+    }
   }
 
   return { categories, totalCourses: courses.length }

@@ -14,7 +14,8 @@ export function repositoryStatus(
   filtered: readonly RepoCategoryVM[],
   rawQuery: string,
 ): string {
-  const shown = filtered.reduce((count, category) => count + category.courses.length, 0)
+  // A course in several tracks appears under each; count it once here.
+  const shown = new Set(filtered.flatMap((category) => category.courses.map((course) => course.id))).size
   return rawQuery.trim()
     ? `נמצאו ${shown} מתוך ${repo.totalCourses} קורסים`
     : `${repo.totalCourses} קורסים ב־${repo.categories.length} קטגוריות`
