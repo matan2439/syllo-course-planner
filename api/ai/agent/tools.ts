@@ -667,6 +667,7 @@ export function buildAgentTools() {
         session.candidateSet = set;
         session.worker = new PlannerWorker(session.model, cloneState(selected?.state ?? set.legacyState), { topN: 6, rolloutSteps: 80 });
         const outOfScope = session.outOfScopePlacements();
+        const outOfWindow = session.outOfWindowPlacements();
         const invalidLock = session.hasInvalidLockedPlacement();
         // Verified official prerequisites BLOCK: the search already avoids
         // creating a blocking violation, so anything classified blocking
@@ -703,6 +704,10 @@ export function buildAgentTools() {
               ? 'Only these degree years were planned; every course already placed in other years is unchanged.'
               : 'The degree requirements cannot all be met inside the requested years. Do NOT place courses in other years: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.',
             ...(outOfScope.length ? { out_of_scope_placements: outOfScope } : {}),
+          } : {}),
+          ...(outOfWindow.length ? {
+            out_of_window_placements: outOfWindow,
+            out_of_window_note: 'These NEW placements sit in the current/past semester or outside the requested years and will block submit_proposal. Move them to a future semester inside the requested years.',
           } : {}),
           ...(selected || invalidLock ? {} : { reason: 'The planner found no plan satisfying every rule and constraint; the draft below is its best attempt.' }),
           planner_rationale_he: selected?.rationaleHe ?? null,
@@ -999,6 +1004,14 @@ export function buildAgentTools() {
             out_of_scope_placements: outOfScope.map((item) => ({ ...item, name_he: nameOf(session, item.course_id) })) };
         }
         // …and nothing the student placed in the other years may be taken out, even when asked to remove.
+        // Nothing new lands in the current or a past semester either: that part
+        // of the board already happened. Checked on the final draft, like scope.
+        const outOfWindow = session.outOfWindowPlacements();
+        if (outOfWindow.length > 0) {
+          return { accepted: false,
+            reason: 'The draft places new courses in the current or a past semester. Move them to a future semester; courses the student already placed there stay exactly where they are. If a requirement cannot be met in future semesters, say so to the student instead of placing it in the past.',
+            out_of_window_placements: outOfWindow.map((item) => ({ ...item, name_he: nameOf(session, item.course_id) })) };
+        }
         const outOfScopeRemoved = session.outOfScopeRemovals();
         if (outOfScopeRemoved.length > 0) {
           return { accepted: false,

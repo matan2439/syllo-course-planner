@@ -9,6 +9,8 @@ import { placedCourseIds } from '../../api/ai/planner_types'
 import { streamCourseAdvisor } from '../../api/ai/agent/course_advisor'
 import { withCompletedCredit } from '../../api/ai/conversation_clarification'
 import { FailingAgentModel, FakeAgentModel, HangingAgentModel } from './helpers/fake_agent_model'
+import { alternativesInWindow } from '../../api/ai/plan_alternatives'
+import { currentSemesterId } from '../../shared/planner/schedule'
 
 // Fixture: mandatory MAND ("מבוא") + interchangeable core electives ALPHA ("אלפא") / BETA ("בטא");
 // 177 prior hours, so MAND + one elective closes the 185h degree.
@@ -23,7 +25,7 @@ const planContext = {
 }
 
 const KNOWN_COURSE_PREFERENCES = { disallowed_course_ids: [], __preferred_courses_answered: true, __intake_skip_requested: true }
-async function newSession(preferences: Record<string, unknown> = {}, context: Record<string, unknown> = planContext) {
+async function newSession(preferences: Record<string, unknown> = {}, context: Record<string, unknown> = planContext, currentDegreeYear?: number) {
   const clarification = await clarifyForAcademicDecision(extractClarificationContext(context, preferences, undefined))
   return new PlanningSession({
     programId: PROGRAM_ID,
@@ -32,6 +34,7 @@ async function newSession(preferences: Record<string, unknown> = {}, context: Re
     committedContext: context,
     preferences,
     clarification,
+    currentDegreeYear: currentDegreeYear ?? null,
   })
 }
 
@@ -632,6 +635,49 @@ describe('a partial request plans only the years the student asked for', () => {
   })
 })
 
+describe('no exposed alternative places a new course outside the allowed window', () => {
+  // Regression (benchmark gap #3): alternatives ב׳/ג׳ were shown with new courses
+  // in the current semester because only alternative א׳ was scope-checked.
+  const withYear3 = { ...planContext, semesters: [{ id: 'year_3_semester_a', courses: [{ course_id: 'MAND' }] }] }
+  const submit = { summary_he: 'תוכנית', tradeoffs_he: [], extra_hours_reason_he: null }
+
+  test('alternatives with a new course in the current/past semester are dropped; committed and future stay', async () => {
+    const session = await newSession(KNOWN_COURSE_PREFERENCES, withYear3, 3)
+    const current = currentSemesterId(3, new Date())!
+    const alternatives = [
+      // MAND is already committed in year_3_semester_a (current or past): exempt. ALPHA is future.
+      { candidateId: 'a', semesters: [
+        { semesterId: 'year_3_semester_a', courseIds: ['MAND'] },
+        { semesterId: 'year_4_semester_a', courseIds: ['ALPHA'] }] },
+      { candidateId: 'b', semesters: [{ semesterId: current, courseIds: ['BETA'] }] },
+      { candidateId: 'c', semesters: [{ semesterId: 'year_2_semester_b', courseIds: ['ALPHA'] }] },
+    ]
+    const exposed = alternativesInWindow(alternatives, session.alternativeWindow())
+    expect(exposed.map((alternative) => alternative.candidateId)).toEqual(['a'])
+    for (const alternative of exposed) {
+      expect(session.outOfWindowPlacements(alternative.semesters)).toEqual([])
+    }
+    // The requested-years window binds the same way.
+    session.scopeYears = [4]
+    expect(session.outOfWindowPlacements([
+      { semesterId: 'year_4_semester_b', courseIds: ['ALPHA'] },
+      { semesterId: 'year_3_semester_b', courseIds: ['BETA'] },
+    ])).toEqual([{ course_id: 'BETA', semester_id: 'year_3_semester_b' }])
+  })
+
+  test('submit_proposal refuses a draft whose new courses sit in a past semester', async () => {
+    const session = await newSession(KNOWN_COURSE_PREFERENCES, withYear3, 3)
+    await callTool(session, 'build_plan', { only_years: [4], start_over: null })
+    // The final draft is checked whatever built it: against a year-5 "now",
+    // every year-4 addition is in the past and must not reach the student.
+    ;(session.input as { currentDegreeYear?: number | null }).currentDegreeYear = 5
+    expect(session.outOfWindowPlacements().length).toBeGreaterThan(0)
+    const refused = await callTool(session, 'submit_proposal', submit)
+    expect(refused).toMatchObject({ accepted: false, out_of_window_placements: expect.any(Array) })
+    expect(refused.out_of_window_placements.length).toBeGreaterThan(0)
+  })
+})
+
 test('highlight_element points at known elements only and reaches the client as an event', async () => {
   const placed = { ...planContext, semesters: [{ id: 'year_3_semester_a', courses: [{ course_id: 'MAND' }] }] }
   const session = await newSession({}, placed)
@@ -656,7 +702,11 @@ describe('future years are projected, never confirmed', () => {
     try { return await run() } finally { jest.useRealTimers() }
   }
   const thirdYear = async (preferences: Record<string, unknown> = KNOWN_COURSE_PREFERENCES) => {
-    const session = await newSession(preferences)
+    // MAND is already placed in the current semester (year_3_semester_a in
+    // November): a NEW course there would now block submit_proposal, and this
+    // describe is about projection labelling, not the window rule.
+    const placed = { ...planContext, semesters: [{ id: 'year_3_semester_a', courses: [{ course_id: 'MAND' }] }] }
+    const session = await newSession(preferences, placed)
     ;(session.input as { currentDegreeYear?: number }).currentDegreeYear = 3
     return session
   }

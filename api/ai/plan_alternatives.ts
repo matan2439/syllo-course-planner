@@ -42,6 +42,54 @@ export interface PlanDifference {
   courseIds?: string[];
 }
 
+/**
+ * The window new courses may land in: the degree years the student asked to
+ * plan (when scoped) and strictly AFTER the current semester. A course the
+ * student already placed in a semester is never "new" there, so committed
+ * placements in the current/past semesters stay untouched.
+ */
+export interface AlternativeWindow {
+  committedPlacements: ReadonlyMap<string, readonly string[]>;
+  scopeYears?: readonly number[];
+  currentSemesterId?: string | null;
+}
+
+const semesterOrdinal = (semesterId: string): number | null => {
+  const slot = /^year_(\d+)_semester_([ab])$/.exec(semesterId);
+  return slot ? Number(slot[1]) * 2 + (slot[2] === 'b' ? 1 : 0) : null;
+};
+
+/** New placements of one plan that fall outside the allowed window. */
+export function placementsOutsideWindow(
+  semesters: readonly AlternativeSemester[],
+  window: AlternativeWindow,
+): Array<{ course_id: string; semester_id: string }> {
+  const currentOrdinal = window.currentSemesterId ? semesterOrdinal(window.currentSemesterId) : null;
+  return semesters.flatMap(({ semesterId, courseIds }) => {
+    const ordinal = semesterOrdinal(semesterId);
+    const outsideScope = Boolean(window.scopeYears?.length)
+      && !window.scopeYears!.includes(Number(/^year_(\d+)_/.exec(semesterId)?.[1] ?? 0));
+    const currentOrPast = currentOrdinal !== null && ordinal !== null && ordinal <= currentOrdinal;
+    if (!outsideScope && !currentOrPast) return [];
+    return [...new Set(courseIds)]
+      .filter((courseId) => !window.committedPlacements.get(courseId)?.includes(semesterId))
+      .map((course_id) => ({ course_id, semester_id: semesterId }));
+  });
+}
+
+/**
+ * Hard filter before exposure: an alternative that places a new course in the
+ * current/past semester or outside the requested years is dropped, never
+ * shown as-is. The recommended alternative is filtered too — the caller
+ * keeps its own validated draft, so dropping extras never empties the set.
+ */
+export function alternativesInWindow<T extends { semesters: AlternativeSemester[] }>(
+  alternatives: readonly T[],
+  window: AlternativeWindow,
+): T[] {
+  return alternatives.filter((alternative) => placementsOutsideWindow(alternative.semesters, window).length === 0);
+}
+
 export interface PlanAlternative {
   /** Stable candidate id — the Apply target, never an array position. */
   candidateId: string;

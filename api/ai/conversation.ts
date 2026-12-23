@@ -19,7 +19,7 @@ import {
 import { candidateIdentity } from './postgres/postgres_authoritative_apply_store';
 import { storedDistributionPolicy } from './planner_policy_context';
 import { selectCandidate } from './candidate_set';
-import { buildPlanAlternatives, constraintFingerprint as planConstraintFingerprint, type PlanAlternative } from './plan_alternatives';
+import { alternativesInWindow, buildPlanAlternatives, constraintFingerprint as planConstraintFingerprint, type PlanAlternative } from './plan_alternatives';
 import {
   clarifyForAcademicDecision,
   extractClarificationContext,
@@ -640,7 +640,10 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         const candidateSet = session.candidateSet;
         const selected = candidateSet && selectCandidate(candidateSet);
         if (candidateSet && selected) {
-          const exposed = buildPlanAlternatives({
+          // Hard window filter on EVERY alternative before exposure: one that
+          // places a new course in the current/past semester or outside the
+          // requested years is dropped, never shown as-is (ב׳/ג׳ included).
+          const exposed = alternativesInWindow(buildPlanAlternatives({
             candidates: candidateSet.candidates,
             selectedId: selected.id,
             model,
@@ -648,7 +651,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             snapshotId,
             profileVersion,
             objectiveIds: [],
-          });
+          }), session.alternativeWindow());
           const extras = exposed
             .map((alternative: PlanAlternative) => {
               const semesters = alternative.semesters.map((semester) => ({
