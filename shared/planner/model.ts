@@ -246,6 +246,11 @@ export interface GeneratedPlanModel {
       partial?: boolean
       unknownCourseIds?: string[]
     }
+    /** Numeric per-axis scores: grade average + coverage; market explicit no_data. */
+    axisScores?: {
+      grade: { value: number | null; gradedHours: number; totalHours: number; coursesWithData: number; coursesTotal: number }
+      market: { status: 'no_data' }
+    }
     /** Degree requirements recomputed by the server for this alternative's plan. */
     requirementsValidation?: BoardRequirementsModel
     /** Weekly hours per semester with the server's cap verdicts. */

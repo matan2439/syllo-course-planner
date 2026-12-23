@@ -24,6 +24,7 @@ import type { ConstraintModel } from './planner_types';
 import { placedCourseIds } from './planner_types';
 import { TOPIC_INTEREST_LABELS_HE } from './preference_elicitation';
 import { workloadOf as augmentedWorkloadOf } from './workload';
+import { planAxisScores, type PlanAxisScores } from './plan_axis_scores';
 import type { TopicId } from './course_topics';
 
 /** Repository-established bound: `DEFAULT_MAX_CANDIDATES`. */
@@ -113,6 +114,8 @@ export interface PlanAlternative {
   differencesHe: string[];
   /** Structured version of the same differences, for richer UI rendering. */
   differences: PlanDifference[];
+  /** Numeric per-axis comparison (grade average + coverage; market explicit no_data). */
+  axisScores: PlanAxisScores;
   workload: {
     peakHours: number; totalHours: number; activePeriods: number;
     /** True when a counted course has no known hours — the numbers are a floor, not exact. */
@@ -375,6 +378,7 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       const diffs = computeDifferences(c, recommended, input.model, input.existingBySemester);
       return { differences: diffs, differencesHe: diffs.map((d) => d.textHe) };
     })(),
+    axisScores: planAxisScores(semestersOf(c), (id) => input.model.profiles.get(id)),
     workload: workloadOf(c, input.model, input.existingBySemester),
   }));
 }

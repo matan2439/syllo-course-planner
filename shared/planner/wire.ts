@@ -207,6 +207,13 @@ export const generatePlanResponseSchema = z
                   peakHours: z.number(), totalHours: z.number(), activePeriods: z.number(),
                   partial: z.boolean().optional(), unknownCourseIds: z.array(z.string()).optional(),
                 }),
+                axisScores: z.object({
+                  grade: z.object({
+                    value: z.number().nullable(), gradedHours: z.number(), totalHours: z.number(),
+                    coursesWithData: z.number(), coursesTotal: z.number(),
+                  }),
+                  market: z.object({ status: z.literal('no_data') }),
+                }).optional(),
               }))
               .optional(),
             // M7 — composition metadata. Declared explicitly so a malformed

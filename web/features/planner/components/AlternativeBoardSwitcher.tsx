@@ -141,6 +141,14 @@ export default function AlternativeBoardSwitcher({
                   {alt.workload.peakHours} ש״ש שיא{alt.workload.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''} · {alt.workload.activePeriods} סמסטרים פעילים
                 </span>
                 <WorkloadBar value={alt.workload.peakHours} max={maxPeak} />
+                {alt.axisScores && (
+                  <span className="block text-[.7rem] text-[var(--text-muted)]">
+                    {alt.axisScores.grade.value !== null
+                      ? `ממוצע ציונים היסטורי משוקלל: ${alt.axisScores.grade.value.toFixed(1)} (על ${alt.axisScores.grade.gradedHours} מתוך ${alt.axisScores.grade.totalHours} ש״ש עם נתון)`
+                      : 'ממוצע ציונים: אין נתון לקורסים בתוכנית'}
+                    {' · שוק עבודה: אין נתון מדויק עדיין'}
+                  </span>
+                )}
               </div>
 
               {/* Quick difference preview — up to 2 lines with icons */}

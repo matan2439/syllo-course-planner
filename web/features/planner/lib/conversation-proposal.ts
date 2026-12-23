@@ -39,6 +39,18 @@ export function conversationProposalToModel(input: ConversationProposal): Genera
         ? { partial: true, unknownCourseIds: [...(alternative.workload.unknown_course_ids ?? [])] }
         : {}),
     },
+    ...(alternative.axis_scores ? {
+      axisScores: {
+        grade: {
+          value: alternative.axis_scores.grade.value,
+          gradedHours: alternative.axis_scores.grade.graded_hours,
+          totalHours: alternative.axis_scores.grade.total_hours,
+          coursesWithData: alternative.axis_scores.grade.courses_with_data,
+          coursesTotal: alternative.axis_scores.grade.courses_total,
+        },
+        market: alternative.axis_scores.market,
+      },
+    } : {}),
     ...(alternative.semester_loads ? {
       semesterLoads: alternative.semester_loads.map((load) => ({
         semesterId: load.semester_id, hours: load.hours, overUserCap: load.over_user_cap, overHardCap: load.over_hard_cap,

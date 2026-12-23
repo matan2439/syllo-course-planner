@@ -20,6 +20,8 @@ import { candidateIdentity } from './postgres/postgres_authoritative_apply_store
 import { storedDistributionPolicy } from './planner_policy_context';
 import { selectCandidate } from './candidate_set';
 import { alternativesInWindow, buildPlanAlternatives, constraintFingerprint as planConstraintFingerprint, type PlanAlternative } from './plan_alternatives';
+import { existingLoadBasis, workloadOf as augmentedWorkloadOf } from './workload';
+import { planAxisScores, type PlanAxisScores } from './plan_axis_scores';
 import {
   clarifyForAcademicDecision,
   extractClarificationContext,
@@ -601,15 +603,33 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       // total double-counts it against the degree quota.
       const planOnlyByCandidate = new Map<string, Array<{ semester_id: string; course_ids: string[] }>>();
       const hoursFor = (courseId: string) => model.profiles.get(courseId)?.hours ?? 0;
-      const workloadFor = (semesters: Array<{ semesterId: string; courseIds: string[] }>) => {
-        const loads = semesters.map((semester) =>
-          [...new Set(semester.courseIds)].reduce((sum, courseId) => sum + hoursFor(courseId), 0));
+      // One augmented-board basis for every displayed load (workload.ts): existing
+      // placements that survive the proposal still load their semester, and a
+      // course without known hours marks the load partial instead of counting 0.
+      const existingBasisFor = (semesters: Array<{ semesterId: string; courseIds: string[] }>) =>
+        existingLoadBasis(committedBySemester, new Set(semesters.map((semester) => semester.semesterId)), {
+          isCompleted: (courseId) => model.completedCourseIds.has(courseId),
+          isManaged: (courseId) => model.profiles.has(courseId),
+        });
+      const workloadWire = (semesters: Array<{ semesterId: string; courseIds: string[] }>) => {
+        const workload = augmentedWorkloadOf(semesters, (id) => model.profiles.get(id)?.hours ?? null, existingBasisFor(semesters));
         return {
-          peak_hours: loads.length ? Math.max(...loads) : 0,
-          total_hours: loads.reduce((sum, value) => sum + value, 0),
-          active_periods: loads.filter((value) => value > 0).length,
+          peak_hours: workload.peakHours,
+          total_hours: workload.totalHours,
+          active_periods: workload.activePeriods,
+          ...(workload.partial ? { partial: true, unknown_course_ids: workload.unknownCourseIds } : {}),
         };
       };
+      const axisWire = (axis: PlanAxisScores) => ({
+        grade: {
+          value: axis.grade.value,
+          graded_hours: axis.grade.gradedHours,
+          total_hours: axis.grade.totalHours,
+          courses_with_data: axis.grade.coursesWithData,
+          courses_total: axis.grade.coursesTotal,
+        },
+        market: axis.market,
+      });
       // The plan the student discussed with the agent is the recommendation.
       const agentAlternative: ConversationProposal['alternatives'][number] = {
         candidate_id: `${proposalId}_candidate_1`,
@@ -628,7 +648,8 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         objective_scores: [],
         label_he: 'הצעת העוזר',
         differences_he: [],
-        workload: workloadFor(agentSemesters),
+        workload: workloadWire(agentSemesters),
+        axis_scores: axisWire(planAxisScores(agentSemesters, (id) => model.profiles.get(id))),
       };
       planOnlyByCandidate.set(agentAlternative.candidate_id, agentSemesters.map((semester) => ({
         semester_id: semester.semesterId, course_ids: [...semester.courseIds],
@@ -651,6 +672,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             snapshotId,
             profileVersion,
             objectiveIds: [],
+            existingBySemester: existingBasisFor(agentSemesters),
           }), session.alternativeWindow());
           const extras = exposed
             .map((alternative: PlanAlternative) => {
@@ -689,7 +711,11 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
                   peak_hours: alternative.workload.peakHours,
                   total_hours: alternative.workload.totalHours,
                   active_periods: alternative.workload.activePeriods,
+                  ...(alternative.workload.partial
+                    ? { partial: true, unknown_course_ids: alternative.workload.unknownCourseIds }
+                    : {}),
                 },
+                axis_scores: axisWire(alternative.axisScores),
               };
             })
             .filter((alternative) => alternative.normalized_identity !== agentIdentity)
