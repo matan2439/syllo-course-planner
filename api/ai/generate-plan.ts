@@ -125,7 +125,7 @@ import { getExternalContextEvidence } from './external_context_evidence';
 import { buildSyllabusSnapshot } from './syllabus_snapshot';
 import { loadEnrichedProfileCache, lookupProfile } from './course_profile_cache';
 import { preferencesWithPlannerPolicy } from './planner_policy_context';
-import { GATEWAY_ASSESSMENT_TYPES, gatewayAssessmentMismatchIds } from './gateway_assessment';
+import { GATEWAY_ASSESSMENT_TYPES, GATEWAY_CATEGORY_ID, gatewayAssessmentMismatchIds, gatewayAssessmentNoteHe, gatewayPaperPreferenceFitById } from './gateway_assessment';
 import { databaseUrl } from '../db_env';
 import { loadBoardWithAddedSemesters } from './student_semesters';
 import { shadowPrerequisiteAudit } from './prerequisites';
@@ -348,7 +348,16 @@ export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?
       ? { mustIncludeCourseIds: prefs.wanted_course_ids }
       : { wantedCourseIds: prefs.wanted_course_ids }),
     unwantedCourseIds: prefs.unwanted_course_ids,
-    courseFitById,
+    // Soft שער רוח default: verified paper/assignment courses (no final exam)
+    // get a small fit bonus ONLY when the student stated no assessment-type
+    // choice; an explicit choice governs via the hard exclusion below.
+    courseFitById: (() => {
+      const gatewayFit = gatewayPaperPreferenceFitById(board, prefs.gateway_assessment_types);
+      if (!gatewayFit.size) return courseFitById;
+      const merged = new Map(courseFitById);
+      for (const [id, score] of gatewayFit) merged.set(id, (merged.get(id) ?? 0) + score);
+      return merged;
+    })(),
     disallowedCourseIds: withGatewayAssessmentExclusions(board, ctx, prefs, onBoardCourseIds),
     pinnedCourseIds: ctx?.pinned_course_ids,
     maxHoursPerSemester: prefs.max_weekly_hours ?? undefined,
@@ -361,6 +370,7 @@ export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?
     // Columns the student added past the board's own (see withCommittedColumns for stored contexts).
     extraSemesterIds: ((ctx?.semesters ?? []) as any[]).map((s) => s?.id),
   });
+  model.gatewayAssessmentTypes = prefs.gateway_assessment_types;
   const initialState = planContextToState(ctx, model);
   const inProgress = deriveInProgressCredit(ctx, model, initialState);
   model.inProgressHours = inProgress.totalHours;
@@ -1455,6 +1465,18 @@ export function toProposal(
     }
   }
   warnings_he.push(...prerequisiteSequencingNotes(finalState, model));
+
+  // שער רוח assessment disclosure for courses THIS proposal adds/moves: a
+  // verified paper course names the soft default (or the student's choice),
+  // an unknown assessment says "אין נתון הערכה" instead of guessing.
+  const gatewayNote = gatewayAssessmentNoteHe(
+    [...new Set(moves.map((m) => m.course_id))]
+      .map((id) => model.profiles.get(id))
+      .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
+      .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
+    model.gatewayAssessmentTypes,
+  );
+  if (gatewayNote) warnings_he.push(gatewayNote);
 
   // report.warnings === validatePlanState(finalState, model, pinnedHome).warnings
   warnings_he.push(...report.warnings);

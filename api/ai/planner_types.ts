@@ -154,6 +154,13 @@ export interface ConstraintModel {
    */
   courseEvidenceById?: Map<string, CourseEvidenceFit>;
   /**
+   * The student's EXPLICIT שער רוח assessment-type choice, when stated.
+   * Absent/empty = no choice stated, so the soft paper-course default
+   * (gateway_assessment.ts) applies and card notes say so; a stated choice
+   * governs instead and the default bonus is never added.
+   */
+  gatewayAssessmentTypes?: readonly string[];
+  /**
    * True only for models built to produce/validate a NEW AI proposal:
    * verified official prerequisites then block (prerequisite_enforcement.ts).
    * Manual board editing never sets this, so existing student plans keep

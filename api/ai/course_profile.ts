@@ -15,6 +15,7 @@
  * confidence fields, but never the deterministic facts the validators rely on.
  */
 import { boardSyllabusOf, type BoardSyllabus } from './course_insights/syllabus';
+import { GATEWAY_CATEGORY_ID, gatewayAssessmentType, type GatewayAssessmentType } from './gateway_assessment';
 
 export interface CourseProvenance {
   /** Where the course record came from ('program' | 'elective' | …). */
@@ -71,6 +72,8 @@ export interface CourseProfile {
 
   // ── assessment / workload indicators ──────────────────────────────────────
   assessment_type: string | null;
+  /** שער רוח only: verified final-assessment type (paper/final_exam/home_exam), null = אין נתון הערכה. */
+  gateway_assessment_type?: GatewayAssessmentType | null;
   workload_score: number | null;
   difficulty_score: number | null;
   difficulty_level: string | null;
@@ -255,6 +258,9 @@ function toProfile(raw: any, opts: BuildProfilesOptions): CourseProfile {
     syllabus_details: boardSyllabusOf(raw),
 
     assessment_type: typeof raw.assessment_type === 'string' ? raw.assessment_type : null,
+    gateway_assessment_type: (raw.program_category_id ?? raw.category_id) === GATEWAY_CATEGORY_ID
+      ? gatewayAssessmentType(raw)
+      : null,
     workload_score: num(raw.workload_score),
     difficulty_score: num(raw.difficulty_score),
     difficulty_level: typeof raw.difficulty_level === 'string' ? raw.difficulty_level : null,
