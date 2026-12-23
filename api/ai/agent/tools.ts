@@ -35,7 +35,7 @@ import { earlyYearCoursesFor } from '../../../shared/planner/early_year_courses'
 import { completedCreditHours } from '../conversation_clarification';
 import type { CourseProfile } from '../course_profile';
 import { coursePathway } from '../course_pathways';
-import { OBJECTIVE_IDS, setObjective, objectiveOrder } from '../../../shared/planner/planning-session';
+import { OBJECTIVE_IDS, MARKET_PREFERENCES, setObjective, objectiveOrder, type MarketPreference } from '../../../shared/planner/planning-session';
 import { loadPrerequisiteCatalog, withEquivalences } from '../prerequisites';
 import { classifyVerifiedPrerequisites } from '../prerequisite_enforcement';
 
@@ -235,6 +235,8 @@ export function buildAgentTools() {
               unconfirmed_priorities: session.planning.profile.objectives.filter((o) => !o.confirmed).map((o) => o.id),
               directions: session.planning.profile.directions.map((d) => ({ label_he: d.label_he, anchor_course_ids: d.anchor_course_ids, confirmed: d.confirmed })),
               specialization_may_exceed_preferred_load: session.planning.profile.specialization_may_exceed_preferred_load,
+              market_preference: session.planning.profile.market_preference ?? null,
+              objective_weights: Object.fromEntries(session.planning.profile.objectives.filter((o) => o.confirmed).map((o) => [o.id, o.weight])),
             },
             draft: { changes: session.draftChanges().length, accepted_course_ids: [...session.acceptedCourseIds] },
             ...(session.planning.pending_question ? { open_question_he: session.planning.pending_question.question_he } : {}),
@@ -628,16 +630,14 @@ export function buildAgentTools() {
             reason: 'Before building, ask the student ONE short question with ask_student covering what is missing: which courses they would like included (asks_preferred_courses true) and which to leave out (question_id excluded_courses). When they answer, record it with update_preferences (preferred_courses_answered / excluded_courses_answered true, also for "none"), then call build_plan.',
           };
         }
-        // For a brand-new session, require at least one dimension of intake beyond course selection:
-        // direction (specialization interest) OR workload/schedule constraints. The student can always
-        // skip by saying "just build it", which sets intake_skip via update_preferences.
+        // For a brand-new session, interests/direction must be known before the first plan
+        // (or explicitly "no preference"); workload alone does not unlock it. Grade-average
+        // weight and market preference are adaptive follow-ups, not gates. The student can
+        // always skip by saying "just build it", which sets intake_skip via update_preferences.
         if (session.isNewPlanningSession() && !session.intakeComplete()) {
-          const missingAspects: string[] = [];
-          if (!session.intakeDirectionKnown()) missingAspects.push('academic direction (specialization interest, e.g. robotics, algorithms — or "no preference")');
-          if (!session.intakeWorkloadKnown()) missingAspects.push('schedule constraints (max weekly hours, free days — or "no constraints")');
           return {
             accepted: false,
-            reason: `Before the first plan, ask ONE combined question covering: ${missingAspects.join(' and ')}. If the student says "just build the plan" or similar, call update_preferences with intake_skip: true and proceed immediately. Record direction answers with focus_areas and intake_direction_answered: true; workload answers with max_weekly_hours/free_days and intake_workload_answered: true.`,
+            reason: 'Before the first plan, ask ONE question about what interests the student / which specialization direction they lean to (or "no preference"), shaped by anything they already said — not a fixed questionnaire. If the student says "just build the plan" or similar, call update_preferences with intake_skip: true and proceed immediately. Record the answer with focus_areas and intake_direction_answered: true (also for "no preference"), then follow up adaptively only if it would change the plan: how much the grade average matters vs specialization depth (record as the grade_average priority weight the STUDENT chooses), and whether job-market demand or salary matters to them (market_preference).',
           };
         }
         const unknownYears = (args.only_years ?? []).filter((year) => !session.model.knownSemesterIds.some((id) => degreeYearOf(id) === year));
@@ -787,12 +787,12 @@ export function buildAgentTools() {
 
     tool({
       name: 'update_planning_profile',
-      description: 'Remember what the student wants, as it develops through the conversation: priorities (specialization, degree_progress, load_balance, campus_days, free_days), specialization directions under discussion, free days, a preferred weekly load, and whether they accept a heavier semester for specialization. Priorities the student STATES count at once; ones you only INFER count only after they confirm — ask. Never put hard academic rules here. Call it whenever the student says something that changes what the plan should optimize, then continue the conversation: the change updates the existing draft, it does not restart it.',
+      description: 'Remember what the student wants, as it develops through the conversation: priorities (specialization, degree_progress, load_balance, campus_days, free_days, grade_average, market_demand — grade_average and market_demand weights float with what the student states, never a fixed default), specialization directions under discussion, free days, a preferred weekly load, whether they accept a heavier semester for specialization, and market_preference (open_jobs / salary / both / none — which labor-market signal they care about). Priorities the student STATES count at once; ones you only INFER count only after they confirm — ask. Never put hard academic rules here. Call it whenever the student says something that changes what the plan should optimize, then continue the conversation: the change updates the existing draft, it does not restart it.',
       parameters: z.object({
         priorities: z.array(z.object({
           id: z.enum(OBJECTIVE_IDS), weight: z.number().min(0).max(1),
           basis: z.enum(['stated', 'inferred']).describe('stated = the student said it; inferred = your reading, which they must confirm'),
-        })).max(5).nullable(),
+        })).max(OBJECTIVE_IDS.length).nullable(),
         directions: z.array(z.object({
           label_he: z.string().trim().min(1).max(80),
           anchor_course_ids: z.array(courseId).max(8),
@@ -801,12 +801,14 @@ export function buildAgentTools() {
         free_days: z.array(z.enum(WEEK_DAYS)).max(5).nullable(),
         max_weekly_hours: z.number().min(6).max(30).nullable(),
         specialization_may_exceed_preferred_load: z.boolean().nullable().describe('true only when the student explicitly prioritized specialization over a lighter semester'),
+        market_preference: z.enum(MARKET_PREFERENCES).nullable().optional().describe('Which market signal the student cares about: open_jobs, salary, both, or none; omit when not discussed'),
         decision_he: z.string().trim().max(300).nullable().describe('One line for the decision log, in Hebrew'),
       }),
       execute: observed('update_planning_profile', (session, args: {
         priorities: Array<{ id: (typeof OBJECTIVE_IDS)[number]; weight: number; basis: 'stated' | 'inferred' }> | null;
         directions: Array<{ label_he: string; anchor_course_ids: string[]; basis: 'stated' | 'inferred' }> | null;
         free_days: string[] | null; max_weekly_hours: number | null; specialization_may_exceed_preferred_load: boolean | null; decision_he: string | null;
+        market_preference?: MarketPreference | null;
       }) => {
         const unknown = (args.directions ?? []).flatMap((d) => d.anchor_course_ids).filter((id) => !session.model.profiles.has(id));
         if (unknown.length) return { accepted: false, reason: 'Unknown course ids — resolve them with search_courses first.', unknown_course_ids: unknown };
@@ -816,6 +818,7 @@ export function buildAgentTools() {
         if (args.free_days) profile = { ...profile, free_days: args.free_days as typeof profile.free_days };
         if (args.max_weekly_hours !== null) profile = { ...profile, max_weekly_hours: args.max_weekly_hours };
         if (args.specialization_may_exceed_preferred_load !== null) profile = { ...profile, specialization_may_exceed_preferred_load: args.specialization_may_exceed_preferred_load };
+        if (args.market_preference !== undefined) profile = { ...profile, market_preference: args.market_preference };
         session.planning = { ...session.planning, profile };
         if (args.decision_he) session.recordDecision(args.decision_he);
         // The planner reads these two from the stored preferences, so they are written there too.
@@ -828,6 +831,7 @@ export function buildAgentTools() {
           priorities_in_order: objectiveOrder(profile),
           awaiting_confirmation: profile.objectives.filter((o) => !o.confirmed).map((o) => o.id),
           directions: profile.directions.map((d) => ({ label_he: d.label_he, confirmed: d.confirmed })),
+          market_preference: profile.market_preference ?? null,
           note: 'Saved. The draft is unchanged — call build_plan to refine it around this when it is time.',
         };
       }),

@@ -24,7 +24,10 @@ const shortHe = z.string().trim().min(1).max(300)
 const source = z.enum(['stated', 'inferred', 'default'])
 
 /** What the student is optimizing for. Hard academic rules are NOT here — they are never weighed. */
-export const OBJECTIVE_IDS = ['specialization', 'degree_progress', 'load_balance', 'campus_days', 'free_days'] as const
+export const OBJECTIVE_IDS = ['specialization', 'degree_progress', 'load_balance', 'campus_days', 'free_days', 'grade_average', 'market_demand'] as const
+/** Which labor-market signal the student cares about, when they care at all. */
+export const MARKET_PREFERENCES = ['open_jobs', 'salary', 'both', 'none'] as const
+export type MarketPreference = (typeof MARKET_PREFERENCES)[number]
 export type ObjectiveId = (typeof OBJECTIVE_IDS)[number]
 
 export const planningProfileSchema = z.object({
@@ -46,6 +49,13 @@ export const planningProfileSchema = z.object({
   max_weekly_hours: z.number().min(6).max(30).nullable(),
   /** The student accepted a heavier semester than their own cap in exchange for specialization. */
   specialization_may_exceed_preferred_load: z.boolean(),
+  /**
+   * Open-jobs vs salary vs both vs explicitly none; null/absent = not asked yet.
+   * Optional so sessions saved before this field existed still parse.
+   * The grade_average objective weight likewise has NO default entry: it floats
+   * with what the student states, never a fixed confirmed default.
+   */
+  market_preference: z.enum(MARKET_PREFERENCES).nullable().optional(),
 }).strict()
 export type PlanningProfile = z.infer<typeof planningProfileSchema>
 
@@ -90,7 +100,7 @@ export const DEFAULT_PROFILE: PlanningProfile = {
     { id: 'degree_progress', weight: 0.6, source: 'default', confirmed: true },
     { id: 'load_balance', weight: 0.3, source: 'default', confirmed: true },
   ],
-  directions: [], free_days: [], max_weekly_hours: null, specialization_may_exceed_preferred_load: false,
+  directions: [], free_days: [], max_weekly_hours: null, specialization_may_exceed_preferred_load: false, market_preference: null,
 }
 
 export function emptyPlanningSession(programId: string, baseBoardVersion: string | null, now: string): PlanningSessionState {
