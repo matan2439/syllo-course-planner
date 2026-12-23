@@ -270,6 +270,10 @@ export default function UnifiedPlannerWorkspace({
   ), [boardRepo])
   const [manualAddIntent, setManualAddIntent] = useState<ManualAddIntent | null>(null)
   useEffect(() => setManualAddIntent(null), [boardId]) // a pending add targets the previous board's columns
+  // Phone catalog add with an explicit target semester: the student stays in
+  // the catalog to keep picking, so the placement is confirmed inline at the
+  // top of the courses panel instead of by jumping to the board.
+  const [catalogAddNotice, setCatalogAddNotice] = useState<{ courseName: string; semesterLabel: string } | null>(null)
   const [committedCourseIds, setCommittedCourseIds] = useState<readonly string[]>(selectedCourseIds)
   const [activeDrag, setActiveDrag] = useState<PlannerDragPayload | null>(null)
   // The assistant lives in the journey (it owns the planning state) and renders into this slot.
@@ -287,15 +291,42 @@ export default function UnifiedPlannerWorkspace({
       .map(({ id }) => id)
       .filter((semesterId) => offered.size === 0 || offered.has(semesterId) || offered.has(semesterId.endsWith('_a') ? 'a' : 'b'))
     setManualAddIntent({ courseId, semesterIds: semesterId ? [semesterId] : semesterIds })
-    setMainTab('board') // the semester prompt lives on the board
-    // On small screens the repository is a sheet over the board. Reveal the
-    // confirmation prompt immediately instead of leaving it behind that sheet.
-    if (window.matchMedia?.('(max-width: 1023px)').matches) setRailTab(null)
+    const phone = window.matchMedia?.('(max-width: 1023px)').matches
+    if (semesterId && phone) {
+      // Course AND target semester already chosen: place it and stay in the
+      // catalog (rail open, main tab untouched) so the next pick is one tap
+      // away. The card flips to "כבר בלוח" via committedCourseIds once the
+      // journey commits; this banner confirms where it went. A prerequisite
+      // warning / manual-edit error still pulls the student to the board
+      // (onManualAddAttention below), clearing this notice.
+      const destination = semesterDestinations.find((d) => d.id === semesterId)
+      setCatalogAddNotice({
+        courseName: course?.name ?? courseId,
+        semesterLabel: semesterLabel(semesterId, destination?.label ?? semesterId, locale),
+      })
+    } else {
+      setCatalogAddNotice(null)
+      setMainTab('board') // the semester prompt lives on the board
+      // On small screens the repository is a sheet over the board. Reveal the
+      // confirmation prompt immediately instead of leaving it behind that sheet.
+      if (phone) setRailTab(null)
+    }
     onRequestAdd(courseId)
+  }
+
+  // The prerequisite warning and manual-edit error render on the board. If
+  // one appears while the phone catalog is open (the stay-in-catalog add
+  // above), surface it: close the rail, show the board, drop the notice.
+  const onManualAddAttention = () => {
+    if (!window.matchMedia?.('(max-width: 1023px)').matches || railTab !== 'courses') return
+    setCatalogAddNotice(null)
+    setMainTab('board')
+    setRailTab(null)
   }
 
   const closeRail = () => {
     const openPanel = railTab
+    setCatalogAddNotice(null) // a stale "added" banner must not greet the next catalog open
     setRailTab(null)
     if (window.matchMedia?.('(max-width: 1023px)').matches) {
       document.querySelector<HTMLButtonElement>(`.planner-bottom-tab[data-view="${mainTab}"]`)?.focus()
@@ -400,44 +431,13 @@ export default function UnifiedPlannerWorkspace({
     >
 
       <h1 className="sr-only">{t('מרחב התכנון', 'Planning workspace')}</h1>
-      {/* Toolbar layout (one bar, three groups): view switch, plan context
-          (saved plans + years), then the two panel actions grouped at the
-          far end — course catalog (secondary) and AI assistant (primary).
-          Each action opens its own panel; nothing else leads to them. */}
+      {/* Toolbar layout (one bar, three groups): the two panel actions
+          first, on the inline-start side the rail/drawer opens from
+          (right in RTL) — course catalog (secondary) and AI assistant
+          (primary), each opening its own panel; plan context (saved
+          plans + years) in the middle; the view switch last, pushed to
+          the opposite (inline-end) side. */}
       <div className="planner-toolbar">
-        <div role="tablist" aria-label={t('תצוגת תכנון', 'Planning view')} className="planner-main-tabs" data-tour="main-tabs">
-          {MAIN_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              id={`workspace-main-tab-${tab.id}`}
-              aria-selected={mainTab === tab.id}
-              aria-controls={MAIN_PANEL_ID[tab.id]}
-              onClick={() => setMainTab(tab.id)}
-              className="planner-rail-tab" data-highlight-id={`view:${tab.id}`}
-            >
-              {t(tab.label, MAIN_TAB_EN[tab.id])}
-            </button>
-          ))}
-        </div>
-        {!authLoading && <StudentWorkspaceTools key={scopeKey} programId={boardId}
-          snapshot={capturedBoard?.scope === scopeKey ? capturedBoard.value : null}
-          weeklySchedule={capturedWeekly?.scope === scopeKey ? capturedWeekly.value : EMPTY_WEEKLY_SCHEDULE}
-          prepareRestore={async () => {
-            if (restorePreparer.current?.scope !== scopeKey) throw new Error('Planning context is still loading')
-            await restorePreparer.current.prepare()
-          }}
-          onRestored={onPlanRestored} onWeeklyHydrated={onWeeklyHydrated} onSearchLibrary={onSearchLibrary} onNotesLibrary={onNotesLibrary} onStudiesStore={onStudiesStore}
-          biddingTarget={biddingSlot} />}
-        {mainTab === 'board' && hasBothWindows && (
-          <label className="planner-years" data-highlight-id="years-view">
-            <span className="sr-only">{t('שנים מוצגות', 'Years shown')}</span>
-            <select value={yearsView === 'all' ? 'all' : semesterWindow} onChange={(e) => chooseYearsView(e.target.value as YearsView)}>
-              {YEARS_VIEWS.map((view) => <option key={view.id} value={view.id}>{t(view.he, view.en)}</option>)}
-            </select>
-          </label>
-        )}
         <div className="planner-toolbar-actions">
           <button
             ref={toggleRef}
@@ -463,6 +463,39 @@ export default function UnifiedPlannerWorkspace({
             <span aria-hidden="true">✦</span>
             <span>{t('עוזר AI', 'AI assistant')}</span>
           </button>
+        </div>
+        {!authLoading && <StudentWorkspaceTools key={scopeKey} programId={boardId}
+          snapshot={capturedBoard?.scope === scopeKey ? capturedBoard.value : null}
+          weeklySchedule={capturedWeekly?.scope === scopeKey ? capturedWeekly.value : EMPTY_WEEKLY_SCHEDULE}
+          prepareRestore={async () => {
+            if (restorePreparer.current?.scope !== scopeKey) throw new Error('Planning context is still loading')
+            await restorePreparer.current.prepare()
+          }}
+          onRestored={onPlanRestored} onWeeklyHydrated={onWeeklyHydrated} onSearchLibrary={onSearchLibrary} onNotesLibrary={onNotesLibrary} onStudiesStore={onStudiesStore}
+          biddingTarget={biddingSlot} />}
+        {mainTab === 'board' && hasBothWindows && (
+          <label className="planner-years" data-highlight-id="years-view">
+            <span className="sr-only">{t('שנים מוצגות', 'Years shown')}</span>
+            <select value={yearsView === 'all' ? 'all' : semesterWindow} onChange={(e) => chooseYearsView(e.target.value as YearsView)}>
+              {YEARS_VIEWS.map((view) => <option key={view.id} value={view.id}>{t(view.he, view.en)}</option>)}
+            </select>
+          </label>
+        )}
+        <div role="tablist" aria-label={t('תצוגת תכנון', 'Planning view')} className="planner-main-tabs" data-tour="main-tabs">
+          {MAIN_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              id={`workspace-main-tab-${tab.id}`}
+              aria-selected={mainTab === tab.id}
+              aria-controls={MAIN_PANEL_ID[tab.id]}
+              onClick={() => setMainTab(tab.id)}
+              className="planner-rail-tab" data-highlight-id={`view:${tab.id}`}
+            >
+              {t(tab.label, MAIN_TAB_EN[tab.id])}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -518,6 +551,7 @@ export default function UnifiedPlannerWorkspace({
             prerequisiteInfoByCourseId={prerequisiteInfoByCourseId}
             onManualAddSettled={() => setManualAddIntent(null)}
             onManualAddCancelled={() => setManualAddIntent(null)}
+            onManualAddAttention={onManualAddAttention}
             onCommittedCourseIdsChange={setCommittedCourseIds}
             onSemestersChange={setSemesterCourses}
             onBoardSnapshot={onBoardSnapshot}
@@ -594,6 +628,29 @@ export default function UnifiedPlannerWorkspace({
             hidden={railTab !== 'courses'}
             className="planner-rail-body"
           >
+            {catalogAddNotice && (
+              <p role="status" aria-live="polite" className="planner-catalog-add-notice">
+                <span>{t(
+                  `«${catalogAddNotice.courseName}» נוסף ל${catalogAddNotice.semesterLabel}`,
+                  `“${catalogAddNotice.courseName}” was added to ${catalogAddNotice.semesterLabel}`,
+                )}</span>
+                <button
+                  type="button"
+                  onClick={() => { setCatalogAddNotice(null); setMainTab('board'); setRailTab(null) }}
+                  className="planner-catalog-add-notice-action"
+                >
+                  {t('צפייה בלוח', 'View board')}
+                </button>
+                <button
+                  type="button"
+                  aria-label={t('סגירת האישור', 'Dismiss confirmation')}
+                  onClick={() => setCatalogAddNotice(null)}
+                  className="planner-catalog-add-notice-dismiss"
+                >
+                  ✕
+                </button>
+              </p>
+            )}
             {coursesOpened && !boardRepo && (repoLoadFailed[boardId] ? (
               <div role="alert" className="flex flex-col items-start gap-2 p-4 text-sm">
                 <p>{t('לא הצלחנו לטעון את מאגר הקורסים.', 'Could not load the course catalog.')}</p>

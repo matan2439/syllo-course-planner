@@ -57,8 +57,12 @@ export default function ProposalView({
   // height-bounded panel, so an unbounded proposal used to cover the chat and
   // its send button and leave the transcript unreachable. The chat (flex-1,
   // min-h-0) keeps the rest of the panel; this panel scrolls inside itself.
+  // On phones (<=1023px) globals.css raises the cap to 58dvh via
+  // .planner-proposal-panel so the alternatives switcher (near the top) and
+  // the sticky apply/reject row are clearly viewable; the chat still shrinks
+  // (min-h-0) and its composer stays reachable under the transcript.
   return (
-    <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
+    <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="planner-proposal-panel flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
       <header className="flex flex-col gap-1.5">
         <h2 className="text-sm font-bold tracking-tight">הצעת תוכנית</h2>
         <div aria-label="סיכום ההצעה" className="flex flex-wrap gap-1.5 text-xs">

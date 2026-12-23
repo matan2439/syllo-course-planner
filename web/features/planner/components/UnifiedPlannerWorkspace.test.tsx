@@ -14,7 +14,7 @@ beforeEach(() => { mockBoardColumns = FOUR_YEAR_COLUMNS })
 
 jest.mock('./NativePlannerJourney', () => ({
   __esModule: true,
-  default: ({ programId, manualAddIntent, onManualAddCancelled, onSemestersChange, agentPortalTarget, currentDegreeYear, onCurrentDegreeYearChange }: any) => {
+  default: ({ programId, manualAddIntent, onManualAddCancelled, onManualAddAttention, onSemestersChange, agentPortalTarget, currentDegreeYear, onCurrentDegreeYearChange }: any) => {
     useEffect(() => {
       // The board reports every column, as the real journey does.
       onSemestersChange?.(mockBoardColumns.map((semesterId, i) => ({ semesterId, courseIds: i ? [] : ['0542-2400'] })))
@@ -31,6 +31,7 @@ jest.mock('./NativePlannerJourney', () => ({
         {manualAddIntent && (
           <button type="button" aria-label="ביטול הוספת קורס" onClick={onManualAddCancelled}>ביטול</button>
         )}
+        <button type="button" aria-label="התראת הוספה מהלוח" onClick={() => onManualAddAttention?.()}>התראה</button>
         {agentPortalTarget ? createPortal(agent, agentPortalTarget) : null}
       </div>
     )
@@ -42,6 +43,7 @@ jest.mock('../../courses/components/UnifiedCourseRepository', () => ({
   default: ({ repo, onRequestAdd, onDragStateChange }: any) => <div data-testid="course-repository" data-total={repo?.totalCourses}>מאגר פעיל
     <button type="button" draggable onDragStart={() => onDragStateChange?.({ kind: 'repository', courseId: 'C1', allowedSemesterIds: ['year_3_semester_a'] })} onDragEnd={() => onDragStateChange?.(null)}>גרירה לדוגמה</button>
     <button type="button" onClick={() => onRequestAdd('C1')}>בקש הוספה</button>
+    <button type="button" onClick={() => onRequestAdd('C1', 'year_3_semester_a')}>בקש הוספה לסמסטר</button>
   </div>,
 }))
 
@@ -240,6 +242,81 @@ describe('UnifiedPlannerWorkspace', () => {
     } finally {
       Object.defineProperty(window, 'matchMedia', { configurable: true, value: previousMatchMedia })
     }
+  })
+
+  test('toolbar actions precede the view tabs in DOM order (drawer side first)', () => {
+    const { container } = renderWorkspace()
+    const actions = container.querySelector('.planner-toolbar-actions')!
+    const tabs = container.querySelector('.planner-main-tabs')!
+    expect(actions.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(actions).toHaveTextContent('מאגר הקורסים')
+    expect(actions).toHaveTextContent('עוזר AI')
+  })
+
+  test('phone: adding to a chosen semester stays in the catalog with an inline confirmation', () => {
+    const previousMatchMedia = window.matchMedia
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: jest.fn().mockReturnValue({ matches: true }),
+    })
+    try {
+      const { container } = renderWorkspace({
+        repo: repoWithCourse,
+        semesterDestinations: [{ id: 'year_3_semester_a', label: 'שנה ג׳ — סמסטר א׳' }],
+      })
+      // Start away from the board to prove the add does not switch main tabs.
+      fireEvent.click(screen.getByRole('button', { name: 'מערכת', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'מאגר', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
+      // Still in the catalog, still on the timetable tab, intent routed.
+      expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-tab', 'courses')
+      expect(document.getElementById('workspace-panel-weekly')).not.toHaveAttribute('hidden')
+      expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-manual-semesters', 'year_3_semester_a')
+      const notice = screen.getByRole('status')
+      expect(notice).toHaveTextContent('«קורס» נוסף לשנה ג׳ — סמסטר א׳')
+      // "צפייה בלוח" is the explicit way out: rail closes, board shows.
+      fireEvent.click(screen.getByRole('button', { name: 'צפייה בלוח' }))
+      expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-open', 'false')
+      expect(document.getElementById('workspace-panel-journey')).not.toHaveAttribute('hidden')
+      expect(screen.queryByText(/נוסף לשנה/)).toBeNull()
+    } finally {
+      Object.defineProperty(window, 'matchMedia', { configurable: true, value: previousMatchMedia })
+    }
+  })
+
+  test('phone: a board prompt needing attention pulls the student out of the catalog', () => {
+    const previousMatchMedia = window.matchMedia
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: jest.fn().mockReturnValue({ matches: true }),
+    })
+    try {
+      const { container } = renderWorkspace({
+        repo: repoWithCourse,
+        semesterDestinations: [{ id: 'year_3_semester_a', label: 'שנה ג׳ — סמסטר א׳' }],
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'מאגר', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
+      expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-tab', 'courses')
+      expect(screen.getByText(/נוסף לשנה/)).toBeInTheDocument()
+      // Prerequisite warning / manual-edit error appears on the board.
+      fireEvent.click(screen.getByRole('button', { name: 'התראת הוספה מהלוח', hidden: true }))
+      expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-open', 'false')
+      expect(document.getElementById('workspace-panel-journey')).not.toHaveAttribute('hidden')
+      expect(screen.queryByText(/נוסף לשנה/)).toBeNull()
+    } finally {
+      Object.defineProperty(window, 'matchMedia', { configurable: true, value: previousMatchMedia })
+    }
+  })
+
+  test('desktop: adding to a chosen semester still switches to the board, no catalog notice', () => {
+    const { container } = renderWorkspace({ repo: repoWithCourse })
+    openCourses()
+    fireEvent.click(screen.getByRole('tab', { name: 'מערכת שעות' }))
+    fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר', hidden: true }))
+    expect(screen.getByRole('tab', { name: 'לוח סמסטרים' })).toHaveAttribute('aria-selected', 'true')
+    expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-tab', 'courses')
+    expect(screen.queryByText(/נוסף ל/)).toBeNull()
   })
 
   test('clears a pending repository add intent when the student cancels it', () => {
