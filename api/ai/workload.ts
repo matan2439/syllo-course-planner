@@ -83,7 +83,7 @@ export function semesterLoads(
     for (const courseId of semester.courseIds) ids.add(courseId);
     idsBySemester.set(semester.semesterId, ids);
   }
-  for (const [semesterId, courseIds] of existingBySemester ?? []) {
+  for (const [semesterId, courseIds] of existingBySemester ?? new Map<string, readonly string[]>()) {
     const ids = idsBySemester.get(semesterId) ?? new Set<string>();
     for (const courseId of courseIds) ids.add(courseId);
     idsBySemester.set(semesterId, ids);
