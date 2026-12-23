@@ -2105,7 +2105,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         existingBySemester: existingLoadBasis(
           new Map(((effectivePlanContext?.semesters ?? []) as Array<{ id?: unknown; courses?: Array<{ course_id?: unknown }> }>)
             .filter((semester) => typeof semester?.id === 'string')
-            .map((semester) => [
+            .map((semester): [string, string[]] => [
               semester.id as string,
               (semester.courses ?? []).map((c) => c.course_id).filter((id): id is string => typeof id === 'string'),
             ])),
