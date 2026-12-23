@@ -810,9 +810,9 @@ describe('context-sensitive intake: soft preferences and multi-turn state', () =
     expect((nextTurn.preferences as Record<string, unknown>).focus_areas).toEqual(['robotics'])
   })
 
-  test('course selection alone does not unlock build_plan — direction or workload also needed', async () => {
+  test('course selection alone does not unlock build_plan — direction also needed', async () => {
     // Gate 2: even after preferred+excluded courses are known, the first plan also requires
-    // at least one dimension of intake: direction (specialization) OR workload/schedule.
+    // the student's direction (interests / specialization, or explicit "no preference").
     const session = await newSession(COURSE_PREFS_ONLY)
     expect(session.isNewPlanningSession()).toBe(true)
     expect(session.hasSoftPreferences()).toBe(false)
@@ -830,10 +830,15 @@ describe('context-sensitive intake: soft preferences and multi-turn state', () =
       .toMatchObject({ accepted: true })
   })
 
-  test('intake_workload_answered unlocks build_plan on a new session', async () => {
+  test('workload alone does NOT unlock build_plan — interests come first', async () => {
     const session = await newSession(COURSE_PREFS_ONLY)
     await callTool(session, 'update_preferences', { ...noPrefs, intake_workload_answered: true })
     expect(session.intakeWorkloadKnown()).toBe(true)
+    expect(session.intakeComplete()).toBe(false)
+    expect(await callTool(session, 'build_plan', { only_years: null, start_over: null }))
+      .toMatchObject({ accepted: false })
+    // Answering the direction question (even "no preference") then unlocks it.
+    await callTool(session, 'update_preferences', { ...noPrefs, intake_direction_answered: true })
     expect(session.intakeComplete()).toBe(true)
     expect(await callTool(session, 'build_plan', { only_years: null, start_over: null }))
       .toMatchObject({ accepted: true })
@@ -868,11 +873,11 @@ describe('context-sensitive intake: soft preferences and multi-turn state', () =
     expect(session.intakeComplete()).toBe(true)
   })
 
-  test('max_weekly_hours alone satisfies workload intake', async () => {
+  test('max_weekly_hours alone satisfies workload but not the direction gate', async () => {
     const session = await newSession(COURSE_PREFS_ONLY)
     await callTool(session, 'update_preferences', { ...noPrefs, max_weekly_hours: 20 })
     expect(session.intakeWorkloadKnown()).toBe(true)
-    expect(session.intakeComplete()).toBe(true)
+    expect(session.intakeComplete()).toBe(false)
   })
 
   test('intake answers survive a turn boundary (persisted in preferences)', async () => {

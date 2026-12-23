@@ -33,6 +33,30 @@ describe('priorities change through the conversation', () => {
   })
 })
 
+describe('grade-average weight and market preference float with the student', () => {
+  test('no fixed grade_average or market_demand default; market_preference starts unasked', () => {
+    const session = fresh()
+    expect(objectiveOrder(session.profile)).not.toContain('grade_average')
+    expect(objectiveOrder(session.profile)).not.toContain('market_demand')
+    expect(session.profile.market_preference).toBeNull()
+  })
+
+  test('a stated grade_average weight reorders objectives at the weight the student chose', () => {
+    const profile = setObjective(fresh().profile, 'grade_average', 0.95, 'stated')
+    expect(objectiveOrder(profile)[0]).toBe('grade_average')
+    const relaxed = setObjective(profile, 'grade_average', 0.1, 'stated')
+    expect(objectiveOrder(relaxed).at(-1)).toBe('grade_average')
+  })
+
+  test('a session saved before market_preference existed still parses', () => {
+    const legacy = fresh()
+    delete (legacy.profile as { market_preference?: unknown }).market_preference
+    expect(planningSessionSchema.safeParse(legacy).success).toBe(true)
+    const withMarket = { ...fresh(), profile: { ...fresh().profile, market_preference: 'salary' as const } }
+    expect(planningSessionSchema.safeParse(withMarket).success).toBe(true)
+  })
+})
+
 describe('a session never grows past its ceiling', () => {
   test('old turns leave the window and are handed back for summarizing', () => {
     let session = fresh()

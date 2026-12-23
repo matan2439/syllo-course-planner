@@ -275,11 +275,16 @@ export class PlanningSession {
       || prefs[INTAKE_SKIP_KEY] === true;
   }
 
-  /** True when the student has given enough intake context for a first plan, or skipped intake. */
+  /**
+   * True when the student has given enough intake context for a first plan, or skipped intake.
+   * Direction (interests / specialization, or an explicit "no preference") is REQUIRED before
+   * the first plan — workload alone no longer unlocks it. Grade-average weight, market
+   * preference and workload stay soft follow-ups, asked adaptively, never a rigid gate.
+   */
   intakeComplete(): boolean {
     return this.intakeSkipped()
       || (this.preferredCoursesKnown() && this.excludedCoursesKnown()
-        && (this.intakeDirectionKnown() || this.intakeWorkloadKnown()));
+        && this.intakeDirectionKnown());
   }
 
   excludedCoursesAsked(): number {
