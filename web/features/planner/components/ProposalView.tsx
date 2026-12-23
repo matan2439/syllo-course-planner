@@ -19,6 +19,7 @@ type Alternatives = NonNullable<GeneratedPlanModel['alternatives']>
 export default function ProposalView({
   draft, intentOutcome, semesterLoads, removed, stale, staleReason, canApply, applying, applyError, onApply, onReject,
   alternatives, selectedAlternativeId, onSelectAlternative, courseNameById, unresolvedConflictsHe = [], projectedPlacements = [],
+  degreeHours, degreeRequiredHours,
 }: {
   /** Placements whose availability is an estimate (or unknown), shown as such next to the proposal. */
   projectedPlacements?: ReadonlyArray<{ courseId: string; semesterId: string; status: 'projected' | 'unknown' }>
@@ -43,6 +44,11 @@ export default function ProposalView({
   selectedAlternativeId?: string | null
   onSelectAlternative?: (candidateId: string) => void
   courseNameById?: Readonly<Record<string, string | null | undefined>>
+  /** Degree total the server engine validated for this proposal — the same
+   *  number the board header badge is aligned to while previewing. */
+  degreeHours?: number | null
+  /** Degree quota (e.g. 185 ש״ש) the validated total is measured against. */
+  degreeRequiredHours?: number | null
 }) {
   const [confirmingRemoval, setConfirmingRemoval] = useState(false)
   const bySemester = draft.semesters
@@ -70,6 +76,11 @@ export default function ProposalView({
           <Chip tone="good">+{added} נוספו</Chip>
           {removed.length > 0 && <Chip tone="bad">−{removed.length} הוסרו</Chip>}
           {typeof totalHours === 'number' && totalHours > 0 && <Chip>{totalHours} ש״ש בלוח אחרי ההצעה{totalPartial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''}</Chip>}
+          {typeof degreeHours === 'number' && Number.isFinite(degreeHours) && typeof degreeRequiredHours === 'number' && degreeRequiredHours > 0 && (
+            degreeHours > degreeRequiredHours
+              ? <Chip tone="bad">סה״כ לתואר אחרי ההצעה: {degreeHours}/{degreeRequiredHours} ש״ש — חריגה של {Math.round((degreeHours - degreeRequiredHours) * 10) / 10} ש״ש מעל המכסה</Chip>
+              : <Chip tone="good">סה״כ לתואר אחרי ההצעה: {degreeHours}/{degreeRequiredHours} ש״ש{degreeHours < degreeRequiredHours ? ` — נותרו ${Math.round((degreeRequiredHours - degreeHours) * 10) / 10} ש״ש עד המכסה` : ' — בדיוק במכסה'}</Chip>
+          )}
         </div>
       </header>
 

@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import ProgressBadge from './ProgressBadge'
 import { categoryAccentColor } from '../../courses/components/course-category'
 import type { RequirementsVM } from '../../../lib/requirements'
-import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
+import { buildQuotaBreakdown, buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
 
 const VM: RequirementsVM = {
   valid: false, plannedHours: 128.5, totalRequiredHours: 185, remainingHours: 56.5,
@@ -80,7 +80,7 @@ test('expanding an over-quota plan explains the split, including locked mandator
   fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
   expect(screen.getByText('חריגה של 7 ש״ש מעל מכסת התואר')).toBeInTheDocument()
   expect(screen.queryByText('נותרו 0 ש״ש')).not.toBeInTheDocument()
-  expect(screen.getByText('שעות שכבר הושלמו')).toBeInTheDocument()
+  expect(screen.getByText('הושלם מחוץ ללוח (כולל שעות קודמות ופטורים שהוזנו)')).toBeInTheDocument()
   expect(screen.getByText('100 ש״ש')).toBeInTheDocument()
   expect(screen.getByText('קורסי חובה נעולים בתוכנית (1 קורסים)')).toBeInTheDocument()
   expect(screen.getByText('70 ש״ש')).toBeInTheDocument()
@@ -144,4 +144,23 @@ test('a category with no minimum still shows a real chosen count', () => {
   fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
   expect(screen.getByText('2')).toBeInTheDocument()
   expect(screen.queryByText('לא נדרש בשלב זה')).not.toBeInTheDocument()
+})
+
+test('exactly at quota (185/185) the popover still shows the traceable split, incl. שער רוח', () => {
+  const breakdown = buildQuotaBreakdown({
+    plannedHours: 85, completedHours: 100, totalRequiredHours: 185, unnamedCompletedHours: 2,
+    placements: [
+      { courseId: 'M-1', hours: 60, isMandatory: true },
+      { courseId: 'G-1', hours: 4, isMandatory: false, isGateway: true },
+      { courseId: 'E-1', hours: 19, isMandatory: false },
+    ],
+  })
+  render(<ProgressBadge requirements={{ ...VM, plannedHours: 85, remainingHours: 100 }} completedHours={100} quotaBreakdown={breakdown} />)
+  expect(screen.getByText('185/185 ש״ש')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /התקדמות בתוכנית/ }))
+  expect(screen.getByLabelText('פירוק מכסת התואר')).toBeInTheDocument()
+  expect(screen.getByText('קורסי שער רוח בתוכנית (1 קורסים)')).toBeInTheDocument()
+  expect(screen.getByText('הושלם ונספר בלי שם קורס (למשל שער רוח)')).toBeInTheDocument()
+  expect(screen.getByText(/שווה בדיוק למכסה/)).toBeInTheDocument()
+  expect(screen.queryByText(/חריגה של/)).not.toBeInTheDocument()
 })
