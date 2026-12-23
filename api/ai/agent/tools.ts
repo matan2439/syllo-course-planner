@@ -609,13 +609,15 @@ export function buildAgentTools() {
 
     tool({
       name: 'build_plan',
-      description: 'Run the deterministic degree planner with the current preferences, starting from the CURRENT DRAFT (the committed board plus what you and the student already worked out), and make its best valid plan the working draft. Refinements keep earlier accepted choices; pass start_over true only when the student wants to begin again from the committed board. Returns the plan, per-semester loads and validation. Refused until the student was asked which courses they prefer and which to avoid. only_years limits the plan to the degree years the student asked for.',
+      description: 'Run the deterministic degree planner with the current preferences, starting from the CURRENT DRAFT (the committed board plus what you and the student already worked out), and make its best valid plan the working draft. Refinements keep earlier accepted choices; pass start_over true only when the student wants to begin again from the committed board. Returns the plan, per-semester loads and validation. Refused until the student was asked which courses they prefer and which to avoid. only_years limits the plan to the degree years the student asked for; from_semester_id sets the earliest semester new courses may land in.',
       parameters: z.object({
         only_years: z.array(z.number().int().min(1).max(8)).max(8).nullable()
           .describe('Degree years the student asked to plan, e.g. [4] for "year 4 only" / "רק שנה ד". null = the whole board. New courses are placed ONLY in these years; courses already placed in other years are not touched.'),
+        from_semester_id: z.string().max(128).nullable().optional()
+          .describe('Earliest semester new courses may be placed in, inclusive, when the student named one: "year_3_semester_b" for "מג׳-ב׳ והלאה", or the current_semester_id when they explicitly asked to plan the current semester too. null/omitted = default: new courses only after the current semester. Courses already placed before it are not touched.'),
         start_over: z.boolean().nullable().describe('true = discard the draft and plan again from the committed board; null/false = refine the current draft'),
       }),
-      execute: observed('build_plan', (session, args: { only_years?: number[] | null; start_over?: boolean | null }) => {
+      execute: observed('build_plan', (session, args: { only_years?: number[] | null; from_semester_id?: string | null; start_over?: boolean | null }) => {
         // Light intake: an explicit "רק תבנה לי תוכנית" (intake_skip) bypasses
         // BOTH intake gates and builds with reasonable defaults; the detailed
         // questions stay available afterwards as refinements.
@@ -644,8 +646,11 @@ export function buildAgentTools() {
         if (unknownYears.length) {
           return { accepted: false, reason: `This board has no semesters for degree year(s) ${unknownYears.join(', ')}. Known semesters: ${session.model.knownSemesterIds.join(', ')}.` };
         }
+        if (args.from_semester_id && !session.model.knownSemesterIds.includes(args.from_semester_id)) {
+          return { accepted: false, reason: `Unknown from_semester_id "${args.from_semester_id}". Known semesters: ${session.model.knownSemesterIds.join(', ')}.` };
+        }
         if (args.start_over) { session.acceptedCourseIds.clear(); session.rebuild(); }
-        session.setScope(args.only_years ?? null);
+        session.setScope(args.only_years ?? null, args.from_semester_id ?? null);
         // Invalid locked placements are tolerated by the SEARCH only, so the rest of the board is still
         // planned; the strict model validates the result, which stays invalid until the student decides.
         const model = session.searchModel();
@@ -698,16 +703,19 @@ export function buildAgentTools() {
         return {
           accepted: Boolean(selected) && !invalidLock,
           ...(invalidLock ? { reason: 'A committed course breaks an availability rule (lock_conflicts with blocks_validity). The rest of the board was planned around it, so this is a PARTIAL plan: it is not fully valid. You may submit it — it will be labelled as unresolved — but you must explain the conflict and its valid alternatives and let the student decide; never describe it as a valid plan.' } : {}),
-          ...(session.scopeYears ? {
-            scope_years: session.scopeYears,
+          ...((session.scopeYears || session.scopeFromSemesterId) ? {
+            ...(session.scopeYears ? { scope_years: session.scopeYears } : {}),
+            ...(session.scopeFromSemesterId ? { scope_from_semester_id: session.scopeFromSemesterId } : {}),
             scope_note: selected
-              ? 'Only these degree years were planned; every course already placed in other years is unchanged.'
-              : 'The degree requirements cannot all be met inside the requested years. Do NOT place courses in other years: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.',
+              ? 'Only the requested years/semesters were planned; every course already placed outside them is unchanged.'
+              : 'The degree requirements cannot all be met inside the requested scope. Do NOT place courses outside it: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.',
             ...(outOfScope.length ? { out_of_scope_placements: outOfScope } : {}),
           } : {}),
           ...(outOfWindow.length ? {
             out_of_window_placements: outOfWindow,
-            out_of_window_note: 'These NEW placements sit in the current/past semester or outside the requested years and will block submit_proposal. Move them to a future semester inside the requested years.',
+            out_of_window_note: session.scopeFromSemesterId
+              ? `These NEW placements sit before ${session.scopeFromSemesterId} or outside the requested years and will block submit_proposal. Move them to ${session.scopeFromSemesterId} or later, inside the requested years.`
+              : 'These NEW placements sit in the current/past semester or outside the requested years and will block submit_proposal. Move them to a future semester inside the requested years.',
           } : {}),
           ...(selected || invalidLock ? {} : { reason: 'The planner found no plan satisfying every rule and constraint; the draft below is its best attempt.' }),
           planner_rationale_he: selected?.rationaleHe ?? null,
@@ -1001,25 +1009,33 @@ export function buildAgentTools() {
         summary_he: string; tradeoffs_he: string[]; extra_hours_reason_he: string | null }) => {
         // A partial request ("year 4 only") is a hard limit: nothing new lands outside it. Checked on
         // the final draft, whatever built it, before the student can see or apply it.
+        const scopeLabel = [
+          ...(session.scopeYears ? [`degree year(s) ${session.scopeYears.join(', ')}`] : []),
+          ...(session.scopeFromSemesterId ? [`from ${session.scopeFromSemesterId} onward`] : []),
+        ].join(', ');
         const outOfScope = session.outOfScopePlacements();
         if (outOfScope.length > 0) {
           return { accepted: false,
-            reason: `The student asked to plan only degree year(s) ${session.scopeYears!.join(', ')}, but the draft places courses in other years. Remove them or move them into the requested years; if a requirement cannot be met inside the scope, say so to the student instead of placing it elsewhere.`,
+            reason: `The student asked to plan only ${scopeLabel}, but the draft places new courses outside that scope. Remove them or move them inside the scope; if a requirement cannot be met inside the scope, say so to the student instead of placing it elsewhere.`,
             out_of_scope_placements: outOfScope.map((item) => ({ ...item, name_he: nameOf(session, item.course_id) })) };
         }
-        // …and nothing the student placed in the other years may be taken out, even when asked to remove.
-        // Nothing new lands in the current or a past semester either: that part
-        // of the board already happened. Checked on the final draft, like scope.
+        // …and nothing the student placed outside the scope may be taken out, even when asked to remove.
+        // Nothing new lands before the window either: by default the current/past
+        // semester already happened; an explicit from-semester is the exact bound
+        // (planning the current semester is allowed only when the student asked).
+        // Checked on the final draft, like scope.
         const outOfWindow = session.outOfWindowPlacements();
         if (outOfWindow.length > 0) {
           return { accepted: false,
-            reason: 'The draft places new courses in the current or a past semester. Move them to a future semester; courses the student already placed there stay exactly where they are. If a requirement cannot be met in future semesters, say so to the student instead of placing it in the past.',
+            reason: session.scopeFromSemesterId
+              ? `The draft places new courses before ${session.scopeFromSemesterId}, the earliest semester the student asked to plan from. Move them to ${session.scopeFromSemesterId} or later; courses the student already placed earlier stay exactly where they are.`
+              : 'The draft places new courses in the current or a past semester. Move them to a future semester; courses the student already placed there stay exactly where they are. If a requirement cannot be met in future semesters, say so to the student instead of placing it in the past.',
             out_of_window_placements: outOfWindow.map((item) => ({ ...item, name_he: nameOf(session, item.course_id) })) };
         }
         const outOfScopeRemoved = session.outOfScopeRemovals();
         if (outOfScopeRemoved.length > 0) {
           return { accepted: false,
-            reason: `The student asked to plan only degree year(s) ${session.scopeYears!.join(', ')}; courses already placed in other years must stay exactly where they are. Put these back (add_course with their semester_id).`,
+            reason: `The student asked to plan only ${scopeLabel}; courses already placed outside that scope must stay exactly where they are. Put these back (add_course with their semester_id).`,
             out_of_scope_removals: outOfScopeRemoved.map((item) => ({ ...item, name_he: nameOf(session, item.course_id) })) };
         }
         const validation = validationSummary(session);

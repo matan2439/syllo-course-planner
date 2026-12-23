@@ -16,7 +16,7 @@ import { analyzeLockConflicts, type LockConflict } from '../placement_locks';
 import { emptyPlanningSession, SESSION_LIMITS, type DraftChange, type PlanningSessionState } from '../../../shared/planner/planning-session';
 import { catalogYearFromUrl, offeringStatus, PLANNING_CATALOG_YEAR, type OfferingStatus } from '../../../shared/planner/offering-status';
 import { currentSemesterId, defaultTermMapping } from '../../../shared/planner/schedule';
-import { placementsOutsideWindow, type AlternativeWindow } from '../plan_alternatives';
+import { placementsOutsideWindow, semesterOrdinal, type AlternativeWindow } from '../plan_alternatives';
 import { storedDistributionPolicy } from '../planner_policy_context';
 import type { AcademicFocusArea } from '../academic_interest_profile';
 import type { ClarificationResult } from '../academic_decision_types';
@@ -111,6 +111,12 @@ export class PlanningSession {
    * A hard constraint: new courses go only into these years and placed courses outside them stay put.
    */
   scopeYears?: number[];
+  /**
+   * Explicit lower-bound semester this turn's plan may change from, inclusive
+   * ("מג׳-ב׳ והלאה", or the current semester when the student asked for it).
+   * Undefined = the default window: strictly after the current semester.
+   */
+  scopeFromSemesterId?: string;
   /**
    * Committed courses the student explicitly released in this turn ("you may move X").
    * Everything else on the committed board is locked: never moved, removed or replaced.
@@ -432,36 +438,58 @@ export class PlanningSession {
     return { ...this.model, profiles };
   }
 
-  /** Limit this turn's planning to these degree years (null = the whole board). Resets the draft. */
-  setScope(years: readonly number[] | null): void {
+  /**
+   * Limit this turn's planning to these degree years and/or from this semester
+   * onward, inclusive (nulls = the whole board, after the current semester).
+   * Resets the draft.
+   */
+  setScope(years: readonly number[] | null, fromSemesterId: string | null = null): void {
     const next = years?.length ? [...new Set(years)].sort() : undefined;
-    if (JSON.stringify(next) === JSON.stringify(this.scopeYears)) return;
+    const nextFrom = fromSemesterId ?? undefined;
+    if (JSON.stringify(next) === JSON.stringify(this.scopeYears) && nextFrom === this.scopeFromSemesterId) return;
     this.scopeYears = next;
+    this.scopeFromSemesterId = nextFrom;
     this.rebuild();
+  }
+
+  /** True when a semester is inside the requested years/from-semester scope. */
+  private inScope(semesterId: string): boolean {
+    if (this.scopeYears && !this.scopeYears.includes(degreeYearOf(semesterId))) return false;
+    if (this.scopeFromSemesterId) {
+      const ordinal = semesterOrdinal(semesterId);
+      const from = semesterOrdinal(this.scopeFromSemesterId);
+      if (ordinal !== null && from !== null && ordinal < from) return false;
+    }
+    return true;
   }
 
   /** Placements the draft makes outside the requested scope (a course new to that semester). */
   outOfScopePlacements(): Array<{ course_id: string; semester_id: string }> {
-    if (!this.scopeYears) return [];
+    if (!this.scopeYears && !this.scopeFromSemesterId) return [];
     const committed = this.committedPlacements();
     return Object.entries(this.worker.getPlan().semesters).flatMap(([semester_id, ids]) =>
-      this.scopeYears!.includes(degreeYearOf(semester_id)) ? []
+      this.inScope(semester_id) ? []
         : ids.filter((id) => !committed.get(id)?.includes(semester_id)).map((course_id) => ({ course_id, semester_id })));
   }
 
-  /** The window new courses may land in: requested years, strictly after the current semester. */
+  /**
+   * The window new courses may land in: requested years, and from the explicit
+   * from-semester (inclusive) when given, else strictly after the current one.
+   */
   alternativeWindow(): AlternativeWindow {
     return {
       committedPlacements: this.committedPlacements(),
       ...(this.scopeYears ? { scopeYears: this.scopeYears } : {}),
+      ...(this.scopeFromSemesterId ? { fromSemesterId: this.scopeFromSemesterId } : {}),
       currentSemesterId: currentSemesterId(this.input.currentDegreeYear, new Date()),
     };
   }
 
   /**
    * New placements of a plan (default: the draft) outside the allowed window —
-   * outside the requested years, or in the current/past semester. Every exposed
-   * alternative (א׳/ב׳/ג׳) must have none; committed courses are exempt.
+   * outside the requested years, before an explicit from-semester, or (by
+   * default) in the current/past semester. Every exposed alternative
+   * (א׳/ב׳/ג׳) must have none; committed courses are exempt.
    */
   outOfWindowPlacements(
     semesters: ReadonlyArray<{ semesterId: string; courseIds: readonly string[] }>
@@ -479,10 +507,10 @@ export class PlanningSession {
    * forbids. A course that left the board because it is now completed or avoided is not one.
    */
   outOfScopeRemovals(): Array<{ course_id: string; semester_id: string }> {
-    if (!this.scopeYears) return [];
+    if (!this.scopeYears && !this.scopeFromSemesterId) return [];
     const plan = this.worker.getPlan().semesters;
     return [...this.committedPlacements()].flatMap(([course_id, homes]) => homes
-      .filter((semester_id) => !this.scopeYears!.includes(degreeYearOf(semester_id))
+      .filter((semester_id) => !this.inScope(semester_id)
         && !(plan[semester_id] ?? []).includes(course_id)
         && !this.model.completedCourseIds.has(course_id) && !this.model.disallowedCourseIds.has(course_id))
       .map((semester_id) => ({ course_id, semester_id })));
@@ -494,9 +522,8 @@ export class PlanningSession {
    * copied, never edited in place (they are shared with the profile cache).
    */
   private applyScope(): void {
-    const years = this.scopeYears;
-    if (!years) return;
-    const inScope = (semesterId: string) => years.includes(degreeYearOf(semesterId));
+    if (!this.scopeYears && !this.scopeFromSemesterId) return;
+    const inScope = (semesterId: string) => this.inScope(semesterId);
     const committed = this.committedPlacements();
     for (const [id, profile] of this.model.profiles) {
       const home = committed.get(id);
@@ -507,7 +534,7 @@ export class PlanningSession {
       const allowed = [...new Set([...(home ?? []), ...legalSemestersFor(this.model, id).filter(inScope)])];
       this.model.profiles.set(id, allowed.length
         ? { ...profile, effective_allowed_semesters: allowed }
-        : { ...profile, excluded: true, exclusion_reason: 'Not offered in the degree years the student asked to plan.' });
+        : { ...profile, excluded: true, exclusion_reason: 'Not offered in the years/semesters the student asked to plan.' });
     }
   }
 
