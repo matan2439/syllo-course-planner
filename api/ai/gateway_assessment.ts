@@ -8,7 +8,7 @@ import { getInstitution, DEFAULT_INSTITUTION_ID } from '../../shared/institution
 export const GATEWAY_ASSESSMENT_TYPES = ['final_exam', 'home_exam', 'paper'] as const;
 export type GatewayAssessmentType = typeof GATEWAY_ASSESSMENT_TYPES[number];
 
-const GATEWAY_CATEGORY_ID = getInstitution(DEFAULT_INSTITUTION_ID)?.generalRequirement?.categoryId ?? 'shaar_ruach';
+export const GATEWAY_CATEGORY_ID = getInstitution(DEFAULT_INSTITUTION_ID)?.generalRequirement?.categoryId ?? 'shaar_ruach';
 
 function classify(text: string): GatewayAssessmentType | null {
   const t = text.trim();
@@ -45,4 +45,62 @@ export function gatewayAssessmentMismatchIds(board: any, types: readonly string[
     if (type && !wanted.has(type)) ids.add(c.course_id);
   }
   return [...ids];
+}
+
+/**
+ * Soft default preference (not a hard filter): when the student stated NO
+ * assessment-type choice, a שער רוח course whose VERIFIED assessment is a
+ * paper/project/assignment with no final exam gets a small fit bonus in the
+ * planner's interest_fit slot, so it wins ties against exam/unknown courses
+ * but never overrides legality, completion, or an explicit want/unwanted.
+ * Any explicit student choice disables the default entirely — their request
+ * governs (the hard mismatch exclusion above then applies instead).
+ * Unknown assessment gets NO bonus and is never guessed as paper.
+ */
+export const GATEWAY_PAPER_SOFT_FIT = 0.2;
+
+export function gatewayPaperPreferenceFitById(
+  board: any,
+  explicitTypes: readonly string[] | undefined,
+): Map<string, number> {
+  const fit = new Map<string, number>();
+  if (explicitTypes?.length) return fit;
+  const courses: any[] = [...(board?.metadata?.program_repository_courses ?? [])];
+  for (const s of board?.semesters ?? []) courses.push(...(s?.courses ?? []));
+  for (const c of courses) {
+    if (typeof c?.course_id !== 'string' || fit.has(c.course_id)) continue;
+    if (c?.category_id !== GATEWAY_CATEGORY_ID && c?.program_category_id !== GATEWAY_CATEGORY_ID) continue;
+    if (gatewayAssessmentType(c) === 'paper') fit.set(c.course_id, GATEWAY_PAPER_SOFT_FIT);
+  }
+  return fit;
+}
+
+export interface GatewayNoteCourse {
+  nameHe: string;
+  type: GatewayAssessmentType | null | undefined;
+}
+
+/**
+ * One factual Hebrew note for the proposal card naming each placed שער רוח
+ * course's assessment. Paper courses say why they were preferred (soft
+ * default, or the student's own choice); unknown assessment is stated as
+ * "אין נתון הערכה" — never guessed. Null when no gateway course is placed.
+ */
+export function gatewayAssessmentNoteHe(
+  courses: readonly GatewayNoteCourse[],
+  explicitTypes: readonly string[] | undefined,
+): string | null {
+  if (!courses.length) return null;
+  const explicit = explicitTypes?.length ? new Set(explicitTypes) : null;
+  const parts = courses.map(({ nameHe, type }) => {
+    if (type === 'paper') {
+      return explicit?.has('paper')
+        ? `${nameHe} — מטלת סיום בעבודה/פרויקט בלי מבחן סופי, לפי בחירתך`
+        : `${nameHe} — מטלת סיום בעבודה/פרויקט בלי מבחן סופי (לפי נתון ההערכה), ולכן הועדף כברירת מחדל רכה; אפשר לבקש אחרת`;
+    }
+    if (type === 'final_exam') return `${nameHe} — ההערכה היא בחינה סופית לפי נתון ההערכה`;
+    if (type === 'home_exam') return `${nameHe} — ההערכה היא בחינת בית לפי נתון ההערכה`;
+    return `${nameHe} — אין נתון הערכה, ולכן לא הונח סוג ההערכה`;
+  });
+  return `שער רוח: ${parts.join('; ')}.`;
 }

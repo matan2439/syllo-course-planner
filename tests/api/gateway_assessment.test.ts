@@ -4,6 +4,10 @@ import { buildModel } from '../../api/ai/generate-plan';
 import { gatewayAssessmentType, gatewayAssessmentMismatchIds } from '../../api/ai/gateway_assessment';
 import { applyConversationClarificationAnswers } from '../../api/ai/conversation_clarification';
 import { prepareManualCourseAdd } from '../../api/ai/manual_board_edit_service';
+import {
+  gatewayPaperPreferenceFitById, gatewayAssessmentNoteHe, GATEWAY_PAPER_SOFT_FIT,
+} from '../../api/ai/gateway_assessment';
+import { buildPlanAlternatives } from '../../api/ai/plan_alternatives';
 
 const board = JSON.parse(readFileSync(join(__dirname, '../../data/boards/mechanical_engineering_2027.json'), 'utf-8'));
 const course = (id: string) => board.metadata.program_repository_courses.find((c: any) => c.course_id === id);
@@ -76,4 +80,88 @@ test('the profile panel answer lands in the stored preferences', () => {
   });
   expect(invalid.preferences).toEqual({});
   expect(invalid.invalidAnswers).toHaveLength(1);
+});
+
+// ── Soft paper-course default (no explicit student choice) ──────────────────
+
+const tinyGatewayBoard = {
+  semesters: [{ semester_id: 'year_3_semester_a', courses: [] }],
+  metadata: {
+    program_requirements_categories: { total_required_hours: 2, categories: [] },
+    program_repository_courses: [
+      { course_id: 'G-PAPER', name_he: 'קורס מטלה', weekly_hours: 2, category_id: 'shaar_ruach', syllabus_assessment_he: 'עבודת בית ייתכנו מטלות נוספות' },
+      { course_id: 'G-EXAM', name_he: 'קורס מבחן', weekly_hours: 2, category_id: 'shaar_ruach', syllabus_assessment_he: 'בחינה סופית ייתכנו מטלות נוספות' },
+      { course_id: 'G-UNKNOWN', name_he: 'קורס לא ידוע', weekly_hours: 2, category_id: 'shaar_ruach', syllabus_assessment_he: null },
+      { course_id: 'shaar_ruach_placeholder_1', name_he: 'קורס שער רוח — טרם נבחר (מציין מקום 1)', weekly_hours: 2, category_id: 'shaar_ruach', syllabus_assessment_he: null, assessment_type: null },
+      { course_id: 'E-PAPER', name_he: 'לא שער רוח', weekly_hours: 2, category_id: 'electives', syllabus_assessment_he: 'עבודת בית' },
+    ],
+  },
+};
+
+test('soft default: only verified paper שער רוח courses get the fit bonus', () => {
+  const fit = gatewayPaperPreferenceFitById(tinyGatewayBoard, undefined);
+  expect(fit.get('G-PAPER')).toBe(GATEWAY_PAPER_SOFT_FIT);
+  expect(fit.has('G-EXAM')).toBe(false);
+  expect(fit.has('G-UNKNOWN')).toBe(false); // unknown is never guessed as paper
+  expect(fit.has('shaar_ruach_placeholder_1')).toBe(false);
+  expect(fit.has('E-PAPER')).toBe(false);
+  // Real board: the known paper course is bonused, the exam course is not,
+  // and neither is hard-blocked by the soft default.
+  const model = buildModel(board, {}, {});
+  expect(model.courseFitById?.get('0609-1003')).toBe(GATEWAY_PAPER_SOFT_FIT);
+  expect(model.courseFitById?.has('0609-1005')).toBe(false);
+  expect(model.disallowedCourseIds.has('0609-1005')).toBe(false);
+  expect(model.profiles.get('0609-1003')?.gateway_assessment_type).toBe('paper');
+  expect(model.profiles.get('0609-1005')?.gateway_assessment_type).toBe('final_exam');
+});
+
+test('an explicit student choice governs: no soft bonus on top of it', () => {
+  expect(gatewayPaperPreferenceFitById(tinyGatewayBoard, ['final_exam']).size).toBe(0);
+  expect(gatewayPaperPreferenceFitById(tinyGatewayBoard, ['paper']).size).toBe(0);
+  const model = buildModel(board, {}, { gateway_assessment_types: ['final_exam'] });
+  expect(model.courseFitById?.has('0609-1003') ?? false).toBe(false);
+  expect(model.disallowedCourseIds.has('0609-1003')).toBe(true); // existing hard filter
+  expect(model.disallowedCourseIds.has('0609-1005')).toBe(false);
+  expect(model.gatewayAssessmentTypes).toEqual(['final_exam']);
+});
+
+test('card note explains the paper preference and states unknown plainly', () => {
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'קורס מטלה', type: 'paper' }], undefined))
+    .toContain('מטלת סיום בעבודה/פרויקט בלי מבחן סופי');
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'קורס מטלה', type: 'paper' }], undefined))
+    .toContain('ברירת מחדל רכה');
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'קורס מטלה', type: 'paper' }], ['paper']))
+    .toContain('לפי בחירתך');
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'מציין מקום', type: null }], undefined))
+    .toContain('אין נתון הערכה');
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'קורס מבחן', type: 'final_exam' }], undefined))
+    .toContain('בחינה סופית');
+  expect(gatewayAssessmentNoteHe([], undefined)).toBeNull();
+});
+
+test('alternative cards carry the שער רוח assessment note', () => {
+  const profile = (name_he: string, gateway_assessment_type: string | null) => ({
+    hours: 2, grade_average: null, name_he, category_id: 'shaar_ruach', gateway_assessment_type,
+  });
+  const cand = (id: string, rank: number, courseId: string) => ({
+    id, rank, valid: true, validationErrors: [], nonDominated: true,
+    normalizedIdentity: id, composedUtility: 0, objectiveScores: [],
+    state: { semesters: { year_3_semester_a: [courseId] } },
+  }) as any;
+  const model = {
+    profiles: new Map([
+      ['G-PAPER', profile('קורס מטלה', 'paper')],
+      ['G-UNKNOWN', profile('קורס לא ידוע', null)],
+    ]),
+  } as any;
+  const alternatives = buildPlanAlternatives({
+    candidates: [cand('c_paper', 0, 'G-PAPER'), cand('c_unknown', 1, 'G-UNKNOWN')],
+    selectedId: 'c_paper', model, constraintFingerprint: 'cf', snapshotId: 's',
+    profileVersion: 1, objectiveIds: [],
+  });
+  const paper = alternatives.find((a) => a.recommended)!;
+  expect(paper.differences.some((d) => d.kind === 'gateway_assessment'
+    && d.textHe.includes('בלי מבחן סופי'))).toBe(true);
+  const unknown = alternatives.find((a) => !a.recommended)!;
+  expect(unknown.differencesHe.some((d) => d.includes('אין נתון הערכה'))).toBe(true);
 });

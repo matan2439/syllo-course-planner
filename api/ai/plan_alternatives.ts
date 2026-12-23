@@ -29,6 +29,7 @@ import {
   type PlanAxisScores, type AxisWeights,
 } from './plan_axis_scores';
 import type { TopicId } from './course_topics';
+import { GATEWAY_CATEGORY_ID, gatewayAssessmentNoteHe } from './gateway_assessment';
 
 /** Repository-established bound: `DEFAULT_MAX_CANDIDATES`. */
 export const MAX_EXPOSED_ALTERNATIVES = 3;
@@ -38,7 +39,7 @@ export interface AlternativeSemester {
   courseIds: string[];
 }
 
-export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average';
+export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average' | 'gateway_assessment';
 
 export interface PlanDifference {
   kind: DifferenceKind;
@@ -421,8 +422,18 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
     })(),
     ...(() => {
       const note = gradeNoteFor(c);
+      // שער רוח assessment note: verified paper preference explained, unknown
+      // stated as "אין נתון הערכה" — on every alternative card that places one.
+      const gatewayText = gatewayAssessmentNoteHe(
+        [...new Set(coursesOf(c))]
+          .map((id) => input.model.profiles.get(id))
+          .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
+          .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
+        input.model.gatewayAssessmentTypes,
+      );
       const diffs = [
         ...(note ? [note] : []),
+        ...(gatewayText ? [{ kind: 'gateway_assessment' as const, textHe: gatewayText }] : []),
         ...computeDifferences(c, recommended, input.model, input.existingBySemester),
       ];
       return { differences: diffs, differencesHe: diffs.map((d) => d.textHe) };

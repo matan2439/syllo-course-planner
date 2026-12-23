@@ -20,6 +20,7 @@ import { candidateIdentity } from './postgres/postgres_authoritative_apply_store
 import { storedDistributionPolicy } from './planner_policy_context';
 import { selectCandidate } from './candidate_set';
 import { alternativesInWindow, buildPlanAlternatives, constraintFingerprint as planConstraintFingerprint, type PlanAlternative } from './plan_alternatives';
+import { GATEWAY_CATEGORY_ID, gatewayAssessmentNoteHe } from './gateway_assessment';
 import { existingLoadBasis, workloadOf as augmentedWorkloadOf } from './workload';
 import { planAxisScores, axisWeightsFromObjectives, type PlanAxisScores } from './plan_axis_scores';
 import {
@@ -687,9 +688,23 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         label_he: 'הצעת העוזר',
         // Truthful grade-emphasis note: only when the stated weight actually
         // changed the candidate order in the agent's last build_plan search.
-        differences_he: session.candidateSet?.axisRanking?.orderChangedByGrade
-          ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
-          : [],
+        differences_he: [
+          ...(session.candidateSet?.axisRanking?.orderChangedByGrade
+            ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
+            : []),
+          // שער רוח assessment note on the recommended card: verified paper
+          // preference explained; unknown = "אין נתון הערכה", never guessed.
+          ...(() => {
+            const gatewayText = gatewayAssessmentNoteHe(
+              [...new Set(agentSemesters.flatMap((s) => s.courseIds))]
+                .map((id) => model.profiles.get(id))
+                .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
+                .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
+              model.gatewayAssessmentTypes,
+            );
+            return gatewayText ? [gatewayText] : [];
+          })(),
+        ],
         workload: workloadWire(agentSemesters),
         axis_scores: axisWire(planAxisScores(agentSemesters, (id) => model.profiles.get(id))),
       };
