@@ -30,5 +30,8 @@ reported in `unknown_hours_courses` (and the existing "partial calculation" warn
 
 Tests: `tests/api/requirements_recompute.test.ts` → "unnamed completed category courses count toward total credits".
 
-Known limit: a student who also enters the same courses under "ש״ש שהושלמו מחוץ לרשימה" counts them twice.
-The panel does not deduplicate these two inputs.
+Dedup (2026-12-23): the counter is a total, so a שער רוח course also reported by name is not added
+again as unnamed (`requirements_recompute.ts` effective unnamed = counter − named completed in the
+category), and the quota badge subtracts the unnamed hours already inside the server planned hours
+from the entered prior-hours total (`web/features/planner/lib/completed-credit.ts`), so the same
+course counts once in the category, the degree total, and the badge.
