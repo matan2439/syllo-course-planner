@@ -74,3 +74,63 @@ export function planAxisScores(
     market: { status: 'no_data' },
   };
 }
+
+/**
+ * The student's stated axis weights (0..1, from the intake profile). Absent /
+ * null / 0 means the student did not ask for that axis to steer ranking —
+ * there is deliberately NO fixed default weight for either axis.
+ */
+export interface AxisWeights {
+  gradeAverage?: number | null;
+  marketDemand?: number | null;
+}
+
+/**
+ * Weight tiers, following the repo's ranking philosophy (grounded_objective_set):
+ * a stated weight selects a ranking TIER, it is not an invented trade rate
+ * between incommensurable axes.
+ *   - 'off'  (absent/0): the axis does not participate; legacy order exactly.
+ *   - 'low'  (0 < w < 0.5): the axis only breaks ties the soft terms left.
+ *   - 'high' (w >= 0.5): the axis is compared before the soft remainder
+ *     (interest fit / balance / comfort) — still strictly AFTER the hard
+ *     prefix (completion, requirements, legality, quota) and after confirmed
+ *     grounded objectives, so it can never make an illegal plan win.
+ */
+export type AxisWeightTier = 'off' | 'low' | 'high';
+
+export function axisWeightTier(weight: number | null | undefined): AxisWeightTier {
+  if (typeof weight !== 'number' || !Number.isFinite(weight) || weight <= 0) return 'off';
+  return weight >= 0.5 ? 'high' : 'low';
+}
+
+/** Minimum share of known placed hours that must carry grade data to rank on it. */
+export const GRADE_RANK_MIN_COVERAGE = 0.5;
+
+/**
+ * The grade-axis rank score, or null when the evidence is too thin to rank on:
+ * no grade data, or data covering less than half the known placed hours (one
+ * easy course must not let a plan claim a high average). Null is disclosed
+ * no-evidence, never a fabricated number; in ranking it sits below any
+ * evidenced score, the same unknown-counts-zero rule as grounded objectives.
+ */
+export function gradeAxisRankScore(axis: GradeAxisScore): number | null {
+  if (axis.value === null || axis.totalHours <= 0) return null;
+  if (axis.gradedHours / axis.totalHours < GRADE_RANK_MIN_COVERAGE) return null;
+  return axis.value;
+}
+
+/**
+ * Confirmed grade/market weights from a planning profile's objectives.
+ * Unconfirmed inferred priorities never steer ranking; absent weights stay
+ * absent (no fixed default), and undefined means "no axis steering at all".
+ */
+export function axisWeightsFromObjectives(
+  objectives: readonly { id: string; weight: number; confirmed: boolean }[],
+): AxisWeights | undefined {
+  const weightOf = (id: string) => objectives.find((o) => o.id === id && o.confirmed)?.weight;
+  const gradeAverage = weightOf('grade_average');
+  const marketDemand = weightOf('market_demand');
+  return gradeAverage === undefined && marketDemand === undefined
+    ? undefined
+    : { gradeAverage: gradeAverage ?? null, marketDemand: marketDemand ?? null };
+}

@@ -199,7 +199,7 @@ export const generatePlanResponseSchema = z
                 labelHe: z.string(),
                 differencesHe: z.array(z.string()),
                 differences: z.array(z.object({
-                  kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods']),
+                  kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average']),
                   textHe: z.string(),
                   courseIds: z.array(z.string()).optional(),
                 })).optional(),
