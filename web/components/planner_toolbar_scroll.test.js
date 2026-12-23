@@ -2,10 +2,11 @@
  * Toolbar separation + AI chat scrolling (Matan, 2026-12-22).
  *
  * The catalog and the AI assistant each have exactly one entry point: their
- * own toolbar button ("מאגר הקורסים" / "עוזר AI"), grouped at the far end of
- * the toolbar away from the view switch. The rail header only titles the
- * open panel — the old "כלי תכנון" toggle plus in-rail tab strip duplicated
- * the AI entry.
+ * own toolbar button ("מאגר הקורסים" / "עוזר AI"), grouped at the
+ * inline-start end of the toolbar — the side the rail/drawer opens from —
+ * with the view switch pushed to the opposite end (Matan, 2026-12-23).
+ * The rail header only titles the open panel — the old "כלי תכנון" toggle
+ * plus in-rail tab strip duplicated the AI entry.
  *
  * Desktop chat scrolling was dead: the rail body and the transcript were
  * both overflow-y:auto with no bounded height between them, so the
@@ -34,9 +35,36 @@ test('no "כלי תכנון" toggle and no duplicate in-rail tab strip', () => {
   expect(workspace).toContain('data-rail-button="agent"');
 });
 
-test('toolbar actions are grouped at the far end, hidden on phones (bottom bar owns them)', () => {
-  expect(css).toMatch(/\.planner-toolbar-actions\s*\{[^}]*margin-inline-start:\s*auto/);
+test('toolbar actions sit on the drawer side, view tabs opposite, both hidden on phones', () => {
+  // DOM order: actions (inline-start, the rail's inset-inline-start side)
+  // before plan tools/years, view tabs last and pushed to inline-end.
+  const actionsAt = workspace.indexOf('className="planner-toolbar-actions"');
+  const tabsAt = workspace.indexOf('className="planner-main-tabs"');
+  expect(actionsAt).toBeGreaterThan(-1);
+  expect(tabsAt).toBeGreaterThan(actionsAt);
+  expect(css).toMatch(/\.planner-main-tabs\s*\{[^}]*margin-inline-start:\s*auto/);
+  expect(css).toMatch(/\.planner-toolbar-actions\s*\{[^}]*border-inline-end:/);
+  expect(css).not.toMatch(/\.planner-toolbar-actions\s*\{[^}]*margin-inline-start:\s*auto/);
   expect(css).toContain('.planner-toolbar .planner-main-tabs, .planner-toolbar .planner-toolbar-actions { display: none; }');
+});
+
+test('phone catalog add with a chosen semester stays in the catalog with a confirmation', () => {
+  // Explicit semester + phone: no rail close, no main-tab jump; an inline
+  // notice with a "צפייה בלוח" escape hatch instead. Board prompts
+  // (prerequisite warning / manual-edit error) pull the student to the board.
+  expect(workspace).toContain('if (semesterId && phone)');
+  expect(workspace).toContain('planner-catalog-add-notice');
+  expect(workspace).toContain("t('צפייה בלוח', 'View board')");
+  expect(workspace).toContain('onManualAddAttention={onManualAddAttention}');
+  expect(journey).toContain('onManualAddAttention');
+  expect(journey).toContain('manualAddAttentionKey');
+});
+
+test('proposal panel gets a larger share on phones, desktop cap unchanged', () => {
+  expect(proposalView).toContain('planner-proposal-panel');
+  expect(proposalView).toContain('max-h-[45dvh]');
+  const phoneBlock = css.slice(css.indexOf('@media (max-width: 1023px)'));
+  expect(phoneBlock).toMatch(/#plan-proposal\.planner-proposal-panel\s*\{\s*max-height:\s*58dvh/);
 });
 
 test('chat panel never scrolls itself; the transcript is the one scroll region', () => {

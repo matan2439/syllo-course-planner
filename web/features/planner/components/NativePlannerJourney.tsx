@@ -83,6 +83,7 @@ export default function NativePlannerJourney({
   initializePlanningContext = false,
   onManualAddSettled,
   onManualAddCancelled = () => undefined,
+  onManualAddAttention,
   onCommittedCourseIdsChange,
   onSemestersChange,
   onCloseAgent,
@@ -120,6 +121,8 @@ export default function NativePlannerJourney({
   initializePlanningContext?: boolean
   onManualAddSettled?: () => void
   onManualAddCancelled?: () => void
+  /** A prerequisite warning or manual-edit error appeared on the board and needs the student's eyes. */
+  onManualAddAttention?: () => void
   onCommittedCourseIdsChange?: (courseIds: string[]) => void
   onSemestersChange?: (semesters: Array<{ semesterId: string; courseIds: string[] }>) => void
   onCloseAgent?: () => void
@@ -312,6 +315,17 @@ export default function NativePlannerJourney({
     currentlyTakingCourseIds: currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus),
     onManualAddCancelled,
   })
+  // Surface board prompts to a workspace that may be covering the board
+  // (phone catalog stay-open add): fire once per new warning/error. The
+  // callback lives in a ref so a fresh closure never re-fires the same prompt.
+  const onManualAddAttentionRef = useRef(onManualAddAttention)
+  onManualAddAttentionRef.current = onManualAddAttention
+  const manualAddAttentionKey = prerequisiteWarning
+    ? `prerequisite:${prerequisiteWarning.courseId}:${prerequisiteWarning.semesterId}`
+    : manualEditError ? `error:${manualEditError}` : null
+  useEffect(() => {
+    if (manualAddAttentionKey) onManualAddAttentionRef.current?.()
+  }, [manualAddAttentionKey])
   // Degrees that run long: only the program's own board grows past its columns — a two-year
   // window board is followed by the next window's board instead.
   const addableSemesterId = current && programIdOfBoard(programId) === programId

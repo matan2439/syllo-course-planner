@@ -325,8 +325,9 @@ body {
   background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px);
 }
 .planner-toolbar-plans { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
-/* Segmented view switch. */
-.planner-main-tabs { display: flex; gap: .15rem; padding: .2rem; border: 1px solid var(--border); border-radius: 999px; }
+/* Segmented view switch, pushed to the inline-end side (left in RTL) —
+   opposite the panel actions and the drawer they open. */
+.planner-main-tabs { display: flex; gap: .15rem; padding: .2rem; border: 1px solid var(--border); border-radius: 999px; margin-inline-start: auto; }
 .planner-main-tabs .planner-rail-tab { white-space: nowrap; }
 .planner-years select {
   border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
@@ -348,13 +349,13 @@ body {
 #workspace-panel-agent[hidden] { display: none; }
 #workspace-panel-agent .planner-agent-region { flex: 1 1 auto; min-height: 0; }
 .planner-rail-title { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; }
-/* Panel actions grouped at the far end of the toolbar, separated from the
-   view switch and plan context — navigation on one side, actions on the
-   other, as in other planning tools. */
+/* Panel actions first in the toolbar, on the inline-start side (right in
+   RTL) — the same side the rail/drawer opens from (inset-inline-start) —
+   separated from the plan context and the view switch at the far end. */
 .planner-toolbar-actions {
   display: flex; align-items: center; gap: .5rem; flex: 0 0 auto;
-  margin-inline-start: auto; padding-inline-start: .75rem;
-  border-inline-start: 1px solid var(--border);
+  padding-inline-end: .75rem;
+  border-inline-end: 1px solid var(--border);
 }
 .planner-drawer-toggle[aria-expanded="true"] {
   background: color-mix(in srgb, var(--purple) 14%, transparent);
@@ -624,6 +625,24 @@ body {
 }
 .planner-setup-notice button { flex-shrink: 0; padding: 0 .25rem; color: var(--text-muted); }
 .planner-setup-notice button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+/* Inline confirmation at the top of the phone catalog after adding a course
+   to a chosen semester without leaving the catalog. Sticky so it stays
+   visible while the student keeps scrolling/picking below it. */
+.planner-catalog-add-notice {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; gap: .6rem;
+  margin: 0 0 .75rem; padding: .65rem .85rem; font-size: .85rem; font-weight: 650;
+  border: 1px solid color-mix(in srgb, #10b981 45%, var(--border)); border-radius: 1rem;
+  background: color-mix(in srgb, #10b981 12%, var(--surface-panel));
+}
+.planner-catalog-add-notice > span { flex: 1; min-width: 0; }
+.planner-catalog-add-notice-action {
+  flex-shrink: 0; min-height: 44px; padding: .4rem .9rem;
+  border-radius: 999px; background: var(--purple-strong); color: #fff;
+  font-size: .8rem; font-weight: 800; white-space: nowrap;
+}
+.planner-catalog-add-notice-dismiss { flex-shrink: 0; min-height: 44px; padding: 0 .35rem; color: var(--text-muted); }
+.planner-catalog-add-notice button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
 /* Semester board columns: 17rem each on wider screens. On phones one
    semester fills most of the viewport (82vw) with the next peeking in from
@@ -695,6 +714,12 @@ body {
   /* The bottom bar replaces the view switch and both panel actions on
      phones (catalog + AI live there); plan slots and years stay. */
   .planner-toolbar .planner-main-tabs, .planner-toolbar .planner-toolbar-actions { display: none; }
+  /* AI proposal on phones: a larger share of the panel (58dvh vs the 45dvh
+     desktop cap) so the alternatives switcher and the sticky apply/reject
+     row are clearly viewable/applyable. The chat above is flex-1/min-h-0,
+     so it shrinks and its composer stays reachable; the proposal keeps
+     scrolling inside itself. The id selector outranks the Tailwind cap. */
+  #plan-proposal.planner-proposal-panel { max-height: 58dvh; }
   /* Clearance so the fixed bottom bar never covers the last controls, the
      agent composer at the rail's foot, or the footer links below the board. */
   .planner-workbench { padding-bottom: calc(var(--planner-bottom-bar-offset) + 1rem); }
