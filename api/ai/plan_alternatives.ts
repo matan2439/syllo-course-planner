@@ -24,7 +24,10 @@ import type { ConstraintModel } from './planner_types';
 import { placedCourseIds } from './planner_types';
 import { TOPIC_INTEREST_LABELS_HE } from './preference_elicitation';
 import { workloadOf as augmentedWorkloadOf } from './workload';
-import { planAxisScores, type PlanAxisScores } from './plan_axis_scores';
+import {
+  planAxisScores, gradeAxisRankScore, axisWeightTier,
+  type PlanAxisScores, type AxisWeights,
+} from './plan_axis_scores';
 import type { TopicId } from './course_topics';
 
 /** Repository-established bound: `DEFAULT_MAX_CANDIDATES`. */
@@ -35,7 +38,7 @@ export interface AlternativeSemester {
   courseIds: string[];
 }
 
-export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods';
+export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average';
 
 export interface PlanDifference {
   kind: DifferenceKind;
@@ -294,6 +297,12 @@ export interface BuildAlternativesInput {
    * `existingLoadBasis`), counted in each alternative's displayed load.
    */
   existingBySemester?: ReadonlyMap<string, readonly string[]>;
+  /**
+   * The student's stated axis weights, when ranking used them — enables the
+   * Hebrew note explaining that the grade emphasis steered the order.
+   * Market demand stays explicit no_data and never gets a note or a number.
+   */
+  axisWeights?: AxisWeights;
 }
 
 /**
@@ -355,6 +364,31 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
   const topicIds = input.topicIds ?? [];
   const usedLabels = new Set<string>();
 
+  // Grade-axis explanation: only when the student actually stated a weight
+  // and this alternative leads on the evidenced historical average. The
+  // recommended one says the emphasis helped rank it first; a non-recommended
+  // leader says so plainly without claiming the overall ranking ignored it
+  // (hard constraints / other objectives still outrank the axis).
+  const gradeTier = axisWeightTier(input.axisWeights?.gradeAverage);
+  const axisOf = (c: PlanCandidate) => planAxisScores(semestersOf(c), (id) => input.model.profiles.get(id));
+  const gradeScoreOf = (c: PlanCandidate) => gradeAxisRankScore(axisOf(c).grade);
+  const recommendedGrade = gradeScoreOf(recommended);
+  const gradeNoteFor = (c: PlanCandidate): PlanDifference | null => {
+    if (gradeTier === 'off') return null;
+    const mine = gradeScoreOf(c);
+    if (mine === null) return null;
+    if (c.id === recommended.id) {
+      const leads = ordered.every((other) => other.id === c.id
+        || gradeScoreOf(other) === null || mine > gradeScoreOf(other)!);
+      return leads && ordered.length > 1
+        ? { kind: 'grade_average', textHe: `דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים (ממוצע היסטורי משוקלל ${mine.toFixed(1)})` }
+        : null;
+    }
+    return recommendedGrade !== null && mine > recommendedGrade
+      ? { kind: 'grade_average', textHe: `בציר הממוצע שביקשת להדגיש היא מובילה (${mine.toFixed(1)} לעומת ${recommendedGrade.toFixed(1)} במומלצת), אבל הדירוג הכולל שקל גם את שאר האילוצים` }
+      : null;
+  };
+
   return ordered.map((c, i) => ({
     candidateId: c.id,
     normalizedIdentity: c.normalizedIdentity,
@@ -375,10 +409,14 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       return label;
     })(),
     ...(() => {
-      const diffs = computeDifferences(c, recommended, input.model, input.existingBySemester);
+      const note = gradeNoteFor(c);
+      const diffs = [
+        ...(note ? [note] : []),
+        ...computeDifferences(c, recommended, input.model, input.existingBySemester),
+      ];
       return { differences: diffs, differencesHe: diffs.map((d) => d.textHe) };
     })(),
-    axisScores: planAxisScores(semestersOf(c), (id) => input.model.profiles.get(id)),
+    axisScores: axisOf(c),
     workload: workloadOf(c, input.model, input.existingBySemester),
   }));
 }

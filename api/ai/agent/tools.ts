@@ -38,6 +38,7 @@ import { coursePathway } from '../course_pathways';
 import { OBJECTIVE_IDS, MARKET_PREFERENCES, setObjective, objectiveOrder, type MarketPreference } from '../../../shared/planner/planning-session';
 import { loadPrerequisiteCatalog, withEquivalences } from '../prerequisites';
 import { classifyVerifiedPrerequisites } from '../prerequisite_enforcement';
+import { planAxisScores, axisWeightsFromObjectives } from '../plan_axis_scores';
 
 export const AGENT_TOOL_NAMES = [
   'get_student_context', 'record_completed_courses', 'get_requirements_gap', 'search_courses', 'get_course_details',
@@ -652,12 +653,16 @@ export function buildAgentTools() {
         // Refine the CURRENT draft, not the committed board: earlier work and accepted choices carry over.
         const initialState = cloneState(session.worker.getPlan());
         const pinnedHome = Object.fromEntries([...session.lockedPlacements()].map(([id, homes]) => [id, homes[0]]));
+        const axisWeights = axisWeightsFromObjectives(session.planning.profile.objectives);
         const set = generateCandidateSet({
           buildModel: () => model,
           policy: model.distributionPolicy ?? 'neutral',
           initialState,
           pinnedHome,
           profileVersion: 0,
+          // The student's stated grade_average weight steers candidate ranking
+          // (candidate_set tier rules); market_demand is recorded no_data.
+          ...(axisWeights ? { axisWeights } : {}),
           // ponytail: under half the default search budget (best plan + two alternatives):
           // a chat turn must stay responsive and inside Vercel's 300s limit even if the
           // agent builds twice. Raise it when the planner gets faster.
@@ -711,6 +716,34 @@ export function buildAgentTools() {
           } : {}),
           ...(selected || invalidLock ? {} : { reason: 'The planner found no plan satisfying every rule and constraint; the draft below is its best attempt.' }),
           planner_rationale_he: selected?.rationaleHe ?? null,
+          ...(set.axisRanking ? (() => {
+            const axis = selected
+              ? planAxisScores(
+                  Object.entries(selected.state.semesters).map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
+                  (id) => session.model.profiles.get(id),
+                )
+              : null;
+            const gradeNote = set.axisRanking.gradeTier !== 'off' && axis?.grade.value !== null && axis
+              ? (set.axisRanking.orderChangedByGrade
+                  ? `הדירוג הושפע מהדגש שביקשת על ממוצע הציונים: התוכנית המומלצת עם ממוצע היסטורי משוקלל ${axis.grade.value.toFixed(1)} (על ${axis.grade.gradedHours} מתוך ${axis.grade.totalHours} ש״ש עם נתון).`
+                  : `הדגש שביקשת על ממוצע הציונים נלקח בחשבון בדירוג (ממוצע היסטורי משוקלל ${axis.grade.value.toFixed(1)}, על ${axis.grade.gradedHours} מתוך ${axis.grade.totalHours} ש״ש עם נתון), ולא שינה את הסדר הפעם.`)
+              : null;
+            const marketNote = (set.axisRanking.marketWeight ?? 0) > 0
+              ? 'שוק עבודה: אין נתון מדויק עדיין, לכן משקל השוק לא שינה את הדירוג.'
+              : null;
+            return {
+              axis_ranking: {
+                grade_weight: set.axisRanking.gradeWeight,
+                grade_tier: set.axisRanking.gradeTier,
+                order_changed_by_grade: set.axisRanking.orderChangedByGrade,
+                market_weight: set.axisRanking.marketWeight,
+                market_status: set.axisRanking.marketStatus,
+              },
+              ...([gradeNote, marketNote].filter(Boolean).length
+                ? { axis_ranking_note_he: [gradeNote, marketNote].filter(Boolean).join(' ') }
+                : {}),
+            };
+          })() : {}),
           ...(session.lockConflicts.length ? { lock_conflicts: lockConflictRows(session), lock_conflicts_note: LOCK_CONFLICT_NOTE } : {}),
           plan: planSummary(session),
           ...(session.projectedPlacements().length ? { projected_placements: session.projectedPlacements(), offering_note: OFFERING_NOTE } : {}),
