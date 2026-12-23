@@ -35,10 +35,14 @@ export function conversationProposalToModel(input: ConversationProposal): Genera
       peakHours: alternative.workload.peak_hours,
       totalHours: alternative.workload.total_hours,
       activePeriods: alternative.workload.active_periods,
+      ...(alternative.workload.partial
+        ? { partial: true, unknownCourseIds: [...(alternative.workload.unknown_course_ids ?? [])] }
+        : {}),
     },
     ...(alternative.semester_loads ? {
       semesterLoads: alternative.semester_loads.map((load) => ({
         semesterId: load.semester_id, hours: load.hours, overUserCap: load.over_user_cap, overHardCap: load.over_hard_cap,
+        ...(load.partial ? { partial: true } : {}),
       })),
     } : {}),
     ...(typeof alternative.degree_hours === 'number' ? { degreeHours: alternative.degree_hours } : {}),

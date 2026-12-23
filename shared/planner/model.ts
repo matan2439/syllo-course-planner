@@ -240,11 +240,20 @@ export interface GeneratedPlanModel {
     labelHe: string
     differencesHe: string[]
     differences?: Array<{ kind: 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods'; textHe: string; courseIds?: string[] }>
-    workload: { peakHours: number; totalHours: number; activePeriods: number }
+    workload: {
+      peakHours: number; totalHours: number; activePeriods: number
+      /** True when a counted course has no known hours: peak/total are a floor, not exact. */
+      partial?: boolean
+      unknownCourseIds?: string[]
+    }
     /** Degree requirements recomputed by the server for this alternative's plan. */
     requirementsValidation?: BoardRequirementsModel
     /** Weekly hours per semester with the server's cap verdicts. */
-    semesterLoads?: Array<{ semesterId: string; hours: number; overUserCap: boolean; overHardCap: boolean }>
+    semesterLoads?: Array<{
+      semesterId: string; hours: number; overUserCap: boolean; overHardCap: boolean
+      /** True when a course in this semester has no known hours: `hours` is a floor. */
+      partial?: boolean
+    }>
     /** Degree total as the engine validated it; the preview badge shows this verbatim. */
     degreeHours?: number
   }>

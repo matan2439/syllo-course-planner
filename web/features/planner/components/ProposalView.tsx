@@ -51,6 +51,7 @@ export default function ProposalView({
   const added = bySemester.reduce((n, semester) => n + semester.changed.filter((c) => c.marker === 'new').length, 0)
   const loadOf = (semesterId: string) => semesterLoads?.find((load) => load.semesterId === semesterId)
   const totalHours = semesterLoads?.reduce((sum, load) => sum + load.hours, 0)
+  const totalPartial = semesterLoads?.some((load) => load.partial)
   const explanation = intentOutcome && (intentOutcome.honored.length + intentOutcome.partiallyHonored.length + intentOutcome.unmet.length + intentOutcome.notesHe.length) > 0
 
   // Bounded height + own scroll region: the proposal sits under the chat in a
@@ -68,7 +69,7 @@ export default function ProposalView({
         <div aria-label="סיכום ההצעה" className="flex flex-wrap gap-1.5 text-xs">
           <Chip tone="good">+{added} נוספו</Chip>
           {removed.length > 0 && <Chip tone="bad">−{removed.length} הוסרו</Chip>}
-          {typeof totalHours === 'number' && totalHours > 0 && <Chip>{totalHours} ש״ש בהצעה</Chip>}
+          {typeof totalHours === 'number' && totalHours > 0 && <Chip>{totalHours} ש״ש בלוח אחרי ההצעה{totalPartial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''}</Chip>}
         </div>
       </header>
 
@@ -125,7 +126,7 @@ export default function ProposalView({
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="text-xs font-bold">{semester.title}</h3>
                   {load && <span className={`text-xs ${load.overHardCap ? 'text-red-600 dark:text-red-300' : load.overUserCap ? 'text-amber-600 dark:text-amber-300' : 'text-[var(--text-muted)]'}`}>
-                    {load.hours} ש״ש{load.overHardCap ? ' · מעל התקרה המוחלטת' : load.overUserCap ? ' · מעל התקרה שהגדרת' : ''}</span>}
+                    {load.hours} ש״ש{load.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''}{load.overHardCap ? ' · מעל התקרה המוחלטת' : load.overUserCap ? ' · מעל התקרה שהגדרת' : ''}</span>}
                 </div>
                 <ul className="mt-1 flex flex-col gap-0.5">
                   {semester.changed.map((course) => (

@@ -176,6 +176,9 @@ const conversationAlternativeSchema = z.object({
     peak_hours: z.number().nonnegative(),
     total_hours: z.number().nonnegative(),
     active_periods: z.number().int().nonnegative(),
+    /** Present when a counted course has no known hours: peak/total are a floor, not exact. */
+    partial: z.boolean().optional(),
+    unknown_course_ids: z.array(z.string().trim().min(1).max(256)).max(256).optional(),
   }).strict(),
   /** Degree requirements recomputed for THIS alternative (absent when the board ships no base snapshot). */
   requirements_validation: boardRequirementsValidationSchema.optional(),
@@ -185,6 +188,8 @@ const conversationAlternativeSchema = z.object({
     hours: z.number().nonnegative(),
     over_user_cap: z.boolean(),
     over_hard_cap: z.boolean(),
+    /** Present when a course in this semester has no known hours: `hours` is a floor. */
+    partial: z.boolean().optional(),
   }).strict()).max(64).optional(),
   /** Degree total as the engine validated it (prior + in-progress + placed, deduplicated). */
   degree_hours: z.number().nonnegative().optional(),
