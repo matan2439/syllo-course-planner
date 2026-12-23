@@ -168,7 +168,7 @@ const conversationAlternativeSchema = z.object({
   label_he: boundedText,
   differences_he: z.array(boundedText).max(32),
   differences: z.array(z.object({
-    kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average']),
+    kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average', 'gateway_assessment']),
     text_he: boundedText,
     course_ids: z.array(z.string().trim().min(1).max(256)).max(64).optional(),
   }).strict()).max(32).optional(),
