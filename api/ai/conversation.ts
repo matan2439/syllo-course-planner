@@ -47,7 +47,7 @@ import type { CommittedBoard } from './board_repository';
 import type { AcademicContextRecord } from './academic_context_store';
 import type { AcademicContextStore } from './academic_context_store';
 import { loadLocalBoardJson } from './board_loader';
-import { completedCategoryCountsFromContext, identifiedCourseIdsFromContext, recomputeRequirements } from './requirements_recompute';
+import { completedCategoryCountsFromContext, completedCourseIdsFromContext, identifiedCourseIdsFromContext, recomputeRequirements } from './requirements_recompute';
 import { degreeHours } from './planner_goals';
 import type { PreferenceProfile } from './preference_model';
 import { applyConversationClarificationAnswers, withCompletedCredit } from './conversation_clarification';
@@ -701,7 +701,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       wireAlternatives = wireAlternatives.map((alternative) => {
         const requirements = recomputeRequirements(programBoard, alternative.semesters.map((semester) => ({
           semesterId: semester.semester_id, courseIds: semester.course_ids,
-        })), completedCategoryCountsFromContext(context), identifiedCourseIdsFromContext(context));
+        })), completedCategoryCountsFromContext(context), identifiedCourseIdsFromContext(context), completedCourseIdsFromContext(context));
         // Per-semester load and the server's cap verdicts (the student's own cap and the hard
         // cap), from the plan-only semesters — the same basis validate_plan reports. The
         // augmented wire semesters also carry unmanaged committed courses (completed /

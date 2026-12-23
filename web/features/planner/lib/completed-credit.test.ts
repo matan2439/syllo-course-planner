@@ -1,4 +1,4 @@
-import { alignPreviewRequirements, completedHoursBeyondBoard } from './completed-credit'
+import { alignPreviewRequirements, completedHoursBeyondBoard, unnamedCompletedHours } from './completed-credit'
 
 test('named completed courses off the board count toward the quota badge', () => {
   expect(completedHoursBeyondBoard({
@@ -55,4 +55,38 @@ test('preview badge lands on the engine-validated degree total, not planned + pr
   // No server total (older payloads) leaves the snapshot untouched.
   expect(alignPreviewRequirements(requirements, 8, null)).toBe(requirements)
   expect(alignPreviewRequirements(requirements, 8, undefined)).toBe(requirements)
+})
+
+test('unnamed שער רוח hours already in planned hours are not added again via the prior total', () => {
+  // Live regression (+2): prior total 12 already contains the counted שער רוח
+  // course (2), and the server planned hours already contain it too, so only
+  // the other 10 completed hours are beyond the board — not 12.
+  expect(completedHoursBeyondBoard({
+    completedCredit: { a: 4, b: 6 }, onBoardIds: new Set(), priorHours: 12, unnamedCompletedHours: 2,
+  })).toBe(10)
+  // Counter-only credit: nothing beyond the board, it is inside planned hours.
+  expect(completedHoursBeyondBoard({
+    completedCredit: undefined, onBoardIds: new Set(), priorHours: 2, unnamedCompletedHours: 2,
+  })).toBe(0)
+  // Invalid unnamed hours fall back to the previous arithmetic.
+  expect(completedHoursBeyondBoard({
+    completedCredit: { a: 4 }, onBoardIds: new Set(), priorHours: null, unnamedCompletedHours: Number.NaN,
+  })).toBe(4)
+})
+
+test('unnamedCompletedHours mirrors the server: counter total minus named, uniform hours only', () => {
+  const courseHoursByCategory = { shaar_ruach: [2, 2, null], mixed: [3, 4] }
+  // One counted, none named: 2 hours already inside planned hours.
+  expect(unnamedCompletedHours({ counts: { shaar_ruach: 1 }, courseHoursByCategory })).toBe(2)
+  // The same course also named: the counter already contains it, nothing unnamed.
+  expect(unnamedCompletedHours({
+    counts: { shaar_ruach: 1 }, namedCompletedByCategory: { shaar_ruach: 1 }, courseHoursByCategory,
+  })).toBe(0)
+  // Two counted, one named: one genuinely unnamed course remains.
+  expect(unnamedCompletedHours({
+    counts: { shaar_ruach: 2 }, namedCompletedByCategory: { shaar_ruach: 1 }, courseHoursByCategory,
+  })).toBe(2)
+  // Mixed-hours category is not guessed, exactly like the server.
+  expect(unnamedCompletedHours({ counts: { mixed: 1 }, courseHoursByCategory })).toBe(0)
+  expect(unnamedCompletedHours({})).toBe(0)
 })

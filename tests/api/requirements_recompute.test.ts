@@ -2,7 +2,7 @@ import { buildConstraintModel } from '../../api/ai/planner_model';
 import { validateCandidate } from '../../api/ai/planner_validate';
 import { boardRequirementsValidationSchema } from '../../shared/planner/wire';
 import { requirementsToModel } from '../../shared/planner/adapters';
-import { identifiedCourseIdsFromContext, normalizeCourseIdLikePython, recomputeRequirements } from '../../api/ai/requirements_recompute';
+import { completedCourseIdsFromContext, identifiedCourseIdsFromContext, normalizeCourseIdLikePython, recomputeRequirements } from '../../api/ai/requirements_recompute';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -141,6 +141,41 @@ describe('unnamed completed category courses count toward total credits (שער 
     const r = recomputeRequirements(board, plan, { mixed: 1 })!;
     expect(r.planned_hours).toBe(2);
     expect(r.unknown_hours_courses).toBe(1);
+  });
+
+  test('a שער רוח course reported by name AND in the counter counts once, not twice (+2 regression)', () => {
+    // Counter is a total ("שער רוח שהשלמתי"): SR2 named completed + counter 1
+    // is ONE completed course, so no unnamed hours join the board's SR1 (2).
+    // (Before the dedup this returned 4: the same course counted twice.)
+    const r = recomputeRequirements(board, plan, { shaar_ruach: 1 }, ['SR2'], ['SR2'])!;
+    expect(r.planned_hours).toBe(2);
+    expect(r.category_results.find((c) => c.category_id === 'shaar_ruach'))
+      .toMatchObject({ selected_count: 2, satisfied: false, missing_count: 1 });
+  });
+
+  test('counter beyond the named completed courses still counts the unnamed remainder', () => {
+    const r = recomputeRequirements(board, plan, { shaar_ruach: 2 }, ['SR2'], ['SR2'])!;
+    expect(r.planned_hours).toBe(4); // SR1 placed + 1 genuinely unnamed, 2 each (named SR2 is off-board)
+    expect(r.category_results.find((c) => c.category_id === 'shaar_ruach'))
+      .toMatchObject({ selected_count: 3, satisfied: true });
+  });
+
+  test('currently-taking is progress but does not shrink the completed counter', () => {
+    // SR2 currently taking (identified progress, not completed) + 1 completed
+    // counted unnamed = 2 distinct courses toward the category.
+    const r = recomputeRequirements(board, plan, { shaar_ruach: 1 }, ['SR2'], [])!;
+    expect(r.planned_hours).toBe(4); // SR1 placed + 1 unnamed completed
+    expect(r.category_results.find((c) => c.category_id === 'shaar_ruach')?.selected_count).toBe(3);
+  });
+
+  test('completedCourseIdsFromContext reads completed only, normalized and deduped', () => {
+    const context = { personal_status: {
+      completed: [{ course_id: '05422400' }, { course_id: '0542-2400' }, { course_id: 7 }, {}],
+      currently_taking: [{ course_id: '0512-1204' }],
+    } };
+    expect(completedCourseIdsFromContext(context)).toEqual(['0542-2400']);
+    expect(completedCourseIdsFromContext(null)).toEqual([]);
+    expect(completedCourseIdsFromContext({})).toEqual([]);
   });
 });
 

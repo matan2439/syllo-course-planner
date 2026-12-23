@@ -81,12 +81,28 @@ export function identifiedCourseIdsFromContext(planContext: unknown): string[] {
   }))];
 }
 
+/**
+ * Named COMPLETED course ids only (not currently-taking). The category counter
+ * ("שער רוח שהשלמתי") is a total of completed courses in the category, so a
+ * named completed course in that category is already inside the count and
+ * must not be added again as an unnamed one.
+ */
+export function completedCourseIdsFromContext(planContext: unknown): string[] {
+  const status = (planContext as { personal_status?: Record<string, unknown> } | null)?.personal_status;
+  const entries = status?.completed;
+  if (!Array.isArray(entries)) return [];
+  return [...new Set(entries.flatMap(entry =>
+    typeof entry?.course_id === 'string' ? [normalizeCourseIdLikePython(entry.course_id)] : []))];
+}
+
 export function recomputeRequirements(
   boardJson: any,
   semesters: ReadonlyArray<{ semesterId: string; courseIds: readonly string[] }>,
   /** Unnamed completed courses per category (see completedCategoryCountsFromContext). Counted, never listed. */
   unidentifiedCompletedByCategory: Readonly<Record<string, number>> = {},
   identifiedProgress: readonly string[] = [],
+  /** Named completed ids (see completedCourseIdsFromContext): already inside the category counts above. */
+  identifiedCompleted: readonly string[] = [],
 ): RecomputedRequirements | null {
   const meta = boardJson?.metadata;
   const block = meta?.program_requirements_categories;
@@ -166,6 +182,20 @@ export function recomputeRequirements(
   const mandatoryIds = (block.mandatory_course_ids as string[]).map((c) => normalizeCourseIdLikePython(String(c)));
   const missingMandatory = mandatoryIds.filter((id) => !allCourseIds.has(id));
 
+  // The category counter is a TOTAL ("שער רוח שהשלמתי (מתוך 3)"), so named
+  // completed courses in the category are already inside it: only the part of
+  // the count beyond them is genuinely unnamed. Without this, one שער רוח
+  // course reported both by name and in the counter counted twice (+2 ש"ש).
+  const namedCompleted = new Set<string>([
+    ...completed,
+    ...identifiedCompleted.map((c) => normalizeCourseIdLikePython(String(c))),
+  ]);
+  const effectiveUnnamed = (cat: CategoryBlock): number => {
+    const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
+    const namedInPool = [...namedCompleted].filter((id) => pool.has(id)).length;
+    return Math.max(0, (unidentifiedCompletedByCategory[cat.category_id] ?? 0) - namedInPool);
+  };
+
   const categoryResults: RecomputedRequirements['category_results'] = [];
   const missingRequiredCategories: string[] = [];
   let coreSelected = 0;
@@ -174,7 +204,7 @@ export function recomputeRequirements(
     const needsReview = Boolean(cat.needs_review);
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const selected = [...allCourseIds].filter((id) => pool.has(id)).sort();
-    const count = selected.length + (unidentifiedCompletedByCategory[cat.category_id] ?? 0);
+    const count = selected.length + effectiveUnnamed(cat);
     const satisfied = count >= minCourses;
     if (cat.is_core) coreSelected += count;
     if (minCourses > 0 && !needsReview && !satisfied) missingRequiredCategories.push(cat.category_id);
@@ -196,7 +226,7 @@ export function recomputeRequirements(
   // credits (docs/requirements/shaar-ruach-credits.md). Their weight is the category's uniform
   // per-course hours (every שער רוח course is 2); a mixed-hours pool can't be credited blindly.
   for (const cat of categories) {
-    const count = unidentifiedCompletedByCategory[cat.category_id] ?? 0;
+    const count = effectiveUnnamed(cat);
     if (count <= 0) continue;
     const known = new Set(cat.course_ids.map((c) => hoursById.get(normalizeCourseIdLikePython(String(c))))
       .filter((h): h is number => typeof h === 'number'));
