@@ -665,6 +665,53 @@ describe('no exposed alternative places a new course outside the allowed window'
     ])).toEqual([{ course_id: 'BETA', semester_id: 'year_3_semester_b' }])
   })
 
+  test('from_semester_id=year_3_semester_b: no alternative places a new course in year_3_semester_a or earlier', async () => {
+    const session = await newSession(KNOWN_COURSE_PREFERENCES, withYear3, 3)
+    const built = await callTool(session, 'build_plan', { only_years: null, from_semester_id: 'year_3_semester_b', start_over: null })
+    expect(built).toMatchObject({ scope_from_semester_id: 'year_3_semester_b' })
+    expect(session.scopeFromSemesterId).toBe('year_3_semester_b')
+    // The engine itself was constrained: nothing new before ג׳-ב׳ in the draft.
+    expect(session.outOfScopePlacements()).toEqual([])
+    expect(session.outOfWindowPlacements()).toEqual([])
+    // …and the exposure filter binds every alternative (א׳/ב׳/ג׳), not just the draft.
+    const alternatives = [
+      // MAND committed in ג׳-א׳ is exempt; ALPHA in ג׳-ב׳ is exactly on the bound.
+      { candidateId: 'a', semesters: [
+        { semesterId: 'year_3_semester_a', courseIds: ['MAND'] },
+        { semesterId: 'year_3_semester_b', courseIds: ['ALPHA'] }] },
+      { candidateId: 'b', semesters: [{ semesterId: 'year_3_semester_a', courseIds: ['BETA'] }] },
+      { candidateId: 'c', semesters: [{ semesterId: 'year_2_semester_b', courseIds: ['ALPHA'] }] },
+    ]
+    const exposed = alternativesInWindow(alternatives, session.alternativeWindow())
+    expect(exposed.map((alternative) => alternative.candidateId)).toEqual(['a'])
+    for (const alternative of exposed) {
+      expect(session.outOfWindowPlacements(alternative.semesters)).toEqual([])
+    }
+    // An unknown semester id is refused, never guessed.
+    expect(await callTool(session, 'build_plan', { only_years: null, from_semester_id: 'year_9_semester_a', start_over: null }))
+      .toMatchObject({ accepted: false })
+  })
+
+  test('explicitly planning the current semester is allowed; without the parameter it stays excluded', async () => {
+    const session = await newSession(KNOWN_COURSE_PREFERENCES, withYear3, 3)
+    const current = currentSemesterId(3, new Date())!
+    // Default (no from_semester_id): a new course in the current semester is out of window.
+    expect(session.scopeFromSemesterId).toBeUndefined()
+    expect(session.outOfWindowPlacements([{ semesterId: current, courseIds: ['BETA'] }]))
+      .toEqual([{ course_id: 'BETA', semester_id: current }])
+    // Explicit request for the current semester: the bound is exactly it (inclusive).
+    const built = await callTool(session, 'build_plan', { only_years: null, from_semester_id: current, start_over: null })
+    expect(built).toMatchObject({ scope_from_semester_id: current })
+    expect(session.outOfWindowPlacements([{ semesterId: current, courseIds: ['BETA'] }])).toEqual([])
+    expect(session.outOfWindowPlacements([{ semesterId: 'year_2_semester_b', courseIds: ['BETA'] }]))
+      .toEqual([{ course_id: 'BETA', semester_id: 'year_2_semester_b' }])
+    // Clearing the scope restores the default window.
+    await callTool(session, 'build_plan', { only_years: null, from_semester_id: null, start_over: null })
+    expect(session.scopeFromSemesterId).toBeUndefined()
+    expect(session.outOfWindowPlacements([{ semesterId: current, courseIds: ['BETA'] }]))
+      .toEqual([{ course_id: 'BETA', semester_id: current }])
+  })
+
   test('submit_proposal refuses a draft whose new courses sit in a past semester', async () => {
     const session = await newSession(KNOWN_COURSE_PREFERENCES, withYear3, 3)
     await callTool(session, 'build_plan', { only_years: [4], start_over: null })
