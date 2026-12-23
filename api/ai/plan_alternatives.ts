@@ -49,17 +49,22 @@ export interface PlanDifference {
 
 /**
  * The window new courses may land in: the degree years the student asked to
- * plan (when scoped) and strictly AFTER the current semester. A course the
- * student already placed in a semester is never "new" there, so committed
- * placements in the current/past semesters stay untouched.
+ * plan (when scoped) and, by default, strictly AFTER the current semester.
+ * When the student explicitly asked to plan from a given semester
+ * (`fromSemesterId` — "מג׳-ב׳ והלאה", or the current semester itself), that
+ * semester is the exact lower bound instead: new courses may land in it,
+ * never before it. A course the student already placed in a semester is
+ * never "new" there, so committed placements before the bound stay untouched.
  */
 export interface AlternativeWindow {
   committedPlacements: ReadonlyMap<string, readonly string[]>;
   scopeYears?: readonly number[];
   currentSemesterId?: string | null;
+  /** Explicit lower bound semester (inclusive); replaces the after-current default. */
+  fromSemesterId?: string | null;
 }
 
-const semesterOrdinal = (semesterId: string): number | null => {
+export const semesterOrdinal = (semesterId: string): number | null => {
   const slot = /^year_(\d+)_semester_([ab])$/.exec(semesterId);
   return slot ? Number(slot[1]) * 2 + (slot[2] === 'b' ? 1 : 0) : null;
 };
@@ -70,12 +75,17 @@ export function placementsOutsideWindow(
   window: AlternativeWindow,
 ): Array<{ course_id: string; semester_id: string }> {
   const currentOrdinal = window.currentSemesterId ? semesterOrdinal(window.currentSemesterId) : null;
+  const fromOrdinal = window.fromSemesterId ? semesterOrdinal(window.fromSemesterId) : null;
   return semesters.flatMap(({ semesterId, courseIds }) => {
     const ordinal = semesterOrdinal(semesterId);
     const outsideScope = Boolean(window.scopeYears?.length)
       && !window.scopeYears!.includes(Number(/^year_(\d+)_/.exec(semesterId)?.[1] ?? 0));
-    const currentOrPast = currentOrdinal !== null && ordinal !== null && ordinal <= currentOrdinal;
-    if (!outsideScope && !currentOrPast) return [];
+    // An explicit from-semester is the exact bound (inclusive); without one,
+    // the default excludes the current semester and everything before it.
+    const beforeWindow = ordinal !== null && (fromOrdinal !== null
+      ? ordinal < fromOrdinal
+      : currentOrdinal !== null && ordinal <= currentOrdinal);
+    if (!outsideScope && !beforeWindow) return [];
     return [...new Set(courseIds)]
       .filter((courseId) => !window.committedPlacements.get(courseId)?.includes(semesterId))
       .map((course_id) => ({ course_id, semester_id: semesterId }));
@@ -83,8 +93,9 @@ export function placementsOutsideWindow(
 }
 
 /**
- * Hard filter before exposure: an alternative that places a new course in the
- * current/past semester or outside the requested years is dropped, never
+ * Hard filter before exposure: an alternative that places a new course before
+ * the window (current/past by default, or before an explicit from-semester)
+ * or outside the requested years is dropped, never
  * shown as-is. The recommended alternative is filtered too — the caller
  * keeps its own validated draft, so dropping extras never empties the set.
  */
