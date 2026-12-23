@@ -10,7 +10,7 @@ import NativePlannerBoard from './NativePlannerBoard'
 import type { LegendCategory } from './CategoryLegend'
 import ProgressBadge, { type CategoryProgress } from './ProgressBadge'
 import { buildQuotaOverflowBreakdown } from '../lib/quota-overflow'
-import { alignPreviewRequirements, completedHoursBeyondBoard } from '../lib/completed-credit'
+import { alignPreviewRequirements, completedHoursBeyondBoard, unnamedCompletedHours } from '../lib/completed-credit'
 import { useLocale } from '../../locale/LocaleProvider'
 
 type Highlight = { semesterId: string; key: number } | null
@@ -85,7 +85,26 @@ export default function CurrentPlanSection({
   useEffect(() => { setProgressSlot(document.getElementById('shell-progress-slot')) }, [])
   const shown = previewBoard ?? current
   const onBoard = new Set(shown.semesters.flatMap((semester) => semester.courses.map((course) => course.courseId)))
-  const completedHours = completedHoursBeyondBoard({ completedCredit, onBoardIds: onBoard, priorHours })
+  // The unnamed category counter ("שער רוח שהשלמתי") is a total: named completed
+  // courses in the category are already inside it, and its remaining hours are
+  // already inside the server planned hours — count that credit once.
+  const namedCompletedByCategory: Record<string, number> = {}
+  for (const id of Object.keys(completedCredit ?? {})) {
+    const categoryId = shown.courseCatalog[id]?.programCategoryId
+    if (categoryId) namedCompletedByCategory[categoryId] = (namedCompletedByCategory[categoryId] ?? 0) + 1
+  }
+  const courseHoursByCategory: Record<string, (number | null)[]> = {}
+  for (const course of Object.values(shown.courseCatalog)) {
+    if (!course.programCategoryId) continue
+    const hours = course.halfHours == null ? null : fromHalfHours(course.halfHours)
+    ;(courseHoursByCategory[course.programCategoryId] ??= []).push(hours)
+  }
+  const completedHours = completedHoursBeyondBoard({
+    completedCredit, onBoardIds: onBoard, priorHours,
+    unnamedCompletedHours: unnamedCompletedHours({
+      counts: completedCategoryCounts, namedCompletedByCategory, courseHoursByCategory,
+    }),
+  })
   const adaptedRequirements = adaptRequirementsFromModel(shown)
   // Previewing a proposal: the badge must show the total the engine validated,
   // not planned(augmented board) + entered prior, which double-counts credit.
@@ -105,7 +124,8 @@ export default function CurrentPlanSection({
       ...completedIds.filter((id) => shown.courseCatalog[id]?.programCategoryId === c.id),
     ])
     const hours = [...ids].reduce((sum, id) => sum + hoursOf(id), 0)
-    return [c.id, { hours: Math.round(hours * 10) / 10, count: ids.size + (completedCategoryCounts[c.id] ?? 0) }]
+    const unnamed = Math.max(0, (completedCategoryCounts[c.id] ?? 0) - (namedCompletedByCategory[c.id] ?? 0))
+    return [c.id, { hours: Math.round(hours * 10) / 10, count: ids.size + unnamed }]
   }))
   // Over-quota explanation: split the server total into completed / locked
   // mandatory / flexible hours from the shown placements (display sums only).
