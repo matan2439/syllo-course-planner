@@ -58,3 +58,14 @@ test('a proposal with only confirmed offerings shows no estimate note', () => {
   render(<ProposalView {...base} removed={[]} onApply={jest.fn()} />)
   expect(screen.queryByRole('note', { name: 'זמינות צפויה' })).toBeNull()
 })
+
+test('the proposal card quotes the validated degree total against the quota, like the board header', () => {
+  render(<ProposalView {...base} removed={[]} onApply={jest.fn()} degreeHours={185} degreeRequiredHours={185} />)
+  expect(screen.getByLabelText('סיכום ההצעה')).toHaveTextContent('סה״כ לתואר אחרי ההצעה: 185/185 ש״ש — בדיוק במכסה')
+})
+
+test('an over-quota proposal names the excess on the card instead of only the board load', () => {
+  render(<ProposalView {...base} removed={[]} onApply={jest.fn()} degreeHours={189} degreeRequiredHours={185} />)
+  expect(screen.getByLabelText('סיכום ההצעה')).toHaveTextContent('189/185')
+  expect(screen.getByLabelText('סיכום ההצעה')).toHaveTextContent('חריגה של 4 ש״ש מעל המכסה')
+})

@@ -567,6 +567,8 @@ export default function NativePlannerJourney({
             draft={draft ?? buildDraftVM(proposal, current)}
             intentOutcome={proposal.intentOutcome}
             semesterLoads={selectedAlternative?.semesterLoads}
+            degreeHours={selectedAlternative?.degreeHours ?? null}
+            degreeRequiredHours={degreeRequirements?.totalRequiredHours ?? adaptRequirementsFromModel(current)?.totalRequiredHours ?? null}
             removed={removed}
             stale={stale}
             staleReason={staleReason}

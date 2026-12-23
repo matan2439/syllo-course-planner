@@ -1,4 +1,4 @@
-import { buildQuotaOverflowBreakdown, type QuotaPlacement } from './quota-overflow'
+import { buildQuotaBreakdown, buildQuotaOverflowBreakdown, type QuotaPlacement } from './quota-overflow'
 
 const placement = (courseId: string, hours: number | null, isMandatory: boolean): QuotaPlacement =>
   ({ courseId, hours, isMandatory })
@@ -12,8 +12,10 @@ test('192/185: splits the overflow into completed, locked mandatory and flexible
     ],
   })
   expect(breakdown).toEqual({
-    totalHours: 192, requiredHours: 185, overflowHours: 7,
-    completedHours: 100, lockedMandatoryHours: 70, lockedMandatoryCount: 2,
+    totalHours: 192, requiredHours: 185, overflowHours: 7, remainingHours: 0,
+    completedHours: 100, unnamedCompletedHours: 0,
+    lockedMandatoryHours: 70, lockedMandatoryCount: 2,
+    gatewayHours: 0, gatewayCount: 0,
     flexibleHours: 22, flexibleCount: 2, otherHours: 0, unknownHoursCount: 0,
   })
 })
@@ -46,4 +48,39 @@ test('unattributable remainder and unknown hours are reported, not hidden', () =
   const parts = breakdown!.completedHours + breakdown!.lockedMandatoryHours
     + breakdown!.flexibleHours + breakdown!.otherHours
   expect(parts).toBe(breakdown!.totalHours)
+})
+
+test('exactly at quota (185/185) still breaks down, incl. שער רוח and unnamed completed credit', () => {
+  const breakdown = buildQuotaBreakdown({
+    // planned includes 2 unnamed שער רוח hours the server counted.
+    plannedHours: 85, completedHours: 100, totalRequiredHours: 185, unnamedCompletedHours: 2,
+    placements: [
+      placement('M-1', 60, true),
+      { courseId: 'G-1', hours: 2, isMandatory: false, isGateway: true },
+      { courseId: 'G-2', hours: 2, isMandatory: false, isGateway: true },
+      placement('E-1', 19, false),
+    ],
+  })
+  expect(breakdown?.overflowHours).toBe(0)
+  expect(breakdown?.remainingHours).toBe(0)
+  expect(breakdown?.gatewayHours).toBe(4)
+  expect(breakdown?.gatewayCount).toBe(2)
+  expect(breakdown?.unnamedCompletedHours).toBe(2)
+  const parts = breakdown!.completedHours + breakdown!.unnamedCompletedHours
+    + breakdown!.lockedMandatoryHours + breakdown!.flexibleHours + breakdown!.otherHours
+  expect(parts).toBe(185)
+  // The overflow-only view stays null at quota.
+  expect(buildQuotaOverflowBreakdown({
+    plannedHours: 85, completedHours: 100, totalRequiredHours: 185, placements: [],
+  })).toBeNull()
+})
+
+test('under quota reports the remaining hours and still reconciles', () => {
+  const breakdown = buildQuotaBreakdown({
+    plannedHours: 50, completedHours: 100, totalRequiredHours: 185,
+    placements: [placement('M-1', 40, true), placement('E-1', 10, false)],
+  })
+  expect(breakdown?.totalHours).toBe(150)
+  expect(breakdown?.remainingHours).toBe(35)
+  expect(breakdown?.overflowHours).toBe(-35)
 })
