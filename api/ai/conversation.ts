@@ -57,6 +57,7 @@ import { DeterministicProposalExplanationCapability } from './proposal_explanati
 import { DeterministicCandidateDecisionCapability } from './candidate_decision';
 import { loadBoardWithAddedSemesters } from './student_semesters';
 import { agentTranscript, finishSessionTurn, plannerSessionsEnabled, sessionView, startSessionTurn, type TurnStart } from './planning_session_service';
+import { recordedContextLinesHe, unknownHistoryNoticeHe, type ContextSnapshot } from './context_transparency';
 import type { PlannerSessionStore } from './planner_session_store';
 
 type AgentModelConfig = { model: string | Model; name: string };
@@ -296,6 +297,14 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         academic_status_digest: string;
         preference_digest: string;
       } | undefined;
+      // What the student had saved before this turn: the baseline for the
+      // "נרשם: …" receipts, so a save during the turn is never silent.
+      const cloneSnapshot = (value: unknown) => JSON.parse(JSON.stringify(value ?? {})) as Record<string, unknown>;
+      const contextBeforeTurn: ContextSnapshot = {
+        personalStatus: cloneSnapshot(personalStatus),
+        preferences: cloneSnapshot(preferences),
+        planContext: cloneSnapshot(context),
+      };
 
       if (parsed.data.clarification_answers?.length) {
         const merged = applyConversationClarificationAnswers({
@@ -387,6 +396,32 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         store: sessionStore, ownerId: owner.ownerId, programId: parsed.data.program_id, start: sessionStart,
         session, userText: latestUserText, assistantText, board: boardSnapshot,
       });
+      const profileBeforeTurn = cloneSnapshot(session.planning.profile);
+      /**
+       * Transparency fields for the final reply body (streaming is untouched:
+       * they ride the same result line as context_update). Receipts name what
+       * this turn saved; the history notice states the assumption a plan
+       * rests on while the completed-course history is unknown/partial.
+       */
+      const transparencyFields = () => {
+        const effectivePersonal = session.academicStatusChanged
+          ? ((session.input.planContext.personal_status ?? {}) as Record<string, unknown>)
+          : personalStatus;
+        const recorded = recordedContextLinesHe(
+          { ...contextBeforeTurn, profile: profileBeforeTurn },
+          {
+            personalStatus: effectivePersonal,
+            preferences: session.preferences,
+            planContext: session.academicStatusChanged ? session.input.planContext : context,
+            profile: session.planning.profile as unknown as Record<string, unknown>,
+          },
+        );
+        const historyNotice = unknownHistoryNoticeHe(effectivePersonal);
+        return {
+          ...(recorded.length ? { recorded_he: recorded } : {}),
+          ...(historyNotice ? { history_notice_he: historyNotice } : {}),
+        };
+      };
 
       if (streaming) {
         res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
@@ -485,6 +520,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           events,
           next_action: 'ask',
           ...(contextUpdate ? { context_update: contextUpdate } : {}),
+          ...transparencyFields(),
           academic_decision: {
             engine: 'AcademicDecisionAgent',
             ready_to_plan: false,
@@ -523,6 +559,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             events,
             next_action: 'ask',
             ...(contextUpdate ? { context_update: contextUpdate } : {}),
+            ...transparencyFields(),
             academic_decision: {
               engine: academicDecision.orchestration.engine,
               ready_to_plan: false,
@@ -544,6 +581,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           events: boundEvents(agent.events),
           next_action: agent.outcome === 'conversation' ? agent.nextAction : undefined,
           ...(contextUpdate ? { context_update: contextUpdate } : {}),
+          ...transparencyFields(),
         });
         return;
       }
@@ -825,6 +863,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           },
         } : undefined,
         ...(contextUpdate ? { context_update: contextUpdate } : {}),
+        ...transparencyFields(),
         proposal_id: proposalId,
         proposal: {
           proposal_id: receipt.proposalId,

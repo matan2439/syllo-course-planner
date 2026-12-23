@@ -1137,3 +1137,64 @@ describe('committed-course protection: augmentSemesters preserves unmanaged cour
     expect(semY?.course_ids).toContain('MULTI-99')
   })
 })
+
+test('a turn that saves preferences receipts what was recorded and discloses unknown history', async () => {
+  const preferences = { max_weekly_hours: 22 }
+  const handler = createConversationHandler({
+    resolveModel: () => ({ model: {} as any, name: 'test-model' }),
+    loadBoard: async () => null,
+    // No completed_knowledge marker: the history is unknown, not "none".
+    loadAcademicContext: async () => ({
+      ownerId: 'server-owner', programId: validBody.program_id,
+      digest: validBody.academic_status_digest, personalStatus: { completed: [] },
+      planContext: {}, preferences, updatedAt: 1,
+    }),
+    loadProgramBoard: () => ({ semesters: [], metadata: {} }),
+    runAgent: async ({ session }) => {
+      session.updatePreferences({ max_weekly_hours: 18, wanted_course_ids: ['0542-2400'] })
+      return { outcome: 'conversation', messageHe: 'עדכנתי.', events: [] }
+    },
+    putAcademicContext: async (input: any) => ({ ...input, updatedAt: 2 }),
+  })
+  const res = response()
+  await handler({
+    method: 'POST', headers: { cookie: `syllo_owner=${'x'.repeat(43)}` },
+    body: { ...validBody, preference_digest: preferenceDigest(preferences) },
+  } as any, res)
+
+  expect(res.statusCode).toBe(200)
+  expect(res.body.recorded_he).toEqual(expect.arrayContaining([
+    'נרשם: העדפה לכלול את 0542-2400',
+    'נרשם: מגבלת עומס של עד 18 שעות שבועיות',
+  ]))
+  expect(res.body.history_notice_he).toContain('היסטוריית הקורסים שהושלמו עדיין לא ידועה')
+  expect(res.body.history_notice_he).toContain('התכנון מניח')
+  // The new fields are part of the wire contract the client parses.
+  expect(conversationResponseSchema.safeParse(res.body).success).toBe(true)
+})
+
+test('known history gets no notice, and a turn that saves nothing gets no receipts', async () => {
+  const preferences = { max_weekly_hours: 22, disallowed_course_ids: [] }
+  const handler = createConversationHandler({
+    resolveModel: () => ({ model: {} as any, name: 'test-model' }),
+    loadBoard: async () => null,
+    loadAcademicContext: async () => ({
+      ownerId: 'server-owner', programId: validBody.program_id,
+      digest: validBody.academic_status_digest,
+      personalStatus: { completed: [], completed_knowledge: { status: 'known', provenance: 'explicit_user' } },
+      planContext: {}, preferences, updatedAt: 1,
+    }),
+    loadProgramBoard: () => ({ semesters: [], metadata: {} }),
+    runAgent: async () => ({ outcome: 'conversation', messageHe: 'שלום.', events: [] }),
+    putAcademicContext: async (input: any) => ({ ...input, updatedAt: 2 }),
+  })
+  const res = response()
+  await handler({
+    method: 'POST', headers: { cookie: `syllo_owner=${'x'.repeat(43)}` },
+    body: { ...validBody, preference_digest: preferenceDigest(preferences) },
+  } as any, res)
+
+  expect(res.statusCode).toBe(200)
+  expect(res.body).not.toHaveProperty('recorded_he')
+  expect(res.body).not.toHaveProperty('history_notice_he')
+})

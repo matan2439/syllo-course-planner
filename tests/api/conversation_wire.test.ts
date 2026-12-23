@@ -112,3 +112,25 @@ test('serializes evidence-only decision explanations without private reasoning',
     },
   })).toThrow()
 })
+
+test('recorded receipts and the history notice are optional, additive wire fields', () => {
+  // A payload from before these fields existed (an old session/reply) parses.
+  const legacy = { outcome: 'conversation', message_he: 'שלום.', events: [] }
+  expect(conversationResponseSchema.parse(legacy)).toEqual(expect.objectContaining({ outcome: 'conversation' }))
+
+  const withTransparency = {
+    ...legacy,
+    recorded_he: ['נרשם: מגבלת עומס של עד 18 שעות שבועיות'],
+    history_notice_he: 'שימו לב: היסטוריית הקורסים שהושלמו עדיין לא ידועה לנו.',
+  }
+  expect(conversationResponseSchema.parse(withTransparency)).toEqual(expect.objectContaining({
+    recorded_he: ['נרשם: מגבלת עומס של עד 18 שעות שבועיות'],
+    history_notice_he: expect.stringContaining('לא ידועה'),
+  }))
+
+  // Receipts stay bounded: no unbounded or empty lines cross the wire.
+  expect(() => conversationResponseSchema.parse({
+    ...legacy, recorded_he: Array.from({ length: 9 }, () => 'נרשם: x'),
+  })).toThrow()
+  expect(() => conversationResponseSchema.parse({ ...legacy, recorded_he: [''] })).toThrow()
+})
