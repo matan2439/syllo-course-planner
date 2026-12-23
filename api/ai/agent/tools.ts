@@ -711,9 +711,13 @@ export function buildAgentTools() {
           ...((session.scopeYears || session.scopeFromSemesterId) ? {
             ...(session.scopeYears ? { scope_years: session.scopeYears } : {}),
             ...(session.scopeFromSemesterId ? { scope_from_semester_id: session.scopeFromSemesterId } : {}),
-            scope_note: selected
-              ? 'Only the requested years/semesters were planned; every course already placed outside them is unchanged.'
-              : 'The degree requirements cannot all be met inside the requested scope. Do NOT place courses outside it: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.',
+            scope_note: session.scopeFromSemesterId
+              ? (selected
+                ? `Only semesters from ${session.scopeFromSemesterId} onward were planned; every course already placed before it is unchanged.`
+                : `The degree requirements cannot all be met from ${session.scopeFromSemesterId} onward. Do NOT place courses before ${session.scopeFromSemesterId}: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.`)
+              : (selected
+                ? 'Only these degree years were planned; every course already placed in other years is unchanged.'
+                : 'The degree requirements cannot all be met inside the requested years. Do NOT place courses in other years: tell the student which requirements remain (get_requirements_gap) and ask whether to widen the scope.'),
             ...(outOfScope.length ? { out_of_scope_placements: outOfScope } : {}),
           } : {}),
           ...(outOfWindow.length ? {
