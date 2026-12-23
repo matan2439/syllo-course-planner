@@ -183,7 +183,7 @@ export default function AcademicAgentConversation({
   // What the co-pilot is doing right now (streamed), cleared when the turn ends.
   const [live, setLive] = useState<LiveTurn | null>(null)
   // Keyed by the assistant turn's index in the transcript.
-  const [turnMeta, setTurnMeta] = useState<Record<number, { steps: string[]; proposal?: ConversationProposal; highlights?: Array<{ target: string; label_he: string }> }>>({})
+  const [turnMeta, setTurnMeta] = useState<Record<number, { steps: string[]; proposal?: ConversationProposal; highlights?: Array<{ target: string; label_he: string }>; recorded?: string[]; historyNotice?: string }>>({})
   const logEndRef = useRef<HTMLDivElement | null>(null)
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   useEffect(() => {
@@ -304,7 +304,7 @@ export default function AcademicAgentConversation({
         if (inPlace && !window.matchMedia?.('(max-width: 1023px)').matches) void highlightElement(inPlace.target)
         setTurnMeta((current) => ({
           ...current,
-          [nextTranscript.length]: { steps, ...(response.proposal ? { proposal: response.proposal } : {}), ...(highlights.length ? { highlights } : {}) },
+          [nextTranscript.length]: { steps, ...(response.proposal ? { proposal: response.proposal } : {}), ...(highlights.length ? { highlights } : {}), ...(response.recorded_he?.length ? { recorded: response.recorded_he } : {}), ...(response.history_notice_he ? { historyNotice: response.history_notice_he } : {}) },
         }))
         setTranscript((current) => [...current, {
           role: 'assistant',
@@ -457,6 +457,18 @@ export default function AcademicAgentConversation({
                 </details>
               )}
               <div><span className="sr-only">העוזר: </span><ChatText text={turn.text} /></div>
+              {(turnMeta[index]?.recorded?.length ?? 0) > 0 && (
+                <ul data-testid="academic-agent-recorded" aria-label="מה נרשם מהשיחה" className="flex flex-col gap-0.5 text-xs text-[var(--text-muted)]">
+                  {turnMeta[index].recorded!.map((line) => (
+                    <li key={line}><span aria-hidden="true">✓ </span>{formatAssistantMessage(line, courseNameById)}</li>
+                  ))}
+                </ul>
+              )}
+              {turnMeta[index]?.historyNotice && (
+                <p data-testid="academic-agent-history-notice" role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/5 px-3 py-2 text-xs">
+                  {turnMeta[index].historyNotice}
+                </p>
+              )}
               {(turnMeta[index]?.highlights?.length ?? 0) > 0 && (
                 <div role="group" aria-label="הצגה על המסך" className="flex flex-wrap gap-1.5">
                   {turnMeta[index].highlights!.map((item) => (

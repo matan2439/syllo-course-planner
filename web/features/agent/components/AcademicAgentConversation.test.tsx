@@ -613,3 +613,35 @@ describe('long conversations stay sendable', () => {
     expect(screen.queryByText(/שליחת ההודעה נכשלה/)).toBeNull()
   })
 })
+
+test('shows what the turn recorded and the unknown-history assumption under the reply', async () => {
+  const send = jest.fn(async () => ({
+    outcome: 'conversation',
+    message_he: 'עדכנתי את התכנון.',
+    events: [],
+    recorded_he: ['נרשם: השלמת 0542-2400', 'נרשם: מגבלת עומס של עד 18 שעות שבועיות'],
+    history_notice_he: 'שימו לב: היסטוריית הקורסים שהושלמו ידועה רק חלקית, ולכן התכנון מניח שאין קורסים מושלמים נוספים מעבר לרשומים.',
+  } satisfies ConversationResponse))
+  render(<AcademicAgentConversation {...requestContext} sendConversationFn={send}
+    courseNameById={{ '0542-2400': 'תכן מכני (1)' }} />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'הודעה לעוזר האקדמי' }), { target: { value: 'סיימתי תכן מכני, עד 18 שעות' } })
+  fireEvent.click(screen.getByRole('button', { name: 'שלח לעוזר' }))
+
+  const recorded = await screen.findByTestId('academic-agent-recorded')
+  // Course ids in receipts expand to names, like the reply text.
+  expect(within(recorded).getByText(/נרשם: השלמת תכן מכני \(1\) \(0542-2400\)/)).toBeInTheDocument()
+  expect(within(recorded).getByText(/נרשם: מגבלת עומס של עד 18 שעות שבועיות/)).toBeInTheDocument()
+  expect(screen.getByTestId('academic-agent-history-notice')).toHaveTextContent('ידועה רק חלקית')
+})
+
+test('a reply without receipts or a history notice renders neither', async () => {
+  const send = jest.fn(async () => ({
+    outcome: 'conversation', message_he: 'שלום.', events: [],
+  } satisfies ConversationResponse))
+  render(<AcademicAgentConversation {...requestContext} sendConversationFn={send} />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'הודעה לעוזר האקדמי' }), { target: { value: 'היי' } })
+  fireEvent.click(screen.getByRole('button', { name: 'שלח לעוזר' }))
+  await screen.findByText('שלום.')
+  expect(screen.queryByTestId('academic-agent-recorded')).toBeNull()
+  expect(screen.queryByTestId('academic-agent-history-notice')).toBeNull()
+})

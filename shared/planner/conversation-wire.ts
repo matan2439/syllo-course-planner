@@ -285,6 +285,18 @@ const availableResponseSchema = z.object({
   events: z.array(conversationEventSchema).max(MAX_CONVERSATION_EVENTS),
   /** The agent, not the client, decides whether to ask or offer planning. */
   next_action: z.enum(['ask', 'offer_build']).optional(),
+  /**
+   * Receipts for what this turn saved (preferences, academic status, profile),
+   * one short Hebrew line each — a save is never silent. Optional and
+   * additive: payloads from before this field still parse.
+   */
+  recorded_he: z.array(z.string().trim().min(1).max(300)).min(1).max(8).optional(),
+  /**
+   * Present when the completed-course history is unknown or only partly
+   * known: the explicit assumption the answer/proposal rests on, and what
+   * completing the information could change.
+   */
+  history_notice_he: boundedText.optional(),
   academic_decision: academicDecisionSummarySchema.optional(),
   context_update: conversationContextUpdateSchema.optional(),
   proposal_id: z.string().trim().min(1).max(256).optional(),
