@@ -99,7 +99,6 @@ import {
   type ObjectiveContribution,
 } from './grounded_objectives';
 import { buildPlanAlternatives, constraintFingerprint } from './plan_alternatives';
-import { existingLoadBasis } from './workload';
 import { computePriorityQuestionImpact } from './priority_impact';
 import { describeAcademicProgress } from './academic_progress';
 import { resolveRequestOwner } from './auth_session';
@@ -2099,22 +2098,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
        */
       alternatives: buildPlanAlternatives({
         candidates: candidateSet.candidates,
-        // Displayed load counts the existing placements that survive a candidate
-        // (unmanaged committed courses, and semesters outside the plan), not
-        // just the candidate's own placements — see workload.ts.
-        existingBySemester: existingLoadBasis(
-          new Map(((effectivePlanContext?.semesters ?? []) as Array<{ id?: unknown; courses?: Array<{ course_id?: unknown }> }>)
-            .filter((semester) => typeof semester?.id === 'string')
-            .map((semester): [string, string[]] => [
-              semester.id as string,
-              (semester.courses ?? []).map((c) => c.course_id).filter((id): id is string => typeof id === 'string'),
-            ])),
-          new Set(model.knownSemesterIds),
-          {
-            isCompleted: (courseId) => model.completedCourseIds.has(courseId),
-            isManaged: (courseId) => model.profiles.has(courseId),
-          },
-        ),
         ...(selected?.id ? { selectedId: selected.id } : {}),
         model,
         constraintFingerprint: constraintFingerprint({
