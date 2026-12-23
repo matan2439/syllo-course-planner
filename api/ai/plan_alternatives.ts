@@ -23,6 +23,7 @@ import type { PlanCandidate } from './candidate_set';
 import type { ConstraintModel } from './planner_types';
 import { placedCourseIds } from './planner_types';
 import { TOPIC_INTEREST_LABELS_HE } from './preference_elicitation';
+import { workloadOf as augmentedWorkloadOf } from './workload';
 import type { TopicId } from './course_topics';
 
 /** Repository-established bound: `DEFAULT_MAX_CANDIDATES`. */
@@ -112,7 +113,12 @@ export interface PlanAlternative {
   differencesHe: string[];
   /** Structured version of the same differences, for richer UI rendering. */
   differences: PlanDifference[];
-  workload: { peakHours: number; totalHours: number; activePeriods: number };
+  workload: {
+    peakHours: number; totalHours: number; activePeriods: number;
+    /** True when a counted course has no known hours — the numbers are a floor, not exact. */
+    partial: boolean;
+    unknownCourseIds: string[];
+  };
 }
 
 /**
@@ -153,15 +159,22 @@ const semestersOf = (c: PlanCandidate): AlternativeSemester[] =>
 
 const coursesOf = (c: PlanCandidate) => [...new Set(placedCourseIds(c.state))].sort();
 
-function workloadOf(c: PlanCandidate, model: ConstraintModel) {
-  const hours = (id: string) => model.profiles.get(id)?.hours ?? 0;
-  const perSemester = Object.values(c.state.semesters).map((ids) =>
-    [...new Set(ids)].reduce((sum, id) => sum + hours(id), 0));
-  return {
-    peakHours: perSemester.length ? Math.max(...perSemester) : 0,
-    totalHours: perSemester.reduce((a, b) => a + b, 0),
-    activePeriods: perSemester.filter((h) => h > 0).length,
-  };
+/**
+ * Workload on the augmented-board basis (workload.ts): the candidate's
+ * semesters plus the existing placements that survive it, so a semester the
+ * student already loaded is not hidden behind the newly added hours, and a
+ * course without known hours marks the result partial instead of counting 0.
+ */
+function workloadOf(
+  c: PlanCandidate,
+  model: ConstraintModel,
+  existingBySemester?: ReadonlyMap<string, readonly string[]>,
+) {
+  return augmentedWorkloadOf(
+    Object.entries(c.state.semesters).map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
+    (id) => model.profiles.get(id)?.hours ?? null,
+    existingBySemester,
+  );
 }
 
 /** Human wording for an objective, used only when the plan actually leads on it. */
@@ -217,6 +230,7 @@ function computeDifferences(
   candidate: PlanCandidate,
   recommended: PlanCandidate,
   model: ConstraintModel,
+  existingBySemester?: ReadonlyMap<string, readonly string[]>,
 ): PlanDifference[] {
   if (candidate.id === recommended.id) return [];
   const diffs: PlanDifference[] = [];
@@ -249,10 +263,11 @@ function computeDifferences(
     courseIds: moved,
   });
 
-  const a = workloadOf(candidate, model);
-  const b = workloadOf(recommended, model);
+  const a = workloadOf(candidate, model, existingBySemester);
+  const b = workloadOf(recommended, model, existingBySemester);
   if (a.peakHours !== b.peakHours) {
-    diffs.push({ kind: 'peak_hours', textHe: `עומס שיא ${a.peakHours} ש״ש לעומת ${b.peakHours} ש״ש` });
+    const partialNote = a.partial || b.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : '';
+    diffs.push({ kind: 'peak_hours', textHe: `עומס שיא ${a.peakHours} ש״ש לעומת ${b.peakHours} ש״ש${partialNote}` });
   }
   if (a.activePeriods !== b.activePeriods) {
     diffs.push({ kind: 'active_periods', textHe: `${a.activePeriods} סמסטרים פעילים לעומת ${b.activePeriods}` });
@@ -271,6 +286,11 @@ export interface BuildAlternativesInput {
   objectiveIds: string[];
   topicIds?: readonly TopicId[];
   maxExposed?: number;
+  /**
+   * Existing placements that survive every candidate (workload.ts
+   * `existingLoadBasis`), counted in each alternative's displayed load.
+   */
+  existingBySemester?: ReadonlyMap<string, readonly string[]>;
 }
 
 /**
@@ -352,9 +372,9 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       return label;
     })(),
     ...(() => {
-      const diffs = computeDifferences(c, recommended, input.model);
+      const diffs = computeDifferences(c, recommended, input.model, input.existingBySemester);
       return { differences: diffs, differencesHe: diffs.map((d) => d.textHe) };
     })(),
-    workload: workloadOf(c, input.model),
+    workload: workloadOf(c, input.model, input.existingBySemester),
   }));
 }

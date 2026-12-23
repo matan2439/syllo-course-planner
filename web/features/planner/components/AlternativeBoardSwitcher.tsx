@@ -138,7 +138,7 @@ export default function AlternativeBoardSwitcher({
               {/* Workload row: numeric + bar */}
               <div className="w-full">
                 <span className="text-[.7rem] text-[var(--text-muted)]">
-                  {alt.workload.peakHours} ש״ש שיא · {alt.workload.activePeriods} סמסטרים פעילים
+                  {alt.workload.peakHours} ש״ש שיא{alt.workload.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''} · {alt.workload.activePeriods} סמסטרים פעילים
                 </span>
                 <WorkloadBar value={alt.workload.peakHours} max={maxPeak} />
               </div>
@@ -165,7 +165,7 @@ export default function AlternativeBoardSwitcher({
           {alternatives.map((alt, index) => (
             <div key={alt.candidateId} className="flex shrink-0 flex-col items-center gap-0.5">
               <span className="font-medium">{LETTERS[index] ?? index + 1}</span>
-              <span>{alt.workload.peakHours} ש״ש</span>
+              <span>{alt.workload.peakHours} ש״ש{alt.workload.partial ? ' (חלקי)' : ''}</span>
             </div>
           ))}
         </div>

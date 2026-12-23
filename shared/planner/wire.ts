@@ -203,7 +203,10 @@ export const generatePlanResponseSchema = z
                   textHe: z.string(),
                   courseIds: z.array(z.string()).optional(),
                 })).optional(),
-                workload: z.object({ peakHours: z.number(), totalHours: z.number(), activePeriods: z.number() }),
+                workload: z.object({
+                  peakHours: z.number(), totalHours: z.number(), activePeriods: z.number(),
+                  partial: z.boolean().optional(), unknownCourseIds: z.array(z.string()).optional(),
+                }),
               }))
               .optional(),
             // M7 — composition metadata. Declared explicitly so a malformed
