@@ -24,6 +24,7 @@ const DIFF_ICON: Record<string, string> = {
   moves: '↔',
   peak_hours: '📊',
   active_periods: '📅',
+  grade_average: '🎓',
 }
 
 const DIFF_COLOR: Record<string, string> = {
@@ -32,6 +33,7 @@ const DIFF_COLOR: Record<string, string> = {
   moves: 'text-amber-600 dark:text-amber-400',
   peak_hours: 'text-[var(--text-muted)]',
   active_periods: 'text-[var(--text-muted)]',
+  grade_average: 'text-[var(--text-muted)]',
 }
 
 /** The button's whole label: "חלופה א׳ · <short title>". The courses live in the details below. */
