@@ -702,7 +702,11 @@ describe('future years are projected, never confirmed', () => {
     try { return await run() } finally { jest.useRealTimers() }
   }
   const thirdYear = async (preferences: Record<string, unknown> = KNOWN_COURSE_PREFERENCES) => {
-    const session = await newSession(preferences)
+    // MAND is already placed in the current semester (year_3_semester_a in
+    // November): a NEW course there would now block submit_proposal, and this
+    // describe is about projection labelling, not the window rule.
+    const placed = { ...planContext, semesters: [{ id: 'year_3_semester_a', courses: [{ course_id: 'MAND' }] }] }
+    const session = await newSession(preferences, placed)
     ;(session.input as { currentDegreeYear?: number }).currentDegreeYear = 3
     return session
   }
