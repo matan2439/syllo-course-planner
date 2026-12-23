@@ -44,3 +44,20 @@ test('each button shows the alternative name and workload; its courses live in t
   fireEvent.click(second)
   expect(onSelect).toHaveBeenCalledWith('b')
 })
+
+test('card shows numeric grade axis with coverage and explicit market no-data', () => {
+  const alternatives = [
+    {
+      ...alternative('a', 'עומס מאוזן'),
+      axisScores: {
+        grade: { value: 86.67, gradedHours: 6, totalHours: 9, coursesWithData: 2, coursesTotal: 3 },
+        market: { status: 'no_data' as const },
+      },
+    },
+    alternative('b', 'סיום מהיר'),
+  ]
+  render(<AlternativeBoardSwitcher alternatives={alternatives} selectedId="a" onSelect={jest.fn()} courseNameById={{}} />)
+  expect(screen.getByRole('radio', { name: /עומס מאוזן/ }))
+    .toHaveTextContent('ממוצע ציונים היסטורי משוקלל: 86.7 (על 6 מתוך 9 ש״ש עם נתון)')
+  expect(screen.getByRole('radio', { name: /עומס מאוזן/ })).toHaveTextContent('שוק עבודה: אין נתון מדויק עדיין')
+})

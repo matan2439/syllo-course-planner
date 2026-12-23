@@ -180,6 +180,17 @@ const conversationAlternativeSchema = z.object({
     partial: z.boolean().optional(),
     unknown_course_ids: z.array(z.string().trim().min(1).max(256)).max(256).optional(),
   }).strict(),
+  /** Numeric per-axis scores: grade average with coverage; market explicit no_data until a sourced dataset exists. */
+  axis_scores: z.object({
+    grade: z.object({
+      value: z.number().nullable(),
+      graded_hours: z.number().nonnegative(),
+      total_hours: z.number().nonnegative(),
+      courses_with_data: z.number().int().nonnegative(),
+      courses_total: z.number().int().nonnegative(),
+    }).strict(),
+    market: z.object({ status: z.literal('no_data') }).strict(),
+  }).strict().optional(),
   /** Degree requirements recomputed for THIS alternative (absent when the board ships no base snapshot). */
   requirements_validation: boardRequirementsValidationSchema.optional(),
   /** Weekly hours per semester for this alternative, with the server's cap verdicts. */
