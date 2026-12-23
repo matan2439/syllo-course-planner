@@ -15,7 +15,8 @@ import { cloneState, type ConstraintModel } from '../planner_types';
 import { analyzeLockConflicts, type LockConflict } from '../placement_locks';
 import { emptyPlanningSession, SESSION_LIMITS, type DraftChange, type PlanningSessionState } from '../../../shared/planner/planning-session';
 import { catalogYearFromUrl, offeringStatus, PLANNING_CATALOG_YEAR, type OfferingStatus } from '../../../shared/planner/offering-status';
-import { defaultTermMapping } from '../../../shared/planner/schedule';
+import { currentSemesterId, defaultTermMapping } from '../../../shared/planner/schedule';
+import { placementsOutsideWindow, type AlternativeWindow } from '../plan_alternatives';
 import { storedDistributionPolicy } from '../planner_policy_context';
 import type { AcademicFocusArea } from '../academic_interest_profile';
 import type { ClarificationResult } from '../academic_decision_types';
@@ -441,6 +442,31 @@ export class PlanningSession {
     return Object.entries(this.worker.getPlan().semesters).flatMap(([semester_id, ids]) =>
       this.scopeYears!.includes(degreeYearOf(semester_id)) ? []
         : ids.filter((id) => !committed.get(id)?.includes(semester_id)).map((course_id) => ({ course_id, semester_id })));
+  }
+
+  /** The window new courses may land in: requested years, strictly after the current semester. */
+  alternativeWindow(): AlternativeWindow {
+    return {
+      committedPlacements: this.committedPlacements(),
+      ...(this.scopeYears ? { scopeYears: this.scopeYears } : {}),
+      currentSemesterId: currentSemesterId(this.input.currentDegreeYear, new Date()),
+    };
+  }
+
+  /**
+   * New placements of a plan (default: the draft) outside the allowed window —
+   * outside the requested years, or in the current/past semester. Every exposed
+   * alternative (א׳/ב׳/ג׳) must have none; committed courses are exempt.
+   */
+  outOfWindowPlacements(
+    semesters: ReadonlyArray<{ semesterId: string; courseIds: readonly string[] }>
+      = Object.entries(this.worker.getPlan().semesters)
+        .map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
+  ): Array<{ course_id: string; semester_id: string }> {
+    return placementsOutsideWindow(
+      semesters.map(({ semesterId, courseIds }) => ({ semesterId, courseIds: [...courseIds] })),
+      this.alternativeWindow(),
+    );
   }
 
   /**
