@@ -239,7 +239,7 @@ export interface GeneratedPlanModel {
     objectiveScores: Array<{ objectiveId: string; normalized: number }>
     labelHe: string
     differencesHe: string[]
-    differences?: Array<{ kind: 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods'; textHe: string; courseIds?: string[] }>
+    differences?: Array<{ kind: 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average'; textHe: string; courseIds?: string[] }>
     workload: {
       peakHours: number; totalHours: number; activePeriods: number
       /** True when a counted course has no known hours: peak/total are a floor, not exact. */

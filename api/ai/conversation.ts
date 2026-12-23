@@ -21,7 +21,7 @@ import { storedDistributionPolicy } from './planner_policy_context';
 import { selectCandidate } from './candidate_set';
 import { alternativesInWindow, buildPlanAlternatives, constraintFingerprint as planConstraintFingerprint, type PlanAlternative } from './plan_alternatives';
 import { existingLoadBasis, workloadOf as augmentedWorkloadOf } from './workload';
-import { planAxisScores, type PlanAxisScores } from './plan_axis_scores';
+import { planAxisScores, axisWeightsFromObjectives, type PlanAxisScores } from './plan_axis_scores';
 import {
   clarifyForAcademicDecision,
   extractClarificationContext,
@@ -647,7 +647,11 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         composed_utility: 0,
         objective_scores: [],
         label_he: 'הצעת העוזר',
-        differences_he: [],
+        // Truthful grade-emphasis note: only when the stated weight actually
+        // changed the candidate order in the agent's last build_plan search.
+        differences_he: session.candidateSet?.axisRanking?.orderChangedByGrade
+          ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
+          : [],
         workload: workloadWire(agentSemesters),
         axis_scores: axisWire(planAxisScores(agentSemesters, (id) => model.profiles.get(id))),
       };
@@ -673,6 +677,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             profileVersion,
             objectiveIds: [],
             existingBySemester: existingBasisFor(agentSemesters),
+            axisWeights: axisWeightsFromObjectives(session.planning.profile.objectives),
           }), session.alternativeWindow());
           const extras = exposed
             .map((alternative: PlanAlternative) => {
