@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import CourseCard from './CourseCard'
 
 test('an elective with a categoryId gets the matching category accent class', () => {
@@ -32,4 +32,14 @@ test('an annual course renders like any other card (no special layout) but is ne
   expect(screen.getByText('קורס שנתי לדוגמה').closest('[draggable]')).toHaveAttribute('draggable', 'false')
   expect(screen.queryByText(/גרור להעברה/)).toBeNull()
   expect(screen.queryByText(/אפשרויות העברה/)).toBeNull()
+})
+
+test('a placed mandatory course can be removed from the board', () => {
+  const onRemove = jest.fn()
+  render(<CourseCard course={{
+    id: 'M-2', name: 'מכניקת מוצקים', weeklyHours: 4, type: 'mandatory', difficulty: null,
+    syllabusUrl: null, hasWarnings: false,
+  }} onRemove={onRemove} />)
+  fireEvent.click(screen.getByRole('button', { name: /הסר מכניקת מוצקים מהלוח/ }))
+  expect(onRemove).toHaveBeenCalledWith('M-2')
 })

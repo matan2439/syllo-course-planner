@@ -186,12 +186,12 @@ function QuotaBreakdownExplanation({ breakdown }: { breakdown: QuotaBreakdown })
         <p className="mt-1.5 text-[var(--text-muted)]">
           {flexibleCoversOverflow
             ? t(
-              `החריגה היא ${breakdown.overflowHours} ש״ש מעל המכסה. קורסי החובה הנעולים אינם ניתנים להסרה מהתוכנית, ולכן כדי לחזור למכסה צריך להפחית לפחות ${breakdown.overflowHours} ש״ש מקורסי הבחירה והקורסים הגמישים.`,
-              `The excess is ${breakdown.overflowHours} weekly hours over the quota. Locked mandatory courses cannot be removed from the plan, so returning to the quota means cutting at least ${breakdown.overflowHours} weekly hours from elective and flexible courses.`,
+              `החריגה היא ${breakdown.overflowHours} ש״ש מעל המכסה. קורסי החובה נדרשים להשלמת התואר, ולכן כדי לחזור למכסה בלי לפגוע בהשלמה צריך להפחית לפחות ${breakdown.overflowHours} ש״ש מקורסי הבחירה והקורסים הגמישים.`,
+              `The excess is ${breakdown.overflowHours} weekly hours over the quota. Mandatory courses are required to complete the degree, so returning to the quota without breaking completion means cutting at least ${breakdown.overflowHours} weekly hours from elective and flexible courses.`,
             )
             : t(
-              `החריגה היא ${breakdown.overflowHours} ש״ש מעל המכסה. קורסי החובה הנעולים אינם ניתנים להסרה מהתוכנית, וגם הסרת כל הקורסים הגמישים (${breakdown.flexibleHours} ש״ש) לא תספיק כדי לחזור למכסה — כדאי לבדוק את השעות שהושלמו או לפנות לייעוץ אקדמי.`,
-              `The excess is ${breakdown.overflowHours} weekly hours over the quota. Locked mandatory courses cannot be removed from the plan, and even removing every flexible course (${breakdown.flexibleHours} weekly hours) would not return to the quota — check the completed hours or ask for academic advising.`,
+              `החריגה היא ${breakdown.overflowHours} ש״ש מעל המכסה. קורסי החובה נדרשים להשלמת התואר, וגם הסרת כל הקורסים הגמישים (${breakdown.flexibleHours} ש״ש) לא תספיק כדי לחזור למכסה — כדאי לבדוק את השעות שהושלמו או לפנות לייעוץ אקדמי.`,
+              `The excess is ${breakdown.overflowHours} weekly hours over the quota. Mandatory courses are required to complete the degree, and even removing every flexible course (${breakdown.flexibleHours} weekly hours) would not return to the quota — check the completed hours or ask for academic advising.`,
             )}
         </p>
       ) : breakdown.remainingHours > 0 ? null : (

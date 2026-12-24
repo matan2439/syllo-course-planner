@@ -85,7 +85,7 @@ test('expanding an over-quota plan explains the split, including locked mandator
   expect(screen.getByText('קורסי חובה נעולים בתוכנית (1 קורסים)')).toBeInTheDocument()
   expect(screen.getByText('70 ש״ש')).toBeInTheDocument()
   expect(screen.getByText('קורסי בחירה וקורסים גמישים (1 קורסים)')).toBeInTheDocument()
-  expect(screen.getByText(/קורסי החובה הנעולים אינם ניתנים להסרה/)).toBeInTheDocument()
+  expect(screen.getByText(/קורסי החובה נדרשים להשלמת התואר/)).toBeInTheDocument()
   expect(screen.getByText(/להפחית לפחות 7 ש״ש/)).toBeInTheDocument()
 })
 

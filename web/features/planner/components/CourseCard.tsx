@@ -156,13 +156,13 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
           </span>
         </div>
       )}
-      {onRemove && course.type !== 'mandatory' && (
+      {onRemove && (
         <button
           type="button"
           disabled={mutationPending}
           aria-label={t(`הסר ${course.name} מהלוח`, `Remove ${course.name} from board`)}
           onClick={() => onRemove(course.id)}
-          className="mt-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
+          className="mt-2 min-h-9 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
         >
           {t('הסר מהלוח', 'Remove from board')}
         </button>

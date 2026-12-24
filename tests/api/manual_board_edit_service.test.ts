@@ -176,7 +176,7 @@ describe('R2 — authoritative manual remove preparation', () => {
       .toEqual(expect.objectContaining({ ok: false, code: 'COURSE_NOT_PRESENT' }));
   });
 
-  test('rejects removal of an authoritative mandatory course', () => {
+  test('removes a placed mandatory course (owner can un-place any placement)', () => {
     const mandatoryBoard = {
       ...BOARD,
       metadata: { ...BOARD.metadata, program_repository_courses: [
@@ -184,8 +184,9 @@ describe('R2 — authoritative manual remove preparation', () => {
       ] },
     };
     const withMandatory = { ...currentBoard, semesters: [{ semesterId: A, courseIds: ['MANDATORY'] }, { semesterId: B, courseIds: [] }] };
-    expect(prepareManualCourseRemove({ boardJson: mandatoryBoard, context, currentBoard: withMandatory, request: remove('MANDATORY') }))
-      .toEqual(expect.objectContaining({ ok: false, code: 'COURSE_REQUIRED' }));
+    const result = prepareManualCourseRemove({ boardJson: mandatoryBoard, context, currentBoard: withMandatory, request: remove('MANDATORY') });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.semesters.flatMap((s) => s.courseIds)).not.toContain('MANDATORY');
   });
 });
 

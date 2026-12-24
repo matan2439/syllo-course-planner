@@ -15,7 +15,7 @@ export type ManualAddFailureCode =
   | 'COURSE_CURRENTLY_TAKING'
   | 'COURSE_HARD_EXCLUDED'
   | 'PLAN_INVALID';
-export type ManualRemoveFailureCode = ManualAddFailureCode | 'COURSE_NOT_PRESENT' | 'COURSE_REQUIRED';
+export type ManualRemoveFailureCode = ManualAddFailureCode | 'COURSE_NOT_PRESENT';
 export type ManualSemesterFailureCode = 'ACADEMIC_STATUS_MISMATCH' | 'UNKNOWN_SEMESTER' | 'SEMESTER_ALREADY_PRESENT' | 'SEMESTER_NOT_REMOVABLE' | 'SEMESTER_NOT_EMPTY';
 
 export type ManualAddResult =
@@ -141,7 +141,9 @@ export function prepareManualCourseRemove(input: PrepareManualCourseRemoveInput)
   const model = editModel(input);
   const profile = model.profiles.get(request.course_id);
   if (!profile) return { ok: false, code: 'UNKNOWN_COURSE' };
-  if (profile.is_mandatory) return { ok: false, code: 'COURSE_REQUIRED' };
+  // A placed course can always be un-placed by its owner, mandatory included:
+  // the board may become incomplete (missing mandatory is disclosed by
+  // completeness checks), but the student is never locked into a placement.
   const initialState = boardState(currentBoard, context, model);
   if (!Object.values(initialState.semesters).some((courseIds) => courseIds.includes(request.course_id))) {
     return { ok: false, code: 'COURSE_NOT_PRESENT' };
