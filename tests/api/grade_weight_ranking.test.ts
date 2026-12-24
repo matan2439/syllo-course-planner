@@ -1,6 +1,6 @@
 /**
  * The student's stated grade_average weight steers alternative ranking;
- * market_demand stays explicit no_data and steers nothing.
+ * market_demand steers by its directional estimate level (never a figure).
  *
  * Tiers (plan_axis_scores): absent/0 = legacy order exactly; low (<0.5) only
  * breaks soft ties; high (>=0.5) compares before the soft remainder — always
@@ -66,9 +66,24 @@ test('illegal / incomplete plan never rises on grade average, even at max weight
   expect(order([missingReq, legal], { gradeAverage: 1 })).toEqual(['legal', 'missing'])
 })
 
-test('market_demand weight alone changes nothing (explicit no_data, no fabricated score)', () => {
-  expect(order([B, A], { marketDemand: 1 })).toEqual(order([B, A]))
-  expect(axisWeightTier(1)).toBe('high') // tier exists; the axis data does not
+test('market_demand weight steers by directional estimate level, same tiers as grade', () => {
+  // A wins on interest fit (soft) but estimates medium; B estimates high.
+  const aMed = cand('a_interest', { scoreVector: [100, 1, 1, 0, 0, 0, 5, -20, 0, -10], marketAxisScore: 1 })
+  const bHigh = cand('b_market', { scoreVector: [100, 1, 1, 0, 0, 0, 1, -20, 0, -10], marketAxisScore: 3 })
+  expect(order([bHigh, aMed])).toEqual(['a_interest', 'b_market']) // no weight = legacy
+  expect(order([bHigh, aMed], { marketDemand: 0 })).toEqual(['a_interest', 'b_market'])
+  expect(order([bHigh, aMed], { marketDemand: 0.2 })).toEqual(['a_interest', 'b_market']) // low: soft wins
+  expect(order([aMed, bHigh], { marketDemand: 0.9 })).toEqual(['b_market', 'a_interest']) // high flips
+  // Low weight breaks soft ties; unknown area ranks below an estimate.
+  const tiedUnknown = cand('a_unknown', { marketAxisScore: null })
+  const tiedMed = cand('z_medium', { marketAxisScore: 2 })
+  expect(order([tiedMed, tiedUnknown], { marketDemand: 0.2 })).toEqual(['z_medium', 'a_unknown'])
+  // Illegal plan never rises on market estimate, even at max weight.
+  const illegal = cand('illegal', {
+    scoreVector: [90, 1, 1, -10, 0, 0, 9, -20, 0, -10], marketAxisScore: 3,
+  })
+  const legal = cand('legal', { marketAxisScore: 1 })
+  expect(order([illegal, legal], { marketDemand: 1 })).toEqual(['legal', 'illegal'])
 })
 
 test('grade rank score requires reasonable coverage; thin data is null, not a number', () => {

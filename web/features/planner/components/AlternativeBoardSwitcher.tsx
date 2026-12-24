@@ -148,7 +148,7 @@ export default function AlternativeBoardSwitcher({
                     {alt.axisScores.grade.value !== null
                       ? `ממוצע ציונים היסטורי משוקלל: ${alt.axisScores.grade.value.toFixed(1)} (על ${alt.axisScores.grade.gradedHours} מתוך ${alt.axisScores.grade.totalHours} ש״ש עם נתון)`
                       : 'ממוצע ציונים: אין נתון לקורסים בתוכנית'}
-                    {' · שוק עבודה: אין נתון מדויק עדיין'}
+                    {` · ${alt.axisScores.market.labelHe}`}
                   </span>
                 )}
               </div>

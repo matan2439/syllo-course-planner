@@ -239,17 +239,19 @@ export interface GeneratedPlanModel {
     objectiveScores: Array<{ objectiveId: string; normalized: number }>
     labelHe: string
     differencesHe: string[]
-    differences?: Array<{ kind: 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average' | 'gateway_assessment'; textHe: string; courseIds?: string[] }>
+    differences?: Array<{ kind: 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average' | 'gateway_assessment' | 'market_demand'; textHe: string; courseIds?: string[] }>
     workload: {
       peakHours: number; totalHours: number; activePeriods: number
       /** True when a counted course has no known hours: peak/total are a floor, not exact. */
       partial?: boolean
       unknownCourseIds?: string[]
     }
-    /** Numeric per-axis scores: grade average + coverage; market explicit no_data. */
+    /** Per-axis scores: grade average + coverage; directional market estimate. */
     axisScores?: {
       grade: { value: number | null; gradedHours: number; totalHours: number; coursesWithData: number; coursesTotal: number }
-      market: { status: 'no_data' }
+      market:
+        | { status: 'directional_estimate'; level: 'high' | 'medium_high' | 'medium'; areas: string[]; labelHe: string }
+        | { status: 'unknown_area'; labelHe: string }
     }
     /** Degree requirements recomputed by the server for this alternative's plan. */
     requirementsValidation?: BoardRequirementsModel

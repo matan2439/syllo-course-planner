@@ -23,6 +23,7 @@ import { alternativesInWindow, buildPlanAlternatives, constraintFingerprint as p
 import { GATEWAY_CATEGORY_ID, gatewayAssessmentNoteHe } from './gateway_assessment';
 import { existingLoadBasis, workloadOf as augmentedWorkloadOf } from './workload';
 import { planAxisScores, axisWeightsFromObjectives, type PlanAxisScores } from './plan_axis_scores';
+import { axisProfileOf } from './course_evidence_scoring';
 import {
   clarifyForAcademicDecision,
   extractClarificationContext,
@@ -692,6 +693,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           ...(session.candidateSet?.axisRanking?.orderChangedByGrade
             ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
             : []),
+          ...(session.candidateSet?.axisRanking?.orderChangedByMarket
+            ? ['דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכה כיוונית — לא נתון שכר/משרות מדויק)']
+            : []),
           // שער רוח assessment note on the recommended card: verified paper
           // preference explained; unknown = "אין נתון הערכה", never guessed.
           ...(() => {
@@ -706,7 +710,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           })(),
         ],
         workload: workloadWire(agentSemesters),
-        axis_scores: axisWire(planAxisScores(agentSemesters, (id) => model.profiles.get(id))),
+        axis_scores: axisWire(planAxisScores(agentSemesters, (id) => axisProfileOf(model.profiles.get(id)))),
       };
       planOnlyByCandidate.set(agentAlternative.candidate_id, agentSemesters.map((semester) => ({
         semester_id: semester.semesterId, course_ids: [...semester.courseIds],

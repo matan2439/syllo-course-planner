@@ -199,7 +199,7 @@ export const generatePlanResponseSchema = z
                 labelHe: z.string(),
                 differencesHe: z.array(z.string()),
                 differences: z.array(z.object({
-                  kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average', 'gateway_assessment']),
+                  kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average', 'gateway_assessment', 'market_demand']),
                   textHe: z.string(),
                   courseIds: z.array(z.string()).optional(),
                 })).optional(),
@@ -212,7 +212,15 @@ export const generatePlanResponseSchema = z
                     value: z.number().nullable(), gradedHours: z.number(), totalHours: z.number(),
                     coursesWithData: z.number(), coursesTotal: z.number(),
                   }),
-                  market: z.object({ status: z.literal('no_data') }),
+                  market: z.discriminatedUnion('status', [
+                    z.object({
+                      status: z.literal('directional_estimate'),
+                      level: z.enum(['high', 'medium_high', 'medium']),
+                      areas: z.array(z.string()),
+                      labelHe: z.string(),
+                    }),
+                    z.object({ status: z.literal('unknown_area'), labelHe: z.string() }),
+                  ]),
                 }).optional(),
               }))
               .optional(),

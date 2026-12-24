@@ -39,6 +39,7 @@ import { OBJECTIVE_IDS, MARKET_PREFERENCES, setObjective, objectiveOrder, type M
 import { loadPrerequisiteCatalog, withEquivalences } from '../prerequisites';
 import { classifyVerifiedPrerequisites } from '../prerequisite_enforcement';
 import { planAxisScores, axisWeightsFromObjectives } from '../plan_axis_scores';
+import { axisProfileOf } from '../course_evidence_scoring';
 
 export const AGENT_TOOL_NAMES = [
   'get_student_context', 'record_completed_courses', 'get_requirements_gap', 'search_courses', 'get_course_details',
@@ -665,8 +666,9 @@ export function buildAgentTools() {
           initialState,
           pinnedHome,
           profileVersion: 0,
-          // The student's stated grade_average weight steers candidate ranking
-          // (candidate_set tier rules); market_demand is recorded no_data.
+          // the student's stated grade_average / market_demand weights steer
+          // candidate ranking (candidate_set tier rules); market steers by its
+          // directional estimate level only, never a fabricated figure.
           ...(axisWeights ? { axisWeights } : {}),
           // ponytail: under half the default search budget (best plan + two alternatives):
           // a chat turn must stay responsive and inside Vercel's 300s limit even if the
@@ -732,7 +734,7 @@ export function buildAgentTools() {
             const axis = selected
               ? planAxisScores(
                   Object.entries(selected.state.semesters).map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
-                  (id) => session.model.profiles.get(id),
+                  (id) => axisProfileOf(session.model.profiles.get(id)),
                 )
               : null;
             const gradeNote = set.axisRanking.gradeTier !== 'off' && axis?.grade.value !== null && axis
@@ -740,8 +742,12 @@ export function buildAgentTools() {
                   ? `הדירוג הושפע מהדגש שביקשת על ממוצע הציונים: התוכנית המומלצת עם ממוצע היסטורי משוקלל ${axis.grade.value.toFixed(1)} (על ${axis.grade.gradedHours} מתוך ${axis.grade.totalHours} ש״ש עם נתון).`
                   : `הדגש שביקשת על ממוצע הציונים נלקח בחשבון בדירוג (ממוצע היסטורי משוקלל ${axis.grade.value.toFixed(1)}, על ${axis.grade.gradedHours} מתוך ${axis.grade.totalHours} ש״ש עם נתון), ולא שינה את הסדר הפעם.`)
               : null;
-            const marketNote = (set.axisRanking.marketWeight ?? 0) > 0
-              ? 'שוק עבודה: אין נתון מדויק עדיין, לכן משקל השוק לא שינה את הדירוג.'
+            const marketNote = (set.axisRanking.marketWeight ?? 0) > 0 && axis
+              ? (axis.market.status === 'directional_estimate'
+                  ? `${axis.market.labelHe}. ${set.axisRanking.orderChangedByMarket
+                      ? 'הדגש שביקשת על שוק העבודה השפיע על הדירוג.'
+                      : 'הדגש שביקשת על שוק העבודה נלקח בחשבון בדירוג, ולא שינה את הסדר הפעם.'}`
+                  : `${axis.market.labelHe}, לכן משקל השוק לא שינה את הדירוג.`)
               : null;
             return {
               axis_ranking: {
@@ -749,7 +755,10 @@ export function buildAgentTools() {
                 grade_tier: set.axisRanking.gradeTier,
                 order_changed_by_grade: set.axisRanking.orderChangedByGrade,
                 market_weight: set.axisRanking.marketWeight,
+                market_tier: set.axisRanking.marketTier,
                 market_status: set.axisRanking.marketStatus,
+                order_changed_by_market: set.axisRanking.orderChangedByMarket,
+                ...(axis ? { market_estimate_he: axis.market.labelHe } : {}),
               },
               ...([gradeNote, marketNote].filter(Boolean).length
                 ? { axis_ranking_note_he: [gradeNote, marketNote].filter(Boolean).join(' ') }
