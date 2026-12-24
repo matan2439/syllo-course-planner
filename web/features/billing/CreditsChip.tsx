@@ -13,7 +13,10 @@ export default function CreditsChip() {
       ? 'border-[var(--purple)]/40 bg-[var(--purple)]/10 text-[var(--text)]'
       : 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300'}`
   const content = (<>
-    <span aria-hidden="true" className="text-[var(--purple)]">✦</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" className="shrink-0 text-[var(--purple)]">
+      <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+    </svg>
     {balance.toLocaleString('he-IL')}
   </>)
   if (!creditsPurchaseAvailable()) {
