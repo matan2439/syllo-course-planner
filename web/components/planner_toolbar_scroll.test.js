@@ -96,3 +96,12 @@ test('brand assets and animated background untouched', () => {
   expect(css).toContain('.syllo-bg::before');
   expect(workspace).not.toContain('logo-');
 });
+
+test('toolbar icons are inline SVG, not font glyphs that render as tofu boxes', () => {
+  // Live check 2026-12-23: the grid/sparkle text glyphs next to
+  // "מאגר הקורסים" / "עוזר AI" rendered as empty rectangles because those
+  // codepoints are missing from the UI font stack. Icons must be SVG.
+  const toolbar = workspace.slice(workspace.indexOf('planner-toolbar-actions'), workspace.indexOf('planner-main-tabs'));
+  expect(toolbar).not.toMatch(/[▦✦]/);
+  expect(toolbar.match(/<svg aria-hidden="true"/g)).toHaveLength(2);
+});
