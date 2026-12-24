@@ -72,7 +72,12 @@ export function AiPaywall({ access, children }: { access: AiAccess; children: Re
       <div className="flex items-center justify-center p-4 [grid-area:1/1]">
         <div data-testid="ai-paywall" role="region" aria-label={copy.title}
           className="w-full max-w-xs space-y-3 rounded-2xl border border-[var(--purple)]/40 bg-[var(--surface-panel)] p-5 text-center shadow-[var(--shadow-premium)]">
-          <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--purple-strong)] text-white" aria-hidden="true">✦</span>
+          <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--purple-strong)] text-white" aria-hidden="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" className="shrink-0">
+              <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+            </svg>
+          </span>
           <p className="text-base font-bold text-[var(--text)]">{copy.title}</p>
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
             {unavailable ? `העוזר עובד עם קרדיטים: כל תשובה עולה ${perReply}. ${BUY_CREDITS_UNAVAILABLE_HE}.` : copy.text}

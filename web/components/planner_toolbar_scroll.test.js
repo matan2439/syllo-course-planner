@@ -25,6 +25,8 @@ const workspace = read('web/features/planner/components/UnifiedPlannerWorkspace.
 const conversation = read('web/features/agent/components/AcademicAgentConversation.tsx');
 const journey = read('web/features/planner/components/NativePlannerJourney.tsx');
 const proposalView = read('web/features/planner/components/ProposalView.tsx');
+const creditsChip = read('web/features/billing/CreditsChip.tsx');
+const aiAccess = read('web/features/billing/ai_access.tsx');
 
 test('no "כלי תכנון" toggle and no duplicate in-rail tab strip', () => {
   expect(workspace).not.toContain('כלי תכנון');
@@ -104,4 +106,18 @@ test('toolbar icons are inline SVG, not font glyphs that render as tofu boxes', 
   const toolbar = workspace.slice(workspace.indexOf('planner-toolbar-actions'), workspace.indexOf('planner-main-tabs'));
   expect(toolbar).not.toMatch(/[▦✦]/);
   expect(toolbar.match(/<svg aria-hidden="true"/g)).toHaveLength(2);
+});
+
+test('assistant avatars and credits chip icons are inline SVG, not the sparkle glyph', () => {
+  // Same tofu-box defect as the toolbar icons above: the sparkle text glyph
+  // is missing from the UI font stack, so the assistant avatars (header,
+  // empty state, message, pending), the paywall badge and the credits chip
+  // rendered empty rectangles. Icons must be inline SVG (same sparkle shape
+  // as AccountButton / the toolbar AI button).
+  for (const source of [conversation, creditsChip, aiAccess]) {
+    expect(source).not.toContain('✦');
+  }
+  expect(conversation.match(/<svg aria-hidden="true"/g)).toHaveLength(4);
+  expect(creditsChip.match(/<svg aria-hidden="true"/g)).toHaveLength(1);
+  expect(aiAccess.match(/<svg aria-hidden="true"/g)).toHaveLength(1);
 });
