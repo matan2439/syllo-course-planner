@@ -362,7 +362,12 @@ export default function AcademicAgentConversation({
       <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-[var(--purple-strong)] text-sm text-white">✦</span>
+          <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-[var(--purple-strong)] text-white">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" className="shrink-0">
+              <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+            </svg>
+          </span>
           <div>
             <h2 className="text-sm font-bold tracking-tight">עוזר התכנון</h2>
             <p className="text-[11px] text-[var(--text-muted)]">בודק כל שינוי מול כללי התואר · רק אתם מחילים</p>
@@ -413,7 +418,12 @@ export default function AcademicAgentConversation({
         )}
         {transcript.length === 0 && !pending ? (
           <div className="m-auto flex max-w-sm flex-col items-center gap-3 text-center">
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-[var(--purple-strong)] text-lg text-white">✦</span>
+            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-[var(--purple-strong)] text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" className="shrink-0">
+                <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+              </svg>
+            </span>
             <p className="text-sm font-semibold">איך אפשר לעזור בתכנון התואר?</p>
             <p className="text-xs text-[var(--text-muted)]">אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.</p>
             {/* Light intake by default: one prominent skip straight to building.
@@ -444,7 +454,12 @@ export default function AcademicAgentConversation({
           </div>
         ) : (
           <div key={`assistant-${index}`} className="flex gap-2.5">
-            <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--purple-strong)] text-xs text-white">✦</span>
+            <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--purple-strong)] text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" className="shrink-0">
+                <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+              </svg>
+            </span>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               {(turnMeta[index]?.steps.length ?? 0) > 0 && (
                 <details className="group text-xs text-[var(--text-muted)]">
@@ -491,7 +506,12 @@ export default function AcademicAgentConversation({
 
         {pending && (
           <div role="status" aria-live="polite" data-testid="academic-agent-live" className="flex gap-2.5">
-            <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 animate-pulse place-items-center rounded-full bg-[var(--purple-strong)] text-xs text-white">✦</span>
+            <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 animate-pulse place-items-center rounded-full bg-[var(--purple-strong)] text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" className="shrink-0">
+                <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+              </svg>
+            </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <p className="text-xs text-[var(--text-muted)]">
                 {currentStep ? `${TOOL_LABELS[currentStep.tool] ?? 'בדיקה אקדמית'}…` : 'בודק את התוכנית…'}
