@@ -84,10 +84,12 @@ import {
 import {
   planAxisScores,
   gradeAxisRankScore,
+  marketAxisRankScore,
   axisWeightTier,
   type AxisWeights,
   type AxisWeightTier,
 } from './plan_axis_scores';
+import { axisProfileOf } from './course_evidence_scoring';
 
 /** Production worker configuration — identical to generate-plan.ts's own. */
 const WORKER_OPTS = { topN: 6, rolloutSteps: 80 } as const;
@@ -166,20 +168,30 @@ export interface PlanCandidate {
    * Absent when no axis weights were supplied.
    */
   gradeAxisScore?: number | null;
+  /**
+   * Directional market-demand estimate level (ordinal) when the student
+   * stated a market_demand weight; null = no specialization area identified.
+   * Absent when no axis weights were supplied.
+   */
+  marketAxisScore?: number | null;
 }
 
 /**
  * Truthful account of how the student's stated axis weights entered ranking.
- * Market demand has no precise citable dataset yet, so its weight is recorded
- * and explicitly inert (`marketStatus: 'no_data'`) — never a fabricated score.
+ * Market demand is a directional estimate per specialization area (no precise
+ * salary/jobs dataset exists, and none is fabricated); its stated weight
+ * steers ranking by the estimate's coarse level, like the grade weight.
  */
 export interface AxisRanking {
   gradeWeight: number | null;
   gradeTier: AxisWeightTier;
   marketWeight: number | null;
-  marketStatus: 'no_data';
+  marketTier: AxisWeightTier;
+  marketStatus: 'directional_estimate';
   /** True when the grade weight actually changed the candidate order. */
   orderChangedByGrade: boolean;
+  /** True when the market weight actually changed the candidate order. */
+  orderChangedByMarket: boolean;
 }
 
 export interface CandidateSet {
@@ -354,8 +366,8 @@ export interface GenerateCandidateSetInput {
   /**
    * The student's stated grade_average / market_demand weights (intake
    * profile). Omitted or 0 ⇒ that axis does not steer ranking and ordering is
-   * byte-identical to before. Market demand currently has no precise dataset,
-   * so its weight is recorded as explicit no_data and changes nothing.
+   * byte-identical to before. Market demand steers by its directional
+   * estimate level only — no precise figure is ever claimed.
    */
   axisWeights?: AxisWeights;
 }
@@ -382,6 +394,8 @@ export interface RankableCandidate {
   vector: readonly number[];
   /** Grade-axis rank score; null/absent = no usable grade evidence. */
   gradeAxisScore?: number | null;
+  /** Market-estimate ordinal level; null/absent = no area identified. */
+  marketAxisScore?: number | null;
 }
 
 /**
@@ -409,30 +423,36 @@ export function compareRankable(
   priorities?: readonly (number | undefined)[],
   axisWeights?: AxisWeights,
 ): number {
-  // Grade axis tier (plan_axis_scores): 'high' compares before the soft
-  // remainder, 'low' only breaks soft ties, 'off' never participates. Either
-  // way it sits strictly after the hard prefix and the grounded objectives,
-  // so a high historical average can never lift an illegal / over-quota /
-  // prerequisite-breaking plan above a legal one. Market demand has no
-  // precise dataset yet (explicit no_data), so its weight is inert here.
+  // Axis tiers (plan_axis_scores): 'high' compares before the soft remainder,
+  // 'low' only breaks soft ties, 'off' never participates. Either way they sit
+  // strictly after the hard prefix and the grounded objectives, so neither a
+  // high historical average nor a high market-demand estimate can lift an
+  // illegal / over-quota / prerequisite-breaking plan above a legal one.
+  // Grade compares before market within a tier (the evidenced axis first;
+  // the market axis is a coarse directional estimate).
   const gradeTier = axisWeightTier(axisWeights?.gradeAverage);
-  const gradeCompare = () => {
-    if (gradeTier === 'off') return 0;
-    const ga = a.gradeAxisScore ?? null;
-    const gb = b.gradeAxisScore ?? null;
-    if (ga === null && gb === null) return 0;
-    if (ga === null) return 1; // no evidence ranks below evidenced
-    if (gb === null) return -1;
-    return gb - ga;
+  const marketTier = axisWeightTier(axisWeights?.marketDemand);
+  const axisCompare = (tier: AxisWeightTier, sa: number | null | undefined, sb: number | null | undefined) => {
+    if (tier === 'off') return 0;
+    const va = sa ?? null;
+    const vb = sb ?? null;
+    if (va === null && vb === null) return 0;
+    if (va === null) return 1; // no evidence ranks below evidenced
+    if (vb === null) return -1;
+    return vb - va;
   };
+  const gradeCompare = () => axisCompare(gradeTier, a.gradeAxisScore, b.gradeAxisScore);
+  const marketCompare = () => axisCompare(marketTier, a.marketAxisScore, b.marketAxisScore);
   return (
     compareScore(b.scoreVector.slice(0, HARD_AND_POLICY_PREFIX), a.scoreVector.slice(0, HARD_AND_POLICY_PREFIX)) ||
     (a.vector.length
       ? compareObjectiveKeys(objectiveRankKey(b.vector, priorities), objectiveRankKey(a.vector, priorities))
       : 0) ||
     (gradeTier === 'high' ? gradeCompare() : 0) ||
+    (marketTier === 'high' ? marketCompare() : 0) ||
     compareScore(b.scoreVector, a.scoreVector) ||
     (gradeTier === 'low' ? gradeCompare() : 0) ||
+    (marketTier === 'low' ? marketCompare() : 0) ||
     (a.normalizedIdentity < b.normalizedIdentity ? -1 : a.normalizedIdentity > b.normalizedIdentity ? 1 : 0)
   );
 }
@@ -797,7 +817,8 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
   // A stated grade weight is meant to be able to change the recommendation,
   // so the legacy-primary preservation does not apply while it is active.
   const gradeTier = axisWeightTier(input.axisWeights?.gradeAverage);
-  const preservedNeutralPrimaryIdentity = objectiveSet.length === 0 && gradeTier === 'off'
+  const marketTier = axisWeightTier(input.axisWeights?.marketDemand);
+  const preservedNeutralPrimaryIdentity = objectiveSet.length === 0 && gradeTier === 'off' && marketTier === 'off'
     ? [...byIdentity.values()].sort((a, b) => compareRankable(
         { scoreVector: a.scoreVector, normalizedIdentity: a.identity, vector: [] },
         { scoreVector: b.scoreVector, normalizedIdentity: b.identity, vector: [] },
@@ -823,18 +844,19 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
           scoreObjective([...new Set(placedCourseIds(r.state))], o, evidence.snapshotId, evidence.features, evidence.topics))
       : [];
 
-  const gradeScoreOf = (r: Raw): number | null =>
-    gradeAxisRankScore(planAxisScores(
-      Object.entries(r.state.semesters).map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
-      (id) => r.model.profiles.get(id),
-    ).grade);
+  const axisScoresOf = (r: Raw) => planAxisScores(
+    Object.entries(r.state.semesters).map(([semesterId, courseIds]) => ({ semesterId, courseIds })),
+    (id) => axisProfileOf(r.model.profiles.get(id)),
+  );
 
   const scored = [...byIdentity.values()].map((r) => {
     const components = componentsOf(r);
+    const axis = input.axisWeights ? axisScoresOf(r) : null;
     return {
       raw: r,
       components,
-      gradeAxisScore: input.axisWeights ? gradeScoreOf(r) : null,
+      gradeAxisScore: axis ? gradeAxisRankScore(axis.grade) : null,
+      marketAxisScore: axis ? marketAxisRankScore(axis.market) : null,
       vector: components.map((c) => c.normalized),
       // Legacy view: the first objective's score, so existing consumers and
       // their proofs observe exactly what they observed before.
@@ -863,13 +885,19 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
 
   const rankableOf = (x: (typeof scored)[number]): RankableCandidate => ({
     scoreVector: x.raw.scoreVector, normalizedIdentity: x.raw.identity,
-    vector: x.vector, gradeAxisScore: x.gradeAxisScore,
+    vector: x.vector, gradeAxisScore: x.gradeAxisScore, marketAxisScore: x.marketAxisScore,
   });
   // Counterfactual order without the grade weight, so the explanation can say
   // truthfully whether the student's emphasis actually changed the ranking.
   const orderWithoutGrade = gradeTier === 'off' ? null
     : scored.slice()
-        .sort((a, b) => compareRankable(rankableOf(a), rankableOf(b), priorities))
+        .sort((a, b) => compareRankable(rankableOf(a), rankableOf(b), priorities,
+          { marketDemand: input.axisWeights?.marketDemand }))
+        .map((x) => x.raw.identity);
+  const orderWithoutMarket = marketTier === 'off' ? null
+    : scored.slice()
+        .sort((a, b) => compareRankable(rankableOf(a), rankableOf(b), priorities,
+          { gradeAverage: input.axisWeights?.gradeAverage }))
         .map((x) => x.raw.identity);
   const sorted = scored.sort((a, b) => compareRankable(
       rankableOf(a), rankableOf(b), priorities, input.axisWeights,
@@ -879,9 +907,12 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
         gradeWeight: input.axisWeights.gradeAverage ?? null,
         gradeTier,
         marketWeight: input.axisWeights.marketDemand ?? null,
-        marketStatus: 'no_data',
+        marketTier,
+        marketStatus: 'directional_estimate',
         orderChangedByGrade: orderWithoutGrade !== null
           && sorted.some((x, i) => x.raw.identity !== orderWithoutGrade[i]),
+        orderChangedByMarket: orderWithoutMarket !== null
+          && sorted.some((x, i) => x.raw.identity !== orderWithoutMarket[i]),
       }
     : undefined;
 
@@ -951,6 +982,7 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
     .map((x) => ({
       ...x.raw,
       gradeAxisScore: x.gradeAxisScore,
+      marketAxisScore: x.marketAxisScore,
       groundedScore: x.grounded,
       ...(objectiveSet.length ? { objectiveScores: x.components, composedUtility: utilityOf(x.vector) } : {}),
     }));
@@ -1013,7 +1045,7 @@ export function generateCandidateSet(input: GenerateCandidateSetInput): Candidat
     ...(r.groundedScore !== undefined ? { groundedScore: r.groundedScore } : {}),
     ...(r.objectiveScores !== undefined ? { objectiveScores: r.objectiveScores } : {}),
     ...(r.composedUtility !== undefined ? { composedUtility: r.composedUtility } : {}),
-    ...(input.axisWeights ? { gradeAxisScore: r.gradeAxisScore } : {}),
+    ...(input.axisWeights ? { gradeAxisScore: r.gradeAxisScore, marketAxisScore: r.marketAxisScore } : {}),
     nonDominated: !isDominated[i],
   }));
 

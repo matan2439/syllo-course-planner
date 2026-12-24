@@ -45,13 +45,16 @@ test('each button shows the alternative name and workload; its courses live in t
   expect(onSelect).toHaveBeenCalledWith('b')
 })
 
-test('card shows numeric grade axis with coverage and explicit market no-data', () => {
+test('card shows numeric grade axis with coverage and labelled directional market estimate', () => {
   const alternatives = [
     {
       ...alternative('a', 'עומס מאוזן'),
       axisScores: {
         grade: { value: 86.67, gradedHours: 6, totalHours: 9, coursesWithData: 2, coursesTotal: 3 },
-        market: { status: 'no_data' as const },
+        market: {
+          status: 'directional_estimate' as const, level: 'high' as const, areas: ['robotics'],
+          labelHe: 'ביקוש בשוק העבודה: גבוה (רובוטיקה) — הערכה כיוונית — לא נתון שכר/משרות מדויק',
+        },
       },
     },
     alternative('b', 'סיום מהיר'),
@@ -59,5 +62,6 @@ test('card shows numeric grade axis with coverage and explicit market no-data', 
   render(<AlternativeBoardSwitcher alternatives={alternatives} selectedId="a" onSelect={jest.fn()} courseNameById={{}} />)
   expect(screen.getByRole('radio', { name: /עומס מאוזן/ }))
     .toHaveTextContent('ממוצע ציונים היסטורי משוקלל: 86.7 (על 6 מתוך 9 ש״ש עם נתון)')
-  expect(screen.getByRole('radio', { name: /עומס מאוזן/ })).toHaveTextContent('שוק עבודה: אין נתון מדויק עדיין')
+  expect(screen.getByRole('radio', { name: /עומס מאוזן/ }))
+    .toHaveTextContent('ביקוש בשוק העבודה: גבוה (רובוטיקה) — הערכה כיוונית — לא נתון שכר/משרות מדויק')
 })

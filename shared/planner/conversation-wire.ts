@@ -168,7 +168,7 @@ const conversationAlternativeSchema = z.object({
   label_he: boundedText,
   differences_he: z.array(boundedText).max(32),
   differences: z.array(z.object({
-    kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average', 'gateway_assessment']),
+    kind: z.enum(['adds', 'removes', 'moves', 'peak_hours', 'active_periods', 'grade_average', 'gateway_assessment', 'market_demand']),
     text_he: boundedText,
     course_ids: z.array(z.string().trim().min(1).max(256)).max(64).optional(),
   }).strict()).max(32).optional(),
@@ -180,7 +180,7 @@ const conversationAlternativeSchema = z.object({
     partial: z.boolean().optional(),
     unknown_course_ids: z.array(z.string().trim().min(1).max(256)).max(256).optional(),
   }).strict(),
-  /** Numeric per-axis scores: grade average with coverage; market explicit no_data until a sourced dataset exists. */
+  /** Per-axis scores: grade average with coverage; directional market estimate (never a precise figure). */
   axis_scores: z.object({
     grade: z.object({
       value: z.number().nullable(),
@@ -189,7 +189,15 @@ const conversationAlternativeSchema = z.object({
       courses_with_data: z.number().int().nonnegative(),
       courses_total: z.number().int().nonnegative(),
     }).strict(),
-    market: z.object({ status: z.literal('no_data') }).strict(),
+    market: z.discriminatedUnion('status', [
+      z.object({
+        status: z.literal('directional_estimate'),
+        level: z.enum(['high', 'medium_high', 'medium']),
+        areas: z.array(z.string().trim().min(1).max(64)).max(4),
+        labelHe: boundedText,
+      }).strict(),
+      z.object({ status: z.literal('unknown_area'), labelHe: boundedText }).strict(),
+    ]),
   }).strict().optional(),
   /** Degree requirements recomputed for THIS alternative (absent when the board ships no base snapshot). */
   requirements_validation: boardRequirementsValidationSchema.optional(),
