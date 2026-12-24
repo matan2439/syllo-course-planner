@@ -17,3 +17,15 @@ test('numbered slots add and rename the active combination inline with quiet adv
   fireEvent.click(screen.getByRole('button', { name: 'הערות' }));
   expect(screen.getByLabelText('הערות לתוכנית')).toBeInTheDocument();
 });
+
+test('a long active plan name keeps its full text reachable (tooltip + ellipsis, wider field)', () => {
+  // Live check 2026-12-23: the plan name was silently clipped in the
+  // toolbar field with no way to see the rest.
+  const longName = 'תוכנית מעודכנת עם שם ארוך במיוחד שלא נכנס בשדה צר';
+  render(<SavedPlansPanel plans={[{ ...plans[0], name: longName }]} activePlanId={plans[0].id} ready busy={false} courseNames={{ C1: 'Course' }} courseHours={{ C1: 3 }} onCreate={jest.fn()} onChange={jest.fn()} onRestore={jest.fn()} onDelete={jest.fn()} onDuplicate={jest.fn()} />);
+  const input = screen.getByLabelText('שם התוכנית הפעילה');
+  expect(input).toHaveValue(longName);
+  expect(input).toHaveAttribute('title', longName);
+  expect(input.className).toContain('text-ellipsis');
+  expect(input.closest('form')?.className).toContain('sm:max-w-80');
+});
