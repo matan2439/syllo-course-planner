@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { HIGHLIGHT_EVENT } from '../../../../shared/planner/ui-highlight'
-import type { RepoCourseVM, RepositoryVM } from '../../../lib/repository'
+import { offeringStatus, type RepoCourseVM, type RepositoryVM } from '../../../lib/repository'
 import { buildCourseDetails, type CourseDetailsVM } from '../../../lib/course-details'
 import CourseDetailsPanel from './CourseDetailsPanel'
 import { filterRepository, repositorySemester, type RepositoryFilters } from '../../../lib/repository-filters'
@@ -99,10 +99,23 @@ export default function UnifiedCourseRepository({
     return () => window.removeEventListener(HIGHLIGHT_EVENT, reveal)
   })
   // A course in several tracks appears under each; count it once here.
-  const shown = new Set(filtered.flatMap((category) => category.courses.map((course) => course.id))).size
+  const shownCourses = [...new Map(filtered.flatMap((category) => category.courses).map((course) => [course.id, course])).values()]
+  const shown = shownCourses.length
+  // Courses with no official semester are in the catalog count but cannot be
+  // placed; say so next to the count instead of inflating it silently.
+  const shownWithoutSemester = shownCourses.filter((course) => !course.isPlaceholder && offeringStatus(course) !== 'offered').length
   const status = t(`מוצגים ${shown} מתוך ${repo.totalCourses} קורסים`, `Showing ${shown} of ${repo.totalCourses} courses`)
+    + (shownWithoutSemester > 0
+      ? t(` · מהם ${shownWithoutSemester} ללא סמסטר זמין השנה`, ` · ${shownWithoutSemester} of them have no available semester this year`)
+      : '')
   const compared = [...new Map(repo.categories.flatMap((category) => category.courses.map((course) => ({ ...course, category: category.title }))).filter((course) => compareIds.includes(course.id)).map((course) => [course.id, course])).values()]
   const semesterLabel = (semester: string) => ({ a: t('סמסטר א׳', 'Semester A'), b: t('סמסטר ב׳', 'Semester B'), summer: t('קיץ', 'Summer') }[repositorySemester(semester)] ?? semester)
+  // Honest reason a course cannot be placed; semesters are never invented.
+  const noSemesterLabel = (course: RepoCourseVM) => offeringStatus(course) === 'not_offered_this_year'
+    ? t('לא מוצע השנה — לפי נתוני האוניברסיטה', 'Not offered this year — per university data')
+    : offeringStatus(course) === 'unknown'
+      ? t('אין נתון רשמי על סמסטר הצעה', 'No official data on the offering semester')
+      : t('לא מוצע בסמסטרי הלוח', 'Not offered in the board semesters')
   const draggingCourse = draggingCourseId
     ? repo.categories.flatMap((category) => category.courses).find((course) => course.id === draggingCourseId)
     : null
@@ -170,7 +183,7 @@ export default function UnifiedCourseRepository({
         <table aria-label={t('השוואת קורסים', 'Course comparison')} className="w-full text-start text-xs">
           <caption className="mb-2 text-start font-semibold">{t('השוואת קורסים (עד ארבעה)', 'Compare courses (up to four)')}</caption>
           <thead><tr>{[t('קורס', 'Course'), t('קטגוריה', 'Category'), t('שעות', 'Hours'), t('סמסטר', 'Semester'), t('הערכה', 'Assessment'), t('ממוצע', 'Average')].map((label) => <th key={label} scope="col" className="p-2 text-start">{label}</th>)}<th scope="col"><span className="sr-only">{t('הסרה', 'Remove')}</span></th></tr></thead>
-          <tbody>{compared.map((course) => <tr key={course.id} className="border-t border-[var(--border)]"><th scope="row" className="p-2 text-start font-medium">{course.name}<span className="block font-mono text-[10px]" dir="ltr">{course.id}</span></th><td className="p-2">{course.category}</td><td className="p-2">{course.weeklyHours ?? t('לא ידוע', 'Unknown')}</td><td className="p-2">{course.offered.length ? course.offered.map(semesterLabel).join(', ') : t('לא ידוע', 'Unknown')}</td><td className="p-2">{assessmentLabel(course.assessment?.kind ?? 'unknown', t)}</td><td className="p-2"><RepositoryCourseEvidence course={course} /></td><td className="p-2"><button type="button" aria-label={t(`הסרת ${course.name} מההשוואה`, `Remove ${course.name} from comparison`)} onClick={() => setComparison({ scope, ids: compareIds.filter((id) => id !== course.id) })} className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">×</button></td></tr>)}</tbody>
+          <tbody>{compared.map((course) => <tr key={course.id} className="border-t border-[var(--border)]"><th scope="row" className="p-2 text-start font-medium">{course.name}<span className="block font-mono text-[10px]" dir="ltr">{course.id}</span></th><td className="p-2">{course.category}</td><td className="p-2">{course.weeklyHours ?? t('לא ידוע', 'Unknown')}</td><td className="p-2">{course.offered.length ? course.offered.map(semesterLabel).join(', ') : noSemesterLabel(course)}</td><td className="p-2">{assessmentLabel(course.assessment?.kind ?? 'unknown', t)}</td><td className="p-2"><RepositoryCourseEvidence course={course} /></td><td className="p-2"><button type="button" aria-label={t(`הסרת ${course.name} מההשוואה`, `Remove ${course.name} from comparison`)} onClick={() => setComparison({ scope, ids: compareIds.filter((id) => id !== course.id) })} className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">×</button></td></tr>)}</tbody>
         </table>
       </div></details>}
 
@@ -226,6 +239,11 @@ export default function UnifiedCourseRepository({
                         ? <Badge variant="neutral">{t('מציין מקום — בחרו קורס בהמשך', 'Placeholder — choose a course later')}</Badge>
                         : <Badge variant="neutral"><span dir="ltr">{course.id}</span></Badge>}
                       {course.offered.map((semester) => <Badge key={semester}>{semesterLabel(semester)}</Badge>)}
+                      {!course.isPlaceholder && course.offered.length === 0 && (
+                        <Badge variant="neutral">{offeringStatus(course) === 'not_offered_this_year'
+                          ? t('לא מוצע השנה', 'Not offered this year')
+                          : t('סמסטר הצעה לא ידוע', 'Offering semester unknown')}</Badge>
+                      )}
                     </div>
                     <div className="mt-2"><RepositoryCourseEvidence course={course} /></div>
                   </div>
@@ -279,7 +297,7 @@ export default function UnifiedCourseRepository({
                       </details>
                     ) : (
                       <span className="self-center px-2 py-1 text-xs text-[var(--text-muted)]">
-                        {t('אין סמסטר זמין', 'No available semester')}
+                        {noSemesterLabel(course)}
                       </span>
                     )}
                     <label className="ms-auto flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]"><input type="checkbox" className="accent-[var(--purple-strong)]" aria-label={t(`השוואת ${course.name}`, `Compare ${course.name}`)} checked={compareIds.includes(course.id)} disabled={!compareIds.includes(course.id) && compareIds.length >= 4} onChange={() => setComparison({ scope, ids: compareIds.includes(course.id) ? compareIds.filter((id) => id !== course.id) : [...compareIds, course.id] })} />{t('השוואה', 'Compare')}</label>

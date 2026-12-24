@@ -101,3 +101,9 @@ test('passes prerequisite status and label through from the repository VM', () =
   expect(vm).toMatchObject({ credits: 4, weeklyHours: 4, prerequisiteStatus: 'verified', prerequisitesLabel: 'מכניקת הזורמים (1)' });
   expect(buildCourseDetails({ course_id: 'x' }).prerequisiteStatus).toBe('unknown');
 });
+
+test('offeredInYear passes through from both VM and raw shapes', () => {
+  expect(buildCourseDetails({ id: '0542-4226', offered: [], offeredInYear: false }).offeredInYear).toBe(false);
+  expect(buildCourseDetails({ course_id: '0542-4226', offered_semesters: [], offered_in_year: false }).offeredInYear).toBe(false);
+  expect(buildCourseDetails({ course_id: '0542-4999' }).offeredInYear).toBeNull();
+});

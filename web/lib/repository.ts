@@ -12,6 +12,8 @@ type RawRepoCourse = {
   category_id: string | null
   program_category_name_he: string | null
   offered_semesters: string[] | null
+  /** Official registry answer for the catalog year; null/absent = unknown, never assume offered. */
+  offered_in_year?: boolean | null
   difficulty_level: string | null
   syllabus_url: string | null
   is_mandatory?: boolean
@@ -78,6 +80,8 @@ export type RepoCourseVM = {
   prerequisitesLabel?: string | null
   prerequisiteExpression?: PrerequisiteExpressionVM | null
   offered: string[]
+  /** false = officially not offered this catalog year; null/absent = no official answer. */
+  offeredInYear?: boolean | null
   difficulty: string | null
   syllabusUrl: string | null
   allowedSemesterIds?: string[]
@@ -85,6 +89,24 @@ export type RepoCourseVM = {
   isPlaceholder?: boolean
   assessment?: RepositoryAssessment
   gradeSummary?: RepositoryGradeSummary | null
+}
+
+/**
+ * Why a course has no placeable semester, as far as official data proves:
+ * 'offered' — semester data exists; 'not_offered_this_year' — the official
+ * registry says the course is not offered in the catalog year
+ * (offered_in_year === false, e.g. 0542-4226 in 2026); 'unknown' — no
+ * official offering data, which must never render as "not offered".
+ * Semesters are never invented to fill the gap.
+ */
+export type OfferingStatus = 'offered' | 'not_offered_this_year' | 'unknown'
+
+export function offeringStatus(course: {
+  offered: readonly string[]
+  offeredInYear?: boolean | null
+}): OfferingStatus {
+  if (course.offered.length > 0) return 'offered'
+  return course.offeredInYear === false ? 'not_offered_this_year' : 'unknown'
 }
 
 export type RepoCategoryVM = {
@@ -268,6 +290,7 @@ export function adaptRepository(
       prerequisitesLabel: prereq.label,
       prerequisiteExpression: prereq.expression,
       offered: c.offered_semesters ?? [],
+      offeredInYear: typeof c.offered_in_year === 'boolean' ? c.offered_in_year : null,
       difficulty: c.difficulty_level,
       syllabusUrl: c.syllabus_url,
       ...(Array.isArray(c.effective_allowed_semesters) ? { allowedSemesterIds: c.effective_allowed_semesters } : {}),

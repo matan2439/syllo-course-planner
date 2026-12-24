@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import type { CourseDetailsVM } from '../../../lib/course-details'
+import { offeringStatus } from '../../../lib/repository'
 import { Badge } from '../../../components/ui'
 import CourseAiChat, { type StudentContext } from './CourseAiChat'
 import CourseGradesSection from './CourseGradesSection'
@@ -138,6 +139,16 @@ export default function CourseDetailsPanel({
                 </Badge>
               ))}
             </div>
+          )}
+
+          {course.offered.length === 0 && (
+            <Field label="סמסטרי הצעה">
+              <span className="text-[var(--text-muted)]">
+                {offeringStatus(course) === 'not_offered_this_year'
+                  ? 'הקורס לא מוצע השנה לפי נתוני האוניברסיטה, ולכן אי אפשר לשבץ אותו בלוח. ייתכן שיוצע בשנה אחרת.'
+                  : 'אין נתון רשמי על סמסטר ההצעה של הקורס, ולכן אי אפשר לשבץ אותו בלוח בינתיים.'}
+              </span>
+            </Field>
           )}
 
           {course.category && (

@@ -26,3 +26,15 @@ test('verified-none still shows "אין דרישות קדם"', () => {
   render(<CourseDetailsPanel course={{ ...base, prerequisites: [], prerequisiteStatus: 'verified_none', prerequisitesLabel: null }} onClose={() => {}} />)
   expect(screen.getByText('אין דרישות קדם')).toBeInTheDocument()
 })
+
+test('a course officially not offered this year explains why it cannot be placed', () => {
+  render(<CourseDetailsPanel course={{ ...base, offered: [], offeredInYear: false }} onClose={() => {}} />)
+  expect(screen.getByText('סמסטרי הצעה')).toBeInTheDocument()
+  expect(screen.getByText(/לא מוצע השנה לפי נתוני האוניברסיטה/)).toBeInTheDocument()
+})
+
+test('unknown offering data is not presented as not offered', () => {
+  render(<CourseDetailsPanel course={{ ...base, offered: [], offeredInYear: null }} onClose={() => {}} />)
+  expect(screen.getByText(/אין נתון רשמי על סמסטר ההצעה/)).toBeInTheDocument()
+  expect(screen.queryByText(/לא מוצע השנה/)).not.toBeInTheDocument()
+})

@@ -3,7 +3,7 @@
  * → grouped view model for the Next-native read-only repository surface.
  * Pure presentation mapping; no selection/eligibility logic.
  */
-import { adaptRepository, prerequisiteDetailsFromCatalog } from './repository';
+import { adaptRepository, offeringStatus, prerequisiteDetailsFromCatalog } from './repository';
 
 const rawBoard = {
   semesters: [],
@@ -209,4 +209,29 @@ test('a course in several EE tracks is listed under each track, not only its pri
     expect(shown?.courses.map((c) => c.id).sort()).toEqual([...category.course_ids].sort());
   }
   expect(repo.totalCourses).toBe(eeBoard.metadata.program_repository_courses.length);
+});
+
+test('offered_in_year survives the adapter and distinguishes not-offered from unknown', () => {
+  // 0542-4226 shape in the real ME board: offered_semesters [] with
+  // offered_in_year false (officially not offered in 2026). A null/missing
+  // flag is unknown and must never be presented as not offered.
+  const repo = adaptRepository({ semesters: [], metadata: { program_repository_courses: [
+    { course_id: '0542-4226', name_he: 'יישומי אלמנטים סופיים בתעשייה', weekly_hours: 3,
+      category_id: 'other_specialization', program_category_name_he: 'קורסי התמחות / בחירה נוספים',
+      offered_semesters: [], offered_in_year: false, difficulty_level: null, syllabus_url: null },
+    { course_id: '0542-4999', name_he: 'קורס ללא נתון הצעה', weekly_hours: 2,
+      category_id: 'other_specialization', program_category_name_he: 'קורסי התמחות / בחירה נוספים',
+      offered_semesters: null, offered_in_year: null, difficulty_level: null, syllabus_url: null },
+    { course_id: '0542-4120', name_he: 'מבוא לאווירודינמיקה', weekly_hours: 4,
+      category_id: 'fluids', program_category_name_he: 'קורסי ליבה — זורמים',
+      offered_semesters: ['A'], offered_in_year: true, difficulty_level: null, syllabus_url: null },
+  ] } });
+  const byId = Object.fromEntries(repo.categories.flatMap((c) => c.courses).map((c) => [c.id, c]));
+  expect(byId['0542-4226'].offeredInYear).toBe(false);
+  expect(offeringStatus(byId['0542-4226'])).toBe('not_offered_this_year');
+  expect(byId['0542-4999'].offeredInYear).toBeNull();
+  expect(offeringStatus(byId['0542-4999'])).toBe('unknown');
+  expect(offeringStatus(byId['0542-4120'])).toBe('offered');
+  // Offered in year but no semester data is still unknown, not invented.
+  expect(offeringStatus({ offered: [], offeredInYear: true })).toBe('unknown');
 });
