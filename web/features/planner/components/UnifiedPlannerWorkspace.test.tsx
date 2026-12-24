@@ -469,6 +469,20 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull()
   })
 
+  test('the setup card explains exemptions up front, before a new student chooses how to start', () => {
+    renderWorkspace()
+    const card = screen.getByRole('region', { name: 'הגדרה ראשונית' })
+    // All three routes, in the card itself — not only buried in the profile.
+    expect(card).toHaveTextContent(/יש לכם פטור\?/)
+    expect(card).toHaveTextContent(/פטור מקורס מסמנים כקורס שהושלם/)
+    expect(card).toHaveTextContent(/פטור שער רוח/)
+    expect(card).toHaveTextContent(/פטור שעות בלבד \(למשל רובר\)/)
+    expect(card).toHaveTextContent(/סך הש״ש שהושלמו מחוץ לרשימה/)
+    // And the entry point names exemptions, opening the profile where they are entered.
+    fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים ופטורים' }))
+    expect(screen.getByRole('dialog', { name: 'הפרופיל שלי' })).not.toHaveAttribute('hidden')
+  })
+
   test('"מתחיל/ה שנה א׳" needs no assistant: Year 1 + Years 1–2 view, card gone', () => {
     renderWorkspace()
     fireEvent.click(screen.getByRole('button', { name: 'מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳' }))
@@ -509,7 +523,7 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     document.body.appendChild(avatar)
     try {
       renderWorkspace()
-      fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים שהשלמתי' }))
+      fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים ופטורים' }))
       const panel = screen.getByRole('dialog', { name: 'הפרופיל שלי' })
       expect(panel).not.toHaveAttribute('hidden')
       expect(panel.style.top).toBe('8px')
@@ -520,9 +534,9 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     }
   })
 
-  test('"סמנו קורסים שהשלמתי" opens the profile and "לא עכשיו" just dismisses', () => {
+  test('"סמנו קורסים ופטורים" opens the profile and "לא עכשיו" just dismisses', () => {
     const { unmount } = renderWorkspace()
-    fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים שהשלמתי' }))
+    fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים ופטורים' }))
     expect(screen.getByRole('dialog', { name: 'הפרופיל שלי' })).not.toHaveAttribute('hidden')
     unmount()
 

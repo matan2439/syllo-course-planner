@@ -417,7 +417,7 @@ export default function UnifiedPlannerWorkspace({
       points: [['סמנו ימים פנויים ושעות חסומות', 'Mark free days and busy times'], ['"בחירת הקבוצות הטובות ביותר" בלחיצה', '"Best groups" in one click'], ['הזינו מבחנים וייצאו ליומן', 'Enter exams and export to your calendar']] },
     { target: '#workspace-panel-bidding', prepare: () => setMainTab('bidding'), title: ['תכנון בידינג', 'Bidding planner'], body: ['מכינים ניקוד להזנה באתר הרשמי ומתעדים תוצאות לכל מקצה.', 'Prepare points for the official site and record results per round.'],
       points: [['חלוקת תקציב לפי סדר עדיפויות', 'Split your budget by priority'], ['תרחיש "מה יקרה אם אדחה?"', '"What if I am rejected?" scenarios'], ['התנגשויות ומרווחים קצרים בין מבחנים', 'Exam collisions and short gaps']] },
-    { target: '[data-tour="header-tools"]', prepare: () => setMainTab('board'), title: ['הפרופיל שלכם', 'Your profile'], body: ['כפתור הפרופיל פותח חלונית מתחתיו: חשבון, שנה בתואר וקורסים שהשלמתם.', 'The profile button opens a panel under it: account, degree year and completed courses.'],
+    { target: '[data-tour="header-tools"]', prepare: () => setMainTab('board'), title: ['הפרופיל שלכם', 'Your profile'], body: ['כפתור הפרופיל פותח חלונית מתחתיו: חשבון, שנה בתואר, קורסים שהשלמתם ופטורים.', 'The profile button opens a panel under it: account, degree year, completed courses and exemptions.'],
       points: [['ש״ש מחוץ לרשימה ושער רוח נשמרים לכל התואר', 'Outside hours and Shaar Ruach save for the whole degree'], ['מצב יום/לילה, ניגודיות גבוהה ושפה', 'Day/night, high contrast and language']] },
   ]
 
@@ -520,13 +520,23 @@ export default function UnifiedPlannerWorkspace({
         <div className="planner-main min-w-0">
         {showSetup && mainTab === 'board' && (
           <section aria-label={t('הגדרה ראשונית', 'Initial setup')} className="planner-setup-card">
-            <div>
+            <div className="min-w-0 flex-1 basis-64">
               <h2 className="text-sm font-bold">{t('בואו נתחיל: איפה אתם בתואר?', 'Let’s start: where are you in your degree?')}</h2>
+              {/* Exemptions were only explained inside the profile, below the
+                  fields they describe — a new student never saw them before
+                  choosing how to start. Short version here; the full
+                  explanation sits at the top of the profile's studies section. */}
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                {t(
+                  'יש לכם פטור? פטור מקורס מסמנים כקורס שהושלם, פטור שער רוח מזינים במספר הקורסים שהושלמו, ופטור שעות בלבד (למשל רובר) כוללים בסך הש״ש שהושלמו מחוץ לרשימה — הכול בפרופיל, דרך ״סמנו קורסים ופטורים״.',
+                  'Have an exemption? Mark a course exemption as a completed course, enter a Shaar Ruach exemption in the completed-courses count, and include an hours-only exemption (e.g. Rover) in the total weekly hours completed outside the list — all in the profile, via “Mark completed courses & exemptions”.',
+                )}
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => { setCurrentDegreeYear(1); chooseYearsView('early'); finishSetup(); setSkeletonNotice(true) }} className="planner-setup-primary">{t('מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳', 'Starting Year 1 — show the Years 1–2 skeleton')}</button>
               <button type="button" onClick={() => finishSetup('agent')} className="planner-setup-secondary">{t('ספרו לעוזר', 'Tell the assistant')}</button>
-              <button type="button" onClick={() => finishSetup('profile')} className="planner-setup-secondary">{t('סמנו קורסים שהשלמתי', 'Mark completed courses')}</button>
+              <button type="button" onClick={() => finishSetup('profile')} className="planner-setup-secondary">{t('סמנו קורסים ופטורים', 'Mark completed courses & exemptions')}</button>
               <button type="button" onClick={() => { finishSetup(); startTour() }} className="planner-setup-secondary">{t('סיור באתר', 'Site tour')}</button>
               <button type="button" onClick={() => finishSetup()} className="planner-setup-dismiss">{t('לא עכשיו', 'Not now')}</button>
             </div>

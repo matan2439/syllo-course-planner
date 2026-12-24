@@ -100,6 +100,43 @@ export default function AgentPreferencePanel({
                 </div>
               </div>
             )}
+            {/* Exemptions have no first-class record yet (no DB field), so this
+                documents the workaround on the existing controls instead of
+                promising a feature that does not exist. The hours-only route
+                mirrors build-plan-request's max(named, entered total) rule and
+                completed-credit.ts, which shows it on the quota badge. It sits
+                BEFORE the fields it explains, not buried below them. */}
+            <section aria-label={t('פטורים', 'Exemptions')} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] p-3 text-xs leading-relaxed">
+              <h4 className="text-xs font-semibold">{t('פטורים', 'Exemptions')}</h4>
+              <p className="text-[var(--text-muted)]">
+                {t(
+                  'אין עדיין רישום פטור נפרד בפרופיל. עד שיהיה, כך מייצגים פטור כדי שהמכסה והדרישות לא יטעו:',
+                  'There is no separate exemption record in the profile yet. Until there is, represent an exemption like this so the quota and requirements stay honest:',
+                )}
+              </p>
+              <ul className="flex list-disc flex-col gap-1 ps-4">
+                <li>
+                  {t(
+                    'פטור מקורס ספציפי: סמנו את הקורס ברשימת הקורסים שהשלמתם בהמשך (או חפשו אותו בקורסי הבחירה שהשלמתם) — הוא ייספר למכסה ולקטגוריה כמו קורס שהושלם.',
+                    'Exemption from a specific course: mark the course in the completed-courses list below (or search for it among completed electives) — it counts toward the quota and its category like a completed course.',
+                  )}
+                </li>
+                {hasGateway && gatewayCategory && (
+                  <li>
+                    {t(
+                      `פטור ${gatewayCategory.title}: הזינו בשדה "${gatewayCategory.title} שהשלמתי" את מספר הקורסים שהפטור מכסה (פטור מלא = ${gatewayCategory.minCourses}) — הם ייספרו לדרישת הקטגוריה ולמכסת השעות.`,
+                      `${gatewayCategory.title} exemption: enter how many courses the exemption covers in the "${gatewayCategory.title} completed" field (a full exemption = ${gatewayCategory.minCourses}) — they count toward the category requirement and the hours quota.`,
+                    )}
+                  </li>
+                )}
+                <li>
+                  {t(
+                    'פטור שעות בלי קורס (למשל פטור רובר של 2 ש״ש): כללו את שעות הפטור בשדה "ש״ש שהושלמו מחוץ לרשימה". שימו לב: השדה הוא סך השעות שהושלמו, לא תוספת מעל הקורסים שסימנתם — המערכת סופרת את הגבוה מבין סך הקורסים המסומנים והסכום שהזנתם, אז הזינו סכום כולל שמכיל גם את שעות הפטור.',
+                    'Hours-only exemption with no course behind it (e.g. a Rover 2 weekly-hours exemption): include the exemption hours in the "weekly hours completed outside this list" field. Note: that field is the total completed hours, not an addition on top of the courses you marked — the system counts the higher of the marked-course total and the amount you enter, so enter a combined total that includes the exemption hours.',
+                  )}
+                </li>
+              </ul>
+            </section>
             <CompletedCoursesPanel
               programId={programId}
               catalogCourses={pickerCourses}
@@ -128,42 +165,6 @@ export default function AgentPreferencePanel({
                   className={input} />
               </label>
             )}
-            {/* Exemptions have no first-class record yet (no DB field), so this
-                documents the workaround on the existing controls instead of
-                promising a feature that does not exist. The hours-only route
-                mirrors build-plan-request's max(named, entered total) rule and
-                completed-credit.ts, which shows it on the quota badge. */}
-            <section aria-label={t('פטורים', 'Exemptions')} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] p-3 text-xs leading-relaxed">
-              <h4 className="text-xs font-semibold">{t('פטורים', 'Exemptions')}</h4>
-              <p className="text-[var(--text-muted)]">
-                {t(
-                  'אין עדיין רישום פטור נפרד בפרופיל. עד שיהיה, כך מייצגים פטור כדי שהמכסה והדרישות לא יטעו:',
-                  'There is no separate exemption record in the profile yet. Until there is, represent an exemption like this so the quota and requirements stay honest:',
-                )}
-              </p>
-              <ul className="flex list-disc flex-col gap-1 ps-4">
-                <li>
-                  {t(
-                    'פטור מקורס ספציפי: סמנו את הקורס ברשימת הקורסים שהשלמתם למעלה (או חפשו אותו בקורסי הבחירה שהשלמתם) — הוא ייספר למכסה ולקטגוריה כמו קורס שהושלם.',
-                    'Exemption from a specific course: mark the course in the completed-courses list above (or search for it among completed electives) — it counts toward the quota and its category like a completed course.',
-                  )}
-                </li>
-                {hasGateway && gatewayCategory && (
-                  <li>
-                    {t(
-                      `פטור ${gatewayCategory.title}: הזינו בשדה "${gatewayCategory.title} שהשלמתי" את מספר הקורסים שהפטור מכסה (פטור מלא = ${gatewayCategory.minCourses}) — הם ייספרו לדרישת הקטגוריה ולמכסת השעות.`,
-                      `${gatewayCategory.title} exemption: enter how many courses the exemption covers in the "${gatewayCategory.title} completed" field (a full exemption = ${gatewayCategory.minCourses}) — they count toward the category requirement and the hours quota.`,
-                    )}
-                  </li>
-                )}
-                <li>
-                  {t(
-                    'פטור שעות בלי קורס (למשל פטור רובר של 2 ש״ש): כללו את שעות הפטור בשדה "ש״ש שהושלמו מחוץ לרשימה". שימו לב: השדה הוא סך השעות שהושלמו, לא תוספת מעל הקורסים שסימנתם — המערכת סופרת את הגבוה מבין סך הקורסים המסומנים והסכום שהזנתם, אז הזינו סכום כולל שמכיל גם את שעות הפטור.',
-                    'Hours-only exemption with no course behind it (e.g. a Rover 2 weekly-hours exemption): include the exemption hours in the "weekly hours completed outside this list" field. Note: that field is the total completed hours, not an addition on top of the courses you marked — the system counts the higher of the marked-course total and the amount you enter, so enter a combined total that includes the exemption hours.',
-                  )}
-                </li>
-              </ul>
-            </section>
           </section>}
 
           {part !== 'studies' && <>
