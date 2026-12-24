@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useAuth } from '../../auth/AuthProvider'
 import { AiAccessNotice, AiPaywall, useAiAccess } from '../../billing/ai_access'
 import type { CourseDetailsVM } from '../../../lib/course-details'
+import { offeringStatus } from '../../../lib/repository'
 import { getAiSessionToken } from '../../../lib/ai-session-token'
 
 const SEMESTER_LABELS: Record<string, string> = { A: 'א׳', B: 'ב׳' }
@@ -36,7 +37,7 @@ function buildCourseContext(course: CourseDetailsVM): string {
     `שעות שבועיות: ${course.weeklyHours ?? 'לא ידוע'}`,
     `נקודות זכות: ${course.credits ?? 'לא ידוע'}`,
     `קטגוריה: ${course.category ?? 'לא ידוע'}`,
-    `סמסטרי הצעה: ${course.offered.length ? course.offered.map((s) => SEMESTER_LABELS[s] ?? s).join(', ') : 'לא ידוע'}`,
+    `סמסטרי הצעה: ${course.offered.length ? course.offered.map((s) => SEMESTER_LABELS[s] ?? s).join(', ') : offeringStatus(course) === 'not_offered_this_year' ? 'הקורס לא מוצע השנה לפי נתוני האוניברסיטה' : 'אין נתון רשמי'}`,
     course.prerequisites.length
       ? `דרישות קדם: ${course.prerequisites.map((p) => p.name ?? p.id).join(', ')}`
       : 'דרישות קדם: אין',

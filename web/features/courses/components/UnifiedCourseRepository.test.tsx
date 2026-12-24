@@ -349,7 +349,36 @@ describe('UnifiedCourseRepository', () => {
     )
 
     expect(screen.getByText('קורס ללא זמינות').closest('[draggable="true"]')).toBeNull()
-    expect(screen.getByText('אין סמסטר זמין')).toBeInTheDocument()
+    // No official offering data: say that, never claim "not offered".
+    expect(screen.getByText('אין נתון רשמי על סמסטר הצעה')).toBeInTheDocument()
+    expect(screen.getByText('סמסטר הצעה לא ידוע')).toBeInTheDocument()
+    expect(screen.queryByText(/לא מוצע השנה/)).toBeNull()
+    expect(screen.getByText(/מהם 1 ללא סמסטר זמין השנה/)).toBeInTheDocument()
+    expect(screen.queryByText('הוסף לסמסטר…')).toBeNull()
+  })
+
+  test('a course officially not offered this year says so instead of a bare no-semester', () => {
+    const repoNotOffered: RepositoryVM = {
+      totalCourses: 1,
+      categories: [{
+        id: 'other', title: 'קורסי התמחות / בחירה נוספים', courses: [{
+          id: '0542-4226', name: 'יישומי אלמנטים סופיים בתעשייה', weeklyHours: 3,
+          offered: [], offeredInYear: false, difficulty: null, syllabusUrl: null,
+        }],
+      }],
+    }
+
+    render(
+      <UnifiedCourseRepository
+        repo={repoNotOffered}
+        selectedCourseIds={[]}
+        semesterDestinations={semesterDestinations}
+        onRequestAdd={jest.fn()}
+      />,
+    )
+
+    expect(screen.getByText('לא מוצע השנה — לפי נתוני האוניברסיטה')).toBeInTheDocument()
+    expect(screen.getByText('לא מוצע השנה')).toBeInTheDocument()
     expect(screen.queryByText('הוסף לסמסטר…')).toBeNull()
   })
 

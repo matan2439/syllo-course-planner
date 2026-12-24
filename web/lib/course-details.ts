@@ -21,6 +21,8 @@ export type CourseDetailsVM = {
   credits: number | null
   category: string | null
   offered: string[]
+  /** false = officially not offered this catalog year; null/absent = no official answer. */
+  offeredInYear?: boolean | null
   prerequisites: CoursePrereq[]
   /** 'unknown' (default) must never render as "אין דרישות קדם" — only 'verified_none' may. */
   prerequisiteStatus?: PrerequisiteStatusVM
@@ -50,6 +52,8 @@ export type RawCourseDetails = {
   category?: string | null
   offered_semesters?: string[] | null
   offered?: string[] | null
+  offered_in_year?: boolean | null
+  offeredInYear?: boolean | null
   prerequisite_details?: RawPrereq[] | null
   prerequisites?: Array<string | RawPrereq> | null
   prerequisiteStatus?: PrerequisiteStatusVM | null
@@ -84,6 +88,9 @@ export function buildCourseDetails(raw: RawCourseDetails): CourseDetailsVM {
     credits: raw.credits ?? null,
     category: raw.program_category_name_he ?? raw.category ?? null,
     offered: raw.offered_semesters ?? raw.offered ?? [],
+    offeredInYear: typeof (raw.offeredInYear ?? raw.offered_in_year) === 'boolean'
+      ? (raw.offeredInYear ?? raw.offered_in_year)
+      : null,
     prerequisites,
     prerequisiteStatus:
       raw.prerequisiteStatus ?? (prerequisites.length > 0 ? 'verified' : 'unknown'),

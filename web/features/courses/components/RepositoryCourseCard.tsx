@@ -1,4 +1,4 @@
-import type { RepoCourseVM } from '../../../lib/repository'
+import { offeringStatus, type RepoCourseVM } from '../../../lib/repository'
 import { Badge, Card } from '../../../components/ui'
 
 const DIFFICULTY_LABELS: Record<string, string> = {
@@ -38,6 +38,11 @@ export default function RepositoryCourseCard({
             {SEMESTER_LABELS[s] ?? s}
           </Badge>
         ))}
+        {!course.isPlaceholder && course.offered.length === 0 && (
+          <Badge variant="neutral">
+            {offeringStatus(course) === 'not_offered_this_year' ? 'לא מוצע השנה' : 'סמסטר הצעה לא ידוע'}
+          </Badge>
+        )}
           {course.difficulty && (
             <Badge variant="warn">
               {DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}
