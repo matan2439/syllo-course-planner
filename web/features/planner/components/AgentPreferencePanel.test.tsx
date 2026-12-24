@@ -55,6 +55,10 @@ test('the profile documents how to represent exemptions (course, שער רוח, 
   // Hours-only exemption (Rover) -> prior-hours total, with the total-not-additive caveat.
   expect(within(section).getByText(/רובר/)).toBeTruthy()
   expect(within(section).getByText(/סך השעות/)).toBeTruthy()
+  // The explanation sits BEFORE the fields it explains, not buried below them.
+  const completedHeading = screen.getByText('קורסים שהשלמתי')
+  expect(section.compareDocumentPosition(completedHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(within(section).getByText(/בהמשך/)).toBeTruthy()
   // Honest about the missing first-class exemption record.
   expect(within(section).getByText(/אין עדיין רישום פטור נפרד/)).toBeTruthy()
 })
