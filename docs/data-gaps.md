@@ -1,12 +1,14 @@
 # Data gaps pinned by the live-program gates
 
-The exact-set pins in `tests/test_live_program_data_gates.py` are the machine-checked
+The exact-set pins in `tests/test_live_program_data_gates.py` (live programs) and
+`tests/test_ee_live_gate_readiness.py` (EE 2027, still draft) are the machine-checked
 version of this list: a gap closing (or a new one appearing) fails CI until the pin is
 shrunk (or the regression is fixed). This file records, per gap, what is missing and
 which official source closes it. Nothing here is filled by guessing — a field is only
 written when evidence already in the repo, or an official TAU source, states it.
 
-Last reviewed: 2026-12-21, against `main` at `f3cf434`.
+Last reviewed: 2026-12-24, against `main` at `fa74be6` (EE section; ME sections
+reviewed 2026-12-21 against `f3cf434`).
 
 ## Closed 2026-12-21 (evidence already in the repo)
 
@@ -109,3 +111,51 @@ What closes it: committing spec + boards for each program the way ME 2027 has th
 pin so the gates run on them. The alternative is a product decision to take them
 off `live` until that data exists. Either way it is an owner decision, not a data
 edit: no board content may be reconstructed from the database by hand.
+
+## Open: EE 2027 (draft) live-gate readiness gaps
+
+Pins: `tests/test_ee_live_gate_readiness.py` (added 2026-12-24 against `main` at
+`fa74be6`). That file runs the live-program gates against
+`electrical_engineering_2027` while it is still `draft`, without changing its
+status, data or `enforced_by`. What already passes: quota agreement (179),
+Years 1-2 subtotal (92), spec/board category agreement, category fillability,
+the track group minimum (12 of 82 offered pool courses), prerequisite coverage
+(215/215, no dangling or self references), offered/not-offered semester
+consistency, and spec-mandatory vs placed (29 courses). Category duplicates
+(25 courses in several tracks) are exactly the spec's `allowed_double_counted`
+list, so they are the documented multi-track encoding, not a gap. The remaining
+gaps, each pinned as an exact set:
+
+1. **Missing committed semester board** (`KNOWN_MISSING_SOURCES =
+   {"semester_board"}`). The registry's `boardJsonFile`
+   (`electrical_engineering_semester_board_2027.json`) has no committed file
+   under `data/parsed_json/`; the spec and both window boards are committed.
+   A live flip would fail the committed-data gate on this partial source set.
+   What closes it: committing that semester board through the normal build
+   pipeline, not hand-writing it.
+2. **24 of 29 mandatory courses without assessment information**
+   (`KNOWN_MANDATORY_WITHOUT_ASSESSMENT`). All 21 Years 1-2 mandatory courses
+   (same builder root cause as the 21 ME courses above) plus 0512-3513
+   (מעגלים אלקטרוניים אנלוגיים), 0512-4000 (פרוייקט שלב ב') and 0512-4001
+   (פרוייקט שלב א'). Only 0512-3514, 0512-3526, 0512-3543, 0512-3581 and
+   0512-3582 carry `syllabus_assessment_he`. What closes each: the course's
+   official TAU syllabus page through the existing syllabus pipeline, as for
+   the ME list above. Do not infer an assessment from the course name or type.
+3. **12 retired external prerequisite numbers**
+   (`KNOWN_RETIRED_EXTERNAL_PREREQS`). Four have an approved equivalence
+   (0509-1824, 0509-1843, 0509-1845, 0512-3632); six need none because every
+   requirement listing them also lists a current alternative in the same "any"
+   group (0509-1846, 0512-2507, 0512-2509, 0512-2526, 0512-2531, 0671-1035).
+   Two are genuinely unresolved, already recorded under `unresolved` in
+   `data/prerequisites/equivalences.json`: 0512-4262 (sole prerequisite of
+   0512-4263 עיבוד וניתוח וידיאו; listed in the 2025/26 catalog, not offered
+   this year, no current course found) and 0555-2250 (in the "all" group of
+   0555-3240 התפשטות גלים ברקמות ביולוגיות; only a similar-name lead,
+   0555-2106, with no official statement). What closes those two: an official
+   TAU statement of equivalence or a registrar update; until then those two
+   electives cannot be shown prerequisite-satisfiable from current catalog
+   data.
+
+Not a gap: 0512-4001 (פרוייקט שלב א') has 0 weekly hours / 0 credits in the
+official facts snapshot (`data/official/tau_course_facts_2026.json`, program
+7622), pinned as `KNOWN_ZERO_HOUR_MANDATORY` like ME's 0542-1800.
