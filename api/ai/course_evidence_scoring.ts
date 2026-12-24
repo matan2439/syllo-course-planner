@@ -34,6 +34,7 @@ import type { CourseProfile } from './course_profile';
 import { getExternalContextEvidence } from './external_context_evidence';
 import { gradeCourseKey, parseArazim, parseTauPlus } from './course_insights/grades';
 import { normalizeHebrew } from './planning_intent';
+import type { AxisCourseProfile } from './plan_axis_scores';
 
 /** Bounded weights: syllabus evidence can tip a choice between legal
  *  alternatives, never outweigh an explicit preference or a requirement. */
@@ -83,7 +84,7 @@ export interface CourseEvidenceFit {
 const syllabusTextOf = (profile: CourseProfile): string[] => {
   const details = profile.syllabus_details;
   return [
-    ...(details?.topics_he ?? profile.syllabus_topics_he),
+    ...(details?.topics_he ?? profile.syllabus_topics_he ?? []),
     details?.summary_he ?? profile.syllabus_summary_he ?? '',
     details?.assessment_he ?? '',
     details?.structure_he ?? '',
@@ -154,6 +155,38 @@ export function buildCourseEvidenceFit(
     }
   }
   return out;
+}
+
+const syllabusAreasCache = new WeakMap<CourseProfile, AcademicFocusArea[]>();
+
+/**
+ * Every focus area the course's own syllabus text evidences (same terms and
+ * same syllabus-only rule as the interest fit — never the course title).
+ * This is the specialization signal behind the directional market-demand
+ * estimate (plan_axis_scores); cached per profile object because candidate
+ * ranking asks for it per course per candidate.
+ */
+export function syllabusFocusAreas(profile: CourseProfile): AcademicFocusArea[] {
+  const cached = syllabusAreasCache.get(profile);
+  if (cached) return cached;
+  const fields = syllabusTextOf(profile).map((text) => normalizeHebrew(text).toLowerCase());
+  const areas = (Object.keys(FOCUS_SYLLABUS_TERMS) as AcademicFocusArea[]).filter((area) => {
+    const terms = FOCUS_SYLLABUS_TERMS[area]!.map((t) => normalizeHebrew(t).toLowerCase());
+    return fields.some((field) => terms.some((term) => term && field.includes(term)));
+  });
+  syllabusAreasCache.set(profile, areas);
+  return areas;
+}
+
+/** The per-course input planAxisScores needs, market areas included. */
+export function axisProfileOf(profile: CourseProfile | undefined): AxisCourseProfile | undefined {
+  if (!profile) return undefined;
+  return {
+    hours: profile.hours,
+    grade_average: profile.grade_average,
+    is_mandatory: profile.is_mandatory,
+    marketAreas: syllabusFocusAreas(profile),
+  };
 }
 
 // ── historical grades from the committed snapshots ───────────────────────────

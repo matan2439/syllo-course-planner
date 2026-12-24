@@ -25,9 +25,11 @@ import { placedCourseIds } from './planner_types';
 import { TOPIC_INTEREST_LABELS_HE } from './preference_elicitation';
 import { workloadOf as augmentedWorkloadOf } from './workload';
 import {
-  planAxisScores, gradeAxisRankScore, axisWeightTier,
+  planAxisScores, gradeAxisRankScore, marketAxisRankScore, axisWeightTier,
+  MARKET_DEMAND_LEVEL_LABELS_HE, MARKET_ESTIMATE_DISCLAIMER_HE,
   type PlanAxisScores, type AxisWeights,
 } from './plan_axis_scores';
+import { axisProfileOf } from './course_evidence_scoring';
 import type { TopicId } from './course_topics';
 import { GATEWAY_CATEGORY_ID, gatewayAssessmentNoteHe } from './gateway_assessment';
 
@@ -39,7 +41,7 @@ export interface AlternativeSemester {
   courseIds: string[];
 }
 
-export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average' | 'gateway_assessment';
+export type DifferenceKind = 'adds' | 'removes' | 'moves' | 'peak_hours' | 'active_periods' | 'grade_average' | 'gateway_assessment' | 'market_demand';
 
 export interface PlanDifference {
   kind: DifferenceKind;
@@ -129,7 +131,7 @@ export interface PlanAlternative {
   differencesHe: string[];
   /** Structured version of the same differences, for richer UI rendering. */
   differences: PlanDifference[];
-  /** Numeric per-axis comparison (grade average + coverage; market explicit no_data). */
+  /** Per-axis comparison (grade average + coverage; directional market estimate). */
   axisScores: PlanAxisScores;
   workload: {
     peakHours: number; totalHours: number; activePeriods: number;
@@ -311,8 +313,8 @@ export interface BuildAlternativesInput {
   existingBySemester?: ReadonlyMap<string, readonly string[]>;
   /**
    * The student's stated axis weights, when ranking used them — enables the
-   * Hebrew note explaining that the grade emphasis steered the order.
-   * Market demand stays explicit no_data and never gets a note or a number.
+   * Hebrew notes explaining that the grade / market emphasis steered the
+   * order. The market note always carries the directional-estimate label.
    */
   axisWeights?: AxisWeights;
 }
@@ -382,7 +384,9 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
   // leader says so plainly without claiming the overall ranking ignored it
   // (hard constraints / other objectives still outrank the axis).
   const gradeTier = axisWeightTier(input.axisWeights?.gradeAverage);
-  const axisOf = (c: PlanCandidate) => planAxisScores(semestersOf(c), (id) => input.model.profiles.get(id));
+  const axisOf = (c: PlanCandidate) => planAxisScores(
+    semestersOf(c), (id) => axisProfileOf(input.model.profiles.get(id)),
+  );
   const gradeScoreOf = (c: PlanCandidate) => gradeAxisRankScore(axisOf(c).grade);
   const recommendedGrade = gradeScoreOf(recommended);
   const gradeNoteFor = (c: PlanCandidate): PlanDifference | null => {
@@ -398,6 +402,34 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
     }
     return recommendedGrade !== null && mine > recommendedGrade
       ? { kind: 'grade_average', textHe: `בציר הממוצע שביקשת להדגיש היא מובילה (${mine.toFixed(1)} לעומת ${recommendedGrade.toFixed(1)} במומלצת), אבל הדירוג הכולל שקל גם את שאר האילוצים` }
+      : null;
+  };
+
+  // Market-axis explanation, same shape: only when the student stated a
+  // market_demand weight and this alternative leads on the DIRECTIONAL
+  // estimate. The disclaimer travels with every mention — the estimate is
+  // never presented as a salary/jobs figure.
+  const marketTier = axisWeightTier(input.axisWeights?.marketDemand);
+  const marketScoreOf = (c: PlanCandidate) => marketAxisRankScore(axisOf(c).market);
+  const recommendedMarket = marketScoreOf(recommended);
+  const marketLevelHe = (c: PlanCandidate) => {
+    const market = axisOf(c).market;
+    return market.status === 'directional_estimate'
+      ? MARKET_DEMAND_LEVEL_LABELS_HE[market.level] : null;
+  };
+  const marketNoteFor = (c: PlanCandidate): PlanDifference | null => {
+    if (marketTier === 'off') return null;
+    const mine = marketScoreOf(c);
+    if (mine === null) return null;
+    if (c.id === recommended.id) {
+      const leads = ordered.every((other) => other.id === c.id
+        || marketScoreOf(other) === null || mine > marketScoreOf(other)!);
+      return leads && ordered.length > 1
+        ? { kind: 'market_demand', textHe: `דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכת ביקוש ${marketLevelHe(c)} — ${MARKET_ESTIMATE_DISCLAIMER_HE})` }
+        : null;
+    }
+    return recommendedMarket !== null && mine > recommendedMarket
+      ? { kind: 'market_demand', textHe: `בציר שוק העבודה שביקשת להדגיש היא מובילה (הערכת ביקוש ${marketLevelHe(c)} לעומת ${marketLevelHe(recommended)} במומלצת — ${MARKET_ESTIMATE_DISCLAIMER_HE}), אבל הדירוג הכולל שקל גם את שאר האילוצים` }
       : null;
   };
 
@@ -431,8 +463,10 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
           .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
         input.model.gatewayAssessmentTypes,
       );
+      const marketNote = marketNoteFor(c);
       const diffs = [
         ...(note ? [note] : []),
+        ...(marketNote ? [marketNote] : []),
         ...(gatewayText ? [{ kind: 'gateway_assessment' as const, textHe: gatewayText }] : []),
         ...computeDifferences(c, recommended, input.model, input.existingBySemester),
       ];
