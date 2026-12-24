@@ -54,9 +54,9 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
           className="h-9 w-9 shrink-0 rounded-md border border-dashed border-[var(--border)] text-lg text-[var(--text-muted)] hover:border-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
           disabled={!ready || busy || plans.length >= 30} onClick={() => onCreate(t(`תוכנית ${plans.length + 1}`, `Plan ${plans.length + 1}`))}>+</button>
       </div>
-      {active && <form className="min-w-0 flex-1 sm:max-w-64" onSubmit={(event) => { event.preventDefault(); rename(); }}>
-        <input aria-label={t('שם התוכנית הפעילה', 'Active plan name')} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} onBlur={rename}
-          disabled={busy || !ready} className="w-full min-w-28 rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium hover:border-[var(--border)] focus:border-[var(--purple)] focus:outline-none disabled:opacity-50" />
+      {active && <form className="min-w-0 flex-1 sm:max-w-80" onSubmit={(event) => { event.preventDefault(); rename(); }}>
+        <input aria-label={t('שם התוכנית הפעילה', 'Active plan name')} title={name} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} onBlur={rename}
+          disabled={busy || !ready} className="w-full min-w-28 overflow-hidden text-ellipsis whitespace-nowrap rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium hover:border-[var(--border)] focus:border-[var(--purple)] focus:outline-none disabled:opacity-50" />
       </form>}
       {active && <details ref={actionsRef} className="relative">
         <summary aria-label={t('פעולות לתוכנית', 'Plan actions')} onClick={(event) => { const rect = event.currentTarget.getBoundingClientRect(); document.documentElement.style.setProperty('--plan-menu-top', `${rect.bottom + 4}px`); }} className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[var(--border)] px-2.5 py-1 text-sm text-[var(--text-muted)] hover:border-[var(--purple)] [&::-webkit-details-marker]:hidden">⋯</summary>

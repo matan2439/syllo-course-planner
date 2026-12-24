@@ -449,7 +449,14 @@ export default function UnifiedPlannerWorkspace({
             onPointerEnter={prefetchRepo} onFocus={prefetchRepo}
             className="planner-drawer-toggle" data-tour="tools-toggle" data-rail-button="courses" data-highlight-id="button:course-catalog"
           >
-            <span aria-hidden="true">▦</span>
+            {/* Inline SVG, not a grid text glyph (missing from the UI font
+                stack, rendered as an empty rectangle next to the label). */}
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+            </svg>
             <span>{t('מאגר הקורסים', 'Course catalog')}</span>
           </button>
           <button
@@ -460,7 +467,12 @@ export default function UnifiedPlannerWorkspace({
             onClick={() => (railTab === 'agent' ? closeRail() : setRailTab('agent'))}
             className="planner-ai-button" data-tour="ai-button" data-rail-button="agent" data-highlight-id="panel:assistant"
           >
-            <span aria-hidden="true">✦</span>
+            {/* Inline SVG sparkle (same shape as AccountButton), not a
+                sparkle text glyph — missing from the UI font stack. */}
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" className="shrink-0">
+              <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" />
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+            </svg>
             <span>{t('עוזר AI', 'AI assistant')}</span>
           </button>
         </div>
