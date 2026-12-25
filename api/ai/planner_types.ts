@@ -18,6 +18,10 @@ export interface CategoryReq {
   required: number;
   /** Remaining minimum credits (ש"ס) from this category, when the program states one. */
   requiredCredits?: number;
+  /** Remaining cap: at most this many MORE courses from this category, when stated. */
+  maxCourses?: number;
+  /** Remaining cap in credits (ש"ס), when the program states one. */
+  maxCredits?: number;
   /** Eligible candidate course_ids for this category (full pool, not truncated). */
   candidateIds: string[];
 }

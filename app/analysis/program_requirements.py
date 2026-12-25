@@ -301,6 +301,13 @@ def get_program_categories_for_frontend(
                 # Only when the program states a credit minimum (CS): ME/EE blocks stay byte-identical.
                 **({"min_credits": cat["min_credits"]}
                    if isinstance(cat.get("min_credits"), (int, float)) and cat["min_credits"] > 0 else {}),
+                # Caps likewise only when stated (0 is a stated cap: none allowed).
+                **({"max_courses": cat["max_courses"]}
+                   if isinstance(cat.get("max_courses"), int) and not isinstance(cat["max_courses"], bool)
+                   and cat["max_courses"] >= 0 else {}),
+                **({"max_credits": cat["max_credits"]}
+                   if isinstance(cat.get("max_credits"), (int, float)) and not isinstance(cat["max_credits"], bool)
+                   and cat["max_credits"] >= 0 else {}),
                 "needs_review": bool(cat.get("needs_review", False)),
                 "is_core":      cat.get("category_id") in core_cat_ids,
                 "course_ids":   resolve_category_course_ids(cat),
@@ -451,18 +458,32 @@ def validate_program_plan(
         # programs that never stated one (ME/EE live) validate exactly as before.
         raw_min_credits = cat.get("min_credits")
         min_credits = float(raw_min_credits) if isinstance(raw_min_credits, (int, float)) and raw_min_credits > 0 else None
+        # A stated cap (max_courses/max_credits >= 0, 0 = none allowed) is enforced
+        # alongside the minimums; absent/null means no cap, so programs that never
+        # stated one (all shipped specs today) validate exactly as before.
+        raw_max_courses = cat.get("max_courses")
+        max_courses = (raw_max_courses if isinstance(raw_max_courses, int)
+                       and not isinstance(raw_max_courses, bool) and raw_max_courses >= 0 else None)
+        raw_max_credits = cat.get("max_credits")
+        max_credits = (float(raw_max_credits) if isinstance(raw_max_credits, (int, float))
+                       and not isinstance(raw_max_credits, bool) and raw_max_credits >= 0 else None)
         needs_rev = bool(cat.get("needs_review", False))
         pool      = set(resolve_category_course_ids(cat))
 
         selected = [cid for cid in all_course_ids if cid in pool]
         count    = len(selected)
         selected_credits = round(sum(hours_by_id.get(cid, 0.0) for cid in selected), 1)
-        satisfied = count >= min_c and (min_credits is None or selected_credits >= min_credits)
+        satisfied = (count >= min_c
+                     and (min_credits is None or selected_credits >= min_credits)
+                     and (max_courses is None or count <= max_courses)
+                     and (max_credits is None or selected_credits <= max_credits))
 
         if cat_id in core_cat_ids:
             core_selected += count
 
-        if (min_c > 0 or min_credits is not None) and not needs_rev and not satisfied:
+        if ((min_c > 0 or min_credits is not None
+                or max_courses is not None or max_credits is not None)
+                and not needs_rev and not satisfied):
             missing_required_categories.append(cat_id)
 
         category_results.append({
@@ -473,6 +494,13 @@ def validate_program_plan(
                 "selected_credits": selected_credits,
                 "missing_credits": round(max(0.0, min_credits - selected_credits), 1)}
                if min_credits is not None else {}),
+            **({"max_courses": max_courses,
+                "excess_count": max(0, count - max_courses)}
+               if max_courses is not None else {}),
+            **({"max_credits": max_credits,
+                "selected_credits": selected_credits,
+                "excess_credits": round(max(0.0, selected_credits - max_credits), 1)}
+               if max_credits is not None else {}),
             "needs_review":    needs_rev,
             "is_core":         cat_id in core_cat_ids,
             "selected_courses": selected,
@@ -522,7 +550,17 @@ def validate_program_plan(
             cat  = next((c for c in all_cats if c.get("category_id") == cat_id), None)
             name = cat.get("name_he", cat_id) if cat else cat_id
             result = next((r for r in category_results if r["category_id"] == cat_id), None)
-            if result and result.get("missing_credits"):
+            if result and result.get("excess_count"):
+                warnings.append(
+                    f"קטגוריה חרגה מהמקסימום: {name} "
+                    f"({result['selected_count']}/{result['max_courses']} קורסים)"
+                )
+            elif result and result.get("excess_credits"):
+                warnings.append(
+                    f"קטגוריה חרגה מהמקסימום: {name} "
+                    f"({result['selected_credits']:g}/{result['max_credits']:g} ש\"ס)"
+                )
+            elif result and result.get("missing_credits"):
                 warnings.append(
                     f"קטגוריה לא הושלמה: {name} "
                     f"({result['selected_credits']:g}/{result['min_credits']:g} ש\"ס)"
