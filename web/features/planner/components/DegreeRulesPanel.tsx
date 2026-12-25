@@ -16,6 +16,7 @@ const LABELS: Partial<Record<DegreeRuleKind, string>> = {
   year_restriction: 'שנת לימוד ותנאי קבלה', offering_window: 'מועד לימוד הקורס',
   language_requirement: 'קורסים באנגלית', cohort_restriction: 'תנאים אישיים',
   load_limit: 'היקף הלימודים', study_duration: 'משך הלימודים', prerequisite_policy: 'דרישות קדם',
+  annual: 'קורס שנתי',
 }
 const FALLBACK_LABEL = 'תנאי נוסף לתואר'
 

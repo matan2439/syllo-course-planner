@@ -22,12 +22,20 @@ to live by this work; every program still passes its own live gate
 
 ## Already data-driven (no per-program code)
 
-- **Evaluator**: 4 of 13 kinds are interpreted generically —
+- **Evaluator**: 7 of 13 kinds are interpreted generically —
   `mutually_exclusive` (overlap pairs, incl. reported external counterparts),
   `distinct_categories` (category minimum with distinct-track matching, e.g.
   EE core 4-from-4, lab route), `year_restriction`, `offering_window`
-  (incl. `max_courses`). Unknown params block pass but never fail;
-  unknown kinds are `needs_review`, never a fabricated pass.
+  (incl. `max_courses`), `annual` (the course occupies its whole consecutive
+  `semesters` span; a partial span fails), `study_duration`
+  (`max_semesters` is a hard cap that fails; nominal `semesters`/`years`
+  exceeded is advisory `needs_review` because an approved extension may
+  cover it), and `load_limit` (course-count caps over the listed courses,
+  `scope: degree` or per semester; a minimum load fraction and a cap over
+  an unidentified course set such as graduate level stay `needs_review` —
+  no baseline, approval or level data is invented). Unknown params block
+  pass but never fail; unknown kinds are `needs_review`, never a
+  fabricated pass.
 - **Category and group minimums**: spec categories + `group_minimums`
   (ME `core: 6`, EE `track: 12`) flow to board metadata and become planner
   goals and requirement results (`requirements_recompute.ts`,
@@ -63,12 +71,16 @@ to live by this work; every program still passes its own live gate
    legacy key) and in the consistency check; every other group is generic.
 6. **Category `min_credits` is emitted but enforced nowhere** (the
    board-carries check flags it); minimums are course-count only.
-7. **9 kinds have no evaluator** (`equivalent_to`,
-   `prerequisite_substitute`, `cohort_restriction`, `annual`,
-   `general_requirement_exemption`, `language_requirement`, `load_limit`,
-   `study_duration`, `prerequisite_policy`). Most are blocked on missing
-   student/data models (cohort, average, approvals, language of instruction),
-   not on code shape — see the EE triage table.
+7. **6 kinds have no evaluator** (`equivalent_to`,
+   `prerequisite_substitute`, `cohort_restriction`,
+   `general_requirement_exemption`, `language_requirement`,
+   `prerequisite_policy`). Most are blocked on missing student/data models
+   (cohort, average, approvals, language of instruction), not on code
+   shape — see the EE triage table. The `annual`/`study_duration`/
+   `load_limit` branches check only what the placement context evidences;
+   their approval/baseline/level conditions remain unmodeled params, so the
+   recorded EE/ME rules of those kinds stay `needs_review` and no
+   `enforced_by` value changed.
 8. **Program-keyed code outside rules**: interest-profile resolver selection
    (`generate_plan_interest_evaluation.ts`, falls back to ME), EE explorer
    page imports, program registry/defaults and the EE servable flag. A CS
@@ -78,8 +90,9 @@ to live by this work; every program still passes its own live gate
 
 | Program | Rules | Evaluated | Compound (unmodeled params) | Unresolved alternative | Malformed | Unsupported kind | On board |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| EE 2027 | 21 | 7 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`) | 2 (core, `year-0509-4010`) | 1 (labs) | 2 (4506 self-reference, year-progression) | 9 | main 21, early 10 |
-| ME 2027 | 14 | 2 (`window-0542-2500`, `year-0509-4010`) | 0 | 0 | 1 (year-progression) | 11 | none |
+| EE 2027 | 21 | 7 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`) | 6 (core, `year-0509-4010`, both duration, both load) | 1 (labs) | 2 (4506 self-reference, year-progression) | 5 | main 21, early 10 |
+| ME 2027 | 14 | 3 (`annual-0542-3792`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 6 | none |
+| CS 2027 | 4 | 0 | 1 (`merhivei-daat-max-one` degree cap) | 0 | 1 (year-two-gate) | 2 | none |
 
 ## This change: schema layer only, zero behavior change
 
@@ -87,7 +100,7 @@ to live by this work; every program still passes its own live gate
 without touching the evaluator or any existing file:
 
 - `DEGREE_RULE_KINDS` (13, mirrors `app/degrees/spec.py`),
-  `EVALUATED_DEGREE_RULE_KINDS` (4), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
+  `EVALUATED_DEGREE_RULE_KINDS` (7), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
   `SUPPORTED_RULE_PARAMS` per evaluated kind.
 - `validateDegreeRule` / `classifyDegreeRule` / `summarizeDegreeRules`:
   structural validation plus the five-way classification above. Shape checks
@@ -120,9 +133,10 @@ layer the next steps build on.
 3. **Remove the `core` special case** (1 PR, board-byte-identical proof):
    emit every group minimum through the generic path once the legacy reader
    accepts it.
-4. **New kinds one at a time**, each gated on its data model, in likely
-   order: `annual` / `study_duration` (board-shape only), `load_limit`
-   (needs full-load baseline + approvals), `language_requirement` (needs
+4. **New kinds one at a time**, each gated on its data model:
+   `annual` / `study_duration` / `load_limit` are done (board-shape and
+   course-count caps; load baseline + approvals and course-level data
+   remain unmodeled). Next: `language_requirement` (needs
    language-of-instruction data), `cohort_restriction` (needs intake-cohort
    model). Each is a small PR: schema params + evaluator branch + golden
    tests on real spec data.

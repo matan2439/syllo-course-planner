@@ -73,6 +73,12 @@ def test_real_programs_state_is_pinned():
 
     _, ee = _real("electrical_engineering_2027")
     assert not ee["live_gate"].done and not ee["rules"].done
+    # annual/study_duration/load_limit now have generic evaluator branches;
+    # the rules item still fails on enforced_by=none (owner decision), not
+    # on a missing evaluator.
+    assert "load_limit" not in ee["rules"].detail
+    assert "study_duration" not in ee["rules"].detail
+    assert "annual" not in me["rules"].detail
 
     entry = get_program("computer_science_2027")
     cs = {i.key: i for i in onboarding_report(
