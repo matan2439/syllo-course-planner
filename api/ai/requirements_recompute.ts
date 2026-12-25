@@ -27,6 +27,10 @@ export type RecomputedRequirements = {
     category_id: string;
     name_he: string;
     min_courses: number;
+    /** Present only when the program states a credit minimum (min_credits > 0). */
+    min_credits?: number;
+    selected_credits?: number;
+    missing_credits?: number;
     needs_review: boolean;
     is_core: boolean;
     selected_courses: string[];
@@ -45,6 +49,7 @@ interface CategoryBlock {
   category_id: string;
   name_he?: string;
   min_courses?: number;
+  min_credits?: number;
   needs_review?: boolean;
   is_core: boolean;
   course_ids: string[];
@@ -201,17 +206,31 @@ export function recomputeRequirements(
   let coreSelected = 0;
   for (const cat of categories) {
     const minCourses = cat.min_courses ?? 1;
+    // A stated credit minimum (min_credits > 0, e.g. CS core 12 ש"ס) is enforced
+    // alongside the course count; absent/null/0 means no credit minimum, so
+    // programs that never stated one (ME/EE live) validate exactly as before.
+    // Unnamed completed courses have no known weight, so they never add credits.
+    const minCredits = typeof cat.min_credits === 'number' && cat.min_credits > 0 ? cat.min_credits : null;
     const needsReview = Boolean(cat.needs_review);
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const selected = [...allCourseIds].filter((id) => pool.has(id)).sort();
     const count = selected.length + effectiveUnnamed(cat);
-    const satisfied = count >= minCourses;
+    const selectedCredits = round1(selected.reduce((sum, id) => {
+      const hours = hoursById.get(id);
+      return sum + (typeof hours === 'number' ? hours : 0);
+    }, 0));
+    const satisfied = count >= minCourses && (minCredits === null || selectedCredits >= minCredits);
     if (cat.is_core) coreSelected += count;
-    if (minCourses > 0 && !needsReview && !satisfied) missingRequiredCategories.push(cat.category_id);
+    if ((minCourses > 0 || minCredits !== null) && !needsReview && !satisfied) missingRequiredCategories.push(cat.category_id);
     categoryResults.push({
       category_id: cat.category_id,
       name_he: cat.name_he ?? cat.category_id,
       min_courses: minCourses,
+      ...(minCredits !== null ? {
+        min_credits: minCredits,
+        selected_credits: selectedCredits,
+        missing_credits: round1(Math.max(0, minCredits - selectedCredits)),
+      } : {}),
       needs_review: needsReview,
       is_core: cat.is_core,
       selected_courses: selected,
@@ -261,7 +280,13 @@ export function recomputeRequirements(
       warnings.push(`קבוצת ${group.group}: ${group.selected_count}/${group.min_courses}`);
     } else {
       const cat = categories.find((c) => c.category_id === catId);
-      warnings.push(`קטגוריה לא הושלמה: ${cat ? (cat.name_he ?? catId) : catId}`);
+      const name = cat ? (cat.name_he ?? catId) : catId;
+      const result = categoryResults.find((r) => r.category_id === catId);
+      if (result?.missing_credits) {
+        warnings.push(`קטגוריה לא הושלמה: ${name} (${result.selected_credits}/${result.min_credits} ש"ס)`);
+      } else {
+        warnings.push(`קטגוריה לא הושלמה: ${name}`);
+      }
     }
   }
 

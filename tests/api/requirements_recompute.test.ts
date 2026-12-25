@@ -294,3 +294,41 @@ describe('duplicate course placements', () => {
     expect(result.warnings.some((w) => w.includes('שיבוץ כפול'))).toBe(true);
   });
 });
+
+describe('recomputeRequirements category min_credits', () => {
+  const csBlock = {
+    total_required_hours: 100, core_courses_total_min: null, mandatory_course_ids: [],
+    group_minimums: { cs: 3 },
+    categories: [{
+      category_id: 'cs_core', name_he: 'ליבה', min_courses: 3, min_credits: 12,
+      needs_review: false, is_core: false, group: 'cs', course_ids: ['K1', 'K2', 'K3', 'K4'],
+    }],
+  };
+  const csBoard = (hours: number) => ({
+    metadata: {
+      program_requirements_categories: csBlock,
+      program_requirements_validation: { valid: false },
+      completed_course_ids: [],
+      program_repository_courses: ['K1', 'K2', 'K3', 'K4'].map((id) => ({ course_id: id, weekly_hours: hours })),
+    },
+    semesters: [{ semester_id: 'year_3_semester_a', courses: [] }],
+  });
+  const plan = [{ semesterId: 'year_3_semester_a', courseIds: ['K1', 'K2', 'K3'] }];
+
+  test('enough courses but too few credits reports the credit shortfall', () => {
+    const r = recomputeRequirements(csBoard(3), plan)!; // 3 courses, 9/12 ש"ס
+    const cat = r.category_results[0];
+    expect(cat.satisfied).toBe(false);
+    expect(cat.missing_count).toBe(0);
+    expect(cat).toMatchObject({ min_credits: 12, selected_credits: 9, missing_credits: 3 });
+    expect(r.missing_required_categories).toContain('cs_core');
+    expect(r.warnings.some((w) => w.includes('9/12'))).toBe(true);
+    expect(r.valid).toBe(false);
+  });
+
+  test('enough credits satisfies the category', () => {
+    const r = recomputeRequirements(csBoard(4), plan)!; // 3 courses, 12/12 ש"ס
+    expect(r.category_results[0]).toMatchObject({ satisfied: true, selected_credits: 12, missing_credits: 0 });
+    expect(r.missing_required_categories).not.toContain('cs_core');
+  });
+});

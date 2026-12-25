@@ -535,3 +535,75 @@ def test_generic_group_minimum_from_spec_to_builder_metadata(count):
         "selected_count": count, "satisfied": count == 12, "missing_count": 12 - count,
     }]
     assert result["missing_required_categories"] == ([] if count == 12 else ["group:track"])
+
+
+# ---------------------------------------------------------------------------
+# 2b. Category min_credits (CS-style credit minimums)
+# ---------------------------------------------------------------------------
+
+def _cs_core_cat():
+    # Mirrors TAU CS cs_core: 3 courses AND 12 ש"ס.
+    return {**_cat("cs_core", "ליבה", 3, ["K1", "K2", "K3", "K4"]), "min_credits": 12}
+
+
+def test_min_credits_enough_courses_too_few_credits_fails():
+    prog = _prog(categories=[_cs_core_cat()])
+    board = _board(("year_3_semester_a", [("K1", 3.0), ("K2", 3.0), ("K3", 3.0)]))  # 3 courses, 9 ש"ס
+    r = validate_program_plan(board, prog, [])
+    cat = r["category_results"][0]
+    assert not r["valid"] and not cat["satisfied"]
+    assert cat["missing_count"] == 0
+    assert cat["min_credits"] == 12 and cat["selected_credits"] == 9 and cat["missing_credits"] == 3
+    assert "cs_core" in r["missing_required_categories"]
+    assert any("9/12" in w for w in r["warnings"])
+
+
+def test_min_credits_enough_credits_passes():
+    prog = _prog(categories=[_cs_core_cat()])
+    board = _board(("year_3_semester_a", [("K1", 4.0), ("K2", 4.0), ("K3", 4.0)]))  # 3 courses, 12 ש"ס
+    r = validate_program_plan(board, prog, [])
+    cat = r["category_results"][0]
+    assert r["valid"] and cat["satisfied"] and cat["missing_credits"] == 0
+
+
+def test_min_credits_completed_course_weight_from_repository():
+    prog = _prog(categories=[_cs_core_cat()])
+    board = _board(("year_3_semester_a", [("K2", 4.0), ("K3", 4.0)]))
+    board["metadata"] = {"program_repository_courses": [{"course_id": "K1", "weekly_hours": 4.0}]}
+    r = validate_program_plan(board, prog, completed_course_ids=["K1"])
+    assert r["valid"] and r["category_results"][0]["selected_credits"] == 12
+
+
+def test_no_min_credits_means_no_credit_fields_and_unchanged_validation():
+    # ME/EE live categories state min_credits: null (or omit it) — no new fields, count-only.
+    for extra in ({}, {"min_credits": None}, {"min_credits": 0}):
+        prog = _prog(categories=[{**_cat("A", "A", 1, ["C1"]), **extra}])
+        board = _board(("year_3_semester_a", [("C1", 0.5)]))
+        r = validate_program_plan(board, prog, [])
+        assert r["valid"]
+        assert "min_credits" not in r["category_results"][0]
+
+
+def test_live_specs_min_credits_only_cs():
+    # Impact check over every shipped spec: only draft CS states min_credits,
+    # so enforcing it cannot change ME/EE live validation.
+    import glob as _glob
+    seen = {}
+    for path in sorted(_glob.glob("data/degrees/*/*/2027/spec.json")):
+        spec = json.loads(Path(path).read_text(encoding="utf-8"))
+        seen[path] = {c["category_id"]: c.get("min_credits") for c in spec["categories"]
+                      if c.get("min_credits")}
+    assert seen["data/degrees/tau/mechanical_engineering/2027/spec.json"] == {}
+    assert seen["data/degrees/tau/electrical_engineering/2027/spec.json"] == {}
+    assert seen["data/degrees/tau/computer_science/2027/spec.json"] == {
+        "cs_core": 12.0, "cs_elective": 9.0, "math_elective": 8.0,
+        "cs_workshop": 5.0, "cs_seminar": 2.0,
+    }
+
+
+def test_frontend_block_forwards_min_credits_only_when_stated():
+    prog = _prog(categories=[_cs_core_cat(), _cat("A", "A", 1, ["C1"])])
+    block = get_program_categories_for_frontend(prog)
+    by_id = {c["category_id"]: c for c in block["categories"]}
+    assert by_id["cs_core"]["min_credits"] == 12
+    assert "min_credits" not in by_id["A"]
