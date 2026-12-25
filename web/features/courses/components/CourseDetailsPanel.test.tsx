@@ -19,7 +19,7 @@ test('shows verified prerequisites, credits and weekly hours instead of "אין 
 test('unknown prerequisite data is not presented as "אין דרישות קדם"', () => {
   render(<CourseDetailsPanel course={{ ...base, prerequisites: [], prerequisiteStatus: 'unknown', prerequisitesLabel: null }} onClose={() => {}} />)
   expect(screen.queryByText('אין דרישות קדם')).not.toBeInTheDocument()
-  expect(screen.getByText(/לא ידוע/)).toBeInTheDocument()
+  expect(screen.getByText(/לא ידוע — לא נמצא מידע מאומת על דרישות קדם/)).toBeInTheDocument()
 })
 
 test('verified-none still shows "אין דרישות קדם"', () => {
@@ -37,4 +37,11 @@ test('unknown offering data is not presented as not offered', () => {
   render(<CourseDetailsPanel course={{ ...base, offered: [], offeredInYear: null }} onClose={() => {}} />)
   expect(screen.getByText(/אין נתון רשמי על סמסטר ההצעה/)).toBeInTheDocument()
   expect(screen.queryByText(/לא מוצע השנה/)).not.toBeInTheDocument()
+})
+
+test('missing assessment and average data reads as unknown, not hidden', () => {
+  render(<CourseDetailsPanel course={base} onClose={() => {}} />)
+  expect(screen.getByText('נתונים ששימשו לסינון במאגר')).toBeInTheDocument()
+  expect(screen.getByText(/הערכה לא ידועה/)).toBeInTheDocument()
+  expect(screen.getByText(/ממוצע לא ידוע/)).toBeInTheDocument()
 })
