@@ -12,7 +12,7 @@ maps the rule layer in detail.
 | Identity, status, family, source ids | `data/config/programs.json` | `shared/programs.ts` + `app/degrees/registry.py` (same validation both sides) |
 | Quota, degree length, catalog-year policy | spec `total_required_credits`, `degree_years`, `catalog_year_policy` | board windows (early years 1–2, main 3..N), planner hours target |
 | Mandatory courses + semester board | spec `mandatory_courses[]` (year, semester, placement) | early/main boards, planner fixed set |
-| Categories, min/max courses/credits, groups | spec `categories[]` (`min_courses`, `min_credits`, `max_courses`, `max_credits`, `group`), `group_minimums` | planner category goals (incl. cap-only categories), requirement recompute, UI sidebar (`ui.sidebar_order`) |
+| Categories, min/max courses/credits, groups | spec `categories[]` (`min_courses`, `min_credits`, `max_courses`, `max_credits`, `group`), `group_minimums` (+ `group_legacy_keys` only for a migrated program keeping its legacy key names, e.g. ME `core`) | planner category goals (incl. cap-only categories), requirement recompute, UI sidebar (`ui.sidebar_order`) |
 | שאר רוח / general requirement | spec `general_requirement` (+ per-program verified catalog) | general-requirement pool, placeholders until verified |
 | Double counting | spec `double_counting`, `allowed_double_counted` | consistency check |
 | Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (4 kinds today), planner severity from schema |
@@ -72,5 +72,12 @@ asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
 
 1. `enforced_by: evaluator` semantics + ME rule carriage decision (owner call).
 2. Evaluator branches for `annual`/`study_duration`, then `load_limit`.
-3. Remove the `core` group special case in `spec.py`.
-4. Interest-profile resolver from registry capabilities, no program branches.
+3. Interest-profile resolver from registry capabilities, no program branches.
+
+Done: category `max_courses`/`max_credits` are first-class spec fields, carried
+to the board and enforced by planner validation. The `core` group special case
+is gone from `spec.py` and the consistency check — every group rides
+`group_minimums`/`elective_categories` generically, and a migrated program that
+must keep legacy key names declares them as spec data (`group_legacy_keys`, ME
+`core` → `core_courses_total_min`/`core_categories`), with `spec_to_program`
+output pinned byte-identical for ME/EE/CS.

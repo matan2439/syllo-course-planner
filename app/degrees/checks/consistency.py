@@ -297,20 +297,23 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
     """Every spec requirement reaches the board; one failing problem per one that cannot.
 
     The board consumes only what ``spec_to_program`` emits, read the way the builder reads it
-    (``_get_unified_categories``). Generic group minimums are carried alongside the legacy
-    core minimum. Category ``min_credits``/``max_courses``/``max_credits`` are carried the same
-    way and enforced by board validation, so a stated value that does not reach the emitted
-    category list is a problem. Unsupported requirements include a category the builder never
-    reads (e.g. an unkeyed category in a non-core group with no plain category beside it).
-    A dropped requirement stays red until the board carries it -- never a silent drop.
+    (``_get_unified_categories``). A group minimum is carried either generically
+    (``group_minimums``) or under the legacy keys the spec declares for that group
+    (``group_legacy_keys``). Category ``min_credits``/``max_courses``/``max_credits`` are
+    carried the same way and enforced by board validation, so a stated value that does not
+    reach the emitted category list is a problem. Unsupported requirements include a
+    category the builder never reads (e.g. an unkeyed grouped category with no plain
+    category beside it). A dropped requirement stays red until the board carries it --
+    never a silent drop.
     """
     problems: list[str] = []
     program = spec_to_program(spec)
     reqs = program["requirements"]
     for group, minimum in sorted(spec.group_minimums.items()):
-        if group == "core" and reqs.get("core_courses_total_min") == minimum:
+        legacy_keys = spec.group_legacy_keys.get(group)
+        if legacy_keys is not None and reqs.get(legacy_keys.minimum_key) == minimum:
             continue
-        if group != "core" and reqs.get("group_minimums", {}).get(group) == minimum:
+        if legacy_keys is None and reqs.get("group_minimums", {}).get(group) == minimum:
             continue
         problems.append(f"group_minimums.{group} ({minimum} courses) cannot reach the board: "
                         f"its group minimum was not emitted")
@@ -337,8 +340,8 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
             elif key:
                 cause = f"keyed as requirements.{key}, a key the board's reader does not read"
             else:
-                cause = (f"no requirement key, and group {cat.group!r} is not core while no plain category "
-                         f"emits an elective_categories list")
+                cause = (f"no requirement key, and group {cat.group!r} has no legacy categories key "
+                         f"while no plain category emits an elective_categories list")
             problems.append(f"categories[{cat.category_id}] never reaches the board's category list: {cause}")
     problems += _general_credits_problems(spec)
     return _result("board_carries_requirements", problems)

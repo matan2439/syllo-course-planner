@@ -115,6 +115,21 @@ class CourseRule(_Strict):
     note: str = Field(min_length=1, pattern=r"\S")
 
 
+class GroupLegacyKeys(_Strict):
+    """Legacy requirement keys one category group is emitted under, as spec data.
+
+    A group with an entry here is written to the legacy program dict under these
+    keys (its minimum and its category list, categories carrying no ``group``
+    field) instead of the generic ``group_minimums`` / ``elective_categories``
+    path. This is how a migrated program keeps its exact legacy shape (ME's
+    ``core`` group) with no group name hardcoded in code; a new program simply
+    omits the entry and rides the generic path.
+    """
+
+    minimum_key: str = Field(min_length=1)
+    categories_key: str = Field(min_length=1)
+
+
 class KnownGap(_Strict):
     """An official source that was not read, so it may hold rules the spec does not have.
 
@@ -160,6 +175,7 @@ class DegreeSpec(_Strict):
     mandatory_courses: list[MandatoryCourse]
     categories: list[Category]
     group_minimums: dict[str, int]
+    group_legacy_keys: dict[str, GroupLegacyKeys] = {}
     general_requirement: Optional[dict] = None
     double_counting: Literal["forbidden", "allowed_listed"] = "forbidden"
     allowed_double_counted: list[str] = []
@@ -189,6 +205,19 @@ class DegreeSpec(_Strict):
             listed = {c for ids in members.values() for c in ids}
             if listed != set(r.course_ids):
                 raise ValueError(f"rule {r.rule_id}: course_ids must equal the union of category_members")
+        return self
+
+    @model_validator(mode="after")
+    def _group_legacy_keys_sane(self):
+        reserved = {"group_minimums", "elective_categories", "general_requirements"}
+        seen: dict[str, str] = {}
+        for group, keys in self.group_legacy_keys.items():
+            for key in (keys.minimum_key, keys.categories_key):
+                if key in reserved:
+                    raise ValueError(f"group {group!r}: legacy key {key!r} collides with a generic key")
+                if key in seen:
+                    raise ValueError(f"legacy key {key!r} claimed by both {seen[key]!r} and {group!r}")
+                seen[key] = group
         return self
 
     @model_validator(mode="after")
@@ -233,10 +262,9 @@ def write_spec(spec: DegreeSpec, path: Path) -> None:
 
 # Legacy enriched-program keys rebuilt from generic fields (everything else is in legacy).
 _GENERIC_PROGRAM_KEYS = {"program_id", "total_required_hours", "ui", "requirements"}
-_GENERIC_REQUIREMENT_KEYS = {"core_courses_total_min", "core_categories", "general_requirements"}
+_GENERIC_REQUIREMENT_KEYS = {"general_requirements"}
 _LEGACY_CATEGORY_KEYS = {"category_id", "name_he", "min_courses", "min_credits",
                          "max_courses", "max_credits", "course_ids"}
-_CORE = "core"
 # general_requirement keys the legacy program has no equivalent for (never emitted to it)
 _SPEC_ONLY_GENERAL_KEYS = {"credits_required"}
 
@@ -245,9 +273,11 @@ def _number(value: float):
     return int(value) if float(value).is_integer() else value
 
 
-def _category_to_legacy(cat: Category) -> dict:
+def _category_to_legacy(cat: Category, legacy_groups: set[str] = frozenset()) -> dict:
     # min_courses is always explicit: an unstated minimum is "no minimum" (0), never the board's
     # old implicit "at least 1". (Every migrated legacy category states it, so ME round-trips.)
+    # A category in a legacy-keyed group carries no ``group`` field: its group is
+    # named by the legacy categories key it is emitted under (see GroupLegacyKeys).
     out: dict = {"category_id": cat.category_id, "name_he": cat.name_he, "min_courses": cat.min_courses or 0}
     if cat.min_credits is not None:
         out["min_credits"] = _number(cat.min_credits)
@@ -256,7 +286,7 @@ def _category_to_legacy(cat: Category) -> dict:
         out["max_courses"] = cat.max_courses
     if cat.max_credits is not None:
         out["max_credits"] = _number(cat.max_credits)
-    if cat.group is not None and cat.group != _CORE:
+    if cat.group is not None and cat.group not in legacy_groups:
         out["group"] = cat.group
     out["course_ids"] = list(cat.course_ids)
     return out
@@ -272,24 +302,27 @@ def spec_to_program(spec: DegreeSpec) -> dict:
     cats = {c.category_id: c for c in spec.categories}
 
     requirements: dict = dict(legacy.get("requirements", {}))
-    if _CORE in spec.group_minimums:
-        requirements["core_courses_total_min"] = spec.group_minimums[_CORE]
-    generic_minimums = {g: n for g, n in spec.group_minimums.items() if g != _CORE}
+    legacy_groups = set(spec.group_legacy_keys)
+    for group, keys in spec.group_legacy_keys.items():
+        if group in spec.group_minimums:
+            requirements[keys.minimum_key] = spec.group_minimums[group]
+    generic_minimums = {g: n for g, n in spec.group_minimums.items() if g not in legacy_groups}
     if generic_minimums:
         requirements["group_minimums"] = generic_minimums
-    core = [_category_to_legacy(c) for c in spec.categories if c.group == _CORE]
-    if core:
-        requirements["core_categories"] = core
+    for group, keys in spec.group_legacy_keys.items():
+        members = [_category_to_legacy(c, legacy_groups) for c in spec.categories if c.group == group]
+        if members:
+            requirements[keys.categories_key] = members
     keyed = legacy.get("requirement_category_keys", {})
     for key, category_id in keyed.items():
-        requirements[key] = _category_to_legacy(cats[category_id])
-    # A category with no legacy key and no group (any degree but the migrated ME) goes to the
+        requirements[key] = _category_to_legacy(cats[category_id], legacy_groups)
+    # A category with no legacy key and no group (any degree but a migrated one) goes to the
     # builder's classic ``elective_categories`` list. That format is read INSTEAD of the PDF
-    # one, so it then lists every unkeyed category, core ones included.
+    # one, so it then lists every unkeyed category, legacy-grouped ones included.
     keyed_ids = set(keyed.values())
     if generic_minimums or any(c.group is None and c.category_id not in keyed_ids for c in spec.categories):
         requirements["elective_categories"] = [
-            _category_to_legacy(c) for c in spec.categories if c.category_id not in keyed_ids
+            _category_to_legacy(c, legacy_groups) for c in spec.categories if c.category_id not in keyed_ids
         ]
     if spec.general_requirement is not None:
         requirements["general_requirements"] = {
@@ -401,24 +434,52 @@ def program_to_spec(program: dict, entry: ProgramEntry) -> DegreeSpec:
             sources=[early_src, late_src],
         ))
 
-    categories = [_category_from_legacy(c, _CORE) for c in reqs.get("core_categories", [])]
+    # Legacy group shape, discovered by key pattern, never by group name: a
+    # ``<group>_categories`` list of category dicts plus an optional
+    # ``<group>_courses_total_min``. The group name is whatever the legacy keys
+    # say; it is recorded as spec data (``group_legacy_keys``) so the round trip
+    # re-emits the exact legacy keys. ``elective_categories`` is the classic
+    # generic list, not a group.
+    group_legacy_keys: dict[str, GroupLegacyKeys] = {}
+    for key, value in reqs.items():
+        if key.endswith("_categories") and key != "elective_categories" and isinstance(value, list):
+            group = key[: -len("_categories")]
+            group_legacy_keys[group] = GroupLegacyKeys(
+                minimum_key=f"{group}_courses_total_min", categories_key=key)
+    for key in reqs:
+        if key.endswith("_courses_total_min"):
+            group = key[: -len("_courses_total_min")]
+            group_legacy_keys.setdefault(group, GroupLegacyKeys(
+                minimum_key=key, categories_key=f"{group}_categories"))
+    legacy_group_keys = {k for keys in group_legacy_keys.values()
+                         for k in (keys.minimum_key, keys.categories_key)}
+
+    categories = [
+        _category_from_legacy(c, group)
+        for group, keys in group_legacy_keys.items()
+        for c in reqs.get(keys.categories_key, [])
+    ]
     category_keys: dict[str, str] = {}
     for key, value in reqs.items():
-        if key in _GENERIC_REQUIREMENT_KEYS or not (isinstance(value, dict) and "category_id" in value):
+        if key in _GENERIC_REQUIREMENT_KEYS or key in legacy_group_keys:
+            continue
+        if not (isinstance(value, dict) and "category_id" in value):
             continue
         categories.append(_category_from_legacy(value, None))
         category_keys[key] = value["category_id"]
 
-    group_minimums = {}
-    if "core_courses_total_min" in reqs:
-        group_minimums[_CORE] = reqs["core_courses_total_min"]
+    group_minimums = {
+        group: reqs[keys.minimum_key]
+        for group, keys in group_legacy_keys.items() if keys.minimum_key in reqs
+    }
 
     policy = entry.catalog_year_policy or load_institution(entry.institution).get("catalogYearPolicy")
 
     legacy = {
         "program": {k: v for k, v in program.items() if k not in _GENERIC_PROGRAM_KEYS},
         "requirements": {
-            k: v for k, v in reqs.items() if k not in _GENERIC_REQUIREMENT_KEYS and k not in category_keys
+            k: v for k, v in reqs.items()
+            if k not in _GENERIC_REQUIREMENT_KEYS and k not in legacy_group_keys and k not in category_keys
         },
         "requirement_category_keys": category_keys,
         "key_order": {"program": list(program), "requirements": list(reqs)},
@@ -433,6 +494,7 @@ def program_to_spec(program: dict, entry: ProgramEntry) -> DegreeSpec:
         mandatory_courses=mandatory,
         categories=categories,
         group_minimums=group_minimums,
+        group_legacy_keys=group_legacy_keys,
         general_requirement=reqs.get("general_requirements"),
         ui=program.get("ui", {}),
         legacy=legacy,

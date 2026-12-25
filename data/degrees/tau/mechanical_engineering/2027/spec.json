@@ -322,6 +322,12 @@
   "group_minimums": {
     "core": 6
   },
+  "group_legacy_keys": {
+    "core": {
+      "minimum_key": "core_courses_total_min",
+      "categories_key": "core_categories"
+    }
+  },
   "general_requirement": {
     "category_id": "shaar_ruach",
     "name_he": "קורסי שער רוח",

@@ -45,11 +45,11 @@ One argparse parser for all subcommands (`<cmd> --help` prints the same full hel
 - `board_carries_requirements`: every spec requirement must reach the board (what
   `spec_to_program` emits, read the way the builder reads categories). One problem per
   requirement that cannot:
-  - a `group_minimums` entry other than `core` (only `core` becomes `core_courses_total_min`;
-    EE's `{"track": 12}` fails);
+  - a `group_minimums` entry that is neither emitted generically nor under the
+    legacy keys the spec declares for that group (`group_legacy_keys`);
   - a category that never reaches the board's category list: shadowed (keyed as
     `requirements.<key>` while `elective_categories` takes precedence), keyed under a key the
-    reader does not read, or unkeyed in a non-core group with no plain category beside it;
+    reader does not read, or unkeyed in a group with no legacy categories key and no plain category beside it;
   - any category `min_credits` (the board enforces `min_courses` only);
   - `general_requirement.credits_required` != `min_courses` x `institutions.json`
     `generalRequirement.creditsPerCourse` (or not verifiable).

@@ -345,3 +345,101 @@ def test_category_cap_below_min_or_negative_rejected():
     assert Category(category_id="x", name_he="x", course_ids=["A"]).max_courses is None
     assert Category(category_id="x", name_he="x", max_courses=0,
                     course_ids=["A"]).max_courses == 0
+
+# ---------------------------------------------------------------- generic groups (no 'core' special case)
+
+# spec_to_program output for every committed spec, pinned before the core-group
+# special case was removed: the generic mechanism must reproduce it exactly.
+_SPEC_TO_PROGRAM_SHA256 = {
+    "mechanical_engineering_2027": "2c87b21795d9448c5d248132895c451c73a44048ce73dc0df19a356b80e3788c",
+    "electrical_engineering_2027": "d7948add28c9ad98cd7f93e20ea2ab4508b354bf200aec0e0556f2b071a6bc24",
+    "computer_science_2027": "b6838d5b7e9be2c225618b753151ae53684e5c4d8b17864fcb458212a74fae4b",
+}
+
+
+@pytest.mark.parametrize("program_id,sha256", sorted(_SPEC_TO_PROGRAM_SHA256.items()))
+def test_spec_to_program_output_pinned_for_every_committed_spec(program_id, sha256):
+    import hashlib
+
+    program = spec_to_program(load_spec(spec_path(get_program(program_id))))
+    blob = json.dumps(program, ensure_ascii=False, sort_keys=True).encode()
+    assert hashlib.sha256(blob).hexdigest() == sha256
+
+
+def _grouped_spec(group, *, legacy_keys=None, minimum=2):
+    data = {
+        "program_id": "p", "institution": "tau", "source_year": 2027, "total_required_credits": 20,
+        "mandatory_courses": [],
+        "categories": [
+            {"category_id": "a", "name_he": "a", "min_courses": 1, "course_ids": ["A-1"], "group": group},
+            {"category_id": "b", "name_he": "b", "min_courses": 1, "course_ids": ["B-1"], "group": group},
+        ],
+        "group_minimums": {group: minimum}, "ui": {}, "legacy": {},
+    }
+    if legacy_keys is not None:
+        data["group_legacy_keys"] = {group: legacy_keys}
+    return DegreeSpec.model_validate(data)
+
+
+def test_differently_named_group_rides_the_generic_path():
+    """A group no code has heard of works from spec data alone."""
+    reqs = spec_to_program(_grouped_spec("foundation"))["requirements"]
+    assert reqs["group_minimums"] == {"foundation": 2}
+    assert [(c["category_id"], c["group"]) for c in reqs["elective_categories"]] == [
+        ("a", "foundation"), ("b", "foundation")]
+
+
+def test_group_named_core_without_legacy_keys_is_generic_too():
+    """'core' is just a name now: without declared legacy keys it emits generically."""
+    reqs = spec_to_program(_grouped_spec("core"))["requirements"]
+    assert reqs["group_minimums"] == {"core": 2}
+    assert "core_courses_total_min" not in reqs and "core_categories" not in reqs
+    assert [c["group"] for c in reqs["elective_categories"]] == ["core", "core"]
+
+
+def test_legacy_keys_are_spec_data_for_any_group_name():
+    spec = _grouped_spec("foundation", legacy_keys={
+        "minimum_key": "foundation_courses_total_min", "categories_key": "foundation_categories"})
+    reqs = spec_to_program(spec)["requirements"]
+    assert reqs["foundation_courses_total_min"] == 2
+    assert [c["category_id"] for c in reqs["foundation_categories"]] == ["a", "b"]
+    assert all("group" not in c for c in reqs["foundation_categories"])
+    assert "group_minimums" not in reqs and "elective_categories" not in reqs
+
+
+def test_legacy_group_migration_discovers_keys_by_pattern():
+    """program_to_spec derives the group from the legacy key names, any name."""
+    program = {
+        "program_id": ME_ID, "total_required_hours": 20, "ui": {},
+        "requirements": {
+            "foundation_courses_total_min": 3,
+            "foundation_categories": [
+                {"category_id": "a", "name_he": "a", "min_courses": 1, "course_ids": ["A-1"]},
+            ],
+        },
+    }
+    spec = program_to_spec(program, get_program(ME_ID))
+    assert spec.group_minimums == {"foundation": 3}
+    assert [(c.category_id, c.group) for c in spec.categories] == [("a", "foundation")]
+    assert spec.group_legacy_keys["foundation"].minimum_key == "foundation_courses_total_min"
+    assert spec.group_legacy_keys["foundation"].categories_key == "foundation_categories"
+    assert spec_to_program(spec)["requirements"] == program["requirements"]
+
+
+def test_me_legacy_keys_live_in_spec_data_not_code():
+    committed = load_spec(spec_path(get_program(ME_ID)))
+    keys = committed.group_legacy_keys["core"]
+    assert (keys.minimum_key, keys.categories_key) == ("core_courses_total_min", "core_categories")
+
+
+@pytest.mark.parametrize("legacy_keys", [
+    {"core": {"minimum_key": "group_minimums", "categories_key": "core_categories"}},
+    {"core": {"minimum_key": "x_min", "categories_key": "elective_categories"}},
+    {"a": {"minimum_key": "same", "categories_key": "a_categories"},
+     "b": {"minimum_key": "b_min", "categories_key": "same"}},
+])
+def test_group_legacy_keys_reject_collisions(legacy_keys):
+    data = _grouped_spec("core").model_dump(mode="json")
+    data["group_legacy_keys"] = legacy_keys
+    with pytest.raises(ValueError, match="legacy key"):
+        DegreeSpec.model_validate(data)

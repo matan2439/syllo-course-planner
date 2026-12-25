@@ -352,10 +352,9 @@ def test_board_carries_category_min_credits():
 
 
 def test_board_carries_fails_on_category_the_board_never_receives():
-    # an unkeyed category in a non-core group with no plain category beside it reaches no board list
-    spec = _spec(categories=[("c1", ["A"], {"group": "core", "min_courses": 1}),
-                             ("t1", ["B"], {"group": "track", "min_courses": 1})],
-                 group_minimums={"core": 1})
+    # an unkeyed grouped category with no group minimum and no plain category
+    # beside it reaches no board list (no elective_categories is emitted)
+    spec = _spec(categories=[("t1", ["B"], {"group": "track", "min_courses": 1})])
     result = check_board_carries_requirements(spec)
     assert not result.passed
     assert any("categories[t1]" in p for p in result.problems)
