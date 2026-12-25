@@ -112,3 +112,35 @@ describe('validateCandidate', () => {
     expect(r.valid).toBe(false);
   });
 });
+
+describe('validateCandidate category min_credits', () => {
+  // CS cs_core shape: 3 courses AND 12 ש"ס.
+  const csModel = (hours: number) => model({
+    categories: [{ id: 'cs_core', name: 'ליבה', required: 3, requiredCredits: 12, candidateIds: ['K1', 'K2', 'K3'] }],
+    profiles: new Map([
+      ['MAND', profile('MAND', { is_mandatory: true, course_type: 'mandatory', hours: 5 })],
+      ['K1', profile('K1', { hours })], ['K2', profile('K2', { hours })], ['K3', profile('K3', { hours })],
+      ['E0', profile('E0', { hours: 4 })], ['E1', profile('E1', { hours: 4 })],
+    ]),
+    degreeRequiredHours: 5 + 3 * hours + 8,
+  });
+  const csPlan = (): PlanState => {
+    const s = emptyState(SEMS);
+    s.semesters['year_3_semester_a'] = ['MAND', 'K1', 'K2'];
+    s.semesters['year_3_semester_b'] = ['K3', 'E0', 'E1'];
+    return s;
+  };
+
+  it('enough courses but too few credits is incomplete', () => {
+    const r = validateCandidate(csPlan(), csModel(3)); // 3 courses, 9/12 ש"ס
+    expect(r.unsatisfiedCategories).toContain('cs_core');
+    expect(r.complete).toBe(false);
+    expect(r.valid).toBe(false);
+  });
+
+  it('enough credits passes', () => {
+    const r = validateCandidate(csPlan(), csModel(4)); // 3 courses, 12/12 ש"ס
+    expect(r.unsatisfiedCategories).toEqual([]);
+    expect(r.valid).toBe(true);
+  });
+});

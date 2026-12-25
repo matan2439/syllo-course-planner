@@ -16,6 +16,8 @@ export interface CategoryReq {
   name: string;
   /** Minimum number of courses required from this category. */
   required: number;
+  /** Remaining minimum credits (ש"ס) from this category, when the program states one. */
+  requiredCredits?: number;
   /** Eligible candidate course_ids for this category (full pool, not truncated). */
   candidateIds: string[];
 }

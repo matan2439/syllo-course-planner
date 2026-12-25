@@ -208,6 +208,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
       categoryId: c.category_id,
       name: c.name_he ?? c.category_id,
       minCourses: Number(c.min_courses) || 0,
+      minCredits: Number(c.min_credits) > 0 ? Number(c.min_credits) : undefined,
       courseIds: (c.course_ids ?? []) as string[],
     })),
     prerequisiteFacts: [...profiles.values()].map(profile => ({
@@ -238,12 +239,18 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   const remainingByCategory = new Map(
     academicProgress.categories.map(c => [c.categoryId, c.remainingRequired]),
   );
+  const remainingCreditsByCategory = new Map(
+    academicProgress.categories.map(c => [c.categoryId, c.remainingCredits]),
+  );
   const categories: CategoryReq[] = ((catMeta?.categories ?? []) as any[])
-    .filter(c => Number(c.min_courses) > 0)
+    .filter(c => Number(c.min_courses) > 0 || Number(c.min_credits) > 0)
     .map(c => ({
       id: c.category_id,
       name: c.name_he ?? c.category_id,
-      required: remainingByCategory.get(c.category_id) ?? Number(c.min_courses),
+      required: remainingByCategory.get(c.category_id) ?? (Number(c.min_courses) || 0),
+      ...(Number(c.min_credits) > 0
+        ? { requiredCredits: remainingCreditsByCategory.get(c.category_id) ?? Number(c.min_credits) }
+        : {}),
       candidateIds: (c.course_ids ?? []) as string[],
     }));
 
