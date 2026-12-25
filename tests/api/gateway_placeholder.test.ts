@@ -95,3 +95,31 @@ test('assessment-type filtering keeps working and never treats a placeholder as 
   expect(mismatched).not.toContain('0609-1003'); // paper
   expect(mismatched.some((id) => isGatewayPlaceholderId(id))).toBe(false);
 });
+
+test('a program with an empty unverified general pool still gets placeholders carrying its quota', () => {
+  // CS שאר רוח shape: category present (min 3, needs_review), no real courses
+  // in the repository — placeholders alone must carry 3 x 2 = 6 ש"ס, named
+  // after this program's category, not engineering שער רוח.
+  const board = withGatewayPlaceholders({
+    semesters: [{ semester_id: 'year_1_semester_a' }, { semester_id: 'year_1_semester_b' }],
+    metadata: {
+      program_repository_courses: [],
+      program_requirements_categories: {
+        categories: [{
+          category_id: 'shaar_ruach', name_he: 'קורסי שאר רוח',
+          min_courses: 3, needs_review: true, course_ids: ['0609-1004'],
+        }],
+      },
+    },
+  });
+  const found = placeholders(board);
+  expect(found).toHaveLength(3);
+  expect(found.reduce((sum: number, c: any) => sum + c.credits, 0)).toBe(6);
+  for (const course of found) {
+    expect(course.name_he).toContain('קורס שאר רוח — טרם נבחר');
+    expect(course.name_he).not.toContain('שער רוח');
+    expect(course.program_category_name_he).toBe('קורסי שאר רוח');
+  }
+  // No real (engineering) course was invented or inherited.
+  expect(shaarCourses(board).every((c: any) => isGatewayPlaceholderId(c.course_id))).toBe(true);
+});

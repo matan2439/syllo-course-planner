@@ -156,4 +156,4 @@
 (computer_science_2027, status=draft, לא נפתח live).
 שער live לא עובר עדיין: PDF תקנון הפקולטה לא ירד (proxy disconnect) ולכן
 אין evidence/coverage; min_credits לא נאכף ב-board; 4 כללים enforced_by=none;
-רשימת שאר רוח של CS לא נתמכת ב-builder (טוען קטלוג שער רוח הנדסי).
+רשימת שאר רוח של CS טרם מאומתת כקטלוג; ה-builder כבר לא טוען לה את קטלוג שער הרוח ההנדסי (מאגר ריק + מצייני מקום למכסת 6 ש"ס, needs_review).
