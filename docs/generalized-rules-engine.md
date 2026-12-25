@@ -59,8 +59,9 @@ to live by this work; every program still passes its own live gate
    `distinct_categories`-is-a-warning rule in `planner_validate.ts` now reads
    `COMPLETENESS_DEGREE_RULE_KINDS` / `degreeRulePlannerSeverity` from the
    schema, with an equivalence test against the legacy inline split.)
-5. **`core` group is special-cased** in `spec.py` (`core_courses_total_min`
-   legacy key) and in the consistency check; every other group is generic.
+5. ~~**`core` group is special-cased**~~ — removed: groups are generic in
+   `spec.py` and the consistency check; ME declares its legacy key names as
+   spec data (`group_legacy_keys`), output pinned byte-identical.
 6. **Category `min_credits` is emitted but enforced nowhere** (the
    board-carries check flags it); minimums are course-count only.
 7. **9 kinds have no evaluator** (`equivalent_to`,
@@ -117,9 +118,9 @@ layer the next steps build on.
    (two rules start warning/failing in the planner); adding an
    `enforced_by: evaluator` value lets `check_rules_enforced` pass honestly
    for the overlap pairs. Both need the owner's call.
-3. **Remove the `core` special case** (1 PR, board-byte-identical proof):
-   emit every group minimum through the generic path once the legacy reader
-   accepts it.
+3. ~~**Remove the `core` special case**~~ — done via `group_legacy_keys` spec
+   data (legacy key names declared per group, no group name in code),
+   `spec_to_program` output hash-pinned identical for ME/EE/CS.
 4. **New kinds one at a time**, each gated on its data model, in likely
    order: `annual` / `study_duration` (board-shape only), `load_limit`
    (needs full-load baseline + approvals), `language_requirement` (needs
