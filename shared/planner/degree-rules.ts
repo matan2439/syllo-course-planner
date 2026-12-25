@@ -75,6 +75,14 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * partial plan. Optional timing/exclusion rules do not require taking a course.
  * Unknown params prevent pass; a definite supported violation still fails.
  * The third-lab alternative is deliberately unresolved, including its counts.
+ *
+ * Generic branches added for `annual`, `study_duration` and `load_limit`
+ * interpret only the params declared in degree-rule-schema.ts
+ * (SUPPORTED_RULE_PARAMS). Conditions the context cannot evidence — an
+ * extension approval, a full-load baseline, a course's level — stay
+ * needs_review; they are never invented, and a nominal duration exceeded
+ * is advisory (needs_review), not a failure, because an approved extension
+ * may cover it. Only a hard `max_semesters` cap fails.
  */
 export function evaluateDegreeRules(
   rules: readonly DegreeRule[],
@@ -186,6 +194,155 @@ export function evaluateDegreeRules(
           active.length ? 'כל השיבוצים שנבדקו עומדים במגבלת הזמן.' : 'לא נבחרו קורסים שעליהם חלה מגבלת הזמן.',
           yearRule ? ['years', 'from_semester'] : ['semesters', 'max_courses'],
         );
+      }
+      case 'annual': {
+        // An annual course occupies every semester of its span together
+        // (params.semesters, e.g. ME 0542-3792 in study semesters 5 and 6).
+        // A partial span is a definite violation; a selected course with no
+        // placement evidence cannot be certified either way.
+        const span = params.semesters;
+        const sorted = integerList(span) ? [...span].sort((a, b) => a - b) : [];
+        if (!ids.size || ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            sorted.length < 2 || new Set(sorted).size !== sorted.length ||
+            sorted.some((semester, index) => index > 0 && semester !== sorted[index - 1] + 1)) {
+          return review('כלל קורס שנתי אינו מגדיר קורסים ורצף סמסטרים שנתי תקין.');
+        }
+        const spanSet = new Set(sorted);
+        let missingEvidence = false;
+        for (const id of active) {
+          const evidence = placementSemesters.get(id);
+          if (!evidence) { missingEvidence = true; continue; }
+          const known = new Set(evidence.filter((ordinal): ordinal is number => ordinal !== undefined));
+          if ([...known].some(ordinal => !spanSet.has(ordinal))) {
+            return result('fail', `הקורס השנתי ${id} משובץ מחוץ לרצף הסמסטרים השנתי (${sorted.join(', ')}).`);
+          }
+          if (known.size !== evidence.length) { missingEvidence = true; continue; }
+          if (known.size !== spanSet.size) {
+            return result('fail', `הקורס השנתי ${id} משובץ רק בחלק מרצף הסמסטרים השנתי (${sorted.join(', ')}); קורס שנתי תופס את כל הרצף יחד.`);
+          }
+        }
+        if (missingEvidence) return review('לחלק מהקורסים השנתיים אין סמסטר לימודים מזוהה; לא ניתן לוודא שהם תופסים את כל הרצף השנתי.');
+        return finish(
+          active.length ? 'כל הקורסים השנתיים שנבדקו תופסים את כל הרצף השנתי.' : 'לא נבחרו קורסים שעליהם חל הכלל השנתי.',
+          ['semesters'],
+        );
+      }
+      case 'study_duration': {
+        // `max_semesters` is a hard cap and fails. `semesters`/`years` state
+        // the nominal duration: exceeding it may be covered by an approved
+        // extension the context does not model, so it is advisory
+        // (needs_review), never a fabricated failure or pass. An
+        // extension-only rule has no base duration to check against.
+        const maxSemesters = params.max_semesters;
+        const nominalSemesters = params.semesters;
+        const years = params.years;
+        const extensionYears = params.extension_years;
+        if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            (maxSemesters === undefined && nominalSemesters === undefined &&
+             years === undefined && extensionYears === undefined) ||
+            (maxSemesters !== undefined && !positiveInteger(maxSemesters)) ||
+            (nominalSemesters !== undefined && !positiveInteger(nominalSemesters)) ||
+            (years !== undefined && !positiveInteger(years)) ||
+            (extensionYears !== undefined &&
+             !(typeof extensionYears === 'number' && Number.isFinite(extensionYears) && extensionYears > 0)) ||
+            (nominalSemesters !== undefined && years !== undefined &&
+             (nominalSemesters as number) !== 2 * (years as number))) {
+          return review('כלל משך הלימודים אינו מגדיר משך תקין בסמסטרים או בשנים.');
+        }
+        const nominal = typeof nominalSemesters === 'number' ? nominalSemesters
+          : typeof years === 'number' ? 2 * years : undefined;
+        if (maxSemesters === undefined && nominal === undefined) {
+          return review('כלל הארכת הלימודים תלוי באישור ובמשך הבסיס, שאינם ממומשים בהערכה.');
+        }
+        // Empty course_ids scopes the rule to the whole plan; otherwise only
+        // the listed courses' placements count.
+        const scoped = ids.size > 0;
+        const relevantSelected = scoped ? active : [...selected];
+        let missingEvidence = false;
+        let beyondNominal = false;
+        for (const id of relevantSelected) {
+          const evidence = placementSemesters.get(id);
+          if (!evidence) { missingEvidence = true; continue; }
+          for (const ordinal of evidence) {
+            if (ordinal === undefined) { missingEvidence = true; continue; }
+            if (typeof maxSemesters === 'number' && ordinal > maxSemesters) {
+              return result('fail', `הקורס ${id} משובץ בסמסטר ${ordinal}, מעבר למשך המרבי של ${maxSemesters} סמסטרים.`);
+            }
+            if (nominal !== undefined && ordinal > nominal) beyondNominal = true;
+          }
+        }
+        if (beyondNominal) {
+          return review(`יש שיבוץ מעבר למשך הנומינלי של ${nominal} סמסטרים; הארכה מאושרת אינה ממומשת בהערכה.`);
+        }
+        if (missingEvidence) return review('לחלק מהקורסים אין סמסטר לימודים מזוהה; לא ניתן לוודא את משך הלימודים.');
+        return finish('כל השיבוצים שנבדקו בתוך משך הלימודים המוגדר.', ['max_semesters', 'semesters', 'years']);
+      }
+      case 'load_limit': {
+        // Modeled bounds: a course-count cap over the degree
+        // (max_courses + scope: 'degree') or per semester (scope:
+        // 'semester' / max_per_semester) over the listed courses. A minimum
+        // load fraction needs a full-load baseline and approval state the
+        // context does not carry, and a cap with no listed courses needs the
+        // course set it counts (e.g. graduate level) — both needs_review.
+        const maxCourses = params.max_courses;
+        const scope = params.scope;
+        const maxPerSemester = params.max_per_semester;
+        const minFraction = params.min_load_fraction_without_approval;
+        if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined) ||
+            (maxCourses !== undefined && !nonnegativeInteger(maxCourses)) ||
+            (maxPerSemester !== undefined && !nonnegativeInteger(maxPerSemester)) ||
+            (minFraction !== undefined &&
+             !(typeof minFraction === 'number' && Number.isFinite(minFraction) &&
+               minFraction > 0 && minFraction <= 1)) ||
+            (scope !== undefined && scope !== 'degree' && scope !== 'semester') ||
+            (maxCourses !== undefined && scope === undefined) ||
+            (scope !== undefined && maxCourses === undefined) ||
+            (!ids.size && (maxCourses !== undefined || maxPerSemester !== undefined) &&
+             params.course_level === undefined)) {
+          return review('כלל היקף הלימודים אינו מגדיר גבול תקין וקבוצת קורסים מזוהה.');
+        }
+        const perSemesterCaps = [
+          ...(typeof maxPerSemester === 'number' ? [maxPerSemester] : []),
+          ...(scope === 'semester' && typeof maxCourses === 'number' ? [maxCourses] : []),
+        ];
+        if (scope === 'degree' && typeof maxCourses === 'number' && active.length > maxCourses) {
+          return result('fail', `נבחרו ${active.length} קורסים מתוך הכלל; מותר לכל היותר ${maxCourses} לאורך התואר.`);
+        }
+        let missingEvidence = false;
+        if (perSemesterCaps.length) {
+          if (!ids.size) {
+            missingEvidence = true;
+          } else {
+            const bySemester = new Map<number, Set<string>>();
+            for (const id of active) {
+              const evidence = placementSemesters.get(id);
+              if (!evidence) { missingEvidence = true; continue; }
+              for (const ordinal of evidence) {
+                if (ordinal === undefined) { missingEvidence = true; continue; }
+                const inSemester = bySemester.get(ordinal) ?? new Set<string>();
+                inSemester.add(id);
+                bySemester.set(ordinal, inSemester);
+              }
+            }
+            for (const [ordinal, inSemester] of bySemester) {
+              const cap = Math.min(...perSemesterCaps);
+              if (inSemester.size > cap) {
+                return result('fail', `בסמסטר ${ordinal} שובצו ${inSemester.size} קורסים מתוך הכלל; מותר לכל היותר ${cap} בסמסטר.`);
+              }
+            }
+          }
+        }
+        if (minFraction !== undefined) {
+          return review('היקף לימודים מינימלי תלוי בעומס מלא ובאישורים, שאינם ממומשים בהערכה.');
+        }
+        if (missingEvidence) {
+          return review(ids.size
+            ? 'לחלק מהקורסים אין סמסטר לימודים מזוהה; לא ניתן לוודא את גבול ההיקף לסמסטר.'
+            : 'קבוצת הקורסים שעליה חל גבול ההיקף אינה מזוהה בהערכה.');
+        }
+        return finish('היקף הקורסים שנבדק עומד בגבול המוגדר.',
+          ['max_courses', 'scope', 'max_per_semester', 'min_load_fraction_without_approval']);
       }
       default:
         return review(`סוג הכלל ${rule.kind} אינו נתמך בהערכה האוטומטית.`);
