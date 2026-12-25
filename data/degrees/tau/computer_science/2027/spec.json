@@ -1,0 +1,488 @@
+{
+  "program_id": "computer_science_2027",
+  "institution": "tau",
+  "source_year": 2026,
+  "total_required_credits": 128.0,
+  "degree_years": 3,
+  "catalog_year_policy": "start_year",
+  "mandatory_courses": [
+    {
+      "course_id": "0366-1101",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0366-1111",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1105",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1118",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0366-1102",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0366-1112",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1119",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2157",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2158",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0366-2010",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2159",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2160",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2161",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2200",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0365-2301",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2162",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2170",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-3235",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-3133",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "cs_core",
+      "name_he": "קורסי ליבה במדעי המחשב",
+      "min_courses": 3,
+      "min_credits": 12.0,
+      "course_ids": [
+        "0368-3030",
+        "0368-3049",
+        "0368-3065",
+        "0368-3075",
+        "0368-3077",
+        "0368-3080",
+        "0368-3102",
+        "0368-3168",
+        "0368-3173",
+        "0368-3175",
+        "0368-3236",
+        "0368-3241",
+        "0368-3273"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "cs_elective",
+      "name_he": "קורסי בחירה במדעי המחשב",
+      "min_courses": 3,
+      "min_credits": 9.0,
+      "course_ids": [
+        "0366-3036",
+        "0366-3267",
+        "0368-3058",
+        "0368-3076",
+        "0368-3087",
+        "0368-3090",
+        "0368-3091",
+        "0368-3092",
+        "0368-3094",
+        "0368-3095",
+        "0368-3096",
+        "0368-3123",
+        "0368-3245",
+        "0368-3274",
+        "0368-3276",
+        "0368-3319",
+        "0368-3417",
+        "0368-4075",
+        "0368-4178",
+        "0368-4179",
+        "0368-4183",
+        "0368-4236",
+        "0368-4238",
+        "0368-4246",
+        "0368-4263",
+        "0368-4264",
+        "0368-4266",
+        "0368-4288",
+        "0368-4474",
+        "0368-4479"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "math_elective",
+      "name_he": "קורסי בחירה במתמטיקה",
+      "min_courses": 2,
+      "min_credits": 8.0,
+      "course_ids": [
+        "0365-2103",
+        "0366-2103",
+        "0366-2105",
+        "0366-2106",
+        "0366-2115",
+        "0366-2123",
+        "0366-2132",
+        "0366-2133",
+        "0366-2140",
+        "0366-2141",
+        "0366-3021",
+        "0366-3036",
+        "0366-3267",
+        "0368-3273",
+        "0368-3274"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "cs_workshop",
+      "name_he": "סדנה במדעי המחשב",
+      "min_courses": 1,
+      "min_credits": 5.0,
+      "course_ids": [
+        "0368-3535",
+        "0368-3538",
+        "0368-3544",
+        "0368-3548",
+        "0368-3557",
+        "0368-3563",
+        "0368-3565",
+        "0368-3566",
+        "0368-3568",
+        "0368-3569",
+        "0368-3570",
+        "0368-3571"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "cs_seminar",
+      "name_he": "סמינר במדעי המחשב",
+      "min_courses": 1,
+      "min_credits": 2.0,
+      "course_ids": [
+        "0368-3088",
+        "0368-3339",
+        "0368-3354",
+        "0368-3383",
+        "0368-3407",
+        "0368-3410",
+        "0368-3414",
+        "0368-3415",
+        "0368-3422",
+        "0368-3423",
+        "0368-3426",
+        "0368-3427",
+        "0368-3428",
+        "0368-3429",
+        "0368-3713",
+        "0368-4097",
+        "0368-4152",
+        "0368-4189",
+        "0368-4210",
+        "0368-4233",
+        "0368-4240",
+        "0368-4247",
+        "0368-4275",
+        "0368-4290",
+        "0368-4291"
+      ],
+      "group": null
+    }
+  ],
+  "group_minimums": {},
+  "general_requirement": {
+    "category_id": "shaar_ruach",
+    "name_he": "קורסי שאר רוח",
+    "min_courses": 3,
+    "credits_required": 6,
+    "needs_review": true,
+    "note": "TAU CS (tcid 7583, תשפ\"ז cache rama 4/17): 6 ש\"ס of שאר רוח (the exact-sciences faculty programme, not the engineering שער רוח). course_ids are the 50 courses listed in rama 17 (2 ש\"ס each) plus 1884-0101 and 1884-0102, which the rama 4 text says CS students may register for and which count as שאר רוח; their credits are not stated in the cache. min_courses 3 follows from 6 ש\"ס at 2 ש\"ס per listed course. The institution registry (data/config/institutions.json) names this requirement קורסי שער רוח (categoryId shaar_ruach, 2 credits/course) and the board builder loads the engineering catalog data/general_courses_shaar_ruach.json instead of this list — see known_gaps[shar-ruach-general-requirement-mismatch].",
+    "course_ids": [
+      "0609-1004",
+      "0609-1005",
+      "0609-1006",
+      "0609-1007",
+      "0609-1008",
+      "0609-1009",
+      "0609-1010",
+      "0609-1011",
+      "0609-1012",
+      "0609-1013-01",
+      "0609-1015",
+      "0609-1017",
+      "0609-1019",
+      "0609-1020",
+      "0609-1022",
+      "0609-1023",
+      "0609-1211",
+      "0609-1212",
+      "0609-1221",
+      "0612-2143",
+      "0612-6050",
+      "0612-6052",
+      "0631-1130",
+      "0631-2483",
+      "0631-4188",
+      "0659-5155",
+      "0659-6126",
+      "0669-6175",
+      "0669-6187",
+      "0669-6207",
+      "0671-1031",
+      "0671-1045",
+      "0671-1054",
+      "0671-1091",
+      "0671-1127",
+      "0671-2063",
+      "0671-2126",
+      "0671-2521",
+      "0671-2537",
+      "0671-2558",
+      "0671-2648",
+      "0671-2649",
+      "0671-2673",
+      "0671-2674",
+      "0672-1109",
+      "0677-1061",
+      "0677-1514",
+      "0677-1515",
+      "1880-0710",
+      "1880-0901",
+      "1884-0101",
+      "1884-0102"
+    ]
+  },
+  "double_counting": "allowed_listed",
+  "allowed_double_counted": [
+    "0366-3036",
+    "0366-3267",
+    "0368-3273",
+    "0368-3274"
+  ],
+  "ui": {
+    "sidebar_order": [
+      "cs_core",
+      "cs_elective",
+      "math_elective",
+      "cs_workshop",
+      "cs_seminar"
+    ]
+  },
+  "legacy": {},
+  "coverage": {},
+  "source_conflicts": [
+    {
+      "course_id": "0368-3236",
+      "description": "The תשפ\"ז cache lists 0368-3236 twice under rama 12 (קורסי ליבה, year 3): a cancelled (mevutal=1) 3 ש\"ס listing and an active 4 ש\"ס listing; rama 9 (year-2 core) lists it active at 4 ש\"ס. The spec lists it once in cs_core; the active 4 ש\"ס value is the one used for totals. The duplicate listing also means evidence collection would emit the same course_listing id twice for rama 12 until the adapter or the source dedupes it.",
+      "sources": [
+        "tau:7583:2026:rama:12:kurs:0368-3236",
+        "tau:7583:2026:rama:9:kurs:0368-3236"
+      ]
+    }
+  ],
+  "course_rules": [
+    {
+      "rule_id": "core-substitutes-elective-one-way",
+      "kind": "prerequisite_substitute",
+      "course_ids": [
+        "0368-3030",
+        "0368-3049",
+        "0368-3065",
+        "0368-3075",
+        "0368-3077",
+        "0368-3080",
+        "0368-3102",
+        "0368-3168",
+        "0368-3173",
+        "0368-3175",
+        "0368-3236",
+        "0368-3241",
+        "0368-3273"
+      ],
+      "params": {
+        "from_category": "cs_core",
+        "to_category": "cs_elective",
+        "one_way": true,
+        "reverse_allowed": false,
+        "also_completes_total_from": [
+          "cs_elective",
+          "cs_core"
+        ]
+      },
+      "source_ids": [
+        "tau:7583:2026:rama:9:hesber:52d83df05b46",
+        "tau:7583:2026:rama:12:hesber:1fa57395f65e",
+        "tau:7583:2026:rama:13:hesber:03e363edf215"
+      ],
+      "enforced_by": "none",
+      "note": "TAU (rama 9/12/13 hesber): a core course may always be taken instead of a CS elective, but not the reverse (ניתן תמיד ללמוד קורסי ליבה במקום בחירה, אך לא להיפך). If a chosen core/math course is 3 ש\"ס, the degree total is completed from elective/core courses. Nothing enforces the one-way substitution: the board checks each category minimum separately (and min_credits is not read by board validation at all), so a plan short on core but long on electives can look complete. Recorded under prerequisite_substitute, the closest existing kind; there is no category-substitution kind yet."
+    },
+    {
+      "rule_id": "merhivei-daat-max-one",
+      "kind": "load_limit",
+      "course_ids": [
+        "0368-3092",
+        "0368-3123",
+        "0368-3245"
+      ],
+      "params": {
+        "max_courses": 1,
+        "scope": "degree",
+        "group_he": "מרחיבי דעת"
+      },
+      "source_ids": [
+        "tau:7583:2026:rama:13:kurs:0368-3092:hearakurs:d88fa2ef3cfc",
+        "tau:7583:2026:rama:13:kurs:0368-3123:hearakurs:d88fa2ef3cfc",
+        "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:d88fa2ef3cfc"
+      ],
+      "enforced_by": "none",
+      "note": "TAU (rama 13 course notes): these CS electives are מרחיבי דעת; a student may take only one course from that list. Nothing enforces the cap: the board offers all three as ordinary cs_elective courses. Recorded under load_limit with degree scope; the existing kind describes per-semester bounds."
+    },
+    {
+      "rule_id": "english-two-courses",
+      "kind": "language_requirement",
+      "course_ids": [],
+      "params": {
+        "language": "en",
+        "min_courses": 2
+      },
+      "source_ids": [
+        "docs/cs-tau-source-audit.md",
+        "tau:7583:2026:rama:7:hesber:a41ff1cefaa7",
+        "tau:7583:2026:rama:15:hesber:19e3ad90c341",
+        "tau:7583:2026:rama:16:hesber:5b5afcb8ba1d"
+      ],
+      "enforced_by": "none",
+      "note": "TAU: during the degree a student must successfully complete two courses taught in English (docs/cs-tau-source-audit.md, from the תשפ\"ו ידיעון PDF; not stated in the תשפ\"ז program-tree cache and not yet verified against the faculty regulations PDF). The cache does confirm English instruction for 0368-2161 Software Project (rama 7), all workshops (rama 15) and all seminars (rama 16); which courses count toward the two is unverified. The board has no language-of-instruction field."
+    },
+    {
+      "rule_id": "year-two-gate",
+      "kind": "year_restriction",
+      "course_ids": [
+        "0366-1101",
+        "0366-1111",
+        "0368-1105",
+        "0368-1118",
+        "0366-1102",
+        "0366-1112",
+        "0368-1119",
+        "0368-2157",
+        "0368-2158"
+      ],
+      "params": {
+        "gate_year": 2,
+        "complete_year": 1,
+        "max_semesters": 3,
+        "min_weighted_average": 70,
+        "exception": "teaching committee approval"
+      },
+      "source_ids": [
+        "docs/cs-tau-source-audit.md"
+      ],
+      "enforced_by": "none",
+      "note": "TAU (docs/cs-tau-source-audit.md, from the תשפ\"ו ידיעון PDF; not in the תשפ\"ז program-tree cache, faculty regulations PDF unread): admission to year 2 requires completing all year-1 courses within at most three academic semesters with a weighted average of 70 or more; registering for year-2 courses before finishing year-1 obligations needs teaching-committee approval. The boards place courses by year but model neither grades nor this gate."
+    }
+  ],
+  "known_gaps": [
+    {
+      "gap_id": "faculty-regulations-pdf-unread",
+      "description": "The faculty regulations PDF linked from the program page (https://exactsci-cms.tau.ac.il/sites/exactsci.tau.ac.il/files/media_server/Exact_Science/yedion/faculty_regulations.pdf) could not be downloaded (proxy disconnect, retried 2026-12-25), and the school regulations page (https://exact-sciences.tau.ac.il/yedion_regulations_computer_bsc) has not been read either. degree.py evidence therefore fails and no evidence.json / coverage exists yet; these sources may hold rules (English requirement, year-2 gate, prerequisite policy, catalog-year policy) that this spec currently takes only from docs/cs-tau-source-audit.md (תשפ\"ו PDF) or not at all.",
+      "source_ids": [
+        "tau:7583:2026:body:terms:11c87f7daf8a",
+        "tau:7583:2026:body:terms:fbbfd30d5c3c"
+      ]
+    },
+    {
+      "gap_id": "prerequisites-and-assessment-unverified",
+      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives), assessment types and weighted-hours exceptions are not verified for this program: the program-tree cache carries only drishotkedem/drishotmakbilot flags per listing. Course-detail pages are cached under data/raw_html/course_details/ but have not been mapped into this spec, and no official facts exist yet for tcid 7583 in data/official/tau_course_facts_2026.json (refresh not run), so offering semesters and credits cannot be checked by degree.py check.",
+      "source_ids": [
+        "docs/cs-tau-source-audit.md",
+        "data/raw_html/tau_program_7583_2026.json"
+      ]
+    },
+    {
+      "gap_id": "shar-ruach-general-requirement-mismatch",
+      "description": "שאר רוח (exact sciences) does not match the institution-level general requirement: data/config/institutions.json defines categoryId shaar_ruach named קורסי שער רוח (the engineering gateway programme, 2 credits/course, source humanities.tau.ac.il/shar_ruach/courses), and the board builder loads data/general_courses_shaar_ruach.json (88 courses) as the pool regardless of general_requirement.course_ids, with year-3/4 semester windows. The official CS list (rama 17) has 50 courses, only 24 of which are in that catalog, plus the two entrepreneurship courses 1884-0101/1884-0102 whose credits are unstated in the cache. Until the builder/institution config can carry a per-program general-requirement list (and a 3-year window), a built CS board would offer the wrong שאר רוח pool.",
+      "source_ids": [
+        "data/config/institutions.json",
+        "tau:7583:2026:rama:17",
+        "tau:7583:2026:rama:4:hesber:6d6bfaebf529",
+        "tau:7583:2026:rama:17:hesber:5e187d3e8844"
+      ]
+    }
+  ]
+}

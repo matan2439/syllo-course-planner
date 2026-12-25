@@ -136,6 +136,27 @@
         "energy_power",
         "computer_systems"
       ]
+    },
+    {
+      "id": "computer_science_2027",
+      "institution": "tau",
+      "base": "computer_science",
+      "year": 2027,
+      "sourceYear": 2026,
+      "nameHe": "תוכנית חד-חוגית במדעי המחשב",
+      "nameEn": "Computer Science",
+      "track": null,
+      "familyId": "computer_science",
+      "familyDescriptionHe": "תוכנית חד-חוגית במדעי המחשב",
+      "descriptionHe": "תוכנית חד-חוגית במדעי המחשב",
+      "yearLabelHe": "2027 (תשפ\"ז)",
+      "boardJsonFile": "computer_science_semester_board_2027.json",
+      "sourceIds": {
+        "tcid": "7583"
+      },
+      "status": "draft",
+      "isFamilyDefault": true,
+      "capabilities": []
     }
   ]
 }
