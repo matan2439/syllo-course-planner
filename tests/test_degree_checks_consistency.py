@@ -343,11 +343,12 @@ def test_board_carries_passes_core_only_and_plain_categories():
     assert check_board_carries_requirements(spec).passed
 
 
-def test_board_carries_fails_on_category_min_credits():
+def test_board_carries_category_min_credits():
+    # min_credits is emitted, forwarded to the frontend block, and enforced by
+    # board validation alongside min_courses — so it no longer blocks the gate.
     spec = _spec(categories=[("e1", ["A", "B"], {"min_credits": 6})])
     result = check_board_carries_requirements(spec)
-    assert not result.passed
-    assert len(result.problems) == 1 and "categories[e1].min_credits" in result.problems[0]
+    assert result.passed and result.problems == []
 
 
 def test_board_carries_fails_on_category_the_board_never_receives():

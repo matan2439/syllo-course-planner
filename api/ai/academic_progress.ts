@@ -52,6 +52,8 @@ export interface ProgramCategoryRequirement {
   name: string;
   /** Minimum number of courses the program requires from this pool. */
   minCourses: number;
+  /** Minimum credits (ש"ס) from this pool, when the program states one (> 0). */
+  minCredits?: number;
   /** The authoritative membership pool. Nothing else confers membership. */
   courseIds: readonly string[];
 }
@@ -87,6 +89,10 @@ export interface CategoryProgress {
   satisfiedBy: string[];
   /** What the plan must still supply: `max(0, required - satisfiedBy.length - unidentified count)`. */
   remainingRequired: number;
+  /** Stated credit minimum, present only when the program declares minCredits > 0. */
+  requiredCredits?: number;
+  /** Credits still to supply from identified completions (unnamed counts have no known weight). */
+  remainingCredits?: number;
 }
 
 /** A completed course's proven contribution to prerequisite eligibility. */
@@ -177,7 +183,7 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
   // so membership in it is not a contribution and does not make a course
   // ambiguous either.
   const requiring = input.requirements
-    .filter((c) => c.minCourses > 0)
+    .filter((c) => c.minCourses > 0 || (typeof c.minCredits === 'number' && c.minCredits > 0))
     .slice()
     .sort((a, b) => (a.categoryId < b.categoryId ? -1 : a.categoryId > b.categoryId ? 1 : 0));
 
@@ -229,8 +235,11 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
     satisfiedByCategory.set(categoryId, [...(satisfiedByCategory.get(categoryId) ?? []), courseId]);
   }
 
+  const hoursOfCompleted = new Map(perCourse.map((c) => [c.courseId, c.hours]));
   const categories: CategoryProgress[] = requiring.map((cat) => {
     const satisfiedBy = (satisfiedByCategory.get(cat.categoryId) ?? []).slice().sort();
+    const minCredits = typeof cat.minCredits === 'number' && cat.minCredits > 0 ? cat.minCredits : null;
+    const creditedHours = satisfiedBy.reduce((sum, id) => sum + (hoursOfCompleted.get(id) ?? 0), 0);
     return {
       categoryId: cat.categoryId,
       name: cat.name,
@@ -241,6 +250,10 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
         0,
         cat.minCourses - satisfiedBy.length - (input.unidentifiedCompletedByCategory?.[cat.categoryId] ?? 0),
       ),
+      ...(minCredits !== null ? {
+        requiredCredits: minCredits,
+        remainingCredits: Math.max(0, Math.round((minCredits - creditedHours) * 10) / 10),
+      } : {}),
     };
   });
 
@@ -310,7 +323,7 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
     unresolved: progress.unresolvedCourseIds,
     ambiguous: progress.ambiguousCourseIds,
     hours: progress.recognizedHours,
-    categories: progress.categories.map((c) => [c.categoryId, c.required, c.remainingRequired, c.satisfiedBy]),
+    categories: progress.categories.map((c) => [c.categoryId, c.required, c.remainingRequired, c.satisfiedBy, c.requiredCredits ?? null, c.remainingCredits ?? null]),
     prerequisiteContributions: progress.prerequisiteContributions,
     conflictingPrerequisiteCourseIds: progress.conflictingPrerequisiteCourseIds,
   });

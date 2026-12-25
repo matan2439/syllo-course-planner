@@ -327,15 +327,12 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
                 cause = (f"no requirement key, and group {cat.group!r} is not core while no plain category "
                          f"emits an elective_categories list")
             problems.append(f"categories[{cat.category_id}] never reaches the board's category list: {cause}")
-        if cat.min_credits is not None:
-            problems.append(f"categories[{cat.category_id}].min_credits ({_fmt(cat.min_credits)}) cannot reach "
-                            f"the board: it enforces min_courses only")
     problems += _general_credits_problems(spec)
     return _result("board_carries_requirements", problems)
 
 
 def _general_credits_problems(spec: DegreeSpec) -> list[str]:
-    """``general_requirement.credits_required`` is spec-only (the board enforces ``min_courses``),
+    """``general_requirement.credits_required`` is spec-only (the board enforces its ``min_courses``),
     so it is carried only when it equals min_courses x the institution's
     ``generalRequirement.creditsPerCourse``. If that can't be verified, it counts as not carried."""
     gen = spec.general_requirement or {}
@@ -353,7 +350,7 @@ def _general_credits_problems(spec: DegreeSpec) -> list[str]:
            if per_course is None else f"min_courses {n} x {_fmt(float(per_course))} credits per course "
                                       f"= {_fmt(n * float(per_course))}")
     return [f"general_requirement.credits_required ({_fmt(float(stated))}) cannot reach the board: it "
-            f"enforces min_courses only, and {why}"]
+            f"enforces the general min_courses only, and {why}"]
 
 
 def check_plannable(board: dict[str, Any]) -> CheckResult:
