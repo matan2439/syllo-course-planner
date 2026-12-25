@@ -33,9 +33,13 @@ export function isGatewayPlaceholderId(courseId: unknown): boolean {
 }
 
 function placeholderCourse(index: number, categoryNameHe: string, semesterIds: string[]) {
+  // The slot is named after THIS program's category ("קורסי שאר רוח" -> "קורס
+  // שאר רוח"), never the institution default: another faculty's general
+  // requirement is a different programme, not engineering שער רוח.
+  const slotNameHe = categoryNameHe.replace(/^קורסי\s+/, '') || GATEWAY_NAME_HE;
   return {
     course_id: GATEWAY_PLACEHOLDER_IDS[index],
-    name_he: `קורס ${GATEWAY_NAME_HE} — טרם נבחר (מציין מקום ${index + 1})`,
+    name_he: `קורס ${slotNameHe} — טרם נבחר (מציין מקום ${index + 1})`,
     weekly_hours: GATEWAY_CREDITS,
     credits: GATEWAY_CREDITS,
     category_id: GATEWAY_CATEGORY_ID,
