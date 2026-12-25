@@ -242,17 +242,44 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   const remainingCreditsByCategory = new Map(
     academicProgress.categories.map(c => [c.categoryId, c.remainingCredits]),
   );
+  // A stated cap (max_courses/max_credits >= 0) is a hard requirement too, even
+  // with no minimum ("at most 1 from X"): such a category enters the model as
+  // cap-only. Like `required`, the cap is the REMAINING allowance — recognized
+  // completions (and the unnamed completed count) already consume part of it.
+  // Unnamed completions have no known weight, so they cannot consume maxCredits.
+  const statedCap = (v: unknown): number | undefined =>
+    typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined;
   const categories: CategoryReq[] = ((catMeta?.categories ?? []) as any[])
-    .filter(c => Number(c.min_courses) > 0 || Number(c.min_credits) > 0)
-    .map(c => ({
-      id: c.category_id,
-      name: c.name_he ?? c.category_id,
-      required: remainingByCategory.get(c.category_id) ?? (Number(c.min_courses) || 0),
-      ...(Number(c.min_credits) > 0
-        ? { requiredCredits: remainingCreditsByCategory.get(c.category_id) ?? Number(c.min_credits) }
-        : {}),
-      candidateIds: (c.course_ids ?? []) as string[],
-    }));
+    .filter(c => Number(c.min_courses) > 0 || Number(c.min_credits) > 0
+      || statedCap(c.max_courses) !== undefined || statedCap(c.max_credits) !== undefined)
+    .map(c => {
+      const candidateIds = (c.course_ids ?? []) as string[];
+      const maxCourses = statedCap(c.max_courses);
+      const maxCredits = statedCap(c.max_credits);
+      const pool = new Set(candidateIds.map(normalizeCourseIdLikePython));
+      const completedInPool = [...completedCourseIds].filter(id => pool.has(normalizeCourseIdLikePython(id)));
+      // The unnamed counter is a category TOTAL, so named completions are
+      // already inside it (same rule as requirements_recompute).
+      const unnamed = Math.max(0,
+        (opts.completedCountByCategory?.[c.category_id] ?? 0) - completedInPool.length);
+      const completedCredits = completedInPool
+        .reduce((sum, id) => sum + (profiles.get(id)?.hours ?? profiles.get(normalizeCourseIdLikePython(id))?.hours ?? 0), 0);
+      return {
+        id: c.category_id,
+        name: c.name_he ?? c.category_id,
+        required: remainingByCategory.get(c.category_id) ?? (Number(c.min_courses) || 0),
+        ...(Number(c.min_credits) > 0
+          ? { requiredCredits: remainingCreditsByCategory.get(c.category_id) ?? Number(c.min_credits) }
+          : {}),
+        ...(maxCourses !== undefined
+          ? { maxCourses: Math.max(0, Math.floor(maxCourses) - completedInPool.length - unnamed) }
+          : {}),
+        ...(maxCredits !== undefined
+          ? { maxCredits: Math.max(0, Math.round((maxCredits - completedCredits) * 10) / 10) }
+          : {}),
+        candidateIds,
+      };
+    });
 
   // A generic group is one requirement over a union, so overlapping categories
   // cannot manufacture extra courses. Anonymous category counts have no identity.

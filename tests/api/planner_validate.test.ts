@@ -144,3 +144,46 @@ describe('validateCandidate category min_credits', () => {
     expect(r.valid).toBe(true);
   });
 });
+
+describe('validateCandidate category max caps', () => {
+  const capModel = (cat: Record<string, unknown>) => model({
+    categories: [{ id: 'cap', name: 'מוגבל', required: 1, candidateIds: ['K1', 'K2', 'K3'], ...cat } as any],
+    profiles: new Map([
+      ['MAND', profile('MAND', { is_mandatory: true, course_type: 'mandatory', hours: 5 })],
+      ['K1', profile('K1', { hours: 4 })], ['K2', profile('K2', { hours: 4 })],
+      ['K3', profile('K3', { hours: 4 })],
+      ['E0', profile('E0', { hours: 4 })], ['E1', profile('E1', { hours: 4 })],
+    ]),
+    degreeRequiredHours: 5 + 3 * 4 + 8,
+  });
+  const capPlan = (ids: string[]): PlanState => {
+    const s = emptyState(SEMS);
+    s.semesters['year_3_semester_a'] = ['MAND', ...ids];
+    s.semesters['year_3_semester_b'] = ['E0', 'E1'];
+    return s;
+  };
+
+  it('exceeding maxCourses is incomplete and invalid, named as exceeded', () => {
+    const r = validateCandidate(capPlan(['K1', 'K2', 'K3']), capModel({ maxCourses: 2 }));
+    expect(r.unsatisfiedCategories).toContain('cap');
+    expect(r.exceededCategories).toContain('cap');
+    expect(r.complete).toBe(false);
+    expect(r.valid).toBe(false);
+    expect(r.errors.some(e => e.includes('חרגה מהמקסימום'))).toBe(true);
+  });
+
+  it('at maxCourses passes; exceeding maxCredits fails', () => {
+    const atMax = validateCandidate(capPlan(['K1', 'K2', 'K3']), capModel({ maxCourses: 3 }));
+    expect(atMax.exceededCategories).toEqual([]);
+    expect(atMax.valid).toBe(true);
+    const overCredits = validateCandidate(capPlan(['K1', 'K2', 'K3']), capModel({ maxCredits: 8 }));
+    expect(overCredits.exceededCategories).toContain('cap');
+    expect(overCredits.valid).toBe(false);
+  });
+
+  it('no cap stated = unchanged (three from the category is fine)', () => {
+    const r = validateCandidate(capPlan(['K1', 'K2', 'K3']), capModel({}));
+    expect(r.exceededCategories).toEqual([]);
+    expect(r.valid).toBe(true);
+  });
+});

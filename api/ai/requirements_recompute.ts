@@ -31,6 +31,11 @@ export type RecomputedRequirements = {
     min_credits?: number;
     selected_credits?: number;
     missing_credits?: number;
+    /** Present only when the program states a cap (max_courses/max_credits >= 0). */
+    max_courses?: number;
+    excess_count?: number;
+    max_credits?: number;
+    excess_credits?: number;
     needs_review: boolean;
     is_core: boolean;
     selected_courses: string[];
@@ -50,6 +55,8 @@ interface CategoryBlock {
   name_he?: string;
   min_courses?: number;
   min_credits?: number;
+  max_courses?: number;
+  max_credits?: number;
   needs_review?: boolean;
   is_core: boolean;
   course_ids: string[];
@@ -211,6 +218,12 @@ export function recomputeRequirements(
     // programs that never stated one (ME/EE live) validate exactly as before.
     // Unnamed completed courses have no known weight, so they never add credits.
     const minCredits = typeof cat.min_credits === 'number' && cat.min_credits > 0 ? cat.min_credits : null;
+    // A stated cap (max_courses/max_credits >= 0, 0 = none allowed) is enforced
+    // alongside the minimums; absent/null means no cap, so programs that never
+    // stated one (all shipped specs today) validate exactly as before.
+    const maxCourses = typeof cat.max_courses === 'number' && Number.isInteger(cat.max_courses) && cat.max_courses >= 0
+      ? cat.max_courses : null;
+    const maxCredits = typeof cat.max_credits === 'number' && cat.max_credits >= 0 ? cat.max_credits : null;
     const needsReview = Boolean(cat.needs_review);
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const selected = [...allCourseIds].filter((id) => pool.has(id)).sort();
@@ -219,9 +232,13 @@ export function recomputeRequirements(
       const hours = hoursById.get(id);
       return sum + (typeof hours === 'number' ? hours : 0);
     }, 0));
-    const satisfied = count >= minCourses && (minCredits === null || selectedCredits >= minCredits);
+    const satisfied = count >= minCourses
+      && (minCredits === null || selectedCredits >= minCredits)
+      && (maxCourses === null || count <= maxCourses)
+      && (maxCredits === null || selectedCredits <= maxCredits);
     if (cat.is_core) coreSelected += count;
-    if ((minCourses > 0 || minCredits !== null) && !needsReview && !satisfied) missingRequiredCategories.push(cat.category_id);
+    if ((minCourses > 0 || minCredits !== null || maxCourses !== null || maxCredits !== null)
+      && !needsReview && !satisfied) missingRequiredCategories.push(cat.category_id);
     categoryResults.push({
       category_id: cat.category_id,
       name_he: cat.name_he ?? cat.category_id,
@@ -230,6 +247,15 @@ export function recomputeRequirements(
         min_credits: minCredits,
         selected_credits: selectedCredits,
         missing_credits: round1(Math.max(0, minCredits - selectedCredits)),
+      } : {}),
+      ...(maxCourses !== null ? {
+        max_courses: maxCourses,
+        excess_count: Math.max(0, count - maxCourses),
+      } : {}),
+      ...(maxCredits !== null ? {
+        max_credits: maxCredits,
+        selected_credits: selectedCredits,
+        excess_credits: round1(Math.max(0, selectedCredits - maxCredits)),
       } : {}),
       needs_review: needsReview,
       is_core: cat.is_core,
@@ -282,7 +308,11 @@ export function recomputeRequirements(
       const cat = categories.find((c) => c.category_id === catId);
       const name = cat ? (cat.name_he ?? catId) : catId;
       const result = categoryResults.find((r) => r.category_id === catId);
-      if (result?.missing_credits) {
+      if (result?.excess_count) {
+        warnings.push(`קטגוריה חרגה מהמקסימום: ${name} (${result.selected_count}/${result.max_courses} קורסים)`);
+      } else if (result?.excess_credits) {
+        warnings.push(`קטגוריה חרגה מהמקסימום: ${name} (${result.selected_credits}/${result.max_credits} ש"ס)`);
+      } else if (result?.missing_credits) {
         warnings.push(`קטגוריה לא הושלמה: ${name} (${result.selected_credits}/${result.min_credits} ש"ס)`);
       } else {
         warnings.push(`קטגוריה לא הושלמה: ${name}`);

@@ -280,3 +280,42 @@ describe('priorHours + seeded board must not double-count', () => {
     expect(computeDegreeHours(state, buggyModel)).toBe(140);
   });
 });
+
+describe('buildConstraintModel — category max caps', () => {
+  const capBoard = (categories: any[], completed: string[] = []) => ({
+    semesters: [{ semester_id: 'year_2_semester_a', courses: [] }],
+    metadata: {
+      completed_course_ids: completed,
+      program_requirements_categories: {
+        total_required_hours: 120, program_name_he: 'בדיקה', categories,
+      },
+      program_repository_courses: ['K1', 'K2', 'K3'].map(id => (
+        { course_id: id, name_he: id, weekly_hours: 4 })),
+    },
+  });
+
+  it('a cap-only category (min 0, max stated) enters the model as a hard cap', () => {
+    const m = buildConstraintModel(capBoard([
+      { category_id: 'cap', name_he: 'מוגבל', min_courses: 0, max_courses: 1, course_ids: ['K1', 'K2'] },
+      { category_id: 'open', name_he: 'חופשי', min_courses: 0, course_ids: ['K3'] },
+    ]) as any);
+    expect(m.categories.map(c => c.id)).toEqual(['cap']);
+    expect(m.categories[0]).toMatchObject({ required: 0, maxCourses: 1 });
+  });
+
+  it('remaining cap subtracts recognized completions in the pool', () => {
+    const m = buildConstraintModel(capBoard([
+      { category_id: 'cap', name_he: 'מוגבל', min_courses: 1, max_courses: 2, max_credits: 12, course_ids: ['K1', 'K2', 'K3'] },
+    ], ['K1']) as any);
+    expect(m.categories[0].maxCourses).toBe(1); // 2 - 1 completed
+    expect(m.categories[0].maxCredits).toBe(8); // 12 - 4 completed credits
+  });
+
+  it('no cap stated = no max fields on the requirement', () => {
+    const m = buildConstraintModel(capBoard([
+      { category_id: 'theory', name_he: 'תאוריה', min_courses: 1, course_ids: ['K1', 'K2'] },
+    ]) as any);
+    expect(m.categories[0].maxCourses).toBeUndefined();
+    expect(m.categories[0].maxCredits).toBeUndefined();
+  });
+});

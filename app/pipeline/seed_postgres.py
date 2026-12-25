@@ -320,7 +320,7 @@ def extract_course_categories(enriched: dict[str, Any]) -> list[dict[str, Any]]:
             "category_id":   cc["category_id"],
             "name_he":       cc.get("name_he"),
             "min_courses":   cc.get("min_courses", 0),
-            "max_courses":   None,
+            "max_courses":   cc.get("max_courses"),
             "display_order": len(cats),
         })
     for section_key in ("advanced_labs", "other_specialization"):
@@ -330,7 +330,7 @@ def extract_course_categories(enriched: dict[str, Any]) -> list[dict[str, Any]]:
                 "category_id":   sec["category_id"],
                 "name_he":       sec.get("name_he"),
                 "min_courses":   sec.get("min_courses", 0),
-                "max_courses":   None,
+                "max_courses":   sec.get("max_courses"),
                 "display_order": len(cats),
             })
     return cats

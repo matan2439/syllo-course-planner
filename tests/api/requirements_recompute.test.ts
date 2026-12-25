@@ -332,3 +332,54 @@ describe('recomputeRequirements category min_credits', () => {
     expect(r.missing_required_categories).not.toContain('cs_core');
   });
 });
+
+describe('recomputeRequirements category max_courses/max_credits', () => {
+  const capBlock = (extra: Record<string, unknown>) => ({
+    total_required_hours: 100, core_courses_total_min: null, mandatory_course_ids: [],
+    group_minimums: { g: 1 },
+    categories: [{
+      category_id: 'cap', name_he: 'מוגבל', min_courses: 1, ...extra,
+      needs_review: false, is_core: false, group: 'g', course_ids: ['K1', 'K2', 'K3'],
+    }],
+  });
+  const capBoard = (extra: Record<string, unknown>) => ({
+    metadata: {
+      program_requirements_categories: capBlock(extra),
+      program_requirements_validation: { valid: false },
+      completed_course_ids: [],
+      program_repository_courses: ['K1', 'K2', 'K3'].map((id) => ({ course_id: id, weekly_hours: 4 })),
+    },
+    semesters: [{ semester_id: 'year_3_semester_a', courses: [] }],
+  });
+  const planOf = (ids: string[]) => [{ semesterId: 'year_3_semester_a', courseIds: ids }];
+
+  test('exceeding max_courses fails; at max passes', () => {
+    const over = recomputeRequirements(capBoard({ max_courses: 2 }), planOf(['K1', 'K2', 'K3']))!;
+    expect(over.category_results[0]).toMatchObject(
+      { satisfied: false, max_courses: 2, excess_count: 1, selected_count: 3 });
+    expect(over.missing_required_categories).toContain('cap');
+    expect(over.warnings.some((w) => w.includes('חרגה מהמקסימום') && w.includes('3/2'))).toBe(true);
+    expect(over.valid).toBe(false);
+    const atMax = recomputeRequirements(capBoard({ max_courses: 2 }), planOf(['K1', 'K2']))!;
+    expect(atMax.category_results[0]).toMatchObject({ satisfied: true, excess_count: 0 });
+    expect(atMax.missing_required_categories).not.toContain('cap');
+  });
+
+  test('exceeding max_credits fails; at max passes', () => {
+    const over = recomputeRequirements(capBoard({ max_credits: 8 }), planOf(['K1', 'K2', 'K3']))!;
+    expect(over.category_results[0]).toMatchObject(
+      { satisfied: false, max_credits: 8, selected_credits: 12, excess_credits: 4 });
+    expect(over.warnings.some((w) => w.includes('חרגה מהמקסימום') && w.includes('12/8'))).toBe(true);
+    const atMax = recomputeRequirements(capBoard({ max_credits: 8 }), planOf(['K1', 'K2']))!;
+    expect(atMax.category_results[0]).toMatchObject({ satisfied: true, excess_credits: 0 });
+  });
+
+  test('absent/null cap = no cap fields, unchanged validation', () => {
+    for (const extra of [{}, { max_courses: null }, { max_credits: null }]) {
+      const r = recomputeRequirements(capBoard(extra), planOf(['K1', 'K2', 'K3']))!;
+      expect(r.category_results[0].satisfied).toBe(true);
+      expect(r.category_results[0]).not.toHaveProperty('max_courses');
+      expect(r.category_results[0]).not.toHaveProperty('max_credits');
+    }
+  });
+});

@@ -186,6 +186,8 @@ export interface CandidateReport {
   degreeMet: boolean;
   missingMandatory: string[];
   unsatisfiedCategories: string[];
+  /** Subset of unsatisfiedCategories above a stated max_courses/max_credits cap. */
+  exceededCategories: string[];
   disallowedPlaced: string[];
   overCapSemesters: string[];
   /**
@@ -325,7 +327,7 @@ export function validateCandidate(
   const legality = validatePlanState(state, model, pinnedHome);
   const placed = new Set(placedCourseIds(state));
 
-  const { degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, overCapSemesters } =
+  const { degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, exceededCategories, overCapSemesters } =
     policy.assessCompleteness(state, model);
 
   const disallowedPlaced = disallowedPlacedCourseIds(placed, model);
@@ -339,7 +341,9 @@ export function validateCandidate(
   for (const id of missingMandatory) errors.push(`קורס חובה חסר: ${model.profiles.get(id)?.name_he ?? id}.`);
   for (const cid of unsatisfiedCategories) {
     const cat = model.categories.find(c => c.id === cid);
-    errors.push(`דרישת קטגוריה לא מולאה: ${cat?.name ?? cid}.`);
+    errors.push(exceededCategories.includes(cid)
+      ? `קטגוריה חרגה מהמקסימום המותר: ${cat?.name ?? cid}.`
+      : `דרישת קטגוריה לא מולאה: ${cat?.name ?? cid}.`);
   }
   for (const id of disallowedPlaced) errors.push(`${DISALLOWED_PLACED_ERROR_PREFIX} ${model.profiles.get(id)?.name_he ?? id}.`);
 
@@ -363,7 +367,7 @@ export function validateCandidate(
     valid, legal, complete,
     errors, warnings: legality.warnings,
     constraintsChecked: ['degree_hours', 'mandatory', 'category', 'prerequisites', 'verified_prerequisites', 'semester_load', 'offering', 'disallowed', 'must_include', 'duplicates'],
-    degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, disallowedPlaced, overCapSemesters, missingMustInclude,
+    degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, exceededCategories, disallowedPlaced, overCapSemesters, missingMustInclude,
     prerequisiteBlockingHe: enforcement.blocking.map(v => v.messageHe),
     prerequisiteOfficialDataExceptionsHe: enforcement.officialDataExceptions.map(v => v.messageHe),
   };
