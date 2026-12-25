@@ -13,12 +13,14 @@ import {
 } from '../../shared/planner/degree-rule-schema';
 import eeSpec from '../../data/degrees/tau/electrical_engineering/2027/spec.json';
 import meSpec from '../../data/degrees/tau/mechanical_engineering/2027/spec.json';
+import csSpec from '../../data/degrees/tau/computer_science/2027/spec.json';
 import eeMainBoard from '../../data/boards/electrical_engineering_2027.json';
 import eeEarlyBoard from '../../data/boards/electrical_engineering_years_1_2_2027.json';
 import meMainBoard from '../../data/boards/mechanical_engineering_2027.json';
 
 const eeRules = eeSpec.course_rules as unknown as DegreeRule[];
 const meRules = meSpec.course_rules as unknown as DegreeRule[];
+const csRules = csSpec.course_rules as unknown as DegreeRule[];
 const byClassification = (rules: DegreeRule[], classification: string) =>
   rules.filter(r => classifyDegreeRule(r) === classification).map(r => r.rule_id);
 
@@ -35,27 +37,27 @@ describe('degree rule schema', () => {
     expect(isDegreeRuleKind('future_rule')).toBe(false);
   });
 
-  test('every real EE and ME rule is a known kind with a sound recorded shape', () => {
-    for (const rule of [...eeRules, ...meRules]) {
+  test('every real EE, ME and CS rule is a known kind with a sound recorded shape', () => {
+    for (const rule of [...eeRules, ...meRules, ...csRules]) {
       expect(isDegreeRuleKind(rule.kind)).toBe(true);
       const validation = validateDegreeRule(rule);
       // Malformed here means "recorded but not interpretable" (the 4506
-      // self-reference, the global year-progression), never a broken record:
-      // those two are the only rules allowed to carry issues.
-      if (!['excl-0512-4506-as-printed', 'year-progression'].includes(rule.rule_id)) {
+      // self-reference, the global year-progression, the CS year-two gate),
+      // never a broken record: those are the only rules allowed issues.
+      if (!['excl-0512-4506-as-printed', 'year-progression', 'year-two-gate'].includes(rule.rule_id)) {
         expect(validation.issues).toEqual([]);
         expect(validation.valid).toBe(true);
       }
     }
   });
 
-  test('EE classification is pinned: 7 evaluated, 2 compound, 1 unresolved, 2 malformed, 9 unsupported', () => {
+  test('EE classification is pinned: 7 evaluated, 6 compound, 1 unresolved, 2 malformed, 5 unsupported', () => {
     expect(summarizeDegreeRules(eeRules)).toEqual({
       evaluated: 7,
-      evaluated_with_unmodeled_params: 2,
+      evaluated_with_unmodeled_params: 6,
       unresolved_alternative: 1,
       malformed: 2,
-      unsupported_kind: 9,
+      unsupported_kind: 5,
     });
     expect(byClassification(eeRules, 'evaluated')).toEqual([
       'excl-0512-4264-0368-3235',
@@ -69,6 +71,13 @@ describe('degree rule schema', () => {
     expect(byClassification(eeRules, 'evaluated_with_unmodeled_params')).toEqual([
       'core-four-distinct-tracks',
       'year-0509-4010',
+      // annual/study_duration/load_limit branches: modeled core, but the
+      // approval/baseline/level conditions stay unmodeled, so these can
+      // never pass — their status stays needs_review as before.
+      'load-min-75pct-approval',
+      'duration-8-semesters',
+      'duration-extension',
+      'graduate-courses-max-2-per-semester',
     ]);
     expect(byClassification(eeRules, 'unresolved_alternative')).toEqual(['labs-two-distinct-tracks']);
     expect(byClassification(eeRules, 'malformed')).toEqual([
@@ -77,19 +86,32 @@ describe('degree rule schema', () => {
     ]);
   });
 
-  test('ME classification is pinned: 2 evaluated, 1 malformed, 11 unsupported', () => {
+  test('ME classification is pinned: 3 evaluated, 4 compound, 1 malformed, 6 unsupported', () => {
     expect(summarizeDegreeRules(meRules)).toEqual({
-      evaluated: 2,
-      evaluated_with_unmodeled_params: 0,
+      evaluated: 3,
+      evaluated_with_unmodeled_params: 4,
       unresolved_alternative: 0,
       malformed: 1,
-      unsupported_kind: 11,
+      unsupported_kind: 6,
     });
-    expect(byClassification(meRules, 'evaluated')).toEqual(['window-0542-2500', 'year-0509-4010']);
+    expect(byClassification(meRules, 'evaluated'))
+      .toEqual(['annual-0542-3792', 'window-0542-2500', 'year-0509-4010']);
+  });
+
+  test('CS classification is pinned: 1 compound load cap, 1 malformed, 2 unsupported', () => {
+    expect(summarizeDegreeRules(csRules)).toEqual({
+      evaluated: 0,
+      evaluated_with_unmodeled_params: 1,
+      unresolved_alternative: 0,
+      malformed: 1,
+      unsupported_kind: 2,
+    });
+    expect(byClassification(csRules, 'evaluated_with_unmodeled_params'))
+      .toEqual(['merhivei-daat-max-one']);
   });
 
   test('classification agrees with the evaluator on every real rule', () => {
-    for (const rule of [...eeRules, ...meRules]) {
+    for (const rule of [...eeRules, ...meRules, ...csRules]) {
       const classification = classifyDegreeRule(rule);
       const contexts = [
         {},
@@ -135,6 +157,18 @@ describe('degree rule schema', () => {
     }))).toBe('malformed');
     expect(classifyDegreeRule(rule('language_requirement', [], { min_courses: 2 })))
       .toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('annual', ['a'], { semesters: [5, 6] }))).toBe('evaluated');
+    expect(classifyDegreeRule(rule('annual', ['a'], { semesters: [5, 7] }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('study_duration', [], { max_semesters: 8 }))).toBe('evaluated');
+    expect(classifyDegreeRule(rule('study_duration', [], { semesters: 8, years: 4, nine_semester_programs: [] })))
+      .toBe('evaluated_with_unmodeled_params');
+    expect(classifyDegreeRule(rule('study_duration', [], { semesters: 8, years: 3 }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('load_limit', ['a', 'b'], { max_courses: 1, scope: 'degree' })))
+      .toBe('evaluated');
+    expect(classifyDegreeRule(rule('load_limit', ['a'], { max_courses: 1 }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('load_limit', [], { max_per_semester: 2 }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('load_limit', [], { max_per_semester: 2, course_level: 'graduate' })))
+      .toBe('evaluated_with_unmodeled_params');
     expect(validateDegreeRule(rule('future_rule', [])).valid).toBe(false);
     expect(validateDegreeRule(null).classification).toBe('malformed');
     expect(validateDegreeRule({ rule_id: '', kind: 'mutually_exclusive', course_ids: ['a', 'b'] }).valid)
@@ -169,12 +203,16 @@ describe('degree rule schema', () => {
         expect(degreeRulePlannerSeverity(kind, status)).toBe(legacy(kind, status));
       }
     }
-    // The completeness split is exactly the evaluated kinds that are not
-    // placement (early-window) kinds.
+    // Completeness stays exactly the selection-minimum kind; annual span,
+    // duration and load failures are placement errors, and none of the
+    // degree-wide kinds rides an early-years window board.
     expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
-    for (const kind of EVALUATED_DEGREE_RULE_KINDS) {
-      expect(isCompletenessDegreeRuleKind(kind))
-        .toBe(!(EARLY_WINDOW_DEGREE_RULE_KINDS as readonly string[]).includes(kind));
+    expect([...EARLY_WINDOW_DEGREE_RULE_KINDS])
+      .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window']);
+    for (const kind of ['annual', 'study_duration', 'load_limit'] as const) {
+      expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
+      expect(isCompletenessDegreeRuleKind(kind)).toBe(false);
+      expect(degreeRulePlannerSeverity(kind, 'fail')).toBe('error');
     }
   });
 });

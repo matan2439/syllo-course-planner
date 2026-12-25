@@ -20,7 +20,9 @@ test('current enrollment without a known semester requires review rather than pa
 
 // --- UI reads kind/classification/severity from the declarative schema ---
 // Equivalence pin: visible labels must match the previous hardcoded panel
-// for every schema kind (plus an unknown kind) and every status.
+// for every schema kind (plus an unknown kind) and every status. The one
+// addition is `annual` ('קורס שנתי'), which previously fell back to the
+// generic label; no carried board rule has that kind yet.
 import { degreeRulePresentation } from './DegreeRulesPanel'
 import { DEGREE_RULE_KINDS } from '../../../../shared/planner/degree-rule-schema'
 import type { DegreeRule, DegreeRuleStatus } from '../../../../shared/planner/degree-rules'
@@ -30,6 +32,7 @@ const LEGACY_LABELS: Record<string, string> = {
   year_restriction: 'שנת לימוד ותנאי קבלה', offering_window: 'מועד לימוד הקורס',
   language_requirement: 'קורסים באנגלית', cohort_restriction: 'תנאים אישיים',
   load_limit: 'היקף הלימודים', study_duration: 'משך הלימודים', prerequisite_policy: 'דרישות קדם',
+  annual: 'קורס שנתי',
 }
 const legacyStatusLabel = (status: DegreeRuleStatus) =>
   status === 'pass' ? 'תקין' : status === 'fail' ? 'טרם הושלם' : 'נדרשת בדיקה'

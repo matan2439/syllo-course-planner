@@ -4,6 +4,8 @@ import {
   type DegreeRuleContext,
 } from '../../shared/planner/degree-rules';
 import eeSpec from '../../data/degrees/tau/electrical_engineering/2027/spec.json';
+import meSpec from '../../data/degrees/tau/mechanical_engineering/2027/spec.json';
+import csSpec from '../../data/degrees/tau/computer_science/2027/spec.json';
 
 const rule = (kind: string, course_ids: string[], params: Record<string, unknown> = {}): DegreeRule =>
   ({ rule_id: 'test-rule', kind, course_ids, params });
@@ -166,5 +168,157 @@ describe('generic degree rules', () => {
     expect(byId['excl-0512-4506-as-printed']).toBe('needs_review');
     expect(byId['year-0509-4010']).toBe('needs_review');
     expect(byId['english-two-courses']).toBe('needs_review');
+  });
+
+  // --- annual / study_duration / load_limit (generic extraction #3) ---
+
+  test('annual course must occupy its whole consecutive span together', () => {
+    const annual = rule('annual', ['a'], { semesters: [5, 6] });
+    expect(evaluate(annual).status).toBe('pass'); // Not selected: no requirement to take it.
+    expect(evaluate(annual, { placements: [at('a', 5), at('a', 6)] }).status).toBe('pass');
+    expect(evaluate(annual, {
+      placements: [at('a', 'year_3_semester_a'), at('a', 'year_3_semester_b')],
+    }).status).toBe('pass');
+    expect(evaluate(annual, { placements: [at('a', 5)] }).status).toBe('fail'); // Partial span.
+    expect(evaluate(annual, { placements: [at('a', 6)] }).status).toBe('fail');
+    expect(evaluate(annual, { placements: [at('a', 5), at('a', 6), at('a', 7)] }).status).toBe('fail');
+    expect(evaluate(annual, { placements: [at('a', 7), at('a', 8)] }).status).toBe('fail');
+    // Missing timing evidence is advisory, never an invented pass or fail.
+    expect(evaluate(annual, { completedCourseIds: ['a'] }).status).toBe('needs_review');
+    expect(evaluate(annual, { currentCourseIds: ['a'] }).status).toBe('needs_review');
+    expect(evaluate(annual, { placements: [at('a', 5), at('a', 'semester_b')] }).status)
+      .toBe('needs_review');
+    // Unmodeled conditions block pass, never a definite violation.
+    const compound = rule('annual', ['a'], { semesters: [5, 6], final_exam_semester: 6 });
+    expect(evaluate(compound, { placements: [at('a', 5), at('a', 6)] }).status).toBe('needs_review');
+    expect(evaluate(compound, { placements: [at('a', 5)] }).status).toBe('fail');
+  });
+
+  test.each([
+    [[], { semesters: [5, 6] }],
+    [['a', 'a'], { semesters: [5, 6] }],
+    [['a'], {}],
+    [['a'], { semesters: [5] }],
+    [['a'], { semesters: [5, 7] }],
+    [['a'], { semesters: [5, 5] }],
+    [['a'], { semesters: '5,6' }],
+  ] as const)('malformed annual rule is unresolved: %j %j', (ids, params) => {
+    expect(evaluate(rule('annual', [...ids], params), {
+      placements: [at('a', 5), at('a', 6)],
+    }).status).toBe('needs_review');
+  });
+
+  test('study_duration hard cap fails, nominal duration is advisory only', () => {
+    const hard = rule('study_duration', [], { max_semesters: 8 });
+    expect(evaluate(hard).status).toBe('pass');
+    expect(evaluate(hard, { placements: [at('a', 8), at('b', 1)] }).status).toBe('pass');
+    expect(evaluate(hard, { placements: [at('a', 9)] }).status).toBe('fail');
+    expect(evaluate(hard, { completedCourseIds: ['a'] }).status).toBe('needs_review');
+    const nominal = rule('study_duration', [], { semesters: 8, years: 4 });
+    expect(evaluate(nominal, { placements: [at('a', 8)] }).status).toBe('pass');
+    // Beyond nominal may be an approved extension: advisory, not a failure.
+    expect(evaluate(nominal, { placements: [at('a', 9)] }).status).toBe('needs_review');
+    expect(evaluate(rule('study_duration', [], { years: 4 }), {
+      placements: [at('a', 9)],
+    }).status).toBe('needs_review');
+    // Extension-only and inconsistent rules cannot be certified.
+    expect(evaluate(rule('study_duration', [], {
+      extension_years: 1, approval: 'teaching committee',
+    }), { placements: [at('a', 9)] }).status).toBe('needs_review');
+    expect(evaluate(rule('study_duration', [], { semesters: 8, years: 3 }), {
+      placements: [at('a', 1)],
+    }).status).toBe('needs_review');
+    expect(evaluate(rule('study_duration', [], {}), {
+      placements: [at('a', 1)],
+    }).status).toBe('needs_review');
+    // Scoped to listed courses when course_ids is non-empty.
+    const scoped = rule('study_duration', ['a'], { max_semesters: 8 });
+    expect(evaluate(scoped, { placements: [at('b', 9)] }).status).toBe('pass');
+    expect(evaluate(scoped, { placements: [at('a', 9)] }).status).toBe('fail');
+  });
+
+  test('load_limit caps count over the degree or per semester', () => {
+    const degreeCap = rule('load_limit', ['a', 'b', 'c'], { max_courses: 1, scope: 'degree' });
+    expect(evaluate(degreeCap).status).toBe('pass');
+    expect(evaluate(degreeCap, { completedCourseIds: ['a'] }).status).toBe('pass');
+    expect(evaluate(degreeCap, { completedCourseIds: ['a'], placements: [at('b', 5)] }).status)
+      .toBe('fail');
+    expect(evaluate(degreeCap, { placements: [at('a', 5), at('a', 6)] }).status).toBe('pass');
+    const semesterCap = rule('load_limit', ['a', 'b', 'c'], { max_per_semester: 2 });
+    expect(evaluate(semesterCap, {
+      placements: [at('a', 5), at('b', 5), at('c', 6)],
+    }).status).toBe('pass');
+    expect(evaluate(semesterCap, {
+      placements: [at('a', 5), at('b', 5), at('c', 5)],
+    }).status).toBe('fail');
+    expect(evaluate(rule('load_limit', ['a', 'b'], { max_courses: 1, scope: 'semester' }), {
+      placements: [at('a', 5), at('b', 5)],
+    }).status).toBe('fail');
+    // Selected without a semester cannot be assigned to one: advisory.
+    expect(evaluate(semesterCap, { completedCourseIds: ['a'] }).status).toBe('needs_review');
+    // Minimum load fraction needs a baseline and approvals: never invented.
+    expect(evaluate(rule('load_limit', [], {
+      min_load_fraction_without_approval: 0.75,
+    }), { placements: [at('a', 5)] }).status).toBe('needs_review');
+    // A cap over an unidentified course set (graduate level) is advisory,
+    // and never silently counts every placed course.
+    expect(evaluate(rule('load_limit', [], {
+      max_per_semester: 2, course_level: 'graduate', requires: ['approval'],
+    }), { placements: [at('a', 5), at('b', 5), at('c', 5)] }).status).toBe('needs_review');
+  });
+
+  test.each([
+    [[], {}],
+    [['a'], { max_courses: 1 }],
+    [['a'], { max_courses: 1, scope: 'year' }],
+    [['a'], { scope: 'degree' }],
+    [['a'], { max_per_semester: -1 }],
+    [[], { max_per_semester: 2 }],
+    [[], { min_load_fraction_without_approval: 1.5 }],
+    [['a', 'a'], { max_courses: 1, scope: 'degree' }],
+  ] as const)('malformed load_limit rule is unresolved: %j %j', (ids, params) => {
+    expect(evaluate(rule('load_limit', [...ids], params), {
+      placements: [at('a', 5)],
+    }).status).toBe('needs_review');
+  });
+
+  test('real ME/EE/CS annual, duration and load rules keep their pre-extraction statuses', () => {
+    // ME is live but its spec rules are not carried to its board, so nothing
+    // here reaches a live plan; EE/CS are draft. The statuses below pin that
+    // wiring these branches does not newly block or warn: every EE/CS rule of
+    // these kinds stays needs_review on an empty or compliant plan (exactly
+    // the old unsupported_kind outcome), and the one definite violation the
+    // evaluator can now see (CS מרחיבי דעת cap, draft and not on any board)
+    // is the recorded rule itself.
+    const byId = (spec: { course_rules: readonly DegreeRule[] }, context: DegreeRuleContext = {}) =>
+      Object.fromEntries(evaluateDegreeRules(spec.course_rules, context)
+        .map(r => [r.rule_id, r.status]));
+    const me = byId(meSpec as never);
+    expect(me['annual-0542-3792']).toBe('pass'); // Not selected; board-enforced span.
+    expect(byId(meSpec as never, {
+      placements: [at('0542-3792', 5), at('0542-3792', 6)],
+    })['annual-0542-3792']).toBe('pass');
+    expect(byId(meSpec as never, {
+      placements: [at('0542-3792', 5)],
+    })['annual-0542-3792']).toBe('fail');
+    for (const id of ['duration-8-semesters', 'duration-extension',
+      'load-min-75pct-approval', 'graduate-courses-max-2-per-semester']) {
+      expect(me[id]).toBe('needs_review');
+    }
+    const ee = byId(eeSpec as never, { placements: [at('0512-3000', 8)] });
+    for (const id of ['duration-8-semesters', 'duration-extension',
+      'load-min-75pct-approval', 'graduate-courses-max-2-per-semester']) {
+      expect(ee[id]).toBe('needs_review');
+    }
+    // Even beyond the nominal 8 semesters EE duration stays advisory:
+    // an approved extension may cover it.
+    expect(byId(eeSpec as never, { placements: [at('0512-3000', 9)] })['duration-8-semesters'])
+      .toBe('needs_review');
+    expect(byId(csSpec as never)['merhivei-daat-max-one']).toBe('needs_review');
+    expect(byId(csSpec as never, { completedCourseIds: ['0368-3092'] })['merhivei-daat-max-one'])
+      .toBe('needs_review'); // group label unmodeled: never a fabricated pass.
+    expect(byId(csSpec as never, {
+      completedCourseIds: ['0368-3092', '0368-3123'],
+    })['merhivei-daat-max-one']).toBe('fail');
   });
 });

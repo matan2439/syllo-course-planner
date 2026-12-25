@@ -18,7 +18,7 @@
  *   interpret (e.g. a self-referential exclusion, a timing rule with no
  *   timing). Always needs_review.
  * - `unsupported_kind` — a recorded rule kind with no evaluator yet (e.g.
- *   language_requirement, load_limit). Always needs_review.
+ *   language_requirement, cohort_restriction). Always needs_review.
  *
  * The kind list mirrors `RuleKind` in app/degrees/spec.py; the two must stay
  * in sync until one generates the other. See docs/generalized-rules-engine.md
@@ -53,14 +53,17 @@ export const EVALUATED_DEGREE_RULE_KINDS = [
   'distinct_categories',
   'year_restriction',
   'offering_window',
+  'annual',
+  'study_duration',
+  'load_limit',
 ] as const;
 
 export type EvaluatedDegreeRuleKind = (typeof EVALUATED_DEGREE_RULE_KINDS)[number];
 
 /** Kinds carried onto a Years 1–2 window board. Degree-wide minima
- * (distinct_categories) and global rules stay on the main board so an early
- * window never implies completion by year 2. Mirrors the filter in
- * scripts/build_early_years_board.py. */
+ * (distinct_categories), annual spans, duration and load bounds stay on the
+ * main board so an early window never implies completion by year 2.
+ * Mirrors the filter in scripts/build_early_years_board.py. */
 export const EARLY_WINDOW_DEGREE_RULE_KINDS = [
   'mutually_exclusive',
   'year_restriction',
@@ -114,6 +117,16 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   ],
   year_restriction: ['years', 'from_semester'],
   offering_window: ['semesters', 'max_courses'],
+  // Annual span: the consecutive study semesters the course occupies.
+  annual: ['semesters'],
+  // Hard cap (max_semesters, fails) vs nominal duration (semesters/years,
+  // exceeding it is advisory — an approved extension may cover it).
+  // Extension/approval params stay unmodeled and block pass.
+  study_duration: ['max_semesters', 'semesters', 'years'],
+  // Course-count caps over the listed courses (degree or per semester).
+  // A minimum load fraction is recognized but uncheckable without a
+  // full-load baseline and approval state, so it never passes.
+  load_limit: ['max_courses', 'scope', 'max_per_semester', 'min_load_fraction_without_approval'],
 };
 
 export type DegreeRuleClassification =
@@ -264,6 +277,56 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       }
       if (params.max_courses !== undefined && !isNonnegativeInteger(params.max_courses)) {
         return malformed('offering_window max_courses must be a nonnegative integer');
+      }
+      return classified();
+    }
+    case 'annual': {
+      // Mirror of the evaluator: distinct courses, a consecutive span of at
+      // least two study semesters.
+      const span = params.semesters;
+      const sorted = isIntegerList(span) ? [...span].sort((a, b) => a - b) : [];
+      if (!ids.size || ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
+          sorted.length < 2 || new Set(sorted).size !== sorted.length ||
+          sorted.some((semester, index) => index > 0 && semester !== sorted[index - 1] + 1)) {
+        return malformed('annual needs distinct course_ids and a consecutive semesters span of at least two');
+      }
+      return classified();
+    }
+    case 'study_duration': {
+      const { max_semesters: max, semesters: nominal, years, extension_years: extension } = params;
+      if (ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
+          (max === undefined && nominal === undefined && years === undefined && extension === undefined) ||
+          (max !== undefined && !isPositiveInteger(max)) ||
+          (nominal !== undefined && !isPositiveInteger(nominal)) ||
+          (years !== undefined && !isPositiveInteger(years)) ||
+          (extension !== undefined &&
+           !(typeof extension === 'number' && Number.isFinite(extension) && extension > 0)) ||
+          (nominal !== undefined && years !== undefined && nominal !== 2 * (years as number))) {
+        return malformed('study_duration needs a valid max_semesters, semesters/years, or extension_years');
+      }
+      return classified();
+    }
+    case 'load_limit': {
+      const {
+        max_courses: maxCourses, scope, max_per_semester: maxPerSemester,
+        min_load_fraction_without_approval: minFraction,
+      } = params;
+      if (ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
+          (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined) ||
+          (maxCourses !== undefined && !isNonnegativeInteger(maxCourses)) ||
+          (maxPerSemester !== undefined && !isNonnegativeInteger(maxPerSemester)) ||
+          (minFraction !== undefined &&
+           !(typeof minFraction === 'number' && Number.isFinite(minFraction) &&
+             minFraction > 0 && minFraction <= 1)) ||
+          (scope !== undefined && scope !== 'degree' && scope !== 'semester') ||
+          (maxCourses !== undefined && scope === undefined) ||
+          (scope !== undefined && maxCourses === undefined) ||
+          // A count cap over no listed courses is interpretable only when an
+          // unmodeled param names the set it counts (e.g. course_level);
+          // otherwise the counted set is undefined, not "every course".
+          (!ids.size && (maxCourses !== undefined || maxPerSemester !== undefined) &&
+           params.course_level === undefined)) {
+        return malformed('load_limit needs a valid bound (max_courses+scope, max_per_semester, or min_load_fraction_without_approval) over an identified course set');
       }
       return classified();
     }
