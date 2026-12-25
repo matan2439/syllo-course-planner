@@ -81,3 +81,16 @@ def test_real_programs_state_is_pinned():
     assert cs["quota"].done and cs["categories"].done
     assert not cs["evidence"].done and not cs["boards"].done
     assert not cs["live_gate"].done
+
+
+def test_onboarding_names_capped_categories():
+    spec = _synthetic_spec()
+    spec.categories[0].max_courses = 2
+    items = onboarding_report(_synthetic_entry(), spec, has_evidence=True,
+                              has_board=True, has_early_board=True)
+    categories = next(i for i in items if i.key == "categories")
+    assert categories.done and "capped=['core']" in categories.detail
+    # Uncapped specs keep the previous detail string exactly.
+    items = onboarding_report(_synthetic_entry(), _synthetic_spec(),
+                              has_evidence=True, has_board=True, has_early_board=True)
+    assert "capped" not in next(i for i in items if i.key == "categories").detail

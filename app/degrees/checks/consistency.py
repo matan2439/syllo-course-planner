@@ -298,10 +298,11 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
 
     The board consumes only what ``spec_to_program`` emits, read the way the builder reads it
     (``_get_unified_categories``). Generic group minimums are carried alongside the legacy
-    core minimum. Unsupported requirements include a category the builder never reads (e.g. an
-    unkeyed category in a non-core group with no plain category beside it), and a category's
-    ``min_credits`` (emitted, but no board or validation code reads it). A dropped requirement
-    stays red until the board carries it -- never a silent drop.
+    core minimum. Category ``min_credits``/``max_courses``/``max_credits`` are carried the same
+    way and enforced by board validation, so a stated value that does not reach the emitted
+    category list is a problem. Unsupported requirements include a category the builder never
+    reads (e.g. an unkeyed category in a non-core group with no plain category beside it).
+    A dropped requirement stays red until the board carries it -- never a silent drop.
     """
     problems: list[str] = []
     program = spec_to_program(spec)
@@ -313,9 +314,21 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
             continue
         problems.append(f"group_minimums.{group} ({minimum} courses) cannot reach the board: "
                         f"its group minimum was not emitted")
-    read = {c.get("category_id") for c in _get_unified_categories(program)}
+    unified = _get_unified_categories(program)
+    read = {c.get("category_id") for c in unified}
+    emitted = {c.get("category_id"): c for c in unified}
     key_of = {cid: key for key, cid in spec.legacy.get("requirement_category_keys", {}).items()}
     for cat in spec.categories:
+        # A stated cap must reach the board's category list verbatim; validation
+        # enforces max_* from there, so a dropped cap would silently uncap.
+        for field in ("max_courses", "max_credits"):
+            stated = getattr(cat, field)
+            if stated is None or cat.category_id not in emitted:
+                continue
+            carried = emitted[cat.category_id].get(field)
+            if carried is None or float(carried) != float(stated):
+                problems.append(f"categories[{cat.category_id}].{field} ({_fmt(float(stated))}) "
+                                f"cannot reach the board: emitted as {carried!r}")
         if cat.category_id not in read:
             key = key_of.get(cat.category_id)
             if key and "elective_categories" in reqs:

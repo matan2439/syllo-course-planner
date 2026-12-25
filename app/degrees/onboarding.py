@@ -42,9 +42,12 @@ def onboarding_report(entry: ProgramEntry, spec: DegreeSpec | None,
         "mandatory", bool(spec.mandatory_courses),
         f"{len(spec.mandatory_courses)} mandatory courses mapped"))
     cats = spec.categories
+    capped = [c.category_id for c in cats
+               if c.max_courses is not None or c.max_credits is not None]
     items.append(OnboardingItem(
         "categories", bool(cats) and all(c.course_ids for c in cats),
-        f"{len(cats)} categories, group_minimums={spec.group_minimums or '{}'}"))
+        f"{len(cats)} categories, group_minimums={spec.group_minimums or '{}'}"
+        + (f", capped={capped}" if capped else "")))
     items.append(OnboardingItem(
         "general_requirement", spec.general_requirement is not None,
         "שאר רוח / general requirement mapped" if spec.general_requirement

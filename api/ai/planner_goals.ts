@@ -883,7 +883,9 @@ export function categoriesSatisfied(state: PlanState, model: ConstraintModel): n
     const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
     const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
     if (placedCandidates.length >= cat.required
-      && (cat.requiredCredits === undefined || credits >= cat.requiredCredits)) n++;
+      && (cat.requiredCredits === undefined || credits >= cat.requiredCredits)
+      && (cat.maxCourses === undefined || placedCandidates.length <= cat.maxCourses)
+      && (cat.maxCredits === undefined || credits <= cat.maxCredits)) n++;
   }
   return n;
 }
@@ -1097,8 +1099,10 @@ export interface CompletenessAssessment {
   degreeMet: boolean;
   /** requiredMandatoryCourseIds not yet placed (and not already completed). */
   missingMandatory: string[];
-  /** category ids whose placed-candidate count is below their required count. */
+  /** Category ids below their minimum OR above their stated cap. */
   unsatisfiedCategories: string[];
+  /** Subset of unsatisfiedCategories that exceed a stated max_courses/max_credits cap. */
+  exceededCategories: string[];
   /** semester ids whose total placed hours exceed model.hardCap. */
   overCapSemesters: string[];
   /**
@@ -1153,14 +1157,22 @@ export function assessCompleteness(state: PlanState, model: ConstraintModel): Co
     id => !isFullyPlaced(state, model, placed, id) && !model.completedCourseIds.has(id),
   );
 
+  const exceededCategories: string[] = [];
   const unsatisfiedCategories = model.categories
     .filter(cat => {
       const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
+      const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
+      // A stated cap (max_courses/max_credits) is a hard bound, not a target:
+      // exceeding it makes the category unsatisfied however much else is met.
+      if ((cat.maxCourses !== undefined && placedCandidates.length > cat.maxCourses)
+        || (cat.maxCredits !== undefined && credits > cat.maxCredits)) {
+        exceededCategories.push(cat.id);
+        return true;
+      }
       if (placedCandidates.length < cat.required) return true;
       // A stated credit minimum (min_credits) must also be met by placed weight.
-      if (cat.requiredCredits !== undefined && cat.requiredCredits > 0) {
-        const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
-        if (credits < cat.requiredCredits) return true;
+      if (cat.requiredCredits !== undefined && cat.requiredCredits > 0 && credits < cat.requiredCredits) {
+        return true;
       }
       return false;
     })
@@ -1181,7 +1193,7 @@ export function assessCompleteness(state: PlanState, model: ConstraintModel): Co
   const incompleteAnnual = incompleteAnnualCourseIds(state, model);
   const missingMustInclude = missingMustIncludeCourseIds(state, model);
 
-  return { degreeHours: dh, degreeMet, missingMandatory, unsatisfiedCategories, overCapSemesters, incompleteAnnual, missingMustInclude };
+  return { degreeHours: dh, degreeMet, missingMandatory, unsatisfiedCategories, exceededCategories, overCapSemesters, incompleteAnnual, missingMustInclude };
 }
 
 /** Compare two score vectors lexicographically: >0 if a is better than b. */

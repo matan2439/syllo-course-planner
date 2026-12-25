@@ -37,8 +37,25 @@ class Category(_Strict):
     name_he: str
     min_courses: Optional[int] = None
     min_credits: Optional[float] = None
+    # Caps are first-class like the minimums: None/absent = no cap, 0 = none
+    # allowed. Enforced wherever min_* is (validate / recompute / planner).
+    max_courses: Optional[int] = Field(default=None, ge=0)
+    max_credits: Optional[float] = Field(default=None, ge=0)
     course_ids: list[str]
     group: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _max_not_below_min(self):
+        if self.max_courses is not None and self.max_courses < (self.min_courses or 0):
+            raise ValueError(
+                f"category {self.category_id}: max_courses {self.max_courses} "
+                f"is below min_courses {self.min_courses or 0}")
+        if (self.max_credits is not None and self.min_credits is not None
+                and self.max_credits < self.min_credits):
+            raise ValueError(
+                f"category {self.category_id}: max_credits {self.max_credits} "
+                f"is below min_credits {self.min_credits}")
+        return self
 
 
 class MappedTo(_Strict):
@@ -201,7 +218,14 @@ def load_spec(path: Path) -> DegreeSpec:
 def write_spec(spec: DegreeSpec, path: Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(spec.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n"
+    data = spec.model_dump(mode="json")
+    # Unstated caps stay absent from the file (like the legacy emission), so
+    # rewriting a shipped spec does not add null max_* noise to every category.
+    for cat in data.get("categories", []):
+        for field in ("max_courses", "max_credits"):
+            if cat.get(field) is None:
+                cat.pop(field, None)
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     path.write_bytes(text.encode("utf-8"))  # LF on every OS
 
 
@@ -210,7 +234,8 @@ def write_spec(spec: DegreeSpec, path: Path) -> None:
 # Legacy enriched-program keys rebuilt from generic fields (everything else is in legacy).
 _GENERIC_PROGRAM_KEYS = {"program_id", "total_required_hours", "ui", "requirements"}
 _GENERIC_REQUIREMENT_KEYS = {"core_courses_total_min", "core_categories", "general_requirements"}
-_LEGACY_CATEGORY_KEYS = {"category_id", "name_he", "min_courses", "min_credits", "course_ids"}
+_LEGACY_CATEGORY_KEYS = {"category_id", "name_he", "min_courses", "min_credits",
+                         "max_courses", "max_credits", "course_ids"}
 _CORE = "core"
 # general_requirement keys the legacy program has no equivalent for (never emitted to it)
 _SPEC_ONLY_GENERAL_KEYS = {"credits_required"}
@@ -226,6 +251,11 @@ def _category_to_legacy(cat: Category) -> dict:
     out: dict = {"category_id": cat.category_id, "name_he": cat.name_he, "min_courses": cat.min_courses or 0}
     if cat.min_credits is not None:
         out["min_credits"] = _number(cat.min_credits)
+    # Caps only when stated: an uncapped category emits exactly as before.
+    if cat.max_courses is not None:
+        out["max_courses"] = cat.max_courses
+    if cat.max_credits is not None:
+        out["max_credits"] = _number(cat.max_credits)
     if cat.group is not None and cat.group != _CORE:
         out["group"] = cat.group
     out["course_ids"] = list(cat.course_ids)

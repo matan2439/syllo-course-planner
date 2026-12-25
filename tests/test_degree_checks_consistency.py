@@ -433,3 +433,12 @@ def test_me_spec_passes_all():
     assert spec.general_requirement["credits_required"] == 6
     assert by_name["totals"] == set()
     assert not by_name["double_counting"] and not by_name["plannable"]
+
+
+def test_board_carries_category_caps():
+    # max_courses/max_credits are emitted and enforced by board validation,
+    # so a stated cap reaches the board and does not block the gate.
+    spec = _spec(categories=[("e1", ["A", "B", "C"],
+                              {"min_courses": 1, "max_courses": 2, "max_credits": 8})])
+    result = check_board_carries_requirements(spec)
+    assert result.passed and result.problems == []

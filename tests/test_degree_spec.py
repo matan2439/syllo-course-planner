@@ -306,3 +306,42 @@ def test_string_mapped_to_round_trips_byte_identical(tmp_path):
     dump = lambda d: json.dumps(d["coverage"], ensure_ascii=False, indent=2)  # noqa: E731
     assert dump(old) == dump(new)
     assert all(isinstance(getattr(e, "mapped_to", ""), str) for e in spec.coverage.values())
+
+
+def test_category_caps_parse_emit_and_round_trip(me_spec):
+    from app.degrees.spec import Category
+
+    cat = Category(category_id="cap", name_he="מוגבל", min_courses=1,
+                   max_courses=2, max_credits=8, course_ids=["A", "B", "C"])
+    assert cat.max_courses == 2 and cat.max_credits == 8
+    spec = me_spec.model_copy(deep=True)
+    spec.categories.append(cat)
+    program = spec_to_program(spec)
+    emitted = {c["category_id"]: c
+               for c in program["requirements"]["elective_categories"]}
+    assert emitted["cap"]["max_courses"] == 2 and emitted["cap"]["max_credits"] == 8
+    # Uncapped shipped categories emit no max keys (ME round-trip unchanged).
+    assert all("max_courses" not in c and "max_credits" not in c
+               for cid, c in emitted.items() if cid != "cap")
+    # Legacy -> spec keeps stated caps.
+    from app.degrees.spec import _category_from_legacy
+    assert _category_from_legacy(emitted["cap"], None).max_courses == 2
+
+
+def test_category_cap_below_min_or_negative_rejected():
+    from pydantic import ValidationError
+
+    from app.degrees.spec import Category
+
+    with pytest.raises(ValidationError):
+        Category(category_id="x", name_he="x", min_courses=3, max_courses=2,
+                 course_ids=["A"])
+    with pytest.raises(ValidationError):
+        Category(category_id="x", name_he="x", min_credits=12, max_credits=8,
+                 course_ids=["A"])
+    with pytest.raises(ValidationError):
+        Category(category_id="x", name_he="x", max_courses=-1, course_ids=["A"])
+    # Absent/null = no cap; 0 is a stated cap.
+    assert Category(category_id="x", name_he="x", course_ids=["A"]).max_courses is None
+    assert Category(category_id="x", name_he="x", max_courses=0,
+                    course_ids=["A"]).max_courses == 0

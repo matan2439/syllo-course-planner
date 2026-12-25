@@ -607,3 +607,84 @@ def test_frontend_block_forwards_min_credits_only_when_stated():
     by_id = {c["category_id"]: c for c in block["categories"]}
     assert by_id["cs_core"]["min_credits"] == 12
     assert "min_credits" not in by_id["A"]
+
+
+# ---------------------------------------------------------------------------
+# 2c. Category max_courses / max_credits (first-class caps)
+# ---------------------------------------------------------------------------
+
+def test_max_courses_exceeded_fails_at_max_passes():
+    cat = {**_cat("cap", "מוגבל", 1, ["K1", "K2", "K3"]), "max_courses": 2}
+    prog = _prog(categories=[cat])
+    over = validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 3.0), ("K2", 3.0), ("K3", 3.0)])), prog, [])
+    result = over["category_results"][0]
+    assert not over["valid"] and not result["satisfied"]
+    assert result["max_courses"] == 2 and result["excess_count"] == 1
+    assert "cap" in over["missing_required_categories"]
+    assert any("חרגה מהמקסימום" in w and "3/2" in w for w in over["warnings"])
+    at_max = validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 3.0), ("K2", 3.0)])), prog, [])
+    assert at_max["valid"] and at_max["category_results"][0]["excess_count"] == 0
+
+
+def test_max_credits_exceeded_fails_at_max_passes():
+    cat = {**_cat("cap", "מוגבל", 1, ["K1", "K2", "K3"]), "max_credits": 8}
+    prog = _prog(categories=[cat])
+    over = validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 4.0), ("K2", 4.0), ("K3", 4.0)])), prog, [])
+    result = over["category_results"][0]
+    assert not over["valid"] and not result["satisfied"]
+    assert result["max_credits"] == 8 and result["selected_credits"] == 12
+    assert result["excess_credits"] == 4
+    assert any("חרגה מהמקסימום" in w and "12/8" in w for w in over["warnings"])
+    at_max = validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 4.0), ("K2", 4.0)])), prog, [])
+    assert at_max["valid"] and at_max["category_results"][0]["excess_credits"] == 0
+
+
+def test_cap_only_category_and_zero_cap():
+    # min_courses 0 + max 1 ("at most one"): two selected fails, one passes.
+    cat = {**_cat("cap", "מוגבל", 0, ["K1", "K2"]), "max_courses": 1}
+    prog = _prog(categories=[cat])
+    assert not validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 3.0), ("K2", 3.0)])), prog, [])["valid"]
+    assert validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 3.0)])), prog, [])["valid"]
+    # max 0 is a stated cap (none allowed), not "no cap".
+    zero = _prog(categories=[{**_cat("cap", "מוגבל", 0, ["K1"]), "max_courses": 0}])
+    assert not validate_program_plan(
+        _board(("year_3_semester_a", [("K1", 3.0)])), zero, [])["valid"]
+    assert validate_program_plan(_board(("year_3_semester_a", [])), zero, [])["valid"]
+
+
+def test_no_max_means_no_cap_fields_and_unchanged_validation():
+    for extra in ({}, {"max_courses": None}, {"max_credits": None},
+                  {"max_courses": None, "max_credits": None}):
+        prog = _prog(categories=[{**_cat("A", "A", 1, ["C1", "C2", "C3"]), **extra}])
+        board = _board(("year_3_semester_a", [("C1", 4.0), ("C2", 4.0), ("C3", 4.0)]))
+        r = validate_program_plan(board, prog, [])
+        assert r["valid"]
+        assert "max_courses" not in r["category_results"][0]
+        assert "max_credits" not in r["category_results"][0]
+
+
+def test_no_shipped_spec_states_a_category_cap():
+    # Impact check: ME (live) / EE / CS (draft) declare no category max today,
+    # so enforcing caps cannot change any shipped program's validation.
+    import glob as _glob
+    for path in sorted(_glob.glob("data/degrees/*/*/2027/spec.json")):
+        spec = json.loads(Path(path).read_text(encoding="utf-8"))
+        capped = {c["category_id"]: (c.get("max_courses"), c.get("max_credits"))
+                  for c in spec["categories"]
+                  if c.get("max_courses") is not None or c.get("max_credits") is not None}
+        assert capped == {}, f"{path}: unexpected category caps {capped}"
+
+
+def test_frontend_block_forwards_caps_only_when_stated():
+    capped = {**_cat("cap", "מוגבל", 0, ["K1"]), "max_courses": 1, "max_credits": 4}
+    prog = _prog(categories=[capped, _cat("A", "A", 1, ["C1"])])
+    block = get_program_categories_for_frontend(prog)
+    by_id = {c["category_id"]: c for c in block["categories"]}
+    assert by_id["cap"]["max_courses"] == 1 and by_id["cap"]["max_credits"] == 4
+    assert "max_courses" not in by_id["A"] and "max_credits" not in by_id["A"]
