@@ -298,6 +298,9 @@ def get_program_categories_for_frontend(
                 "category_id":  cat.get("category_id", ""),
                 "name_he":      cat.get("name_he", ""),
                 "min_courses":  cat.get("min_courses", 0),
+                # Only when the program states a credit minimum (CS): ME/EE blocks stay byte-identical.
+                **({"min_credits": cat["min_credits"]}
+                   if isinstance(cat.get("min_credits"), (int, float)) and cat["min_credits"] > 0 else {}),
                 "needs_review": bool(cat.get("needs_review", False)),
                 "is_core":      cat.get("category_id") in core_cat_ids,
                 "course_ids":   resolve_category_course_ids(cat),
@@ -410,6 +413,17 @@ def validate_program_plan(
     completed_set  = {normalize_course_id(c) for c in completed_course_ids}
     all_course_ids = completed_set | planned_ids
 
+    # Credit weight per course for category min_credits: placed courses first,
+    # then the board's repository universe (completed courses live there, not on the board).
+    hours_by_id: dict[str, float] = {}
+    for course in board.get("metadata", {}).get("program_repository_courses", []):
+        if course.get("course_id") and isinstance(course.get("weekly_hours"), (int, float)):
+            hours_by_id[normalize_course_id(course["course_id"])] = float(course["weekly_hours"])
+    for sem in board.get("semesters", []):
+        for course in sem.get("courses", []):
+            if course.get("course_id") and isinstance(course.get("weekly_hours"), (int, float)):
+                hours_by_id[normalize_course_id(course["course_id"])] = float(course["weekly_hours"])
+
     # ── Mandatory courses ───────────────────────────────────────────────────
     mandatory     = reqs.get("mandatory_courses", {})
     mandatory_ids = [normalize_course_id(c) for c in mandatory.get("course_ids", [])]
@@ -432,23 +446,33 @@ def validate_program_plan(
     for cat in all_cats:
         cat_id    = cat.get("category_id", "")
         min_c     = cat.get("min_courses", 0)
+        # A stated credit minimum (min_credits > 0, e.g. CS core 12 ש"ס) is enforced
+        # alongside the course count; absent/null/0 means no credit minimum, so
+        # programs that never stated one (ME/EE live) validate exactly as before.
+        raw_min_credits = cat.get("min_credits")
+        min_credits = float(raw_min_credits) if isinstance(raw_min_credits, (int, float)) and raw_min_credits > 0 else None
         needs_rev = bool(cat.get("needs_review", False))
         pool      = set(resolve_category_course_ids(cat))
 
         selected = [cid for cid in all_course_ids if cid in pool]
         count    = len(selected)
-        satisfied = count >= min_c
+        selected_credits = round(sum(hours_by_id.get(cid, 0.0) for cid in selected), 1)
+        satisfied = count >= min_c and (min_credits is None or selected_credits >= min_credits)
 
         if cat_id in core_cat_ids:
             core_selected += count
 
-        if min_c > 0 and not needs_rev and not satisfied:
+        if (min_c > 0 or min_credits is not None) and not needs_rev and not satisfied:
             missing_required_categories.append(cat_id)
 
         category_results.append({
             "category_id":     cat_id,
             "name_he":         cat.get("name_he", cat_id),
             "min_courses":     min_c,
+            **({"min_credits": min_credits,
+                "selected_credits": selected_credits,
+                "missing_credits": round(max(0.0, min_credits - selected_credits), 1)}
+               if min_credits is not None else {}),
             "needs_review":    needs_rev,
             "is_core":         cat_id in core_cat_ids,
             "selected_courses": selected,
@@ -497,7 +521,14 @@ def validate_program_plan(
         else:
             cat  = next((c for c in all_cats if c.get("category_id") == cat_id), None)
             name = cat.get("name_he", cat_id) if cat else cat_id
-            warnings.append(f"קטגוריה לא הושלמה: {name}")
+            result = next((r for r in category_results if r["category_id"] == cat_id), None)
+            if result and result.get("missing_credits"):
+                warnings.append(
+                    f"קטגוריה לא הושלמה: {name} "
+                    f"({result['selected_credits']:g}/{result['min_credits']:g} ש\"ס)"
+                )
+            else:
+                warnings.append(f"קטגוריה לא הושלמה: {name}")
 
     remaining = (
         round(max(0.0, total_hours - planned_hours), 1) if total_hours is not None else None

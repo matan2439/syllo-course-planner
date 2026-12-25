@@ -1117,18 +1117,36 @@ _SHAAR_RUACH_SEMESTER_IDS = (
 )
 
 
+def _general_course_key(course_id: str) -> str:
+    """Base-course key: '0609-1013-01' (section) and '0609-1013' are one course."""
+    digits = "".join(ch for ch in course_id if ch.isdigit())
+    if len(digits) >= 8:
+        return f"{digits[:4]}-{digits[4:8]}"
+    return normalize_course_id(course_id)
+
+
 def _build_shaar_ruach_repository_courses(
     category_id: str,
     category_name_he: str,
     path: Path = _SHAAR_RUACH_PATH,
     semester_ids: list[str] | tuple[str, ...] = _SHAAR_RUACH_SEMESTER_IDS,
+    allowed_course_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Load קורסי שער רוח (TAU humanities "gateway" courses) as repository
-    courses under their own category. This is a separate general degree
-    requirement, not an engineering elective — without a course pool here the
-    planner has no legal way to satisfy it, so the 185 ש"ש degree total
-    becomes structurally unreachable.
+    Load general-requirement courses as repository courses under their own
+    category. This is a separate general degree requirement, not an
+    engineering elective — without a course pool here the planner has no
+    legal way to satisfy it, so the degree total becomes structurally
+    unreachable.
+
+    The catalog file is the engineering שער רוח pool, so it is only ever
+    filtered down to *allowed_course_ids* — the program's own verified
+    general_requirement.course_ids. A program whose list is missing or
+    still needs_review gets an empty pool (its category and min_courses
+    still ship, so load-time placeholders carry the quota) rather than
+    another faculty's catalog: CS שאר רוח is not engineering שער רוח.
+    allowed_course_ids=None keeps the unfiltered legacy load for direct
+    callers/tests; the board builder always passes a set.
 
     Returns [] if data/general_courses_shaar_ruach.json is missing (never
     breaks board generation).
@@ -1144,6 +1162,8 @@ def _build_shaar_ruach_repository_courses(
     for c in data.get("courses", []):
         cid = c.get("course_id")
         if not cid:
+            continue
+        if allowed_course_ids is not None and _general_course_key(cid) not in allowed_course_ids:
             continue
         offered = c.get("offered_semesters") or []
         effective = [
@@ -1328,10 +1348,21 @@ def _build_program_repository_courses(
 
     general = program.get("requirements", {}).get("general_requirements")
     if isinstance(general, dict) and general.get("category_id"):
+        # Per-program pool only: the program's own course_ids, and only once
+        # verified (needs_review falsy). An unverified or absent list must
+        # not inherit another faculty's catalog — the category ships with
+        # min_courses, so placeholders carry its quota until a verified
+        # catalog for this program exists.
+        listed = general.get("course_ids")
+        if general.get("needs_review") or not isinstance(listed, list) or not listed:
+            allowed_ids: set[str] = set()
+        else:
+            allowed_ids = {_general_course_key(c) for c in listed if isinstance(c, str) and c}
         seen_shaar_ruach: set[str] = set()
         for sr in _build_shaar_ruach_repository_courses(
             general["category_id"], general.get("name_he") or general["category_id"],
             semester_ids=semester_ids,
+            allowed_course_ids=allowed_ids,
         ):
             if sr["course_id"] in seen or sr["course_id"] in seen_shaar_ruach:
                 continue

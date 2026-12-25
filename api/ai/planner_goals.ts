@@ -880,8 +880,10 @@ export function categoriesSatisfied(state: PlanState, model: ConstraintModel): n
   const placed = new Set(placedCourseIds(state));
   let n = 0;
   for (const cat of model.categories) {
-    const got = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id)).length;
-    if (got >= cat.required) n++;
+    const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
+    const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
+    if (placedCandidates.length >= cat.required
+      && (cat.requiredCredits === undefined || credits >= cat.requiredCredits)) n++;
   }
   return n;
 }
@@ -1152,7 +1154,16 @@ export function assessCompleteness(state: PlanState, model: ConstraintModel): Co
   );
 
   const unsatisfiedCategories = model.categories
-    .filter(cat => cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id)).length < cat.required)
+    .filter(cat => {
+      const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
+      if (placedCandidates.length < cat.required) return true;
+      // A stated credit minimum (min_credits) must also be met by placed weight.
+      if (cat.requiredCredits !== undefined && cat.requiredCredits > 0) {
+        const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
+        if (credits < cat.requiredCredits) return true;
+      }
+      return false;
+    })
     .map(cat => cat.id);
 
   // Phase 2C overload override — must agree with plan_validation.ts's policy:

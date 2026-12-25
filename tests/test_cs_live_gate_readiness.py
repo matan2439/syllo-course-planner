@@ -25,7 +25,11 @@ When CS goes live, the registry-driven live gates take over: move any still-open
 pins there (keyed by program id, like the ME pins) and delete this file. The
 draft-status assertion below is the tripwire that forces that move.
 
-Findings at introduction (2026-12-25, main b2ad9d2): quota arithmetic
+Findings at introduction (2026-12-25, main b2ad9d2), updated the same day
+after #232 (min_credits enforcement) and #233 (per-program שאר רוח pool)
+merged: the min_credits pin closed (all five now reach the board) and the
+שאר רוח pin shrank from "builder offers the engineering catalog" to "builder
+ships an empty pool until a verified CS catalog exists". Quota arithmetic
 (128 = 47+43+32+6 in the audit doc; the spec carries the 128 total, category
 minimums summing to 42 with the general requirement, implying 86 mandatory),
 category minimums/pools, the 19 mandatory placements, double counting (exactly
@@ -33,11 +37,14 @@ the 4 allowed courses), degree length and category reachability to the board's
 category list already pass. The pins below are the whole remaining gap.
 """
 import json
-import re
 from collections import Counter
 from pathlib import Path
 
-from app.analysis.semester_board import _SHAAR_RUACH_PATH, _SHAAR_RUACH_SEMESTER_IDS
+from app.analysis.semester_board import (
+    _SHAAR_RUACH_PATH,
+    _SHAAR_RUACH_SEMESTER_IDS,
+    _build_program_repository_courses,
+)
 from app.degrees.checks import (
     check_board_carries_requirements,
     check_coverage,
@@ -115,13 +122,11 @@ KNOWN_GAPS = {
     "shar-ruach-general-requirement-mismatch",
 }
 
-# Category min_credits that cannot reach the board: the board enforces
-# min_courses only, so a plan can satisfy every category count while falling
-# short of the official ש"ס minimums (e.g. three 3-ש"ס core courses = 9 of 12).
-# check_board_carries_requirements fails on exactly these five. The general
-# requirement's 6 is carried numerically (3 x the institution's 2 credits per
-# course) -- its pool mismatch is pinned separately below.
-KNOWN_MIN_CREDITS_NOT_CARRIED = {
+# Category min_credits now carried to the board (#232 enforces min_credits
+# alongside min_courses): the exact official ש"ס minimums per category.
+# The general requirement's 6 is carried numerically (3 x the institution's
+# 2 credits per course) -- its unverified pool is pinned separately below.
+KNOWN_MIN_CREDITS_CARRIED = {
     "cs_core": 12.0, "cs_elective": 9.0, "math_elective": 8.0,
     "cs_workshop": 5.0, "cs_seminar": 2.0,
 }
@@ -142,13 +147,16 @@ KNOWN_WITH_PREREQ_RECORD = {
     "0672-1109", "0677-1514", "1880-0710", "1880-0901",
 }
 
-# שאר רוח (exact sciences) pool vs the catalog the board builder actually loads
-# (data/general_courses_shaar_ruach.json, the engineering שער רוח pool, 88
-# courses): only 24 of the spec's 52 general courses are in it. These 28
-# official CS שאר רוח courses would never be offered on a built board, and 64
-# catalog courses that are not on the CS list would be. The builder also places
-# the pool in year-3/4 semester windows, but CS is a 3-year degree.
-KNOWN_GENERAL_NOT_IN_BUILDER_CATALOG = {
+# שאר רוח (exact sciences) pool vs the only catalog file the builder can load
+# from (data/general_courses_shaar_ruach.json, the engineering שער רוח pool,
+# 88 courses). Since #233 the builder filters that file to a program's own
+# verified course_ids and ships an empty pool while needs_review is true, so
+# CS no longer inherits the engineering catalog -- but only 24 of the spec's
+# 52 general courses exist in that file at all. These 28 official CS שאר רוח
+# courses have no catalog record (name/semesters/assessment) anywhere, so
+# even verifying the list could not offer them yet. The builder's default
+# semester window is also year-3/4, but CS is a 3-year degree.
+KNOWN_GENERAL_NOT_IN_CATALOG_FILE = {
     "0609-1012", "0609-1013-01", "0609-1022", "0609-1023", "0609-1221",
     "0612-2143", "0612-6050", "0612-6052", "0631-2483", "0631-4188",
     "0659-5155", "0659-6126", "0669-6187", "0669-6207", "0671-1054",
@@ -241,7 +249,7 @@ def test_quota_and_category_minimums():
     assert general["credits_required"] == 6
     assert len(general["course_ids"]) == 52
     assert len(set(general["course_ids"])) == 52
-    # The pool is not yet reconciled with the builder (pinned below).
+    # The pool is not yet a verified catalog (pinned below).
     assert general["needs_review"] is True
 
     minimums = sum(cat.min_credits for cat in spec.categories)
@@ -387,31 +395,30 @@ def test_unenforced_rules_and_known_gaps_are_exactly_pinned():
         == KNOWN_GAPS
 
 
-def test_min_credits_cannot_reach_the_board():
-    """Every category reaches the board's category list, but its min_credits
-    does not: the board enforces min_courses only. Exactly the five pinned
-    problems; the general requirement's 6 is carried numerically."""
+def test_min_credits_reach_the_board():
+    """Closed by #232: every category reaches the board's category list with
+    its exact min_credits, and check_board_carries_requirements passes. The
+    general requirement's 6 stays carried numerically (3 x 2)."""
     spec = _spec()
-    read = {c.get("category_id") for c in _get_unified_categories(spec_to_program(spec))}
-    assert read == set(KNOWN_CATEGORIES) | {"shaar_ruach"}
+    categories = _get_unified_categories(spec_to_program(spec))
+    assert {c.get("category_id") for c in categories} == set(KNOWN_CATEGORIES) | {"shaar_ruach"}
+    carried = {
+        c["category_id"]: float(c["min_credits"])
+        for c in categories if c.get("min_credits") is not None
+    }
+    assert carried == KNOWN_MIN_CREDITS_CARRIED
 
     result = check_board_carries_requirements(spec)
-    assert not result.passed
-    not_carried = {}
-    for problem in result.problems:
-        match = re.match(r"categories\[(\w+)\]\.min_credits \(([\d.]+)\)", problem)
-        assert match, f"unexpected board-carries problem: {problem}"
-        not_carried[match.group(1)] = float(match.group(2))
-    assert not_carried == KNOWN_MIN_CREDITS_NOT_CARRIED
-    assert len(result.problems) == 5
+    assert result.passed and result.problems == []
 
 
-def test_shaar_ruach_pool_is_not_the_builder_catalog():
-    """The builder loads the engineering שער רוח catalog regardless of the
-    spec's general course_ids, in year-3/4 windows. CS שאר רוח is a different
-    pool (52 courses, 28 of them absent from that catalog) in a 3-year degree,
-    so a built CS board would offer the wrong pool. The institution config
-    also names the requirement קורסי שער רוח, not שאר רוח."""
+def test_shaar_ruach_pool_is_empty_until_a_verified_catalog_exists():
+    """Since #233 the builder never offers CS the engineering שער רוח catalog:
+    while the spec list needs_review, the built general pool is exactly empty
+    and placeholders carry the 6 ש"ס quota. The remaining gap is the missing
+    verified CS catalog itself -- 28 of the 52 listed courses have no record
+    in the only catalog file, the default window assumes a 4th year, and the
+    institution config still names the requirement קורסי שער רוח, not שאר רוח."""
     spec = _spec()
     assert _SHAAR_RUACH_PATH == Path("data/general_courses_shaar_ruach.json")
     assert _SHAAR_RUACH_SEMESTER_IDS == (
@@ -419,12 +426,22 @@ def test_shaar_ruach_pool_is_not_the_builder_catalog():
         "year_4_semester_a", "year_4_semester_b",
     )
     assert spec.degree_years == 3  # builder window assumes a 4th year
+    assert spec.general_requirement["needs_review"] is True
+
+    built_pool = [
+        c for c in _build_program_repository_courses(spec_to_program(spec))
+        if c["category_id"] == "shaar_ruach"
+    ]
+    assert built_pool == [], (
+        f"CS general pool is no longer empty ({len(built_pool)} courses) -- "
+        "a verified catalog may have landed; shrink this pin to the remaining gap."
+    )
 
     catalog = json.loads((DATA / "general_courses_shaar_ruach.json").read_text(encoding="utf-8"))
     catalog_ids = {c["course_id"] for c in catalog["courses"]}
     assert len(catalog_ids) == 88
     pool = set(spec.general_requirement["course_ids"])
-    assert pool - catalog_ids == KNOWN_GENERAL_NOT_IN_BUILDER_CATALOG
+    assert pool - catalog_ids == KNOWN_GENERAL_NOT_IN_CATALOG_FILE
     assert len(pool & catalog_ids) == 24
     assert len(catalog_ids - pool) == 64
 
