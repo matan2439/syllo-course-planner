@@ -185,9 +185,11 @@ export default function CourseDetailsPanel({
             )}
           </Field>
 
-          {(course.assessment || course.gradeSummary !== undefined) && <Field label={t('נתונים ששימשו לסינון במאגר', 'Evidence used by repository filters')}>
+          {/* Always shown: missing assessment/average data must read as
+              "unknown", not silently disappear (same pattern as prerequisites). */}
+          <Field label={t('נתונים ששימשו לסינון במאגר', 'Evidence used by repository filters')}>
             <RepositoryCourseEvidence course={course} detailed />
-          </Field>}
+          </Field>
 
           {programId && <CourseGradesSection key={`grades-${course.id}`} insights={insights} />}
           <CourseNotesSection key={`notes-${course.id}`} courseId={course.id} />
