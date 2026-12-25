@@ -1,0 +1,77 @@
+# Adding a degree generically — program spec, onboarding, live gate
+
+Goal (Matan, 2026-12-25): adding a degree with its own legality should be
+filling in data against the existing planning structure, not writing
+program-specific code. This is the contract; `docs/generalized-rules-engine.md`
+maps the rule layer in detail.
+
+## The generic model (already in the repo)
+
+| Concern | Data home | Generic consumer |
+| --- | --- | --- |
+| Identity, status, family, source ids | `data/config/programs.json` | `shared/programs.ts` + `app/degrees/registry.py` (same validation both sides) |
+| Quota, degree length, catalog-year policy | spec `total_required_credits`, `degree_years`, `catalog_year_policy` | board windows (early years 1–2, main 3..N), planner hours target |
+| Mandatory courses + semester board | spec `mandatory_courses[]` (year, semester, placement) | early/main boards, planner fixed set |
+| Categories, min courses/credits, groups | spec `categories[]` (`min_courses`, `min_credits`, `group`), `group_minimums` | planner category goals, requirement recompute, UI sidebar (`ui.sidebar_order`) |
+| שאר רוח / general requirement | spec `general_requirement` (+ per-program verified catalog) | general-requirement pool, placeholders until verified |
+| Double counting | spec `double_counting`, `allowed_double_counted` | consistency check |
+| Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (4 kinds today), planner severity from schema |
+| Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` rules | prerequisite enforcement (facts-driven) |
+| Assessment / grade history | course facts (syllabus summaries, averages) | course details; missing = stated "לא ידוע", never invented |
+| Evidence + coverage | `evidence.json`, spec `coverage`, `known_gaps`, `source_conflicts` | `degree.py check` coverage/freshness/consistency/plannability |
+| Live gate | registry `status: draft → live` | `degree.py publish`: build live, other live degrees byte-unchanged, every check PASS live, RELEASE.md |
+
+## Onboarding checklist (automatic)
+
+```
+python scripts/degree.py onboarding --program <id>
+```
+
+One checklist for every program, derived from registry + spec + file
+existence only (`app/degrees/onboarding.py`, pinned by
+`tests/test_program_onboarding.py` incl. a synthetic degree that exists
+nowhere in code). It reports, per degree: registry, quota, mandatory,
+categories, general requirement, rules (unenforced ids + kinds without an
+evaluator), evidence/coverage, known gaps, boards, live gate.
+Exit 0 only when everything including live is done; it never opens a program.
+
+Today: ME live 9/10 (spec rules mostly not carried to its board — the known
+asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
+(rules, evidence, gaps, boards, live gate).
+
+## Adding a new degree, step by step
+
+1. `degree.py init` — draft registry entry + empty spec from the official index.
+2. Fill `spec.json` from official sources only: quota, mandatory, categories
+   (min/max via min_courses/min_credits + rules), general requirement, rules
+   with `source_ids`. Record unread sources as `known_gaps`, disagreements as
+   `source_conflicts` — never resolve silently, never invent a number.
+3. `degree.py evidence` + `todo` until coverage is complete.
+4. `degree.py refresh --apply` — official facts (credits, offering, prerequisites).
+5. `degree.py onboarding` — work the checklist down; `degree.py check --offline`
+   for the full gate report.
+6. `degree.py publish` — the only path to live.
+
+## What is still manual per degree (honest list)
+
+- Reading the official תקנון/ידיעון and mapping it to spec fields (the legal
+  judgment). Evidence/coverage tooling proves nothing was skipped, it does
+  not do the mapping.
+- A rule kind with no evaluator (9 of 13 today: language, load limit, cohort,
+  duration, equivalence, …) needs one generic evaluator branch + schema
+  params, once, then every degree reuses it. Until then the rule is recorded
+  `enforced_by: none` and blocks publish — by design.
+- Institution adapters: TAU sources are wired; a new university needs its
+  scraper/facts adapter (program index, course facts, syllabus), after which
+  degrees there onboard the same way.
+- Interest/capability profiles for the AI assistant (registry `capabilities`
+  today; per-program resolver fallback is a remaining hardcoded surface).
+- שאר רוח catalog per faculty (verified course list; placeholders until then).
+
+## Next generic extractions, in order
+
+1. `enforced_by: evaluator` semantics + ME rule carriage decision (owner call).
+2. Category `max_courses`/`max_credits` as first-class fields (today: rules).
+3. Evaluator branches for `annual`/`study_duration`, then `load_limit`.
+4. Remove the `core` group special case in `spec.py`.
+5. Interest-profile resolver from registry capabilities, no program branches.

@@ -10,6 +10,7 @@ One CLI for every registered degree (data/config/programs.json):
     python scripts/degree.py check    --program <id>  --live|--offline
     python scripts/degree.py refresh  --program <id> [--live|--offline] [--apply [--syllabi]]
     python scripts/degree.py todo     --program <id> [--reuse-from <program-id>] [--apply-suggestions]
+    python scripts/degree.py onboarding --program <id>
     python scripts/degree.py publish  --program <id> [--update]
 
 init      resolves the program in TAU's official program index (fails listing the candidates on
@@ -38,6 +39,8 @@ refresh   official facts for every course the spec or boards reference + a misma
           (data/official/tau_course_facts_<year>.json); --apply then runs `build` into data/
           (the only board write path: curation overlay, byte-stable writer, board_data_version)
           after keeping the general-requirement catalog in step.
+onboarding generic checklist from registry+spec only: what data a degree still needs
+          before publish; exit 0 iff every item is done (live included). Never opens a program.
 publish   the gate a new degree passes before it goes live: refuses anything not "draft" (a live
           degree's --update is Plan 3's impact flow: not built yet, exit 1); `build --live` into
           data/; rebuilds every OTHER live degree `--offline` into a scratch dir — any byte change
@@ -909,12 +912,26 @@ def run_init(args) -> int:
     return 0
 
 
+def run_onboarding(entry: ProgramEntry) -> int:
+    """Generic onboarding checklist (app/degrees/onboarding.py); 0 iff all done."""
+    from app.degrees.onboarding import onboarding_report, render_onboarding
+
+    spec_file = spec_path(entry)
+    spec = load_spec(spec_file) if spec_file.exists() else None
+    paths = board_paths(entry)
+    items = onboarding_report(
+        entry, spec, has_evidence=evidence_path(entry).exists(),
+        has_board=paths["board"].exists(), has_early_board=paths["early_years"].exists())
+    print(render_onboarding(entry, items), end="")
+    return 0 if all(i.done for i in items) else 1
+
+
 # ---------------------------------------------------------------- cli
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["init", "evidence", "build", "check", "refresh", "todo", "publish"])
+    ap.add_argument("command", choices=["init", "evidence", "build", "check", "refresh", "todo", "onboarding", "publish"])
     ap.add_argument("--program", help="registry program id, e.g. mechanical_engineering_2027 (all but init)")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true",
@@ -968,6 +985,8 @@ def _run_command(args, entry: ProgramEntry) -> int:
         return 0
     if args.command == "todo":
         return run_todo(entry, args.apply_suggestions, args.reuse_from)
+    if args.command == "onboarding":
+        return run_onboarding(entry)
     if args.command == "publish":
         if args.offline:
             print("publish always builds and checks live (freshness must be verified) — drop --offline",
