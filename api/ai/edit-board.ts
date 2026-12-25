@@ -33,7 +33,6 @@ const MESSAGE_HE: Record<FailureCode, string> = {
   UNKNOWN_SEMESTER: 'הסמסטר אינו מוכר בתוכנית.',
   COURSE_ALREADY_PRESENT: 'הקורס כבר נמצא בלוח.',
   COURSE_NOT_PRESENT: 'הקורס אינו נמצא בלוח.',
-  COURSE_REQUIRED: 'לא ניתן להסיר קורס חובה.',
   COURSE_COMPLETED: 'קורס שהושלם אינו ניתן להוספה מחדש.',
   COURSE_CURRENTLY_TAKING: 'הקורס כבר נלמד כעת.',
   COURSE_HARD_EXCLUDED: 'הקורס מוחרג לפי אילוץ מאושר.',
