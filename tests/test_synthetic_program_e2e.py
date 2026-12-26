@@ -106,6 +106,10 @@ def test_build_crosses_early_main_windows_and_pins_the_ts_board(tmp_path, monkey
     registry_file.write_text(json.dumps({"programs": [ENTRY]}, ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(registry, "DEFAULT_PATH", registry_file)
     monkeypatch.setattr(spec_mod, "DEGREES_DIR", tmp_path / "degrees")
+    # The pinned board must not depend on a developer's ignored local course
+    # database: with a DB present, grade-source state can differ from CI.
+    monkeypatch.setattr(degree, "DB_PATH", tmp_path / "missing.sqlite")
+    monkeypatch.delenv("GRADE_STATS_SOURCE_URL", raising=False)
     entry = registry.get_program(ENTRY["id"])
     write_spec(SPEC, spec_mod.spec_path(entry))
     out = tmp_path / "out"
