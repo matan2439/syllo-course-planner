@@ -18,14 +18,18 @@
  *   interpret (e.g. a self-referential exclusion, a timing rule with no
  *   timing). Always needs_review.
  * - `unsupported_kind` — a recorded rule kind with no pass/fail evaluator
- *   yet (e.g. prerequisite_substitute, prerequisite_policy). Always
- *   needs_review.
- *   `language_requirement` is deliberately here, not in
- *   EVALUATED_DEGREE_RULE_KINDS: the context carries no language-of-
- *   instruction data, so it can never honestly pass or fail. The evaluator
- *   still gives it a structured needs_review explanation (what is required,
- *   what evidence is missing) instead of the generic unsupported message,
- *   and a malformed language shape classifies as `malformed` below.
+ *   yet. Always needs_review. All four such kinds are deliberately here,
+ *   not in EVALUATED_DEGREE_RULE_KINDS, because the context cannot evidence
+ *   them: `language_requirement` (no language-of-instruction data),
+ *   `prerequisite_substitute` (no prerequisite graph, substitute
+ *   recognition, or category-quota accounting),
+ *   `general_requirement_exemption` (no program/cluster membership or
+ *   granted-exemption model) and `prerequisite_policy` (no prerequisite
+ *   graph, attendance/exam-eligibility, student-status or conditional-
+ *   approval model). The evaluator still gives each a structured
+ *   needs_review explanation (what the rule states, what evidence is
+ *   missing) instead of the generic unsupported message, and a malformed
+ *   shape of any of them classifies as `malformed` below.
  *
  * The kind list mirrors `RuleKind` in app/degrees/spec.py; the two must stay
  * in sync until one generates the other. See docs/generalized-rules-engine.md
@@ -150,10 +154,51 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   ],
 };
 
-/** Params recognized on a `language_requirement` rule. Not part of
- * SUPPORTED_RULE_PARAMS: the kind is not evaluated (see the header), these
- * only let the schema validate its shape and name unmodeled extras. */
-export const LANGUAGE_REQUIREMENT_PARAMS = ['language', 'min_courses', 'applies_to'] as const;
+/** Kinds with an explanatory evaluator branch only: they explain their
+ * recorded params in needs_review but can never pass or fail, so they stay
+ * out of EVALUATED_DEGREE_RULE_KINDS and classify `unsupported_kind` when
+ * well-formed (see the header). Every recorded kind is now either evaluated
+ * or explanatory; the evaluator's generic unsupported message remains only
+ * for unknown kinds. */
+export const EXPLANATORY_DEGREE_RULE_KINDS = [
+  'language_requirement',
+  'prerequisite_substitute',
+  'general_requirement_exemption',
+  'prerequisite_policy',
+] as const;
+
+export type ExplanatoryDegreeRuleKind = (typeof EXPLANATORY_DEGREE_RULE_KINDS)[number];
+
+export function isExplanatoryDegreeRuleKind(
+  value: unknown,
+): value is ExplanatoryDegreeRuleKind {
+  return typeof value === 'string' &&
+    (EXPLANATORY_DEGREE_RULE_KINDS as readonly string[]).includes(value);
+}
+
+/** Params recognized on an explanatory kind's rule. Not part of
+ * SUPPORTED_RULE_PARAMS: these kinds are not evaluated (see the header),
+ * the lists only let the schema validate each shape and name unmodeled
+ * extras, mirroring the evaluator's explanatory branches. */
+export const EXPLANATORY_RULE_PARAMS: Readonly<
+  Record<ExplanatoryDegreeRuleKind, readonly string[]>> = {
+  language_requirement: ['language', 'min_courses', 'applies_to'],
+  // Course form (course + accepted_prerequisite) or one-way category form
+  // (from_category → to_category), never both in one rule.
+  prerequisite_substitute: [
+    'course', 'accepted_prerequisite', 'from_category', 'to_category',
+    'one_way', 'reverse_allowed', 'also_completes_total_from',
+  ],
+  general_requirement_exemption: ['program', 'requirement'],
+  // Before-or-concurrent form and/or conditional-study form.
+  prerequisite_policy: [
+    'prerequisite_may_be_concurrent', 'satisfied_by', 'applies_to', 'rule',
+  ],
+};
+
+/** Params recognized on a `language_requirement` rule (see
+ * EXPLANATORY_RULE_PARAMS). */
+export const LANGUAGE_REQUIREMENT_PARAMS = EXPLANATORY_RULE_PARAMS.language_requirement;
 
 export type DegreeRuleClassification =
   | 'evaluated'
@@ -182,6 +227,9 @@ const isNonnegativeInteger = (value: unknown): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 const isIntegerList = (value: unknown): value is number[] =>
   Array.isArray(value) && value.length > 0 && value.every(isPositiveInteger);
+const isStringList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.length > 0 && value.every(isCourseId) &&
+  new Set(value).size === value.length;
 
 export function isDegreeRuleKind(value: unknown): value is DegreeRuleKind {
   return typeof value === 'string' && (DEGREE_RULE_KINDS as readonly string[]).includes(value);
@@ -233,19 +281,77 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
     return done('unsupported_kind');
   }
   if (issues.length > 0) return done('malformed');
-  if (rule.kind === 'language_requirement') {
-    // Shape is validated (mirroring the evaluator's explanatory branch) but
-    // the kind stays unsupported: it can never pass or fail without
-    // language-of-instruction data.
+  if (isExplanatoryDegreeRuleKind(rule.kind)) {
+    // Shape is validated (mirroring the evaluator's explanatory branches)
+    // but the kind stays unsupported: it can never pass or fail without
+    // its missing data model (see the header).
+    const kind = rule.kind;
     const params = isRecord(rule.params) ? rule.params : {};
     const courseIds = rule.course_ids as string[];
+    const ids = new Set(courseIds);
     const unmodeled = Object.keys(params)
-      .filter(key => !(LANGUAGE_REQUIREMENT_PARAMS as readonly string[]).includes(key));
-    if (new Set(courseIds).size !== courseIds.length || !courseIds.every(isCourseId) ||
-        !isCourseId(params.language) || !isPositiveInteger(params.min_courses) ||
-        (params.applies_to !== undefined && !isCourseId(params.applies_to))) {
-      issues.push('language_requirement needs a language and a positive min_courses');
+      .filter(key => !EXPLANATORY_RULE_PARAMS[kind].includes(key));
+    const malformedExplanatory = (issue: string): DegreeRuleValidation => {
+      issues.push(issue);
       return done('malformed', unmodeled);
+    };
+    const distinctIds = ids.size === courseIds.length && courseIds.every(isCourseId);
+    switch (kind) {
+      case 'language_requirement': {
+        if (!distinctIds || !isCourseId(params.language) ||
+            !isPositiveInteger(params.min_courses) ||
+            (params.applies_to !== undefined && !isCourseId(params.applies_to))) {
+          return malformedExplanatory(
+            'language_requirement needs a language and a positive min_courses');
+        }
+        break;
+      }
+      case 'prerequisite_substitute': {
+        const { course, accepted_prerequisite: accepted,
+          from_category: fromCategory, to_category: toCategory,
+          one_way: oneWay, reverse_allowed: reverseAllowed,
+          also_completes_total_from: completesTotalFrom } = params;
+        const courseForm = course !== undefined || accepted !== undefined;
+        const categoryForm = fromCategory !== undefined || toCategory !== undefined ||
+          oneWay !== undefined || reverseAllowed !== undefined ||
+          completesTotalFrom !== undefined;
+        if (!distinctIds || !ids.size || courseForm === categoryForm ||
+            (courseForm && (!isCourseId(course) || !isCourseId(accepted) ||
+              course === accepted || !ids.has(course) || !ids.has(accepted))) ||
+            (categoryForm && (!isCourseId(fromCategory) || !isCourseId(toCategory) ||
+              fromCategory === toCategory ||
+              (oneWay !== undefined && typeof oneWay !== 'boolean') ||
+              (reverseAllowed !== undefined && typeof reverseAllowed !== 'boolean') ||
+              (completesTotalFrom !== undefined && !isStringList(completesTotalFrom))))) {
+          return malformedExplanatory(
+            'prerequisite_substitute needs distinct course_ids and either course + accepted_prerequisite from the list, or a valid from_category/to_category substitution');
+        }
+        break;
+      }
+      case 'general_requirement_exemption': {
+        if (!distinctIds || !isCourseId(params.program) ||
+            !isCourseId(params.requirement)) {
+          return malformedExplanatory(
+            'general_requirement_exemption needs a program and a requirement');
+        }
+        break;
+      }
+      case 'prerequisite_policy': {
+        const { prerequisite_may_be_concurrent: mayBeConcurrent,
+          satisfied_by: satisfiedBy, applies_to: appliesTo,
+          rule: policyRule } = params;
+        if (!distinctIds ||
+            !EXPLANATORY_RULE_PARAMS.prerequisite_policy
+              .some(key => params[key] !== undefined) ||
+            (mayBeConcurrent !== undefined && typeof mayBeConcurrent !== 'boolean') ||
+            (satisfiedBy !== undefined && !isCourseId(satisfiedBy)) ||
+            (appliesTo !== undefined && !isStringList(appliesTo)) ||
+            (policyRule !== undefined && !isCourseId(policyRule))) {
+          return malformedExplanatory(
+            'prerequisite_policy needs a valid concurrency, satisfied_by, or applies_to/rule policy');
+        }
+        break;
+      }
     }
     return done('unsupported_kind', unmodeled);
   }

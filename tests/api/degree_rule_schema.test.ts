@@ -4,10 +4,13 @@ import {
   DEGREE_RULE_KINDS,
   EARLY_WINDOW_DEGREE_RULE_KINDS,
   EVALUATED_DEGREE_RULE_KINDS,
+  EXPLANATORY_DEGREE_RULE_KINDS,
+  EXPLANATORY_RULE_PARAMS,
   classifyDegreeRule,
   degreeRulePlannerSeverity,
   isCompletenessDegreeRuleKind,
   isDegreeRuleKind,
+  isExplanatoryDegreeRuleKind,
   summarizeDegreeRules,
   validateDegreeRule,
 } from '../../shared/planner/degree-rule-schema';
@@ -35,6 +38,20 @@ describe('degree rule schema', () => {
     // Degree-wide minima never ride an early window board.
     expect(EARLY_WINDOW_DEGREE_RULE_KINDS).not.toContain('distinct_categories');
     expect(isDegreeRuleKind('future_rule')).toBe(false);
+    // Every recorded kind is either evaluated (can pass/fail) or
+    // explanatory (structured needs_review only), never both: 9 + 4 = 13.
+    expect(EVALUATED_DEGREE_RULE_KINDS).toHaveLength(9);
+    expect([...EXPLANATORY_DEGREE_RULE_KINDS].sort()).toEqual([
+      'general_requirement_exemption', 'language_requirement',
+      'prerequisite_policy', 'prerequisite_substitute',
+    ]);
+    for (const kind of EXPLANATORY_DEGREE_RULE_KINDS) {
+      expect(isDegreeRuleKind(kind)).toBe(true);
+      expect(EVALUATED_DEGREE_RULE_KINDS).not.toContain(kind);
+      expect(isExplanatoryDegreeRuleKind(kind)).toBe(true);
+      expect(EXPLANATORY_RULE_PARAMS[kind].length).toBeGreaterThan(0);
+    }
+    expect(isExplanatoryDegreeRuleKind('mutually_exclusive')).toBe(false);
   });
 
   test('every real EE, ME and CS rule is a known kind with a sound recorded shape', () => {
@@ -172,6 +189,54 @@ describe('degree rule schema', () => {
       .toBe('unsupported_kind');
     expect(classifyDegreeRule(rule('language_requirement', [], { min_courses: 2 })))
       .toBe('malformed');
+    // The other three explanatory kinds follow the same contract: a sound
+    // recorded shape is unsupported_kind (never evaluated), a bad shape is
+    // malformed, and unmodeled extras are named.
+    expect(classifyDegreeRule(rule('prerequisite_substitute', ['a', 'b'],
+      { course: 'a', accepted_prerequisite: 'b' }))).toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('prerequisite_substitute', ['a'], {
+      from_category: 'cs_core', to_category: 'cs_elective', one_way: true,
+      reverse_allowed: false, also_completes_total_from: ['cs_elective', 'cs_core'],
+    }))).toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('prerequisite_substitute', ['a', 'b'], {})))
+      .toBe('malformed');
+    expect(classifyDegreeRule(rule('prerequisite_substitute', ['a', 'b'],
+      { course: 'a', accepted_prerequisite: 'c' }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('prerequisite_substitute', ['a'],
+      { from_category: 'x', to_category: 'x' }))).toBe('malformed');
+    expect(validateDegreeRule(rule('prerequisite_substitute', ['a', 'b'],
+      { course: 'a', accepted_prerequisite: 'b', mystery: 1 })).unmodeledParams)
+      .toEqual(['mystery']);
+    expect(classifyDegreeRule(rule('general_requirement_exemption', [],
+      { program: 'music_tech', requirement: 'general_requirement' })))
+      .toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('general_requirement_exemption', [],
+      { program: 'music_tech' }))).toBe('malformed');
+    expect(classifyDegreeRule(rule('prerequisite_policy', [], {
+      prerequisite_may_be_concurrent: true, satisfied_by: 'attending',
+    }))).toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('prerequisite_policy', [], {
+      applies_to: ['active reserve duty'], rule: 'may take conditionally',
+    }))).toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('prerequisite_policy', [], {}))).toBe('malformed');
+    expect(classifyDegreeRule(rule('prerequisite_policy', [],
+      { applies_to: 'active reserve duty' }))).toBe('malformed');
+    // The real explanatory rules are exactly the unsupported inventory:
+    // EE language + both policies, ME exemption + substitute + both
+    // policies, CS category substitute + language. Counts are unchanged
+    // by the explanatory branches.
+    expect(byClassification(eeRules, 'unsupported_kind')).toEqual([
+      'english-two-courses', 'prereq-before-or-concurrent',
+      'prereq-conditional-reserve-or-eligible-student',
+    ]);
+    expect(byClassification(meRules, 'unsupported_kind')).toEqual([
+      'exempt-music-tech-shaar-ruach', 'prereq-sub-0512-4362-0542-3243',
+      'prereq-before-or-concurrent',
+      'prereq-conditional-reserve-or-eligible-student',
+    ]);
+    expect(byClassification(csRules, 'unsupported_kind')).toEqual([
+      'core-substitutes-elective-one-way', 'english-two-courses',
+    ]);
     expect(classifyDegreeRule(rule('cohort_restriction', ['a'], { cohort: 'x', semesters: [5] })))
       .toBe('evaluated');
     expect(classifyDegreeRule(rule('cohort_restriction', ['a'], { min_average: 85, mystery: 1 })))
