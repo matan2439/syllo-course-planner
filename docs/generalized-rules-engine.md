@@ -22,7 +22,7 @@ to live by this work; every program still passes its own live gate
 
 ## Already data-driven (no per-program code)
 
-- **Evaluator**: 7 of 13 kinds are interpreted generically —
+- **Evaluator**: 8 of 13 kinds are interpreted generically —
   `mutually_exclusive` (overlap pairs, incl. reported external counterparts),
   `distinct_categories` (category minimum with distinct-track matching, e.g.
   EE core 4-from-4, lab route), `year_restriction`, `offering_window`
@@ -72,16 +72,16 @@ to live by this work; every program still passes its own live gate
    spec data (`group_legacy_keys`), output pinned byte-identical.
 6. **Category `min_credits` is emitted but enforced nowhere** (the
    board-carries check flags it); minimums are course-count only.
-7. **6 kinds have no evaluator** (`equivalent_to`,
-   `prerequisite_substitute`, `cohort_restriction`,
-   `general_requirement_exemption`, `language_requirement`,
-   `prerequisite_policy`). Most are blocked on missing student/data models
-   (cohort, average, approvals, language of instruction), not on code
-   shape — see the EE triage table. The `annual`/`study_duration`/
-   `load_limit` branches check only what the placement context evidences;
-   their approval/baseline/level conditions remain unmodeled params, so the
-   recorded EE/ME rules of those kinds stay `needs_review` and no
-   `enforced_by` value changed.
+7. **5 kinds have no pass/fail evaluator** (`equivalent_to`,
+   `prerequisite_substitute`, `general_requirement_exemption`,
+   `language_requirement`, `prerequisite_policy`). Most are blocked on
+   missing student/data models (approvals, language of instruction), not
+   on code shape — see the EE triage table. The `annual`/`study_duration`/
+   `load_limit`/`cohort_restriction` branches check only what the placement
+   context evidences; their approval/baseline/level/personal-eligibility
+   conditions remain uncheckable, so the recorded EE/ME rules of those
+   kinds stay `needs_review` when selected and no `enforced_by` value
+   changed. `language_requirement` explains itself but never certifies.
 8. **Program-keyed code outside rules**: interest-profile resolver selection
    (`generate_plan_interest_evaluation.ts`, falls back to ME), EE explorer
    page imports, program registry/defaults and the EE servable flag. A CS
@@ -91,8 +91,8 @@ to live by this work; every program still passes its own live gate
 
 | Program | Rules | Evaluated | Compound (unmodeled params) | Unresolved alternative | Malformed | Unsupported kind | On board |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| EE 2027 | 21 | 7 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`) | 6 (core, `year-0509-4010`, both duration, both load) | 1 (labs) | 2 (4506 self-reference, year-progression) | 5 | main 21, early 10 |
-| ME 2027 | 14 | 3 (`annual-0542-3792`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 6 | none |
+| EE 2027 | 21 | 9 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`, both cohort) | 6 (core, `year-0509-4010`, both duration, both load) | 1 (labs) | 2 (4506 self-reference, year-progression) | 3 | main 21, early 10 |
+| ME 2027 | 14 | 4 (`annual-0542-3792`, `cohort-excellence-…`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 5 | none |
 | CS 2027 | 4 | 0 | 1 (`merhivei-daat-max-one` degree cap) | 0 | 1 (year-two-gate) | 2 | none |
 
 ## This change: schema layer only, zero behavior change

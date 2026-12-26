@@ -106,7 +106,7 @@ describe('planner_validate consumes the declarative schema (zero behavior change
         params: { min_courses: 2, min_distinct_categories: 2, category_members: { a: ['ONE'], b: ['TWO'] },
           same_track_requires_third_lab: true } } },
     { name: 'unsupported kind needs review', placed: ['ONE'], status: 'needs_review', classification: 'unsupported_kind', severity: 'warning',
-      rule: { rule_id: 'r', kind: 'language_requirement', course_ids: ['ONE'], params: { min_courses: 2 } } },
+      rule: { rule_id: 'r', kind: 'language_requirement', course_ids: ['ONE'], params: { language: 'en', min_courses: 2 } } },
   ];
 
   test.each(cases)('$name', ({ rule, placed, status, classification, severity }) => {

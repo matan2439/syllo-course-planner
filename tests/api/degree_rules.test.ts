@@ -321,4 +321,110 @@ describe('generic degree rules', () => {
       completedCourseIds: ['0368-3092', '0368-3123'],
     })['merhivei-daat-max-one']).toBe('fail');
   });
+
+  // --- cohort_restriction / language_requirement ---
+  test('cohort course unselected passes; selected needs review naming missing evidence', () => {
+    const spring = rule('cohort_restriction', ['0512-4162'], { cohort: 'spring_intake', semesters: [5] });
+    expect(evaluate(spring).status).toBe('pass');
+    const placed = evaluate(spring, { placements: [at('0512-4162', 5)] });
+    expect(placed.status).toBe('needs_review');
+    expect(placed.explanation).toContain('spring_intake');
+    // Completed/current without a semester: window and cohort both unverified.
+    const completed = evaluate(spring, { completedCourseIds: ['0512-4162'] });
+    expect(completed.status).toBe('needs_review');
+    expect(completed.explanation).toContain('סמסטר לימודים מזוהה');
+    // Unknown params block the unselected pass, never invent a condition.
+    expect(evaluate(rule('cohort_restriction', ['a'], { cohort: 'x', mystery: 1 })).status)
+      .toBe('needs_review');
+  });
+
+  test('cohort placement outside the explicit window fails definitely', () => {
+    const spring = rule('cohort_restriction', ['0512-4162'], { cohort: 'spring_intake', semesters: [5] });
+    expect(evaluate(spring, { placements: [at('0512-4162', 6)] }).status).toBe('fail');
+    const excellence = rule('cohort_restriction', ['0542-4011', '0542-4012'],
+      { cohort: 'excellence', years: [2, 3] });
+    expect(evaluate(excellence, { placements: [at('0542-4011', 'year_3_semester_a')] }).status)
+      .toBe('needs_review'); // In window; excellence membership unverified.
+    expect(evaluate(excellence, { placements: [at('0542-4012', 'year_4_semester_a')] }).status)
+      .toBe('fail');
+    // A definite window violation fails even with unknown extra params.
+    expect(evaluate(rule('cohort_restriction', ['a'], { semesters: [5], mystery: 1 }),
+      { placements: [at('a', 6)] }).status).toBe('fail');
+    // Window-only rule, placed inside it: fully evidenced, passes.
+    expect(evaluate(rule('cohort_restriction', ['a'], { semesters: [5] }),
+      { placements: [at('a', 5)] }).status).toBe('pass');
+  });
+
+  test('cohort personal conditions are named exactly, never certified', () => {
+    const bidding = rule('cohort_restriction', ['0512-4013'], {
+      min_average: 85, completed_recommended_plan: true,
+      program: 'electrical_engineering', registration: 'bidding',
+    });
+    expect(evaluate(bidding).status).toBe('pass'); // Not taken: restriction does not apply.
+    const selected = evaluate(bidding, { placements: [at('0512-4013', 3)] });
+    expect(selected.status).toBe('needs_review');
+    for (const fragment of ['85', 'התוכנית המומלצת', 'electrical_engineering', 'bidding']) {
+      expect(selected.explanation).toContain(fragment);
+    }
+  });
+
+  test.each([
+    [[], { cohort: 'x' }],
+    [['a', 'a'], { cohort: 'x' }],
+    [['a'], {}],
+    [['a'], { semesters: [] }],
+    [['a'], { years: [0] }],
+    [['a'], { min_average: '85' }],
+    [['a'], { completed_recommended_plan: false }],
+    [['a'], { cohort: '' }],
+  ] as const)('malformed cohort rule is unresolved: %j %j', (ids, params) => {
+    expect(evaluate(rule('cohort_restriction', [...ids], params)).status).toBe('needs_review');
+    expect(evaluate(rule('cohort_restriction', [...ids], params),
+      { placements: [at('a', 5)] }).status).toBe('needs_review');
+  });
+
+  test('language requirement always needs review with a structured explanation', () => {
+    const english = rule('language_requirement', [], { language: 'en', min_courses: 2 });
+    for (const context of [{}, { completedCourseIds: ['a', 'b'] },
+      { placements: [at('a', 5), at('b', 6)] }]) {
+      const result = evaluate(english, context);
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('2');
+      expect(result.explanation).toContain('אנגלית');
+      expect(result.explanation).toContain('אין נתון שפת הוראה');
+      expect(result.explanation).not.toContain('אינו נתמך');
+    }
+    const applies = evaluate(rule('language_requirement', [],
+      { language: 'en', min_courses: 2, applies_to: 'students who began from X' }));
+    expect(applies.explanation).toContain('students who began from X');
+    // Malformed shape: still needs_review, with a shape reason.
+    for (const params of [{}, { min_courses: 2 }, { language: 'en' },
+      { language: 'en', min_courses: 0 }, { language: '', min_courses: 2 }]) {
+      const result = evaluate(rule('language_requirement', [], params));
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('אינו מגדיר שפה');
+    }
+  });
+
+  test('real EE/ME/CS cohort and language rules keep honest statuses', () => {
+    const byId = (spec: { course_rules: readonly DegreeRule[] }, context: DegreeRuleContext = {}) =>
+      Object.fromEntries(evaluateDegreeRules(spec.course_rules, context)
+        .map(r => [r.rule_id, r.status]));
+    // EE is draft; its cohort/language rules ride the board but stay
+    // needs_review when selected, exactly the old unsupported outcome —
+    // only the explanation is now precise. Unselected cohort rules pass.
+    expect(byId(eeSpec as never)['cohort-spring-0512-4162']).toBe('pass');
+    expect(byId(eeSpec as never, { placements: [at('0512-4162', 5)] })['cohort-spring-0512-4162'])
+      .toBe('needs_review');
+    expect(byId(eeSpec as never, { placements: [at('0512-4162', 6)] })['cohort-spring-0512-4162'])
+      .toBe('fail');
+    expect(byId(eeSpec as never, { placements: [at('0512-4013', 3)] })['cohort-0512-4013'])
+      .toBe('needs_review');
+    expect(byId(eeSpec as never)['english-two-courses']).toBe('needs_review');
+    // ME rules are not carried to its board; CS is draft with no board.
+    expect(byId(meSpec as never)['cohort-excellence-0542-4011-0542-4012']).toBe('pass');
+    expect(byId(meSpec as never, { placements: [at('0542-4011', 7)] })
+      ['cohort-excellence-0542-4011-0542-4012']).toBe('fail'); // Year 4, outside years 2-3.
+    expect(byId(csSpec as never)['english-two-courses']).toBe('needs_review');
+  });
 });

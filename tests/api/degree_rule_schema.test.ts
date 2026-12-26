@@ -51,13 +51,13 @@ describe('degree rule schema', () => {
     }
   });
 
-  test('EE classification is pinned: 7 evaluated, 6 compound, 1 unresolved, 2 malformed, 5 unsupported', () => {
+  test('EE classification is pinned: 9 evaluated, 6 compound, 1 unresolved, 2 malformed, 3 unsupported', () => {
     expect(summarizeDegreeRules(eeRules)).toEqual({
-      evaluated: 7,
+      evaluated: 9,
       evaluated_with_unmodeled_params: 6,
       unresolved_alternative: 1,
       malformed: 2,
-      unsupported_kind: 5,
+      unsupported_kind: 3,
     });
     expect(byClassification(eeRules, 'evaluated')).toEqual([
       'excl-0512-4264-0368-3235',
@@ -65,8 +65,12 @@ describe('degree rule schema', () => {
       'excl-0512-4400-0512-4495',
       'excl-0512-4402-0368-2162',
       'excl-0512-4861-0512-4860',
+      // cohort_restriction branch: window checked, personal conditions
+      // named as missing evidence; unselected passes.
+      'cohort-spring-0512-4162',
       'year-0512-3000',
       'window-0512-4013',
+      'cohort-0512-4013',
     ]);
     expect(byClassification(eeRules, 'evaluated_with_unmodeled_params')).toEqual([
       'core-four-distinct-tracks',
@@ -86,16 +90,17 @@ describe('degree rule schema', () => {
     ]);
   });
 
-  test('ME classification is pinned: 3 evaluated, 4 compound, 1 malformed, 6 unsupported', () => {
+  test('ME classification is pinned: 4 evaluated, 4 compound, 1 malformed, 5 unsupported', () => {
     expect(summarizeDegreeRules(meRules)).toEqual({
-      evaluated: 3,
+      evaluated: 4,
       evaluated_with_unmodeled_params: 4,
       unresolved_alternative: 0,
       malformed: 1,
-      unsupported_kind: 6,
+      unsupported_kind: 5,
     });
     expect(byClassification(meRules, 'evaluated'))
-      .toEqual(['annual-0542-3792', 'window-0542-2500', 'year-0509-4010']);
+      .toEqual(['annual-0542-3792', 'cohort-excellence-0542-4011-0542-4012',
+        'window-0542-2500', 'year-0509-4010']);
   });
 
   test('CS classification is pinned: 1 compound load cap, 1 malformed, 2 unsupported', () => {
@@ -155,8 +160,19 @@ describe('degree rule schema', () => {
     expect(classifyDegreeRule(rule('distinct_categories', ['a'], {
       min_courses: 1, min_distinct_categories: 1, category_members: { x: ['b'] },
     }))).toBe('malformed');
-    expect(classifyDegreeRule(rule('language_requirement', [], { min_courses: 2 })))
+    // language_requirement is deliberately not evaluated: no language-of-
+    // instruction data exists, so it can never pass/fail. A sound shape is
+    // unsupported_kind (structured needs_review); a bad shape is malformed.
+    expect(classifyDegreeRule(rule('language_requirement', [], { language: 'en', min_courses: 2 })))
       .toBe('unsupported_kind');
+    expect(classifyDegreeRule(rule('language_requirement', [], { min_courses: 2 })))
+      .toBe('malformed');
+    expect(classifyDegreeRule(rule('cohort_restriction', ['a'], { cohort: 'x', semesters: [5] })))
+      .toBe('evaluated');
+    expect(classifyDegreeRule(rule('cohort_restriction', ['a'], { min_average: 85, mystery: 1 })))
+      .toBe('evaluated_with_unmodeled_params');
+    expect(classifyDegreeRule(rule('cohort_restriction', ['a'], {}))).toBe('malformed');
+    expect(classifyDegreeRule(rule('cohort_restriction', [], { cohort: 'x' }))).toBe('malformed');
     expect(classifyDegreeRule(rule('annual', ['a'], { semesters: [5, 6] }))).toBe('evaluated');
     expect(classifyDegreeRule(rule('annual', ['a'], { semesters: [5, 7] }))).toBe('malformed');
     expect(classifyDegreeRule(rule('study_duration', [], { max_semesters: 8 }))).toBe('evaluated');
@@ -209,7 +225,7 @@ describe('degree rule schema', () => {
     expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
     expect([...EARLY_WINDOW_DEGREE_RULE_KINDS])
       .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window']);
-    for (const kind of ['annual', 'study_duration', 'load_limit'] as const) {
+    for (const kind of ['annual', 'study_duration', 'load_limit', 'cohort_restriction'] as const) {
       expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
       expect(isCompletenessDegreeRuleKind(kind)).toBe(false);
       expect(degreeRulePlannerSeverity(kind, 'fail')).toBe('error');

@@ -57,7 +57,7 @@ test('classification and severity come from the schema, not from UI string check
   expect(degreeRulePresentation(ruleOf('distinct_categories', {
     min_courses: 2, min_distinct_categories: 2, category_members: { x: ['a'], y: ['b'] },
   }), 'fail')).toMatchObject({ classification: 'evaluated', severity: 'warning', statusLabel: 'טרם הושלם' })
-  expect(degreeRulePresentation(ruleOf('language_requirement'), 'needs_review'))
+  expect(degreeRulePresentation(ruleOf('language_requirement', { language: 'en', min_courses: 2 }), 'needs_review'))
     .toMatchObject({ classification: 'unsupported_kind', severity: 'warning', statusLabel: 'נדרשת בדיקה' })
   expect(degreeRulePresentation({ rule_id: 'bad', kind: 'mutually_exclusive', course_ids: ['a'] }, 'needs_review'))
     .toMatchObject({ classification: 'malformed', severity: 'warning' })
@@ -67,7 +67,7 @@ test('classification and severity come from the schema, not from UI string check
 
 test('rendered rule rows carry schema classification/severity with unchanged visible text', () => {
   const { container } = render(<DegreeRulesPanel semesters={[{ semesterId: 'year_1_semester_a', courseIds: ['a', 'b'] }]}
-    rules={[ruleOf('mutually_exclusive'), ruleOf('language_requirement')]} />)
+    rules={[ruleOf('mutually_exclusive'), ruleOf('language_requirement', { language: 'en', min_courses: 2 })]} />)
   const rows = container.querySelectorAll('li[data-classification]')
   expect(rows).toHaveLength(2)
   expect(rows[0]).toHaveAttribute('data-classification', 'evaluated')

@@ -79,6 +79,12 @@ def test_real_programs_state_is_pinned():
     assert "load_limit" not in ee["rules"].detail
     assert "study_duration" not in ee["rules"].detail
     assert "annual" not in me["rules"].detail
+    # cohort_restriction now has a generic branch; language_requirement
+    # deliberately does not (explanatory needs_review only, no pass/fail
+    # without language-of-instruction data).
+    assert "cohort_restriction" not in ee["rules"].detail
+    assert "cohort_restriction" not in me["rules"].detail
+    assert "language_requirement" in ee["rules"].detail
 
     entry = get_program("computer_science_2027")
     cs = {i.key: i for i in onboarding_report(

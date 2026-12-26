@@ -76,13 +76,24 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * Unknown params prevent pass; a definite supported violation still fails.
  * The third-lab alternative is deliberately unresolved, including its counts.
  *
- * Generic branches added for `annual`, `study_duration` and `load_limit`
- * interpret only the params declared in degree-rule-schema.ts
- * (SUPPORTED_RULE_PARAMS). Conditions the context cannot evidence — an
- * extension approval, a full-load baseline, a course's level — stay
+ * Generic branches added for `annual`, `study_duration`, `load_limit` and
+ * `cohort_restriction` interpret only the params declared in
+ * degree-rule-schema.ts (SUPPORTED_RULE_PARAMS). Conditions the context
+ * cannot evidence — an extension approval, a full-load baseline, a course's
+ * level, a student's cohort, average or recommended-plan completion — stay
  * needs_review; they are never invented, and a nominal duration exceeded
  * is advisory (needs_review), not a failure, because an approved extension
- * may cover it. Only a hard `max_semesters` cap fails.
+ * may cover it. Only a hard `max_semesters` cap fails. A cohort course
+ * placed outside an explicit `semesters`/`years` window in its params is a
+ * definite failure; an unselected cohort course passes, because the
+ * restriction does not apply to a course that was not taken.
+ *
+ * `language_requirement` has an explanatory branch only: the context carries
+ * no language-of-instruction data for any course, so it can never pass or
+ * fail honestly. It stays out of EVALUATED_DEGREE_RULE_KINDS (which means
+ * "can pass or fail") and always returns a structured needs_review naming
+ * what is required and what evidence is missing, instead of the generic
+ * unsupported-kind message.
  */
 export function evaluateDegreeRules(
   rules: readonly DegreeRule[],
@@ -343,6 +354,79 @@ export function evaluateDegreeRules(
         }
         return finish('היקף הקורסים שנבדק עומד בגבול המוגדר.',
           ['max_courses', 'scope', 'max_per_semester', 'min_load_fraction_without_approval']);
+      }
+      case 'cohort_restriction': {
+        // Personal eligibility (cohort/program membership, a minimum
+        // average, recommended-plan completion, bidding registration) is
+        // not in the context, so a selected course can never be certified:
+        // needs_review naming exactly what is missing. Only an explicit
+        // time window in params (semesters/years) can fail definitely, and
+        // an unselected course passes — the restriction does not apply.
+        const { cohort, semesters, years, min_average: minAverage,
+          completed_recommended_plan: completedPlan, program, registration } = params;
+        const recognized = ['cohort', 'semesters', 'years', 'min_average',
+          'completed_recommended_plan', 'program', 'registration'];
+        if (!ids.size || ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            !recognized.some(key => params[key] !== undefined) ||
+            (cohort !== undefined && !courseId(cohort)) ||
+            (semesters !== undefined && !integerList(semesters)) ||
+            (years !== undefined && !integerList(years)) ||
+            (minAverage !== undefined &&
+             !(typeof minAverage === 'number' && Number.isFinite(minAverage) && minAverage > 0)) ||
+            (completedPlan !== undefined && completedPlan !== true) ||
+            (program !== undefined && !courseId(program)) ||
+            (registration !== undefined && !courseId(registration))) {
+          return review('כלל הזכאות האישית אינו מגדיר קורסים ותנאי זכאות תקינים.');
+        }
+        if (!active.length) {
+          return finish('לא נבחרו קורסים שעליהם חלה מגבלת הזכאות האישית.', recognized);
+        }
+        let missingSemester = false;
+        for (const id of active) {
+          const evidence = placementSemesters.get(id);
+          if (!evidence) { missingSemester = true; continue; }
+          for (const ordinal of evidence) {
+            if (ordinal === undefined) { missingSemester = true; continue; }
+            const violates = (Array.isArray(semesters) && !semesters.includes(ordinal)) ||
+              (Array.isArray(years) && !years.includes(Math.ceil(ordinal / 2)));
+            if (violates) {
+              return result('fail', `הקורס ${id} משובץ בסמסטר ${ordinal}, מחוץ לחלון הזמן המפורש של כלל הזכאות.`);
+            }
+          }
+        }
+        const missing: string[] = [];
+        if (cohort !== undefined) missing.push(`שיוך למחזור או לתוכנית (${String(cohort)})`);
+        if (program !== undefined) missing.push(`שיוך לתוכנית (${String(program)})`);
+        if (minAverage !== undefined) missing.push(`ממוצע של ${String(minAverage)} לפחות`);
+        if (completedPlan !== undefined) missing.push('השלמת התוכנית המומלצת');
+        if (registration !== undefined) missing.push(`רישום במתכונת ${String(registration)}`);
+        if (missingSemester && (semesters !== undefined || years !== undefined)) {
+          missing.push('סמסטר לימודים מזוהה לשיבוץ');
+        }
+        const unknown = unknownParams(recognized);
+        if (unknown.length) missing.push(`תנאים נוספים שאינם נבדקים (${unknown.join(', ')})`);
+        if (!missing.length) {
+          return result('pass', 'השיבוצים שנבדקו בתוך חלון הזמן המפורש של הכלל, ואין בו תנאי זכאות אישיים.');
+        }
+        return review(`נבחרו קורסים עם תנאי זכאות אישיים (${active.join(', ')}); ` +
+          `בהערכה אין נתון לאימות: ${missing.join('; ')}.`);
+      }
+      case 'language_requirement': {
+        // Explanatory only (see the function doc): no course in the context
+        // carries a language of instruction, so neither pass nor fail can
+        // be evidenced. A malformed shape is still named as such.
+        const { language, min_courses: minCourses, applies_to: appliesTo } = params;
+        if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            !courseId(language) || !positiveInteger(minCourses) ||
+            (appliesTo !== undefined && !courseId(appliesTo))) {
+          return review('כלל דרישת השפה אינו מגדיר שפה ומספר קורסים מינימלי תקינים.');
+        }
+        const languageName = language === 'en' ? 'אנגלית (en)' : String(language);
+        const unknown = unknownParams(['language', 'min_courses', 'applies_to']);
+        return review(`נדרשים לפחות ${String(minCourses)} קורסים בשפת הוראה ${languageName}` +
+          `${appliesTo !== undefined ? ` (${String(appliesTo)})` : ''}; ` +
+          'בהערכה אין נתון שפת הוראה לקורסים, ולכן לא ניתן לאמת את הדרישה.' +
+          (unknown.length ? ` תנאים נוספים אינם נבדקים (${unknown.join(', ')}).` : ''));
       }
       default:
         return review(`סוג הכלל ${rule.kind} אינו נתמך בהערכה האוטומטית.`);

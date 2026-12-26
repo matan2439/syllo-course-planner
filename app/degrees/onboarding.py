@@ -15,9 +15,12 @@ from app.degrees.spec import DegreeSpec
 
 # Rule kinds the shared evaluator interprets generically today
 # (shared/planner/degree-rule-schema.ts EVALUATED_DEGREE_RULE_KINDS).
+# language_requirement is deliberately absent: it has an explanatory
+# needs_review branch only and can never pass/fail without
+# language-of-instruction data, so it still counts as without an evaluator.
 EVALUATED_RULE_KINDS = {"mutually_exclusive", "distinct_categories",
                         "year_restriction", "offering_window", "annual",
-                        "study_duration", "load_limit"}
+                        "study_duration", "load_limit", "cohort_restriction"}
 
 
 @dataclass(frozen=True)
