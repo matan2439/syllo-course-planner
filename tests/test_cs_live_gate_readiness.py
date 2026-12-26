@@ -70,7 +70,8 @@ PROGRAM_ID = "computer_science_2027"
 # test_live_programs_have_committed_data_or_pinned_exception fail on this partial
 # source set, and there is no evidence.json for the coverage gate. What closes
 # each: building the boards through the normal pipeline and collecting evidence
-# (the faculty-regulations PDF is still unread -- known gap below), then
+# (the faculty-regulations PDF was read 2026-12-26, but evidence collection is
+# blocked on the tochniot GraphQL fetch -- known gap below), then
 # shrinking this pin. Never hand-write a board to satisfy the gate.
 KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board", "evidence"}
 
@@ -117,7 +118,7 @@ KNOWN_UNENFORCED_RULES = {
 # each). Closing one means reading the source and mapping what it says, never
 # deleting the entry.
 KNOWN_GAPS = {
-    "faculty-regulations-pdf-unread",
+    "faculty-evidence-not-collected",
     "prerequisites-and-assessment-unverified",
     "shar-ruach-general-requirement-mismatch",
 }
@@ -457,8 +458,9 @@ def test_shaar_ruach_pool_is_empty_until_a_verified_catalog_exists():
 def test_no_evidence_or_coverage_yet():
     """No evidence.json is committed (pinned as a missing source above) and the
     spec's coverage map is empty, so the coverage gate has nothing to account
-    for. What closes it: collecting evidence (faculty-regulations PDF first)
-    and mapping every item, like ME/EE."""
+    for. What closes it: collecting evidence (blocked 2026-12-26 on the tochniot
+    GraphQL fetch timing out; the faculty-regulations PDF itself was read that
+    day via the alternate official host) and mapping every item, like ME/EE."""
     spec = _spec()
     assert spec.coverage == {}
     result = check_coverage([], spec)

@@ -459,11 +459,12 @@
   ],
   "known_gaps": [
     {
-      "gap_id": "faculty-regulations-pdf-unread",
-      "description": "The faculty regulations PDF linked from the program page (https://exactsci-cms.tau.ac.il/sites/exactsci.tau.ac.il/files/media_server/Exact_Science/yedion/faculty_regulations.pdf) could not be downloaded (proxy disconnect, retried 2026-12-25), and the school regulations page (https://exact-sciences.tau.ac.il/yedion_regulations_computer_bsc) has not been read either. degree.py evidence therefore fails and no evidence.json / coverage exists yet; these sources may hold rules (English requirement, year-2 gate, prerequisite policy, catalog-year policy) that this spec currently takes only from docs/cs-tau-source-audit.md (תשפ\"ו PDF) or not at all.",
+      "gap_id": "faculty-evidence-not-collected",
+      "description": "The faculty regulations PDF and the school regulations page have now been read (2026-12-26; see docs/cs-tau-source-audit.md): the PDF (תקנון לימודים והוראה, הפקולטה למדעים מדויקים, updated 15.10.2026, 34 pp.) downloaded from the alternate official host https://exact-sciences.tau.ac.il/sites/exactsci.tau.ac.il/files/media_server/Exact_Science/yedion/faculty_regulations.pdf while the program-page host exactsci-cms.tau.ac.il still returns an empty reply through the proxy, and https://exact-sciences.tau.ac.il/yedion_regulations_computer_bsc (תשפ\"ז, updated 22.06.2026). They verify the two-English-courses rule (faculty §3.26), שאר רוח quota/non-weighting (§3.24-3.25, §7.26), catalog-year policy = start year (ch. 3 intro), the year-2 gate and prerequisite policy (school page). What remains open is evidence collection itself: degree.py evidence/refresh for tcid 7583 fail because POST https://tochniot.tau.ac.il/graphql read-times-out through the proxy (20s and 90s attempts, 2026-12-26), so no evidence.json / coverage exists yet and the PDF text is not yet mapped into coverage entries.",
       "source_ids": [
         "tau:7583:2026:body:terms:11c87f7daf8a",
-        "tau:7583:2026:body:terms:fbbfd30d5c3c"
+        "tau:7583:2026:body:terms:fbbfd30d5c3c",
+        "docs/cs-tau-source-audit.md"
       ]
     },
     {
