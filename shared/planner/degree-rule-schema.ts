@@ -18,7 +18,8 @@
  *   interpret (e.g. a self-referential exclusion, a timing rule with no
  *   timing). Always needs_review.
  * - `unsupported_kind` — a recorded rule kind with no pass/fail evaluator
- *   yet (e.g. equivalent_to, prerequisite_policy). Always needs_review.
+ *   yet (e.g. prerequisite_substitute, prerequisite_policy). Always
+ *   needs_review.
  *   `language_requirement` is deliberately here, not in
  *   EVALUATED_DEGREE_RULE_KINDS: the context carries no language-of-
  *   instruction data, so it can never honestly pass or fail. The evaluator
@@ -56,6 +57,7 @@ export type DegreeRuleKind = (typeof DEGREE_RULE_KINDS)[number];
  * implementing it in the evaluator in the same change. */
 export const EVALUATED_DEGREE_RULE_KINDS = [
   'mutually_exclusive',
+  'equivalent_to',
   'distinct_categories',
   'year_restriction',
   'offering_window',
@@ -116,6 +118,9 @@ export function degreeRulePlannerSeverity(
  * rule of that kind is an unmodeled condition: it blocks pass, never fail. */
 export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, readonly string[]>> = {
   mutually_exclusive: [],
+  // Equivalent courses (same course, different numbers): selecting two
+  // together fails; no params are modeled.
+  equivalent_to: [],
   distinct_categories: [
     'min_courses',
     'min_distinct_categories',
@@ -260,9 +265,10 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
   };
 
   switch (kind) {
-    case 'mutually_exclusive': {
+    case 'mutually_exclusive':
+    case 'equivalent_to': {
       if (ids.size < 2 || ids.size !== courseIds.length || ![...ids].every(isCourseId)) {
-        return malformed('mutually_exclusive needs at least two distinct course_ids');
+        return malformed(`${kind} needs at least two distinct course_ids`);
       }
       return classified();
     }

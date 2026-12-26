@@ -79,9 +79,12 @@ def test_real_programs_state_is_pinned():
     assert "load_limit" not in ee["rules"].detail
     assert "study_duration" not in ee["rules"].detail
     assert "annual" not in me["rules"].detail
-    # cohort_restriction now has a generic branch; language_requirement
-    # deliberately does not (explanatory needs_review only, no pass/fail
+    # equivalent_to and cohort_restriction now have generic evaluator
+    # branches; ME rules still fail the item on enforced_by=none / board
+    # carriage, not on that. language_requirement deliberately has no
+    # pass/fail branch (explanatory needs_review only, no pass/fail
     # without language-of-instruction data).
+    assert "equivalent_to" not in me["rules"].detail
     assert "cohort_restriction" not in ee["rules"].detail
     assert "cohort_restriction" not in me["rules"].detail
     assert "language_requirement" in ee["rules"].detail

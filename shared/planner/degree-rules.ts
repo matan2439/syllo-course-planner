@@ -88,6 +88,11 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * definite failure; an unselected cohort course passes, because the
  * restriction does not apply to a course that was not taken.
  *
+ * `equivalent_to` states that the listed courses are the same course under
+ * different numbers (e.g. ME 0542-1510 ≡ 0509-1510): selecting two of them
+ * together double-counts one course and fails; selecting at most one
+ * passes. It grants no credit and infers no equivalence beyond the list.
+ *
  * `language_requirement` has an explanatory branch only: the context carries
  * no language-of-instruction data for any course, so it can never pass or
  * fail honestly. It stays out of EVALUATED_DEGREE_RULE_KINDS (which means
@@ -120,7 +125,8 @@ export function evaluateDegreeRules(
     const review = (reason: string) => result('needs_review', `נדרשת בדיקה ידנית: ${reason}`);
     const params = rule.params ?? {};
     const ids = new Set(rule.course_ids);
-    const active = [...ids].filter(id => selected.has(id) || (rule.kind === 'mutually_exclusive' && exclusionIds.has(id)));
+    const active = [...ids].filter(id => selected.has(id) ||
+      ((rule.kind === 'mutually_exclusive' || rule.kind === 'equivalent_to') && exclusionIds.has(id)));
     const unknownParams = (supported: readonly string[]) =>
       Object.keys(params).filter(key => !supported.includes(key));
     const finish = (explanation: string, supported: readonly string[]) => {
@@ -139,6 +145,15 @@ export function evaluateDegreeRules(
           return result('fail', `נבחרו קורסים חופפים שאין ללמוד יחד: ${active.join(', ')}.`);
         }
         return finish('לא נבחרו יחד קורסים חופפים מתוך הכלל.', []);
+      }
+      case 'equivalent_to': {
+        if (ids.size < 2 || ids.size !== rule.course_ids.length || ![...ids].every(courseId)) {
+          return review('רשימת הקורסים השקולים חסרה או כוללת הפניה עצמית; לא ניתן לזהות שני קורסים נפרדים.');
+        }
+        if (active.length > 1) {
+          return result('fail', `נבחרו יחד קורסים שקולים, שהם אותו קורס במספרים שונים ואין לספור אותם פעמיים: ${active.join(', ')}.`);
+        }
+        return finish('לא נבחרו יחד קורסים שקולים מתוך הכלל.', []);
       }
       case 'distinct_categories': {
         // This alternative may change both the count and category interpretation.
