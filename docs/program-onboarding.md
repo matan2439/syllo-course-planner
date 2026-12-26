@@ -15,8 +15,8 @@ maps the rule layer in detail.
 | Categories, min/max courses/credits, groups | spec `categories[]` (`min_courses`, `min_credits`, `max_courses`, `max_credits`, `group`), `group_minimums` (+ `group_legacy_keys` only for a migrated program keeping its legacy key names, e.g. ME `core`) | planner category goals (incl. cap-only categories), requirement recompute, UI sidebar (`ui.sidebar_order`) |
 | שאר רוח / general requirement | spec `general_requirement` (+ per-program verified catalog) | general-requirement pool, placeholders until verified |
 | Double counting | spec `double_counting`, `allowed_double_counted` | consistency check |
-| Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (7 kinds today), planner severity from schema |
-| Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` rules | prerequisite enforcement (facts-driven) |
+| Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (8 kinds today), planner severity from schema |
+| Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` rules | prerequisite enforcement (facts-driven); `equivalent_to` evaluator fails selecting two equivalents together |
 | Assessment / grade history | course facts (syllabus summaries, averages) | course details; missing = stated "לא ידוע", never invented |
 | Evidence + coverage | `evidence.json`, spec `coverage`, `known_gaps`, `source_conflicts` | `degree.py check` coverage/freshness/consistency/plannability |
 | Live gate | registry `status: draft → live` | `degree.py publish`: build live, other live degrees byte-unchanged, every check PASS live, RELEASE.md |
@@ -57,8 +57,8 @@ asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
 - Reading the official תקנון/ידיעון and mapping it to spec fields (the legal
   judgment). Evidence/coverage tooling proves nothing was skipped, it does
   not do the mapping.
-- A rule kind with no evaluator (6 of 13 today: language, cohort,
-  equivalence, prerequisite substitute/policy, general-requirement
+- A rule kind with no evaluator (5 of 13 today: language, cohort,
+  prerequisite substitute/policy, general-requirement
   exemption) needs one generic evaluator branch + schema params, once, then
   every degree reuses it. Until then the rule is recorded
   `enforced_by: none` and blocks publish — by design. `annual`,
@@ -66,6 +66,9 @@ asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
   annual span, hard/nominal duration and course-count caps are checked;
   approval/baseline/level conditions stay `needs_review`, and no
   `enforced_by` value was flipped — that remains an owner decision.
+  `equivalent_to` got its branch too: two equivalents selected together
+  fail (double count), at most one passes, no credit inferred, and the
+  recorded ME rule's `enforced_by: none` is unchanged.
 - Institution adapters: TAU sources are wired; a new university needs its
   scraper/facts adapter (program index, course facts, syllabus), after which
   degrees there onboard the same way.
@@ -86,7 +89,7 @@ is gone from `spec.py` and the consistency check — every group rides
 must keep legacy key names declares them as spec data (`group_legacy_keys`, ME
 `core` → `core_courses_total_min`/`core_categories`), with `spec_to_program`
 output pinned byte-identical for ME/EE/CS. Evaluator branches for
-`annual`/`study_duration`/`load_limit` are in (7 of 13 kinds evaluated; see
+`annual`/`study_duration`/`load_limit`/`equivalent_to` are in (8 of 13 kinds evaluated; see
 `docs/generalized-rules-engine.md`), with approval/baseline/level conditions
 still `needs_review` and no `enforced_by` value flipped.
 Interest-profile resolution rides the registry (extraction #2): every program
