@@ -15,18 +15,15 @@
  */
 import type { SyllabusSnapshot } from './syllabus_snapshot';
 import { getProgramEntry } from '../../shared/programs';
+import { ACADEMIC_FOCUS_AREAS } from './academic_interest_profile';
 
-/** Supported capability ontology for this slice — all ACADEMIC_FOCUS_AREAS values. */
-export const CAPABILITY_ONTOLOGY = [
-  // Mechanical Engineering
-  'strength_analysis', 'finite_elements', 'mechanical_design',
-  'heat_transfer', 'thermal_systems', 'fluids', 'control_systems',
-  'manufacturing', 'materials', 'biomechanics', 'energy', 'robotics', 'general',
-  // Electrical Engineering
-  'signal_processing', 'vlsi', 'electromagnetics', 'communications',
-  'ml_ai', 'circuits_electronics', 'optics_photonics', 'bioelectronics',
-  'quantum_engineering', 'energy_power', 'computer_systems',
-] as const;
+/**
+ * Supported capability ontology — exactly ACADEMIC_FOCUS_AREAS, derived rather
+ * than re-listed so a new program's focus areas can never fall between the
+ * interest profile and extraction validation. Which subset applies to a
+ * program comes from the registry (`capabilitiesFor`), never a program branch.
+ */
+export const CAPABILITY_ONTOLOGY = ACADEMIC_FOCUS_AREAS;
 /** Capabilities a program declares in the degree registry (unknown program: none). */
 export function capabilitiesFor(programId: string): readonly string[] {
   return getProgramEntry(programId)?.capabilities ?? [];

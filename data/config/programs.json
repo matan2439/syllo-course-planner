@@ -156,7 +156,17 @@
       },
       "status": "draft",
       "isFamilyDefault": true,
-      "capabilities": []
+      "capabilities": [
+        "algorithms",
+        "data_structures",
+        "theory_of_computation",
+        "software_engineering",
+        "compilers",
+        "computer_systems",
+        "ml_ai",
+        "mathematics",
+        "probability_statistics"
+      ]
     }
   ]
 }
