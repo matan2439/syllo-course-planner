@@ -22,8 +22,11 @@ to live by this work; every program still passes its own live gate
 
 ## Already data-driven (no per-program code)
 
-- **Evaluator**: 7 of 13 kinds are interpreted generically —
+- **Evaluator**: 8 of 13 kinds are interpreted generically —
   `mutually_exclusive` (overlap pairs, incl. reported external counterparts),
+  `equivalent_to` (same course under different numbers, e.g. ME
+  0542-1510 ≡ 0509-1510: selecting two equivalents together fails as a
+  double count, at most one passes; it grants no credit),
   `distinct_categories` (category minimum with distinct-track matching, e.g.
   EE core 4-from-4, lab route), `year_restriction`, `offering_window`
   (incl. `max_courses`), `annual` (the course occupies its whole consecutive
@@ -72,8 +75,7 @@ to live by this work; every program still passes its own live gate
    spec data (`group_legacy_keys`), output pinned byte-identical.
 6. **Category `min_credits` is emitted but enforced nowhere** (the
    board-carries check flags it); minimums are course-count only.
-7. **6 kinds have no evaluator** (`equivalent_to`,
-   `prerequisite_substitute`, `cohort_restriction`,
+7. **5 kinds have no evaluator** (`prerequisite_substitute`, `cohort_restriction`,
    `general_requirement_exemption`, `language_requirement`,
    `prerequisite_policy`). Most are blocked on missing student/data models
    (cohort, average, approvals, language of instruction), not on code
@@ -81,7 +83,10 @@ to live by this work; every program still passes its own live gate
    `load_limit` branches check only what the placement context evidences;
    their approval/baseline/level conditions remain unmodeled params, so the
    recorded EE/ME rules of those kinds stay `needs_review` and no
-   `enforced_by` value changed.
+   `enforced_by` value changed. The `equivalent_to` branch likewise flipped
+   no `enforced_by`: the one recorded rule (ME `equiv-0542-1510-0509-1510`,
+   `params: {}`) classifies `evaluated` and passes on an empty/one-course
+   plan, but ME rules still do not ride its live board.
 8. **Program-keyed code outside rules**: interest-profile resolver selection
    (`generate_plan_interest_evaluation.ts`, falls back to ME), EE explorer
    page imports, program registry/defaults and the EE servable flag. A CS
@@ -92,7 +97,7 @@ to live by this work; every program still passes its own live gate
 | Program | Rules | Evaluated | Compound (unmodeled params) | Unresolved alternative | Malformed | Unsupported kind | On board |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | EE 2027 | 21 | 7 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`) | 6 (core, `year-0509-4010`, both duration, both load) | 1 (labs) | 2 (4506 self-reference, year-progression) | 5 | main 21, early 10 |
-| ME 2027 | 14 | 3 (`annual-0542-3792`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 6 | none |
+| ME 2027 | 14 | 4 (`annual-0542-3792`, `equiv-0542-1510-0509-1510`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 5 | none |
 | CS 2027 | 4 | 0 | 1 (`merhivei-daat-max-one` degree cap) | 0 | 1 (year-two-gate) | 2 | none |
 
 ## This change: schema layer only, zero behavior change
@@ -101,7 +106,7 @@ to live by this work; every program still passes its own live gate
 without touching the evaluator or any existing file:
 
 - `DEGREE_RULE_KINDS` (13, mirrors `app/degrees/spec.py`),
-  `EVALUATED_DEGREE_RULE_KINDS` (7), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
+  `EVALUATED_DEGREE_RULE_KINDS` (8), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
   `SUPPORTED_RULE_PARAMS` per evaluated kind.
 - `validateDegreeRule` / `classifyDegreeRule` / `summarizeDegreeRules`:
   structural validation plus the five-way classification above. Shape checks
@@ -137,7 +142,8 @@ layer the next steps build on.
 4. **New kinds one at a time**, each gated on its data model:
    `annual` / `study_duration` / `load_limit` are done (board-shape and
    course-count caps; load baseline + approvals and course-level data
-   remain unmodeled). Next: `language_requirement` (needs
+   remain unmodeled), and `equivalent_to` is done (double-selection of
+   equivalents fails; no credit is inferred). Next: `language_requirement` (needs
    language-of-instruction data), `cohort_restriction` (needs intake-cohort
    model). Each is a small PR: schema params + evaluator branch + golden
    tests on real spec data.

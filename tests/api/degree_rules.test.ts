@@ -99,6 +99,51 @@ describe('generic degree rules', () => {
     expect(evaluate(rule('mutually_exclusive', ids)).status).toBe('needs_review');
   });
 
+  test('equivalent courses selected together fail; at most one passes', () => {
+    const equiv = rule('equivalent_to', ['0542-1510', '0509-1510']);
+    expect(evaluate(equiv).status).toBe('pass'); // Neither selected: nothing double-counted.
+    expect(evaluate(equiv, { completedCourseIds: ['0542-1510'] }).status).toBe('pass');
+    expect(evaluate(equiv, { currentCourseIds: ['0509-1510'] }).status).toBe('pass');
+    expect(evaluate(equiv, { placements: [at('0542-1510', 1)] }).status).toBe('pass');
+    // The same course reported under both numbers, in any state mix, fails.
+    const both = evaluate(equiv, { completedCourseIds: ['0509-1510'], placements: [at('0542-1510', 1)] });
+    expect(both.status).toBe('fail');
+    expect(both.explanation).toMatch(/שקולים/);
+    expect(evaluate(equiv, { currentCourseIds: ['0542-1510', '0509-1510'] }).status).toBe('fail');
+    // A reported external counterpart counts toward the double selection,
+    // exactly as with mutually_exclusive; alone it earns nothing and passes.
+    expect(evaluate(equiv, {
+      completedCourseIds: ['0542-1510'], exclusionCourseIds: ['0509-1510'],
+    }).status).toBe('fail');
+    expect(evaluate(equiv, { exclusionCourseIds: ['0509-1510'] }).status).toBe('pass');
+    // The same number twice is one course, not two equivalents.
+    expect(evaluate(equiv, {
+      completedCourseIds: ['0542-1510'], currentCourseIds: ['0542-1510'],
+      placements: [at('0542-1510', 1)],
+    }).status).toBe('pass');
+    // Unmodeled params block pass, never a definite double selection.
+    const compound = rule('equivalent_to', ['a', 'b'], { requires: ['approval'] });
+    expect(evaluate(compound, { completedCourseIds: ['a'] }).status).toBe('needs_review');
+    expect(evaluate(compound, { completedCourseIds: ['a', 'b'] }).status).toBe('fail');
+  });
+
+  test.each([[], ['a'], ['a', 'a'], ['a', 'a', 'b'], ['']].map(ids => ({ ids })))('does not auto-pass incomplete or self-referential equivalences: $ids', ({ ids }) => {
+    expect(evaluate(rule('equivalent_to', ids), { completedCourseIds: ['a', 'b'] }).status)
+      .toBe('needs_review');
+  });
+
+  test('real ME equivalence rule: pass on empty/one, fail on both numbers', () => {
+    const byId = (context: DegreeRuleContext = {}) =>
+      Object.fromEntries(evaluateDegreeRules(meSpec.course_rules as never, context)
+        .map(r => [r.rule_id, r.status]));
+    // ME spec rules are not carried to its live board and enforced_by is
+    // unchanged, so this reaches no live plan yet.
+    expect(byId()['equiv-0542-1510-0509-1510']).toBe('pass');
+    expect(byId({ completedCourseIds: ['0542-1510'] })['equiv-0542-1510-0509-1510']).toBe('pass');
+    expect(byId({ completedCourseIds: ['0509-1510'], placements: [at('0542-1510', 1)] })
+      ['equiv-0542-1510-0509-1510']).toBe('fail');
+  });
+
   test.each([
     ['year_3_semester_b', 'fail'], ['year_4_semester_a', 'pass'], ['year_4_semester_b', 'pass'],
     [6, 'fail'], [7, 'pass'], [8, 'pass'], ['year_5_semester_a', 'fail'],
