@@ -1,0 +1,473 @@
+{
+  "_note": "ONE synthetic degree crossing every generic layer (registry -> spec -> board build -> TS planner). Exists nowhere in data/config; test data only. The committed board fixture synthetic_program_board.json is generated from this file by the Python builder; tests/test_synthetic_program_e2e.py rebuilds it and pins equality, so regenerate that file (same build, copy the main board) whenever the builder output shape changes.",
+  "registry_entry": {
+    "id": "synthetic_degree_2027",
+    "institution": "tau",
+    "base": "synthetic_degree",
+    "year": 2027,
+    "sourceYear": 2026,
+    "nameHe": "תואר סינתטי",
+    "nameEn": "Synthetic Degree",
+    "track": null,
+    "familyId": "synthetic_degree",
+    "familyDescriptionHe": "תואר סינתטי",
+    "descriptionHe": "תואר סינתטי",
+    "yearLabelHe": "2027",
+    "boardJsonFile": "synthetic_degree_semester_board_2027.json",
+    "sourceIds": {
+      "tcid": "99001"
+    },
+    "status": "draft",
+    "isFamilyDefault": true,
+    "capabilities": []
+  },
+  "spec": {
+    "program_id": "synthetic_degree_2027",
+    "institution": "tau",
+    "source_year": 2026,
+    "total_required_credits": 24,
+    "degree_years": 4,
+    "catalog_year_policy": "start_year",
+    "mandatory_courses": [
+      {
+        "course_id": "0599-1001",
+        "year": 1,
+        "semester": "A",
+        "placement_rule": "fixed_semester"
+      },
+      {
+        "course_id": "0599-2001",
+        "year": 2,
+        "semester": "B",
+        "placement_rule": "fixed_semester"
+      },
+      {
+        "course_id": "0599-3001",
+        "year": 3,
+        "semester": "A",
+        "placement_rule": "fixed_semester"
+      },
+      {
+        "course_id": "0599-4001",
+        "year": 4,
+        "semester": "B",
+        "placement_rule": "fixed_semester"
+      }
+    ],
+    "categories": [
+      {
+        "category_id": "alpha",
+        "name_he": "אלפא",
+        "min_courses": 1,
+        "min_credits": 3,
+        "max_courses": 2,
+        "max_credits": 7,
+        "course_ids": [
+          "0599-3101",
+          "0599-3102"
+        ],
+        "group": "foundation"
+      },
+      {
+        "category_id": "beta",
+        "name_he": "בטא",
+        "min_courses": 0,
+        "max_courses": 1,
+        "max_credits": 2,
+        "course_ids": [
+          "0599-3201",
+          "0599-3202"
+        ],
+        "group": "foundation"
+      },
+      {
+        "category_id": "gamma",
+        "name_he": "גמא",
+        "min_courses": 1,
+        "min_credits": 2,
+        "course_ids": [
+          "0599-3301",
+          "0599-3302"
+        ]
+      }
+    ],
+    "group_minimums": {
+      "foundation": 2
+    },
+    "general_requirement": {
+      "category_id": "shaar_ruach",
+      "name_he": "קורסי שאר רוח סינתטיים",
+      "min_courses": 2,
+      "credits_required": 4,
+      "needs_review": true,
+      "course_ids": [
+        "0599-9001",
+        "0599-9002"
+      ]
+    },
+    "double_counting": "forbidden",
+    "allowed_double_counted": [],
+    "ui": {
+      "sidebar_order": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "validate_course_rules": true
+    },
+    "legacy": {},
+    "coverage": {
+      "ev-synthetic-1": {
+        "mapped_to": [
+          "total_required_credits",
+          "general_requirement",
+          "categories[alpha]",
+          "categories[beta]",
+          "categories[gamma]",
+          "group_minimums.foundation",
+          "course_rules[excl-gamma]",
+          "course_rules[distinct-foundation]"
+        ]
+      }
+    },
+    "source_conflicts": [],
+    "course_rules": [
+      {
+        "rule_id": "excl-gamma",
+        "kind": "mutually_exclusive",
+        "course_ids": [
+          "0599-3301",
+          "0599-3302"
+        ],
+        "params": {},
+        "source_ids": [
+          "ev-synthetic-1"
+        ],
+        "enforced_by": "board",
+        "note": "board metadata degree_rules"
+      },
+      {
+        "rule_id": "distinct-foundation",
+        "kind": "distinct_categories",
+        "course_ids": [
+          "0599-3101",
+          "0599-3102",
+          "0599-3201",
+          "0599-3202"
+        ],
+        "params": {
+          "min_courses": 2,
+          "min_distinct_categories": 2,
+          "category_members": {
+            "alpha": [
+              "0599-3101",
+              "0599-3102"
+            ],
+            "beta": [
+              "0599-3201",
+              "0599-3202"
+            ]
+          }
+        },
+        "source_ids": [
+          "ev-synthetic-1"
+        ],
+        "enforced_by": "board",
+        "note": "board metadata degree_rules"
+      }
+    ],
+    "known_gaps": []
+  },
+  "facts": {
+    "0599-1001": {
+      "ims": {
+        "name_he": "מבוא סינתטי",
+        "offered_semesters": [
+          "A"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05991001&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 3.5,
+            "weekly_hours": 4
+          },
+          "timetable": [
+            "A"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "A"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-2001": {
+      "ims": {
+        "name_he": "המשך סינתטי",
+        "offered_semesters": [
+          "B"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05992001&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 3.0,
+            "weekly_hours": 3
+          },
+          "timetable": [
+            "B"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "B"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3001": {
+      "ims": {
+        "name_he": "ליבה סינתטית ג",
+        "offered_semesters": [
+          "A"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993001&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 3.0,
+            "weekly_hours": 3
+          },
+          "timetable": [
+            "A"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "A"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-4001": {
+      "ims": {
+        "name_he": "סמינר סינתטי",
+        "offered_semesters": [
+          "B"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05994001&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 2.0,
+            "weekly_hours": 2
+          },
+          "timetable": [
+            "B"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "B"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3101": {
+      "ims": {
+        "name_he": "אלפא א",
+        "offered_semesters": [
+          "A"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993101&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 3.0,
+            "weekly_hours": 3
+          },
+          "timetable": [
+            "A"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "A"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3102": {
+      "ims": {
+        "name_he": "אלפא ב",
+        "offered_semesters": [
+          "B"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993102&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 4.0,
+            "weekly_hours": 4
+          },
+          "timetable": [
+            "B"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "B"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3201": {
+      "ims": {
+        "name_he": "בטא א",
+        "offered_semesters": [
+          "A"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993201&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 2.0,
+            "weekly_hours": 2
+          },
+          "timetable": [
+            "A"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "A"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3202": {
+      "ims": {
+        "name_he": "בטא ב",
+        "offered_semesters": [
+          "B"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993202&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 2.0,
+            "weekly_hours": 2
+          },
+          "timetable": [
+            "B"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "B"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3301": {
+      "ims": {
+        "name_he": "גמא א",
+        "offered_semesters": [
+          "A"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993301&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 2.0,
+            "weekly_hours": 2
+          },
+          "timetable": [
+            "A"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "A"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    },
+    "0599-3302": {
+      "ims": {
+        "name_he": "גמא ב",
+        "offered_semesters": [
+          "B"
+        ],
+        "status": "offered",
+        "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05993302&year=2026"
+      },
+      "programs": {
+        "99001": {
+          "program": {
+            "credits": 3.0,
+            "weekly_hours": 3
+          },
+          "timetable": [
+            "B"
+          ],
+          "offering": {
+            "offered_semesters": [
+              "B"
+            ],
+            "source": "program_timetable",
+            "status": "offered",
+            "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=99001"
+          }
+        }
+      }
+    }
+  }
+}

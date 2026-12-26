@@ -39,6 +39,43 @@ Today: ME live 9/10 (spec rules mostly not carried to its board — the known
 asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
 (rules, evidence, gaps, boards, live gate).
 
+## Synthetic end-to-end proof (one degree, every layer)
+
+`tests/fixtures/synthetic_program_e2e.json` is ONE synthetic degree that
+exists nowhere in `data/config` or code — registry entry, spec (grouped
+min/max categories incl. a cap-only one, a group minimum, an unverified
+general requirement, `mutually_exclusive` + `distinct_categories` rules)
+and its facts snapshot. It crosses, with no program-specific code:
+
+- Python (`tests/test_synthetic_program_e2e.py`): registry validation,
+  onboarding 9/10 (draft), coverage targets resolving to spec homes,
+  `spec_to_program` emission (group minimum, caps, general requirement,
+  rules via `ui.validate_course_rules`), every live-gate consistency check
+  (courses known, double counting, degree length, mandatory offered,
+  totals, rules enforced, known gaps, board carries requirements), and the
+  real `degree.py build` — early (Years 1–2) and main (Years 3..N) boards
+  audit clean and plannable, the unverified general pool ships empty with
+  its category/minimum intact, the early window keeps only placement rules.
+  The built main board is pinned to
+  `tests/fixtures/synthetic_program_board.json`.
+- TypeScript (`tests/api/synthetic_program_e2e.test.ts`) on that exact
+  board: `parseRegistry`, window-board id round-trip, general-requirement
+  placeholders carrying the unverified minimum (named from the program's
+  own category), `buildConstraintModel` deriving quota/mandatory/grouped
+  min/max/cap-only/group-minimum categories and both rules from board
+  metadata, completeness + goal ranking, plan validation (exclusion =
+  error, distinct-categories = warning in a draft, error at the final
+  candidate gate), cap overflow, and the rule evaluator.
+
+Not crossed by the synthetic proof (still manual / separately tested):
+the publish flip itself (`degree.py publish`, tested in
+`tests/test_degree_publish.py`), evidence-file reading and the full
+`degree.py check` CLI, facts refresh / institution adapters, a *verified*
+general-requirement catalog (the pool still loads from the one catalog
+file, filtered to the program's `course_ids`), interest/capability
+profiles (the synthetic entry declares none), and `ui.sidebar_order`
+consumption (carried in spec data; board category order is spec order).
+
 ## Adding a new degree, step by step
 
 1. `degree.py init` — draft registry entry + empty spec from the official index.
