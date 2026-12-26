@@ -17,8 +17,15 @@
  * - `malformed` — a supported kind whose shape the evaluator cannot
  *   interpret (e.g. a self-referential exclusion, a timing rule with no
  *   timing). Always needs_review.
- * - `unsupported_kind` — a recorded rule kind with no evaluator yet (e.g.
- *   language_requirement, cohort_restriction). Always needs_review.
+ * - `unsupported_kind` — a recorded rule kind with no pass/fail evaluator
+ *   yet (e.g. prerequisite_substitute, prerequisite_policy). Always
+ *   needs_review.
+ *   `language_requirement` is deliberately here, not in
+ *   EVALUATED_DEGREE_RULE_KINDS: the context carries no language-of-
+ *   instruction data, so it can never honestly pass or fail. The evaluator
+ *   still gives it a structured needs_review explanation (what is required,
+ *   what evidence is missing) instead of the generic unsupported message,
+ *   and a malformed language shape classifies as `malformed` below.
  *
  * The kind list mirrors `RuleKind` in app/degrees/spec.py; the two must stay
  * in sync until one generates the other. See docs/generalized-rules-engine.md
@@ -57,6 +64,7 @@ export const EVALUATED_DEGREE_RULE_KINDS = [
   'annual',
   'study_duration',
   'load_limit',
+  'cohort_restriction',
 ] as const;
 
 export type EvaluatedDegreeRuleKind = (typeof EVALUATED_DEGREE_RULE_KINDS)[number];
@@ -131,7 +139,21 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   // A minimum load fraction is recognized but uncheckable without a
   // full-load baseline and approval state, so it never passes.
   load_limit: ['max_courses', 'scope', 'max_per_semester', 'min_load_fraction_without_approval'],
+  // Recognized eligibility conditions. The time window (semesters/years)
+  // is checked against placements and can fail; the personal conditions
+  // (cohort/program membership, min_average, completed_recommended_plan,
+  // registration) have no evidence in the context, so a selected course
+  // stays needs_review naming them, while an unselected course passes.
+  cohort_restriction: [
+    'cohort', 'semesters', 'years', 'min_average',
+    'completed_recommended_plan', 'program', 'registration',
+  ],
 };
+
+/** Params recognized on a `language_requirement` rule. Not part of
+ * SUPPORTED_RULE_PARAMS: the kind is not evaluated (see the header), these
+ * only let the schema validate its shape and name unmodeled extras. */
+export const LANGUAGE_REQUIREMENT_PARAMS = ['language', 'min_courses', 'applies_to'] as const;
 
 export type DegreeRuleClassification =
   | 'evaluated'
@@ -211,6 +233,22 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
     return done('unsupported_kind');
   }
   if (issues.length > 0) return done('malformed');
+  if (rule.kind === 'language_requirement') {
+    // Shape is validated (mirroring the evaluator's explanatory branch) but
+    // the kind stays unsupported: it can never pass or fail without
+    // language-of-instruction data.
+    const params = isRecord(rule.params) ? rule.params : {};
+    const courseIds = rule.course_ids as string[];
+    const unmodeled = Object.keys(params)
+      .filter(key => !(LANGUAGE_REQUIREMENT_PARAMS as readonly string[]).includes(key));
+    if (new Set(courseIds).size !== courseIds.length || !courseIds.every(isCourseId) ||
+        !isCourseId(params.language) || !isPositiveInteger(params.min_courses) ||
+        (params.applies_to !== undefined && !isCourseId(params.applies_to))) {
+      issues.push('language_requirement needs a language and a positive min_courses');
+      return done('malformed', unmodeled);
+    }
+    return done('unsupported_kind', unmodeled);
+  }
   if (!isEvaluatedDegreeRuleKind(rule.kind)) return done('unsupported_kind');
 
   const kind = rule.kind;
@@ -332,6 +370,25 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
           (!ids.size && (maxCourses !== undefined || maxPerSemester !== undefined) &&
            params.course_level === undefined)) {
         return malformed('load_limit needs a valid bound (max_courses+scope, max_per_semester, or min_load_fraction_without_approval) over an identified course set');
+      }
+      return classified();
+    }
+    case 'cohort_restriction': {
+      // Mirror of the evaluator: distinct courses, at least one recognized
+      // condition, each present condition well-typed.
+      const { cohort, semesters, years, min_average: minAverage,
+        completed_recommended_plan: completedPlan, program, registration } = params;
+      if (!ids.size || ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
+          !SUPPORTED_RULE_PARAMS.cohort_restriction.some(key => params[key] !== undefined) ||
+          (cohort !== undefined && !isCourseId(cohort)) ||
+          (semesters !== undefined && !isIntegerList(semesters)) ||
+          (years !== undefined && !isIntegerList(years)) ||
+          (minAverage !== undefined &&
+           !(typeof minAverage === 'number' && Number.isFinite(minAverage) && minAverage > 0)) ||
+          (completedPlan !== undefined && completedPlan !== true) ||
+          (program !== undefined && !isCourseId(program)) ||
+          (registration !== undefined && !isCourseId(registration))) {
+        return malformed('cohort_restriction needs distinct course_ids and at least one valid eligibility condition');
       }
       return classified();
     }
