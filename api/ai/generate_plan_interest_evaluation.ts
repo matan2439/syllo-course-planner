@@ -9,11 +9,13 @@
  * unmodified evaluateAcademicInterestFit. No LLM, no Supabase, no plan mutation,
  * no ranking involvement.
  *
- * The resolver is the Mechanical Engineering 2027 full-catalog seed — the only
- * catalog that currently exists. For any other program, planned courses simply
- * resolve as unmatched (honest, no crash, no fabrication) — exactly the
- * "missing topic profile" behavior. When a real second catalog is seeded, this
- * is the single place that would take a program-keyed resolver.
+ * Topic-profile catalogs exist for the ME and EE bases only. Selection is by
+ * the registry entry's `base`, not by program-id string matching: a known
+ * program with no seeded catalog (e.g. Computer Science) and an unknown
+ * explicit program id resolve against an empty catalog — every course
+ * unmatched (honest, no crash, no fabrication), never silently scored with
+ * another program's catalog. A missing program id keeps the historical ME
+ * default, because existing callers that omit it plan ME boards.
  */
 
 import { normalizeAcademicInterestProfile } from './academic_interest_profile';
@@ -21,6 +23,8 @@ import type { RawAcademicInterestProfile } from './academic_interest_profile';
 import { evaluateAcademicInterestFit } from './academic_interest_evaluation';
 import type { AcademicInterestEvaluationResult } from './academic_interest_evaluation';
 import { createMechanicalEngineering2027Resolver, createElectricalEngineering2027Resolver } from './course_topic_profiles_static';
+import { createStaticCourseTopicProfileResolver } from './course_topic_profile_resolver';
+import { getProgramEntry } from '../../shared/programs';
 import type { TopicId } from './course_topics';
 import { areasForTopicIds } from './focus_topic_objective';
 
@@ -40,10 +44,19 @@ export function extractPlannedCourseIds(semesters: ProposalSemester[]): string[]
   return out;
 }
 
-/** Select the right resolver for the program being planned. Falls back to ME. */
+/**
+ * Select the topic-profile resolver for the program being planned, by registry
+ * base. ME bases (incl. the biomedical track) and a missing program id use the
+ * ME catalog — byte-identical to the historical behavior; EE uses the EE
+ * catalog; any other known base or unknown explicit id gets an empty catalog
+ * instead of another program's.
+ */
 function resolverForProgram(programId?: string | null) {
-  if (programId?.startsWith('electrical_engineering')) return createElectricalEngineering2027Resolver();
-  return createMechanicalEngineering2027Resolver();
+  if (!programId) return createMechanicalEngineering2027Resolver();
+  const base = getProgramEntry(programId)?.base;
+  if (base?.startsWith('mechanical_engineering')) return createMechanicalEngineering2027Resolver();
+  if (base === 'electrical_engineering') return createElectricalEngineering2027Resolver();
+  return createStaticCourseTopicProfileResolver({});
 }
 
 /**

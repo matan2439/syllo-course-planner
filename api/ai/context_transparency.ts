@@ -47,6 +47,13 @@ const FOCUS_AREA_LABELS_HE: Record<string, string> = {
   quantum_engineering: 'הנדסה קוונטית',
   energy_power: 'אנרגיה והספק',
   computer_systems: 'מערכות מחשב',
+  algorithms: 'אלגוריתמים',
+  data_structures: 'מבני נתונים',
+  theory_of_computation: 'מודלים חישוביים ותאוריה',
+  software_engineering: 'הנדסת תוכנה',
+  compilers: 'קומפילציה',
+  mathematics: 'מתמטיקה',
+  probability_statistics: 'הסתברות וסטטיסטיקה',
 };
 
 const OBJECTIVE_LABELS_HE: Record<string, string> = {

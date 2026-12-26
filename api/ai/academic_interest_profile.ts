@@ -53,6 +53,14 @@ export const ACADEMIC_FOCUS_AREAS = [
   'quantum_engineering',
   'energy_power',
   'computer_systems',
+  // Computer Science focus areas (ml_ai and computer_systems above are shared)
+  'algorithms',
+  'data_structures',
+  'theory_of_computation',
+  'software_engineering',
+  'compilers',
+  'mathematics',
+  'probability_statistics',
 ] as const;
 export type AcademicFocusArea = (typeof ACADEMIC_FOCUS_AREAS)[number];
 

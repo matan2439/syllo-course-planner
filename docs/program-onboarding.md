@@ -69,14 +69,15 @@ asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
 - Institution adapters: TAU sources are wired; a new university needs its
   scraper/facts adapter (program index, course facts, syllabus), after which
   degrees there onboard the same way.
-- Interest/capability profiles for the AI assistant (registry `capabilities`
-  today; per-program resolver fallback is a remaining hardcoded surface).
+- Interest/capability profiles for the AI assistant: registry `capabilities`
+  are the source (extraction #2, done — see below); what remains manual is
+  choosing a new program's capability list from its spec and seeding its
+  topic-profile catalog, without which its courses honestly resolve unmatched.
 - שאר רוח catalog per faculty (verified course list; placeholders until then).
 
 ## Next generic extractions, in order
 
 1. `enforced_by: evaluator` semantics + ME rule carriage decision (owner call).
-2. Interest-profile resolver from registry capabilities, no program branches.
 
 Done: category `max_courses`/`max_credits` are first-class spec fields, carried
 to the board and enforced by planner validation. The `core` group special case
@@ -88,3 +89,12 @@ output pinned byte-identical for ME/EE/CS. Evaluator branches for
 `annual`/`study_duration`/`load_limit` are in (7 of 13 kinds evaluated; see
 `docs/generalized-rules-engine.md`), with approval/baseline/level conditions
 still `needs_review` and no `enforced_by` value flipped.
+Interest-profile resolution rides the registry (extraction #2): every program
+declares `capabilities` (CS's 9 derived from its spec's mandatory courses and
+categories; core/elective course names are not in the repo yet, so no
+databases/networks/security-style area is claimed), every capability is a known
+`AcademicFocusArea` (pinned by `tests/api/interest_resolver_registry.test.ts`),
+`CAPABILITY_ONTOLOGY` is derived from `ACADEMIC_FOCUS_AREAS` instead of
+re-listed, and topic-profile resolver selection is by registry `base` — a known
+program without a seeded catalog (CS today) or an unknown id resolves empty
+rather than falling back to the ME catalog; ME/EE selection is unchanged.
