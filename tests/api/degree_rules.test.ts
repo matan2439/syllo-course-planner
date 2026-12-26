@@ -472,4 +472,141 @@ describe('generic degree rules', () => {
       ['cohort-excellence-0542-4011-0542-4012']).toBe('fail'); // Year 4, outside years 2-3.
     expect(byId(csSpec as never)['english-two-courses']).toBe('needs_review');
   });
+
+  // --- prerequisite_substitute / general_requirement_exemption /
+  // prerequisite_policy: explanatory only, like language_requirement ---
+  test('prerequisite substitute explains both recorded shapes, never certifies', () => {
+    const courseForm = rule('prerequisite_substitute', ['0512-4362', '0542-3243'],
+      { course: '0512-4362', accepted_prerequisite: '0542-3243' });
+    // Even with the substitute completed before the course, recognition
+    // itself is unmodeled: no fabricated pass.
+    for (const context of [{}, { completedCourseIds: ['0542-3243', '0512-4362'] },
+      { placements: [at('0542-3243', 3), at('0512-4362', 5)] }]) {
+      const result = evaluate(courseForm, context);
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('0542-3243');
+      expect(result.explanation).toContain('0512-4362');
+      expect(result.explanation).toContain('אין מודל');
+      expect(result.explanation).not.toContain('אינו נתמך');
+    }
+    const categoryForm = rule('prerequisite_substitute', ['0368-3030'], {
+      from_category: 'cs_core', to_category: 'cs_elective', one_way: true,
+      reverse_allowed: false, also_completes_total_from: ['cs_elective', 'cs_core'],
+    });
+    const category = evaluate(categoryForm, { placements: [at('0368-3030', 5)] });
+    expect(category.status).toBe('needs_review');
+    for (const fragment of ['cs_core', 'cs_elective', 'בכיוון אחד בלבד',
+      'הכיוון ההפוך אינו מותר', 'מכסת ש"ס']) {
+      expect(category.explanation).toContain(fragment);
+    }
+    // Malformed shapes: needs_review with a shape reason, never a pass.
+    for (const [ids, params] of [
+      [[], {}],
+      [['a', 'b'], {}],
+      [['a', 'a'], { course: 'a', accepted_prerequisite: 'a' }],
+      [['a', 'b'], { course: 'a' }],
+      [['a', 'b'], { course: 'a', accepted_prerequisite: 'c' }],
+      [['a'], { from_category: 'x', to_category: 'x' }],
+      [['a'], { from_category: 'x', to_category: 'y', one_way: 'yes' }],
+      [['a'], { from_category: 'x', to_category: 'y', also_completes_total_from: [] }],
+      // Both shapes in one rule is ambiguous, not two substitutions.
+      [['a', 'b'], { course: 'a', accepted_prerequisite: 'b', from_category: 'x', to_category: 'y' }],
+    ] as const) {
+      const result = evaluate(rule('prerequisite_substitute', [...ids], params));
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('אינו מגדיר תחליף תקין');
+    }
+    // Unknown params are named, not silently dropped.
+    expect(evaluate(rule('prerequisite_substitute', ['a', 'b'],
+      { course: 'a', accepted_prerequisite: 'b', mystery: 1 })).explanation)
+      .toContain('mystery');
+  });
+
+  test('general requirement exemption explains itself, never grants the exemption', () => {
+    const exemption = rule('general_requirement_exemption', [],
+      { program: 'music_tech', requirement: 'general_requirement' });
+    for (const context of [{}, { completedCourseIds: ['a'] },
+      { placements: [at('a', 5)] }]) {
+      const result = evaluate(exemption, context);
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('music_tech');
+      expect(result.explanation).toContain('שאר רוח');
+      expect(result.explanation).toContain('אין נתון שיוך');
+      expect(result.explanation).not.toContain('אינו נתמך');
+    }
+    for (const params of [{}, { program: 'music_tech' },
+      { requirement: 'general_requirement' }, { program: '', requirement: 'x' }]) {
+      const result = evaluate(rule('general_requirement_exemption', [], params));
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('אינו מגדיר תוכנית ודרישה');
+    }
+  });
+
+  test('prerequisite policy explains both recorded shapes, never certifies', () => {
+    const concurrent = rule('prerequisite_policy', [], {
+      prerequisite_may_be_concurrent: true,
+      satisfied_by: 'attending the prerequisite course and being eligible for its exam',
+    });
+    for (const context of [{}, { placements: [at('a', 5), at('b', 5)] }]) {
+      const result = evaluate(concurrent, context);
+      expect(result.status).toBe('needs_review');
+      expect(result.explanation).toContain('במקביל');
+      expect(result.explanation).toContain(
+        'attending the prerequisite course and being eligible for its exam');
+      expect(result.explanation).toContain('זכאות לבחינה');
+      expect(result.explanation).not.toContain('אינו נתמך');
+    }
+    const conditional = rule('prerequisite_policy', [], {
+      applies_to: ['active reserve duty', 'pregnancy/parenthood-eligible student'],
+      rule: 'may take the advanced course (course and exam) conditionally until the prerequisite course obligations are completed',
+    });
+    const result = evaluate(conditional);
+    expect(result.status).toBe('needs_review');
+    for (const fragment of ['active reserve duty',
+      'pregnancy/parenthood-eligible student', 'conditionally',
+      'סטטוס התלמיד', 'אישור לימוד מותנה']) {
+      expect(result.explanation).toContain(fragment);
+    }
+    for (const params of [{}, { prerequisite_may_be_concurrent: 'yes' },
+      { satisfied_by: '' }, { applies_to: 'active reserve duty' },
+      { applies_to: [] }, { rule: '' }]) {
+      const malformed = evaluate(rule('prerequisite_policy', [], params));
+      expect(malformed.status).toBe('needs_review');
+      expect(malformed.explanation).toContain('אינו מגדיר מדיניות תקינה');
+    }
+  });
+
+  test('real ME/EE/CS explanatory rules keep needs_review with precise explanations', () => {
+    const results = (spec: { course_rules: readonly DegreeRule[] },
+      context: DegreeRuleContext = {}) =>
+      Object.fromEntries(evaluateDegreeRules(spec.course_rules, context)
+        .map(r => [r.rule_id, r]));
+    // ME rules are not carried to its board; CS is draft with no board; EE
+    // is draft and its policy rules ride the board. All stay needs_review
+    // in every context — only the explanation is now precise.
+    const me = results(meSpec as never, {
+      placements: [at('0542-3243', 3), at('0512-4362', 5)],
+    });
+    expect(me['prereq-sub-0512-4362-0542-3243'].status).toBe('needs_review');
+    expect(me['prereq-sub-0512-4362-0542-3243'].explanation).toContain('0542-3243');
+    expect(me['exempt-music-tech-shaar-ruach'].status).toBe('needs_review');
+    expect(me['exempt-music-tech-shaar-ruach'].explanation).toContain('music_tech');
+    for (const spec of [meSpec, eeSpec] as never[]) {
+      const byId = results(spec);
+      expect(byId['prereq-before-or-concurrent'].status).toBe('needs_review');
+      expect(byId['prereq-before-or-concurrent'].explanation).toContain('במקביל');
+      expect(byId['prereq-conditional-reserve-or-eligible-student'].status)
+        .toBe('needs_review');
+      expect(byId['prereq-conditional-reserve-or-eligible-student'].explanation)
+        .toContain('active reserve duty');
+    }
+    const cs = results(csSpec as never, { placements: [at('0368-3030', 5)] });
+    expect(cs['core-substitutes-elective-one-way'].status).toBe('needs_review');
+    expect(cs['core-substitutes-elective-one-way'].explanation).toContain('cs_core');
+    expect(cs['core-substitutes-elective-one-way'].explanation)
+      .toContain('הכיוון ההפוך אינו מותר');
+    for (const result of [...Object.values(me), ...Object.values(cs)]) {
+      expect(result.explanation).not.toContain('אינו נתמך בהערכה האוטומטית');
+    }
+  });
 });

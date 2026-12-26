@@ -42,9 +42,14 @@ to live by this work; every program still passes its own live gate
   eligibility — cohort/program membership, average, recommended-plan
   completion, registration — stays `needs_review`). Unknown params block
   pass but never fail; unknown kinds are `needs_review`, never a
-  fabricated pass. `language_requirement` is deliberately not evaluated:
-  it explains itself in `needs_review` but can never pass or fail without
-  language-of-instruction data.
+  fabricated pass. The other 4 kinds are deliberately not evaluated:
+  `language_requirement`, `prerequisite_substitute`,
+  `general_requirement_exemption` and `prerequisite_policy` each explain
+  their recorded params in `needs_review` but can never pass or fail
+  without their missing data models (language of instruction; prerequisite
+  graph, substitute recognition and category-quota accounting; program/
+  cluster membership and granted exemptions; attendance/exam-eligibility,
+  student status and conditional approvals).
 - **Category and group minimums**: spec categories + `group_minimums`
   (ME `core: 6`, EE `track: 12`) flow to board metadata and become planner
   goals and requirement results (`requirements_recompute.ts`,
@@ -83,8 +88,15 @@ to live by this work; every program still passes its own live gate
    board-carries check flags it); minimums are course-count only.
 7. **4 kinds have no pass/fail evaluator** (`prerequisite_substitute`,
    `general_requirement_exemption`, `language_requirement`,
-   `prerequisite_policy`). Most are blocked on missing student/data models
-   (approvals, language of instruction), not on code shape — see the EE
+   `prerequisite_policy`). All four now have explanatory branches: they
+   state their recorded params (e.g. the CS one-way core-instead-of-
+   elective substitution, the ME music_tech שאר רוח exemption, the
+   before-or-concurrent and conditional-study prerequisite policies) and
+   name the missing evidence in `needs_review`, instead of the generic
+   unsupported-kind message. They stay classified `unsupported_kind`, so
+   the inventory counts below are unchanged. They are blocked on missing
+   student/data models (approvals, exemptions granted, language of
+   instruction, prerequisite graph), not on code shape — see the EE
    triage table. The `annual`/`study_duration`/`load_limit`/
    `cohort_restriction` branches check only what the placement context
    evidences; their approval/baseline/level/personal-eligibility
@@ -93,8 +105,9 @@ to live by this work; every program still passes its own live gate
    changed. The `equivalent_to` branch likewise flipped no `enforced_by`:
    the one recorded rule (ME `equiv-0542-1510-0509-1510`, `params: {}`)
    classifies `evaluated` and passes on an empty/one-course plan, but ME
-   rules still do not ride its live board. `language_requirement` explains
-   itself but never certifies.
+   rules still do not ride its live board. The four explanatory kinds
+   explain themselves but never certify, and no `enforced_by` value
+   changed for them either.
 8. **Program-keyed code outside rules**: interest-profile resolver selection
    (`generate_plan_interest_evaluation.ts`, falls back to ME), EE explorer
    page imports, program registry/defaults and the EE servable flag. A CS
@@ -151,10 +164,16 @@ layer the next steps build on.
    `annual` / `study_duration` / `load_limit` are done (board-shape and
    course-count caps; load baseline + approvals and course-level data
    remain unmodeled), and `equivalent_to` is done (double-selection of
-   equivalents fails; no credit is inferred). Next: `language_requirement` (needs
-   language-of-instruction data), `cohort_restriction` (needs intake-cohort
-   model). Each is a small PR: schema params + evaluator branch + golden
-   tests on real spec data.
+   equivalents fails; no credit is inferred), `cohort_restriction` is done
+   (explicit window checked; personal eligibility needs an intake-cohort
+   model), and the remaining four kinds (`language_requirement`,
+   `prerequisite_substitute`, `general_requirement_exemption`,
+   `prerequisite_policy`) have explanatory branches only. Promoting any of
+   them to pass/fail is gated on its data model (language of instruction;
+   prerequisite graph + recognition + category quotas; membership +
+   granted exemptions; attendance/exam-eligibility + student status +
+   conditional approvals). Each is a small PR: schema params + evaluator
+   branch + golden tests on real spec data.
 5. **CS program as the generalization proof**: spec + categories + rules
    only; any new program-keyed code it forces is the remaining hardcoded
    surface to extract. Still behind its own live gate before opening.

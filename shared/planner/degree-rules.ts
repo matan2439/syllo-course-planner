@@ -98,7 +98,14 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * fail honestly. It stays out of EVALUATED_DEGREE_RULE_KINDS (which means
  * "can pass or fail") and always returns a structured needs_review naming
  * what is required and what evidence is missing, instead of the generic
- * unsupported-kind message.
+ * unsupported-kind message. The same holds for the other three kinds with
+ * no pass/fail evaluator — `prerequisite_substitute` (no prerequisite
+ * graph, substitute recognition, or category-quota accounting in the
+ * context), `general_requirement_exemption` (no program/cluster membership
+ * or granted-exemption model) and `prerequisite_policy` (no prerequisite
+ * graph, attendance/exam-eligibility, student-status or conditional-
+ * approval model): each explains its recorded params in needs_review and
+ * never fabricates a pass, a fail, an approval or an exemption.
  */
 export function evaluateDegreeRules(
   rules: readonly DegreeRule[],
@@ -442,6 +449,129 @@ export function evaluateDegreeRules(
           `${appliesTo !== undefined ? ` (${String(appliesTo)})` : ''}; ` +
           'בהערכה אין נתון שפת הוראה לקורסים, ולכן לא ניתן לאמת את הדרישה.' +
           (unknown.length ? ` תנאים נוספים אינם נבדקים (${unknown.join(', ')}).` : ''));
+      }
+      case 'prerequisite_substitute': {
+        // Explanatory only, in both recorded shapes: a course whose
+        // prerequisite may be recognized through a substitute course (ME
+        // 0512-4362 via 0542-3243), and a one-way category substitution
+        // (CS core instead of elective, never the reverse). The context
+        // carries neither a prerequisite graph / recognition approval nor
+        // category assignment and credit quotas for placed courses, so
+        // placement or completion alone can never certify either shape.
+        const { course, accepted_prerequisite: accepted,
+          from_category: fromCategory, to_category: toCategory,
+          one_way: oneWay, reverse_allowed: reverseAllowed,
+          also_completes_total_from: completesTotalFrom } = params;
+        const recognized = ['course', 'accepted_prerequisite', 'from_category',
+          'to_category', 'one_way', 'reverse_allowed', 'also_completes_total_from'];
+        const unknown = unknownParams(recognized);
+        const unknownSuffix = unknown.length
+          ? ` תנאים נוספים אינם נבדקים (${unknown.join(', ')}).` : '';
+        const malformed = () => review(
+          'כלל תחליף הקדם אינו מגדיר תחליף תקין: קורס וקדם מוכר מתוך רשימת הקורסים, או החלפת קטגוריות תקינה.');
+        if (!ids.size || ids.size !== rule.course_ids.length || ![...ids].every(courseId)) {
+          return malformed();
+        }
+        const courseForm = course !== undefined || accepted !== undefined;
+        const categoryForm = fromCategory !== undefined || toCategory !== undefined ||
+          oneWay !== undefined || reverseAllowed !== undefined ||
+          completesTotalFrom !== undefined;
+        if (courseForm === categoryForm) return malformed();
+        if (courseForm) {
+          if (!courseId(course) || !courseId(accepted) || course === accepted ||
+              !ids.has(course) || !ids.has(accepted)) return malformed();
+          return review(`לפי הכלל ניתן להכיר ב־${accepted} כקדם ל־${course}; ` +
+            'בהערכה אין מודל של רשימת דרישות הקדם, הכרה בתחליף או אישור הכרה, ' +
+            'ולכן שיבוץ או השלמה של הקורסים לבדם אינם מאמתים את ההכרה.' + unknownSuffix);
+        }
+        if (!courseId(fromCategory) || !courseId(toCategory) || fromCategory === toCategory ||
+            (oneWay !== undefined && typeof oneWay !== 'boolean') ||
+            (reverseAllowed !== undefined && typeof reverseAllowed !== 'boolean') ||
+            (completesTotalFrom !== undefined &&
+             !(Array.isArray(completesTotalFrom) && completesTotalFrom.length > 0 &&
+               completesTotalFrom.every(courseId) &&
+               new Set(completesTotalFrom).size === completesTotalFrom.length))) {
+          return malformed();
+        }
+        const direction = [
+          `קורס מ־${fromCategory} יכול להחליף קורס מ־${toCategory}`,
+          ...(oneWay === true ? ['בכיוון אחד בלבד']
+            : oneWay === false ? ['ההחלפה אינה מוגדרת כחד־כיוונית'] : []),
+          ...(reverseAllowed === false ? ['הכיוון ההפוך אינו מותר']
+            : reverseAllowed === true ? ['הכיוון ההפוך מותר לפי הכלל'] : []),
+          ...(Array.isArray(completesTotalFrom)
+            ? [`השלמת סך התואר יכולה לבוא מ־${completesTotalFrom.join(', ')}`] : []),
+        ].join('; ');
+        return review(`לפי הכלל, ${direction}; ` +
+          'בהערכה אין שיוך קטגוריות, מינימומי קטגוריות ומכסת ש"ס לקורסים המשובצים, ' +
+          'ולכן לא ניתן לאמת את כיוון ההחלפה מול מינימומי הקטגוריות והמכסה.' + unknownSuffix);
+      }
+      case 'general_requirement_exemption': {
+        // Explanatory only (ME music_tech exempt from שאר רוח): the context
+        // carries no program/cluster membership and no granted-exemption
+        // model, so neither "exempt" nor "requirement still owed" can be
+        // evidenced. No exemption is ever inferred from placements.
+        const { program, requirement } = params;
+        if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            !courseId(program) || !courseId(requirement)) {
+          return review('כלל פטור הדרישה הכללית אינו מגדיר תוכנית ודרישה תקינות.');
+        }
+        const requirementName = requirement === 'general_requirement'
+          ? 'שאר רוח (general_requirement)' : String(requirement);
+        const unknown = unknownParams(['program', 'requirement']);
+        return review(`לפי הכלל, תלמידי ${String(program)} פטורים מדרישת ${requirementName}; ` +
+          'בהערכה אין נתון שיוך לתוכנית או למקבץ ואין מודל של פטור שניתן בפועל, ' +
+          'ולכן לא ניתן לאמת שהפטור חל או שהדרישה נסגרה.' +
+          (unknown.length ? ` תנאים נוספים אינם נבדקים (${unknown.join(', ')}).` : ''));
+      }
+      case 'prerequisite_policy': {
+        // Explanatory only, in both recorded shapes: before-or-concurrent
+        // prerequisites satisfied by attendance + exam eligibility, and
+        // conditional advanced-course study for reserve-duty /
+        // pregnancy-parenthood-eligible students. The context carries no
+        // prerequisite graph, attendance or exam-eligibility data, student
+        // status, or conditional approval — none is invented.
+        const { prerequisite_may_be_concurrent: mayBeConcurrent,
+          satisfied_by: satisfiedBy, applies_to: appliesTo,
+          rule: policyRule } = params;
+        const recognized = ['prerequisite_may_be_concurrent', 'satisfied_by',
+          'applies_to', 'rule'];
+        if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            !recognized.some(key => params[key] !== undefined) ||
+            (mayBeConcurrent !== undefined && typeof mayBeConcurrent !== 'boolean') ||
+            (satisfiedBy !== undefined && !courseId(satisfiedBy)) ||
+            (appliesTo !== undefined &&
+             !(Array.isArray(appliesTo) && appliesTo.length > 0 &&
+               appliesTo.every(courseId) &&
+               new Set(appliesTo).size === appliesTo.length)) ||
+            (policyRule !== undefined && !courseId(policyRule))) {
+          return review('כלל מדיניות הקדם אינו מגדיר מדיניות תקינה: לימוד מקביל, אופן עמידה בקדם, או אוכלוסייה וכלל מותנה.');
+        }
+        const parts: string[] = [];
+        const missing: string[] = [];
+        if (mayBeConcurrent !== undefined || satisfiedBy !== undefined) {
+          parts.push([
+            ...(mayBeConcurrent === true
+              ? ['קורס קדם יכול להילמד לפני הקורס המתקדם או במקביל אליו']
+              : mayBeConcurrent === false
+                ? ['קורס קדם אינו יכול להילמד במקביל לקורס המתקדם'] : []),
+            ...(satisfiedBy !== undefined
+              ? [`עמידה בקדם מוגדרת כ־${String(satisfiedBy)}`] : []),
+          ].join('; '));
+          missing.push('רשימת דרישות קדם לכל קורס', 'נתון נוכחות וזכאות לבחינה בקורס הקדם');
+        }
+        if (appliesTo !== undefined || policyRule !== undefined) {
+          parts.push([
+            ...(Array.isArray(appliesTo) ? [`חל על: ${appliesTo.join(', ')}`] : []),
+            ...(policyRule !== undefined ? [String(policyRule)] : []),
+          ].join('; '));
+          missing.push('סטטוס התלמיד', 'אישור לימוד מותנה והשלמת חובות קורס הקדם');
+        }
+        const unknown = unknownParams(recognized);
+        if (unknown.length) missing.push(`תנאים נוספים שאינם נבדקים (${unknown.join(', ')})`);
+        return review(`לפי הכלל, ${parts.join('; ')}; ` +
+          `בהערכה אין נתון לאימות: ${missing.join('; ')}, ` +
+          'ולכן שיבוץ או השלמה של קורסים לבדם אינם מאמתים את מדיניות הקדם.');
       }
       default:
         return review(`סוג הכלל ${rule.kind} אינו נתמך בהערכה האוטומטית.`);

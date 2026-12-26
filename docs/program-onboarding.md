@@ -16,7 +16,7 @@ maps the rule layer in detail.
 | שאר רוח / general requirement | spec `general_requirement` (+ per-program verified catalog) | general-requirement pool, placeholders until verified |
 | Double counting | spec `double_counting`, `allowed_double_counted` | consistency check |
 | Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (9 kinds today), planner severity from schema |
-| Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` rules | prerequisite enforcement (facts-driven); `equivalent_to` evaluator fails selecting two equivalents together |
+| Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` / `prerequisite_policy` rules | prerequisite enforcement (facts-driven); `equivalent_to` evaluator fails selecting two equivalents together; substitute/policy rules explain themselves in `needs_review` until a prerequisite-graph/recognition/status model exists |
 | Assessment / grade history | course facts (syllabus summaries, averages) | course details; missing = stated "לא ידוע", never invented |
 | Evidence + coverage | `evidence.json`, spec `coverage`, `known_gaps`, `source_conflicts` | `degree.py check` coverage/freshness/consistency/plannability |
 | Live gate | registry `status: draft → live` | `degree.py publish`: build live, other live degrees byte-unchanged, every check PASS live, RELEASE.md |
@@ -71,9 +71,15 @@ asymmetry), EE draft 8/10 (unenforced rules + live gate), CS draft 5/10
   `equivalent_to` got its branch too: two equivalents selected together
   fail (double count), at most one passes, no credit inferred, and the
   recorded ME rule's `enforced_by: none` is unchanged.
-  `language_requirement` explains itself in `needs_review` but is
-  deliberately not an evaluated kind: without language-of-instruction
-  data it can never pass or fail.
+  All four kinds without a pass/fail evaluator (`language_requirement`,
+  `prerequisite_substitute`, `general_requirement_exemption`,
+  `prerequisite_policy`) explain their recorded params in `needs_review`
+  and name the missing evidence, but are deliberately not evaluated
+  kinds: without their data models (language of instruction; prerequisite
+  graph, recognition and category quotas; program/cluster membership and
+  granted exemptions; attendance/exam-eligibility, student status and
+  conditional approvals) they can never pass or fail, and no approval or
+  exemption is invented.
 - Institution adapters: TAU sources are wired; a new university needs its
   scraper/facts adapter (program index, course facts, syllabus), after which
   degrees there onboard the same way.
@@ -95,7 +101,9 @@ must keep legacy key names declares them as spec data (`group_legacy_keys`, ME
 `core` → `core_courses_total_min`/`core_categories`), with `spec_to_program`
 output pinned byte-identical for ME/EE/CS. Evaluator branches for
 `annual`/`study_duration`/`load_limit`/`equivalent_to`/`cohort_restriction`
-are in (9 of 13 kinds evaluated, `language_requirement` explanatory only;
+are in (9 of 13 kinds evaluated, the other 4 — `language_requirement`,
+`prerequisite_substitute`, `general_requirement_exemption`,
+`prerequisite_policy` — explanatory only;
 see `docs/generalized-rules-engine.md`), with
 approval/baseline/level/personal-eligibility conditions
 still `needs_review` and no `enforced_by` value flipped.
