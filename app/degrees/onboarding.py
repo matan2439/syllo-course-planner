@@ -15,7 +15,7 @@ from app.degrees.spec import DegreeSpec
 
 # Rule kinds the shared evaluator interprets generically today
 # (shared/planner/degree-rule-schema.ts EVALUATED_DEGREE_RULE_KINDS).
-EVALUATED_RULE_KINDS = {"mutually_exclusive", "distinct_categories",
+EVALUATED_RULE_KINDS = {"mutually_exclusive", "equivalent_to", "distinct_categories",
                         "year_restriction", "offering_window", "annual",
                         "study_duration", "load_limit"}
 
