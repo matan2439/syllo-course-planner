@@ -50,6 +50,7 @@
   "jest": {
     "preset": "ts-jest",
     "testEnvironment": "node",
+    "maxWorkers": 2,
     "testMatch": [
       "**/tests/api/**/*.test.ts"
     ]
