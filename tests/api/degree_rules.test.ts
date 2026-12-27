@@ -266,7 +266,7 @@ describe('generic degree rules', () => {
     expect(results).toHaveLength(eeSpec.course_rules.length);
     expect(byId['core-four-distinct-tracks']).toBe('fail');
     expect(byId['labs-two-distinct-tracks']).toBe('fail'); // No labs selected yet: completeness, like core.
-    expect(byId['excl-0512-4506-as-printed']).toBe('needs_review');
+    expect(byId['excl-0512-4506-0512-4507']).toBe('pass'); // Neither overlap course selected.
     expect(byId['year-0509-4010']).toBe('needs_review');
     expect(byId['english-two-courses']).toBe('needs_review');
   });
