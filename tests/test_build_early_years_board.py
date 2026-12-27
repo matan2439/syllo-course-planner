@@ -115,6 +115,7 @@ def test_official_years_from_evidence_reads_listing_paths():
         "TRACK": {3}, "LAB": {3, 4}, "EARLY": {2}}
 
 
+# Combined #255+#256: window-confined repository AND cohort rule on one board.
 def test_ee_early_board_repository_is_window_only():
     # Spec-native EE: mandatory rows come from the spec, so category
     # confinement must come from evidence years — track/lab categories
