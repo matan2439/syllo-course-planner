@@ -60,8 +60,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683133&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368313301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368313301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": null,
           "program_category_name_he": null,
@@ -71,7 +73,9 @@
           "offered_in_year": true,
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | ציון: 60% בחינה סופית שאותה חייבים לעבור ו40% פרוייקט.",
+          "syllabus_ai_analysis_status": "pending"
         }
       ],
       "total_weekly_hours": 4,
@@ -4613,7 +4617,140 @@
         "official_data_year": 2026
       }
     ],
-    "board_data_version": "8b3f3c1f03ee609a"
+    "degree_rules": [
+      {
+        "rule_id": "core-substitutes-elective-one-way",
+        "kind": "prerequisite_substitute",
+        "course_ids": [
+          "0368-3030",
+          "0368-3049",
+          "0368-3065",
+          "0368-3075",
+          "0368-3077",
+          "0368-3080",
+          "0368-3102",
+          "0368-3168",
+          "0368-3173",
+          "0368-3175",
+          "0368-3236",
+          "0368-3241",
+          "0368-3273"
+        ],
+        "params": {
+          "from_category": "cs_core",
+          "to_category": "cs_elective",
+          "one_way": true,
+          "reverse_allowed": false,
+          "also_completes_total_from": [
+            "cs_elective",
+            "cs_core"
+          ]
+        },
+        "source_ids": [
+          "tau:7583:2026:rama:9:hesber:52d83df05b46",
+          "tau:7583:2026:rama:12:hesber:1fa57395f65e",
+          "tau:7583:2026:rama:13:hesber:03e363edf215"
+        ],
+        "enforced_by": "none",
+        "note": "TAU (rama 9/12/13 hesber): a core course may always be taken instead of a CS elective, but not the reverse (ניתן תמיד ללמוד קורסי ליבה במקום בחירה, אך לא להיפך). If a chosen core/math course is 3 ש\"ס, the degree total is completed from elective/core courses. Nothing enforces the one-way substitution: the board checks each category minimum separately (and min_credits is not read by board validation at all), so a plan short on core but long on electives can look complete. Recorded under prerequisite_substitute, the closest existing kind; there is no category-substitution kind yet."
+      },
+      {
+        "rule_id": "merhivei-daat-max-one",
+        "kind": "load_limit",
+        "course_ids": [
+          "0368-3092",
+          "0368-3123",
+          "0368-3245"
+        ],
+        "params": {
+          "max_courses": 1,
+          "scope": "degree"
+        },
+        "source_ids": [
+          "tau:7583:2026:rama:13:kurs:0368-3092:hearakurs:d88fa2ef3cfc",
+          "tau:7583:2026:rama:13:kurs:0368-3123:hearakurs:d88fa2ef3cfc",
+          "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:d88fa2ef3cfc"
+        ],
+        "enforced_by": "evaluator",
+        "note": "TAU (rama 13 course notes): these CS electives are מרחיבי דעת; a student may take only one course from that list. Enforced by the generic evaluator as a degree-scope load_limit (max_courses 1 over the three listed courses), carried to the board via ui.validate_course_rules (2026-12-27). The descriptive group label lives in this note, not params: an unmodeled param would make the evaluator claim dishonest."
+      },
+      {
+        "rule_id": "english-two-courses",
+        "kind": "language_requirement",
+        "course_ids": [],
+        "params": {
+          "language": "en",
+          "min_courses": 2
+        },
+        "source_ids": [
+          "docs/cs-tau-source-audit.md",
+          "tau:7583:2026:rama:7:hesber:a41ff1cefaa7",
+          "tau:7583:2026:rama:15:hesber:19e3ad90c341",
+          "tau:7583:2026:rama:16:hesber:5b5afcb8ba1d"
+        ],
+        "enforced_by": "none",
+        "note": "TAU: during the degree a student must successfully complete two courses taught in English from the fields of the study track (faculty regulations §3.26, read 2026-12-27 as the pdf:* evidence items; cohorts starting תשע\"ט-תשפ\"א owe one course, the duty applies from תשפ\"ב). The תשפ\"ז cache confirms English instruction for 0368-2161 Software Project (rama 7), all workshops (rama 15) and all seminars (rama 16); which courses count toward the two is unverified. The board has no language-of-instruction field."
+      },
+      {
+        "rule_id": "year-two-gate",
+        "kind": "year_restriction",
+        "course_ids": [
+          "0366-1101",
+          "0366-1111",
+          "0368-1105",
+          "0368-1118",
+          "0366-1102",
+          "0366-1112",
+          "0368-1119",
+          "0368-2157",
+          "0368-2158"
+        ],
+        "params": {
+          "gate_year": 2,
+          "complete_year": 1,
+          "max_semesters": 3,
+          "min_weighted_average": 70,
+          "exception": "teaching committee approval"
+        },
+        "source_ids": [
+          "docs/cs-tau-source-audit.md"
+        ],
+        "enforced_by": "none",
+        "note": "TAU (docs/cs-tau-source-audit.md, from the תשפ\"ו ידיעון PDF; not in the תשפ\"ז program-tree cache, faculty regulations PDF unread): admission to year 2 requires completing all year-1 courses within at most three academic semesters with a weighted average of 70 or more; registering for year-2 courses before finishing year-1 obligations needs teaching-committee approval. The boards place courses by year but model neither grades nor this gate."
+      },
+      {
+        "rule_id": "excl-0368-3273-0365-2304",
+        "kind": "mutually_exclusive",
+        "course_ids": [
+          "0368-3273",
+          "0365-2304"
+        ],
+        "params": {},
+        "source_ids": [
+          "tau:7583:2026:rama:10:kurs:0368-3273:hearakurs:fddf86837b9d",
+          "tau:7583:2026:rama:12:kurs:0368-3273:hearakurs:fddf86837b9d",
+          "tau:7583:2026:rama:14:kurs:0368-3273:hearakurs:fddf86837b9d",
+          "tau:7583:2026:rama:9:kurs:0368-3273:hearakurs:fddf86837b9d"
+        ],
+        "enforced_by": "evaluator",
+        "note": "TAU (rama 9/10/12/14 course note): 0368-3273 cannot be taken by a student who took 0365-2304 (מבוא לאופטימיזציה לא לינארית); significant content overlap. Enforced by the generic evaluator (mutually_exclusive), carried to the board via ui.validate_course_rules (2026-12-27)."
+      },
+      {
+        "rule_id": "excl-0368-3095-0368-3079",
+        "kind": "mutually_exclusive",
+        "course_ids": [
+          "0368-3095",
+          "0368-3079"
+        ],
+        "params": {},
+        "source_ids": [
+          "tau:7583:2026:rama:13:kurs:0368-3095:idkunkurs:962fc158da89"
+        ],
+        "enforced_by": "evaluator",
+        "note": "TAU (rama 13 course update): 0368-3095 cannot be taken by a student who took 0368-3079 (אבטחת מוצרים ושירותים דיגיטליים). Enforced by the generic evaluator (mutually_exclusive), carried to the board via ui.validate_course_rules (2026-12-27)."
+      }
+    ],
+    "board_data_version": "cdc7e73cd89acf9f"
   },
   "summary": {
     "total_courses": 1,
