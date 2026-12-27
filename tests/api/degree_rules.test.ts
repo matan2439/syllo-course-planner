@@ -212,10 +212,26 @@ describe('generic degree rules', () => {
     expect(evaluate(r, { placements: [at('a', 4), at('a', 1)] }).status).toBe('fail');
   });
 
-  test.each(['min_average', 'admission_interview', 'future_condition'])('unmodeled %s never becomes a timing pass', key => {
-    const r = rule('year_restriction', ['a'], { years: [4], [key]: true });
+  // Personal eligibility on a year rule (EE 0509-4010) is recognized like
+  // cohort conditions: timing can fail, selected inside the window stays
+  // needs_review naming the missing evidence, unselected passes. An
+  // unrecognized extra condition still blocks pass the same way.
+  test.each([
+    ['min_average', 85], ['admission_interview', true], ['future_condition', true],
+  ] as const)('eligibility %s never becomes a timing pass', (key, value) => {
+    const r = rule('year_restriction', ['a'], { years: [4], [key]: value });
     expect(evaluate(r, { placements: [at('a', 7)] }).status).toBe('needs_review');
     expect(evaluate(r, { placements: [at('a', 6)] }).status).toBe('fail');
+    if (key !== 'future_condition') {
+      expect(evaluate(r).status).toBe('pass'); // Not selected: restriction does not apply.
+    }
+  });
+
+  test('malformed eligibility params on a year rule stay needs_review', () => {
+    const bad = rule('year_restriction', ['a'], { years: [4], min_average: true });
+    expect(evaluate(bad, { placements: [at('a', 6)] }).status).toBe('needs_review');
+    const badInterview = rule('year_restriction', ['a'], { years: [4], admission_interview: 'yes' });
+    expect(evaluate(badInterview, { placements: [at('a', 7)] }).status).toBe('needs_review');
   });
 
   test('enforces the EE offering-window course cap without counting duplicate ids', () => {

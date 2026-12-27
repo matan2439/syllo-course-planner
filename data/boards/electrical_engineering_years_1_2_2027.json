@@ -6422,8 +6422,8 @@
         "source_ids": [
           "tau:7622:2026:rama:41:kurs:0509-4010:hearakurs:ede4eaeafe57"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 0509-4010 can be taken only in year 4, with an average of 85+, after an admission interview. The board's track placement does not restrict it to year 4."
+        "enforced_by": "evaluator",
+        "note": "TAU: 0509-4010 can be taken only in year 4, with an average of 85+, after an admission interview. The board's track placement does not restrict it to year 4. The year-4 timing is checked by the generic evaluator; the average and interview stay needs_review when the course is selected (no student evidence in the planner)."
       },
       {
         "rule_id": "year-0512-3000",

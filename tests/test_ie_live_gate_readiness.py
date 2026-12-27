@@ -10,12 +10,13 @@ to satisfy a gate.
 
 IE state (2026-12-27): registered draft as data only (tcid 8913 verified,
 182 = 152 mandatory + 24 clusters with at least 15 core + 6 שאר רוח),
-evidence + coverage fully mapped (633/633, like ME/EE/CS). Still missing
-before live: the mandatory course list and official facts, cluster
-minimums/core tagging and course pools, a verified שאר רוח catalog,
-prerequisites, boards, and Matan's decision on IE interest areas in the
-ontology. ``docs/industrial-engineering-tau-source-audit.md`` records the
-source audit.
+evidence + coverage fully mapped (633/633, like ME/EE/CS), the 38-course
+mandatory list and the cluster pools/minimums mapped as generic categories,
+and official facts refreshed live for all 64 referenced courses. Still
+missing before live: a verified שאר רוח catalog, prerequisites/assessment,
+boards, the nested-minimum totals double-count, and Matan's decision on IE
+interest areas in the ontology. ``docs/industrial-engineering-tau-source-audit.md``
+records the source audit.
 
 When IE goes live, the registry-driven live gates take over: move any
 still-open pins there and delete this file. The draft-status assertion below
@@ -29,8 +30,11 @@ from app.degrees.checks import (
     check_coverage,
     check_degree_length,
     check_known_gaps,
+    check_mandatory_offered,
     check_rules_enforced,
+    check_totals,
 )
+from app.degrees.facts import load_program_facts
 from app.degrees.evidence import EvidenceItem
 from app.degrees.registry import get_program
 from app.degrees.spec import MappedTo, load_spec, spec_path
@@ -41,12 +45,16 @@ PROGRAM_ID = "industrial_engineering_2027"
 
 KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board"}
 
-# Categories recorded by name only: no minimums, no course pools yet.
+# Cluster pools plus the nested official minimums as generic categories:
+# 24 ש"ס from the three clusters, at least 15 of them core-tagged. The
+# faculty-elective nano-satellites course has no course code in the tree,
+# so it stays a course_rule only (no empty category).
 KNOWN_CATEGORIES = {
-    "operations_systems": (None, None, 0),
-    "management": (None, None, 0),
-    "information_systems": (None, None, 0),
-    "faculty_elective": (None, None, 0),
+    "operations_systems": (0, None, 8),
+    "management": (0, None, 9),
+    "information_systems": (0, None, 9),
+    "elective_clusters": (0, 24.0, 26),
+    "elective_clusters_core": (0, 15.0, 10),
 }
 
 # Seven faculty-wide rules from Terms_BA.pdf (the identical PDF EE maps) plus
@@ -65,8 +73,8 @@ KNOWN_UNENFORCED_RULES = {
 }
 
 KNOWN_GAPS = {
-    "mandatory-and-facts-not-mapped",
-    "cluster-minimums-and-core-not-mapped",
+    "mandatory-hours-source-inconsistency",
+    "cluster-minimums-nested-totals-check",
     "general-requirement-catalog-unverified",
     "english-requirement-not-in-evidence",
     "prerequisites-equivalences-not-mapped",
@@ -109,7 +117,9 @@ def test_quota_categories_and_general_requirement():
     # Verified from the faculty regulations PDF sentences, not copied.
     assert spec.catalog_year_policy == "start_year"
     assert spec.group_minimums == {}
-    assert spec.mandatory_courses == []
+    assert len(spec.mandatory_courses) == 38
+    either = {m.course_id for m in spec.mandatory_courses if m.semester == "either"}
+    assert either == {"0571-4126", "0571-4152"}  # half cohort each semester
     categories = {
         cat.category_id: (cat.min_courses, cat.min_credits, len(cat.course_ids))
         for cat in spec.categories
@@ -178,3 +188,36 @@ def test_evidence_coverage_fully_mapped():
     assert result.passed and result.problems == []
     ims = [i for i in items if i.id.startswith("tau:ims:")]
     assert len(ims) == 64 and all(i.data.get("not_fetched") for i in ims)
+
+
+def test_official_facts_and_nested_totals_pin():
+    """Facts refreshed live 2026-12-27 for all 64 referenced courses.
+
+    Credits/weekly hours match the evidence listings; the 5 not-offered
+    cluster courses are exactly the ones whose listing notes say לא יינתן
+    בתשפ"ז. check_totals double-counts the nested 15-inside-24 cluster
+    minimum (144 mandatory mishkal + 24 + 15 + 6 = 189 > 182): pinned
+    exactly, the official data is not weakened to pass the gate.
+    """
+    spec = _spec()
+    facts = load_program_facts(2026, "8913")
+    referenced = {m.course_id for m in spec.mandatory_courses} | {
+        c for cat in spec.categories for c in cat.course_ids}
+    assert len(referenced) == 64
+    assert referenced <= set(facts)
+    not_offered = {c for c in referenced
+                   if facts[c]["offering"]["status"] == "not_offered"}
+    assert not_offered == {"0571-4153", "0571-4164", "0571-4193",
+                           "0571-4245", "0571-4805"}
+    totals = check_totals(spec, facts)
+    assert not totals.passed
+    assert totals.problems == [
+        "minimum required 189 exceeds total 182 "
+        "(mandatory 144 + elective_clusters 24 + elective_clusters_core 15 "
+        "+ general 6)"
+    ]
+    offered = check_mandatory_offered(spec, facts)
+    assert {p.rsplit(" ", 1)[-1] for p in offered.problems} == {
+        "A", "B"}  # semester letters; courses pinned below
+    assert {p.split()[1] for p in offered.problems} == {
+        "0571-2804", "0571-3802", "0571-2119", "0571-3137"}

@@ -3985,6 +3985,166 @@
       }
     }
   },
+  "0509-1424": {
+    "ims": {
+      "name_he": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509142401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091424&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 6.5,
+          "teaching_format": [
+            {
+              "hours": 5,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 7
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0509-1445": {
+    "ims": {
+      "name_he": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144501&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091445&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0509-1446": {
+    "ims": {
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144601&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091446&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 5.5,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0509-1447": {
+    "ims": {
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091447&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 5.5,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0509-1624": {
     "ims": {
       "name_he": "אלגברה ליניארית להנדסה מכנית",
@@ -4428,6 +4588,73 @@
         },
         "timetable": [
           "A",
+          "B"
+        ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3.5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0509-1827": {
+    "ims": {
+      "name_he": "פיזיקה לתלמידי הנדסת תעשייה וניהול",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091827&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 5.5,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
           "B"
         ]
       }
@@ -10234,6 +10461,33 @@
         "timetable": [
           "A"
         ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
       }
     }
   },
@@ -10936,6 +11190,29 @@
           "source": "program_timetable",
           "status": "offered",
           "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8715"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור ותרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
         },
         "program": {
           "credits": 4,
@@ -11843,6 +12120,86 @@
       }
     }
   },
+  "0571-1804": {
+    "ims": {
+      "name_he": "כלכלה למהנדסי תעשייה",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571180401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711804&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-1817": {
+    "ims": {
+      "name_he": "מבוא להנדסת תעשייה וניהול",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711817&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3.5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0571-1818": {
     "ims": {
       "name_he": "מבני נתונים",
@@ -11879,6 +12236,776 @@
         },
         "timetable": [
           "B"
+        ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3.5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-1819": {
+    "ims": {
+      "name_he": "חשבונאות תעשייתית ותמחיר",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181901&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711819&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4.5,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-2102": {
+    "ims": {
+      "name_he": "הנדסת שיטות",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571210201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712102&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4.5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-2119": {
+    "ims": {
+      "name_he": "מבוא למימון וכלכלה הנדסית",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571211901&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712119&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-2120": {
+    "ims": {
+      "name_he": "תכנון מערכות בסיסי נתונים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212001&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712120&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3.5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-2122": {
+    "ims": {
+      "name_he": "התנהגות ארגונית",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712122&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-2123": {
+    "ims": {
+      "name_he": "הנדסת מערכות מידע",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712123&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3.5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-2124": {
+    "ims": {
+      "name_he": "ניתוח וניהול מוצרים דיגיטליים",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712124&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-2803": {
+    "ims": {
+      "name_he": "מבוא להסתברות",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712803&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 5.5,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-2804": {
+    "ims": {
+      "name_he": "סטטיסטיקה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712804&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4.5,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-2847": {
+    "ims": {
+      "name_he": "מבוא למתמטיקה בדידה",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571284701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712847&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4.5,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-2901": {
+    "ims": {
+      "name_he": "כתיבה טכנית",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571290101&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712901&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 1,
+          "teaching_format": [
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 1
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3110": {
+    "ims": {
+      "name_he": "סימולציה",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571311001&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713110&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3.5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3123": {
+    "ims": {
+      "name_he": "ניתוח מערכות מלאי",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713123&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4.5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3124": {
+    "ims": {
+      "name_he": "ניתוח מערכות ייצור",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713124&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4.5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-3133": {
+    "ims": {
+      "name_he": "אופטימיזציה ומטה יוריסטיקות",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713133&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3134": {
+    "ims": {
+      "name_he": "ניטור סטטיסטי וזיהוי אנומליות",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713134&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3135": {
+    "ims": {
+      "name_he": "ניהול פרוייקטים",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313501&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713135&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-3136": {
+    "ims": {
+      "name_he": "הבטים קוגניטיביים בהנדסת גורמי אנוש",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313601&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713136&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-3137": {
+    "ims": {
+      "name_he": "ניתוח נתונים סטטיסטי",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713137&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
         ]
       }
     }
@@ -11920,6 +13047,583 @@
         "timetable": [
           "B"
         ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-3803": {
+    "ims": {
+      "name_he": "מודלים סטוכסטיים בחקר ביצועים",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571380301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713803&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4107": {
+    "ims": {
+      "name_he": "פרוייקט 1",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571410701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714107&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "פרוייקט"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4116": {
+    "ims": {
+      "name_he": "פרוייקט 2",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411601&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714116&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "פרוייקט"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4117": {
+    "ims": {
+      "name_he": "תכן מפעלים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714117&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4126": {
+    "ims": {
+      "name_he": "מערכות ייצור ממוחשבות",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571412601&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714126&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4138": {
+    "ims": {
+      "name_he": "ניתוח החלטות",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571413801&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714138&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4152": {
+    "ims": {
+      "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714152&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4153": {
+    "ims": {
+      "offered_semesters": [],
+      "status": "not_offered",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714153&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [],
+          "source": "ims",
+          "status": "not_offered",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714153&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0571-4159": {
+    "ims": {
+      "name_he": "מערכות שירות",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415901&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714159&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4160": {
+    "ims": {
+      "name_he": "איחזור מידע ומערכות המלצה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416001&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714160&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4163": {
+    "ims": {
+      "name_he": "מבוא ללמידת מכונה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714163&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4164": {
+    "ims": {
+      "offered_semesters": [],
+      "status": "not_offered",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714164&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [],
+          "source": "ims",
+          "status": "not_offered",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714164&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0571-4166": {
+    "ims": {
+      "name_he": "תכן והערכה של ממשק אדם-מחשב",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416601&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714166&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4172": {
+    "ims": {
+      "name_he": "הנדסת נתוני עתק",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714172&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4173": {
+    "ims": {
+      "name_he": "תורת המשחקים ויישומיה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714173&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1.5,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4.5
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -11955,6 +13659,641 @@
         },
         "timetable": [
           "A"
+        ]
+      },
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4175": {
+    "ims": {
+      "name_he": "ניהול משאבי אנוש",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417501&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714175&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4179": {
+    "ims": {
+      "name_he": "אתיקת נתונים",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417901&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714179&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4182": {
+    "ims": {
+      "name_he": "מבוא ללמידה עמוקה",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714182&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4184": {
+    "ims": {
+      "name_he": "יישומי למידה עמוקה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714184&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4185": {
+    "ims": {
+      "name_he": "כלים ויישומים לניתוח סדרות עתיות",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418501&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714185&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4187": {
+    "ims": {
+      "name_he": "הנדסת נתונים מרחביים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418701&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714187&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4188": {
+    "ims": {
+      "name_he": "ויזואליזציה",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418801&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714188&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4190": {
+    "ims": {
+      "name_he": "מבוא לסטטיסטיקה במימדים גבוהים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419001&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714190&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4191": {
+    "ims": {
+      "name_he": "ניתוח מכרזים ושווקים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419101&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714191&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4193": {
+    "ims": {
+      "offered_semesters": [],
+      "status": "not_offered",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714193&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [],
+          "source": "ims",
+          "status": "not_offered",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714193&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0571-4245": {
+    "ims": {
+      "offered_semesters": [],
+      "status": "not_offered",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714245&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [],
+          "source": "ims",
+          "status": "not_offered",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714245&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0571-4804": {
+    "ims": {
+      "name_he": "מימון חברות",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480401&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714804&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4805": {
+    "ims": {
+      "offered_semesters": [],
+      "status": "not_offered",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714805&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [],
+          "source": "ims",
+          "status": "not_offered",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714805&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0571-4808": {
+    "ims": {
+      "name_he": "דיני עסקים",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480801&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714808&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4811": {
+    "ims": {
+      "name_he": "הנדסת התנהגות",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481101&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714811&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0571-4812": {
+    "ims": {
+      "name_he": "הנדסה שיווקית ומחקר שוק כמותי",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481201&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714812&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0571-4813": {
+    "ims": {
+      "name_he": "בינה מלאכותית יישומית למערכות הנדסיות",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481301&year=2026",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714813&year=2026"
+    },
+    "programs": {
+      "8913": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
         ]
       }
     }
