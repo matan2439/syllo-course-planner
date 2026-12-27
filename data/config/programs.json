@@ -167,6 +167,31 @@
         "mathematics",
         "probability_statistics"
       ]
+    },
+    {
+      "id": "industrial_engineering_2027",
+      "institution": "tau",
+      "base": "industrial_engineering",
+      "year": 2027,
+      "sourceYear": 2026,
+      "nameHe": "תוכנית חד-חוגית בהנדסת תעשייה וניהול",
+      "nameEn": "Industrial Engineering and Management",
+      "track": null,
+      "familyId": "industrial_engineering",
+      "familyDescriptionHe": "תוכנית חד-חוגית בהנדסת תעשייה וניהול",
+      "descriptionHe": "תוכנית חד-חוגית בהנדסת תעשייה וניהול",
+      "yearLabelHe": "2027 (תשפ\"ז)",
+      "boardJsonFile": "industrial_engineering_semester_board_2027.json",
+      "sourceIds": {
+        "tcid": "8913"
+      },
+      "status": "draft",
+      "isFamilyDefault": true,
+      "capabilities": [
+        "manufacturing",
+        "probability_statistics",
+        "ml_ai"
+      ]
     }
   ]
 }

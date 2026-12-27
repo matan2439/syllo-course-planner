@@ -1,0 +1,137 @@
+{
+  "program_id": "industrial_engineering_2027",
+  "institution": "tau",
+  "source_year": 2026,
+  "total_required_credits": 182.0,
+  "degree_years": 4,
+  "catalog_year_policy": null,
+  "mandatory_courses": [],
+  "categories": [
+    {
+      "category_id": "operations_systems",
+      "name_he": "מקבץ תפעול מערכות",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [],
+      "group": null
+    },
+    {
+      "category_id": "management",
+      "name_he": "מקבץ ניהול",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [],
+      "group": null
+    },
+    {
+      "category_id": "information_systems",
+      "name_he": "מקבץ מערכות מידע",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [],
+      "group": null
+    },
+    {
+      "category_id": "faculty_elective",
+      "name_he": "שנה ד' - קורס בחירה פקולטי",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [],
+      "group": null
+    }
+  ],
+  "group_minimums": {},
+  "group_legacy_keys": {},
+  "general_requirement": {
+    "category_id": "shaar_ruach",
+    "name_he": "קורסי שאר רוח",
+    "credits_required": 6,
+    "needs_review": true,
+    "note": "TAU IE (tcid 8913, shana 2026/תשפ\"ז, verified live via tochniot GraphQL 2026-12-27): 182 ש\"ס total = 152 mandatory + 24 from the elective clusters (at least 15 from core courses) + 6 ש\"ס humanities (שאר רוח). The verified course list and min_courses for this program are not mapped yet, so course_ids stays empty and needs_review stays true; the ME/EE catalog is not copied without verification for this program.",
+    "course_ids": []
+  },
+  "double_counting": "forbidden",
+  "allowed_double_counted": [],
+  "ui": {},
+  "legacy": {},
+  "coverage": {},
+  "source_conflicts": [
+    {
+      "course_id": null,
+      "description": "Cluster naming: the program text (hesbernosaf) lists the clusters as תפעול מערכות, ניהול, מחשבים ומערכות מידע, while the section heading (rama 16) says מקבץ מערכות מידע. The category name follows the section heading; whether מחשבים is part of the official cluster name is unresolved. Separately, the department page linked tcid 8422 (the תשפ\"ה catalog, 184 ש\"ס); the official tochniot index and program body for shana 2026 verify tcid 8913 for this program (182 ש\"ס), and 8422 returns no program body for shana 2026, so 8913 is recorded and no 184/190/191 catalog data is used.",
+      "sources": [
+        "tau:8913:2026:rama:16",
+        "docs/industrial-engineering-tau-source-audit.md"
+      ]
+    }
+  ],
+  "course_rules": [],
+  "known_gaps": [
+    {
+      "gap_id": "evidence-coverage-not-committed",
+      "description": "degree.py init resolved tcid 8913 in the official tochniot index (title תוכנית חד-חוגית בהנדסת תעשייה וניהול, ראשון, school 0572, shana 2026/תשפ\"ז, active and visible) and its evidence step collected 633 items live on 2026-12-27, but evidence.json is deliberately not committed in this first registry+spec PR and coverage is empty; evidence + coverage mapping is the next PR.",
+      "source_ids": [
+        "tau:8913:2026:rama:5",
+        "docs/industrial-engineering-tau-source-audit.md"
+      ]
+    },
+    {
+      "gap_id": "mandatory-and-facts-not-mapped",
+      "description": "The 152 ש\"ס mandatory total is verified from the program text, but the mandatory course list by year/semester is not mapped into mandatory_courses yet, and official course facts (credits, offering semesters, assessment, prerequisites) have not been refreshed for this program.",
+      "source_ids": [
+        "tau:8913:2026:rama:1",
+        "tau:8913:2026:rama:2",
+        "tau:8913:2026:rama:3",
+        "tau:8913:2026:rama:4"
+      ]
+    },
+    {
+      "gap_id": "cluster-minimums-and-core-not-mapped",
+      "description": "Verified totals: 24 ש\"ס from the three elective clusters with at least 15 ש\"ס from core courses, and a year-4 faculty-elective section (0-3 ש\"ס). The categories are recorded by name only, with no minimums and no course_ids, until the core/enrichment tagging and the exact mapping to group_minimums/category fields are read from the full text; no minimum is copied from the 184/190/191 catalogs.",
+      "source_ids": [
+        "tau:8913:2026:rama:5",
+        "tau:8913:2026:rama:14",
+        "tau:8913:2026:rama:15",
+        "tau:8913:2026:rama:16",
+        "tau:8913:2026:rama:25"
+      ]
+    },
+    {
+      "gap_id": "general-requirement-catalog-unverified",
+      "description": "6 ש\"ס of שאר רוח/humanities is verified for this program (split 4 ש\"ס in year 2 + 2 ש\"ס in year 3 in the section structure), but the verified course list and min_courses are not mapped; general_requirement stays needs_review with an empty pool and the ME/EE list is not reused without verification.",
+      "source_ids": [
+        "tau:8913:2026:rama:19",
+        "tau:8913:2026:rama:21",
+        "tau:8913:2026:rama:22"
+      ]
+    },
+    {
+      "gap_id": "faculty-regulations-not-read",
+      "description": "Faculty regulations are not mapped yet: English requirement, year-transition gates, catalog_year_policy (left null rather than copied), the final industry project (mandatory/hours/semesters), and course_rules (empty). Rules without an evaluator will be recorded enforced_by none when read, blocking publish by design.",
+      "source_ids": [
+        "docs/industrial-engineering-tau-source-audit.md"
+      ]
+    },
+    {
+      "gap_id": "prerequisites-equivalences-not-mapped",
+      "description": "Prerequisites, parallel-taking allowances, equivalences and substitutes are not mapped yet; they come with the facts refresh and the full program text, not from older catalogs.",
+      "source_ids": [
+        "docs/industrial-engineering-tau-source-audit.md"
+      ]
+    },
+    {
+      "gap_id": "capabilities-partial-ontology-gap",
+      "description": "Registry capabilities are partial and honest: only existing focus areas that genuinely fit part of the program (manufacturing, probability_statistics, ml_ai). There are no IE focus areas (operations/logistics, management, information systems/data) in ACADEMIC_FOCUS_AREAS and no topic-profile catalog is seeded, so IE courses resolve unmatched until Matan approves adding IE areas to the ontology in a separate generic PR.",
+      "source_ids": [
+        "docs/industrial-engineering-tau-source-audit.md"
+      ]
+    },
+    {
+      "gap_id": "boards-not-built",
+      "description": "No boards are built in this PR (no main/early board files, no publicPlanner); boards come only from degree.py build once the spec is complete enough. The program stays draft and is not shown on the live site.",
+      "source_ids": [
+        "docs/program-onboarding.md"
+      ]
+    }
+  ]
+}
