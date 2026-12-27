@@ -7,7 +7,7 @@ shrunk (or the regression is fixed). This file records, per gap, what is missing
 which official source closes it. Nothing here is filled by guessing — a field is only
 written when evidence already in the repo, or an official TAU source, states it.
 
-Last reviewed: 2026-12-24, against `main` at `fa74be6` (EE section; ME sections
+Last reviewed: 2026-12-27 (EE section; ME sections
 reviewed 2026-12-21 against `f3cf434`).
 
 ## Closed 2026-12-21 (evidence already in the repo)
@@ -126,21 +126,25 @@ consistency, and spec-mandatory vs placed (29 courses). Category duplicates
 list, so they are the documented multi-track encoding, not a gap. The remaining
 gaps, each pinned as an exact set:
 
-1. **Missing committed semester board** (`KNOWN_MISSING_SOURCES =
-   {"semester_board"}`). The registry's `boardJsonFile`
-   (`electrical_engineering_semester_board_2027.json`) has no committed file
-   under `data/parsed_json/`; the spec and both window boards are committed.
-   A live flip would fail the committed-data gate on this partial source set.
-   What closes it: committing that semester board through the normal build
-   pipeline, not hand-writing it.
-2. **24 of 29 mandatory courses without assessment information**
-   (`KNOWN_MANDATORY_WITHOUT_ASSESSMENT`). All 21 Years 1-2 mandatory courses
-   (same builder root cause as the 21 ME courses above) plus 0512-3513
-   (מעגלים אלקטרוניים אנלוגיים), 0512-4000 (פרוייקט שלב ב') and 0512-4001
-   (פרוייקט שלב א'). Only 0512-3514, 0512-3526, 0512-3543, 0512-3581 and
-   0512-3582 carry `syllabus_assessment_he`. What closes each: the course's
-   official TAU syllabus page through the existing syllabus pipeline, as for
-   the ME list above. Do not infer an assessment from the course name or type.
+1. ~~Missing committed semester board~~ — closed 2026-12-27:
+   `data/parsed_json/electrical_engineering_semester_board_2027.json` is
+   committed, built by the normal pipeline (`scripts/degree.py build
+   --offline`). That required a generic builder fix: enrichment derived from
+   gitignored caches (syllabus summaries, links, grade signals) is now
+   preserved from the previous committed board when a cache-less build
+   produces empty/default values, instead of being stripped; a first
+   semester board seeds that preservation from the main board.
+2. **4 of 29 mandatory courses without assessment information**
+   (`KNOWN_MANDATORY_WITHOUT_ASSESSMENT`), down from 24 on 2026-12-27: 20
+   closed from their official TAU 2026 syllabus pages through the syllabus
+   pipeline (Years 1-2 carried in the new EE `curation.json`, as ME's two
+   closed courses are; 0512-4000/4001 via the builder). The remaining four —
+   0509-1834 (מעבדה בפיזיקה), 0509-2846 (משוואות דיפרנציאליות חלקיות),
+   0512-2835 (אותות ומערכות), 0512-3513 (מעגלים אלקטרוניים אנלוגיים) — have
+   no published תשפ"ז syllabus yet (IMS: "טרם פורסם הסילבוס", checked
+   2026-12-27, groups 01-03). What closes each: TAU publishing that page,
+   then the same pipeline. Do not infer an assessment from the course name
+   or type, and do not substitute a previous year's syllabus.
 3. **12 retired external prerequisite numbers**
    (`KNOWN_RETIRED_EXTERNAL_PREREQS`). Four have an approved equivalence
    (0509-1824, 0509-1843, 0509-1845, 0512-3632); six need none because every

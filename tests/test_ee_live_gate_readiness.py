@@ -36,30 +36,24 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "electrical_engineering_2027"
 
-# Committed sources the live gates require that EE does not have yet. The spec and
-# both window boards are committed, but the registry's boardJsonFile
-# (electrical_engineering_semester_board_2027.json) has no committed file under
-# data/parsed_json/ -- only the ME 2027 semester board is there. A live flip would
-# make test_live_programs_have_committed_data_or_pinned_exception fail on this
-# partial source set. What closes it: committing that semester board through the
-# normal build pipeline (not hand-writing it), then shrinking this pin to empty.
-KNOWN_MISSING_SOURCES = {"semester_board"}
+# Committed sources the live gates require that EE does not have yet: none.
+# The semester board (electrical_engineering_semester_board_2027.json) was
+# committed 2026-12-27 through the normal build pipeline
+# (scripts/degree.py build --offline), like ME's. Pinned empty so a source
+# disappearing is a visible regression.
+KNOWN_MISSING_SOURCES = set()
 
-# Mandatory courses with no assessment information on either board (24 of 29; only
-# 0512-3514, 0512-3526, 0512-3543, 0512-3581, 0512-3582 carry
-# syllabus_assessment_he). All 21 Years 1-2 mandatory courses are in the set --
-# that board's builder carries no syllabus/assessment fields, the same root cause
-# as the 21 pinned ME courses -- plus 3 main-board courses (0512-3513, 0512-4000,
-# 0512-4001). assessment_type is null everywhere (AI-only field), so the syllabus
-# text is the only assessment datum. What closes each: the course's official TAU
-# syllabus page through the existing syllabus pipeline; see docs/data-gaps.md.
-# Do not infer an assessment from the course name or type.
+# Mandatory courses with no assessment information on either board (4 of 29).
+# 20 of the previous 24 closed 2026-12-27 from their official TAU 2026 syllabus
+# pages through the syllabus pipeline (Years 1-2 via curation.json, the two
+# project courses via the builder + enrichment preservation). The four below
+# remain because TAU has not published their תשפ"ז syllabus yet (IMS page:
+# "טרם פורסם הסילבוס", checked 2026-12-27 for groups 01-03; 0512-3513 also
+# unpublished in תשפ"ו). What closes each: TAU publishing that syllabus page,
+# then the same pipeline. Do not infer an assessment from the course name/type,
+# and do not substitute a previous year's syllabus as this year's datum.
 KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
-    "0509-1117", "0509-1118", "0509-1724", "0509-1745", "0509-1746",
-    "0509-1747", "0509-1820", "0509-1829", "0509-1834", "0509-2801",
-    "0509-2843", "0509-2844", "0509-2846", "0512-2508", "0512-2510",
-    "0512-2525", "0512-2532", "0512-2830", "0512-2832", "0512-2835",
-    "0512-3513", "0512-3561", "0512-4000", "0512-4001",
+    "0509-1834", "0509-2846", "0512-2835", "0512-3513",
 }
 
 # Mandatory courses whose official weekly hours are genuinely zero, not missing:
