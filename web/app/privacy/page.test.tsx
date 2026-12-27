@@ -18,3 +18,10 @@ test('privacy page discloses stored planning-assistant sessions, their retention
   expect(screen.getByText(/הסיכום השמור נשלחים לספק מודל ה-AI/)).toBeInTheDocument()
 })
 
+
+test('privacy notice names the controller, discloses the choice to share notes, and explains rights', () => {
+  render(<PrivacyPage />)
+  expect(screen.getByRole('heading', { name: 'בעל השליטה במידע והבחירה שלכם' })).toBeInTheDocument()
+  expect(screen.getByText(/ניתן לבקש לעיין במידע האישי/)).toBeInTheDocument()
+  expect(screen.getByText(/בעת שיתוף נשמר גם קישור לחשבון/)).toBeInTheDocument()
+})

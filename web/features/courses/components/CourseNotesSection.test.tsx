@@ -44,7 +44,10 @@ test('shared notes from others show without an author; signed-in students can sh
 
   fireEvent.click(screen.getByRole('button', { name: 'הוספת הערה' }))
   fireEvent.change(screen.getByLabelText('ההערה'), { target: { value: 'Worth it' } })
+  expect(screen.queryByText(/שם המחבר אינו מוצג לקוראים/)).toBeNull()
   fireEvent.click(screen.getByLabelText('לשתף באופן אנונימי עם סטודנטים אחרים'))
+  expect(screen.getByText(/שם המחבר אינו מוצג לקוראים/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'תנאי שימוש' })).toHaveAttribute('href', '/terms')
   fireEvent.click(screen.getByRole('button', { name: 'שמירה' }))
   expect(library.save).toHaveBeenCalledWith(expect.objectContaining({ body: 'Worth it', visibility: 'community' }))
 })

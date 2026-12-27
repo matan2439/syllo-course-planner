@@ -13,9 +13,9 @@
  * the slot exists so it can be captured if counsel requires it.
  */
 export const LEGAL_VERSIONS = {
-  supplierTerms: 'supplier-terms-DRAFT-2026-09',
+  supplierTerms: 'supplier-terms-DRAFT-2026-12-27',
   refundPolicy: 'refund-policy-DRAFT-2026-09',
-  privacyPolicy: 'privacy-DRAFT-2026-09',
+  privacyPolicy: 'privacy-DRAFT-2026-12-27',
   purchaseDisclosure: 'purchase-disclosure-DRAFT-2026-09',
 } as const
 

@@ -178,7 +178,10 @@ export function AccountPanel({ onDone = () => undefined, showTour = false }: { o
           {t('המשך עם Google', 'Continue with Google')}
         </button>
         {messageText && <p role="status" className="text-xs text-[var(--text-muted)]">{messageText}</p>}
-        <Link href="/privacy" className="block text-center text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">{t('מדיניות פרטיות', 'Privacy policy')}</Link>
+        <div className="flex flex-wrap justify-center gap-3 text-xs text-[var(--text-muted)]">
+          <Link href="/terms" className="underline hover:text-[var(--purple)]">{t('תנאי שימוש', 'Terms of use')}</Link>
+          <Link href="/privacy" className="underline hover:text-[var(--purple)]">{t('מדיניות פרטיות', 'Privacy policy')}</Link>
+        </div>
       </form>
     )}
     </div>
