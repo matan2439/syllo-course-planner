@@ -51,6 +51,7 @@
     "preset": "ts-jest",
     "testEnvironment": "node",
     "maxWorkers": 2,
+    "workerIdleMemoryLimit": "512MB",
     "testMatch": [
       "**/tests/api/**/*.test.ts"
     ]
