@@ -23,6 +23,10 @@ const T0 = Date.UTC(2026, 10, 16)
 
 let db: PGlite
 let store: PostgresPlannerSessionStore
+// PGlite cold start in beforeEach exceeded Jest's 5s hook default under
+// parallel-suite load (CI/local resource failure, no assertion involved);
+// same allowance as postgres_real_contract.test.ts.
+jest.setTimeout(30_000)
 beforeEach(async () => {
   db = new PGlite()
   await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth; CREATE TABLE auth.users (id uuid PRIMARY KEY);

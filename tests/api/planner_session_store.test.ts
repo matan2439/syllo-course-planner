@@ -5,6 +5,10 @@ import {
 } from '../../api/ai/planner_session_store'
 import { emptyPlanningSession, type PlanningSessionState } from '../../shared/planner/planning-session'
 
+// PGlite cold start in beforeEach can exceed Jest's 5s hook default under
+// parallel-suite load; same allowance as postgres_real_contract.test.ts.
+jest.setTimeout(30_000)
+
 const UP = readFileSync('scripts/migrations/planner/003_planner_sessions.sql', 'utf8')
 const DOWN = readFileSync('scripts/migrations/planner/003_planner_sessions.down.sql', 'utf8')
 const A = 'auth:11111111-1111-4111-8111-111111111111'
