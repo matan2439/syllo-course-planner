@@ -1,10 +1,17 @@
 """
 Build data/prerequisites/tau.json — structured prerequisites, catalog membership and offered
-semesters for every course on the supported boards — from TAU's official registrar pages.
+semesters for every course in a supported program's spec universe (mandatory + categories +
+general requirement; the boards alone miss a general-requirement pool that is not on a board
+yet) — from TAU's official registrar pages.
 
     python3 scripts/ingest_prerequisites.py --cache <dir>            # fetch missing pages, then build
     python3 scripts/ingest_prerequisites.py --cache <dir> --offline  # build from cached pages only
+    python3 scripts/ingest_prerequisites.py --cache <dir> --refresh  # refetch every course
     python3 scripts/ingest_prerequisites.py --check                  # coverage report of the committed file
+
+Incremental by default: a course that already has a committed record is not refetched and its
+record is preserved verbatim (only board attribution is unioned), so adding a program never
+rewrites another program's records. --refresh refetches everything through the cache.
 
 Three official pages per course (cached under <dir>/search, <dir>/drishot, <dir>/syl):
   1. the catalog listing (search_l.aspx): is the course in this year's catalog, name, semesters;
@@ -50,6 +57,7 @@ import re  # noqa: E402
 BOARDS = [
     "mechanical_engineering_2027", "mechanical_engineering_years_1_2_2027",
     "electrical_engineering_2027", "electrical_engineering_years_1_2_2027",
+    "computer_science_2027", "computer_science_years_1_2_2027",
 ]
 OUTPUT = ROOT / "data" / "prerequisites" / "tau.json"
 DELAY_SECONDS = 1.2
@@ -75,6 +83,55 @@ def board_courses() -> dict[str, dict]:
             if board_id not in entry["boards"]:
                 entry["boards"].append(board_id)
     return courses
+
+
+def supported_courses() -> dict[str, dict]:
+    """Board courses plus every supported program's full spec universe.
+
+    A universe course on neither window board of its program (e.g. a general-
+    requirement pool the builder does not offer yet) is attributed to the
+    program's main board: ``boards`` records program membership, which is
+    what the live gates intersect against the universe. A course already on
+    one of the program's boards keeps exactly that attribution.
+    """
+    courses = board_courses()
+    registry = json.loads((ROOT / "data" / "config" / "programs.json").read_text(encoding="utf-8"))
+    for program in registry["programs"]:
+        if program["id"] not in BOARDS:
+            continue
+        spec_path = (ROOT / "data" / "degrees" / program["institution"] / program["base"]
+                     / str(program["year"]) / "spec.json")
+        if not spec_path.exists():
+            continue
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        universe = {m["course_id"] for m in spec.get("mandatory_courses", [])}
+        for category in spec.get("categories", []):
+            universe |= set(category.get("course_ids", []))
+        universe |= set((spec.get("general_requirement") or {}).get("course_ids", []))
+        program_boards = {program["id"], f"{program['base']}_years_1_2_{program['year']}"}
+        for course_id in sorted(universe):
+            entry = courses.setdefault(course_id, {"name_he": None, "syllabus_url": None, "boards": []})
+            if not program_boards & set(entry["boards"]):
+                entry["boards"].append(program["id"])
+    return courses
+
+
+def load_existing() -> dict:
+    if OUTPUT.exists():
+        return json.loads(OUTPUT.read_text(encoding="utf-8"))
+    return {"courses": {}, "referenced_courses": {}}
+
+
+def preserve_existing(record: dict, existing: dict | None) -> dict:
+    """Keep a committed record verbatim when no fresh pages were fetched for it;
+    only union board attribution (a course joining another program)."""
+    if not existing:
+        return record
+    merged = dict(existing)
+    merged["boards"] = sorted(set(existing.get("boards", [])) | set(record.get("boards", [])))
+    if not merged.get("name_he"):
+        merged["name_he"] = record.get("name_he")
+    return merged
 
 
 CATALOG_YEAR = 2026
@@ -135,6 +192,7 @@ def course_record(course_id: str, entry: dict, cache: Path) -> dict:
 
     if listing:
         record["catalog"] = {"year": CATALOG_YEAR, "found": listing["found"], "name_he": listing["name_he"], "semesters": listing["semesters"]}
+        record["name_he"] = record["name_he"] or listing["name_he"]
     sources = [name for name, value in (("prerequisites_page", page), ("syllabus_page", syllabus)) if value]
     record["sources"] = sources
     names: dict[str, str] = {}
@@ -180,14 +238,31 @@ def course_record(course_id: str, entry: dict, cache: Path) -> dict:
     return record
 
 
-def build(courses: dict[str, dict], cache: Path) -> dict:
-    out = {course_id: course_record(course_id, entry, cache) for course_id, entry in sorted(courses.items())}
+def _has_cached_pages(course_id: str, cache: Path) -> bool:
+    return any(_read(cache / name / f"{course_id}.html") for name in ("search", "drishot", "syl"))
+
+
+def build(courses: dict[str, dict], cache: Path, existing: dict | None = None) -> dict:
+    existing = existing or {"courses": {}, "referenced_courses": {}}
+    out = {}
+    for course_id, entry in sorted(courses.items()):
+        record = course_record(course_id, entry, cache)
+        if not _has_cached_pages(course_id, cache):
+            record = preserve_existing(record, existing["courses"].get(course_id))
+        out[course_id] = record
     # Courses the boards do not carry but official prerequisites mention: needed to tell a
     # renumbered or retired course from a real outside requirement.
     referenced = sorted({ref for record in out.values()
                          for ref in referenced_ids(record.get("expression")) + referenced_ids(record.get("corequisites"))
                          if ref not in out})
-    external = {course_id: course_record(course_id, {"boards": []}, cache) for course_id in referenced}
+    external = {}
+    for course_id in referenced:
+        record = course_record(course_id, {"boards": []}, cache)
+        if not _has_cached_pages(course_id, cache):
+            record = preserve_existing(
+                record, existing.get("referenced_courses", {}).get(course_id)
+                or existing["courses"].get(course_id))
+        external[course_id] = record
     return {
         "source": "TAU registrar pages on ims.tau.ac.il: catalog listing, prerequisites page, syllabus page",
         "catalog_year": CATALOG_YEAR,
@@ -224,6 +299,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--refresh", action="store_true",
+                        help="refetch every course instead of only courses without a committed record")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.check:
@@ -231,13 +308,16 @@ def main() -> None:
         return
     if not args.cache:
         parser.error("--cache <dir> is required unless --check")
-    courses = board_courses()
+    courses = supported_courses()
+    existing = {"courses": {}, "referenced_courses": {}} if args.refresh else load_existing()
     if not args.offline:
-        fetch_missing(sorted(courses), courses, args.cache)
+        known = set(existing["courses"])
+        fetch_missing(sorted(set(courses) - known), courses, args.cache)
         # Second pass: the courses official prerequisites mention but the boards do not carry.
-        first = build(courses, args.cache)
-        fetch_missing(sorted(first["referenced_courses"]), courses, args.cache)
-    data = build(courses, args.cache)
+        first = build(courses, args.cache, existing)
+        known |= set(existing.get("referenced_courses", {}))
+        fetch_missing(sorted(set(first["referenced_courses"]) - known), courses, args.cache)
+    data = build(courses, args.cache, existing)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     report(data)

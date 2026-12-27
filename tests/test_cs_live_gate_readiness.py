@@ -19,8 +19,9 @@ hours/credits/names/assessment on placed courses, offered/not-offered
 distinction, duplicate codes, board/spec quota agreement, category
 fillability from offered courses) run here against the boards, with the
 remaining gaps pinned exact-set (no assessment datum for any mandatory
-course, no prerequisite record for any mandatory course, three repository
-courses whose offering is unknown, an empty שאר רוח pool). Display names come
+course, three repository courses whose offering is unknown, an empty
+שאר רוח pool). Prerequisite records closed 2026-12-27: all 162 universe
+courses ingested from the official IMS registrar pages, like ME/EE. Display names come
 from the facts IMS name where fetched and otherwise from the committed
 evidence course listings (the builder's generic fallback); only the two
 entrepreneurship שאר רוח courses have no name anywhere. Coverage was fully
@@ -154,21 +155,25 @@ KNOWN_MIN_CREDITS_CARRIED = {
     "cs_workshop": 5.0, "cs_seminar": 2.0,
 }
 
-# CS-universe courses (mandatory + categories + general = 162) that have a
-# prerequisite record in data/prerequisites/tau.json: 25, of which 24 are
-# general-requirement courses that also sit in the engineering שער רוח catalog
-# and one is a core course (0368-3065). No mandatory course (0/19) and no
-# elective/workshop/seminar/math course has a record, so prerequisite
-# referential integrity cannot be gated for CS yet. Pinned exactly: a new
-# record (or a lost one) fails until this pin is updated.
-KNOWN_WITH_PREREQ_RECORD = {
-    "0368-3065",
-    "0609-1004", "0609-1005", "0609-1006", "0609-1007", "0609-1008",
-    "0609-1009", "0609-1010", "0609-1011", "0609-1015", "0609-1017",
-    "0609-1019", "0609-1020", "0609-1211", "0609-1212", "0631-1130",
-    "0669-6175", "0671-1031", "0671-1045", "0671-1091", "0671-2649",
-    "0672-1109", "0677-1514", "1880-0710", "1880-0901",
-}
+# Prerequisite coverage closed 2026-12-27 (was 25/162, mandatory 0/19):
+# every universe course now has a record in data/prerequisites/tau.json,
+# ingested from the official IMS registrar pages through
+# scripts/ingest_prerequisites.py (spec-universe coverage, incremental so
+# ME/EE records were preserved verbatim). Statuses are pinned exactly: a
+# status change is a finding to review, not drift to absorb. The three
+# not_in_catalog courses are exactly the unknown-offering pin above -- two
+# independent official sources agree they are not offered this year.
+KNOWN_PREREQ_STATUSES = {"verified": 90, "verified_none": 69, "not_in_catalog": 3}
+KNOWN_MANDATORY_PREREQ_STATUSES = {"verified": 16, "verified_none": 3}
+
+# Prerequisite leaves outside the CS universe that are documented in
+# referenced_courses but no longer exist in the TAU catalog. 0365-1102 and
+# 0510-7401 sit in "any" groups with current alternatives (0366-2010 etc.
+# for 0368-3030; 0368-3065/3049/4162 for 0368-4474), so those requirements
+# are satisfiable as listed and need no equivalence. 0671-1001 is the sole
+# prerequisite of the שאר רוח course 0671-2063 -- that course is blocked
+# until an equivalence or waiver is recorded; pinned so it stays visible.
+KNOWN_RETIRED_EXTERNAL_PREREQS = {"0365-1102", "0510-7401", "0671-1001"}
 
 # שאר רוח (exact sciences) pool vs the only catalog file the builder can load
 # from (data/general_courses_shaar_ruach.json, the engineering שער רוח pool,
@@ -399,22 +404,59 @@ def test_mandatory_courses_have_no_assessment_datum_anywhere():
     assert mandatory - with_assessment == mandatory  # all 19 lack assessment
 
 
-def test_prerequisite_coverage_is_exactly_the_pinned_records():
+def _prereq_leaves(expression):
+    if not expression:
+        return set()
+    if "course" in expression:
+        return {expression["course"]}
+    leaves = set()
+    for key in ("all", "any"):
+        for sub in expression.get(key) or []:
+            leaves |= _prereq_leaves(sub)
+    return leaves
+
+
+def test_prerequisite_coverage_is_complete_and_references_resolve():
+    """EE/live-gate style: every CS universe course has a prerequisite
+    record attributed to a CS board, statuses are exactly the pinned
+    counts, and every prerequisite/corequisite leaf resolves to a universe
+    course, a documented external course, or another program's course.
+    The retired external leaves are pinned exact-set above."""
     spec = _spec()
     catalog = json.loads((DATA / "prerequisites" / "tau.json").read_text(encoding="utf-8"))
     universe = _universe(spec)
     assert len(universe) == 162
-    with_record = universe & set(catalog["courses"])
-    assert with_record == KNOWN_WITH_PREREQ_RECORD, (
-        f"{PROGRAM_ID}: prerequisite records {sorted(with_record)} "
-        f"(pinned: {sorted(KNOWN_WITH_PREREQ_RECORD)})"
+    board_stems = {"computer_science_2027", "computer_science_years_1_2_2027"}
+    entries = {cid: entry for cid, entry in catalog["courses"].items()
+               if board_stems & set(entry.get("boards") or [])}
+    assert set(entries) == universe, (
+        f"{PROGRAM_ID}: prerequisite coverage mismatch: "
+        f"no-record={sorted(universe - set(entries))}, "
+        f"record-not-in-program={sorted(set(entries) - universe)}"
     )
+    assert Counter(e["status"] for e in entries.values()) == KNOWN_PREREQ_STATUSES
     mandatory = set(KNOWN_MANDATORY_PLACEMENTS)
-    assert mandatory & set(catalog["courses"]) == set()  # 0/19 mandatory
-    for cat in spec.categories:
-        expected = {"cs_core": 1}.get(cat.category_id, 0)
-        assert len(set(cat.course_ids) & set(catalog["courses"])) == expected, cat.category_id
-    assert len(set(spec.general_requirement["course_ids"]) & set(catalog["courses"])) == 24
+    assert Counter(entries[c]["status"] for c in mandatory) \
+        == KNOWN_MANDATORY_PREREQ_STATUSES
+    assert {c for c in universe if entries[c]["status"] == "not_in_catalog"} \
+        == KNOWN_UNKNOWN_OFFERING
+    assert not [c for c in universe if entries[c].get("needs_review")]
+
+    external = set()
+    for cid, entry in entries.items():
+        leaves = _prereq_leaves(entry.get("expression")) \
+            | _prereq_leaves(entry.get("corequisites"))
+        assert cid not in leaves, f"{PROGRAM_ID}: {cid} is its own prerequisite"
+        external |= leaves - universe
+    documented = set(catalog.get("referenced_courses") or {}) | set(catalog["courses"])
+    assert not external - documented, (
+        f"{PROGRAM_ID}: prerequisites pointing at undocumented courses: "
+        f"{sorted(external - documented)}"
+    )
+    referenced = catalog.get("referenced_courses") or {}
+    retired = {cid for cid in external
+               if cid in referenced and not referenced[cid].get("catalog", {}).get("found")}
+    assert retired == KNOWN_RETIRED_EXTERNAL_PREREQS
 
 
 def test_unenforced_rules_and_known_gaps_are_exactly_pinned():
