@@ -6461,6 +6461,25 @@
         "note": "TAU: 0512-4013 is an optional elective in study semester 2 or 3. The generated boards carry the verified placement intersection in program_repository_courses[].offering_window_semesters. Student eligibility is a separate rule."
       },
       {
+        "rule_id": "cohort-0512-4013",
+        "kind": "cohort_restriction",
+        "course_ids": [
+          "0512-4013"
+        ],
+        "params": {
+          "min_average": 85,
+          "completed_recommended_plan": true,
+          "program": "electrical_engineering",
+          "registration": "bidding"
+        },
+        "source_ids": [
+          "tau:7622:2026:rama:47:kurs:0512-4013:hearakurs:551ea090eac3",
+          "tau:7622:2026:rama:50:kurs:0512-4013:hearakurs:551ea090eac3"
+        ],
+        "enforced_by": "evaluator",
+        "note": "TAU: 0512-4013 is for year-1 (semester B) and year-2 (semester A) EE students who met every recommended-plan requirement and hold an average of 85+ (registration by bidding). The board models neither averages nor plan completion."
+      },
+      {
         "rule_id": "year-progression",
         "kind": "year_restriction",
         "course_ids": [],
