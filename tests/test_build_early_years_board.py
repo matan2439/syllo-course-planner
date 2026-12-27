@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 
 from scripts.build_early_years_board import (
-    mandatory_specs, official_years_by_course, title_half, title_years, window_categories,
+    mandatory_specs, official_years_by_course, title_half, title_years,
+    window_categories, window_rules,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,6 +69,34 @@ def test_categories_confined_to_other_years_are_left_out():
     ]}
     kept = window_categories(block, official_years_by_course(SECTIONS), [1, 2])
     assert [(c["category_id"], c["min_courses"]) for c in kept] == [("general", 0)]
+
+
+def test_window_rules_keep_placement_local_and_in_window_cohort_rules():
+    def rule(rule_id, kind, course_ids, params=None):
+        return {"rule_id": rule_id, "kind": kind, "course_ids": course_ids,
+                "params": params or {}}
+
+    rules = [
+        rule("excl", "mutually_exclusive", ["A", "B"]),
+        rule("year", "year_restriction", ["A"], {"from_semester": 3}),
+        rule("window", "offering_window", ["A"], {"semesters": [2, 3]}),
+        # Cohort eligibility for a course placeable in the window rides,
+        # with or without an explicit window intersecting years 1-2.
+        rule("cohort-early", "cohort_restriction", ["A"], {"min_average": 85}),
+        rule("cohort-years", "cohort_restriction", ["A"], {"cohort": "x", "years": [2]}),
+        # A semester-5 cohort rule and an unplaceable course stay on main.
+        rule("cohort-late", "cohort_restriction", ["A"], {"cohort": "x", "semesters": [5]}),
+        rule("cohort-elsewhere", "cohort_restriction", ["Z"], {"min_average": 85}),
+        # Degree-wide kinds never ride the early window.
+        rule("core", "distinct_categories", ["A"], {"min_courses": 4}),
+        rule("english", "language_requirement", [], {"language": "en", "min_courses": 2}),
+        rule("load", "load_limit", [], {"min_load_fraction_without_approval": 0.75}),
+        rule("duration", "study_duration", [], {"semesters": 8}),
+        rule("prereq", "prerequisite_policy", [], {"prerequisite_may_be_concurrent": True}),
+    ]
+    kept = window_rules(rules, [1, 2], {"A", "B"})
+    assert [r["rule_id"] for r in kept] == [
+        "excl", "year", "window", "cohort-early", "cohort-years"]
 
 
 def test_published_early_board_is_years_1_2_with_its_requirements():

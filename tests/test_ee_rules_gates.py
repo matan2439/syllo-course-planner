@@ -162,27 +162,68 @@ def test_evaluator_enforced_set_is_exactly_the_evaluated_rules():
     assert len(EVALUATOR_ENFORCED) + 2 + len(OPEN_AUDIT_ITEMS) == len(RULES) == 21
 
 
-def test_early_window_rule_gap_is_exactly_the_documented_set():
-    """The years 1-2 board carries only a subset of spec rules.
+# Why each spec rule absent from the years 1-2 board stays on the main
+# board only. The window board carries placement-local rules (exclusions,
+# year/offering windows, and cohort eligibility for a course placeable in
+# the window); degree-wide minima and explanatory policies would imply
+# completion by year 2 or duplicate an unresolved needs_review in both
+# windows. See docs/ee-rules-triage.md ("Early-window board gap").
+EARLY_WINDOW_EXCLUSIONS = {
+    "cohort-spring-0512-4162":
+        "explicit semester-5 window, outside years 1-2; judged on the main board",
+    "core-four-distinct-tracks":
+        "degree-wide minimum (4 core courses, 4 tracks, within 12 track courses); "
+        "the evaluator fails a partial plan, so it must not imply completion by year 2",
+    "duration-8-semesters":
+        "already encoded structurally by both boards' semester_ids "
+        "(year_1_semester_a..year_4_semester_b, 8 semesters); a data copy would "
+        "only add a needs_review for the nine-semester-program exception list",
+    "duration-extension":
+        "extension beyond year 4; neither window board has semesters there",
+    "english-two-courses":
+        "degree-wide minimum with no language-of-instruction data; always "
+        "needs_review, surfaced once on the main board",
+    "graduate-courses-max-2-per-semester":
+        "no course-level (graduate) data and no course_ids; always needs_review, "
+        "surfaced once on the main board",
+    "labs-two-distinct-tracks":
+        "degree-wide minimum (2 advanced labs, 2 tracks); the evaluator fails a "
+        "partial plan, so it must not imply completion by year 2",
+    "load-min-75pct-approval":
+        "minimum-load fraction needs a full-load baseline and approval state the "
+        "context does not carry; always needs_review, surfaced once on the main board",
+    "prereq-before-or-concurrent":
+        "global prerequisite policy with no attendance/exam-eligibility model; "
+        "explanatory needs_review, surfaced once on the main board",
+    "prereq-conditional-reserve-or-eligible-student":
+        "student-status policy with no status/conditional-approval model; "
+        "explanatory needs_review, surfaced once on the main board",
+}
 
-    Pinning the exact missing set (see docs/ee-rules-triage.md) means any
-    change to window coverage is a deliberate, reviewed diff -- in
-    particular cohort-0512-4013, whose course lives in this window.
+def test_early_window_rule_gap_is_exactly_the_documented_set():
+    """The years 1-2 board carries 11 of 21 spec rules, each verbatim.
+
+    Pinning the exact missing set with a rationale per rule (see
+    docs/ee-rules-triage.md) means any change to window coverage is a
+    deliberate, reviewed diff. cohort-0512-4013 rides the early board:
+    0512-4013 is placeable only in this window (semesters 2-3), so its
+    eligibility (average 85+, recommended plan, bidding) must be judged
+    where the course can be placed, not only on the main board.
     """
     early = board_rules(BOARDS["early"])
     for rule_id, rule in early.items():
         for field in ("kind", "course_ids", "params", "enforced_by"):
             assert rule[field] == RULES[rule_id][field], (rule_id, field)
-    assert set(RULES) - set(early) == {
-        "cohort-0512-4013",
-        "cohort-spring-0512-4162",
-        "core-four-distinct-tracks",
-        "duration-8-semesters",
-        "duration-extension",
-        "english-two-courses",
-        "graduate-courses-max-2-per-semester",
-        "labs-two-distinct-tracks",
-        "load-min-75pct-approval",
-        "prereq-before-or-concurrent",
-        "prereq-conditional-reserve-or-eligible-student",
-    }
+    assert set(RULES) - set(early) == set(EARLY_WINDOW_EXCLUSIONS)
+    assert all(reason.strip() for reason in EARLY_WINDOW_EXCLUSIONS.values())
+    assert "cohort-0512-4013" in early
+    # The course the cohort rule judges is placeable in this window only.
+    repo = {c["course_id"]: c
+            for c in BOARDS["early"]["metadata"]["program_repository_courses"]}
+    assert repo["0512-4013"]["effective_allowed_semesters"] == [
+        "year_1_semester_b", "year_2_semester_a"]
+    # duration-8-semesters is the boards' own shape: 4 + 4 semesters.
+    semester_ids = [s["semester_id"] for board in (BOARDS["early"], BOARDS["main"])
+                    for s in board["semesters"]]
+    assert semester_ids == [
+        f"year_{year}_semester_{half}" for year in (1, 2, 3, 4) for half in ("a", "b")]
