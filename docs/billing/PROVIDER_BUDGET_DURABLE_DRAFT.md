@@ -18,13 +18,32 @@ made by the prototype or tests.**
   draft migration. Missing row, disabled policy, or active circuit-breaker
   marker means NO new provider requests.
 - An operation must exist in the actual credit ledger, belong to the verified
-  owner, be reserved, use exactly one purchased credit, and have approved
+  owner, be reserved when opening its one active run, use exactly one purchased credit, and have approved
   provider/model and same-environment completed Paddle payment provenance.
   Partial refunds do not inherently disqualify remaining legitimately
   reserved credits, but pending revocation, full refund, dispute/chargeback,
   missing backing or an ineligible funding source refuse dispatch. No
   promotional/free/internal/exempt bypass is implemented for this paid mode;
   design a separate approved development risk allowance before any such use.
+- Before a first provider authorization, the server creates an opaque fresh
+  run UUID once for the verified reserved operation and must receive a fresh
+  `opened` acknowledgement. The durable run has a fixed five-minute lease with
+  no renewal or reopening (even if no attempt was made). A duplicate open,
+  wrong UUID, missing run, expired lease, or explicitly closed run grants no
+  new dispatch. Run UUIDs remain process-local server capabilities, never
+  accepted from request JSON, persisted to client state, or looked up/recovered
+  by a restarted handler; a lost open acknowledgement ends the run for that
+  caller. Open grants no provider send by itself; use a newly held attempt.
+- A still-active run can continue after first visible text triggers existing
+  credit finalization only if a prior provider attempt is completed and settled,
+  created before finalization, and the actual usage transaction is an
+  `ai_usage` row matching owner, operation, debit, and exact allocated credit
+  lot. Paid backing is rechecked at every authorization. Missing/incorrect
+  charge proof, pending revocation, refund invalidating backing, or dispute
+  stops subsequent generation. Payment and lot rows are share-locked with
+  NOWAIT during admission; contention must refuse dispatch, not retry a wire
+  send. Existing credit policy is untouched. A reversal after a committed
+  hold cannot retract an external charge, and the hold remains counted.
 - Each request uses a fresh random UUID attempt ID from the server. The DB
   acquires and updates the singleton policy row, locks the metered operation,
   computes available cap and reserves the full pessimistic integer nano-USD
@@ -99,16 +118,19 @@ made by the prototype or tests.**
    uncertainty on aborts/disconnect/missing terminal. Do not conflate provider
    settlement with existing user credit finalization; partial delivered
    output, refunds and consumer entitlements retain their separate policies.
-   **Existing streaming boundary:** conversation charges/finalizes the credit
-   at the first visible text delta, but the agent may still need later model
-   calls after tool outputs. This draft admits only operations in the reserved
-   state; mechanically wiring it into that path would block a later call
-   after early delivery. Before integration, decide and test a server-owned
-   active-run lifecycle (not a generic permission for any delivered credit)
-   or a terminal-only generation boundary compatible with existing delivery
-   guarantees. Preserve partial-reply settlement, no-charge failures, and
-   explicit Apply. Test text → tool → text, disconnect, terminal close and
-   restart/replay; do not simply allow any delivered operation to spend.
+   **Existing streaming boundary:** the draft now supports a same-run
+   continuation after first visible text finalizes the credit, with exact
+   credit transaction/allocation proof. The route must explicitly open a new
+   run before first generation, retain that opaque ID privately in the live
+   handler, require a new held attempt for every follow-up, and close in
+   terminal success/error/disconnect cleanup. Do not discover or resume old
+   runs after worker restart or retry a lost open acknowledgment. Never
+   schedule sends after lease expiry; use a shorter handler deadline to account
+   for SQL/network latency. The lease bounds DB admission, not an external
+   provider already authorized/sent before expiry. Do not equate lease expiry
+   or close with provider cancellation or permission to release a hold.
+   Production routes remain unwired. Test original stream wire boundaries,
+   timeout, partial delivery, refund and explicit Apply before activation.
 4. Existing credit reserve/finalize/release row locks are respected; the cost
    gate adds its own serialized singleton row intentionally. Rehearse
    independent PostgreSQL connections, simultaneous reserves/settles,

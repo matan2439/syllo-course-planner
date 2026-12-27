@@ -58,7 +58,7 @@ function validateOwner(owner: SiteTermsOwner): void {
   throw new Error('A verified server owner is required');
 }
 
-function releaseFingerprint(release: PublishedSiteTerms): string {
+export function releaseFingerprint(release: PublishedSiteTerms): string {
   // Explicit field order, including hashes and exact presentation. Changing
   // even a hash at a reused version cannot accidentally match an old receipt.
   return createHash('sha256').update(JSON.stringify([

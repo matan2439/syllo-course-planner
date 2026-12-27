@@ -46,7 +46,9 @@ async function operation(userId: string, options: { credits?: number; model?: st
   const r = await reserveCredits(db.sql,{ userId,operationId,credits:options.credits ?? 1,
     endpoint:'conversation',provider:options.provider ?? 'openai',model:options.model ?? 'gpt-6-sol' });
   expect(r.status).toMatch(/^(applied|exempt)$/);
-  return { userId,operationId,attemptId:randomUUID() };
+  const id = { userId,operationId,runId:randomUUID(),attemptId:randomUUID() };
+  await store.open(id);
+  return id;
 }
 const anotherAttempt = (id:ProviderAttemptIdentity) => ({ ...id, attemptId:randomUUID() });
 const answer = (input=1000,output=512,cached=0,status='completed') => ({
@@ -64,6 +66,7 @@ test('draft migration defaults closed, no payment/operation or caller policy byp
   await policy({enabled:false});
   expect(await reserve(op)).toEqual(denied('disabled'));
   await db.pg.exec('UPDATE provider_budget_policy SET enabled=true');
+  expect(await store.open(op)).toBe('opened');
   expect(await reserve({...op,operationId:randomUUID()})).toEqual(denied('not_entitled'));
   expect(await reserve({...op,userId:await db.newUser()})).toEqual(denied('not_entitled'));
   expect(await store.authorize(op,-1,512)).toEqual(denied('invalid'));
@@ -259,6 +262,8 @@ test('browser roles cannot access ledger, mutate policy, or call budget SQL func
     await expect(db.rows('SELECT * FROM provider_reply_attempts')).rejects.toThrow(/permission denied/);
     await expect(db.pg.exec('UPDATE provider_budget_policy SET enabled=true')).rejects.toThrow(/permission denied/);
     await expect(reserve(op)).rejects.toThrow(/permission denied/);
+    await expect(store.open(op)).rejects.toThrow(/permission denied/);
+    await expect(store.close(op)).rejects.toThrow(/permission denied/);
   });
 });
 
@@ -266,6 +271,111 @@ test('adapter refuses missing or malformed confirmation / SQL failure (never pos
   for (const rows of [[], [{status:'held',output_limit:512,reserved_nano_usd:null}],
     [{status:'held',output_limit:512,reserved_nano_usd:1}], [{status:'unexpected'}]]) {
     const bad=createProviderBudgetStore({unsafe:async()=>rows});
-    await expect(bad.authorize({userId:randomUUID(),operationId:randomUUID(),attemptId:randomUUID()},1000,512)).rejects.toThrow();
+    await expect(bad.authorize({userId:randomUUID(),operationId:randomUUID(),runId:randomUUID(),attemptId:randomUUID()},1000,512)).rejects.toThrow();
   }
+});
+
+test('first text finalizes the actual credit, then same active run can settle and generate a tool continuation; terminal close cannot reopen', async () => {
+  await policy();
+  const user=await paidUser(), first=await operation(user.userId);
+  expect(await reserve(first)).toMatchObject({dispatchAllowed:true});
+  expect(await finalizeCredits(db.sql,first.operationId)).toMatchObject({status:'applied'});
+  expect(await getCreditBalance(db.sql,user.userId)).toBe(user.credits-1);
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled')); // first response not terminal yet
+  expect(await store.settle(first,answer())).toEqual({status:'settled',settledNanoUsd:HOLD});
+  const second=anotherAttempt(first);
+  expect(await reserve(second)).toMatchObject({dispatchAllowed:true});
+  expect(await store.settle(second,answer())).toEqual({status:'settled',settledNanoUsd:HOLD});
+  expect(await finalizeCredits(db.sql,first.operationId)).toMatchObject({status:'replayed'});
+  expect(await getCreditBalance(db.sql,user.userId)).toBe(user.credits-1);
+  expect(await store.close(first)).toBe('closed');
+  expect(await store.close(first)).toBe('closed');
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('inactive_run'));
+  expect(await store.open({...first,runId:randomUUID()})).toBe('not_entitled');
+  expect(await db.rows('SELECT kind,delta FROM credit_transactions WHERE reference=$1',[first.operationId]))
+    .toEqual([{kind:'ai_usage',delta:-1}]);
+});
+
+test('only one opaque run can open; duplicate open, wrong UUID, cross-operation and cross-owner replay denied', async () => {
+  await policy();
+  const user=await paidUser(), first=await operation(user.userId), second=await operation(user.userId);
+  expect(await store.open(first)).toBe('duplicate_run');
+  expect(await store.open({...first,runId:randomUUID()})).toBe('duplicate_run');
+  expect(await reserve({...first,runId:second.runId})).toEqual(denied('unknown_run'));
+  expect(await store.close({...first,runId:second.runId})).toBe('unknown_run');
+  expect(await store.close({...first,userId:await db.newUser()})).toBe('unknown_run');
+  expect(await reserve(first)).toMatchObject({dispatchAllowed:true});
+  expect(await store.settle({...first,runId:second.runId},answer())).toEqual({status:'unknown_attempt'});
+  expect(await store.uncertain({...first,runId:second.runId})).toBe('unknown_attempt');
+  expect(await db.rows('SELECT state FROM provider_reply_attempts WHERE operation_id=$1',[first.operationId])).toEqual([{state:'held'}]);
+  expect(await reserve({...second,runId:first.runId})).toEqual(denied('unknown_run'));
+});
+
+test('closed or expired runs do not renew or reopen across service restarts, including a held uncertain expense', async () => {
+  await policy();
+  const user=await paidUser(), first=await operation(user.userId);
+  await reserve(first);
+  await db.pg.query("UPDATE provider_reply_budgets SET lease_expires_at=clock_timestamp()-interval '1 second' WHERE operation_id=$1",[first.operationId]);
+  const restarted=createProviderBudgetStore(db.sql);
+  expect(await restarted.open(first)).toBe('duplicate_run');
+  expect(await restarted.open({...first,runId:randomUUID()})).toBe('duplicate_run');
+  expect(await restarted.authorize(anotherAttempt(first),1000,512)).toEqual(denied('inactive_run'));
+  expect(await restarted.close(first)).toBe('closed');
+  expect(await restarted.uncertain(first)).toBe('uncertain');
+  expect(await db.rows('SELECT state FROM provider_reply_attempts')).toEqual([{state:'uncertain'}]);
+  expect(await restarted.settle(first,answer())).toEqual({status:'settled',settledNanoUsd:HOLD});
+  expect(await restarted.authorize(anotherAttempt(first),1000,512)).toEqual(denied('inactive_run'));
+});
+
+test('cannot use early finalize as a gateway without a completed first provider response', async () => {
+  await policy();
+  const user=await paidUser(), first=await operation(user.userId);
+  await finalizeCredits(db.sql,first.operationId);
+  expect(await reserve(first)).toEqual(denied('not_entitled'));
+  expect(await store.open({...first,runId:randomUUID()})).toBe('not_entitled');
+  expect(await db.rows('SELECT * FROM provider_reply_attempts')).toEqual([]);
+});
+
+test('delivered continuation requires real matched credit transaction, allocation and live payment backing (refund ordering)', async () => {
+  await policy();
+  const user=await paidUser(), first=await operation(user.userId);
+  await reserve(first);
+  await finalizeCredits(db.sql,first.operationId);
+  await store.settle(first,answer());
+  // Wrong transaction cannot authorize despite delivered marker.
+  const actual=await db.one<{usage_transaction_id:number}>('SELECT usage_transaction_id FROM ai_operations WHERE operation_id=$1',[first.operationId]);
+  const wrong=await db.one<{id:number}>('SELECT grant_transaction_id AS id FROM credit_lots WHERE id=$1',[user.lotId]);
+  await db.pg.query('UPDATE ai_operations SET usage_transaction_id=$2 WHERE operation_id=$1',[first.operationId,wrong.id]);
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled'));
+  await db.pg.query('UPDATE ai_operations SET usage_transaction_id=$2 WHERE operation_id=$1',[first.operationId,actual.usage_transaction_id]);
+  await db.pg.query('DELETE FROM credit_allocations WHERE transaction_id=$1',[actual.usage_transaction_id]);
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled'));
+  await db.pg.query('INSERT INTO credit_allocations(transaction_id,lot_id,amount) VALUES($1,$2,-1)',[actual.usage_transaction_id,user.lotId]);
+  await db.pg.query("UPDATE payments SET dispute_state='warning' WHERE id=$1",[user.paymentId]);
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled'));
+  await db.pg.query("UPDATE payments SET dispute_state='none',refunded_amount=100 WHERE id=$1",[user.paymentId]);
+  const next=anotherAttempt(first);
+  expect(await reserve(next)).toMatchObject({dispatchAllowed:true}); // legitimate remaining paid balance
+  // Reversal after a committed hold cannot undo that expense. Block future sends, retain/reconcile current hold.
+  await db.pg.query('UPDATE payments SET refunded_amount=amount_total WHERE id=$1',[user.paymentId]);
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled'));
+  expect(await store.uncertain(next)).toBe('uncertain');
+  expect(await store.settle(next,answer())).toEqual({status:'settled',settledNanoUsd:HOLD});
+  expect(await reserve(anotherAttempt(first))).toEqual(denied('not_entitled'));
+  expect(await getCreditBalance(db.sql,user.userId)).toBe(user.credits-1); // did not change refund policy
+});
+
+test('lost open acknowledgment cannot recover authority by opening a second run', async () => {
+  await policy();
+  const user=await paidUser(), operationId=randomUUID(), id={userId:user.userId,operationId,runId:randomUUID(),attemptId:randomUUID()};
+  await reserveCredits(db.sql,{userId:user.userId,operationId,credits:1,endpoint:'conversation',provider:'openai',model:'gpt-6-sol'});
+  const lost=createProviderBudgetStore({unsafe:async(query,params)=>{
+    await db.sql.unsafe(query,params);
+    throw new Error('synthetic response lost after SQL commit');
+  }});
+  await expect(lost.open(id)).rejects.toThrow(/response lost/);
+  expect(await store.open(id)).toBe('duplicate_run');
+  expect(await store.open({...id,runId:randomUUID()})).toBe('duplicate_run');
+  // Only a caller that observed the first open's positive ack may use its ID.
+  expect(await db.rows('SELECT * FROM provider_reply_attempts')).toEqual([]);
 });
