@@ -11,9 +11,11 @@
  * - `evaluated_with_unmodeled_params` — supported kind and sound core shape,
  *   but extra params state conditions the evaluator does not model (e.g. a
  *   minimum average). It can fail on the modeled part, never pass.
- * - `unresolved_alternative` — a supported kind whose alternative route is
- *   deliberately undecided (the EE third-lab route). Always needs_review,
- *   including its counts; no semantics are inferred here.
+ *   A `distinct_categories` alternative route recorded as data
+ *   (`same_track_requires_third_lab`, the EE labs rule) is evaluated like
+ *   the ordinary route — both reduce to minimum count plus distinct-
+ *   category matching — while theory-credit accounting for an extra
+ *   course is named in the explanation, never certified by a pass.
  * - `malformed` — a supported kind whose shape the evaluator cannot
  *   interpret (e.g. a self-referential exclusion, a timing rule with no
  *   timing). Always needs_review.
@@ -130,6 +132,7 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
     'min_distinct_categories',
     'category_members',
     'same_track_requires_third_lab',
+    'third_lab_counts_toward_theory_credits',
   ],
   year_restriction: ['years', 'from_semester'],
   offering_window: ['semesters', 'max_courses'],
@@ -203,7 +206,6 @@ export const LANGUAGE_REQUIREMENT_PARAMS = EXPLANATORY_RULE_PARAMS.language_requ
 export type DegreeRuleClassification =
   | 'evaluated'
   | 'evaluated_with_unmodeled_params'
-  | 'unresolved_alternative'
   | 'malformed'
   | 'unsupported_kind';
 
@@ -379,18 +381,19 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       return classified();
     }
     case 'distinct_categories': {
-      // The alternative route is checked first, exactly as in the evaluator:
-      // while it is set, even the ordinary route is not certified.
-      if (params.same_track_requires_third_lab !== undefined &&
-          params.same_track_requires_third_lab !== false) {
-        return done('unresolved_alternative', unmodeledParams);
-      }
+      // Mirror of the evaluator: the same-category alternative route is
+      // ordinary minimum-plus-matching data; only a non-boolean flag (or
+      // theory-credit flag) is malformed.
       const members = params.category_members;
       if (!ids.size || ![...ids].every(isCourseId) ||
           !isNonnegativeInteger(params.min_courses) ||
           !isNonnegativeInteger(params.min_distinct_categories) ||
-          !isRecord(members)) {
-        return malformed('distinct_categories needs min_courses, min_distinct_categories and category_members');
+          !isRecord(members) ||
+          (params.same_track_requires_third_lab !== undefined &&
+            typeof params.same_track_requires_third_lab !== 'boolean') ||
+          (params.third_lab_counts_toward_theory_credits !== undefined &&
+            typeof params.third_lab_counts_toward_theory_credits !== 'boolean')) {
+        return malformed('distinct_categories needs min_courses, min_distinct_categories, category_members and boolean alternative-route flags');
       }
       const categories: string[][] = [];
       for (const [category, courses] of Object.entries(members)) {
@@ -512,7 +515,6 @@ export function summarizeDegreeRules(
   const summary: Record<DegreeRuleClassification, number> = {
     evaluated: 0,
     evaluated_with_unmodeled_params: 0,
-    unresolved_alternative: 0,
     malformed: 0,
     unsupported_kind: 0,
   };
