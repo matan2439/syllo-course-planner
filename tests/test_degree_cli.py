@@ -52,6 +52,36 @@ def test_mandatory_input_is_generated_from_the_spec():
     assert rows["0542-2500"]["allowed_semesters"] == ["year_3_semester_a"]
 
 
+def test_evidence_names_fill_only_names_the_facts_lack(monkeypatch, tmp_path):
+    """A degree whose IMS pages were not fetched (CS: 25/162 facts named) still
+    builds named boards from committed data: evidence course listings fill a
+    missing name, never override an IMS name, and cancelled listings are
+    excluded."""
+    import json as _json
+
+    evidence = tmp_path / "evidence.json"
+    evidence.write_text(_json.dumps([
+        {"kind": "course_listing", "course_id": "0368-3133",
+         "raw_text": "קומפילציה", "cancelled": False},
+        {"kind": "course_listing", "course_id": "0366-1101",
+         "raw_text": "שם מהתוכנית", "cancelled": False},
+        {"kind": "course_listing", "course_id": "0368-3236",
+         "raw_text": "רישום מבוטל", "cancelled": True},
+        {"kind": "rule_text", "course_id": "0368-9999",
+         "raw_text": "לא שם קורס", "cancelled": False},
+    ], ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(degree, "evidence_path", lambda entry: evidence)
+    names = degree.evidence_course_names(ME)
+    assert names == {"0368-3133": "קומפילציה", "0366-1101": "שם מהתוכנית"}
+
+    facts = {"0366-1101": {"ims": {"name_he": "שם IMS"}, "program": {}}}
+    assert degree._course_name(facts["0366-1101"], "0366-1101", names) == "שם IMS"
+    assert degree._course_name({}, "0368-3133", names) == "קומפילציה"
+    assert degree._course_name({}, "0368-3236", names) is None
+    monkeypatch.setattr(degree, "evidence_path", lambda entry: tmp_path / "absent.json")
+    assert degree.evidence_course_names(ME) == {}
+
+
 # ---------------------------------------------------------------- single board write path
 
 

@@ -13,16 +13,20 @@ pass, and never edit course data to satisfy a gate: a missing datum is a finding
 to report, not a value to guess. ``docs/cs-tau-source-audit.md`` records the
 pass/gap table.
 
-CS is one stage behind EE: spec, evidence and official facts are committed
-(2026-12-27), boards are not. There are no boards to run the board-level live
-gates on (mandatory hours/assessment on placed courses, offered/not-offered
-distinction, board/spec quota agreement, category fillability from offered
-courses), so those gates are pinned here as missing sources plus the
-spec-level facts that already determine their outcome (no assessment datum
-for any mandatory course, no prerequisite record for any mandatory course).
-Coverage was fully mapped 2026-12-27 (1464/1464, like ME/EE); the mapping
-surfaced two mutually-exclusive course pairs and unmodeled
-registration/admission constraints, pinned below.
+CS reached EE's stage on 2026-12-27: spec, evidence, official facts and both
+window boards are committed, so the board-level live gates (mandatory
+hours/credits/names/assessment on placed courses, offered/not-offered
+distinction, duplicate codes, board/spec quota agreement, category
+fillability from offered courses) run here against the boards, with the
+remaining gaps pinned exact-set (no assessment datum for any mandatory
+course, no prerequisite record for any mandatory course, three repository
+courses whose offering is unknown, an empty שאר רוח pool). Display names come
+from the facts IMS name where fetched and otherwise from the committed
+evidence course listings (the builder's generic fallback); only the two
+entrepreneurship שאר רוח courses have no name anywhere. Coverage was fully
+mapped 2026-12-27 (1464/1464, like ME/EE); the mapping surfaced two
+mutually-exclusive course pairs and unmodeled registration/admission
+constraints, pinned below.
 
 When CS goes live, the registry-driven live gates take over: move any still-open
 pins there (keyed by program id, like the ME pins) and delete this file. The
@@ -68,14 +72,28 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "computer_science_2027"
 
-# Committed sources the live gates require that CS does not have yet: spec
-# (PR #231) and evidence (2026-12-27, from the 2026-12-25 tochniot cache) are
-# committed, boards are not. A live flip would make
+# Committed sources the live gates require that CS does not have yet. Spec,
+# evidence and both window boards are committed (boards built 2026-12-27
+# through degree.py build --offline from spec + facts + evidence names), but
+# the registry's boardJsonFile (computer_science_semester_board_2027.json)
+# has no committed file under data/parsed_json/ -- only the ME 2027 semester
+# board is there, same as EE. A live flip would make
 # test_live_programs_have_committed_data_or_pinned_exception fail on this
-# partial source set. What closes each: building the boards through the
-# normal pipeline, then shrinking this pin. Never hand-write a board to
-# satisfy the gate.
-KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board"}
+# partial source set. What closes it: committing that semester board through
+# the normal build pipeline (not hand-writing it), then shrinking this pin.
+KNOWN_MISSING_SOURCES = {"semester_board"}
+
+# Repository courses whose offering is unknown (no offered semester and
+# offered_in_year is None, not a verified not-offered): the same three the
+# facts gate pins as warnings. A missing semester must mean verified
+# not-offered or exactly one of these -- never a fourth unknown.
+KNOWN_UNKNOWN_OFFERING = {"0368-3090", "0368-3429", "0368-3568"}
+
+# Universe courses with no display name in any committed source (facts IMS
+# name or evidence course listing): the two entrepreneurship שאר רוח courses,
+# whose credits are likewise unstated. Every placed/repository course is
+# named; these two sit only in the (empty-pool) general requirement.
+KNOWN_UNNAMED_COURSES = {"1884-0101", "1884-0102"}
 
 # The 19 mandatory courses and their fixed placements, exactly as the spec
 # records them (year 1: 4+5, year 2: 5+4, year 3: 1). Pinned so a placement
@@ -325,12 +343,41 @@ def test_official_facts_gate_credits_offering_and_totals():
     assert totals.passed and totals.problems == []
 
 
+def _board(program, key):
+    return json.loads(_sources(program)[key].read_text(encoding="utf-8"))
+
+
+def _placed(board):
+    return [(sem["semester_id"], c) for sem in board["semesters"] for c in sem["courses"]]
+
+
+def _repository(board):
+    return board["metadata"].get("program_repository_courses") or []
+
+
+def _categories(board):
+    return board["metadata"]["program_requirements_categories"]["categories"]
+
+
+def _mandatory_records(program):
+    """Placed mandatory courses from both windows, merged by course_id: a field
+    counts as present if either window's record carries it."""
+    merged = {}
+    for key in ("early_years", "board"):
+        for _sem, course in _placed(_board(program, key)):
+            record = merged.setdefault(course["course_id"], {})
+            for field, value in course.items():
+                if value not in (None, "", []) or field not in record:
+                    record[field] = value
+    return merged
+
+
 def test_mandatory_courses_have_no_assessment_datum_anywhere():
-    """No CS board is committed and no mandatory course appears on any other
-    committed board, so none of the 19 carries syllabus_assessment_he or
-    assessment_type anywhere in the repo. What closes each: the course's
-    official TAU syllabus page through the existing syllabus pipeline. Do not
-    infer an assessment from the course name or type."""
+    """Both CS boards are committed and place all 19 mandatory courses, but
+    none carries syllabus_assessment_he or assessment_type anywhere in the
+    repo (0/19). What closes each: the course's official TAU syllabus page
+    through the existing syllabus pipeline. Do not infer an assessment from
+    the course name or type."""
     mandatory = set(KNOWN_MANDATORY_PLACEMENTS)
     with_assessment = set()
     seen = set()
@@ -344,7 +391,10 @@ def test_mandatory_courses_have_no_assessment_datum_anywhere():
                 if (course.get("syllabus_assessment_he") or "").strip() \
                         or course.get("assessment_type"):
                     with_assessment.add(course["course_id"])
-    assert seen == set(), f"mandatory CS courses now on committed boards: {sorted(seen)}"
+    assert seen == mandatory, (
+        f"mandatory CS courses on committed boards: {sorted(seen)} "
+        f"(expected all 19 placed on the CS window boards)"
+    )
     assert with_assessment == set()
     assert mandatory - with_assessment == mandatory  # all 19 lack assessment
 
@@ -490,3 +540,159 @@ def test_evidence_coverage_fully_mapped():
         "excl-0368-3273-0365-2304": ["0368-3273", "0365-2304"],
         "excl-0368-3095-0368-3079": ["0368-3095", "0368-3079"],
     }
+
+
+def test_boards_place_mandatory_with_names_hours_and_credits():
+    """Board-level gate, EE-style: the two window boards place exactly the
+    spec's 19 mandatory courses (18 early + 0368-3133 on the Year-3 board),
+    each named, with weekly hours and credits summing to the implied 86 ש"ס
+    mandatory quota. Names prove the builder's evidence-listing fallback:
+    facts carry an IMS name for only 25/162 universe courses, yet every
+    placed and repository course is named; only the two entrepreneurship
+    שאר רוח courses (empty general pool) have no name anywhere."""
+    program, spec = _program(), _spec()
+    mandatory = _mandatory_records(program)
+    assert set(mandatory) == set(KNOWN_MANDATORY_PLACEMENTS)
+    for cid, course in mandatory.items():
+        assert course.get("name_he"), f"{program.id}: mandatory {cid} has no name_he"
+        assert course.get("weekly_hours"), f"{program.id}: mandatory {cid} has no weekly_hours"
+        assert course.get("credits") is not None, f"{program.id}: mandatory {cid} has no credits"
+    assert sum(c["credits"] for c in mandatory.values()) == 86
+
+    board, early = _board(program, "board"), _board(program, "early_years")
+    assert [sem["semester_id"] for sem in board["semesters"]] == [
+        "year_3_semester_a", "year_3_semester_b"]
+    assert [cid for _sem, cid in
+            [(s, c["course_id"]) for s, c in _placed(board)]] == ["0368-3133"]
+    assert len(_placed(early)) == 18
+    for key, window in (("board", board), ("early_years", early)):
+        repository = _repository(window)
+        assert len(repository) == 91, f"{program.id}/{key}: repository {len(repository)} != 91"
+        unnamed = {c["course_id"] for c in repository if not c.get("name_he")}
+        assert unnamed == set(), f"{program.id}/{key}: unnamed repository {sorted(unnamed)}"
+        no_credits = {c["course_id"] for c in repository if c.get("credits") is None}
+        assert no_credits == set(), f"{program.id}/{key}: credit-less repository {sorted(no_credits)}"
+
+    facts = load_program_facts(program.source_year, program.source_ids["tcid"])
+    evidence = json.loads(
+        (spec_path(program).parent / "evidence.json").read_text(encoding="utf-8"))
+    listed = {i["course_id"] for i in evidence
+              if i["kind"] == "course_listing" and i.get("course_id")
+              and i.get("raw_text") and not i.get("cancelled")}
+    named = {cid for cid, fact in facts.items()
+             if (fact.get("ims") or {}).get("name_he")} | listed
+    assert _universe(spec) - named == KNOWN_UNNAMED_COURSES
+
+
+def test_board_semester_data_distinguishes_not_offered():
+    """Same distinction as the EE/live gates, with CS's exact unknown set: a
+    repository course with no offered semester is legitimate only when
+    verified not offered (offered_in_year is False) or pinned unknown above;
+    placed mandatory courses carry legal semesters and are never not-offered."""
+    program = _program()
+    for cid, course in _mandatory_records(program).items():
+        assert course.get("effective_allowed_semesters"), (
+            f"{program.id}: mandatory {cid} has no effective_allowed_semesters"
+        )
+        assert course.get("offered_in_year") is not False, (
+            f"{program.id}: mandatory {cid} is placed but offered_in_year is False"
+        )
+    for key in ("board", "early_years"):
+        unknown = set()
+        for course in _repository(_board(program, key)):
+            no_semester = not course.get("offered_semesters")
+            not_offered = course.get("offered_in_year") is False
+            if no_semester and not not_offered:
+                unknown.add(course["course_id"])
+                assert course.get("offered_in_year") is None, (
+                    f"{program.id}/{key}: {course['course_id']} has no semester "
+                    f"but offered_in_year={course.get('offered_in_year')!r}"
+                )
+            assert not (not_offered and not no_semester), (
+                f"{program.id}/{key}: {course['course_id']} is not-offered but "
+                f"lists offered_semesters={course.get('offered_semesters')!r}"
+            )
+        assert unknown == KNOWN_UNKNOWN_OFFERING, (
+            f"{program.id}/{key}: unknown-offering repository {sorted(unknown)} "
+            f"(pinned: {sorted(KNOWN_UNKNOWN_OFFERING)})"
+        )
+
+
+def test_boards_have_no_duplicate_course_codes():
+    """EE-style duplicate/coverage gate: no repository duplicates, nothing both
+    placed and in the repository, no cross-window placement, category listings
+    duplicate exactly the spec's allowed_double_counted, and the category
+    union is exactly the repository (the general requirement lists its 52
+    courses but ships an empty pool while needs_review, pinned separately)."""
+    program, spec = _program(), _spec()
+    boards = {key: _board(program, key) for key in ("board", "early_years")}
+    placed = {key: _placed(board) for key, board in boards.items()}
+    for key, board in boards.items():
+        repo_ids = [c["course_id"] for c in _repository(board)]
+        dups = sorted(cid for cid, n in Counter(repo_ids).items() if n > 1)
+        assert not dups, f"{program.id}/{key}: duplicate repository course codes {dups}"
+        placed_ids = {c["course_id"] for _sem, c in placed[key]}
+        assert not placed_ids & set(repo_ids), (
+            f"{program.id}/{key}: courses both placed and in repository: "
+            f"{sorted(placed_ids & set(repo_ids))}"
+        )
+    overlap = ({c["course_id"] for _sem, c in placed["board"]}
+               & {c["course_id"] for _sem, c in placed["early_years"]})
+    assert overlap == set(), f"{program.id}: placed on both windows: {sorted(overlap)}"
+
+    assert spec.double_counting == "allowed_listed"
+    category_ids = [cid for cat in _categories(boards["board"])
+                    if cat["category_id"] != "shaar_ruach"
+                    for cid in cat["course_ids"]]
+    dups = {cid for cid, n in Counter(category_ids).items() if n > 1}
+    assert dups == set(spec.allowed_double_counted) == KNOWN_MULTI_HOME
+    repo_ids = {c["course_id"] for c in _repository(boards["board"])}
+    assert set(category_ids) == repo_ids, (
+        f"{program.id}: category/repository mismatch: "
+        f"listed-not-in-repository={sorted(set(category_ids) - repo_ids)}, "
+        f"in-repository-uncategorized={sorted(repo_ids - set(category_ids))}"
+    )
+    general = next(cat for cat in _categories(boards["board"])
+                   if cat["category_id"] == "shaar_ruach")
+    assert set(general["course_ids"]) == set(spec.general_requirement["course_ids"])
+    assert not set(general["course_ids"]) & repo_ids  # empty pool, needs_review
+
+
+def test_board_quota_and_category_consistency():
+    """Quota agreement between spec and boards and category fillability from
+    offered courses (EE-style). The general requirement is the one unfillable
+    category -- empty pool until a verified שאר רוח catalog exists -- pinned
+    by the exact empty intersection, not skipped."""
+    program, spec = _program(), _spec()
+    board, early = _board(program, "board"), _board(program, "early_years")
+    requirements = board["metadata"]["program_requirements_categories"]
+    assert requirements["total_required_hours"] == spec.total_required_credits == 128
+    early_placed = {c["course_id"]: c for _sem, c in _placed(early)}
+    early_total = early["metadata"]["program_requirements_categories"]["total_required_hours"]
+    assert early_total == sum(c.get("weekly_hours") or 0 for c in early_placed.values())
+
+    board_categories = {cat["category_id"]: cat for cat in _categories(board)}
+    for category in spec.categories:
+        on_board = board_categories[category.category_id]
+        assert set(on_board["course_ids"]) == set(category.course_ids)
+        assert on_board["min_courses"] == category.min_courses
+        assert float(on_board["min_credits"]) == category.min_credits
+    general = board_categories["shaar_ruach"]
+    assert general["min_courses"] == spec.general_requirement["min_courses"] == 3
+
+    repository = {c["course_id"]: c for c in _repository(board)}
+    offered = {cid for cid, c in repository.items()
+               if c.get("offered_in_year") is not False}
+    for category in spec.categories:
+        fillable = len(set(category.course_ids) & offered)
+        assert category.min_courses <= fillable, (
+            f"{program.id}: {category.category_id} needs {category.min_courses} "
+            f"courses but only {fillable} listed courses are offered/unknown"
+        )
+        fillable_credits = sum(repository[cid]["credits"]
+                               for cid in set(category.course_ids) & offered)
+        assert category.min_credits <= fillable_credits, (
+            f"{program.id}: {category.category_id} needs {category.min_credits} "
+            f"ש\"ס but offered/unknown courses carry {fillable_credits}"
+        )
+    assert set(general["course_ids"]) & offered == set()  # unfillable until verified
