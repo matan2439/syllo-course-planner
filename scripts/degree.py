@@ -176,11 +176,42 @@ def _semester_ids(year: int, semester: str) -> list[str]:
     return [f"year_{year}_semester_{h}" for h in halves]
 
 
-def mandatory_courses_file(spec: DegreeSpec, start_year: int, facts: dict, years: int = 2) -> dict:
+def evidence_course_names(entry: ProgramEntry) -> dict[str, str]:
+    """Display names from the committed evidence snapshot's course listings.
+
+    The facts snapshot only carries a name when the course's IMS page was fetched
+    (``ims.name_he``); a degree whose IMS items are not fetched yet (CS: 25/162)
+    would otherwise build nameless boards from committed data alone, because the
+    other name sources are gitignored local caches (course DB, GraphQL cache).
+    The official program-page listing in evidence.json is committed and carries
+    the same official name, so it is the fallback — never an override: callers
+    use it only where the IMS name is missing. Cancelled listings are excluded;
+    whitespace is normalized the way the GraphQL enrichment normalizes it.
+    """
+    path = evidence_path(entry)
+    if not path.exists():
+        return {}
+    names: dict[str, str] = {}
+    for item in json.loads(path.read_text(encoding="utf-8")):
+        if item.get("kind") != "course_listing" or item.get("cancelled"):
+            continue
+        course_id, raw = item.get("course_id"), item.get("raw_text")
+        if course_id and raw and course_id not in names:
+            names[course_id] = " ".join(raw.split())
+    return names
+
+
+def _course_name(fact: dict, course_id: str, names: dict | None):
+    return (fact.get("ims") or {}).get("name_he") or (names or {}).get(course_id)
+
+
+def mandatory_courses_file(spec: DegreeSpec, start_year: int, facts: dict, years: int = 2,
+                           names: dict | None = None) -> dict:
     """The board builder's mandatory-courses input, generated from the spec (the authority).
 
     Placement comes from the spec; the display name and weekly hours come from the official
-    facts (the builder falls back to them when the local course DB lacks a course). Every
+    facts (the builder falls back to them when the local course DB lacks a course), with
+    ``names`` (committed evidence listings) filling a name the facts lack. Every
     mandatory course is locked by default, as in the legacy hand-maintained file. ``years``: the
     board's degree years from ``start_year`` (``main_board_years(spec)``).
     """
@@ -192,7 +223,7 @@ def mandatory_courses_file(spec: DegreeSpec, start_year: int, facts: dict, years
         fact = facts.get(m.course_id) or {}
         rows.append({
             "course_id": m.course_id,
-            "name_he": (fact.get("ims") or {}).get("name_he"),
+            "name_he": _course_name(fact, m.course_id, names),
             "weekly_hours": (fact.get("program") or {}).get("weekly_hours"),
             "year": m.year,
             "locked_by_default": True,
@@ -207,9 +238,11 @@ def _offered_in_year(fact: dict):
     return True if status == "offered" else False if status == "not_offered" else None
 
 
-def elective_courses_from_spec(spec: DegreeSpec, facts: dict) -> list[dict]:
+def elective_courses_from_spec(spec: DegreeSpec, facts: dict,
+                               names: dict | None = None) -> list[dict]:
     """The builder's ``elective_courses`` pool for a degree whose spec has no legacy copy of it:
-    every category course (spec order) that is not mandatory, described by the official facts."""
+    every category course (spec order) that is not mandatory, described by the official facts
+    (``names`` fills a display name the facts lack, as in ``mandatory_courses_file``)."""
     mandatory = {m.course_id for m in spec.mandatory_courses}
     rows, seen = [], set()
     for cat in spec.categories:
@@ -221,7 +254,7 @@ def elective_courses_from_spec(spec: DegreeSpec, facts: dict) -> list[dict]:
             offering = fact.get("offering") or {}
             rows.append({
                 "course_id": cid,
-                "name_he": (fact.get("ims") or {}).get("name_he"),
+                "name_he": _course_name(fact, cid, names),
                 "hours": (fact.get("program") or {}).get("weekly_hours"),
                 "offered_semesters": list(offering.get("offered_semesters")
                                           or (fact.get("ims") or {}).get("offered_semesters") or []),
@@ -231,9 +264,11 @@ def elective_courses_from_spec(spec: DegreeSpec, facts: dict) -> list[dict]:
     return rows
 
 
-def early_mandatory_from_spec(spec: DegreeSpec, start_year: int, facts: dict, shana: int) -> list[dict]:
+def early_mandatory_from_spec(spec: DegreeSpec, start_year: int, facts: dict, shana: int,
+                              names: dict | None = None) -> list[dict]:
     """The early (Years ``start_year``..+1) board's mandatory rows from the spec + official facts,
-    in the shape ``build_early_years_board.mandatory_specs`` produces from the program page."""
+    in the shape ``build_early_years_board.mandatory_specs`` produces from the program page
+    (``names`` fills a display name the facts lack, as in ``mandatory_courses_file``)."""
     rows = []
     for m in spec.mandatory_courses:
         if m.year not in (start_year, start_year + 1):
@@ -243,7 +278,7 @@ def early_mandatory_from_spec(spec: DegreeSpec, start_year: int, facts: dict, sh
         allowed = _semester_ids(m.year, m.semester)
         rows.append({
             "course_id": m.course_id,
-            "name_he": (fact.get("ims") or {}).get("name_he"),
+            "name_he": _course_name(fact, m.course_id, names),
             "weekly_hours": program.get("weekly_hours"),
             "credits": program.get("credits"),
             "allowed_semesters": allowed,
@@ -378,16 +413,19 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     # real live fetch stamps syllabus_last_fetched_at), so a rebuild diffs cleanly.
     previous = {key: p.read_text(encoding="utf-8") if p.exists() else None for key, p in paths.items()}
 
+    # Display names the facts snapshot lacks come from the committed evidence
+    # listings, so a build from committed data alone is not nameless.
+    names = evidence_course_names(entry)
     program = spec_to_program(spec)
     # A degree without the migrated ME's legacy program copy: its display name comes from the
     # registry and its elective pool from the spec categories + official facts.
     program.setdefault("program_name_he", entry.name_he)
     if "elective_courses" not in program:
-        program["elective_courses"] = elective_courses_from_spec(spec, facts)
+        program["elective_courses"] = elective_courses_from_spec(spec, facts, names)
     with tempfile.TemporaryDirectory(prefix=f"degree_build_{entry.id}_") as tmp:
         mandatory_file = Path(tmp) / "mandatory_courses.json"
         mandatory_file.write_text(json.dumps(mandatory_courses_file(spec, MAIN_BOARD_START_YEAR, facts,
-                                                                    main_board_years(spec)),
+                                                                    main_board_years(spec), names),
                                              ensure_ascii=False, indent=2), encoding="utf-8")
         reqs = program["requirements"]
         reqs["mandatory_courses"] = {**reqs.get("mandatory_courses", {}), "courses_file": str(mandatory_file)}
@@ -416,7 +454,7 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     # The early window's mandatory courses: a spec-native degree (no legacy keys) takes them
     # from its spec. The migrated ME keeps reading the official program page, falling back to
     # the spec when the page has no single-year sections or (offline) was never cached.
-    spec_rows = early_mandatory_from_spec(spec, EARLY_START_YEAR, facts, shana)
+    spec_rows = early_mandatory_from_spec(spec, EARLY_START_YEAR, facts, shana, names)
     native = not spec.legacy
     if native:
         print(f"[build] early_years: {len(spec_rows)} mandatory courses from the spec")
