@@ -27,12 +27,12 @@ nothing here promotes it or flips an `enforced_by` flag.
 
 | # | Rule | Class | Evidence in main / blocker |
 | --- | --- | --- | --- |
-| 1 | `core-four-distinct-tracks` | Partially in main; remainder needs product decision | Evaluator checks ≥4 core courses matched to ≥4 distinct tracks (`category_members` union = the 29 `course_ids`, gated in `tests/test_ee_rules_gates.py`); track-12 minimum is on the board. Still open: credit for historical/off-board core courses, early-window board does not carry the rule, flag stays `none`. |
+| 1 | `core-four-distinct-tracks` | Closed 2026-12-27 (`enforced_by: evaluator`) | Evaluator checks ≥4 core courses matched to ≥4 distinct tracks (`category_members` union = the 29 `course_ids`, gated in `tests/test_ee_rules_gates.py`); the track-12 minimum (labs excluded) is enforced separately via `group_minimums.track`, so the rule no longer re-records it as unmodeled params and a satisfied selection passes instead of `needs_review`. Early-window board still does not carry it (degree-wide minimum). |
 | 2 | `labs-two-distinct-tracks` | Evaluated as data; remainder needs product decision | Both recorded routes now evaluate generically (`distinct_categories` minimum + distinct-category matching): 2 labs from 2 tracks pass, 2 from one track fail with the third-lab remedy named, and same-track pair + third lab in another track passes. A pass certifies only this rule — when more than the minimum is selected the explanation states theory-credit accounting for the extra lab (`third_lab_counts_toward_theory_credits: false`) is not certified; that allocation, the `enforced_by: none` flag, and the early-window board absence stay owner decisions. Extra gap: rule course `0512-4190` is not in the `advanced_labs` category. |
 | 3 | `english-two-courses` | Needs external data | No language-of-instruction field per course and no entry-cohort evidence; evaluator returns `needs_review`. |
 | 4 | `excl-0512-4506-as-printed` | Needs external confirmation (TAU) | Printed note names the course's own number; `0512-4507` must not be inferred (owner decision recorded in PR #142 plan). Gated: `course_ids == ["0512-4506"]`. |
 | 5 | `cohort-spring-0512-4162` | Needs student data / product decision | No intake-cohort (מחזור אביב) model; semester-5 timing alone would misapply to regular intake. |
-| 6 | `year-0509-4010` | Partially in main; remainder needs student data | Year-4 timing is evaluated (both boards carry it), but average ≥85 + admission interview are unmodeled, so result is `needs_review`, never a false pass. |
+| 6 | `year-0509-4010` | Closed 2026-12-27 (`enforced_by: evaluator`) | Year-4 timing is evaluated (both boards carry it); average ≥85 + admission interview are recognized eligibility params on `year_restriction` (cohort pattern): selected inside the window stays `needs_review` naming the missing evidence, unselected passes, wrong year fails — never a false pass. |
 | 7 | `year-0512-3000` | Partially in main; remainder needs product decision | `from_semester: 3` timing is evaluated (both boards carry it); supervisor-recommendation/manual registration is unmodeled. Whether timing alone may pass is a product call. |
 | 8 | `cohort-0512-4013` | Needs student data | Average ≥85, recommended-plan completion and bidding are unmodeled. Board gap closed 2026-12-27: the years 1–2 board — where the course is actually placeable — now carries this rule verbatim (see below). |
 | 9 | `load-min-75pct-approval` | Needs authoritative data + approvals model | No full-load baseline per semester and no track-head approval evidence. |
@@ -84,5 +84,5 @@ EE stays draft; main board carries every spec rule verbatim; both windows
 encode the five definite overlap pairs; the 4506 self-reference is not
 inferred; track-12/core and lab-route data are internally consistent
 (including the `0512-4190` gap); the 4013 window is declared in both
-windows; all 14 open items stay `enforced_by: none`; the early-window
+windows; the then-open items stayed `enforced_by: none` (items 1 and 6 closed 2026-12-27, above; 11 evaluator + 2 board + 8 none = 21); the early-window
 missing set is exactly the documented one.

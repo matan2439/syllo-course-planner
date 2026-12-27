@@ -68,16 +68,19 @@ describe('degree rule schema', () => {
     }
   });
 
-  test('EE classification is pinned: 10 evaluated, 6 compound, 2 malformed, 3 unsupported', () => {
+  test('EE classification is pinned: 12 evaluated, 4 compound, 2 malformed, 3 unsupported', () => {
     expect(summarizeDegreeRules(eeRules)).toEqual({
-      evaluated: 10,
-      evaluated_with_unmodeled_params: 6,
+      evaluated: 12,
+      evaluated_with_unmodeled_params: 4,
       malformed: 2,
       unsupported_kind: 3,
     });
     expect(byClassification(eeRules, 'evaluated')).toEqual([
-      // distinct_categories alternative route (third lab) is evaluated
-      // data now: ordinary and same-track-plus-third routes both check.
+      // core-four: the within-track-12/labs params duplicated
+      // group_minimums.track, so the rule records only the distinct-track
+      // core minimum and evaluates fully. labs: the distinct_categories
+      // alternative route (third lab) is evaluated data.
+      'core-four-distinct-tracks',
       'labs-two-distinct-tracks',
       'excl-0512-4264-0368-3235',
       'excl-0512-1820-0368-2161',
@@ -87,13 +90,14 @@ describe('degree rule schema', () => {
       // cohort_restriction branch: window checked, personal conditions
       // named as missing evidence; unselected passes.
       'cohort-spring-0512-4162',
+      // year-0509-4010: min_average/admission_interview are recognized
+      // eligibility params on year_restriction (cohort pattern).
+      'year-0509-4010',
       'year-0512-3000',
       'window-0512-4013',
       'cohort-0512-4013',
     ]);
     expect(byClassification(eeRules, 'evaluated_with_unmodeled_params')).toEqual([
-      'core-four-distinct-tracks',
-      'year-0509-4010',
       // annual/study_duration/load_limit branches: modeled core, but the
       // approval/baseline/level conditions stay unmodeled, so these can
       // never pass — their status stays needs_review as before.
@@ -164,15 +168,17 @@ describe('degree rule schema', () => {
   });
 
   test('unmodeled params are named, so a compound rule shows what blocks pass', () => {
+    // core-four and year-0509-4010 carry no unmodeled params anymore: the
+    // track-12 minimum lives in group_minimums.track, and the average /
+    // interview are recognized eligibility params.
     const core = eeRules.find(r => r.rule_id === 'core-four-distinct-tracks')!;
-    expect([...validateDegreeRule(core).unmodeledParams].sort()).toEqual([
-      'labs_excluded_from_track_count',
-      'within_track_courses_min',
-    ]);
+    expect(validateDegreeRule(core).unmodeledParams).toEqual([]);
     const year = eeRules.find(r => r.rule_id === 'year-0509-4010')!;
-    expect([...validateDegreeRule(year).unmodeledParams].sort()).toEqual([
-      'admission_interview',
-      'min_average',
+    expect(validateDegreeRule(year).unmodeledParams).toEqual([]);
+    const load = eeRules.find(r => r.rule_id === 'load-min-75pct-approval')!;
+    expect([...validateDegreeRule(load).unmodeledParams].sort()).toEqual([
+      'approval',
+      'default_load',
     ]);
   });
 
@@ -324,11 +330,11 @@ describe('degree rule schema', () => {
     // claiming it must classify evaluated, and no other EE rule claims it.
     const claiming = eeRules.filter(r => r.enforced_by === 'evaluator');
     expect(claiming.map(r => r.rule_id).sort()).toEqual([
-      'cohort-0512-4013', 'cohort-spring-0512-4162',
+      'cohort-0512-4013', 'cohort-spring-0512-4162', 'core-four-distinct-tracks',
       'excl-0512-1820-0368-2161', 'excl-0512-4264-0368-3235',
       'excl-0512-4400-0512-4495', 'excl-0512-4402-0368-2162',
       'excl-0512-4861-0512-4860', 'labs-two-distinct-tracks',
-      'year-0512-3000',
+      'year-0509-4010', 'year-0512-3000',
     ]);
     for (const rule of claiming) {
       expect(classifyDegreeRule(rule)).toBe('evaluated');
@@ -336,7 +342,7 @@ describe('degree rule schema', () => {
     }
     // Over-enforcement guard: compound, malformed and unsupported rules
     // claiming evaluator enforcement are invalid records.
-    const compound = eeRules.find(r => r.rule_id === 'core-four-distinct-tracks')!;
+    const compound = eeRules.find(r => r.rule_id === 'load-min-75pct-approval')!;
     expect(validateDegreeRule({ ...compound, enforced_by: 'evaluator' }).valid).toBe(false);
     const malformed = eeRules.find(r => r.rule_id === 'year-progression')!;
     expect(validateDegreeRule({ ...malformed, enforced_by: 'evaluator' }).valid).toBe(false);

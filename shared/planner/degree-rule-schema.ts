@@ -139,7 +139,12 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
     'same_track_requires_third_lab',
     'third_lab_counts_toward_theory_credits',
   ],
-  year_restriction: ['years', 'from_semester'],
+  // Timing window (years/from_semester) is checked against placements and
+  // can fail; personal eligibility recorded on the rule (min_average,
+  // admission_interview) has no evidence in the context, so a selected
+  // course inside the window stays needs_review naming it, while an
+  // unselected course passes — the cohort_restriction pattern.
+  year_restriction: ['years', 'from_semester', 'min_average', 'admission_interview'],
   offering_window: ['semesters', 'max_courses'],
   // Annual span: the consecutive study semesters the course occupies.
   annual: ['semesters'],
@@ -429,11 +434,15 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       if (!ids.size || ![...ids].every(isCourseId)) {
         return malformed('year_restriction needs a non-empty course_ids list');
       }
-      const { years, from_semester: from } = params;
+      const { years, from_semester: from, min_average: minAverage,
+        admission_interview: admissionInterview } = params;
       if ((years === undefined && from === undefined) ||
           (years !== undefined && !isIntegerList(years)) ||
-          (from !== undefined && !isPositiveInteger(from))) {
-        return malformed('year_restriction needs valid years and/or from_semester');
+          (from !== undefined && !isPositiveInteger(from)) ||
+          (minAverage !== undefined &&
+           !(typeof minAverage === 'number' && Number.isFinite(minAverage) && minAverage > 0)) ||
+          (admissionInterview !== undefined && admissionInterview !== true)) {
+        return malformed('year_restriction needs valid years and/or from_semester, and valid min_average/admission_interview when present');
       }
       return classified();
     }
