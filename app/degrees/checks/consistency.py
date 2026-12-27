@@ -260,15 +260,67 @@ def check_rules_enforced(
     shared/planner/degree-rule-schema.ts, which additionally requires the
     rule to classify ``evaluated`` — no unmodeled params).
     """
-    evaluated_kinds = {"mutually_exclusive", "equivalent_to", "distinct_categories",
-                       "year_restriction", "offering_window", "annual",
-                       "study_duration", "load_limit", "cohort_restriction"}
+    # Mirror of SUPPORTED_RULE_PARAMS in shared/planner/degree-rule-schema.ts:
+    # an evaluator claim is honest only for a supported kind whose shape the
+    # evaluator interprets and whose params carry no unmodeled condition
+    # (classification "evaluated" there). The release gate must reject the
+    # same claims the TypeScript validator rejects.
+    supported_params = {
+        "mutually_exclusive": set(),
+        "equivalent_to": set(),
+        "distinct_categories": {"min_courses", "min_distinct_categories",
+                                "category_members",
+                                "same_track_requires_third_lab",
+                                "third_lab_counts_toward_theory_credits"},
+        "year_restriction": {"years", "from_semester"},
+        "offering_window": {"semesters", "max_courses"},
+        "annual": {"semesters"},
+        "study_duration": {"max_semesters", "semesters", "years"},
+        "load_limit": {"max_courses", "scope", "max_per_semester",
+                       "min_load_fraction_without_approval"},
+        "cohort_restriction": {"cohort", "semesters", "years", "min_average",
+                               "completed_recommended_plan", "program",
+                               "registration"},
+    }
+
+    def evaluator_claim_problem(rule) -> str | None:
+        if rule.kind not in supported_params:
+            return (f"rule {rule.rule_id} claims evaluator enforcement but "
+                    f"kind {rule.kind} has no evaluator")
+        unmodeled = sorted(set(rule.params) - supported_params[rule.kind])
+        if unmodeled:
+            return (f"rule {rule.rule_id} claims evaluator enforcement but "
+                    f"params {unmodeled} are not modeled by the evaluator")
+        ids, params = rule.course_ids, rule.params
+        distinct = len(set(ids)) == len(ids) and all(ids)
+        shape_ok = {
+            "mutually_exclusive": distinct and len(ids) >= 2,
+            "equivalent_to": distinct and len(ids) >= 2,
+            "distinct_categories": bool(ids) and all(
+                k in params for k in
+                ("min_courses", "min_distinct_categories", "category_members")),
+            "year_restriction": bool(ids) and bool(
+                {"years", "from_semester"} & set(params)),
+            "offering_window": bool(ids) and bool(params.get("semesters")),
+            "annual": distinct and isinstance(params.get("semesters"), list)
+                      and len(params["semesters"]) >= 2,
+            "study_duration": bool(
+                {"max_semesters", "semesters", "years"} & set(params)),
+            "load_limit": bool(
+                {"max_courses", "max_per_semester",
+                 "min_load_fraction_without_approval"} & set(params)),
+            "cohort_restriction": distinct and bool(ids) and bool(params),
+        }[rule.kind]
+        if not shape_ok:
+            return (f"rule {rule.rule_id} claims evaluator enforcement but "
+                    f"its {rule.kind} shape is not interpretable")
+        return None
+
     problems = [
         f"unenforced rule {r.rule_id}: {r.note}" for r in spec.course_rules if r.enforced_by == "none"
     ] + [
-        f"rule {r.rule_id} claims evaluator enforcement but kind {r.kind} has no evaluator"
-        for r in spec.course_rules
-        if r.enforced_by == "evaluator" and r.kind not in evaluated_kinds
+        problem for r in spec.course_rules if r.enforced_by == "evaluator"
+        for problem in [evaluator_claim_problem(r)] if problem
     ]
     for rule in spec.course_rules:
         if rule.kind != "offering_window" or rule.enforced_by != "board":
