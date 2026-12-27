@@ -73,3 +73,4 @@ web/.tmp/
 
 # degree worklist written by degree.py todo
 data/degrees/**/todo.md
+!data/parsed_json/computer_science_semester_board_2027.json

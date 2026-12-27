@@ -341,7 +341,8 @@
       "math_elective",
       "cs_workshop",
       "cs_seminar"
-    ]
+    ],
+    "validate_course_rules": true
   },
   "legacy": {},
   "coverage": {
@@ -4860,16 +4861,15 @@
       ],
       "params": {
         "max_courses": 1,
-        "scope": "degree",
-        "group_he": "מרחיבי דעת"
+        "scope": "degree"
       },
       "source_ids": [
         "tau:7583:2026:rama:13:kurs:0368-3092:hearakurs:d88fa2ef3cfc",
         "tau:7583:2026:rama:13:kurs:0368-3123:hearakurs:d88fa2ef3cfc",
         "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:d88fa2ef3cfc"
       ],
-      "enforced_by": "none",
-      "note": "TAU (rama 13 course notes): these CS electives are מרחיבי דעת; a student may take only one course from that list. Nothing enforces the cap: the board offers all three as ordinary cs_elective courses. Recorded under load_limit with degree scope; the existing kind describes per-semester bounds."
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 13 course notes): these CS electives are מרחיבי דעת; a student may take only one course from that list. Enforced by the generic evaluator as a degree-scope load_limit (max_courses 1 over the three listed courses), carried to the board via ui.validate_course_rules (2026-12-27). The descriptive group label lives in this note, not params: an unmodeled param would make the evaluator claim dishonest."
     },
     {
       "rule_id": "english-two-courses",
@@ -4929,8 +4929,8 @@
         "tau:7583:2026:rama:14:kurs:0368-3273:hearakurs:fddf86837b9d",
         "tau:7583:2026:rama:9:kurs:0368-3273:hearakurs:fddf86837b9d"
       ],
-      "enforced_by": "none",
-      "note": "TAU (rama 9/10/12/14 course note): 0368-3273 cannot be taken by a student who took 0365-2304 (מבוא לאופטימיזציה לא לינארית); significant content overlap. The board has no exclusion data."
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 9/10/12/14 course note): 0368-3273 cannot be taken by a student who took 0365-2304 (מבוא לאופטימיזציה לא לינארית); significant content overlap. Enforced by the generic evaluator (mutually_exclusive), carried to the board via ui.validate_course_rules (2026-12-27)."
     },
     {
       "rule_id": "excl-0368-3095-0368-3079",
@@ -4943,18 +4943,19 @@
       "source_ids": [
         "tau:7583:2026:rama:13:kurs:0368-3095:idkunkurs:962fc158da89"
       ],
-      "enforced_by": "none",
-      "note": "TAU (rama 13 course update): 0368-3095 cannot be taken by a student who took 0368-3079 (אבטחת מוצרים ושירותים דיגיטליים). The board has no exclusion data."
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 13 course update): 0368-3095 cannot be taken by a student who took 0368-3079 (אבטחת מוצרים ושירותים דיגיטליים). Enforced by the generic evaluator (mutually_exclusive), carried to the board via ui.validate_course_rules (2026-12-27)."
     }
   ],
   "known_gaps": [
     {
       "gap_id": "prerequisites-and-assessment-unverified",
-      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives) are now ingested for all 162 universe courses from the official IMS registrar pages (data/prerequisites/tau.json, 2026-12-27: 90 verified, 69 verified_none, 3 not_in_catalog -- exactly the unknown-offering 0368-3090/3429/3568; mandatory 16 verified + 3 verified_none). Still unverified: assessment types and weighted-hours exceptions. Official facts for tcid 7583 exist (refresh --offline from the 2026-12-25 cache, 2026-12-27: credits for 160/162 universe courses, offering for 157/162), so credits/offering/totals gate; assessment types still do not.",
+      "description": "Prerequisites are ingested for all 162 universe courses (2026-12-27) and assessment for all 19 mandatory courses is now read from the official IMS syllabus pages (year 2026, 2026-12-27: syllabus_assessment_he in the facts snapshot, carried to both boards; 3 with a midterm, 0368-2161 final exam + project, 0368-3133 60% final / 40% project, the rest final exam with possible additional assignments as the IMS page states). Still unverified: assessment for category/general courses and weighted-hours exceptions. Official facts for tcid 7583 exist (credits 160/162, offering 157/162).",
       "source_ids": [
         "docs/cs-tau-source-audit.md",
         "data/raw_html/tau_program_7583_2026.json",
-        "data/prerequisites/tau.json"
+        "data/prerequisites/tau.json",
+        "data/official/tau_course_facts_2026.json"
       ]
     },
     {

@@ -18,8 +18,8 @@ window boards are committed, so the board-level live gates (mandatory
 hours/credits/names/assessment on placed courses, offered/not-offered
 distinction, duplicate codes, board/spec quota agreement, category
 fillability from offered courses) run here against the boards, with the
-remaining gaps pinned exact-set (no assessment datum for any mandatory
-course, three repository courses whose offering is unknown, an empty
+remaining gaps pinned exact-set (three repository courses whose offering
+is unknown, an empty
 שאר רוח pool). Prerequisite records closed 2026-12-27: all 162 universe
 courses ingested from the official IMS registrar pages, like ME/EE. Display names come
 from the facts IMS name where fetched and otherwise from the committed
@@ -73,16 +73,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "computer_science_2027"
 
-# Committed sources the live gates require that CS does not have yet. Spec,
-# evidence and both window boards are committed (boards built 2026-12-27
-# through degree.py build --offline from spec + facts + evidence names), but
-# the registry's boardJsonFile (computer_science_semester_board_2027.json)
-# has no committed file under data/parsed_json/ -- only the ME 2027 semester
-# board is there, same as EE. A live flip would make
-# test_live_programs_have_committed_data_or_pinned_exception fail on this
-# partial source set. What closes it: committing that semester board through
-# the normal build pipeline (not hand-writing it), then shrinking this pin.
-KNOWN_MISSING_SOURCES = {"semester_board"}
+# Committed sources the live gates require. Spec, evidence, both window
+# boards and (2026-12-27) the registry's boardJsonFile semester board are
+# committed, all built through degree.py build --offline from spec + facts +
+# evidence names -- the semester board is the Year-3 window without the
+# general requirement, exactly as the builder emits it for ME.
+KNOWN_MISSING_SOURCES = set()
 
 # Repository courses whose offering is unknown (no offered semester and
 # offered_in_year is None, not a verified not-offered): the same three the
@@ -127,13 +123,20 @@ KNOWN_CATEGORIES = {
 KNOWN_MULTI_HOME = {"0366-3036", "0366-3267", "0368-3273", "0368-3274"}
 
 # Official rules recorded in the spec that nothing enforces yet
-# (enforced_by="none" on all four; check_rules_enforced fails on each).
+# (enforced_by="none"; check_rules_enforced fails on each). The other three
+# recorded rules closed 2026-12-27 via the generic evaluator, carried to the
+# boards by ui.validate_course_rules: merhivei-daat-max-one (load_limit,
+# degree scope) and the two excl-* mutually_exclusive pairs. These three
+# cannot be evaluator-enforced honestly today: core-substitutes-elective
+# is a category-substitution rule with no evaluator kind (recorded under
+# prerequisite_substitute, explanatory only), english-two-courses needs a
+# language-of-instruction datum no course record carries, and year-two-gate
+# is an admission gate (complete Year 1 within 3 semesters at average >= 70,
+# committee-approval exception) that year_restriction placement params
+# cannot express without mis-stating it.
 KNOWN_UNENFORCED_RULES = {
     "core-substitutes-elective-one-way",
     "english-two-courses",
-    "excl-0368-3095-0368-3079",
-    "excl-0368-3273-0365-2304",
-    "merhivei-daat-max-one",
     "year-two-gate",
 }
 
@@ -377,12 +380,12 @@ def _mandatory_records(program):
     return merged
 
 
-def test_mandatory_courses_have_no_assessment_datum_anywhere():
-    """Both CS boards are committed and place all 19 mandatory courses, but
-    none carries syllabus_assessment_he or assessment_type anywhere in the
-    repo (0/19). What closes each: the course's official TAU syllabus page
-    through the existing syllabus pipeline. Do not infer an assessment from
-    the course name or type."""
+def test_mandatory_courses_carry_official_syllabus_assessment():
+    """Closed 2026-12-27: all 19 mandatory courses carry
+    syllabus_assessment_he read from their official IMS syllabus pages
+    (year 2026) through the existing syllabus parser, stored in the facts
+    snapshot and carried to both boards by the builder. Nothing is inferred
+    from a course name or type; category/general assessment stays unknown."""
     mandatory = set(KNOWN_MANDATORY_PLACEMENTS)
     with_assessment = set()
     seen = set()
@@ -400,8 +403,7 @@ def test_mandatory_courses_have_no_assessment_datum_anywhere():
         f"mandatory CS courses on committed boards: {sorted(seen)} "
         f"(expected all 19 placed on the CS window boards)"
     )
-    assert with_assessment == set()
-    assert mandatory - with_assessment == mandatory  # all 19 lack assessment
+    assert with_assessment == mandatory  # all 19 carry official assessment
 
 
 def _prereq_leaves(expression):
@@ -544,7 +546,7 @@ def test_evidence_coverage_fully_mapped():
     map to the english/year-two rules, general_requirement,
     catalog_year_policy, degree_years, total_required_credits or the
     prerequisites / registration-admission known gaps. Mapping surfaced two
-    mutually-exclusive pairs (excl-* rules, enforced_by=none, pinned above).
+    mutually-exclusive pairs (excl-* rules, evaluator-enforced since 2026-12-27).
     Still open, not coverage: the 160 IMS items are not_fetched (offline
     collection), so freshness cannot pass until they are fetched live."""
     from app.degrees.evidence import EvidenceItem
@@ -607,9 +609,13 @@ def test_boards_place_mandatory_with_names_hours_and_credits():
     assert [cid for _sem, cid in
             [(s, c["course_id"]) for s, c in _placed(board)]] == ["0368-3133"]
     assert len(_placed(early)) == 18
-    for key, window in (("board", board), ("early_years", early)):
+    # Main board repository is the full 91-course category pool; the early
+    # window is confined to the categories the official program allows in
+    # Years 1-2 (core 13 + math elective 11; elective/workshop/seminar are
+    # Year-3 categories and no longer leak into the early window).
+    for key, window, size in (("board", board, 91), ("early_years", early, 24)):
         repository = _repository(window)
-        assert len(repository) == 91, f"{program.id}/{key}: repository {len(repository)} != 91"
+        assert len(repository) == size, f"{program.id}/{key}: repository {len(repository)} != {size}"
         unnamed = {c["course_id"] for c in repository if not c.get("name_he")}
         assert unnamed == set(), f"{program.id}/{key}: unnamed repository {sorted(unnamed)}"
         no_credits = {c["course_id"] for c in repository if c.get("credits") is None}
@@ -639,7 +645,11 @@ def test_board_semester_data_distinguishes_not_offered():
         assert course.get("offered_in_year") is not False, (
             f"{program.id}: mandatory {cid} is placed but offered_in_year is False"
         )
-    for key in ("board", "early_years"):
+    # The three unknown-offering courses sit in Year-3 categories, so only
+    # the main board's repository contains them; the confined early window
+    # has none.
+    for key, expected_unknown in (("board", KNOWN_UNKNOWN_OFFERING),
+                                  ("early_years", set())):
         unknown = set()
         for course in _repository(_board(program, key)):
             no_semester = not course.get("offered_semesters")
@@ -654,9 +664,9 @@ def test_board_semester_data_distinguishes_not_offered():
                 f"{program.id}/{key}: {course['course_id']} is not-offered but "
                 f"lists offered_semesters={course.get('offered_semesters')!r}"
             )
-        assert unknown == KNOWN_UNKNOWN_OFFERING, (
+        assert unknown == expected_unknown, (
             f"{program.id}/{key}: unknown-offering repository {sorted(unknown)} "
-            f"(pinned: {sorted(KNOWN_UNKNOWN_OFFERING)})"
+            f"(pinned: {sorted(expected_unknown)})"
         )
 
 

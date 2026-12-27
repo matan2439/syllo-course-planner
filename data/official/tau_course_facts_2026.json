@@ -117,8 +117,13 @@
   },
   "0365-2301": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "סטטיסטיקה למדעי המחשב",
+      "offered_semesters": [
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | משתנים מקריים רציפים: פונקציית צפיפות, פונקציית התפלגות מצטברת, תוחלת ושונות, אחוזונים וחציון, מומנטים, משפחות של משתנים רציפים (אחיד, נורמלי, גאמה, כי בריבוע). | מבוא לבדיקת השערות: יסודות, מבחנים סטטיסטיים מוכרים (מבחן Z, מבחן T), הלמה של ניימן פירסון, מבחנים בעלי עוצמה מקסימלית ומבחנים בעלי עוצמה מקסימלית במידה שווה. מבחני כי-בריבוע ומבחנים לשני מדגמים.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0365230101&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03652301&year=2026"
     },
     "programs": {
@@ -153,8 +158,14 @@
   },
   "0366-1101": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי 1א",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110101&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661101&year=2026"
     },
     "programs": {
@@ -191,8 +202,14 @@
   },
   "0366-1102": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי 2א",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110201&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661102&year=2026"
     },
     "programs": {
@@ -229,8 +246,14 @@
   },
   "0366-1111": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "אלגברה לינארית 1א",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111101&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661111&year=2026"
     },
     "programs": {
@@ -267,8 +290,14 @@
   },
   "0366-1112": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "אלגברה לינארית 2א",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111201&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661112&year=2026"
     },
     "programs": {
@@ -305,8 +334,14 @@
   },
   "0366-2010": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבוא להסתברות",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366201001&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662010&year=2026"
     },
     "programs": {
@@ -779,8 +814,14 @@
   },
   "0368-1105": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבוא מורחב למדעי המחשב",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס שם דגש על חשיפה למגוון תחומים במדעי המחשב, ועל כן אינו קורס  תכנות \"טהור\". יחד עם זאת, המטלות בו יכללו כתיבת תכניות מחשב בהיקף משמעותי. | מטלות: כ- 6 תרגילי בית, בערך אחת לשבועיים, המטלה הראשונה תינתן כבר בשבוע הראשון. מטלות אלו דורשות השקעה ניכרת.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368110501&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681105&year=2026"
     },
     "programs": {
@@ -817,8 +858,14 @@
   },
   "0368-1118": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מתמטיקה בדידה 1",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111801&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681118&year=2026"
     },
     "programs": {
@@ -855,8 +902,14 @@
   },
   "0368-1119": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מתמטיקה בדידה 2",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111901&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681119&year=2026"
     },
     "programs": {
@@ -893,8 +946,14 @@
   },
   "0368-2157": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבוא להנדסת תוכנה",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס נלמד בגישת למידה פעילה. תרגילי הבית והבחינה באנגלית.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215701&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682157&year=2026"
     },
     "programs": {
@@ -931,8 +990,14 @@
   },
   "0368-2158": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבני נתונים",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מבני הנתונים ואלגוריתמים: מערכים ורשימות מקושרות, עצי חיפוש ועצי חיפוש מאוזנים (למשל AVL, עצי B), טבלאות hash, ערמות בינאריות, ערימות בינומיות וערימות פיבונאצ'י, מיון ערימה, מיון מהיר, חסם תחתון לבעית המיון ומיונים שאינם מיוני השוואות, בעית הבחירה ואלגוריתם חציון החציונים, מבנה נתונים לניהול קבוצות זרות (Union-Find). בהתאם לזמן, עצי סיומות. | מטלות הקורס כוללות תרגילים עיוניים ותרגילים מעשיים.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215801&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682158&year=2026"
     },
     "programs": {
@@ -969,8 +1034,14 @@
   },
   "0368-2159": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבנה מחשבים",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215901&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682159&year=2026"
     },
     "programs": {
@@ -1007,8 +1078,14 @@
   },
   "0368-2160": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "אלגוריתמים",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216001&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682160&year=2026"
     },
     "programs": {
@@ -1045,8 +1122,14 @@
   },
   "0368-2161": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "Software Project",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "Final Exam Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216101&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682161&year=2026"
     },
     "programs": {
@@ -1079,8 +1162,14 @@
   },
   "0368-2162": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מערכות הפעלה",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216201&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682162&year=2026"
     },
     "programs": {
@@ -1117,8 +1206,14 @@
   },
   "0368-2170": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "לוגיקה למדעי המחשב",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368217001&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682170&year=2026"
     },
     "programs": {
@@ -1155,8 +1250,14 @@
   },
   "0368-2200": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מודלים חישוביים",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368220001&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682200&year=2026"
     },
     "programs": {
@@ -1827,8 +1928,13 @@
   },
   "0368-3133": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "קומפילציה",
+      "offered_semesters": [
+        "A"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | ציון: 60% בחינה סופית שאותה חייבים לעבור ו40% פרוייקט.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368313301&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683133&year=2026"
     },
     "programs": {
@@ -1967,8 +2073,14 @@
   },
   "0368-3235": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "מבוא ללמידה חישובית",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368323501&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683235&year=2026"
     },
     "programs": {
