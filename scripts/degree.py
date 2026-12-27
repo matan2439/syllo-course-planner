@@ -458,11 +458,16 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     native = not spec.legacy
     if native:
         print(f"[build] early_years: {len(spec_rows)} mandatory courses from the spec")
+    evidence_file = spec_file.parent / "evidence.json"
+    official_years = (early.official_years_from_evidence(
+        json.loads(evidence_file.read_text(encoding="utf-8")))
+        if native and evidence_file.exists() else None)
     early_out = early.build(entry.id, EARLY_START_YEAR, tcid, shana,
                             boards_dir=paths["board"].parent, out_dir=paths["early_years"].parent,
                             offline=offline, offerings=offerings,
                             mandatory=spec_rows if native else None,
-                            fallback_mandatory=None if native else spec_rows)
+                            fallback_mandatory=None if native else spec_rows,
+                            official_years=official_years)
     if early_out != paths["early_years"]:
         raise RuntimeError(f"early board written to {early_out}, expected {paths['early_years']}")
     early_board = json.loads(early_out.read_text(encoding="utf-8"))

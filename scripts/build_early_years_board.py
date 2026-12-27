@@ -44,7 +44,7 @@ BOARDS_DIR = ROOT / "data" / "boards"
 EARLY_YEAR_INDEX = ROOT / "data" / "config" / "early_year_courses.json"
 PREVIEW_EARLY_YEAR_INDEX = ROOT / "data" / "config" / "preview_early_year_courses.json"
 HEBREW_NUMERALS = "אבגדהוזחט"  # א=1, ב=2, …
-_YEARS_TITLE = re.compile(r"שנ(?:ה|ים)\s+([א-ט'׳\s+]+)")
+_YEARS_TITLE = re.compile(r"שנ(?:ה|ים)\s+([א-ט'׳\s+\-]+)")
 _SEMESTER_TITLE = re.compile(r"סמסטר\s+([אב])")
 
 
@@ -146,6 +146,40 @@ def window_categories(late_block: dict, official_years: dict[str, set[int]], win
     return kept
 
 
+def window_rules(late_rules: list[dict], window_years: list[int],
+                 placeable_course_ids: set[str]) -> list[dict]:
+    """
+    The spec rules a window board carries, verbatim from the main board.
+
+    Placement-local kinds (mutually_exclusive, year_restriction,
+    offering_window) always ride: they judge placements inside this window
+    and pass when their courses are unselected. A cohort_restriction rides
+    only when its course is placeable in this window and its explicit
+    semester/year window (if any) intersects the window — EE's 0512-4013
+    eligibility (year 1B/2A) belongs here, while a semester-5 cohort rule
+    stays on the main board where semester 5 exists. Degree-wide kinds
+    (distinct_categories minima, language_requirement, load_limit,
+    study_duration, prerequisite_policy) never ride: they would imply
+    degree completion by year 2 or duplicate an unresolved needs_review
+    in both windows; the main board carries them.
+    """
+    window_ordinals = {2 * year - 1 for year in window_years} | {2 * year for year in window_years}
+    kept = []
+    for rule in late_rules:
+        kind = rule.get("kind")
+        if kind in ("mutually_exclusive", "year_restriction", "offering_window"):
+            kept.append(rule)
+        elif kind == "cohort_restriction":
+            params = rule.get("params") or {}
+            explicit = set(params.get("semesters") or [])
+            explicit |= {2 * year - 1 for year in params.get("years") or []}
+            explicit |= {2 * year for year in params.get("years") or []}
+            if (set(rule.get("course_ids") or []) & placeable_course_ids
+                    and (not explicit or explicit & window_ordinals)):
+                kept.append(rule)
+    return kept
+
+
 def remap_repository_course(course: dict, semester_ids: list[str]) -> dict:
     """The same catalog record, allowed in the window's semesters matching its offering (A/B)."""
     offered = {s.lower() for s in course.get("offered_semesters") or []}
@@ -158,10 +192,31 @@ def early_board_path(program_id: str, start_year: int = 1, boards_dir: Path = BO
     return boards_dir / f"{base}_years_{start_year}_{start_year + 1}_{year}.json"
 
 
+def official_years_from_evidence(items: list[dict]) -> dict[str, set[int]]:
+    """course id -> program years, from committed evidence course_listings.
+
+    Each listing's section path names its year ("שנה ג' - קורסי חובה" /
+    "קורסי מסלול (שנים ג' - ד')"); this is the same official placement
+    official_years_by_course reads from the program page, for spec-native
+    degrees whose mandatory rows come from the spec and never fetch the page.
+    """
+    years: dict[str, set[int]] = {}
+    for item in items:
+        if item.get("kind") != "course_listing" or item.get("cancelled"):
+            continue
+        found: set[int] = set()
+        for title in item.get("path") or []:
+            found.update(title_years(title))
+        if found and item.get("course_id"):
+            years.setdefault(item["course_id"], set()).update(found)
+    return years
+
+
 def build(program_id: str, start_year: int, tcid: str, shana: int,
           boards_dir: Path = BOARDS_DIR, out_dir: Path | None = None, offline: bool = False,
           offerings: dict | None = None, mandatory: list[dict] | None = None,
-          fallback_mandatory: list[dict] | None = None) -> Path:
+          fallback_mandatory: list[dict] | None = None,
+          official_years: dict[str, set[int]] | None = None) -> Path:
     """Read ``<boards_dir>/<program_id>.json``; write the window board into ``out_dir``
     (default: ``boards_dir``). ``offline`` never touches the network; ``offerings`` is the
     program's official offerings (``semester_board.official_offerings``; None = none known).
@@ -187,7 +242,11 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
         if not specs and fallback_mandatory is not None:
             specs = [dict(s) for s in fallback_mandatory]
     else:
-        specs, official_years = [dict(s) for s in mandatory], {}
+        # Mandatory rows supplied by the caller: category confinement still
+        # needs the official years (from evidence), or every late-years
+        # category leaks into the early window.
+        specs = [dict(s) for s in mandatory]
+        official_years = official_years or {}
     if not specs:
         raise SystemExit(f"No official mandatory courses for years {window_years} (tcid={tcid}, shana={shana}).")
     categories = window_categories(late_block, official_years, window_years)
@@ -230,8 +289,9 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
     board["metadata"]["program_repository_courses"] = [remap_repository_course(c, semester_ids) for c in repository]
     board["metadata"]["window_of_program_id"] = program_id
     if late_meta.get("degree_rules"):
-        board["metadata"]["degree_rules"] = [rule for rule in late_meta["degree_rules"]
-                                            if rule.get("kind") in ("mutually_exclusive", "year_restriction", "offering_window")]
+        placeable = {c["course_id"] for c in repository} | {s["course_id"] for s in specs}
+        board["metadata"]["degree_rules"] = window_rules(
+            late_meta["degree_rules"], window_years, placeable)
     apply_offering_windows(board)
     board["metadata"]["board_data_version"] = compute_board_hash(board)
 

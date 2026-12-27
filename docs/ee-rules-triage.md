@@ -21,7 +21,7 @@ nothing here promotes it or flips an `enforced_by` flag.
   `enforced_by: board`, carried by both boards, placement-tested.
 - **Eight-semester duration** `duration-8-semesters`: `enforced_by: board`.
 - The main board carries all 21 spec rules verbatim; the years 1–2 board
-  carries 10 (see gap below).
+  carries 11 (see gap below).
 
 ## The 14 open items
 
@@ -34,7 +34,7 @@ nothing here promotes it or flips an `enforced_by` flag.
 | 5 | `cohort-spring-0512-4162` | Needs student data / product decision | No intake-cohort (מחזור אביב) model; semester-5 timing alone would misapply to regular intake. |
 | 6 | `year-0509-4010` | Partially in main; remainder needs student data | Year-4 timing is evaluated (both boards carry it), but average ≥85 + admission interview are unmodeled, so result is `needs_review`, never a false pass. |
 | 7 | `year-0512-3000` | Partially in main; remainder needs product decision | `from_semester: 3` timing is evaluated (both boards carry it); supervisor-recommendation/manual registration is unmodeled. Whether timing alone may pass is a product call. |
-| 8 | `cohort-0512-4013` | Needs student data; plus a board gap | Average ≥85, recommended-plan completion and bidding are unmodeled. Gap: the years 1–2 board — where the course is actually placeable — does **not** carry this rule; only the main board does. |
+| 8 | `cohort-0512-4013` | Needs student data | Average ≥85, recommended-plan completion and bidding are unmodeled. Board gap closed 2026-12-27: the years 1–2 board — where the course is actually placeable — now carries this rule verbatim (see below). |
 | 9 | `load-min-75pct-approval` | Needs authoritative data + approvals model | No full-load baseline per semester and no track-head approval evidence. |
 | 10 | `duration-extension` | Needs product decision | Boards end at year 4; modelling approved extension semesters changes board shape. |
 | 11 | `graduate-courses-max-2-per-semester` | Needs authoritative data + approvals model | No course-level (graduate) flag in board data; average/approval unmodeled. |
@@ -44,17 +44,38 @@ nothing here promotes it or flips an `enforced_by` flag.
 
 ## Early-window board gap
 
-The years 1–2 board carries 10 of 21 spec rules. Missing:
-`cohort-0512-4013`, `cohort-spring-0512-4162`, `core-four-distinct-tracks`,
-`duration-8-semesters`, `duration-extension`, `english-two-courses`,
-`graduate-courses-max-2-per-semester`, `labs-two-distinct-tracks`,
-`load-min-75pct-approval`, `prereq-before-or-concurrent`,
-`prereq-conditional-reserve-or-eligible-student`.
-Some absences are plausibly deliberate (global minima must not imply
-completion by year 2 — PR #142 plan item 2), but `cohort-0512-4013` looks
-like a real omission. `tests/test_ee_rules_gates.py` pins the exact missing
-set so any change is a deliberate, reviewed diff; fixing it needs a board
-rebuild decision, not a hand edit of generated JSON.
+Update 2026-12-27: the years 1–2 board now carries 11 of 21 spec rules.
+`cohort-0512-4013` was a real omission — 0512-4013 is placeable only in
+this window (semesters 2–3, `window-0512-4013`), so its eligibility
+(average 85+, recommended-plan completion, bidding) is now judged where
+the course can be placed: unselected passes, selected is `needs_review`
+naming the unmodeled evidence. The builder
+(`scripts/build_early_years_board.py#window_rules`) carries a
+`cohort_restriction` only when its course is placeable in the window and
+its explicit semester/year window (if any) intersects it;
+`EARLY_WINDOW_DEGREE_RULE_KINDS` in `shared/planner/degree-rule-schema.ts`
+mirrors the kind list. No `enforced_by` flag changed.
+
+The remaining 10 absences are deliberate, each pinned with its rationale
+in `tests/test_ee_rules_gates.py` (`EARLY_WINDOW_EXCLUSIONS`):
+
+- `cohort-spring-0512-4162` — explicit semester-5 window, outside years
+  1–2; judged on the main board.
+- `core-four-distinct-tracks`, `labs-two-distinct-tracks` — degree-wide
+  minima; the evaluator fails a partial plan, so carrying them early
+  would imply completion by year 2 (PR #142 plan item 2).
+- `duration-8-semesters` — already encoded structurally by both boards'
+  `semester_ids` (year_1_semester_a..year_4_semester_b); a data copy
+  would only add a `needs_review` for the nine-semester-program list.
+- `duration-extension` — extension beyond year 4, where neither window
+  board has semesters.
+- `english-two-courses`, `graduate-courses-max-2-per-semester`,
+  `load-min-75pct-approval`, `prereq-before-or-concurrent`,
+  `prereq-conditional-reserve-or-eligible-student` — global policies
+  whose evidence (language of instruction, course level, full-load
+  baseline/approvals, attendance/exam eligibility, student status) is
+  unmodeled; each is an always-`needs_review` explanation surfaced once
+  on the main board instead of duplicated in both windows.
 
 ## What this PR adds
 

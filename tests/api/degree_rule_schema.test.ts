@@ -276,7 +276,13 @@ describe('degree rule schema', () => {
     // spec rule verbatim and the early board only early-window kinds.
     expect(eeSpec.ui.validate_course_rules).toBe(true);
     expect(eeMainBoard.metadata.degree_rules).toEqual(eeSpec.course_rules);
-    expect(eeEarlyBoard.metadata.degree_rules).toHaveLength(10);
+    // 11 of 21: placement-local kinds plus cohort-0512-4013, whose course
+    // is placeable only in this window (semesters 2-3). The 10 absent
+    // degree-wide/semester-5 rules are pinned with rationales in
+    // tests/test_ee_rules_gates.py.
+    expect(eeEarlyBoard.metadata.degree_rules).toHaveLength(11);
+    expect(eeEarlyBoard.metadata.degree_rules.map(r => r.rule_id))
+      .toContain('cohort-0512-4013');
     for (const rule of eeEarlyBoard.metadata.degree_rules) {
       expect(EARLY_WINDOW_DEGREE_RULE_KINDS as readonly string[]).toContain(rule.kind);
     }
@@ -304,7 +310,7 @@ describe('degree rule schema', () => {
     // degree-wide kinds rides an early-years window board.
     expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
     expect([...EARLY_WINDOW_DEGREE_RULE_KINDS])
-      .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window']);
+      .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window', 'cohort_restriction']);
     for (const kind of ['annual', 'study_duration', 'load_limit', 'equivalent_to', 'cohort_restriction'] as const) {
       expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
       expect(isCompletenessDegreeRuleKind(kind)).toBe(false);

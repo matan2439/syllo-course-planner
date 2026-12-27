@@ -78,11 +78,16 @@ export type EvaluatedDegreeRuleKind = (typeof EVALUATED_DEGREE_RULE_KINDS)[numbe
 /** Kinds carried onto a Years 1–2 window board. Degree-wide minima
  * (distinct_categories), annual spans, duration and load bounds stay on the
  * main board so an early window never implies completion by year 2.
- * Mirrors the filter in scripts/build_early_years_board.py. */
+ * cohort_restriction rides only when its course is placeable in the window
+ * and its explicit semester/year window (if any) intersects it, so an
+ * early eligibility rule (EE 0512-4013, year 1B/2A) is judged where the
+ * course can be placed while a semester-5 cohort rule stays on the main
+ * board. Mirrors the filter in scripts/build_early_years_board.py. */
 export const EARLY_WINDOW_DEGREE_RULE_KINDS = [
   'mutually_exclusive',
   'year_restriction',
   'offering_window',
+  'cohort_restriction',
 ] as const;
 
 /** Evaluated kinds whose failure describes degree completeness (a selection
