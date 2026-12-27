@@ -19,8 +19,10 @@ gates on (mandatory hours/assessment on placed courses, offered/not-offered
 distinction, board/spec quota agreement, category fillability from offered
 courses), so those gates are pinned here as missing sources plus the
 spec-level facts that already determine their outcome (no assessment datum
-for any mandatory course, no prerequisite record for any mandatory course,
-coverage not yet mapped).
+for any mandatory course, no prerequisite record for any mandatory course).
+Coverage was fully mapped 2026-12-27 (1464/1464, like ME/EE); the mapping
+surfaced two mutually-exclusive course pairs and unmodeled
+registration/admission constraints, pinned below.
 
 When CS goes live, the registry-driven live gates take over: move any still-open
 pins there (keyed by program id, like the ME pins) and delete this file. The
@@ -110,6 +112,8 @@ KNOWN_MULTI_HOME = {"0366-3036", "0366-3267", "0368-3273", "0368-3274"}
 KNOWN_UNENFORCED_RULES = {
     "core-substitutes-elective-one-way",
     "english-two-courses",
+    "excl-0368-3095-0368-3079",
+    "excl-0368-3273-0365-2304",
     "merhivei-daat-max-one",
     "year-two-gate",
 }
@@ -118,8 +122,8 @@ KNOWN_UNENFORCED_RULES = {
 # each). Closing one means reading the source and mapping what it says, never
 # deleting the entry.
 KNOWN_GAPS = {
-    "evidence-coverage-not-mapped",
     "prerequisites-and-assessment-unverified",
+    "registration-admission-constraints-unmodeled",
     "shar-ruach-general-requirement-mismatch",
 }
 
@@ -367,7 +371,7 @@ def test_unenforced_rules_and_known_gaps_are_exactly_pinned():
     spec = _spec()
     assert {r.rule_id for r in spec.course_rules if r.enforced_by == "none"} \
         == KNOWN_UNENFORCED_RULES
-    assert len(spec.course_rules) == 4
+    assert len(spec.course_rules) == 6
     result = check_rules_enforced(spec)
     assert not result.passed
     unenforced = {p.split(":")[0].removeprefix("unenforced rule ")
@@ -440,26 +444,49 @@ def test_shaar_ruach_pool_is_empty_until_a_verified_catalog_exists():
         == spec.general_requirement["credits_required"]
 
 
-def test_evidence_collected_but_coverage_not_mapped_yet():
-    """evidence.json is committed since 2026-12-27 (1464 items, collected
-    offline from the 2026-12-25 tochniot cache + the faculty-regulations PDF
-    via the alternate official host; live GraphQL still times out). Coverage
-    is still empty, so every item is unaccounted -- pinned by kind. What
-    closes it: mapping every item (degree.py todo), like ME/EE. The 160 IMS
-    items are not_fetched (offline collection)."""
+def test_evidence_coverage_fully_mapped():
+    """Coverage mapped 2026-12-27, like ME/EE: every one of the 1464 evidence
+    items is accounted for (601 mapped to a spec home, 863 not_planning_rule
+    with a stated reason) and check_coverage passes. The 888 faculty-
+    regulations (pdf:*) sentences were read individually; the planning ones
+    map to the english/year-two rules, general_requirement,
+    catalog_year_policy, degree_years, total_required_credits or the
+    prerequisites / registration-admission known gaps. Mapping surfaced two
+    mutually-exclusive pairs (excl-* rules, enforced_by=none, pinned above).
+    Still open, not coverage: the 160 IMS items are not_fetched (offline
+    collection), so freshness cannot pass until they are fetched live."""
     from app.degrees.evidence import EvidenceItem
+    from app.degrees.spec import MappedTo
 
     spec = _spec()
-    assert spec.coverage == {}
     path = spec_path(_program()).parent / "evidence.json"
     items = [EvidenceItem(**i) for i in json.loads(path.read_text(encoding="utf-8"))]
     assert Counter(i.kind for i in items) == {
         "course_fact": 317, "course_listing": 193, "policy_text": 12,
         "program_text": 3, "rule_text": 922, "section": 17,
     }
+    assert len(spec.coverage) == len(items) == 1464
+    by_kind = Counter(
+        (i.kind, "mapped" if isinstance(spec.coverage[i.id], MappedTo) else "not_planning")
+        for i in items
+    )
+    assert by_kind == {
+        ("course_fact", "mapped"): 317,
+        ("course_listing", "mapped"): 192,
+        ("course_listing", "not_planning"): 1,  # cancelled 0368-3236 listing
+        ("policy_text", "not_planning"): 12,
+        ("program_text", "not_planning"): 3,
+        ("rule_text", "mapped"): 75,
+        ("rule_text", "not_planning"): 847,
+        ("section", "mapped"): 17,
+    }
+    result = check_coverage(items, spec)
+    assert result.passed and result.problems == []
     ims = [i for i in items if i.id.startswith("tau:ims:")]
     assert len(ims) == 160 and all(i.data.get("not_fetched") for i in ims)
-    result = check_coverage(items, spec)
-    assert not result.passed
-    assert len(result.problems) == len(items) == 1464
-    assert all(p.startswith("unaccounted: ") for p in result.problems)
+    excl = {r.rule_id: r.course_ids for r in spec.course_rules
+            if r.kind == "mutually_exclusive"}
+    assert excl == {
+        "excl-0368-3273-0365-2304": ["0368-3273", "0365-2304"],
+        "excl-0368-3095-0368-3079": ["0368-3095", "0368-3079"],
+    }

@@ -260,3 +260,35 @@ timeout של 20 שניות; בקרה: IMS ענה HTTP 200 תוך 2.2 שניות.
 
 CS נשאר draft, לא נפתח live, אין שינוי נראה באתר. ה-gap ב-spec שונה שם
 ל-`evidence-coverage-not-mapped`.
+
+## עדכון 2026-12-27 (ב'): coverage מופה במלואו
+
+מיפוי coverage הושלם offline מה-evidence הקיים, כמו ME/EE:
+**1,464/1,464 פריטים** (601 `mapped_to`, 863 `not_planning_rule` עם נימוק),
+`check_coverage` עובר ו-`degree.py todo` מחזיר 0 unaccounted.
+500 פריטים נסגרו בהצעות האוטומטיות (`--apply-suggestions`: course_fact/
+course_listing חד-ביתיים), 76 פריטי tau ידנית (sections למכסה/קטגוריות/
+חובה לפי סמסטר, hesber לכללים/שאר רוח, הערות קורס), ו-888 משפטי תקנון
+הפקולטה (`pdf:*`) נקראו אחד-אחד: התכנוניים שבהם מופו לכלל האנגלית
+(§3.26 — מאומת עכשיו ממקור תקנון, כולל חריג מחזורי תשע"ט–תשפ"א),
+שאר רוח (§3.24–3.25), `catalog_year_policy`, `degree_years` (3 שנים),
+`total_required_credits` (ש"ס = נקודת זכות) ול-known_gaps של קדמים/רישום;
+השאר — נהלי בחינות/ציונים/ערעורים/הצטיינות/קבלה/פרק תואר שני/נספחים —
+`not_planning_rule` עם נימוק לפי פרק.
+
+מה שהמיפוי חשף ולא היה ב-spec:
+
+- שני זוגות חפיפה (`mutually_exclusive`, `enforced_by=none` כמו EE):
+  0368-3273 מול 0365-2304, ו-0368-3095 מול 0368-3079.
+- known_gap חדש `registration-admission-constraints-unmodeled`: חפיפת
+  מערכת מעל שעה / חפיפת בחינות טעונות אישור ועדת הוראה; קבלה ל-0368-3245
+  בראיון, רישום ל-0368-4178 באישור מרצה על בסיס מקום פנוי, וסדנת המסלול
+  המחקרי 0368-3569 שנתית ולא פתוחה לבידינג.
+- ה-gap `evidence-coverage-not-mapped` נסגר ונמחק.
+
+מה עדיין חוסם CS live (ללא שינוי מהותי): אין boards
+(board/early_years/semester_board חסרים), 6 כללים `enforced_by=none`,
+קטלוג שאר רוח לא מאומת (needs_review, מאגר ריק, 28/52 בלי רשומת קטלוג),
+קדמים 25/162 והערכה 0/19 חובה, ו-160 פריטי IMS `not_fetched` (freshness
+לא יעבור עד שליפה חיה; IMS עצמו עונה, GraphQL של tochniot עדיין תקוע).
+CS נשאר draft, אין שינוי נראה באתר, ME לא השתנתה.
