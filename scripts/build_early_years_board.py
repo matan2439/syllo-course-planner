@@ -146,6 +146,40 @@ def window_categories(late_block: dict, official_years: dict[str, set[int]], win
     return kept
 
 
+def window_rules(late_rules: list[dict], window_years: list[int],
+                 placeable_course_ids: set[str]) -> list[dict]:
+    """
+    The spec rules a window board carries, verbatim from the main board.
+
+    Placement-local kinds (mutually_exclusive, year_restriction,
+    offering_window) always ride: they judge placements inside this window
+    and pass when their courses are unselected. A cohort_restriction rides
+    only when its course is placeable in this window and its explicit
+    semester/year window (if any) intersects the window — EE's 0512-4013
+    eligibility (year 1B/2A) belongs here, while a semester-5 cohort rule
+    stays on the main board where semester 5 exists. Degree-wide kinds
+    (distinct_categories minima, language_requirement, load_limit,
+    study_duration, prerequisite_policy) never ride: they would imply
+    degree completion by year 2 or duplicate an unresolved needs_review
+    in both windows; the main board carries them.
+    """
+    window_ordinals = {2 * year - 1 for year in window_years} | {2 * year for year in window_years}
+    kept = []
+    for rule in late_rules:
+        kind = rule.get("kind")
+        if kind in ("mutually_exclusive", "year_restriction", "offering_window"):
+            kept.append(rule)
+        elif kind == "cohort_restriction":
+            params = rule.get("params") or {}
+            explicit = set(params.get("semesters") or [])
+            explicit |= {2 * year - 1 for year in params.get("years") or []}
+            explicit |= {2 * year for year in params.get("years") or []}
+            if (set(rule.get("course_ids") or []) & placeable_course_ids
+                    and (not explicit or explicit & window_ordinals)):
+                kept.append(rule)
+    return kept
+
+
 def remap_repository_course(course: dict, semester_ids: list[str]) -> dict:
     """The same catalog record, allowed in the window's semesters matching its offering (A/B)."""
     offered = {s.lower() for s in course.get("offered_semesters") or []}
@@ -255,8 +289,9 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
     board["metadata"]["program_repository_courses"] = [remap_repository_course(c, semester_ids) for c in repository]
     board["metadata"]["window_of_program_id"] = program_id
     if late_meta.get("degree_rules"):
-        board["metadata"]["degree_rules"] = [rule for rule in late_meta["degree_rules"]
-                                            if rule.get("kind") in ("mutually_exclusive", "year_restriction", "offering_window")]
+        placeable = {c["course_id"] for c in repository} | {s["course_id"] for s in specs}
+        board["metadata"]["degree_rules"] = window_rules(
+            late_meta["degree_rules"], window_years, placeable)
     apply_offering_windows(board)
     board["metadata"]["board_data_version"] = compute_board_hash(board)
 
