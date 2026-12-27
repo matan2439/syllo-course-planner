@@ -89,20 +89,39 @@ def _documents(program: ProgramEntry, live: bool, offline: bool) -> list[tuple[s
     return [(title, url) for url, title in docs.items()]
 
 
+# Official alternate hosts serving the same path when the linked host is down
+# (2026-12-26: exactsci-cms.tau.ac.il returned an empty reply through the proxy
+# while exact-sciences.tau.ac.il served the identical faculty-regulations PDF).
+HOST_FALLBACKS = {"exactsci-cms.tau.ac.il": "exact-sciences.tau.ac.il"}
+
+
+def _candidate_urls(url: str) -> list[str]:
+    parsed = urlparse(url)
+    fallback = HOST_FALLBACKS.get(parsed.netloc)
+    if not fallback:
+        return [url]
+    return [url, parsed._replace(netloc=fallback).geturl()]
+
+
 def _download(url: str, cache: Path, live: bool, offline: bool) -> bytes:
     if cache.exists() and not live:
         return cache.read_bytes()
     if offline and not live:
         raise EvidenceFetchError(SOURCE, url, "offline and not cached")
-    try:
-        resp = requests.get(url, timeout=TIMEOUT)
-    except requests.RequestException as exc:
-        raise EvidenceFetchError(SOURCE, url, f"download failed: {exc}") from exc
-    if resp.status_code != 200 or not resp.content.startswith(b"%PDF"):
-        raise EvidenceFetchError(SOURCE, url, f"not a PDF (HTTP {resp.status_code})")
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_bytes(resp.content)
-    return resp.content
+    errors = []
+    for candidate in _candidate_urls(url):
+        try:
+            resp = requests.get(candidate, timeout=TIMEOUT)
+        except requests.RequestException as exc:
+            errors.append(f"{candidate}: {exc}")
+            continue
+        if resp.status_code != 200 or not resp.content.startswith(b"%PDF"):
+            errors.append(f"{candidate}: not a PDF (HTTP {resp.status_code})")
+            continue
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(resp.content)
+        return resp.content
+    raise EvidenceFetchError(SOURCE, url, "download failed: " + "; ".join(errors))
 
 
 def extract_pages(data: bytes) -> list[str]:

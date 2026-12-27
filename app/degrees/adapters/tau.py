@@ -157,6 +157,10 @@ def tochniot_evidence(program: ProgramEntry, live: bool, offline: bool) -> list[
     # year 3, year 4 and a summary section. An identical repeat is one fact: emit it once and
     # record the other locations; a repeat whose content differs gets a content-qualified id.
     sections: dict[str, tuple[str, EvidenceItem]] = {}
+    # Same for a course listed twice in one section (CS rama 12 lists 0368-3236
+    # cancelled at 3 ש"ס and active at 4): identical repeat is one fact, a differing
+    # repeat gets a content-qualified id instead of colliding with the first.
+    listings: dict[str, str] = {}
 
     def walk(node: dict, path: list[str]) -> None:
         for r in _children(node, "rama"):
@@ -180,13 +184,22 @@ def tochniot_evidence(program: ProgramEntry, live: bool, offline: bool) -> list[
                 add(f"{T}:rama:{rid}:hesber:{text_id(hesber)}", "rule_text", rpath, hesber)
             for k in _children(r, "kurs"):
                 show = k.get("kursshow") or k.get("kursid") or ""
-                add(f"{T}:rama:{rid}:kurs:{show}", "course_listing", rpath, (k.get("teurkurs") or "").strip(),
+                lid = f"{T}:rama:{rid}:kurs:{show}"
+                kfp = json.dumps(k, sort_keys=True, ensure_ascii=False)
+                if lid in listings:
+                    if listings[lid] == kfp:
+                        continue
+                    lid = f"{lid}~{text_id(kfp)}"
+                    if lid in listings:  # third listing identical to the second
+                        continue
+                listings[lid] = kfp
+                add(lid, "course_listing", rpath, (k.get("teurkurs") or "").strip(),
                     course_id=dashed(show), cancelled=(k.get("mevutal") or "0") == "1",
                     data={f: k.get(f) for f in KURS_DATA_FIELDS})
                 seen_notes: set[str] = set()
                 for field, value in k.items():
                     for text, entry in _note_entries(field, value):
-                        nid = f"{T}:rama:{rid}:kurs:{show}:{field}:{text_id(text)}"
+                        nid = f"{lid}:{field}:{text_id(text)}"
                         if nid in seen_notes:
                             continue
                         seen_notes.add(nid)

@@ -79,6 +79,1226 @@
       }
     }
   },
+  "0365-2103": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03652103&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0365-2301": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03652301&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-1101": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661101&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 7,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 3,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 7
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-1102": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661102&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 7,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 3,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 7
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-1111": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661111&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 7,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 3,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 7
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-1112": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03661112&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 6,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2010": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662010&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2103": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662103&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2105": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662105&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2106": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662106&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0366-2115": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662115&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2123": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662123&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2132": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662132&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2133": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662133&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2140": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662140&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-2141": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662141&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-3021": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03663021&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0366-3036": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03663036&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0366-3267": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03663267&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור ותרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-1105": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681105&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 6,
+          "teaching_format": [
+            {
+              "hours": 4,
+              "type": "שיעור"
+            },
+            {
+              "hours": 2,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 6
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-1118": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681118&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-1119": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03681119&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2157": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682157&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2158": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682158&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2159": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682159&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2160": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682160&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2161": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682161&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "פרוייקט"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2162": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682162&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2170": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682170&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-2200": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03682200&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3030": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683030&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3049": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683049&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3058": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683058&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0368-3065": {
     "ims": {
       "name_he": "מבוא לאבטחת מידע",
@@ -90,6 +1310,33 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683065&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -112,6 +1359,2539 @@
             }
           ],
           "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3075": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683075&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3076": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683076&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3077": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683077&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3080": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683080&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3087": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683087&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3088": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683088&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3090": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683090&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [],
+          "reason": "not cached",
+          "source": "ims",
+          "status": "unknown",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683090&year=2026"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0368-3091": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683091&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3092": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683092&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3094": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683094&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3095": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683095&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3096": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683096&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3102": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683102&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3123": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683123&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3133": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683133&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3168": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683168&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3173": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683173&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3175": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683175&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3235": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683235&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3236": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683236&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3241": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683241&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3245": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683245&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3273": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683273&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3274": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683274&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3276": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683276&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3319": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683319&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3339": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683339&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3354": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683354&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3383": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683383&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3407": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683407&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3410": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683410&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3414": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683414&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3415": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683415&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3417": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683417&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3422": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683422&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3423": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683423&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3426": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683426&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3427": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683427&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3428": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683428&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3429": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683429&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [],
+          "reason": "not cached",
+          "source": "ims",
+          "status": "unknown",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683429&year=2026"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0368-3535": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683535&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3538": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683538&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3544": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683544&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3548": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683548&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3557": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683557&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3563": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683563&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3565": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683565&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3566": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683566&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3568": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683568&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [],
+          "reason": "not cached",
+          "source": "ims",
+          "status": "unknown",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683568&year=2026"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": null
+      }
+    }
+  },
+  "0368-3569": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683569&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3570": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683570&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-3571": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683571&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 5,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            },
+            {
+              "hours": 3,
+              "type": "מעבדה"
+            }
+          ],
+          "weekly_hours": 5
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-3713": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683713&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4075": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684075&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4097": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684097&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4152": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684152&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4178": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684178&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4179": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684179&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4183": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684183&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4189": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684189&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4210": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684210&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4233": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684233&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4236": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684236&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4238": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684238&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4240": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684240&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4246": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684246&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4247": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684247&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4263": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684263&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4264": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684264&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 4,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            },
+            {
+              "hours": 1,
+              "type": "תרגיל"
+            }
+          ],
+          "weekly_hours": 4
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4266": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684266&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4275": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684275&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4288": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684288&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4290": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684290&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0368-4291": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684291&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סמינר"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4474": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684474&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0368-4479": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03684479&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 3,
+          "teaching_format": [
+            {
+              "hours": 3,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 3
         },
         "timetable": [
           "B"
@@ -8660,6 +12440,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091004&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8697,6 +12500,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091005&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8734,6 +12560,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091006&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8772,6 +12621,31 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091007&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8811,6 +12685,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091008&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8848,6 +12745,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091009&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8885,6 +12805,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091010&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8922,6 +12865,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091011&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -8945,6 +12911,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0609-1012": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091012&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -8982,6 +12980,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0609-1013-01": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=0609101301&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
       }
     }
   },
@@ -9033,6 +13063,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091015&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9071,6 +13124,31 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091017&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9139,6 +13217,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091019&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9176,6 +13277,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091020&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9236,6 +13360,70 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0609-1022": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091022&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0609-1023": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091023&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -9308,6 +13496,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091211&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9345,6 +13556,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091212&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -9368,6 +13602,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0609-1221": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091221&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "סדנה"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -9466,6 +13732,38 @@
       }
     }
   },
+  "0612-2143": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06122143&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0612-6041": {
     "ims": {
       "offered_semesters": [],
@@ -9521,6 +13819,70 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0612-6050": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06126050&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0612-6052": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06126052&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
       }
     }
   },
@@ -9958,6 +14320,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06311130&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10018,6 +14403,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0631-2483": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06312483&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -10084,6 +14501,102 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0631-4188": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06314188&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0659-5155": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06595155&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0659-6126": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06596126&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
       }
     }
   },
@@ -10404,6 +14917,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06696175&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10427,6 +14963,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0669-6187": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06696187&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -10488,6 +15056,38 @@
       }
     }
   },
+  "0669-6207": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06696207&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
   "0671-1031": {
     "ims": {
       "name_he": "מבוא לתרבות אנטוליה: היסטוריה וארכיאולוגיה של אנטוליה",
@@ -10499,6 +15099,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06711031&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10536,6 +15159,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06711045&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10562,6 +15208,38 @@
       }
     }
   },
+  "0671-1054": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06711054&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0671-1091": {
     "ims": {
       "name_he": "שפה חזותית בדרום-מערב אסיה: 3,500 - 500 לפני הספירה",
@@ -10573,6 +15251,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06711091&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10596,6 +15297,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0671-1127": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06711127&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -10662,6 +15395,70 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0671-2063": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712063&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0671-2126": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712126&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -10752,6 +15549,134 @@
       }
     }
   },
+  "0671-2521": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712521&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0671-2537": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712537&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0671-2558": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712558&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
+  "0671-2648": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712648&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0671-2649": {
     "ims": {
       "name_he": "עולמות הצבא הרומי",
@@ -10763,6 +15688,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712649&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -10876,6 +15824,70 @@
       }
     }
   },
+  "0671-2673": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712673&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
+  "0671-2674": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712674&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
+      }
+    }
+  },
   "0671-4389": {
     "ims": {
       "offered_semesters": [],
@@ -10953,6 +15965,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06721109&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -11045,6 +16080,38 @@
       }
     }
   },
+  "0677-1061": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06771061&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      }
+    }
+  },
   "0677-1283": {
     "ims": {
       "offered_semesters": [],
@@ -11085,6 +16152,29 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06771514&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -11108,6 +16198,38 @@
         },
         "program": null,
         "timetable": null
+      }
+    }
+  },
+  "0677-1515": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06771515&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "B"
+        ]
       }
     }
   },
@@ -11337,6 +16459,31 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18800710&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -11377,6 +16524,31 @@
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18800901&year=2026"
     },
     "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "source": "program_timetable",
+          "status": "offered",
+          "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583"
+        },
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
+      },
       "7622": {
         "offering": {
           "offered_semesters": [
@@ -11399,6 +16571,46 @@
           "source": "ims",
           "status": "offered",
           "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18800901&year=2026"
+        },
+        "program": null,
+        "timetable": null
+      }
+    }
+  },
+  "1884-0101": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840101&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [],
+          "reason": "not cached",
+          "source": "ims",
+          "status": "unknown",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840101&year=2026"
+        },
+        "program": null,
+        "timetable": null
+      }
+    }
+  },
+  "1884-0102": {
+    "ims": {
+      "reason": "not cached",
+      "status": "unknown",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840102&year=2026"
+    },
+    "programs": {
+      "7583": {
+        "offering": {
+          "offered_semesters": [],
+          "reason": "not cached",
+          "source": "ims",
+          "status": "unknown",
+          "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840102&year=2026"
         },
         "program": null,
         "timetable": null

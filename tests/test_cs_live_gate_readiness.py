@@ -13,13 +13,14 @@ pass, and never edit course data to satisfy a gate: a missing datum is a finding
 to report, not a value to guess. ``docs/cs-tau-source-audit.md`` records the
 pass/gap table.
 
-CS is one stage behind EE: only the spec is committed. There are no boards to
-run the board-level live gates on (mandatory hours/assessment on placed courses,
-offered/not-offered distinction, board/spec quota agreement, category
-fillability from offered courses), so those gates are pinned here as missing
-sources plus the spec-level facts that already determine their outcome (no
-facts for tcid 7583, no assessment datum for any mandatory course, no
-prerequisite record for any mandatory course).
+CS is one stage behind EE: spec, evidence and official facts are committed
+(2026-12-27), boards are not. There are no boards to run the board-level live
+gates on (mandatory hours/assessment on placed courses, offered/not-offered
+distinction, board/spec quota agreement, category fillability from offered
+courses), so those gates are pinned here as missing sources plus the
+spec-level facts that already determine their outcome (no assessment datum
+for any mandatory course, no prerequisite record for any mandatory course,
+coverage not yet mapped).
 
 When CS goes live, the registry-driven live gates take over: move any still-open
 pins there (keyed by program id, like the ME pins) and delete this file. The
@@ -65,15 +66,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "computer_science_2027"
 
-# Committed sources the live gates require that CS does not have yet: only the
-# spec is committed (PR #231). A live flip would make
-# test_live_programs_have_committed_data_or_pinned_exception fail on this partial
-# source set, and there is no evidence.json for the coverage gate. What closes
-# each: building the boards through the normal pipeline and collecting evidence
-# (the faculty-regulations PDF was read 2026-12-26, but evidence collection is
-# blocked on the tochniot GraphQL fetch -- known gap below), then
-# shrinking this pin. Never hand-write a board to satisfy the gate.
-KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board", "evidence"}
+# Committed sources the live gates require that CS does not have yet: spec
+# (PR #231) and evidence (2026-12-27, from the 2026-12-25 tochniot cache) are
+# committed, boards are not. A live flip would make
+# test_live_programs_have_committed_data_or_pinned_exception fail on this
+# partial source set. What closes each: building the boards through the
+# normal pipeline, then shrinking this pin. Never hand-write a board to
+# satisfy the gate.
+KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board"}
 
 # The 19 mandatory courses and their fixed placements, exactly as the spec
 # records them (year 1: 4+5, year 2: 5+4, year 3: 1). Pinned so a placement
@@ -118,7 +118,7 @@ KNOWN_UNENFORCED_RULES = {
 # each). Closing one means reading the source and mapping what it says, never
 # deleting the entry.
 KNOWN_GAPS = {
-    "faculty-evidence-not-collected",
+    "evidence-coverage-not-mapped",
     "prerequisites-and-assessment-unverified",
     "shar-ruach-general-requirement-mismatch",
 }
@@ -223,7 +223,7 @@ def test_quota_and_category_minimums():
     """128 ש"ס total (47+43+32+6 per docs/cs-tau-source-audit.md; the spec
     carries the total and the category minimums, not the per-year split, so the
     split itself is not gated here). Category minimums + general = 42, implying
-    86 mandatory ש"ס -- unverifiable until official facts exist (pinned below),
+    86 mandatory ש"ס -- check_totals verifies it against facts (pinned below),
     so this asserts the spec's own arithmetic only."""
     spec = _spec()
     assert spec.total_required_credits == 128
@@ -293,47 +293,32 @@ def test_double_counting_is_exactly_the_allowed_list():
     assert {c.course_id for c in spec.source_conflicts} == KNOWN_SOURCE_CONFLICTS
 
 
-def test_no_official_facts_so_credits_offering_and_totals_cannot_gate():
-    """data/official/tau_course_facts_2026.json has no view for tcid 7583, so
-    every referenced course (110) has no credits and unknown offering, the
-    general pool (52) has no credits, and check_totals cannot compute. The
-    exact sets are the referenced/universe sets themselves, with their sizes
-    pinned: the first facts refresh shrinks them and fails here until the pin
-    is updated -- that is the tripwire, not a reason to widen it."""
+def test_official_facts_gate_credits_offering_and_totals():
+    """Official facts for tcid 7583 exist since 2026-12-27 (refresh --offline
+    from the 2026-12-25 tochniot cache; live GraphQL still times out through
+    the proxy): all 162 universe courses have a 7583 view, credits for 160
+    (only the two entrepreneurship שאר רוח courses 1884-0101/0102 are
+    unstated), offering for 157. Credits/offering/totals now gate; the exact
+    remaining warnings are pinned."""
     program, spec = _program(), _spec()
     facts = load_program_facts(program.source_year, program.source_ids["tcid"])
-    assert facts == {}, (
-        f"{PROGRAM_ID}: official facts now exist for tcid "
-        f"{program.source_ids['tcid']} ({len(facts)} courses) -- update the "
-        "pins in this file to the remaining gap."
-    )
-    referenced = _referenced(spec)
-    assert len(referenced) == 110
-    assert set(KNOWN_MANDATORY_PLACEMENTS) <= referenced
+    assert len(facts) == 162
+    assert _universe(spec) <= set(facts)
 
     known = check_courses_known(spec, facts)
-    assert not known.passed
-    no_credits = {p.removeprefix("no credits for ") for p in known.problems
-                  if p.startswith("no credits for ")}
-    assert no_credits == referenced
-    offering_unknown = {p.removeprefix("warn: offering unknown for ")
-                        for p in known.problems if "offering unknown" in p}
-    assert offering_unknown == referenced
-    assert [p for p in known.problems if "general requirement" in p] == [
-        "warn: general requirement: 52 course(s) have no credits"
+    assert known.passed
+    assert known.problems == [
+        "warn: general requirement: 2 course(s) have no credits",
+        "warn: offering unknown for 0368-3090",
+        "warn: offering unknown for 0368-3429",
+        "warn: offering unknown for 0368-3568",
     ]
-    assert len(known.problems) == 221  # 110 no-credits + 110 offering + 1 general
 
     offered = check_mandatory_offered(spec, facts)
-    assert offered.passed  # warnings only: no offering data at all
-    assert {p.removeprefix("warn: no offering data for mandatory ")
-            for p in offered.problems} == set(KNOWN_MANDATORY_PLACEMENTS)
+    assert offered.passed and offered.problems == []
 
     totals = check_totals(spec, facts)
-    assert not totals.passed
-    assert len(totals.problems) == 1
-    missing = set(totals.problems[0].split("no credits for ", 1)[1].split(", "))
-    assert missing == referenced
+    assert totals.passed and totals.problems == []
 
 
 def test_mandatory_courses_have_no_assessment_datum_anywhere():
@@ -455,14 +440,26 @@ def test_shaar_ruach_pool_is_empty_until_a_verified_catalog_exists():
         == spec.general_requirement["credits_required"]
 
 
-def test_no_evidence_or_coverage_yet():
-    """No evidence.json is committed (pinned as a missing source above) and the
-    spec's coverage map is empty, so the coverage gate has nothing to account
-    for. What closes it: collecting evidence (blocked 2026-12-26 on the tochniot
-    GraphQL fetch timing out; the faculty-regulations PDF itself was read that
-    day via the alternate official host) and mapping every item, like ME/EE."""
+def test_evidence_collected_but_coverage_not_mapped_yet():
+    """evidence.json is committed since 2026-12-27 (1464 items, collected
+    offline from the 2026-12-25 tochniot cache + the faculty-regulations PDF
+    via the alternate official host; live GraphQL still times out). Coverage
+    is still empty, so every item is unaccounted -- pinned by kind. What
+    closes it: mapping every item (degree.py todo), like ME/EE. The 160 IMS
+    items are not_fetched (offline collection)."""
+    from app.degrees.evidence import EvidenceItem
+
     spec = _spec()
     assert spec.coverage == {}
-    result = check_coverage([], spec)
+    path = spec_path(_program()).parent / "evidence.json"
+    items = [EvidenceItem(**i) for i in json.loads(path.read_text(encoding="utf-8"))]
+    assert Counter(i.kind for i in items) == {
+        "course_fact": 317, "course_listing": 193, "policy_text": 12,
+        "program_text": 3, "rule_text": 922, "section": 17,
+    }
+    ims = [i for i in items if i.id.startswith("tau:ims:")]
+    assert len(ims) == 160 and all(i.data.get("not_fetched") for i in ims)
+    result = check_coverage(items, spec)
     assert not result.passed
-    assert result.problems == ["no evidence collected"]
+    assert len(result.problems) == len(items) == 1464
+    assert all(p.startswith("unaccounted: ") for p in result.problems)
