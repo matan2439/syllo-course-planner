@@ -438,6 +438,7 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
     expect(enforced).toEqual([
       'cohort-0512-4013:evaluator',
       'cohort-spring-0512-4162:evaluator',
+      'core-four-distinct-tracks:evaluator',
       'duration-8-semesters:board',
       'excl-0512-1820-0368-2161:evaluator',
       'excl-0512-4264-0368-3235:evaluator',
@@ -446,6 +447,7 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
       'excl-0512-4861-0512-4860:evaluator',
       'labs-two-distinct-tracks:evaluator',
       'window-0512-4013:board',
+      'year-0509-4010:evaluator',
       'year-0512-3000:evaluator',
     ]);
     // Defined minimums the quota/category leg relies on.
