@@ -164,3 +164,37 @@ npm run typecheck
 The test uses `createBillingDb` with all existing billing migrations and the
 draft migration applied twice to an isolated, synthetic PGlite database. No
 credentials, real users, hosted data, tool-side network or inference.
+
+## Offline staged transport integration
+
+`api/ai/agent/durable_responses_transport.ts` supplies an operation-scoped
+`withDurableResponsesClient` callback. It opens a fresh private run, constructs
+an OpenAI SDK client with retries disabled, validates and counts the final
+self-contained Responses payload (using the existing count contract), and
+obtains a unique durable hold before each raw wire send. It pins the standard
+tier and exact DB-issued output limit and refuses redirect following. SSE
+terminal frames are inspected and durably settled before forwarding them to
+the SDK, with raw usage validation before the compatibility sanitizer.
+The next generation waits until terminal settlement and stream EOF.
+Unknown costs remain held; the scope closes on error, cancellation or callback
+completion, and a four-minute admission/abort deadline stays below the DB lease.
+
+The installed Agents SDK mock replay uses split SSE chunks, waits until the
+first visible text triggers actual synthetic credit finalization, then
+settles the first provider response and authorizes the tool-follow-up within
+the same run. No endpoint imports this module. All counts and sends in tests
+are injected local, deterministic mocks; no credentials or paid calls.
+
+Future route integration must provide the trusted *single-attempt* raw
+transport (not a retry wrapper) and exact provider count implementation,
+and must only use the scoped SDK for the run, consume or cancel streams,
+and not return an unfinished stream or SDK object to external consumers.
+The prototype refuses post-scope dispatch even if a caller retains the client.
+Tracing must remain disabled for offline and approved production integration.
+The timeout is admission/disconnect protection, not proof that provider side
+work was cancelled or never billed. Missing/ambiguous DB acknowledgment retains
+commitments and blocks the operation; no auto-reopen or early release.
+Real cross-worker/load tests and all other endpoint paths remain unverified.
+
+Reproduce the mock integration:
+`node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath tests/api/durable_responses_transport.test.ts`.
