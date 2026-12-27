@@ -3,12 +3,12 @@ import path from 'node:path';
 import { DurableRevenueEvidenceStore } from '../../api/billing/durable_revenue_evidence';
 import { collectAdjustmentHistory } from '../../api/billing/adjustment_history';
 import { ALL_BILLING,createBillingDb,type BillingDb } from './helpers/billing_db';
-const txn='txn_'+'1'.padStart(26,'0'),adj='adj_'+'1'.padStart(26,'0');
+const txn='txn_'+'1'.padStart(26,'0'),adj='adj_'+'1'.padStart(26,'0'),priceId='pri_'+'2'.padStart(26,'0');
 const config={environment:'production' as const,apiBase:'https://api.paddle.com',apiKey:'pdl_live_synthetic_only'};
 let db:BillingDb,store:DurableRevenueEvidenceStore,paymentId:string;
 const source=new Date(Date.now()-10_000).toISOString();
 function tx(version=source) {
-  return {id:txn,status:'completed',currency_code:'ILS',updated_at:version,custom_data:{syllo_payment_id:paymentId},items:[{price:{id:'pri_synthetic'},quantity:1}],
+  return {id:txn,status:'completed',currency_code:'ILS',updated_at:version,custom_data:{syllo_payment_id:paymentId},items:[{price:{id:priceId},quantity:1}],
     details:{totals:{currency_code:'ILS',subtotal:'5000',discount:'1000',tax:'500',total:'4500',grand_total:'4500',grand_total_tax:'500',credit:'0',credit_to_balance:'0',balance:'0'},
       payout_totals:{currency_code:'USD',subtotal:'1500',discount:'300',tax:'150',total:'1350',grand_total:'1350',grand_total_tax:'150',credit:'0',credit_to_balance:'0',balance:'0',fee:'90',earnings:'1110'},
       adjusted_totals:null as any,adjusted_payout_totals:null as any}};
@@ -37,7 +37,7 @@ beforeEach(async()=>{
   const user=await db.newUser();
   const [row]=await db.pg.query<{id:string}>(`INSERT INTO payments(user_id,environment,package_id,package_version,credits_purchased,
     paddle_price_id,paddle_transaction_id,currency,amount_total,refunded_amount,checkout_state,terms)
-    VALUES($1,'production','credits_small',2,10,'pri_synthetic',$2,'ILS',4500,0,'completed','{}') RETURNING id::text`,[user,txn]).then(r=>r.rows);
+    VALUES($1,'production','credits_small',2,10,$3,$2,'ILS',4500,0,'completed','{}') RETURNING id::text`,[user,txn,priceId]).then(r=>r.rows);
   paymentId=row.id;
 });
 afterEach(async()=>{await db.pg.query('UPDATE payments SET paddle_transaction_id=NULL WHERE id=$1',[paymentId]);});
@@ -51,7 +51,7 @@ test('genuine complete history stores minimized earnings projection; copied proo
   const row=await currentRow();
   expect(Object.keys(row).sort()).toEqual(['id','payment_id','environment','local_fingerprint','source_updated_at','source_digest','capture_started_at','recorded_at','status','reason','adjustments_complete','original_earnings_usd_cents','adjusted_earnings_usd_cents'].sort());
   expect(row.local_fingerprint).toMatch(/^[0-9a-f]{64}$/);expect(row.source_digest).toMatch(/^[0-9a-f]{64}$/);
-  expect(JSON.stringify(row)).not.toContain(txn);expect(JSON.stringify(row)).not.toContain('pri_synthetic');
+  expect(JSON.stringify(row)).not.toContain(txn);expect(JSON.stringify(row)).not.toContain(priceId);
   const context=(await store.loadPayment(paymentId))!,h=await history();
   expect(await store.ingest(context,tx(),JSON.parse(JSON.stringify(h)))).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});
   expect(await store.current(paymentId)).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});expect((await currentRow()).original_earnings_usd_cents).toBeNull();
@@ -128,4 +128,28 @@ test('full refund and changed package entitlement cannot silently reuse a prior 
   expect(await ingest()).toEqual({state:'unknown',reason:'SOURCE_CONFLICT'});
   await db.pg.query('UPDATE payments SET refunded_amount=4500 WHERE id=$1',[paymentId]);
   expect(await store.current(paymentId)).toEqual({state:'unknown',reason:'INELIGIBLE_LOCAL_PAYMENT'});
+});
+
+test('preferred observe path uses two actual synthetic transaction GETs and a complete scan, changed or failed source invalidates previous evidence',async()=>{
+  const response=(v:unknown)=>new Response(JSON.stringify({data:v}),{status:200});
+  const empty=()=>new Response(JSON.stringify({data:[],meta:{pagination:{per_page:50,next:config.apiBase+'/adjustments',has_more:false,estimated_total:0}}}),{status:200});
+  const transport=(responses:Response[])=>{
+    const mock=jest.fn(async(_url:string)=>{const r=responses.shift();if(!r)throw new Error('unexpected request');return r;});
+    return {mock,fetch:mock as unknown as typeof fetch};
+  };
+  const good=transport([response(tx()),empty(),response(tx())]);
+  expect(await store.observe(paymentId,config,good.fetch)).toMatchObject({state:'known',originalUsdEarningsCents:'1110',adjustedUsdEarningsCents:'1110'});
+  expect(good.mock.mock.calls.map(c=>new URL(c[0]).pathname)).toEqual(['/transactions/'+txn,'/adjustments','/transactions/'+txn]);
+  expect(await store.current(paymentId)).toMatchObject({state:'known'});
+  const changed=tx();changed.details.payout_totals.fee='100';changed.details.payout_totals.earnings='1100';
+  const unstable=transport([response(tx()),empty(),response(changed)]);
+  expect(await store.observe(paymentId,config,unstable.fetch)).toEqual({state:'unknown',reason:'UNVERIFIED_SOURCE_REVISION'});
+  expect(await store.current(paymentId)).toEqual({state:'unknown',reason:'UNVERIFIED_SOURCE_REVISION'});
+  expect((await currentRow()).adjusted_earnings_usd_cents).toBeNull();
+  const again=transport([response(tx()),empty(),response(tx())]);
+  expect(await store.observe(paymentId,config,again.fetch)).toMatchObject({state:'known'});
+  const failed=transport([response(tx()),new Response('failed',{status:503})]);
+  expect(await store.observe(paymentId,config,failed.fetch)).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});
+  expect(await store.current(paymentId)).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});
+  expect(failed.mock).toHaveBeenCalledTimes(2);
 });

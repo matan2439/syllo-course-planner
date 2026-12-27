@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto';
 import type { BillingSql, CreditsSql } from '../ai/credits';
 import { evaluateRevenueFromAdjustmentHistory, isCollectedAdjustmentHistory, type AdjustmentHistory } from './adjustment_history';
 import type { PaymentEvidence, RevenueSnapshot } from './revenue_snapshot';
+import type { PaddleConfig } from './paddle';
+import { collectStableRevenueRead } from './stable_revenue_read';
 
 type Json = Record<string, unknown>;
 type Reason = Extract<RevenueSnapshot,{state:'unknown'}>['reason'] | 'LOCAL_CHANGED' | 'STALE_SOURCE' | 'SOURCE_CONFLICT'
@@ -92,6 +94,26 @@ export class DurableRevenueEvidenceStore {
     let candidate:Projection;
     try{candidate=project(context,transaction,history);}
     catch{candidate={sourceMs:null,sourceDigest:null,captureMs:context.loadedAtMs,complete:false,result:unknown('UNVERIFIED_SOURCE_REVISION')};}
+    return this.persist(context,candidate);
+  }
+  /** Preferred unmounted flow: load local payment, bracket the adjustment scan
+   * with transaction reads, then append the vetted projection under row lock.
+   * A failed read invalidates a prior observation if the DB is available. */
+  async observe(paymentId:string,config:Pick<PaddleConfig,'environment'|'apiBase'|'apiKey'>,fetchImpl:typeof fetch):Promise<StoredRevenue>{
+    const context=await this.loadPayment(paymentId);
+    if(!context)return unknown('NO_OBSERVATION');
+    const reject=(reason:Reason)=>this.persist(context,{sourceMs:null,sourceDigest:null,captureMs:context.loadedAtMs,complete:false,result:unknown(reason)});
+    if(!eligible(context.payment)||context.payment.environment!==config.environment)return reject('INELIGIBLE_LOCAL_PAYMENT');
+    let read:Awaited<ReturnType<typeof collectStableRevenueRead>>;
+    try{read=await collectStableRevenueRead(config,context.payment.paddle_transaction_id,fetchImpl);}
+    catch{return reject('UNVERIFIED_SOURCE_REVISION');}
+    if(read.state!=='stable'){
+      return reject(read.reason==='ADJUSTMENTS_INCOMPLETE'?'ADJUSTMENTS_INCOMPLETE':
+        read.reason==='TRANSACTION_MISMATCH'?'TRANSACTION_MISMATCH':'UNVERIFIED_SOURCE_REVISION');
+    }
+    return this.ingest(context,read.transaction,read.history);
+  }
+  private async persist(context:Context,candidate:Projection):Promise<StoredRevenue>{
     try{
       return await this.sql.begin(async tx=>{
         // Serialize observations with changes to this specific payment row;
