@@ -29,7 +29,7 @@ type Adjustment = Readonly<{
     retained_fee: string | null; chargeback_fee?: Readonly<{ amount: string | null }> | null }> | null;
 }>;
 type CompleteHistory = Readonly<{ state: 'complete'; adjustmentsComplete: true;
-  environment: PaddleEnvironment; transactionId: string; pagesRead: number; adjustments: readonly Adjustment[] }>;
+  environment: PaddleEnvironment; transactionId: string; pagesRead: number; startedAtMs: number; completedAtMs: number; adjustments: readonly Adjustment[] }>;
 type IncompleteHistory = Readonly<{ state: 'incomplete'; adjustmentsComplete: false; reason: IncompleteReason; pagesRead: number }>;
 export type AdjustmentHistory = CompleteHistory | IncompleteHistory;
 
@@ -91,6 +91,7 @@ export async function collectAdjustmentHistory(config: HistoryConfig, transactio
   const adjustments: Adjustment[] = [];
   const ids = new Set<string>(), cursors = new Set<string>();
   let lastId: string | null = null, expectedTotal: number | null = null;
+  const startedAtMs = Date.now();
   const deadline = AbortSignal.timeout(30_000);
   for (let pagesRead = 1; pagesRead <= maxPages; pagesRead++) {
     let body: Json | null;
@@ -136,7 +137,7 @@ export async function collectAdjustmentHistory(config: HistoryConfig, transactio
     if (!pg.has_more) {
       // Paddle also returns next on terminal pages. Never follow it.
       const complete: CompleteHistory = Object.freeze({ state: 'complete', adjustmentsComplete: true,
-        environment: config.environment, transactionId, pagesRead, adjustments: Object.freeze(adjustments) });
+        environment: config.environment, transactionId, pagesRead, startedAtMs, completedAtMs: Date.now(), adjustments: Object.freeze(adjustments) });
       completedHistories.add(complete);
       return complete;
     }
@@ -148,12 +149,17 @@ export async function collectAdjustmentHistory(config: HistoryConfig, transactio
   return incomplete('PAGE_LIMIT_EXCEEDED', maxPages);
 }
 
+export function isCollectedAdjustmentHistory(history: AdjustmentHistory, environment: PaddleEnvironment,
+  transactionId: string): history is CompleteHistory {
+  return !!history && history.state === 'complete' && completedHistories.has(history)
+    && history.environment === environment && history.transactionId === transactionId;
+}
+
 /** Offline wrapper: exact same transaction and environment, genuine collector
  * proof only. The pre-existing raw evaluator remains unmounted. */
 export function evaluateRevenueFromAdjustmentHistory(payment: PaymentEvidence, transaction: unknown,
   history: AdjustmentHistory): RevenueSnapshot {
-  if (!history || history.state !== 'complete' || !completedHistories.has(history)
-      || history.environment !== payment.environment || history.transactionId !== payment.paddle_transaction_id) {
+  if (!isCollectedAdjustmentHistory(history, payment.environment, payment.paddle_transaction_id)) {
     return { state: 'unknown', reason: 'ADJUSTMENTS_INCOMPLETE' };
   }
   return evaluateRevenueSnapshot(payment, { environment: history.environment, transaction,
