@@ -471,6 +471,7 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     if early_out != paths["early_years"]:
         raise RuntimeError(f"early board written to {early_out}, expected {paths['early_years']}")
     early_board = json.loads(early_out.read_text(encoding="utf-8"))
+    rcd.apply_syllabus_assessment(early_board, facts)
     apply_curation(early_board, curation, "early_years")
     apply_offering_windows(early_board)
     write_board(early_out, early_board, previous["early_years"], keep_timestamps=not live)

@@ -415,12 +415,30 @@ describe('generic degree rules', () => {
     // an approved extension may cover it.
     expect(byId(eeSpec as never, { placements: [at('0512-3000', 9)] })['duration-8-semesters'])
       .toBe('needs_review');
-    expect(byId(csSpec as never)['merhivei-daat-max-one']).toBe('needs_review');
+    // CS evaluator-enforced rules (2026-12-27): the מרחיבי דעת cap is a
+    // degree-scope load_limit as data (the group label lives in the note,
+    // not an unmodeled param), and both overlap pairs are mutually_exclusive.
+    expect(byId(csSpec as never)['merhivei-daat-max-one']).toBe('pass');
     expect(byId(csSpec as never, { completedCourseIds: ['0368-3092'] })['merhivei-daat-max-one'])
-      .toBe('needs_review'); // group label unmodeled: never a fabricated pass.
+      .toBe('pass');
     expect(byId(csSpec as never, {
       completedCourseIds: ['0368-3092', '0368-3123'],
     })['merhivei-daat-max-one']).toBe('fail');
+    expect(byId(csSpec as never, {
+      completedCourseIds: ['0368-3273', '0365-2304'],
+    })['excl-0368-3273-0365-2304']).toBe('fail');
+    expect(byId(csSpec as never, {
+      completedCourseIds: ['0368-3273'],
+    })['excl-0368-3273-0365-2304']).toBe('pass');
+    expect(byId(csSpec as never, {
+      placements: [at('0368-3095', 5)], completedCourseIds: ['0368-3079'],
+    })['excl-0368-3095-0368-3079']).toBe('fail');
+    // The three rules that stay unenforced never fabricate a pass.
+    const cs = byId(csSpec as never);
+    for (const id of ['core-substitutes-elective-one-way', 'english-two-courses',
+      'year-two-gate']) {
+      expect(cs[id]).toBe('needs_review');
+    }
   });
 
   // --- cohort_restriction / language_requirement ---

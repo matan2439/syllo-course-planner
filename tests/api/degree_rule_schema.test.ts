@@ -124,22 +124,23 @@ describe('degree rule schema', () => {
         'equiv-0542-1510-0509-1510', 'window-0542-2500', 'year-0509-4010']);
   });
 
-  test('CS classification is pinned: 2 evaluated exclusions, 1 compound load cap, 1 malformed, 2 unsupported', () => {
+  test('CS classification is pinned: 3 evaluated, 1 malformed, 2 unsupported', () => {
     expect(summarizeDegreeRules(csRules)).toEqual({
-      evaluated: 2,
-      evaluated_with_unmodeled_params: 1,
+      evaluated: 3,
+      evaluated_with_unmodeled_params: 0,
       malformed: 1,
       unsupported_kind: 2,
     });
-    // Overlap pairs found by the full evidence-coverage mapping; both stay
-    // enforced_by=none (CS is draft), classification only says the
-    // evaluator can check them.
+    // The מרחיבי דעת cap and both overlap pairs are evaluator-enforced as
+    // data since 2026-12-27 (the cap's group label lives in its note, not
+    // an unmodeled param).
     expect(byClassification(csRules, 'evaluated')).toEqual([
+      'merhivei-daat-max-one',
       'excl-0368-3273-0365-2304',
       'excl-0368-3095-0368-3079',
     ]);
     expect(byClassification(csRules, 'evaluated_with_unmodeled_params'))
-      .toEqual(['merhivei-daat-max-one']);
+      .toEqual([]);
   });
 
   test('classification agrees with the evaluator on every real rule', () => {
