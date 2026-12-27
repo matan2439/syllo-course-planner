@@ -4950,10 +4950,11 @@
   "known_gaps": [
     {
       "gap_id": "prerequisites-and-assessment-unverified",
-      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives), assessment types and weighted-hours exceptions are not verified for this program: the program-tree cache carries only drishotkedem/drishotmakbilot flags per listing. Course-detail pages are cached under data/raw_html/course_details/ but have not been mapped into this spec. Official facts for tcid 7583 now exist (refresh --offline from the 2026-12-25 cache, 2026-12-27: credits for 160/162 universe courses, offering for 157/162), so credits/offering/totals gate; assessment types still do not.",
+      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives) are now ingested for all 162 universe courses from the official IMS registrar pages (data/prerequisites/tau.json, 2026-12-27: 90 verified, 69 verified_none, 3 not_in_catalog -- exactly the unknown-offering 0368-3090/3429/3568; mandatory 16 verified + 3 verified_none). Still unverified: assessment types and weighted-hours exceptions. Official facts for tcid 7583 exist (refresh --offline from the 2026-12-25 cache, 2026-12-27: credits for 160/162 universe courses, offering for 157/162), so credits/offering/totals gate; assessment types still do not.",
       "source_ids": [
         "docs/cs-tau-source-audit.md",
-        "data/raw_html/tau_program_7583_2026.json"
+        "data/raw_html/tau_program_7583_2026.json",
+        "data/prerequisites/tau.json"
       ]
     },
     {

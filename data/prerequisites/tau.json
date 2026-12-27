@@ -2,7 +2,7 @@
  "source": "TAU registrar pages on ims.tau.ac.il: catalog listing, prerequisites page, syllabus page",
  "catalog_year": 2026,
  "parser_version": "2",
- "generated_at": "2026-11-13",
+ "generated_at": "2026-12-27",
  "courses": {
   "0321-3818": {
    "name_he": "חומרה קוונטית",
@@ -62,9 +62,1279 @@
    "fetched_at": "2026-11-13",
    "content_hash": "398e67061dc85d08"
   },
+  "0365-2103": {
+   "name_he": "תיאוריה סטטיסטית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תיאוריה סטטיסטית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0365-2100"
+     },
+     {
+      "course": "0366-3098"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0365-2100": "הסתברות למדעים",
+    "0366-3098": "הסתברות למתמטיקאים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "16fe5d1a0e9c5f52"
+  },
+  "0365-2301": {
+   "name_he": "סטטיסטיקה למדעי המחשב",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סטטיסטיקה למדעי המחשב",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0366-2010"
+     },
+     {
+      "course": "0368-2002"
+     },
+     {
+      "course": "0365-1101"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "cf2f8291143c1681"
+  },
+  "0366-1101": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי 1א",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "b19e21d0cf7f6f49"
+  },
+  "0366-1102": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי 2א",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-1101"
+   },
+   "corequisites": {
+    "course": "0366-1112"
+   },
+   "course_names": {
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1112": "אלגברה לינארית 2א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9d86cee2a02f5129"
+  },
+  "0366-1111": {
+   "name_he": "אלגברה לינארית 1א",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה לינארית 1א",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "a0ab4241c15dcaed"
+  },
+  "0366-1112": {
+   "name_he": "אלגברה לינארית 2א",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה לינארית 2א",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-1111"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1111": "אלגברה לינארית 1א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "8e1caacc5ef0bbcd"
+  },
+  "0366-2010": {
+   "name_he": "מבוא להסתברות",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא להסתברות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0366-1105"
+       },
+       {
+        "course": "0366-1123"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0368-1119"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "all": [
+     {
+      "course": "0366-1102"
+     },
+     {
+      "course": "0366-1112"
+     }
+    ]
+   },
+   "course_names": {
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים",
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0368-1119": "מתמטיקה בדידה 2",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1112": "אלגברה לינארית 2א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7e9e7573fc2e90ab"
+  },
+  "0366-2103": {
+   "name_he": "Ordinary Differential Equations 1",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "משוואות דיפרנציאליות רגילות 1",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-1112"
+   },
+   "corequisites": {
+    "course": "0366-2141"
+   },
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-2141": "חשבון דיפרנציאלי ואינטגרלי 3"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9272aefe0a938fc1"
+  },
+  "0366-2105": {
+   "name_he": "אנליזה נומרית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אנליזה נומרית",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0366-1112"
+     },
+     {
+      "course": "0366-1102"
+     },
+     {
+      "course": "0368-1105"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0368-1105": "מבוא מורחב למדעי המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f6eaaa423b416291"
+  },
+  "0366-2106": {
+   "name_he": "פונקציות ממשיות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "פונקציות ממשיות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-1112"
+   },
+   "corequisites": {
+    "course": "0366-2141"
+   },
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-2141": "חשבון דיפרנציאלי ואינטגרלי 3"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b7d15652b57fc7c2"
+  },
+  "0366-2115": {
+   "name_he": "טופולוגיה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "טופולוגיה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0366-1102"
+     },
+     {
+      "course": "0366-1105"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1105": "מבוא לתורת הקבוצות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "642245a9ecbb3cdd"
+  },
+  "0366-2123": {
+   "name_he": "תורת הפונקציות המרוכבות 1",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת הפונקציות המרוכבות 1",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-1102"
+   },
+   "corequisites": {
+    "course": "0366-2141"
+   },
+   "course_names": {
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-2141": "חשבון דיפרנציאלי ואינטגרלי 3"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6a4a14b3d2f7e0af"
+  },
+  "0366-2132": {
+   "name_he": "תורת החבורות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת החבורות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0366-1112"
+   },
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c62670aab38174c6"
+  },
+  "0366-2133": {
+   "name_he": "תורת השדות ותורת גלואה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת השדות ותורת גלואה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0366-2132"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-2132": "Group Theory"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "eb896ee478e41c0b"
+  },
+  "0366-2140": {
+   "name_he": "תורת המספרים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת המספרים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "all": [
+     {
+      "course": "0366-1102"
+     },
+     {
+      "course": "0366-1112"
+     }
+    ]
+   },
+   "course_names": {
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1112": "אלגברה לינארית 2א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "61538a2de3931d0a"
+  },
+  "0366-2141": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי 3",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי 3",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0366-1112"
+     },
+     {
+      "course": "0366-1102"
+     },
+     {
+      "course": "0366-1123"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "48022a698283203a"
+  },
+  "0366-3021": {
+   "name_he": "מבוא למרחבי הילברט ותורת האופרטורים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא למרחבי הילברט ותורת האופרטורים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0366-1112"
+     },
+     {
+      "course": "0366-1105"
+     },
+     {
+      "course": "0366-1102"
+     }
+    ]
+   },
+   "corequisites": {
+    "all": [
+     {
+      "course": "0366-2123"
+     },
+     {
+      "course": "0366-2103"
+     }
+    ]
+   },
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-2123": "Theory of Functions of a Complex Variable 1",
+    "0366-2103": "Ordinary Differential Equations 1"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c1bda97e3f2cd3aa"
+  },
+  "0366-3036": {
+   "name_he": "קומבינטוריקה בסיסית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "קומבינטוריקה בסיסית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-1118"
+     },
+     {
+      "course": "0366-1123"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1da89fa967a8ea38"
+  },
+  "0366-3267": {
+   "name_he": "Graph Theory",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Graph Theory",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0366-1111"
+       },
+       {
+        "course": "0366-1123"
+       },
+       {
+        "course": "0366-2010"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0366-1111"
+       },
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0366-2010"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1111": "אלגברה לינארית 1א",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים",
+    "0366-2010": "מבוא להסתברות",
+    "0368-1118": "מתמטיקה בדידה 1"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "781ec84c936db69c"
+  },
+  "0368-1105": {
+   "name_he": "מבוא מורחב למדעי המחשב",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא מורחב למדעי המחשב",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "any": [
+     {
+      "course": "0368-1118"
+     },
+     {
+      "course": "0366-1105"
+     }
+    ]
+   },
+   "course_names": {
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0366-1105": "מבוא לתורת הקבוצות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "04a9ce74113c0089"
+  },
+  "0368-1118": {
+   "name_he": "מתמטיקה בדידה 1",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מתמטיקה בדידה 1",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "0389a72f8e40359b"
+  },
+  "0368-1119": {
+   "name_he": "מתמטיקה בדידה 2",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מתמטיקה בדידה 2",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-1118"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1118": "מתמטיקה בדידה 1"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "be37a89efb803100"
+  },
+  "0368-2157": {
+   "name_he": "תוכנה 1",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא להנדסת תוכנה",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-1105"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "4a2df77cf4e1cd75"
+  },
+  "0368-2158": {
+   "name_he": "מבני נתונים",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבני נתונים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0368-1118"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0366-1105"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "all": [
+     {
+      "course": "0368-2157"
+     },
+     {
+      "any": [
+       {
+        "course": "0368-1119"
+       },
+       {
+        "course": "0366-1123"
+       }
+      ]
+     }
+    ]
+   },
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב",
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0368-2157": "מבוא להנדסת תוכנה",
+    "0368-1119": "מתמטיקה בדידה 2",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "310d2978073d4914"
+  },
+  "0368-2159": {
+   "name_he": "מבנה מחשבים",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבנה מחשבים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-1105"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "46455f1f37ec6f36"
+  },
+  "0368-2160": {
+   "name_he": "אלגוריתמים",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגוריתמים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2158"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "43cb4da45e1d9d26"
+  },
+  "0368-2161": {
+   "name_he": "Software Project",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Software Project",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2157"
+     },
+     {
+      "course": "0368-2158"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2157": "מבוא להנדסת תוכנה",
+    "0368-2158": "מבני נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f3b33b660b637414"
+  },
+  "0368-2162": {
+   "name_he": "מערכות הפעלה",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מערכות הפעלה",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0368-2158"
+       },
+       {
+        "course": "0368-2161"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0368-2159"
+       },
+       {
+        "course": "0512-4400"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים",
+    "0368-2161": "Software Project",
+    "0368-2159": "מבנה מחשבים",
+    "0512-4400": "מבנה המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "e781ee67d710137b"
+  },
+  "0368-2170": {
+   "name_he": "לוגיקה למדעי המחשב",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "לוגיקה למדעי המחשב",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0366-1105"
+       }
+      ]
+     },
+     {
+      "course": "0368-1119"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0368-1119": "מתמטיקה בדידה 2"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "33ec71e7d394194e"
+  },
+  "0368-2200": {
+   "name_he": "מודלים חישוביים",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מודלים חישוביים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0368-1119"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0366-1105"
+       },
+       {
+        "course": "0366-1123"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "any": [
+     {
+      "course": "0368-2002"
+     },
+     {
+      "course": "0365-1101"
+     },
+     {
+      "course": "0509-2801"
+     },
+     {
+      "course": "0366-2010"
+     },
+     {
+      "course": "0321-1836"
+     }
+    ]
+   },
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב",
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0368-1119": "מתמטיקה בדידה 2",
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0366-2010": "מבוא להסתברות",
+    "0321-1836": "הסתברות וסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b6d74604a309c448"
+  },
+  "0368-3030": {
+   "name_he": "רשתות תקשורת מחשבים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "רשתות תקשורת מחשבים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0368-2160"
+       },
+       {
+        "course": "0368-2161"
+       },
+       {
+        "course": "0368-2162"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0365-1102"
+       },
+       {
+        "course": "0509-2801"
+       },
+       {
+        "course": "0366-2010"
+       },
+       {
+        "course": "0368-2002"
+       },
+       {
+        "course": "0321-1836"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים",
+    "0368-2161": "Software Project",
+    "0368-2162": "מערכות הפעלה",
+    "0365-1102": "מבוא להסתברות",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0321-1836": "הסתברות וסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "98bfae4048a9ae70"
+  },
+  "0368-3049": {
+   "name_he": "מבוא לקריפטוגרפיה מודרנית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לקריפטוגרפיה מודרנית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9f5f59018e0bbe67"
+  },
+  "0368-3058": {
+   "name_he": "נושאים מתקדמים בתכנות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים בתכנות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2161"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2161": "Software Project"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6446c64f31de018c"
+  },
   "0368-3065": {
    "name_he": "מבוא לאבטחת מידע",
    "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027"
    ],
@@ -114,6 +1384,2617 @@
    },
    "fetched_at": "2026-11-13",
    "content_hash": "2b57c5cd208164db"
+  },
+  "0368-3075": {
+   "name_he": "למידה ממוחשבת מחיזוקים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "למידה ממוחשבת מחיזוקים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "0d71d6e2d834a47e"
+  },
+  "0368-3076": {
+   "name_he": "אלגוריתמים ויישומים ברשתות חברתיות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגוריתמים ויישומים ברשתות חברתיות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "558e5e1c835a5dea"
+  },
+  "0368-3077": {
+   "name_he": "Natural Language Processing",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Natural Language Processing",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2160"
+     },
+     {
+      "any": [
+       {
+        "course": "0368-3235"
+       },
+       {
+        "course": "0365-3130"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים",
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7c7e974abe6458b6"
+  },
+  "0368-3080": {
+   "name_he": "יסודות הלמידה העמוקה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות הלמידה העמוקה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "5eb09626e808e252"
+  },
+  "0368-3087": {
+   "name_he": "נושאים מתקדמים בארכיטקטורת מחשבים ומערכות AI",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים בארכיטקטורת מחשבים ומערכות AI",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-2159"
+     },
+     {
+      "course": "0512-4400"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2159": "מבנה מחשבים",
+    "0512-4400": "מבנה המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "e87c6d99d40b5899"
+  },
+  "0368-3088": {
+   "name_he": "Seminar in Programming Languages",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Programming Languages",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "60a74bdbd8514884"
+  },
+  "0368-3090": {
+   "name_he": "למידת מכונה עם גרפים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "6939a9cad8e4793d"
+  },
+  "0368-3091": {
+   "name_he": "נושאים מתקדמים בעיבוד אודיו באמצעות למידה עמוקה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים בעיבוד אודיו באמצעות למידה עמוקה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f592dc5a062f2a15"
+  },
+  "0368-3092": {
+   "name_he": "יסודות הניהול העסקי",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות הניהול העסקי",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "21bd217787f246d1"
+  },
+  "0368-3094": {
+   "name_he": "מבוא לאינטרנט של הדברים (Iot)",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לאינטרנט של הדברים (Iot)",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0368-2159"
+       },
+       {
+        "course": "0512-4400"
+       }
+      ]
+     },
+     {
+      "course": "0368-2161"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2159": "מבנה מחשבים",
+    "0512-4400": "מבנה המחשב",
+    "0368-2161": "Software Project"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "541f9aca6063d623"
+  },
+  "0368-3095": {
+   "name_he": "אבטחת מידע בעידן ה-Ai",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אבטחת מידע בעידן ה-Ai",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2158"
+     },
+     {
+      "course": "0368-2160"
+     },
+     {
+      "course": "0368-2157"
+     },
+     {
+      "any": [
+       {
+        "course": "0368-2159"
+       },
+       {
+        "course": "0512-4400"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים",
+    "0368-2160": "אלגוריתמים",
+    "0368-2157": "מבוא להנדסת תוכנה",
+    "0368-2159": "מבנה מחשבים",
+    "0512-4400": "מבנה המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "13d86cb1aa198d63"
+  },
+  "0368-3096": {
+   "name_he": "בינה מלאכותית: ממודלים למערכות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "בינה מלאכותית: ממודלים למערכות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ab17b266f57df9d5"
+  },
+  "0368-3102": {
+   "name_he": "גנומיקה חישובית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "גנומיקה חישובית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2160"
+     },
+     {
+      "any": [
+       {
+        "course": "0365-2301"
+       },
+       {
+        "course": "0368-2002"
+       },
+       {
+        "course": "0365-2100"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים",
+    "0365-2301": "סטטיסטיקה למדעי המחשב",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-2100": "הסתברות למדעים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "8b377dcda9557c74"
+  },
+  "0368-3123": {
+   "name_he": "היבטים אתיים וחברתיים של מדעי המחשב והנדסת תוכנה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "היבטים אתיים וחברתיים של מדעי המחשב והנדסת תוכנה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "f988d6a8300041e8"
+  },
+  "0368-3133": {
+   "name_he": "קומפילציה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "קומפילציה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2200"
+   },
+   "corequisites": {
+    "course": "0368-2162"
+   },
+   "course_names": {
+    "0368-2200": "מודלים חישוביים",
+    "0368-2162": "מערכות הפעלה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b274d7519c1262fe"
+  },
+  "0368-3168": {
+   "name_he": "סיבוכיות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סיבוכיות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2200"
+     },
+     {
+      "course": "0368-2160"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים",
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7d51fc6b9c1dd5c6"
+  },
+  "0368-3173": {
+   "name_he": "גיאומטריה חישובית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "גיאומטריה חישובית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2158"
+     },
+     {
+      "course": "0368-2160"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים",
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f4266dad49432c02"
+  },
+  "0368-3175": {
+   "name_he": "נושאים בהנדסת תוכנה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים בהנדסת תוכנה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0368-2157"
+       },
+       {
+        "course": "0368-2161"
+       },
+       {
+        "course": "0368-2158"
+       },
+       {
+        "course": "0368-2160"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0368-3235"
+       },
+       {
+        "course": "0365-3130"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0368-2200"
+   },
+   "course_names": {
+    "0368-2157": "מבוא להנדסת תוכנה",
+    "0368-2161": "Software Project",
+    "0368-2158": "מבני נתונים",
+    "0368-2160": "אלגוריתמים",
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning",
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f6892587fd632e63"
+  },
+  "0368-3235": {
+   "name_he": "מבוא ללמידה חישובית",
+   "boards": [
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא ללמידה חישובית",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0366-2010"
+     },
+     {
+      "course": "0368-2002"
+     },
+     {
+      "course": "0365-2301"
+     },
+     {
+      "course": "0365-2100"
+     },
+     {
+      "course": "0509-2801"
+     },
+     {
+      "course": "0365-1101"
+     },
+     {
+      "course": "0321-1836"
+     }
+    ]
+   },
+   "corequisites": {
+    "any": [
+     {
+      "course": "0368-2160"
+     },
+     {
+      "course": "0512-2510"
+     }
+    ]
+   },
+   "course_names": {
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-2301": "סטטיסטיקה למדעי המחשב",
+    "0365-2100": "הסתברות למדעים",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0321-1836": "הסתברות וסטטיסטיקה",
+    "0368-2160": "אלגוריתמים",
+    "0512-2510": "מבני נתונים ואלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "d53048106339796a"
+  },
+  "0368-3236": {
+   "name_he": "יסודות גרפיקה, עיבוד תמונה וראיה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות גרפיקה, עיבוד תמונה וראיה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1a362b8765d92e49"
+  },
+  "0368-3241": {
+   "name_he": "יסודות פורמליים של שפות תכנות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות פורמליים של שפות תכנות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2200"
+     },
+     {
+      "course": "0368-2157"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים",
+    "0368-2157": "מבוא להנדסת תוכנה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "99c5e9d3497c1aec"
+  },
+  "0368-3245": {
+   "name_he": "הוראת מדעי המחשב בקהילה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הוראת מדעי המחשב בקהילה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-1105"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "59fd8a7d41938bb3"
+  },
+  "0368-3273": {
+   "name_he": "מבוא לאופטימיזציה למדעי המחשב",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לאופטימיזציה למדעי המחשב",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-1105"
+     },
+     {
+      "any": [
+       {
+        "course": "0366-1102"
+       },
+       {
+        "course": "0366-1122"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-1112"
+       },
+       {
+        "course": "0366-1120"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "any": [
+     {
+      "course": "0366-2010"
+     },
+     {
+      "course": "0368-2002"
+     },
+     {
+      "course": "0365-1101"
+     }
+    ]
+   },
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1122": "חשבון דיפרנציאלי ואינטגרלי 2ב",
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-1120": "אלגברה לינארית 2ב",
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f0f7ee6012733683"
+  },
+  "0368-3274": {
+   "name_he": "מתמטיקה של חישוביות על פי אלגברה ליניארית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מתמטיקה של חישוביות על פי אלגברה ליניארית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0366-1111"
+     },
+     {
+      "course": "0366-1119"
+     },
+     {
+      "course": "0509-1724"
+     },
+     {
+      "course": "0366-1130"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0368-2200"
+   },
+   "course_names": {
+    "0366-1111": "אלגברה לינארית 1א",
+    "0366-1119": "אלגברה לינארית 1ב",
+    "0509-1724": "אלגברה ליניארית להנדסת חשמל ואלקטרוניקה",
+    "0366-1130": "אלגברה לינארית 1ג",
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c5b888e3f271991a"
+  },
+  "0368-3276": {
+   "name_he": "מערכות ביג דאטה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מערכות ביג דאטה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-2158"
+     },
+     {
+      "course": "0512-2510"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים",
+    "0512-2510": "מבני נתונים ואלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6c01a9867941739c"
+  },
+  "0368-3319": {
+   "name_he": "מבוא למדעי המידע",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא למדעי המידע",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0365-2301"
+       },
+       {
+        "course": "0365-1813"
+       },
+       {
+        "course": "0321-1836"
+       },
+       {
+        "course": "0509-2801"
+       },
+       {
+        "course": "0365-1101"
+       },
+       {
+        "course": "0368-2002"
+       },
+       {
+        "course": "0366-2010"
+       },
+       {
+        "course": "0365-2100"
+       }
+      ]
+     },
+     {
+      "course": "0368-2160"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0365-2301": "סטטיסטיקה למדעי המחשב",
+    "0365-1813": "מבוא לסטטיסטיקה",
+    "0321-1836": "הסתברות וסטטיסטיקה",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0366-2010": "מבוא להסתברות",
+    "0365-2100": "הסתברות למדעים",
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b11cdb93370832c1"
+  },
+  "0368-3339": {
+   "name_he": "Seminar in Selected Topics in Automata and Logic",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Selected Topics in Automata and Logic",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2170"
+     },
+     {
+      "course": "0368-2200"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2170": "לוגיקה למדעי המחשב",
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "e5a4d8edd43a25ab"
+  },
+  "0368-3354": {
+   "name_he": "Algorithmic Game Theory Seminar",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Algorithmic Game Theory Seminar",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "43461b6957155778"
+  },
+  "0368-3383": {
+   "name_he": "Seminar Algorithms",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar  Algorithms",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "cf864a27ce4b792f"
+  },
+  "0368-3407": {
+   "name_he": "Advanced Graph Algorithms Seminar",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Advanced Graph Algorithms Seminar",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "8152a8e2f4778378"
+  },
+  "0368-3410": {
+   "name_he": "Seminar in Stringology",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Stringology",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2d8faa0e68db35ba"
+  },
+  "0368-3414": {
+   "name_he": "Seminar on Foundations of Provable AI Security",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar on Foundations of Provable AI Security",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "0ae4345ad95c231f"
+  },
+  "0368-3415": {
+   "name_he": "Seminar in Algorithms for Storage Systems",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Algorithms for Storage Systems",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2162"
+     },
+     {
+      "course": "0368-2161"
+     },
+     {
+      "course": "0368-2159"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2162": "מערכות הפעלה",
+    "0368-2161": "Software Project",
+    "0368-2159": "מבנה מחשבים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "76bbf00a1d8e9eb4"
+  },
+  "0368-3417": {
+   "name_he": "קומבינטוריקה אנליטית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "קומבינטוריקה אנליטית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0366-1101"
+       },
+       {
+        "course": "0366-1102"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0366-1111"
+       },
+       {
+        "course": "0366-1112"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0368-1119"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א",
+    "0366-1111": "אלגברה לינארית 1א",
+    "0366-1112": "אלגברה לינארית 2א",
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0368-1119": "מתמטיקה בדידה 2"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "cc4da38b23c473e1"
+  },
+  "0368-3422": {
+   "name_he": "Seminar in Data Privacy",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Data Privacy",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0368-2200"
+       },
+       {
+        "course": "0368-2160"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0368-3235"
+       },
+       {
+        "course": "0365-3130"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-2010"
+       },
+       {
+        "course": "0365-1101"
+       },
+       {
+        "course": "0368-2002"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים",
+    "0368-2160": "אלגוריתמים",
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning",
+    "0366-2010": "מבוא להסתברות",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "372f1a5c457b6a13"
+  },
+  "0368-3423": {
+   "name_he": "Seminar in Machine Learning Security",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Machine Learning Security",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "651d3fbfd2ce2619"
+  },
+  "0368-3426": {
+   "name_he": "Broadening Horizons in Computer Science Seminar",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Broadening Horizons in Computer Science Seminar",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2200"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "bae849c84a36f041"
+  },
+  "0368-3427": {
+   "name_he": "Seminar in Algorithmic Verification",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Algorithmic Verification",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2200"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "de0550df17d643fe"
+  },
+  "0368-3428": {
+   "name_he": "Seminar On Concurrent Data Structures",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar On Concurrent Data Structures",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "all": [
+       {
+        "course": "0368-2158"
+       },
+       {
+        "course": "0368-2160"
+       },
+       {
+        "course": "0368-2200"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-2010"
+       },
+       {
+        "course": "0368-2002"
+       },
+       {
+        "course": "0321-1836"
+       },
+       {
+        "course": "0509-2801"
+       },
+       {
+        "course": "0365-1101"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2158": "מבני נתונים",
+    "0368-2160": "אלגוריתמים",
+    "0368-2200": "מודלים חישוביים",
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0321-1836": "הסתברות וסטטיסטיקה",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2ee58109f5f70f3f"
+  },
+  "0368-3429": {
+   "name_he": "Seminar in Economics of Generative Ai",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "95fd17d40964fdbe"
+  },
+  "0368-3535": {
+   "name_he": "Workshop in Robotics",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop in Robotics",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "ebc37369725ac158"
+  },
+  "0368-3538": {
+   "name_he": "Workshop On Deep Learning",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Deep Learning",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "65acb7e17c97c9b5"
+  },
+  "0368-3544": {
+   "name_he": "Workshop On Usable Security and Privacy",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Usable Security and Privacy",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2161"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2161": "Software Project"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "10102d73f46e0d22"
+  },
+  "0368-3548": {
+   "name_he": "Workshop in Machine Learning and Data Analysis",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop in Machine Learning and Data Analysis",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9f515bae82dd55e4"
+  },
+  "0368-3557": {
+   "name_he": "Workshop On E-Commerce Applications",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On E-Commerce Applications",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "4074e3e579353b9d"
+  },
+  "0368-3563": {
+   "name_he": "Workshop On Applying Large Language Models to Education",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Applying Large Language Models to Education",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "4671470969c50e8e"
+  },
+  "0368-3565": {
+   "name_he": "Workshop On Recommender Systems",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Recommender Systems",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "5876a1645ad58707"
+  },
+  "0368-3566": {
+   "name_he": "Workshop On Intrusion Detection Using ML Techniques",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Intrusion Detection Using ML Techniques",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "14220501af8473ae"
+  },
+  "0368-3568": {
+   "name_he": "Workshop in Natural Language Processing",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "01036261e591d20d"
+  },
+  "0368-3569": {
+   "name_he": "Workshop On First Steps in Academic Research for Excellent Students",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On First Steps in Academic Research for Excellent Students",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0368-1118"
+       },
+       {
+        "course": "0368-1119"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0368-1105"
+       },
+       {
+        "course": "0366-1105"
+       },
+       {
+        "course": "0366-1123"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "any": [
+     {
+      "course": "0368-2002"
+     },
+     {
+      "course": "0365-1101"
+     },
+     {
+      "course": "0509-2801"
+     },
+     {
+      "course": "0366-2010"
+     },
+     {
+      "course": "0321-1836"
+     }
+    ]
+   },
+   "course_names": {
+    "0368-1105": "מבוא מורחב למדעי המחשב",
+    "0368-1118": "מתמטיקה בדידה 1",
+    "0368-1119": "מתמטיקה בדידה 2",
+    "0366-1105": "מבוא לתורת הקבוצות",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
+    "0366-2010": "מבוא להסתברות",
+    "0321-1836": "הסתברות וסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7e9fbe394ae0928f"
+  },
+  "0368-3570": {
+   "name_he": "Workshop in AI Research",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop in AI Research",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b0876d9318aada4d"
+  },
+  "0368-3571": {
+   "name_he": "Workshop On Building Llms",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Workshop On Building Llms",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2e274c9225dd1d48"
+  },
+  "0368-3713": {
+   "name_he": "Seminar in Neural Networks Based Graphics",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Seminar in Neural Networks Based Graphics",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f3cb9e2e35538577"
+  },
+  "0368-4075": {
+   "name_he": "למידת מכונה אמינה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "למידת מכונה אמינה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0510-6251"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0510-6251": "ראיה ממוחשבת"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "bb1bbad6f4c751eb"
+  },
+  "0368-4097": {
+   "name_he": "סמינר מתקדם בניתוח ותכנון אלגוריתמים בגרפים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר מתקדם בניתוח ותכנון אלגוריתמים בגרפים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "bbffafa6a4791b5d"
+  },
+  "0368-4152": {
+   "name_he": "סמינר הוכחות קריפטוגרפיות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר הוכחות קריפטוגרפיות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3168"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3168": "סיבוכיות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c3e019aa38e728e3"
+  },
+  "0368-4178": {
+   "name_he": "אימות אוטומטי של מערכות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אימות אוטומטי של מערכות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2170"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2170": "לוגיקה למדעי המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "bb8ce6bdcd8476cc"
+  },
+  "0368-4179": {
+   "name_he": "נושאים מתקדמים באוטומטים, לוגיקה ומשחקים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים באוטומטים, לוגיקה ומשחקים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2170"
+     },
+     {
+      "course": "0368-2200"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2170": "לוגיקה למדעי המחשב",
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a97d1f5c8cc36baa"
+  },
+  "0368-4183": {
+   "name_he": "נושאים מתקדמים בארכיטקטורה ותוכנה של מעבדים מרובי ליבות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים בארכיטקטורה ותוכנה של מעבדים מרובי ליבות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-2161"
+     },
+     {
+      "course": "0368-2162"
+     },
+     {
+      "any": [
+       {
+        "course": "0368-2159"
+       },
+       {
+        "course": "0512-4400"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2161": "Software Project",
+    "0368-2162": "מערכות הפעלה",
+    "0368-2159": "מבנה מחשבים",
+    "0512-4400": "מבנה המחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9417121f6c20c418"
+  },
+  "0368-4189": {
+   "name_he": "סמינר בנושאים נבחרים בתיאוריה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר בנושאים נבחרים בתיאוריה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3168"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3168": "סיבוכיות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "73e0fbb7e17d8696"
+  },
+  "0368-4210": {
+   "name_he": "סמינר באלגוריתמים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר באלגוריתמים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "1896d81ac0352f06"
+  },
+  "0368-4233": {
+   "name_he": "סמינר בכלכלה וחישוב",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר בכלכלה וחישוב",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "ab8b4247378feedf"
+  },
+  "0368-4236": {
+   "name_he": "אלגוריתמי קירוב לביג דאטא",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגוריתמי קירוב לביג דאטא",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0366-1112"
+       },
+       {
+        "course": "0366-1120"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-2010"
+       },
+       {
+        "course": "0368-2002"
+       }
+      ]
+     },
+     {
+      "course": "0368-2158"
+     },
+     {
+      "course": "0368-2160"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1112": "אלגברה לינארית 2א",
+    "0366-1120": "אלגברה לינארית 2ב",
+    "0366-2010": "מבוא להסתברות",
+    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "0368-2158": "מבני נתונים",
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b777fc2d17dc8e16"
+  },
+  "0368-4238": {
+   "name_he": "Advanced Topics in Machine Learning for Computational Biology",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Advanced Topics in Machine Learning for Computational Biology",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "88bc9f252194edcf"
+  },
+  "0368-4240": {
+   "name_he": "סמינר מתקדם בעיבוד שפה טבעית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר מתקדם בעיבוד שפה טבעית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0368-3077"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0368-3077": "Natural Language Processing"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "925976509537834a"
+  },
+  "0368-4246": {
+   "name_he": "שיטות קומבינטוריות באלגוריתמים ובתיאוריה של מדעי המחשב",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "שיטות קומבינטוריות באלגוריתמים ובתיאוריה של מדעי המחשב",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "da81381d3e86ae57"
+  },
+  "0368-4247": {
+   "name_he": "סמינר באלגוריתמים לביג דאטא",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר באלגוריתמים לביג דאטא",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "881fa1f3bf8bdbce"
+  },
+  "0368-4263": {
+   "name_he": "גרפיקה מבוססת רשתות נוירונים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "גרפיקה מבוססת רשתות נוירונים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3235"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3235": "מבוא ללמידה חישובית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a048b61c67559a31"
+  },
+  "0368-4264": {
+   "name_he": "פרשנות של מודלי שפה גדולים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "פרשנות של מודלי שפה גדולים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "a718cb3059d4a33b"
+  },
+  "0368-4266": {
+   "name_he": "נושאים מתקדמים באלגוריתמים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים באלגוריתמים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2160"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2160": "אלגוריתמים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "36bf6ed671fb6b93"
+  },
+  "0368-4275": {
+   "name_he": "סמינר בלמידה מבוססת חיזוקים מרובות סוכנים",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר בלמידה מבוססת חיזוקים מרובות סוכנים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "f5c2c5fdb5fb9ba6"
+  },
+  "0368-4288": {
+   "name_he": "נושאים מתקדמים בעיבוד שפה טבעית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "נושאים מתקדמים בעיבוד שפה טבעית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-3077"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3077": "Natural Language Processing"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a449e5cd8da1a0c0"
+  },
+  "0368-4290": {
+   "name_he": "סמינר בהסקה יעילה במערכות בינה מלאכותית",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר בהסקה יעילה במערכות בינה מלאכותית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "137f912b28b1e618"
+  },
+  "0368-4291": {
+   "name_he": "סמינר בהבנת כתב וויניץ' בשיטות למידת מכונה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סמינר בהבנת כתב וויניץ' בשיטות למידת מכונה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "c8108164a8fce14e"
+  },
+  "0368-4474": {
+   "name_he": "אבטחת מידע - תיאוריה בראי המציאות",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אבטחת מידע - תיאוריה בראי המציאות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0368-3065"
+     },
+     {
+      "course": "0368-3049"
+     },
+     {
+      "course": "0368-4162"
+     },
+     {
+      "course": "0510-7401"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-3065": "מבוא לאבטחת מידע",
+    "0368-3049": "מבוא לקריפטוגרפיה מודרנית",
+    "0368-4162": "תורת הקריפטוגרפיה",
+    "0510-7401": "קריפטוגרפיה ואבטחת מערכות מחשב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c4991195f514ae27"
+  },
+  "0368-4479": {
+   "name_he": "ניתוח ואימות תוכנה",
+   "boards": [
+    "computer_science_2027",
+    "computer_science_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח ואימות תוכנה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2200"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "24ddca97197d182f"
   },
   "0509-1117": {
    "name_he": "כלים מתמטיים לפיזיקה",
@@ -6971,6 +10852,7 @@
   "0609-1004": {
    "name_he": "הוראה וטכנולוגיה בעידן הידע",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -6996,6 +10878,7 @@
   "0609-1005": {
    "name_he": "תולדות האנושות - 3,000 השנים הראשונות",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7021,6 +10904,7 @@
   "0609-1006": {
    "name_he": "ישן וחדש במגילות במדבר יהודה",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7046,6 +10930,7 @@
   "0609-1007": {
    "name_he": "תעלומת הבלש: מה מסתירים מאיתנו ומה יכולים לגלות לנו בלשים ספרותיים",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7072,6 +10957,7 @@
   "0609-1008": {
    "name_he": "מיינדפולנס ובודהיזם: פרקטיקה ותיאוריה אז והיום",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7097,6 +10983,7 @@
   "0609-1009": {
    "name_he": "עניין של חיים ומוות : רפואה ובריאות בתקופת הטרום מודרנית",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7122,6 +11009,7 @@
   "0609-1010": {
    "name_he": "חברה דמוקרטית, תרבות וחינוך",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7147,6 +11035,7 @@
   "0609-1011": {
    "name_he": "להיות פלסטיני: ספרות, היסטוריה ושאלת הזהות",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7168,6 +11057,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "acf63160273f6224"
+  },
+  "0609-1012": {
+   "name_he": "להתאהב בשייקספיר: אהבה וחיזור בדמיון השייקספירי",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "להתאהב בשייקספיר: אהבה וחיזור בדמיון השייקספירי",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "c28f7fa71e23064d"
   },
   "0609-1013": {
    "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
@@ -7193,6 +11102,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "9f97a64a9b1e1098"
+  },
+  "0609-1013-01": {
+   "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "b572b14aab86f819"
   },
   "0609-1014": {
    "name_he": "הבית והמשפחה בספרות",
@@ -7222,6 +11151,7 @@
   "0609-1015": {
    "name_he": "מבוא לבלשנות : בונים תאוריה",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7247,6 +11177,7 @@
   "0609-1017": {
    "name_he": "ארכיאולוגיה מהי?",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7294,6 +11225,7 @@
   "0609-1019": {
    "name_he": "מטמורפוזות: גלגולים ומוטציות בספרות עולם",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7319,6 +11251,7 @@
   "0609-1020": {
    "name_he": "מהי גזענות? היסטוריה, תאוריה ומאבקות",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7366,6 +11299,46 @@
    "fetched_at": "2026-11-13",
    "content_hash": "599edeea17536f25"
   },
+  "0609-1022": {
+   "name_he": "חיות מחמד: היסטוריה ותרבות",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חיות מחמד: היסטוריה ותרבות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "c8d53799b70a59de"
+  },
+  "0609-1023": {
+   "name_he": "היסטוריה של האקטואליה-פלשתינה /ארץ ישראל 1918 - 1948",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "היסטוריה של האקטואליה-פלשתינה /ארץ ישראל 1918 - 1948",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "8e2446bea4f48ead"
+  },
   "0609-1201": {
    "name_he": "מיתולוגיות בתרבות העכשווית",
    "boards": [
@@ -7411,6 +11384,7 @@
   "0609-1211": {
    "name_he": "החייתי והאמנותי: בעלי חיים בספרות ובקולנוע לילדים ולנוער",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7436,6 +11410,7 @@
   "0609-1212": {
    "name_he": "קורס חירום : מהי דמוקרטיה?",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7457,6 +11432,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "1c3adf09d5645539"
+  },
+  "0609-1221": {
+   "name_he": "תרבות פופולרית ומדיה בסין העכשווית",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תרבות פופולרית ומדיה בסין העכשווית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "2fabad569ccc6306"
   },
   "0609-1225": {
    "name_he": "צבע וצבען: סמליות ומשמעות",
@@ -7525,6 +11520,26 @@
    "fetched_at": "2026-11-13",
    "content_hash": "9eefa9b240a82894"
   },
+  "0612-2143": {
+   "name_he": "צדק חברתי בתנ\"ך ובעולם העתיק",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "צדק חברתי בתנ\"ך ובעולם העתיק",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "7ad7919341c1cd1c"
+  },
   "0612-6041": {
    "name_he": "רטוריקה ומסר במקרא",
    "boards": [
@@ -7570,6 +11585,46 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "aa1cb53cbc4f9a54"
+  },
+  "0612-6050": {
+   "name_he": "יסודות הסיפור המקראי",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות הסיפור המקראי",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "ae4b62ff2bd2071f"
+  },
+  "0612-6052": {
+   "name_he": "עיונים בספר בראשית: קורות אברהם ויעקב (ת\"ט)",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "עיונים בספר בראשית: קורות אברהם ויעקב (ת\"ט)",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "f469115b9352c449"
   },
   "0616-1311": {
    "name_he": "ארבעה נכנסו לפרדס: מבוא למיסטיקה יהודית",
@@ -7869,6 +11924,7 @@
   "0631-1130": {
    "name_he": "מושגי יסוד באסלאם",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -7915,6 +11971,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "8f69c240c820b4b5"
+  },
+  "0631-2483": {
+   "name_he": "סוגיות אקטואליות-חברתיות בעולם הערבי",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סוגיות אקטואליות-חברתיות בעולם הערבי",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "4c24cb24fd8a6cbd"
   },
   "0631-2503": {
    "name_he": "רשתות חברתיות בעולם המוסלמי",
@@ -7963,6 +12039,66 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "c6ecd75a5afe7107"
+  },
+  "0631-4188": {
+   "name_he": "השלום באסלאם",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "השלום באסלאם",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "ef8e02ac112b5ccc"
+  },
+  "0659-5155": {
+   "name_he": "שאלות יסוד בהיסטוריה של מדעי החברה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "שאלות יסוד בהיסטוריה של מדעי החברה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "22198fdfcf8f8b85"
+  },
+  "0659-6126": {
+   "name_he": "היסטוריה אינטלקטואלית א'",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "היסטוריה אינטלקטואלית א'",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "2da07016976e2d59"
   },
   "0662-1011": {
    "name_he": "מבוא למחשבה הומאניסטית",
@@ -8201,6 +12337,7 @@
   "0669-6175": {
    "name_he": "מבוא לימודי אדם-חיה",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8222,6 +12359,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "64175647ce952455"
+  },
+  "0669-6187": {
+   "name_he": "חיות אנושיות, אנשים חייתיים ויחסי אדם-חיה ביפן",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חיות אנושיות, אנשים חייתיים ויחסי אדם-חיה ביפן",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "7ab56e61e28e2784"
   },
   "0669-6198": {
    "name_he": "ספרות ילדים עברית א",
@@ -8269,9 +12426,30 @@
    "fetched_at": "2026-11-13",
    "content_hash": "4ac6798cf603e07c"
   },
+  "0669-6207": {
+   "name_he": "כשרומיאו ויוליה הכירו בחתונמי - המדיה בחיפוש זוגיות רומנטית",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "כשרומיאו ויוליה הכירו בחתונמי - המדיה בחיפוש זוגיות רומנטית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "808840f02b2cfb48"
+  },
   "0671-1031": {
    "name_he": "מבוא לתרבות אנטוליה: היסטוריה וארכיאולוגיה של אנטוליה",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8297,6 +12475,7 @@
   "0671-1045": {
    "name_he": "מבוא לתרבות מצרים הפרעונית",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8319,9 +12498,30 @@
    "fetched_at": "2026-11-13",
    "content_hash": "afe333e9732d2744"
   },
+  "0671-1054": {
+   "name_he": "מבוא לתקופות נאולית-כלקולית-ברונזה קדומה-ביניימית",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לתקופות נאולית-כלקולית-ברונזה קדומה-ביניימית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "ef7a113bd8fb983c"
+  },
   "0671-1091": {
    "name_he": "שפה חזותית בדרום-מערב אסיה: 3,500 - 500 לפני הספירה",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8343,6 +12543,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "5553c07ccbaeae51"
+  },
+  "0671-1127": {
+   "name_he": "על הארמים: מבוא לארכיאולוגיה של סוריה בתקופת הברזל",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "על הארמים: מבוא לארכיאולוגיה של סוריה בתקופת הברזל",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "e78bc38907aceff0"
   },
   "0671-1130": {
    "name_he": "מבוא לתקופה הביזנטית",
@@ -8405,6 +12625,60 @@
    },
    "fetched_at": "2026-11-13",
    "content_hash": "c8f2f90adfd6c02b"
+  },
+  "0671-2063": {
+   "name_he": "יסודות הארכיאוזואולוגיה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות הארכיאוזואולוגיה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0671-1001"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0671-1001": "הארכיאולוגיה מהי?"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "fec10bf8377a67b7"
+  },
+  "0671-2126": {
+   "name_he": "ארכיאולוגיה של יוון ב\"תקופת האופל\" והתקופה הארכאית",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ארכיאולוגיה של יוון ב\"תקופת האופל\" והתקופה הארכאית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0671-1071"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0671-1071": "מבוא לארכיאולוגיה קלאסית ושל ארץ-ישראל בתקופות הקלאסיות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7f68aeb5406ca88a"
   },
   "0671-2215": {
    "name_he": "האלפבית והכתובות מדרום הלבנט",
@@ -8473,9 +12747,97 @@
    "fetched_at": "2026-11-13",
    "content_hash": "518d7abbd114494f"
   },
+  "0671-2521": {
+   "name_he": "שיטות תארוך בארכיאולוגיה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "שיטות תארוך בארכיאולוגיה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "9b506a42e3176edb"
+  },
+  "0671-2537": {
+   "name_he": "בעלי חיים וחברה בתקופות היסטוריות",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "בעלי חיים וחברה בתקופות היסטוריות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0671-2063"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0671-2063": "יסודות הארכיאוזואולוגיה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "265af8c3ab212731"
+  },
+  "0671-2558": {
+   "name_he": "איך ילדים יודעים? תהליכי למידה בתקופת האבן",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "איך ילדים יודעים? תהליכי למידה בתקופת האבן",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "993b35209f560a66"
+  },
+  "0671-2648": {
+   "name_he": "מבוא למדעי הארכיאולוגיה",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא למדעי הארכיאולוגיה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "da1114a9ca789cac"
+  },
   "0671-2649": {
    "name_he": "עולמות הצבא הרומי",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8567,6 +12929,53 @@
    "fetched_at": "2026-11-13",
    "content_hash": "087a0edb19aaf78f"
   },
+  "0671-2673": {
+   "name_he": "זרים במצרים העתיקה: מהגרים, כובשים, ונכבשים",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "זרים במצרים העתיקה: מהגרים, כובשים, ונכבשים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0671-1045"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0671-1045": "מבוא לתרבות מצרים הפרעונית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "29b42fda6943b65a"
+  },
+  "0671-2674": {
+   "name_he": "ממלכות ישראל ויהודה: בין מלוכה לגלות",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ממלכות ישראל ויהודה: בין מלוכה לגלות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "6b710bb61889074e"
+  },
   "0671-4389": {
    "name_he": "Biblical Animals",
    "boards": [
@@ -8618,6 +13027,7 @@
   "0672-1109": {
    "name_he": "מבוא למיתולוגיה יוונית",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8688,6 +13098,26 @@
    "fetched_at": "2026-11-13",
    "content_hash": "c971aa3f7dd96b6a"
   },
+  "0677-1061": {
+   "name_he": "מפגשים בין תרבותיים בימי הביניים",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מפגשים בין תרבותיים בימי הביניים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "522b09589d2e9606"
+  },
   "0677-1283": {
    "name_he": "מבוא לברית החדשה",
    "boards": [
@@ -8714,6 +13144,7 @@
   "0677-1514": {
    "name_he": "משפט אייכמן: הרקע ההיסטורי, המשפטי, הפוליטי והמדיני",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8735,6 +13166,26 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "a4bf831069dec719"
+  },
+  "0677-1515": {
+   "name_he": "משפט אייכמן כאירוע מכונן בהתגבשות תודעת השואה בארץ",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "משפט אייכמן כאירוע מכונן בהתגבשות תודעת השואה בארץ",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "172c9931b0701679"
   },
   "0687-1113": {
    "name_he": "מבוא יפן א'",
@@ -8885,6 +13336,7 @@
   "1880-0710": {
    "name_he": "ללמוד איך ללמוד",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8911,6 +13363,7 @@
   "1880-0901": {
    "name_he": "משבר האקלים וקיימות: מבט רב תחומי",
    "boards": [
+    "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
@@ -8933,6 +13386,48 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "1137ba0a12ec14eb"
+  },
+  "1884-0101": {
+   "name_he": "יסודות היזמות והניהול",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יסודות היזמות והניהול",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "5e3d1be21164c9d7"
+  },
+  "1884-0102": {
+   "name_he": "כלים ושיטות ביזמות",
+   "boards": [
+    "computer_science_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "כלים ושיטות ביזמות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "7db702edcbbfdda5"
   }
  },
  "referenced_courses": {
@@ -8971,6 +13466,24 @@
    },
    "fetched_at": "2026-11-13",
    "content_hash": "a0084a3ce923fa25"
+  },
+  "0321-1836": {
+   "name_he": "הסתברות וסטטיסטיקה",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הסתברות וסטטיסטיקה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "787d138acff1d4c9"
   },
   "0321-2103": {
    "name_he": null,
@@ -9094,41 +13607,48 @@
    "fetched_at": "2026-11-13",
    "content_hash": "0ecf504fd9e28726"
   },
-  "0368-2159": {
-   "name_he": null,
+  "0365-1101": {
+   "name_he": "מבוא להסתברות לסטטיסטיקאים",
    "boards": [],
    "catalog": {
     "year": 2026,
     "found": true,
-    "name_he": "מבנה מחשבים",
+    "name_he": "מבוא להסתברות לסטטיסטיקאים",
     "semesters": [
-     "A",
-     "B"
+     "A"
     ]
    },
-   "sources": [
-    "prerequisites_page"
-   ],
-   "status": "verified",
-   "expression": {
-    "course": "0368-1105"
-   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
    "corequisites": null,
-   "course_names": {
-    "0368-1105": "מבוא מורחב למדעי המחשב"
-   },
-   "fetched_at": "2026-11-13",
-   "content_hash": "288571380f416bd0"
+   "fetched_at": "2026-12-27",
+   "content_hash": "90c30e3fee80a334"
   },
-  "0368-2162": {
+  "0365-1102": {
    "name_he": null,
    "boards": [],
    "catalog": {
     "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "9246591f399a996b"
+  },
+  "0365-1813": {
+   "name_he": "מבוא לסטטיסטיקה",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
     "found": true,
-    "name_he": "מערכות הפעלה",
+    "name_he": "מבוא לסטטיסטיקה",
     "semesters": [
-     "A",
      "B"
     ]
    },
@@ -9139,22 +13659,28 @@
    "expression": {
     "all": [
      {
-      "all": [
+      "any": [
        {
-        "course": "0368-2158"
+        "course": "0365-1102"
        },
        {
-        "course": "0368-2161"
+        "course": "0365-1101"
+       },
+       {
+        "course": "0365-2005"
+       },
+       {
+        "course": "0366-2010"
        }
       ]
      },
      {
       "any": [
        {
-        "course": "0368-2159"
+        "course": "0365-1800"
        },
        {
-        "course": "0512-4400"
+        "course": "0509-1820"
        }
       ]
      }
@@ -9162,21 +13688,23 @@
    },
    "corequisites": null,
    "course_names": {
-    "0368-2158": "מבני נתונים",
-    "0368-2161": "Software Project",
-    "0368-2159": "מבנה מחשבים",
-    "0512-4400": "מבנה המחשב"
+    "0365-1102": "מבוא להסתברות",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0365-2005": "מבוא להסתברות",
+    "0366-2010": "מבוא להסתברות",
+    "0365-1800": "מבוא למחשבים לסטטיסטיקאים",
+    "0509-1820": "תכנות - (פייתון)"
    },
-   "fetched_at": "2026-11-13",
-   "content_hash": "255f3fd80c5dbe1d"
+   "fetched_at": "2026-12-27",
+   "content_hash": "7bc1638cc97cfe12"
   },
-  "0368-3030": {
-   "name_he": null,
+  "0365-2100": {
+   "name_he": "הסתברות למדעים",
    "boards": [],
    "catalog": {
     "year": 2026,
     "found": true,
-    "name_he": "רשתות תקשורת מחשבים",
+    "name_he": "הסתברות למדעים",
     "semesters": [
      "A"
     ]
@@ -9188,34 +13716,25 @@
    "expression": {
     "all": [
      {
-      "all": [
+      "any": [
        {
-        "course": "0368-2160"
+        "course": "0366-2010"
        },
        {
-        "course": "0368-2161"
+        "course": "0365-1101"
        },
        {
-        "course": "0368-2162"
+        "course": "0321-1836"
        }
       ]
      },
      {
       "any": [
        {
-        "course": "0365-1102"
+        "course": "0366-1122"
        },
        {
-        "course": "0509-2801"
-       },
-       {
-        "course": "0366-2010"
-       },
-       {
-        "course": "0368-2002"
-       },
-       {
-        "course": "0321-1836"
+        "course": "0366-1102"
        }
       ]
      }
@@ -9223,17 +13742,341 @@
    },
    "corequisites": null,
    "course_names": {
-    "0368-2160": "אלגוריתמים",
-    "0368-2161": "Software Project",
-    "0368-2162": "מערכות הפעלה",
-    "0365-1102": "מבוא להסתברות",
-    "0509-2801": "מבוא להסתברות וסטטיסטיקה",
     "0366-2010": "מבוא להסתברות",
-    "0368-2002": "הסתברות וסטטיסטיקה (לדו-חוגי)",
-    "0321-1836": "הסתברות וסטטיסטיקה"
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0321-1836": "הסתברות וסטטיסטיקה",
+    "0366-1122": "חשבון דיפרנציאלי ואינטגרלי 2ב",
+    "0366-1102": "חשבון דיפרנציאלי ואינטגרלי 2א"
    },
-   "fetched_at": "2026-11-13",
-   "content_hash": "fe86498e32274ce2"
+   "fetched_at": "2026-12-27",
+   "content_hash": "53661c64a8c88366"
+  },
+  "0365-3130": {
+   "name_he": "Introduction to Statistical Learning",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "Introduction to Statistical Learning",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0365-2100"
+       },
+       {
+        "course": "0366-3098"
+       }
+      ]
+     },
+     {
+      "course": "0365-2305"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0365-2100": "הסתברות למדעים",
+    "0366-3098": "הסתברות למתמטיקאים",
+    "0365-2305": "מודלים לניתוח נתונים א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a6bbca1f4ecc5e88"
+  },
+  "0366-1105": {
+   "name_he": "מבוא לתורת הקבוצות",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לתורת הקבוצות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "1c373d9e93f020b6"
+  },
+  "0366-1119": {
+   "name_he": "אלגברה לינארית 1ב",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה לינארית 1ב",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "98f703284f00a99e"
+  },
+  "0366-1120": {
+   "name_he": "אלגברה לינארית 2ב",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה לינארית 2ב",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0366-1119"
+     },
+     {
+      "course": "0366-1804"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1119": "אלגברה לינארית 1ב",
+    "0366-1804": "מתימטיקה לגיאוגרפים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1da3bf303ca006eb"
+  },
+  "0366-1122": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי 2ב",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי 2ב",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0366-1121"
+       },
+       {
+        "course": "0366-1101"
+       }
+      ]
+     },
+     {
+      "course": "0366-1119"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0366-1120"
+   },
+   "course_names": {
+    "0366-1121": "חשבון דיפרנציאלי ואינטגרלי 1ב",
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1119": "אלגברה לינארית 1ב",
+    "0366-1120": "אלגברה לינארית 2ב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "9479434c34459c7c"
+  },
+  "0366-1123": {
+   "name_he": "מבוא לקומבינטוריקה ותורת הגרפים",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לקומבינטוריקה ותורת הגרפים",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0366-1101"
+     },
+     {
+      "course": "0366-1111"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0366-1105"
+   },
+   "course_names": {
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1111": "אלגברה לינארית 1א",
+    "0366-1105": "מבוא לתורת הקבוצות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2a14c51f7adfd12f"
+  },
+  "0366-1130": {
+   "name_he": "אלגברה לינארית 1ג",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה לינארית 1ג",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "c2f1e226af2bb38d"
+  },
+  "0366-3098": {
+   "name_he": "הסתברות למתמטיקאים",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הסתברות למתמטיקאים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0365-1102"
+       },
+       {
+        "course": "0365-2005"
+       },
+       {
+        "course": "0366-2010"
+       }
+      ]
+     },
+     {
+      "course": "0366-2106"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0366-2141"
+   },
+   "course_names": {
+    "0365-1102": "מבוא להסתברות",
+    "0365-2005": "מבוא להסתברות",
+    "0366-2010": "מבוא להסתברות",
+    "0366-2106": "פונקציות ממשיות",
+    "0366-2141": "חשבון דיפרנציאלי ואינטגרלי 3"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1a86639655903066"
+  },
+  "0368-2002": {
+   "name_he": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הסתברות וסטטיסטיקה (לדו-חוגי)",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0366-1101"
+     },
+     {
+      "course": "0366-1121"
+     }
+    ]
+   },
+   "corequisites": {
+    "any": [
+     {
+      "course": "0368-1119"
+     },
+     {
+      "course": "0366-1123"
+     }
+    ]
+   },
+   "course_names": {
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1121": "חשבון דיפרנציאלי ואינטגרלי 1ב",
+    "0368-1119": "מתמטיקה בדידה 2",
+    "0366-1123": "מבוא לקומבינטוריקה ותורת הגרפים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "02e6d6db7893a39f"
+  },
+  "0368-4162": {
+   "name_he": "תורת הקריפטוגרפיה",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת הקריפטוגרפיה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0368-2200"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0368-2200": "מודלים חישוביים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1e7a4be97993ea6a"
   },
   "0509-1424": {
    "name_he": null,
@@ -9610,6 +14453,22 @@
    },
    "fetched_at": "2026-11-13",
    "content_hash": "a98975f0bfec72bf"
+  },
+  "0510-7401": {
+   "name_he": null,
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "e2830a640c5a3498"
   },
   "0512-1201": {
    "name_he": null,
@@ -9992,6 +14851,22 @@
    "fetched_at": "2026-11-13",
    "content_hash": "81602f3dd687ac5a"
   },
+  "0671-1001": {
+   "name_he": null,
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "5a55d3cd808ec3bc"
+  },
   "0671-1035": {
    "name_he": null,
    "boards": [],
@@ -10007,6 +14882,24 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "aaaf0d723f883c95"
+  },
+  "0671-1071": {
+   "name_he": "מבוא לארכיאולוגיה קלאסית ושל ארץ-ישראל בתקופות הקלאסיות",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לארכיאולוגיה קלאסית ושל ארץ-ישראל בתקופות הקלאסיות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "83dccfff4020b97f"
   }
  }
 }
