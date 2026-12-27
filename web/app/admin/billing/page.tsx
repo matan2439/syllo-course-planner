@@ -348,6 +348,98 @@ function PaymentRow({ payment: p, onOpen }: { payment: Json; onOpen(id: string):
   )
 }
 
+function CustomerDirectory({ refreshKey, onForbidden }: { refreshKey: string | null; onForbidden(): void }) {
+  const [opened, setOpened] = useState(false)
+  const [input, setInput] = useState('')
+  const [query, setQuery] = useState('')
+  const [cursors, setCursors] = useState<string[]>([''])
+  const [data, setData] = useState<Json | null>(null)
+  const [error, setError] = useState(false)
+  const [retry, setRetry] = useState(0)
+  const cursor = cursors.at(-1) ?? ''
+  useEffect(() => {
+    if (!opened) return
+    let active = true
+    setData(null); setError(false)
+    const params = new URLSearchParams({ search: query, after: cursor })
+    api(`customers?${params}`).then((result) => {
+      if (active) setData(result)
+    }, (err) => {
+      if (!active) return
+      if ([401, 403].includes(err.status)) onForbidden()
+      else setError(true)
+    })
+    return () => { active = false }
+  }, [opened, query, cursor, refreshKey, retry, onForbidden])
+
+  return <section id="customers" aria-labelledby="customer-heading" className={CARD + ' scroll-mt-4 space-y-3'}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="customer-heading" className="text-lg font-bold">כל החשבונות הרשומים</h2>
+      <button type="button" className={BTN} aria-expanded={opened} aria-controls="customer-list" onClick={() => { setOpened(!opened); setData(null); setError(false) }}>{opened ? 'סגירת רשימת החשבונות' : 'פתיחת רשימת החשבונות'}</button>
+    </div>
+    <p className="text-sm text-[var(--text-muted)]">כולל משתמשים שטרם רכשו קרדיטים, וחשבונות פיתוח. החיפוש פועל על כלל החשבונות במסד הנתונים, לא רק על הרכישות האחרונות.</p>
+    {opened && <div id="customer-list" className="space-y-3">
+      <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => {
+        event.preventDefault()
+        setQuery(input.trim()); setCursors(['']); setData(null); setRetry((v) => v + 1)
+      }}>
+        <label className="min-w-0 flex-1 text-sm">
+          <span className="block text-xs text-[var(--text-muted)]">חיפוש לפי אימייל או מזהה חשבון</span>
+          <input type="search" aria-label="חיפוש בכל החשבונות" maxLength={200} className="mt-1 min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2" value={input} onChange={(ev) => setInput(ev.target.value)} />
+        </label>
+        <button className={BTN} type="submit">חיפוש חשבונות</button>
+      </form>
+      <p className="text-xs text-[var(--text-muted)]">יתרה כוללת קרדיטים מכל הסוגים, כולל קרדיטים משוריינים. רכישות מסוכמות לפי סביבת תשלום ומטבע, לפני עמלות. עלות AI היא רק עלות שנרשמה עבור פעולות שסופקו; אין הערכה של עלות חסרה, עלות כוללת או רווח.</p>
+      {error ? <div role="alert" className="text-sm">טעינת החשבונות נכשלה. <button className={BTN} onClick={() => setRetry((v) => v + 1)}>ניסיון חוזר</button></div>
+        : !data ? <p role="status" className="text-sm">טוען חשבונות…</p>
+        : <>
+          <p role="status" className="text-sm">עמוד {cursors.length} · {data.customers.length} חשבונות בעמוד{query ? <> · חיפוש: <bdi>{query}</bdi></> : ''}</p>
+          {data.customers.length === 0 && <p className="text-sm">לא נמצאו חשבונות.</p>}
+          <ul className="space-y-2">
+            {data.customers.map((c: Json) => <li key={c.id} className="rounded-xl border border-[var(--border)] p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="break-all font-semibold"><bdi>{c.email || c.id}</bdi></p>
+                  {c.email && <details className="text-xs text-[var(--text-muted)]"><summary className="cursor-pointer">מזהה חשבון</summary><bdi className="break-all">{c.id}</bdi></details>}
+                  <p className="text-xs text-[var(--text-muted)]">נרשם: {date(c.created_at)} · פעילות AI אחרונה שסופקה: {date(c.last_delivered_at)}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {c.role === 'developer' && <Tag>חשבון פיתוח</Tag>}
+                  {c.billing_exempt && <Tag tone="warn">פטור מחיוב</Tag>}
+                  <Tag>{labelOf(RISK_STATUS, c.payment_risk_state)}</Tag>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                <Stat label="יתרה כוללת" value={c.balance} />
+                <Stat label="קרדיטים משוריינים" value={c.reserved} />
+                <Stat label="קרדיטים שנרכשו וזמינים" value={c.purchased_available} />
+                <Stat label="פעולות AI שסופקו" value={c.delivered_operations} />
+              </div>
+              <div className="mt-3 space-y-1 text-sm">
+                <p>רכישות חיות שהושלמו: <b>{c.payments_by_environment_currency.filter((m: Json) => m.environment === 'production').reduce((sum: number, m: Json) => sum + m.purchases, 0)}</b> · עלות AI מדווחת (USD): <bdi className="font-semibold">{c.recorded_delivered_cost_usd == null ? 'לא ידועה' : '$' + c.recorded_delivered_cost_usd}</bdi></p>
+                <p className="text-xs text-[var(--text-muted)]">פעולות שסופקו עם עלות רשומה: {c.operations_with_recorded_cost} · ללא עלות רשומה: {c.delivered_without_recorded_cost} · פעולות ששוחררו ללא מסירה: {c.released_operations} (לא כלולות בעלות).</p>
+              </div>
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer font-semibold">פירוט סכומי רכישות לפי מטבע וסביבה</summary>
+                {c.payments_by_environment_currency.length ? <ul className="mt-2 space-y-2">
+                  {c.payments_by_environment_currency.map((m: Json) => <li key={m.environment + ':' + m.currency} className="rounded-lg border border-[var(--border)] p-2">
+                    <p className="font-semibold">{m.environment === 'production' ? 'תשלום חי' : 'סביבת בדיקה'} · <bdi>{m.currency ?? 'מטבע לא ידוע'}</bdi> · {m.purchases} רכישות</p>
+                    <p>סכום חיובים ידועים: <bdi>{money(m.gross, m.currency)}</bdi> · החזרים: <bdi>{money(m.refunded, m.currency)}</bdi></p>
+                    {m.unknown_amounts > 0 && <p className="text-xs text-[var(--text-muted)]">{m.unknown_amounts} רכישות ללא סכום מתועד</p>}
+                  </li>)}
+                </ul> : <p className="mt-2 text-[var(--text-muted)]">אין רכישות שהושלמו.</p>}
+              </details>
+            </li>)}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            <button className={BTN} disabled={cursors.length === 1} onClick={() => { setData(null); setCursors(cursors.slice(0, -1)) }}>עמוד קודם</button>
+            <button className={BTN} disabled={!data.next_cursor} onClick={() => { setData(null); setCursors([...cursors, data.next_cursor]) }}>עמוד הבא</button>
+          </div>
+        </>}
+    </div>}
+  </section>
+}
+
 export default function BillingAdminPage() {
   const [overview, setOverview] = useState<Json | null>(null)
   const [alerts, setAlerts] = useState<Json[]>([])
@@ -376,6 +468,11 @@ export default function BillingAdminPage() {
     if (selectedCase) { casePane.current?.focus(); casePane.current?.scrollIntoView?.({ block: 'start' }) }
   }, [selectedCase])
 
+  const clearUnauthorized = useCallback(() => {
+    requestId.current += 1
+    setOverview(null); setAlerts([]); setPayments([]); setRuns([]); setActions([]); setSelected(null); setSelectedCase(null)
+    setLoading(false); setError('אין הרשאה.')
+  }, [])
   const load = useCallback(async () => {
     const id = ++requestId.current
     const { caseView, paymentFilter } = query.current
@@ -392,11 +489,10 @@ export default function BillingAdminPage() {
       if (id !== requestId.current) return
       if ([401, 403].includes((e as { status?: number }).status ?? 0)) {
         // Never leave the prior financial snapshot on screen after the server refuses access.
-        setOverview(null); setAlerts([]); setPayments([]); setRuns([]); setActions([]); setSelected(null); setSelectedCase(null)
-        setError('אין הרשאה.')
+        clearUnauthorized()
       } else setError('טעינה נכשלה. הנתונים, אם מוצגים, הם מהעדכון הקודם.')
     } finally { if (id === requestId.current) setLoading(false) }
-  }, [])
+  }, [clearUnauthorized])
   useEffect(() => { void load() }, [load, caseView, paymentFilter])
   useEffect(() => () => { requestId.current += 1 }, [])
 
@@ -442,7 +538,7 @@ export default function BillingAdminPage() {
         </div>
       </header>
       <nav aria-label="ניווט במסך הניהול" className="flex flex-wrap gap-2">
-        {[['overview', 'תמונת מצב'], ['cases', 'מקרים לטיפול'], ['purchases', 'רכישות וחשבונות'], ['history', 'היסטוריה']].map(([id, label]) =>
+        {[['overview', 'תמונת מצב'], ['cases', 'מקרים לטיפול'], ['customers', 'כל החשבונות'], ['purchases', 'רכישות וחשבונות'], ['history', 'היסטוריה']].map(([id, label]) =>
           <a key={id} href={`#${id}`} className={BTN}>{label}</a>)}
       </nav>
       {error && <p role="alert" className="rounded-xl border border-red-600 p-3 text-sm">{error}</p>}
@@ -519,6 +615,8 @@ export default function BillingAdminPage() {
         )}
         {selectedCase && <div ref={casePane} tabIndex={-1}><CaseDetail key={selectedCase} id={selectedCase} onClose={() => setSelectedCase(null)} onChanged={() => void load()} onOpenPayment={openPayment} /></div>}
       </section>
+
+      <CustomerDirectory refreshKey={lastUpdated} onForbidden={clearUnauthorized} />
 
       <section id="purchases" className={CARD + ' scroll-mt-4 space-y-3'} aria-labelledby="purchases-heading" aria-busy={loading}>
         <h2 id="purchases-heading" className="text-lg font-bold">רכישות וחשבונות</h2>

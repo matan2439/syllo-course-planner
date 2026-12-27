@@ -201,3 +201,63 @@ test('a slow prior status filter cannot overwrite a newer selection', async () =
   expect(screen.getByRole('button', { name: 'פרטי רכישה #10' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'פרטי רכישה #7' })).not.toBeInTheDocument()
 })
+
+test('directory searches and walks all accounts server-side, including new users with no purchases, and does not invent profit', async () => {
+  mockFetch()
+  const originalFetch = global.fetch
+  const first = {
+    id: 'user-one', email: 'new@test.invalid', role: 'user', billing_exempt: false, payment_risk_state: 'normal',
+    balance: '0', reserved: '0', purchased_available: '0', delivered_operations: 0, recorded_delivered_cost_usd: null,
+    operations_with_recorded_cost: 0, delivered_without_recorded_cost: 0, released_operations: 0, payments_by_environment_currency: []
+  }
+  const second = {
+    ...first, id: 'user-two', email: 'payer@test.invalid', balance: '50', purchased_available: '45',
+    delivered_operations: 3, recorded_delivered_cost_usd: '0.123456', operations_with_recorded_cost: 2, delivered_without_recorded_cost: 1, released_operations: 1,
+    payments_by_environment_currency: [
+      { environment: 'production', currency: 'ILS', gross: '1000', refunded: '0', purchases: 1, unknown_amounts: 0 },
+      { environment: 'sandbox', currency: 'USD', gross: '500', refunded: '0', purchases: 1, unknown_amounts: 0 },
+    ]
+  }
+  global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
+    if (!url.includes('/customers?')) return originalFetch(url, init)
+    const q = new URLSearchParams(url.split('?')[1])
+    const body = q.get('search') === 'payer@test.invalid' || q.get('after') === 'user-one'
+      ? { customers: [second], next_cursor: null }
+      : { customers: [first], next_cursor: 'user-one' }
+    return { ok: true, status: 200, json: async () => body } as Response
+  }) as never
+  render(<BillingAdminPage />)
+  fireEvent.click(await screen.findByRole('button', { name: 'פתיחת רשימת החשבונות' }))
+  const empty = (await screen.findByText('new@test.invalid')).closest('li')!
+  expect(empty).toHaveTextContent('אין רכישות שהושלמו')
+  expect(empty).toHaveTextContent('לא ידועה')
+  expect(screen.getByRole('button', { name: 'עמוד קודם' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'עמוד הבא' }))
+  const paid = (await screen.findByText('payer@test.invalid')).closest('li')!
+  expect(paid).toHaveTextContent('$0.123456')
+  expect(paid).toHaveTextContent('תשלום חי')
+  expect(paid).toHaveTextContent('סביבת בדיקה')
+  expect(paid).toHaveTextContent('ללא עלות רשומה: 1')
+  expect(screen.getByRole('button', { name: 'עמוד הבא' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'עמוד קודם' }))
+  await screen.findByText('new@test.invalid')
+  fireEvent.change(screen.getByRole('searchbox', { name: 'חיפוש בכל החשבונות' }), { target: { value: 'payer@test.invalid' } })
+  fireEvent.click(screen.getByRole('button', { name: 'חיפוש חשבונות' }))
+  await waitFor(() => expect(screen.getAllByText('payer@test.invalid')).toHaveLength(2))
+  expect(screen.queryByText('new@test.invalid')).toBeNull()
+  expect(screen.getByRole('button', { name: 'עמוד קודם' })).toBeDisabled()
+  expect((global.fetch as jest.Mock).mock.calls.map((c) => c[0])).toContain('/api/billing/admin/customers?search=payer%40test.invalid&after=')
+})
+
+test('directory 403 clears the entire previously authorized admin console', async () => {
+  mockFetch()
+  const originalFetch = global.fetch
+  global.fetch = jest.fn(async (url: string, init?: RequestInit) => url.includes('/customers?')
+    ? { ok: false, status: 403, json: async () => ({ code: 'FORBIDDEN' }) } as Response
+    : originalFetch(url, init)) as never
+  render(<BillingAdminPage />)
+  fireEvent.click(await screen.findByRole('button', { name: 'פתיחת רשימת החשבונות' }))
+  expect(await screen.findByText('אין הרשאה.')).toBeInTheDocument()
+  expect(screen.queryByTestId('health')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'פרטי רכישה #7' })).toBeNull()
+})
