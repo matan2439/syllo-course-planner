@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth/AuthProvider'
-import { openAccount, openBuyCredits } from './ai_access'
+import { openAccount, openBuyCredits, resumeBuyCredits } from './ai_access'
 import { paddleClientConfigured } from './paddle-client'
 
 // Owner-approved base prices for information only. The actual localized,
@@ -21,6 +21,18 @@ export default function PricingPurchasePanel() {
   const auth = useAuth()
   const [sales,setSales] = useState<Sales>({state:'checking',available:[]})
   const [check,setCheck] = useState(0)
+  const [link,setLink] = useState<string|null>(null)
+  useEffect(()=>{
+    const params = new URL(window.location.href).searchParams
+    if (params.has('_ptxn')) setLink(params.getAll('_ptxn').length===1 ? params.get('_ptxn')! : '')
+  },[])
+  const validLink = link !== null && /^txn_[0-9a-z]{26}$/.test(link)
+  const discardLink = () => {
+    const url = new URL(window.location.href)
+    url.searchParams.delete('_ptxn')
+    window.history.replaceState(window.history.state,'',url)
+    setLink(null)
+  }
   useEffect(() => {
     let live = true
     const controller = new AbortController()
@@ -56,7 +68,12 @@ export default function PricingPurchasePanel() {
           {sales.state==='checking'?'בודקים אם הרכישה זמינה…':sales.state==='closed'?'הרכישה עדיין אינה זמינה.':sales.state==='error'?'לא הצלחנו לבדוק אם הרכישה זמינה כרגע.':'ניתן לרכוש חבילה חד־פעמית. המחיר הסופי, המטבע והמיסים יוצגו לפני אישור הרכישה.'}
         </p>
         {sales.state==='error' && <button type="button" onClick={()=>setCheck(n=>n+1)} className="mt-2 underline text-[var(--purple)]">בדיקה מחדש</button>}
-        {canBuy && !developer && <button type="button" className={BUTTON+' mt-4'} disabled={auth.loading || !auth.enabled}
+        {link !== null && <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3">
+          <p className="text-sm" role="status">{validLink?'הגעתם מקישור לרכישה קיימת. נוודא שהיא שייכת לחשבון שלכם לפני שנפתח אותה.':'קישור הרכישה אינו תקין.'}</p>
+          {canBuy && validLink && !developer && <button type="button" className={BUTTON} disabled={auth.loading || !auth.enabled} onClick={()=>auth.user?resumeBuyCredits(link):openAccount()}>{auth.user?'המשך רכישה קיימת':'התחברו להמשך הרכישה'}</button>}
+          <button type="button" className="block text-sm underline" onClick={discardLink}>חזרה לחבילות</button>
+        </div>}
+        {link === null && canBuy && !developer && <button type="button" className={BUTTON+' mt-4'} disabled={auth.loading || !auth.enabled}
           onClick={()=>auth.user?openBuyCredits():openAccount()}>{auth.user?'רכישת קרדיטים':'התחברו כדי לרכוש'}</button>}
         {canBuy && developer && <p className="mt-2 text-xs">חשבון הפיתוח שלכם פטור מרכישת קרדיטים.</p>}
       </aside>

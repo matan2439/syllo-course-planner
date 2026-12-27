@@ -71,3 +71,20 @@ test('a billing-exempt developer is not offered an inoperative purchase button',
   await screen.findByText('חשבון הפיתוח שלכם פטור מרכישת קרדיטים.')
   expect(screen.queryByRole('button',{name:'רכישת קרדיטים'})).toBeNull()
 })
+
+test('payment links require explicit resume for signed-in owner, and do not create a new checkout',async()=>{
+  auth({user:{id:'u'}})
+  mockPackages(live)
+  const id='txn_01h2b0qpjc0xt8k5aw6nsdec4p'
+  window.history.replaceState(null,'','/pricing?_ptxn='+id)
+  const resume=listener('syllo:resume-credits'),buy=listener(BUY_CREDITS_EVENT)
+  try {
+    render(<PricingPurchasePanel/>)
+    const button=await screen.findByRole('button',{name:'המשך רכישה קיימת'})
+    expect(resume.cb).not.toHaveBeenCalled()
+    expect(screen.queryByRole('button',{name:'רכישת קרדיטים'})).toBeNull()
+    fireEvent.click(button)
+    expect(resume.cb.mock.calls[0][0].detail).toBe(id)
+    expect(buy.cb).not.toHaveBeenCalled()
+  }finally{resume.cleanup();buy.cleanup();window.history.replaceState(null,'','/')}
+})

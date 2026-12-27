@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BUY_CREDITS_EVENT, BUY_CREDITS_UNAVAILABLE_HE } from './ai_access'
+import { BUY_CREDITS_EVENT, BUY_CREDITS_UNAVAILABLE_HE, RESUME_CREDITS_EVENT } from './ai_access'
 import { IMMEDIATE_SERVICE_CONSENT_HE, IMMEDIATE_SERVICE_CONSENT_VERSION, LEGAL_VERSIONS, PURCHASE_DISCLOSURE_HE } from '../../../shared/billing/legal_versions'
 import { loadPaddle, paddleClientConfigured, type PaddleEventData } from './paddle-client'
 
@@ -68,12 +68,16 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
   const buying = useRef(false)
   const activeTransaction = useRef<string | null>(null)
   const polls = useRef(0)
+  const resumeId = useRef<string|null>(null)
+  useEffect(() => () => { ++session.current; activeTransaction.current = null; buying.current = false }, [])
 
   useEffect(() => {
     if (phase.kind !== 'processing') return
+    let current = true
     const timer = setInterval(async () => {
       polls.current += 1
       const { ok, body } = await getJson(`/api/billing/status?transaction_id=${encodeURIComponent(phase.transactionId)}`).catch(() => ({ ok: false, body: {} }))
+      if (!current) return
       if (ok && body.credited) {
         clearInterval(timer)
         onBalanceChanged()
@@ -83,13 +87,15 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
         setPhase({ kind: 'error', message: 'התשלום עדיין בעיבוד. הקרדיטים יתווספו אוטומטית ברגע שהתשלום יאושר.' })
       }
     }, POLL_MS)
-    return () => clearInterval(timer)
+    return () => {current=false;clearInterval(timer)}
   }, [phase, onBalanceChanged])
 
   useEffect(() => {
     const onOpen = () => { if (paddleClientConfigured()) void open() }
+    const onResume = (event: Event) => { const id = (event as CustomEvent).detail; if (paddleClientConfigured() && typeof id === 'string' && /^txn_[0-9a-z]{26}$/.test(id)) void open(id) }
     window.addEventListener(BUY_CREDITS_EVENT, onOpen)
-    return () => window.removeEventListener(BUY_CREDITS_EVENT, onOpen)
+    window.addEventListener(RESUME_CREDITS_EVENT, onResume)
+    return () => {window.removeEventListener(BUY_CREDITS_EVENT, onOpen);window.removeEventListener(RESUME_CREDITS_EVENT, onResume)}
   })
 
   if (!paddleClientConfigured()) {
@@ -106,10 +112,11 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
     }
   }
 
-  const open = async () => {
+  const open = async (existing: string|null = null) => {
     const epoch = ++session.current
     buying.current = false
     activeTransaction.current = null
+    resumeId.current = existing
     // Every checkout starts with an unselected consent and a newly obtained quote.
     setAccepted(false)
     setImmediateConsent(false)
@@ -119,12 +126,27 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
     setPurchases([])
     setPhase({ kind: 'loading' })
     try {
-      const [{ ok: packagesOk, body: pkgs }, { ok: accountOk, body: me }] = await Promise.all([getJson('/api/billing/packages'), getJson('/api/billing/me')])
+      if (!existing && new URL(window.location.href).searchParams.has('_ptxn')) {
+        setPhase({kind:'error',message:'פתחו את הרכישה הקיימת מעמוד המחירים, או חזרו לחבילות.'});return
+      }
+      const [{ ok: packagesOk, body: pkgs }, { ok: accountOk, body: me }] = await Promise.all([getJson(existing ? '/api/billing/resume?transaction_id='+encodeURIComponent(existing) : '/api/billing/packages'), getJson('/api/billing/me')])
       if (epoch !== session.current) return
-      const list: Pkg[] = packagesOk && pkgs.ok === true && Array.isArray(pkgs.packages) ? pkgs.packages : []
+      const list: Pkg[] = packagesOk && pkgs.ok === true
+        ? existing ? (pkgs.package && typeof pkgs.package.id === 'string' ? [pkgs.package] : []) : Array.isArray(pkgs.packages) ? pkgs.packages : [] : []
+      if (existing && accountOk && me.ok === true && list.length) {
+        const url = new URL(window.location.href)
+        // Only remove the link we just verified; never replace a changed link.
+        if (url.searchParams.has('_ptxn')) {
+          if (url.searchParams.getAll('_ptxn').length!==1 || url.searchParams.get('_ptxn')!==existing) {
+            setPhase({kind:'error',message:'קישור הרכישה השתנה. נסו שוב.'});return
+          }
+          url.searchParams.delete('_ptxn')
+          window.history.replaceState(window.history.state,'',url)
+        }
+      }
       setPackages(accountOk && me.ok === true ? list : [])
       setPurchases(accountOk && me.ok === true && Array.isArray(me.purchases) ? me.purchases : [])
-      setPhase(accountOk && me.ok === true && list.length ? { kind: 'choose' } : { kind: 'error', message: 'רכישת קרדיטים אינה זמינה כרגע.' })
+      setPhase(accountOk && me.ok === true && list.length ? { kind: 'choose' } : { kind: 'error', message: existing ? 'לא ניתן להמשיך ברכישה זו. בדקו את הרכישות בחשבון שלכם.' : 'רכישת קרדיטים אינה זמינה כרגע.' })
       if (accountOk && me.ok === true && list.length) {
         // Prices come from Paddle (localized, tax-aware). Never start an
         // actual checkout before the matching current quote is visible.
@@ -152,22 +174,23 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
     buying.current = true
     setPhase({ kind: 'creating' })
     try {
-      const { ok, body } = await getJson('/api/billing/checkout', {
+      const existing = resumeId.current
+      const { ok, body } = await getJson(existing ? '/api/billing/resume' : '/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ package_id: pkg.id, disclosure_version: LEGAL_VERSIONS.purchaseDisclosure, accepted: true,
+        body: JSON.stringify({ ...(existing ? {transaction_id:existing} : {package_id:pkg.id}), disclosure_version: LEGAL_VERSIONS.purchaseDisclosure, accepted: true,
           ...(needsImmediate ? { immediate_service_consent: immediateConsent } : {}) }),
       })
       if (epoch !== session.current) return
-      if (!ok || !body.transaction_id) {
+      if (!ok || !body.transaction_id || (existing && body.transaction_id!==existing)) {
         setPhase({ kind: 'error', message: body.code === 'PURCHASE_RESTRICTED' ? 'לא ניתן לבצע רכישה בחשבון זה כרגע. אפשר לפנות לתמיכה.' : 'לא ניתן לפתוח את התשלום כרגע. נסו שוב.' })
         return
       }
       const paddle = await loadPaddle(onPaddleEvent)
       if (epoch !== session.current) return
       activeTransaction.current = body.transaction_id
-      paddle.Checkout.open({ transactionId: body.transaction_id })
       setPhase({ kind: 'checkout', transactionId: body.transaction_id })
+      paddle.Checkout.open({ transactionId: body.transaction_id })
     } catch {
       if (epoch === session.current) setPhase({ kind: 'error', message: 'לא ניתן לפתוח את התשלום כרגע. נסו שוב.' })
     } finally {
@@ -222,6 +245,7 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
               </li>
             ))}
           </ul>
+          {resumeId.current && <p className="text-xs text-[var(--text-muted)]">זהו מחיר תצוגה עדכני. הסכום הסופי של הרכישה הקיימת יוצג בחלון התשלום של Paddle לפני החיוב.</p>}
           {quoteError && <p role="status" className="text-xs text-[var(--text-muted)]">לא ניתן היה לקבל מחיר עדכני לכל החבילות. ניתן לסגור ולפתוח מחדש כדי לנסות שוב.</p>}
           {/* REQUIRES LEGAL REVIEW: placeholder disclosure, versioned in shared/billing/legal_versions.ts */}
           <div data-testid="purchase-disclosure" className="space-y-1 text-[11px] leading-snug text-[var(--text-muted)]">

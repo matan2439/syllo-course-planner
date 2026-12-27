@@ -283,3 +283,59 @@ test('closing before the server transaction resolves cannot open a stale checkou
   expect(paddle.Checkout.open).not.toHaveBeenCalled()
   expect(screen.queryByRole('dialog')).toBeNull()
 })
+
+test('an unverified _ptxn URL cannot trigger Paddle automatic initialization or a new purchase', async()=>{
+  const {paddle}=installPaddle()
+  window.history.replaceState(null,'','/pricing?_ptxn=txn_01h2b0qpjc0xt8k5aw6nsdec4p')
+  const calls=mockApi([])
+  try {
+    await expect(paddleClient.loadPaddle(()=>{})).rejects.toThrow('Unverified checkout link')
+    render(<BuyCredits onBalanceChanged={()=>{}}/>)
+    fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+    await screen.findByText(/פתחו את הרכישה הקיימת/)
+    expect(paddle.Initialize).not.toHaveBeenCalled()
+    expect(paddle.Checkout.open).not.toHaveBeenCalled()
+    expect(calls).toHaveLength(0)
+  }finally{window.history.replaceState(null,'','/')}
+})
+
+test('owned payment link loads only its package, rechecks consent and resumes without creating a new transaction',async()=>{
+  const {paddle}=installPaddle()
+  const id='txn_01h2b0qpjc0xt8k5aw6nsdec4p'
+  jest.spyOn(paddleClient,'loadPaddle').mockImplementation(async()=>{expect(new URL(window.location.href).searchParams.has('_ptxn')).toBe(false);return paddle as any})
+  window.history.replaceState(null,'','/pricing?_ptxn='+id+'&keep=1')
+  const calls:Array<{url:string,method?:string}>=[]
+  global.fetch=jest.fn(async(url:string,init?:RequestInit)=>{
+    calls.push({url,method:init?.method})
+    const json=url.includes('/resume?')?{ok:true,package:PKG}:url==='/api/billing/resume'?{ok:true,transaction_id:id}:{ok:true,purchases:[]}
+    return {ok:true,json:async()=>json} as Response
+  }) as never
+  try{
+    render(<BuyCredits onBalanceChanged={()=>{}}/>)
+    act(()=>window.dispatchEvent(new CustomEvent('syllo:resume-credits',{detail:id})))
+    const offer=await screen.findByRole('button',{name:/Syllo Credits Small/})
+    expect(offer).toBeDisabled()
+    expect(window.location.search).toBe('?keep=1')
+    expect(paddle.Checkout.open).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(offer)
+    await waitFor(()=>expect(paddle.Checkout.open).toHaveBeenCalledWith({transactionId:id}))
+    expect(calls.filter(c=>c.method==='POST')).toEqual([{url:'/api/billing/resume',method:'POST'}])
+    expect(calls.some(c=>c.url.includes('/checkout'))).toBe(false)
+  }finally{window.history.replaceState(null,'','/')}
+})
+
+test('sign-out unmount while ownership lookup is pending cannot initialize or open Paddle',async()=>{
+ const {paddle}=installPaddle()
+ jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+ const id='txn_01h2b0qpjc0xt8k5aw6nsdec4p'
+ let complete:((r:Response)=>void)|undefined
+ global.fetch=jest.fn(async(url:string)=>url.includes('/resume?')?new Promise<Response>(resolve=>{complete=resolve}):{ok:true,json:async()=>({ok:true,purchases:[]})} as Response) as never
+ const component=render(<BuyCredits onBalanceChanged={()=>{}}/>)
+ act(()=>window.dispatchEvent(new CustomEvent('syllo:resume-credits',{detail:id})))
+ await waitFor(()=>expect(complete).toBeDefined())
+ component.unmount()
+ await act(async()=>complete!({ok:true,json:async()=>({ok:true,package:PKG})} as Response))
+ expect(paddleClient.loadPaddle).not.toHaveBeenCalled()
+ expect(paddle.Checkout.open).not.toHaveBeenCalled()
+})
