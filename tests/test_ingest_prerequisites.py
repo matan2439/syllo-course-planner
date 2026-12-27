@@ -34,7 +34,7 @@ def _universe(base):
 def test_supported_courses_cover_every_supported_program_universe():
     courses = supported_courses()
     for base in ("mechanical_engineering", "electrical_engineering",
-                 "computer_science"):
+                 "computer_science", "industrial_engineering"):
         universe = _universe(base)
         program_boards = {f"{base}_2027", f"{base}_years_1_2_2027"}
         assert program_boards <= set(BOARDS)
