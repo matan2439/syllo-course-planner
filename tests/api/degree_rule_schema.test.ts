@@ -58,21 +58,21 @@ describe('degree rule schema', () => {
     for (const rule of [...eeRules, ...meRules, ...csRules]) {
       expect(isDegreeRuleKind(rule.kind)).toBe(true);
       const validation = validateDegreeRule(rule);
-      // Malformed here means "recorded but not interpretable" (the 4506
-      // self-reference, the global year-progression, the CS year-two gate),
-      // never a broken record: those are the only rules allowed issues.
-      if (!['excl-0512-4506-as-printed', 'year-progression', 'year-two-gate'].includes(rule.rule_id)) {
+      // Malformed here means "recorded but not interpretable" (the global
+      // year-progression, the CS year-two gate), never a broken record:
+      // those are the only rules allowed issues.
+      if (!['year-progression', 'year-two-gate'].includes(rule.rule_id)) {
         expect(validation.issues).toEqual([]);
         expect(validation.valid).toBe(true);
       }
     }
   });
 
-  test('EE classification is pinned: 12 evaluated, 4 compound, 2 malformed, 3 unsupported', () => {
+  test('EE classification is pinned: 13 evaluated, 4 compound, 1 malformed, 3 unsupported', () => {
     expect(summarizeDegreeRules(eeRules)).toEqual({
-      evaluated: 12,
+      evaluated: 13,
       evaluated_with_unmodeled_params: 4,
-      malformed: 2,
+      malformed: 1,
       unsupported_kind: 3,
     });
     expect(byClassification(eeRules, 'evaluated')).toEqual([
@@ -87,6 +87,8 @@ describe('degree rule schema', () => {
       'excl-0512-4400-0512-4495',
       'excl-0512-4402-0368-2162',
       'excl-0512-4861-0512-4860',
+      // Resolved by name from the self-referential printed note (05124506).
+      'excl-0512-4506-0512-4507',
       // cohort_restriction branch: window checked, personal conditions
       // named as missing evidence; unselected passes.
       'cohort-spring-0512-4162',
@@ -107,7 +109,6 @@ describe('degree rule schema', () => {
       'graduate-courses-max-2-per-semester',
     ]);
     expect(byClassification(eeRules, 'malformed')).toEqual([
-      'excl-0512-4506-as-printed',
       'year-progression',
     ]);
   });
@@ -334,7 +335,8 @@ describe('degree rule schema', () => {
       'cohort-0512-4013', 'cohort-spring-0512-4162', 'core-four-distinct-tracks',
       'excl-0512-1820-0368-2161', 'excl-0512-4264-0368-3235',
       'excl-0512-4400-0512-4495', 'excl-0512-4402-0368-2162',
-      'excl-0512-4861-0512-4860', 'labs-two-distinct-tracks',
+      'excl-0512-4506-0512-4507', 'excl-0512-4861-0512-4860',
+      'labs-two-distinct-tracks',
       'year-0509-4010', 'year-0512-3000',
     ]);
     for (const rule of claiming) {
