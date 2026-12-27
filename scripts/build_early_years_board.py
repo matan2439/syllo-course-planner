@@ -44,7 +44,7 @@ BOARDS_DIR = ROOT / "data" / "boards"
 EARLY_YEAR_INDEX = ROOT / "data" / "config" / "early_year_courses.json"
 PREVIEW_EARLY_YEAR_INDEX = ROOT / "data" / "config" / "preview_early_year_courses.json"
 HEBREW_NUMERALS = "אבגדהוזחט"  # א=1, ב=2, …
-_YEARS_TITLE = re.compile(r"שנ(?:ה|ים)\s+([א-ט'׳\s+]+)")
+_YEARS_TITLE = re.compile(r"שנ(?:ה|ים)\s+([א-ט'׳\s+\-]+)")
 _SEMESTER_TITLE = re.compile(r"סמסטר\s+([אב])")
 
 
@@ -192,10 +192,31 @@ def early_board_path(program_id: str, start_year: int = 1, boards_dir: Path = BO
     return boards_dir / f"{base}_years_{start_year}_{start_year + 1}_{year}.json"
 
 
+def official_years_from_evidence(items: list[dict]) -> dict[str, set[int]]:
+    """course id -> program years, from committed evidence course_listings.
+
+    Each listing's section path names its year ("שנה ג' - קורסי חובה" /
+    "קורסי מסלול (שנים ג' - ד')"); this is the same official placement
+    official_years_by_course reads from the program page, for spec-native
+    degrees whose mandatory rows come from the spec and never fetch the page.
+    """
+    years: dict[str, set[int]] = {}
+    for item in items:
+        if item.get("kind") != "course_listing" or item.get("cancelled"):
+            continue
+        found: set[int] = set()
+        for title in item.get("path") or []:
+            found.update(title_years(title))
+        if found and item.get("course_id"):
+            years.setdefault(item["course_id"], set()).update(found)
+    return years
+
+
 def build(program_id: str, start_year: int, tcid: str, shana: int,
           boards_dir: Path = BOARDS_DIR, out_dir: Path | None = None, offline: bool = False,
           offerings: dict | None = None, mandatory: list[dict] | None = None,
-          fallback_mandatory: list[dict] | None = None) -> Path:
+          fallback_mandatory: list[dict] | None = None,
+          official_years: dict[str, set[int]] | None = None) -> Path:
     """Read ``<boards_dir>/<program_id>.json``; write the window board into ``out_dir``
     (default: ``boards_dir``). ``offline`` never touches the network; ``offerings`` is the
     program's official offerings (``semester_board.official_offerings``; None = none known).
@@ -221,7 +242,11 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
         if not specs and fallback_mandatory is not None:
             specs = [dict(s) for s in fallback_mandatory]
     else:
-        specs, official_years = [dict(s) for s in mandatory], {}
+        # Mandatory rows supplied by the caller: category confinement still
+        # needs the official years (from evidence), or every late-years
+        # category leaks into the early window.
+        specs = [dict(s) for s in mandatory]
+        official_years = official_years or {}
     if not specs:
         raise SystemExit(f"No official mandatory courses for years {window_years} (tcid={tcid}, shana={shana}).")
     categories = window_categories(late_block, official_years, window_years)
