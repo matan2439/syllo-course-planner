@@ -74,7 +74,15 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * registration eligibility. Missing required category counts fail even for a
  * partial plan. Optional timing/exclusion rules do not require taking a course.
  * Unknown params prevent pass; a definite supported violation still fails.
- * The third-lab alternative is deliberately unresolved, including its counts.
+ * A `distinct_categories` rule with `same_track_requires_third_lab` (the EE
+ * advanced-labs rule) is data, not a special case: both recorded routes —
+ * the minimum from distinct categories, or same-category courses plus one
+ * more from another category — reduce to the same minimum-plus-matching
+ * check, so either route passes and a selection short of it fails with the
+ * remedy named. Passing certifies only this rule; when more than the
+ * minimum is selected and `third_lab_counts_toward_theory_credits` is
+ * false, the explanation states that theory-credit accounting for the
+ * extra course is not certified here (that allocation stays undecided).
  *
  * Generic branches added for `annual`, `study_duration`, `load_limit` and
  * `cohort_restriction` interpret only the params declared in
@@ -163,10 +171,15 @@ export function evaluateDegreeRules(
         return finish('לא נבחרו יחד קורסים שקולים מתוך הכלל.', []);
       }
       case 'distinct_categories': {
-        // This alternative may change both the count and category interpretation.
-        // Do not infer its semantics or certify its credit accounting.
-        if (params.same_track_requires_third_lab !== undefined && params.same_track_requires_third_lab !== false) {
-          return review('חריג המעבדה השלישית ושיוך המעבדות למסלולים אינם ממומשים.');
+        // The same-category alternative (EE labs: both labs in one track
+        // require a third lab in another track) needs no separate branch:
+        // it is satisfied exactly when the minimum count and the distinct-
+        // category matching below are both met, and unsatisfied otherwise.
+        const sameTrackAlternative = params.same_track_requires_third_lab;
+        const extraCountsTowardTheory = params.third_lab_counts_toward_theory_credits;
+        if ((sameTrackAlternative !== undefined && typeof sameTrackAlternative !== 'boolean') ||
+            (extraCountsTowardTheory !== undefined && typeof extraCountsTowardTheory !== 'boolean')) {
+          return review('חריג הקורס הנוסף מאותה קטגוריה אינו מוגדר כערך בוליאני תקין.');
         }
         const minimum = params.min_courses;
         const distinct = params.min_distinct_categories;
@@ -188,8 +201,19 @@ export function evaluateDegreeRules(
         const matched = matchedCategoryCount(active, categories);
         const explanation = `נבחרו ${active.length} קורסים ייחודיים מתוך ${minimum} נדרשים; ` +
           `ניתן לשייך קורסים נפרדים ל־${matched} קטגוריות מתוך ${distinct} נדרשות.`;
-        if (active.length < minimum || matched < distinct) return result('fail', explanation);
-        return finish(explanation, ['min_courses', 'min_distinct_categories', 'category_members', 'same_track_requires_third_lab']);
+        if (active.length < minimum || matched < distinct) {
+          const remedy = sameTrackAlternative === true && active.length >= minimum
+            ? ' לפי הכלל, בחירה מאותה קטגוריה מחייבת קורס נוסף מקטגוריה אחרת.'
+            : '';
+          return result('fail', explanation + remedy);
+        }
+        const theoryCaveat = extraCountsTowardTheory === false && active.length > minimum
+          ? ' הערכת כלל זה אינה מאשרת שיוך נק"ז תאורטי של קורס נוסף מעבר למינימום.'
+          : '';
+        return finish(explanation + theoryCaveat, [
+          'min_courses', 'min_distinct_categories', 'category_members',
+          'same_track_requires_third_lab', 'third_lab_counts_toward_theory_credits',
+        ]);
       }
       case 'year_restriction':
       case 'offering_window': {
