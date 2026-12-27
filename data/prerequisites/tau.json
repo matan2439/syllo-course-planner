@@ -4045,6 +4045,167 @@
    "fetched_at": "2026-11-13",
    "content_hash": "8a2ca64a08b0f40d"
   },
+  "0509-1424": {
+   "name_he": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "3277c0c83ec2b245"
+  },
+  "0509-1445": {
+   "name_he": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0509-1824"
+       },
+       {
+        "course": "0509-1424"
+       },
+       {
+        "course": "0509-1624"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0509-1846"
+       },
+       {
+        "course": "0509-1446"
+       },
+       {
+        "course": "0509-1646"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0509-1447"
+   },
+   "course_names": {
+    "0509-1824": "אלגברה לינארית",
+    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+    "0509-1624": "אלגברה ליניארית להנדסה מכנית",
+    "0509-1846": "חשבון דיפרנציאלי ואינטגרלי 1ב",
+    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+    "0509-1646": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסה מכנית ומדע והנדסה של חומרים",
+    "0509-1447": "חשבון דיפרנציאלי ואינטגרלי 2ב להנדסת תעשייה וניהול"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7c001d0970390f16"
+  },
+  "0509-1446": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "984ec0fc0a49d13d"
+  },
+  "0509-1447": {
+   "name_he": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0509-1424"
+       },
+       {
+        "course": "0509-1824"
+       },
+       {
+        "course": "0509-1624"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0509-1846"
+       },
+       {
+        "course": "0509-1446"
+       },
+       {
+        "course": "0509-1646"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+    "0509-1824": "אלגברה לינארית",
+    "0509-1624": "אלגברה ליניארית להנדסה מכנית",
+    "0509-1846": "חשבון דיפרנציאלי ואינטגרלי 1ב",
+    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+    "0509-1646": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסה מכנית ומדע והנדסה של חומרים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "03445b869f849970"
+  },
   "0509-1624": {
    "name_he": "אלגברה ליניארית להנדסה מכנית",
    "boards": [
@@ -4368,7 +4529,8 @@
   "0509-1820": {
    "name_he": "תכנות - (פייתון)",
    "boards": [
-    "electrical_engineering_years_1_2_2027"
+    "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_years_1_2_2027"
    ],
    "catalog": {
     "year": 2026,
@@ -4385,6 +4547,44 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "ae7e2863de096308"
+  },
+  "0509-1827": {
+   "name_he": "פיזיקה לתלמידי הנדסת תעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "פיזיקה לתלמידי הנדסת תעשייה וניהול",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0509-1424"
+     },
+     {
+      "course": "0509-1446"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0509-1445"
+   },
+   "course_names": {
+    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+    "0509-1445": "משוואות דיפרנציאליות רגילות לתעשייה וניהול"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a1457f5a8664c827"
   },
   "0509-1829": {
    "name_he": "פיזיקה (2)",
@@ -9044,6 +9244,7 @@
   "0542-4125": {
    "name_he": "מבוא להנדסת סביבה",
    "boards": [
+    "industrial_engineering_2027",
     "mechanical_engineering_2027"
    ],
    "catalog": {
@@ -9661,6 +9862,7 @@
   "0542-4422": {
    "name_he": "תכן הנדסי: מבוא ושיטות",
    "boards": [
+    "industrial_engineering_2027",
     "mechanical_engineering_2027"
    ],
    "catalog": {
@@ -10427,9 +10629,50 @@
    "fetched_at": "2026-11-13",
    "content_hash": "94ae0c473aff23b7"
   },
+  "0571-1804": {
+   "name_he": "כלכלה למהנדסי תעשייה",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "כלכלה למהנדסי תעשייה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "393e15e1b52b1770"
+  },
+  "0571-1817": {
+   "name_he": "מבוא להנדסת תעשייה וניהול",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא להנדסת תעשייה וניהול",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "8d484aa47548b072"
+  },
   "0571-1818": {
    "name_he": "מבני נתונים",
    "boards": [
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027"
    ],
    "catalog": {
@@ -10455,9 +10698,607 @@
    "fetched_at": "2026-11-13",
    "content_hash": "5155b7f741e03d3b"
   },
+  "0571-1819": {
+   "name_he": "חשבונאות תעשייתית ותמחיר",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "חשבונאות תעשייתית ותמחיר",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-1804"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-1804": "כלכלה למהנדסי תעשייה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "81b6f4e06acc58a9"
+  },
+  "0571-2102": {
+   "name_he": "הנדסת שיטות",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסת שיטות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-1817"
+   },
+   "corequisites": {
+    "course": "0571-2804"
+   },
+   "course_names": {
+    "0571-1817": "מבוא להנדסת תעשייה וניהול",
+    "0571-2804": "סטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "e90a7c4ac850db88"
+  },
+  "0571-2119": {
+   "name_he": "מבוא למימון וכלכלה הנדסית",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא למימון וכלכלה הנדסית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-1819"
+   },
+   "corequisites": {
+    "all": [
+     {
+      "course": "0571-2803"
+     },
+     {
+      "course": "0571-1819"
+     }
+    ]
+   },
+   "course_names": {
+    "0571-1819": "חשבונאות תעשייתית ותמחיר",
+    "0571-2803": "מבוא להסתברות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "55cd5c3b9bf5bb13"
+  },
+  "0571-2120": {
+   "name_he": "תכנון מערכות בסיסי נתונים",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תכנון מערכות בסיסי נתונים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-1818"
+   },
+   "corequisites": {
+    "course": "0571-2123"
+   },
+   "course_names": {
+    "0571-1818": "מבני נתונים",
+    "0571-2123": "הנדסת מערכות מידע"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1746d9185b3c2647"
+  },
+  "0571-2122": {
+   "name_he": "התנהגות ארגונית",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "התנהגות ארגונית",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-2102"
+   },
+   "course_names": {
+    "0571-2102": "הנדסת שיטות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2e00d253e53f605e"
+  },
+  "0571-2123": {
+   "name_he": "הנדסת מערכות מידע",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסת מערכות מידע",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-2120"
+   },
+   "course_names": {
+    "0571-2120": "תכנון מערכות בסיסי נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b93997e702658dbc"
+  },
+  "0571-2124": {
+   "name_he": "ניתוח וניהול מוצרים דיגיטליים",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח וניהול מוצרים דיגיטליים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2123"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2123": "הנדסת מערכות מידע"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "1bddfbff1b77b5e7"
+  },
+  "0571-2803": {
+   "name_he": "מבוא להסתברות",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא להסתברות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0509-1447"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0509-1447": "חשבון דיפרנציאלי ואינטגרלי 2ב להנדסת תעשייה וניהול"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "60ad4de53fa75a9f"
+  },
+  "0571-2804": {
+   "name_he": "סטטיסטיקה",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סטטיסטיקה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2803"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2803": "מבוא להסתברות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "2f40ab2ee4474beb"
+  },
+  "0571-2847": {
+   "name_he": "מבוא למתמטיקה בדידה",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא למתמטיקה בדידה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0509-1446"
+   },
+   "course_names": {
+    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a7a2cccc695eb83c"
+  },
+  "0571-2901": {
+   "name_he": "כתיבה טכנית",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "כתיבה טכנית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-3136"
+   },
+   "course_names": {
+    "0571-3136": "הבטים קוגניטיביים בהנדסת גורמי אנוש"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ce9b10ff7f6526b8"
+  },
+  "0571-3110": {
+   "name_he": "סימולציה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "סימולציה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "all": [
+     {
+      "course": "0571-3803"
+     },
+     {
+      "course": "0571-3137"
+     }
+    ]
+   },
+   "course_names": {
+    "0571-3803": "מודלים סטוכסטיים בחקר ביצועים",
+    "0571-3137": "ניתוח נתונים סטטיסטי"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6ffb472777f32267"
+  },
+  "0571-3123": {
+   "name_he": "ניתוח מערכות מלאי",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח מערכות מלאי",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2102"
+   },
+   "corequisites": {
+    "course": "0571-3133"
+   },
+   "course_names": {
+    "0571-2102": "הנדסת שיטות",
+    "0571-3133": "אופטימיזציה ומטה יוריסטיקות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6f81f3704ca66a5e"
+  },
+  "0571-3124": {
+   "name_he": "ניתוח מערכות ייצור",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח מערכות ייצור",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-3123"
+     },
+     {
+      "course": "0571-3803"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3123": "ניתוח מערכות מלאי",
+    "0571-3803": "מודלים סטוכסטיים בחקר ביצועים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "394a3adaae8223eb"
+  },
+  "0571-3133": {
+   "name_he": "אופטימיזציה ומטה יוריסטיקות",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אופטימיזציה ומטה יוריסטיקות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "any": [
+     {
+      "course": "0571-3802"
+     },
+     {
+      "course": "0365-2302"
+     }
+    ]
+   },
+   "course_names": {
+    "0571-3802": "מודלים דטרמיניסטיים בחקר ביצועים",
+    "0365-2302": "מבוא לאופטימיזציה לינארית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "18a4dbfc8c19028c"
+  },
+  "0571-3134": {
+   "name_he": "ניטור סטטיסטי וזיהוי אנומליות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניטור סטטיסטי וזיהוי אנומליות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0571-3803"
+       },
+       {
+        "course": "0365-2111"
+       }
+      ]
+     },
+     {
+      "course": "0571-4163"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3803": "מודלים סטוכסטיים בחקר ביצועים",
+    "0365-2111": "מבוא לתהליכים מקריים",
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "cbab66fba223f4f9"
+  },
+  "0571-3135": {
+   "name_he": "ניהול פרוייקטים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניהול פרוייקטים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "any": [
+     {
+      "course": "0571-2804"
+     },
+     {
+      "course": "0365-1813"
+     }
+    ]
+   },
+   "course_names": {
+    "0571-2804": "סטטיסטיקה",
+    "0365-1813": "מבוא לסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b1ede5d2a425149c"
+  },
+  "0571-3136": {
+   "name_he": "הבטים קוגניטיביים בהנדסת גורמי אנוש",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הבטים קוגניטיביים בהנדסת גורמי אנוש",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0571-2804"
+     },
+     {
+      "course": "0365-1813"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2804": "סטטיסטיקה",
+    "0365-1813": "מבוא לסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "bce00daffe08cd4d"
+  },
+  "0571-3137": {
+   "name_he": "ניתוח נתונים סטטיסטי",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח נתונים סטטיסטי",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2804"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2804": "סטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f99cc0dba99146be"
+  },
   "0571-3802": {
    "name_he": "מודלים דטרמיניסטיים בחקר ביצועים",
    "boards": [
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027"
    ],
    "catalog": {
@@ -10483,9 +11324,516 @@
    "fetched_at": "2026-11-13",
    "content_hash": "6a29395e3895db4b"
   },
+  "0571-3803": {
+   "name_he": "מודלים סטוכסטיים בחקר ביצועים",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מודלים סטוכסטיים בחקר ביצועים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-2804"
+   },
+   "course_names": {
+    "0571-2804": "סטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a528dda1f39436c4"
+  },
+  "0571-4107": {
+   "name_he": "פרוייקט 1",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "פרוייקט 1",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "syllabus_page"
+   ],
+   "status": "verified_none",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "5e9eb0ac40537717"
+  },
+  "0571-4116": {
+   "name_he": "פרוייקט 2",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "פרוייקט 2",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-4107"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-4107": "פרוייקט 1"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "bac0e7323a6a7590"
+  },
+  "0571-4117": {
+   "name_he": "תכן מפעלים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תכן מפעלים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-3124"
+     },
+     {
+      "course": "0571-3110"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3124": "ניתוח מערכות ייצור",
+    "0571-3110": "סימולציה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "36c9cf7b9e8bd99a"
+  },
+  "0571-4126": {
+   "name_he": "מערכות ייצור ממוחשבות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מערכות ייצור ממוחשבות",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-3124"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3124": "ניתוח מערכות ייצור"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "6188e11f9d059a7d"
+  },
+  "0571-4138": {
+   "name_he": "ניתוח החלטות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח החלטות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0571-2804"
+       },
+       {
+        "course": "0571-2803"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "course": "0365-1101"
+       },
+       {
+        "course": "0365-1813"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2804": "סטטיסטיקה",
+    "0571-2803": "מבוא להסתברות",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0365-1813": "מבוא לסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "cdd68cf52bce533b"
+  },
+  "0571-4152": {
+   "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+    "semesters": [
+     "A",
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-4126"
+   },
+   "course_names": {
+    "0571-4126": "מערכות ייצור ממוחשבות"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c94fd9eb4e39998e"
+  },
+  "0571-4153": {
+   "name_he": "ניתוח מערכות לוגיסטיות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "7c36725263c28144"
+  },
+  "0571-4159": {
+   "name_he": "מערכות שירות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מערכות שירות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0571-3802"
+       },
+       {
+        "course": "0365-2302"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0571-3803"
+       },
+       {
+        "course": "0365-2111"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3802": "מודלים דטרמיניסטיים בחקר ביצועים",
+    "0365-2302": "מבוא לאופטימיזציה לינארית",
+    "0571-3803": "מודלים סטוכסטיים בחקר ביצועים",
+    "0365-2111": "מבוא לתהליכים מקריים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "7b8e9b2f42046479"
+  },
+  "0571-4160": {
+   "name_he": "איחזור מידע ומערכות המלצה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "איחזור מידע ומערכות המלצה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0509-1424"
+       },
+       {
+        "course": "0366-1119"
+       }
+      ]
+     },
+     {
+      "course": "0509-1820"
+     },
+     {
+      "course": "0571-3133"
+     },
+     {
+      "course": "0571-1818"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+    "0366-1119": "אלגברה לינארית 1ב",
+    "0509-1820": "תכנות - (פייתון)",
+    "0571-3133": "אופטימיזציה ומטה יוריסטיקות",
+    "0571-1818": "מבני נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ecec04a8b67047c0"
+  },
+  "0571-4163": {
+   "name_he": "מבוא ללמידת מכונה",
+   "boards": [
+    "industrial_engineering_years_1_2_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא ללמידת מכונה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0571-3137"
+       },
+       {
+        "course": "0365-1813"
+       }
+      ]
+     },
+     {
+      "course": "0571-2120"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3137": "ניתוח נתונים סטטיסטי",
+    "0365-1813": "מבוא לסטטיסטיקה",
+    "0571-2120": "תכנון מערכות בסיסי נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "0402c2f566bef1a2"
+  },
+  "0571-4164": {
+   "name_he": "מודלים כמותיים של ביצועי אנוש",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "fae6d7155638038d"
+  },
+  "0571-4166": {
+   "name_he": "תכן והערכה של ממשק אדם-מחשב",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תכן והערכה של ממשק אדם-מחשב",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-2124"
+     },
+     {
+      "course": "0571-3136"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2124": "ניתוח וניהול מוצרים דיגיטליים",
+    "0571-3136": "הבטים קוגניטיביים בהנדסת גורמי אנוש"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "46086db60ffe2f31"
+  },
+  "0571-4172": {
+   "name_he": "הנדסת נתוני עתק",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסת נתוני עתק",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2120"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2120": "תכנון מערכות בסיסי נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c617c97a53549196"
+  },
+  "0571-4173": {
+   "name_he": "תורת המשחקים ויישומיה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "תורת המשחקים ויישומיה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-2803"
+     },
+     {
+      "course": "0571-3123"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2803": "מבוא להסתברות",
+    "0571-3123": "ניתוח מערכות מלאי"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ea3ef0a4d418237e"
+  },
   "0571-4174": {
    "name_he": "תיכון וחשיבה המצאתית",
    "boards": [
+    "industrial_engineering_2027",
     "mechanical_engineering_2027"
    ],
    "catalog": {
@@ -10504,6 +11852,553 @@
    "corequisites": null,
    "fetched_at": "2026-11-13",
    "content_hash": "88d69ebc6eb50968"
+  },
+  "0571-4175": {
+   "name_he": "ניהול משאבי אנוש",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניהול משאבי אנוש",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2122"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2122": "התנהגות ארגונית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ab1dd4081cf93005"
+  },
+  "0571-4179": {
+   "name_he": "אתיקת נתונים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "אתיקת נתונים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": null,
+   "corequisites": {
+    "course": "0571-4163"
+   },
+   "course_names": {
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "8cd764f32afef1b3"
+  },
+  "0571-4182": {
+   "name_he": "מבוא ללמידה עמוקה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא ללמידה עמוקה",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0571-4163"
+     },
+     {
+      "course": "0512-4264"
+     },
+     {
+      "course": "0368-3235"
+     },
+     {
+      "course": "0365-3130"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-4163": "מבוא ללמידת מכונה",
+    "0512-4264": "מבוא ללמידת מכונה סטטיסטית",
+    "0368-3235": "מבוא ללמידה חישובית",
+    "0365-3130": "Introduction to Statistical Learning"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "e319bee7e39629dd"
+  },
+  "0571-4184": {
+   "name_he": "יישומי למידה עמוקה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "יישומי למידה עמוקה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-4182"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-4182": "מבוא ללמידה עמוקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "baf9e25315ddfb99"
+  },
+  "0571-4185": {
+   "name_he": "כלים ויישומים לניתוח סדרות עתיות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "כלים ויישומים לניתוח סדרות עתיות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-4163"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "ce021064c06104a5"
+  },
+  "0571-4187": {
+   "name_he": "הנדסת נתונים מרחביים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסת נתונים מרחביים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0509-1820"
+     },
+     {
+      "course": "0571-2120"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0509-1820": "תכנות - (פייתון)",
+    "0571-2120": "תכנון מערכות בסיסי נתונים"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "cb79f0f43924c159"
+  },
+  "0571-4188": {
+   "name_he": "ויזואליזציה",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ויזואליזציה",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0509-1820"
+     },
+     {
+      "course": "0571-4163"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0509-1820": "תכנות - (פייתון)",
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "869101610f1e3c5f"
+  },
+  "0571-4190": {
+   "name_he": "מבוא לסטטיסטיקה במימדים גבוהים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לסטטיסטיקה במימדים גבוהים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-2803"
+     },
+     {
+      "course": "0571-2804"
+     }
+    ]
+   },
+   "corequisites": {
+    "all": [
+     {
+      "course": "0365-1101"
+     },
+     {
+      "course": "0365-1813"
+     }
+    ]
+   },
+   "course_names": {
+    "0571-2803": "מבוא להסתברות",
+    "0571-2804": "סטטיסטיקה",
+    "0365-1101": "מבוא להסתברות לסטטיסטיקאים",
+    "0365-1813": "מבוא לסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "47c89dfb669a8d70"
+  },
+  "0571-4191": {
+   "name_he": "ניתוח מכרזים ושווקים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "ניתוח מכרזים ושווקים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "course": "0571-3137"
+     },
+     {
+      "course": "0365-1813"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-3137": "ניתוח נתונים סטטיסטי",
+    "0365-1813": "מבוא לסטטיסטיקה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "a1cddcc99a4305bb"
+  },
+  "0571-4193": {
+   "name_he": "לוגיסטיקה הומניטרית",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "2d7df8bbb1dfec07"
+  },
+  "0571-4245": {
+   "name_he": "רשתות מורכבות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "b22058c186f78846"
+  },
+  "0571-4804": {
+   "name_he": "מימון חברות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מימון חברות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2119"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2119": "מבוא למימון וכלכלה הנדסית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "c75fc4d0ba8ec944"
+  },
+  "0571-4805": {
+   "name_he": "מבוא לשיווק",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": false,
+    "name_he": null,
+    "semesters": []
+   },
+   "sources": [],
+   "status": "not_in_catalog",
+   "expression": null,
+   "corequisites": null,
+   "fetched_at": "2026-12-27",
+   "content_hash": "eecdd4ebd125a0e0"
+  },
+  "0571-4808": {
+   "name_he": "דיני עסקים",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "דיני עסקים",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "course": "0571-2122"
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2122": "התנהגות ארגונית"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "b05d3fd61e0641c9"
+  },
+  "0571-4811": {
+   "name_he": "הנדסת התנהגות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסת התנהגות",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0571-2803"
+     },
+     {
+      "course": "0571-2123"
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0571-2803": "מבוא להסתברות",
+    "0571-2123": "הנדסת מערכות מידע"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "0e82264a22b7ff0e"
+  },
+  "0571-4812": {
+   "name_he": "הנדסה שיווקית ומחקר שוק כמותי",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "הנדסה שיווקית ומחקר שוק כמותי",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "any": [
+     {
+      "all": [
+       {
+        "course": "0571-2804"
+       },
+       {
+        "course": "0571-2124"
+       }
+      ]
+     },
+     {
+      "course": "0571-3137"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0571-4163"
+   },
+   "course_names": {
+    "0571-2804": "סטטיסטיקה",
+    "0571-2124": "ניתוח וניהול מוצרים דיגיטליים",
+    "0571-3137": "ניתוח נתונים סטטיסטי",
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "11a666502c43542e"
+  },
+  "0571-4813": {
+   "name_he": "בינה מלאכותית יישומית למערכות הנדסיות",
+   "boards": [
+    "industrial_engineering_2027"
+   ],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "בינה מלאכותית יישומית למערכות הנדסיות",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page",
+    "syllabus_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "course": "0509-1820"
+     },
+     {
+      "course": "0571-1818"
+     },
+     {
+      "course": "0571-2120"
+     }
+    ]
+   },
+   "corequisites": {
+    "course": "0571-4163"
+   },
+   "course_names": {
+    "0509-1820": "תכנות - (פייתון)",
+    "0571-1818": "מבני נתונים",
+    "0571-2120": "תכנון מערכות בסיסי נתונים",
+    "0571-4163": "מבוא ללמידת מכונה"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "874c585c10c778eb"
   },
   "0581-1111": {
    "name_he": "מבוא למדע והנדסה של חומרים",
@@ -10681,6 +12576,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10706,6 +12603,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10731,6 +12630,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10756,6 +12657,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10779,6 +12682,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10804,6 +12709,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10829,6 +12736,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10855,6 +12764,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10881,6 +12792,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10907,6 +12820,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10933,6 +12848,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10960,6 +12877,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -10986,6 +12905,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11012,6 +12933,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11038,6 +12961,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11083,6 +13008,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11128,6 +13055,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11154,6 +13083,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11180,6 +13111,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11206,6 +13139,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11228,6 +13163,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11254,6 +13191,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11279,6 +13218,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11344,6 +13285,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11365,6 +13308,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11387,6 +13332,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11413,6 +13360,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11458,6 +13407,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11479,6 +13430,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11500,6 +13453,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11545,6 +13500,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11568,6 +13525,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11631,6 +13590,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11656,6 +13617,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11681,6 +13644,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11706,6 +13671,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11731,6 +13698,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11756,6 +13725,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11779,6 +13750,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11804,6 +13777,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11827,6 +13802,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11852,6 +13829,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11875,6 +13854,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11901,6 +13882,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11927,6 +13910,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11952,6 +13937,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -11997,6 +13984,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12020,6 +14009,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12105,6 +14096,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12130,6 +14123,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12153,6 +14148,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12176,6 +14173,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12199,6 +14198,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12222,6 +14223,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12247,6 +14250,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12270,6 +14275,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12293,6 +14300,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12316,6 +14325,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12340,6 +14351,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12385,6 +14398,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12408,6 +14423,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12452,6 +14469,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12478,6 +14497,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12524,6 +14545,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12569,6 +14592,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12592,6 +14617,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12685,6 +14712,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12708,6 +14737,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12731,6 +14762,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12840,6 +14873,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12865,6 +14900,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12888,6 +14925,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12911,6 +14950,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -12981,6 +15022,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13004,6 +15047,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13030,6 +15075,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13055,6 +15102,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13080,6 +15129,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13123,6 +15174,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13147,6 +15200,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13192,6 +15247,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13217,6 +15274,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13242,6 +15301,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13267,6 +15328,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13292,6 +15355,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13317,6 +15382,8 @@
    "boards": [
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13339,6 +15406,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13366,6 +15435,8 @@
     "computer_science_2027",
     "electrical_engineering_2027",
     "electrical_engineering_years_1_2_2027",
+    "industrial_engineering_2027",
+    "industrial_engineering_years_1_2_2027",
     "mechanical_engineering_2027",
     "mechanical_engineering_years_1_2_2027"
    ],
@@ -13751,6 +15822,104 @@
    "fetched_at": "2026-12-27",
    "content_hash": "53661c64a8c88366"
   },
+  "0365-2111": {
+   "name_he": "מבוא לתהליכים מקריים",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לתהליכים מקריים",
+    "semesters": [
+     "B"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0365-2100"
+       },
+       {
+        "course": "0366-3098"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-1111"
+       },
+       {
+        "course": "0366-1119"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0365-2100": "הסתברות למדעים",
+    "0366-3098": "הסתברות למתמטיקאים",
+    "0366-1111": "אלגברה לינארית 1א",
+    "0366-1119": "אלגברה לינארית 1ב"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "f3df7e5cdd3ff7be"
+  },
+  "0365-2302": {
+   "name_he": "מבוא לאופטימיזציה לינארית",
+   "boards": [],
+   "catalog": {
+    "year": 2026,
+    "found": true,
+    "name_he": "מבוא לאופטימיזציה לינארית",
+    "semesters": [
+     "A"
+    ]
+   },
+   "sources": [
+    "prerequisites_page"
+   ],
+   "status": "verified",
+   "expression": {
+    "all": [
+     {
+      "any": [
+       {
+        "course": "0366-1121"
+       },
+       {
+        "course": "0366-1101"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "course": "0366-1119"
+       },
+       {
+        "course": "0366-1111"
+       }
+      ]
+     }
+    ]
+   },
+   "corequisites": null,
+   "course_names": {
+    "0366-1121": "חשבון דיפרנציאלי ואינטגרלי 1ב",
+    "0366-1101": "חשבון דיפרנציאלי ואינטגרלי 1א",
+    "0366-1119": "אלגברה לינארית 1ב",
+    "0366-1111": "אלגברה לינארית 1א"
+   },
+   "fetched_at": "2026-12-27",
+   "content_hash": "4af3550c5a5b46b0"
+  },
   "0365-3130": {
    "name_he": "Introduction to Statistical Learning",
    "boards": [],
@@ -14077,141 +16246,6 @@
    },
    "fetched_at": "2026-12-27",
    "content_hash": "1e7a4be97993ea6a"
-  },
-  "0509-1424": {
-   "name_he": null,
-   "boards": [],
-   "catalog": {
-    "year": 2026,
-    "found": true,
-    "name_he": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
-    "semesters": [
-     "A"
-    ]
-   },
-   "sources": [],
-   "status": "verified_none",
-   "expression": null,
-   "corequisites": null,
-   "fetched_at": "2026-11-13",
-   "content_hash": "78757c479c555448"
-  },
-  "0509-1445": {
-   "name_he": null,
-   "boards": [],
-   "catalog": {
-    "year": 2026,
-    "found": true,
-    "name_he": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
-    "semesters": [
-     "B"
-    ]
-   },
-   "sources": [
-    "prerequisites_page"
-   ],
-   "status": "verified",
-   "expression": {
-    "all": [
-     {
-      "any": [
-       {
-        "course": "0509-1824"
-       },
-       {
-        "course": "0509-1424"
-       },
-       {
-        "course": "0509-1624"
-       }
-      ]
-     },
-     {
-      "any": [
-       {
-        "course": "0509-1846"
-       },
-       {
-        "course": "0509-1446"
-       },
-       {
-        "course": "0509-1646"
-       }
-      ]
-     }
-    ]
-   },
-   "corequisites": {
-    "course": "0509-1447"
-   },
-   "course_names": {
-    "0509-1824": "אלגברה לינארית",
-    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
-    "0509-1624": "אלגברה ליניארית להנדסה מכנית",
-    "0509-1846": "חשבון דיפרנציאלי ואינטגרלי 1ב",
-    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
-    "0509-1646": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסה מכנית ומדע והנדסה של חומרים",
-    "0509-1447": "חשבון דיפרנציאלי ואינטגרלי 2ב להנדסת תעשייה וניהול"
-   },
-   "fetched_at": "2026-11-13",
-   "content_hash": "42c4d19d2681a70b"
-  },
-  "0509-1447": {
-   "name_he": null,
-   "boards": [],
-   "catalog": {
-    "year": 2026,
-    "found": true,
-    "name_he": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
-    "semesters": [
-     "B"
-    ]
-   },
-   "sources": [
-    "prerequisites_page"
-   ],
-   "status": "verified",
-   "expression": {
-    "all": [
-     {
-      "any": [
-       {
-        "course": "0509-1424"
-       },
-       {
-        "course": "0509-1824"
-       },
-       {
-        "course": "0509-1624"
-       }
-      ]
-     },
-     {
-      "any": [
-       {
-        "course": "0509-1846"
-       },
-       {
-        "course": "0509-1446"
-       },
-       {
-        "course": "0509-1646"
-       }
-      ]
-     }
-    ]
-   },
-   "corequisites": null,
-   "course_names": {
-    "0509-1424": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
-    "0509-1824": "אלגברה לינארית",
-    "0509-1624": "אלגברה ליניארית להנדסה מכנית",
-    "0509-1846": "חשבון דיפרנציאלי ואינטגרלי 1ב",
-    "0509-1446": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
-    "0509-1646": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסה מכנית ומדע והנדסה של חומרים"
-   },
-   "fetched_at": "2026-11-13",
-   "content_hash": "1ad2e80454dd27cb"
   },
   "0509-1510": {
    "name_he": null,

@@ -2,21 +2,29 @@
 
 Same convention as ``test_cs_live_gate_readiness.py`` / the EE file: the
 registry-driven live gates only run on ``status == "live"`` programs, so this
-file runs the spec-level checks against IE *as a draft* and pins every gap as
-an exact set. The gate stays green only while each gap is exactly the pinned
-one -- a new gap fails, and closing a pinned gap fails until the pin is
-shrunk. Never widen a pin to make a red gate pass, and never edit course data
-to satisfy a gate.
+file runs the spec/board checks against IE *as a draft* and pins every gap
+as an exact set. The gate stays green only while each gap is exactly the
+pinned one -- a new gap fails, and closing a pinned gap fails until the pin
+is shrunk. Never widen a pin to make a red gate pass, and never edit course
+data to satisfy a gate.
 
-IE state (2026-12-27): registered draft as data only (tcid 8913 verified,
+IE state (2026-12-27, second slice): registered draft (tcid 8913 verified,
 182 = 152 mandatory + 24 clusters with at least 15 core + 6 שאר רוח),
-evidence + coverage fully mapped (633/633, like ME/EE/CS), the 38-course
-mandatory list and the cluster pools/minimums mapped as generic categories,
-and official facts refreshed live for all 64 referenced courses. Still
-missing before live: a verified שאר רוח catalog, prerequisites/assessment,
-boards, the nested-minimum totals double-count, and Matan's decision on IE
-interest areas in the ontology. ``docs/industrial-engineering-tau-source-audit.md``
-records the source audit.
+evidence + coverage fully mapped (633/633, like ME/EE/CS), 38 mandatory +
+cluster pools/minimums as generic categories, official facts for all 64
+referenced courses, a verified שאר רוח pool (the official program page
+serves the engineering faculty; 6 ש"ס at 2 ש"ס per course, the same
+88-course catalog ME/EE carry), prerequisites/corequisites for all 152
+universe courses from the official IMS registrar pages, and both window
+boards built through ``degree.py build --offline`` as generic data. The
+nested 15-inside-24 minimum no longer double-counts in ``check_totals``.
+Still missing before live: assessment data (0/38 mandatory), the four
+mandatory courses timetabled opposite the program structure, the
+152-vs-144 mandatory-hours source inconsistency, eight unenforced rules
+(six of them faculty-wide rules ME also leaves unenforced), the English
+requirement verification, and Matan's decision on IE interest areas in the
+ontology. ``docs/industrial-engineering-tau-source-audit.md`` records the
+source audit.
 
 When IE goes live, the registry-driven live gates take over: move any
 still-open pins there and delete this file. The draft-status assertion below
@@ -27,10 +35,14 @@ from collections import Counter
 from pathlib import Path
 
 from app.degrees.checks import (
+    check_board_carries_requirements,
     check_coverage,
+    check_courses_known,
     check_degree_length,
+    check_double_counting,
     check_known_gaps,
     check_mandatory_offered,
+    check_plannable,
     check_rules_enforced,
     check_totals,
 )
@@ -43,7 +55,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "industrial_engineering_2027"
 
-KNOWN_MISSING_SOURCES = {"board", "early_years", "semester_board"}
+# Both window boards are committed; the registry's boardJsonFile semester
+# board is not (data/parsed_json/ is gitignored, only ME's is force-added --
+# same pin as CS/EE).
+KNOWN_MISSING_SOURCES = {"semester_board"}
 
 # Cluster pools plus the nested official minimums as generic categories:
 # 24 ש"ס from the three clusters, at least 15 of them core-tagged. The
@@ -58,11 +73,13 @@ KNOWN_CATEGORIES = {
 }
 
 # Seven faculty-wide rules from Terms_BA.pdf (the identical PDF EE maps) plus
-# two program rules the coverage mapping surfaced; nothing enforces any of
-# them yet (no boards), so all are enforced_by="none".
+# two program rules. duration-8-semesters is enforced_by="board" like ME/EE
+# (the boards cover exactly 8 semesters); the other eight stay "none" --
+# six faculty-wide ones ME also leaves unenforced, the concurrent pair
+# (registrar corequisite data exists, no same-semester evaluator), and the
+# nano-satellites faculty elective (no course code to enforce against).
 KNOWN_UNENFORCED_RULES = {
     "load-min-75pct-approval",
-    "duration-8-semesters",
     "duration-extension",
     "prereq-before-or-concurrent",
     "year-progression",
@@ -74,12 +91,17 @@ KNOWN_UNENFORCED_RULES = {
 
 KNOWN_GAPS = {
     "mandatory-hours-source-inconsistency",
-    "cluster-minimums-nested-totals-check",
-    "general-requirement-catalog-unverified",
     "english-requirement-not-in-evidence",
-    "prerequisites-equivalences-not-mapped",
+    "assessment-not-mapped",
     "capabilities-partial-ontology-gap",
-    "boards-not-built",
+}
+
+# Four year-2 mandatory courses are timetabled in the opposite semester to
+# the program structure (structure A / timetable B and vice versa): the
+# boards keep the program-structure placement, so mandatory_offered fails
+# on exactly these four until the source disagreement is resolved.
+KNOWN_OPPOSITE_SEMESTER_MANDATORY = {
+    "0571-2804", "0571-3802", "0571-2119", "0571-3137",
 }
 
 
@@ -89,6 +111,13 @@ def _program():
 
 def _spec():
     return load_spec(spec_path(_program()))
+
+
+def _board(key):
+    program = _program()
+    name = (f"{program.id}.json" if key == "board"
+            else f"{program.base}_years_1_2_{program.year}.json")
+    return json.loads((DATA / "boards" / name).read_text(encoding="utf-8"))
 
 
 def test_ie_is_still_draft_with_only_the_pinned_missing_sources():
@@ -125,10 +154,23 @@ def test_quota_categories_and_general_requirement():
         for cat in spec.categories
     }
     assert categories == KNOWN_CATEGORIES
+    # Nested cluster membership is declared, not double-counted toward hours.
+    assert spec.double_counting == "allowed_listed"
+    assert set(spec.allowed_double_counted) == {
+        c for cat in spec.categories for c in cat.course_ids}
+    assert len(spec.allowed_double_counted) == 26
+    assert check_double_counting(spec).passed
+    # שאר רוח verified for this program: the official program page serves
+    # the engineering faculty, 6 ש"ס at 2 ש"ס per course -> 3 courses, and
+    # the pool is the verified faculty catalog ME/EE carry.
     general = spec.general_requirement
     assert general["credits_required"] == 6
-    assert general["needs_review"] is True
-    assert general["course_ids"] == []
+    assert general["min_courses"] == 3
+    assert general["needs_review"] is False
+    catalog = json.loads(
+        (DATA / "general_courses_shaar_ruach.json").read_text(encoding="utf-8"))
+    assert set(general["course_ids"]) == {c["course_id"] for c in catalog["courses"]}
+    assert len(general["course_ids"]) == 88
     result = check_degree_length(spec)
     assert result.passed and result.problems == []
 
@@ -138,6 +180,8 @@ def test_unenforced_rules_and_known_gaps_are_exactly_pinned():
     assert {r.rule_id for r in spec.course_rules if r.enforced_by == "none"} \
         == KNOWN_UNENFORCED_RULES
     assert len(spec.course_rules) == 9
+    assert {r.rule_id: r.enforced_by for r in spec.course_rules}[
+        "duration-8-semesters"] == "board"
     result = check_rules_enforced(spec)
     assert not result.passed
     unenforced = {p.split(":")[0].removeprefix("unenforced rule ")
@@ -155,13 +199,9 @@ def test_evidence_coverage_fully_mapped():
     """Coverage mapped 2026-12-27, like ME/EE/CS: all 633 evidence items
     accounted for (270 mapped_to, 363 not_planning_rule with a stated reason)
     and check_coverage passes. The 364 faculty-regulations (pdf:*) sentences
-    are the identical Terms_BA.pdf EE maps, classified verbatim; the program
-    items map to the quota, categories, general_requirement, the two new
-    program rules, or the pinned known gaps (mandatory/facts and cluster
-    minimums are not in the spec yet, so their listings/facts map to those
-    gaps, not to invented homes). Still open, not coverage: 64 IMS items are
-    not_fetched (offline collection), so freshness cannot pass until they
-    are fetched live."""
+    are the identical Terms_BA.pdf EE maps, classified verbatim. Still open,
+    not coverage: 64 IMS items are not_fetched (offline collection), so
+    freshness cannot pass until they are fetched live."""
     spec = _spec()
     path = spec_path(_program()).parent / "evidence.json"
     items = [EvidenceItem(**i) for i in json.loads(path.read_text(encoding="utf-8"))]
@@ -190,14 +230,15 @@ def test_evidence_coverage_fully_mapped():
     assert len(ims) == 64 and all(i.data.get("not_fetched") for i in ims)
 
 
-def test_official_facts_and_nested_totals_pin():
+def test_official_facts_and_nested_totals():
     """Facts refreshed live 2026-12-27 for all 64 referenced courses.
 
     Credits/weekly hours match the evidence listings; the 5 not-offered
     cluster courses are exactly the ones whose listing notes say לא יינתן
-    בתשפ"ז. check_totals double-counts the nested 15-inside-24 cluster
-    minimum (144 mandatory mishkal + 24 + 15 + 6 = 189 > 182): pinned
-    exactly, the official data is not weakened to pass the gate.
+    בתשפ"ז. check_totals now accounts the nested 15-inside-24 cluster
+    minimum inside its container (144 mandatory mishkal + 24 + 6 = 174
+    <= 182), so totals passes; the 8-hour shortfall against the stated
+    152 mandatory is the pinned source inconsistency, not hidden.
     """
     spec = _spec()
     facts = load_program_facts(2026, "8913")
@@ -210,14 +251,77 @@ def test_official_facts_and_nested_totals_pin():
     assert not_offered == {"0571-4153", "0571-4164", "0571-4193",
                            "0571-4245", "0571-4805"}
     totals = check_totals(spec, facts)
-    assert not totals.passed
-    assert totals.problems == [
-        "minimum required 189 exceeds total 182 "
-        "(mandatory 144 + elective_clusters 24 + elective_clusters_core 15 "
-        "+ general 6)"
-    ]
+    assert totals.passed and totals.problems == []
+    known = check_courses_known(spec, facts)
+    assert known.passed
+    assert known.problems == [
+        "warn: general requirement: 88 course(s) have no credits"]
     offered = check_mandatory_offered(spec, facts)
-    assert {p.rsplit(" ", 1)[-1] for p in offered.problems} == {
-        "A", "B"}  # semester letters; courses pinned below
-    assert {p.split()[1] for p in offered.problems} == {
-        "0571-2804", "0571-3802", "0571-2119", "0571-3137"}
+    assert not offered.passed
+    assert {p.split()[1] for p in offered.problems} == \
+        KNOWN_OPPOSITE_SEMESTER_MANDATORY
+
+
+def test_prerequisites_cover_the_whole_universe():
+    """Registrar prerequisites ingested 2026-12-27 like ME/EE/CS: every one
+    of the 152 universe courses (38 mandatory + 26 clusters + 88 שאר רוח)
+    has a record, mandatory is fully verified/verified_none, and the
+    concurrent pair is a registrar corequisite in the data."""
+    spec = _spec()
+    mandatory = {m.course_id for m in spec.mandatory_courses}
+    clusters = {c for cat in spec.categories for c in cat.course_ids}
+    general = set(spec.general_requirement["course_ids"])
+    universe = mandatory | clusters | general
+    assert len(universe) == 152
+    records = json.loads(
+        (DATA / "prerequisites" / "tau.json").read_text(encoding="utf-8"))["courses"]
+    assert universe <= set(records)
+    assert Counter(records[c]["status"] for c in mandatory) == {
+        "verified": 32, "verified_none": 6}
+    assert Counter(records[c]["status"] for c in clusters) == {
+        "verified": 20, "verified_none": 1, "not_in_catalog": 5}
+    assert not [c for c in universe if records[c].get("needs_review")]
+    assert records["0571-4152"]["corequisites"] == {"course": "0571-4126"}
+
+
+def test_boards_carry_the_spec_as_generic_data():
+    """Both window boards built 2026-12-27 through degree.py build
+    --offline from spec + facts + evidence names, like CS: early years
+    1-2 (23 mandatory), main years 3-4 (15 mandatory), repository =
+    26 cluster courses + 88 שאר רוח, categories/minimums carried exact.
+    Assessment is the pinned gap: 0/38 mandatory carry a datum."""
+    spec = _spec()
+    assert check_board_carries_requirements(spec).passed
+    main, early = _board("board"), _board("early_years")
+    placed = {key: [(sem["semester_id"], c) for sem in board["semesters"]
+                    for c in sem["courses"]]
+              for key, board in (("main", main), ("early", early))}
+    assert {sid: len([1 for s, _ in placed["early"] if s == sid])
+            for sid in {s for s, _ in placed["early"]}} == {
+        "year_1_semester_a": 5, "year_1_semester_b": 6,
+        "year_2_semester_a": 6, "year_2_semester_b": 6}
+    assert {sid: len([1 for s, _ in placed["main"] if s == sid])
+            for sid in {s for s, _ in placed["main"]}} == {
+        "year_3_semester_a": 6, "year_3_semester_b": 5,
+        "year_4_semester_a": 3, "year_4_semester_b": 1}
+    all_placed = [c for rows in placed.values() for _, c in rows]
+    assert {c["course_id"] for c in all_placed} == {
+        m.course_id for m in spec.mandatory_courses}
+    assert all(c.get("name_he") and c.get("weekly_hours") for c in all_placed)
+    assert not [c for c in all_placed if c.get("assessment_type")]
+    repository = main["metadata"]["program_repository_courses"]
+    assert Counter(r["category_id"] for r in repository) == {
+        "operations_systems": 8, "management": 9,
+        "information_systems": 9, "shaar_ruach": 88}
+    categories = {
+        c["category_id"]: (c["min_courses"], c.get("min_credits"),
+                           len(c["course_ids"]))
+        for c in main["metadata"]["program_requirements_categories"]["categories"]}
+    assert categories == {**KNOWN_CATEGORIES, "shaar_ruach": (3, None, 88)}
+    assert main["metadata"]["program_requirements_categories"][
+        "total_required_hours"] == 182
+    assert check_plannable(main).passed
+    early_result = check_plannable(early)
+    assert not early_result.passed
+    assert {p.split(":")[1].strip() for p in early_result.problems} == \
+        KNOWN_OPPOSITE_SEMESTER_MANDATORY

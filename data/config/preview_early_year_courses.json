@@ -237,6 +237,146 @@
       "weeklyHours": 4
     }
   ],
+  "industrial_engineering_2027": [
+    {
+      "courseId": "0509-1424",
+      "nameHe": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 7
+    },
+    {
+      "courseId": "0509-1446",
+      "nameHe": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-1820",
+      "nameHe": "תכנות - (פייתון)",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-1804",
+      "nameHe": "כלכלה למהנדסי תעשייה",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2847",
+      "nameHe": "מבוא למתמטיקה בדידה",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 5
+    },
+    {
+      "courseId": "0509-1445",
+      "nameHe": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-1447",
+      "nameHe": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-1827",
+      "nameHe": "פיזיקה לתלמידי הנדסת תעשייה וניהול",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0571-1817",
+      "nameHe": "מבוא להנדסת תעשייה וניהול",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 3.5
+    },
+    {
+      "courseId": "0571-1818",
+      "nameHe": "מבני נתונים",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2803",
+      "nameHe": "מבוא להסתברות",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0571-1819",
+      "nameHe": "חשבונאות תעשייתית ותמחיר",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 5
+    },
+    {
+      "courseId": "0571-2120",
+      "nameHe": "תכנון מערכות בסיסי נתונים",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2123",
+      "nameHe": "הנדסת מערכות מידע",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2804",
+      "nameHe": "סטטיסטיקה",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 5
+    },
+    {
+      "courseId": "0571-3133",
+      "nameHe": "אופטימיזציה ומטה יוריסטיקות",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-3802",
+      "nameHe": "מודלים דטרמיניסטיים בחקר ביצועים",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2102",
+      "nameHe": "הנדסת שיטות",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4.5
+    },
+    {
+      "courseId": "0571-2119",
+      "nameHe": "מבוא למימון וכלכלה הנדסית",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-2124",
+      "nameHe": "ניתוח וניהול מוצרים דיגיטליים",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 3
+    },
+    {
+      "courseId": "0571-3137",
+      "nameHe": "ניתוח נתונים סטטיסטי",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-3803",
+      "nameHe": "מודלים סטוכסטיים בחקר ביצועים",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0571-4163",
+      "nameHe": "מבוא ללמידת מכונה",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    }
+  ],
   "mechanical_engineering_2027": [
     {
       "courseId": "0542-1510",
