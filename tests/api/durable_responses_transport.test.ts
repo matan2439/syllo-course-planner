@@ -5,6 +5,7 @@ import { ALL_BILLING, createBillingDb, type BillingDb } from './helpers/billing_
 import { applyCreditTransaction, reserveCredits, finalizeCredits, getCreditBalance } from '../../api/ai/credits';
 import { createProviderBudgetStore } from '../../api/ai/agent/provider_budget_store';
 import { withDurableResponsesClient } from '../../api/ai/agent/durable_responses_transport';
+import { createOpenAIResponsesWireDeps } from '../../api/ai/agent/openai_wire_deps';
 import { SOL_LIMITS, tokenCountPayload } from '../../api/ai/agent/response_budget';
 
 let db: BillingDb;
@@ -98,7 +99,19 @@ test('real installed Agents SDK text → actual credit finalize → tool → sec
     return sse(events);
   });
   const lookup=tool({name:'lookup',description:'Lookup course',parameters:z.object({query:z.string()}),execute:async()=> 'course result'});
-  const result=await withDurableResponsesClient(op,deps(send,count),async(client)=>{
+  const wire=jest.fn(async(url,options)=>{
+    if(url==='https://api.openai.com/v1/responses/input_tokens'){
+      // Exact full context count must precede any new hold/send. Second count
+      // occurs only after first terminal cost was committed.
+      expect((await ledger()).map(r=>r.state)).toEqual(sent===0?[]:['settled']);
+      const tokens=await count(JSON.parse(options.body));
+      return Response.json({object:'response.input_tokens',input_tokens:tokens});
+    }
+    expect(url).toBe('https://api.openai.com/v1/responses');
+    return send(url,options);
+  });
+  const result=await withDurableResponsesClient(op,{store:createProviderBudgetStore(db.sql),
+    ...createOpenAIResponsesWireDeps('sk-test-not-real',wire)},async(client)=>{
     expect(client.maxRetries).toBe(0);
     const runner=new Runner({modelProvider:new OpenAIProvider({openAIClient:client,useResponses:true}),tracingDisabled:true});
     const run=await runner.run(new Agent({name:'probe',instructions:'Use sources',model:SOL_LIMITS.model,
@@ -119,6 +132,10 @@ test('real installed Agents SDK text → actual credit finalize → tool → sec
   expect(result).toBe('הנה התשובה');
   expect(send).toHaveBeenCalledTimes(2);
   expect(count).toHaveBeenCalledTimes(2);
+  expect(wire.mock.calls.map(c=>c[0])).toEqual([
+    'https://api.openai.com/v1/responses/input_tokens','https://api.openai.com/v1/responses',
+    'https://api.openai.com/v1/responses/input_tokens','https://api.openai.com/v1/responses',
+  ]);
   expect((await ledger()).map(r=>r.state)).toEqual(['settled','settled']);
   expect(await getCreditBalance(db.sql,op.userId)).toBe(2);
   await closed();

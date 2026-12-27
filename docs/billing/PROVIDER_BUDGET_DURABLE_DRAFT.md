@@ -198,3 +198,52 @@ Real cross-worker/load tests and all other endpoint paths remain unverified.
 
 Reproduce the mock integration:
 `node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath tests/api/durable_responses_transport.test.ts`.
+
+
+## Trusted count / raw wire dependencies (offline staged)
+
+`createOpenAIResponsesWireDeps` creates a fresh per-reply factory with a
+server-provided project API credential. Only use it within
+`withDurableResponsesClient` using that reply's durable store. It uses
+fixed HTTPS endpoints and no application retry, redirects, inherited caller
+credentials or organization/project headers. The count path is strictly
+`POST /v1/responses/input_tokens`, separate from the sole generation path
+`POST /v1/responses`. Its timeout is 20 seconds and it also respects caller
+cancellation. Missing/malformed/wrong-type/oversize count replies fail closed.
+Counting never authorizes generation by itself. One transient SHA-256
+fingerprint binds the full countable JSON to a single matching generation
+attempt, then is consumed before raw dispatch; it is not persisted or logged.
+The upstream durable ledger **must** authorize the precise attempt and
+maximum output before the raw generation sender is called. The local
+fingerprint is not an external provider receipt.
+
+Official documentation checked 2026-12-27:
+- [Count endpoint reference](https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count)
+  specifies the count route and response shape (`object: response.input_tokens`
+  and `input_tokens`).
+- [Token counting guide](https://developers.openai.com/api/docs/guides/token-counting)
+  specifies matching model, full inputs, instructions and tools, with
+  `max_output_tokens` only on generation. Auto-truncation is refused here
+  because output caps may change the model context. No local estimates or
+  fallback generation calls.
+- [OpenAI Help Center](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)
+  explicitly documents the count endpoint as free and separate from billed
+  generation. Reconfirm terms and billing before live activation; no usage
+  report or actual provider request was made as part of this patch.
+
+The API documents a precise count for the same input, not a signed admission
+token binding subsequent provider execution or a provider-side spending
+reservation. Actual usage is checked on terminal response by the durable
+store; contradictions retain holds and stop future sends. A deployment
+must confirm the provider's actual supported model/fields/price and reconcile
+real billing separately, including infrastructure costs. This factory's
+network seam is a trusted single-attempt fetch (production default is native
+fetch, tests use only a fake). It makes one invocation per wire request;
+network/provider internal delivery behavior is not asserted to be exactly
+once. No endpoint or production configuration is changed.
+
+The split SSE Agents SDK/PGlite integration test now uses this factory with an
+offline two-path fake fetch, asserting count→hold→wire→settle on each of two
+generations, real first-text credit finalization between them, one paid credit
+and a terminal close. Focused factory tests cover wrong route/controls/headers,
+count schema/status/size, cancellation and no repeated send after uncertainty.
