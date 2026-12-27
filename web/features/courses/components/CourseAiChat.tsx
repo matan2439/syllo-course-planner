@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { refreshTermsOnRefusal } from '../../legal/SiteTermsGate'
 import { useAuth } from '../../auth/AuthProvider'
 import { AiAccessNotice, AiPaywall, useAiAccess } from '../../billing/ai_access'
 import type { CourseDetailsVM } from '../../../lib/course-details'
@@ -62,6 +63,7 @@ export async function streamAskCourse(request: CourseAskRequest, onChunk: (chunk
       session_token: getAiSessionToken(),
     }),
   })
+  refreshTermsOnRefusal(response.status)
   if (!response.ok || !response.body) {
     let messageHe = `שגיאה ${response.status}`
     try {

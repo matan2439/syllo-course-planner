@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BUY_CREDITS_EVENT, BUY_CREDITS_UNAVAILABLE_HE } from './ai_access'
+import SiteTermsGate, { refreshTermsOnRefusal } from '../legal/SiteTermsGate'
 import { LEGAL_VERSIONS, PURCHASE_DISCLOSURE_HE } from '../../../shared/billing/legal_versions'
 import { loadPaddle, paddleClientConfigured, type PaddleEventData } from './paddle-client'
 
@@ -44,7 +45,7 @@ const REFUND_REASON_MAX = 2000
 async function getJson(url: string, init?: RequestInit) {
   const res = await fetch(url, { credentials: 'same-origin', ...init })
   const body = await res.json().catch(() => ({}))
-  return { ok: res.ok, body }
+  return { ok: res.ok, body, status: res.status }
 }
 
 /**
@@ -123,11 +124,17 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
   const buy = async (pkg: Pkg) => {
     setPhase({ kind: 'creating' })
     try {
-      const { ok, body } = await getJson('/api/billing/checkout', {
+      const { ok, body, status } = await getJson('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ package_id: pkg.id, disclosure_version: LEGAL_VERSIONS.purchaseDisclosure, accepted }),
       })
+      if (status === 428 && body.code === 'SITE_TERMS_REQUIRED') {
+        setAccepted(false)
+        setPhase({ kind: 'choose' })
+        refreshTermsOnRefusal(status)
+        return
+      }
       if (!ok || !body.transaction_id) {
         setPhase({ kind: 'error', message: body.code === 'PURCHASE_RESTRICTED' ? 'לא ניתן לבצע רכישה בחשבון זה כרגע. אפשר לפנות לתמיכה.' : 'לא ניתן לפתוח את התשלום כרגע. נסו שוב.' })
         return
@@ -165,7 +172,7 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
       <p className="text-xs text-[var(--text-muted)]">כל תשובה של העוזר החכם עולה קרדיט אחד.</p>
       {phase.kind === 'loading' && <p className="text-xs text-[var(--text-muted)]">טוען חבילות…</p>}
       {(phase.kind === 'choose' || phase.kind === 'creating' || phase.kind === 'checkout') && (
-        <>
+        <SiteTermsGate>
           <ul className="space-y-2">
             {packages.map((pkg) => (
               <li key={pkg.id}>
@@ -188,7 +195,7 @@ export default function BuyCredits({ onBalanceChanged, trigger = true }: {
             <span>קראתי ואני מסכים/ה לתנאים ולמדיניות ההחזרים</span>
           </label>
           {phase.kind === 'checkout' && <p role="status" className="text-xs text-[var(--text-muted)]">חלון התשלום של Paddle פתוח.</p>}
-        </>
+        </SiteTermsGate>
       )}
       {phase.kind === 'processing' && <PurchaseProgress />}
       {phase.kind === 'success' && (

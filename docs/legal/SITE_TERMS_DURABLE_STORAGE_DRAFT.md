@@ -118,3 +118,42 @@ permissions, secret storage/rotation, client gate mounting in paid-use and
 purchase controls (account-switch, stale-version and focus/keyboard
 rehearsal), actual staging and live rollout approval. Do not enable the
 server until these are complete.
+
+## Draft account UI integration (still OFF)
+
+`SiteTermsGate` mounts the existing affirmative dialog in the current
+conversation/course paid panels and the purchase-choice controls only when
+`NEXT_PUBLIC_SITE_TERMS_ROLLOUT=enabled`. The absent flag performs no status
+fetch and preserves existing controls. The server flag remains independently
+off and authoritative; its off response bypasses the modal. This does not
+authorize activating either flag. Signed-out users do not fetch or leave
+receipts; switching verified client account remounts the gate, cancels old
+status requests and invalidates the old dialog. The server verifies the
+actual authenticated account independently. Accepted server state bypasses
+the form, changed release or HTTP 428 rechecks the server, rejection/decline
+blocks paid controls, and a failed status cannot grant access. Purchase
+history/refund controls and checkout processing are outside the gate.
+Purchases retain their separate per-transaction disclosure and consent.
+
+Synthetic UI tests cover off, server off, already accepted, explicit
+unchecked assent, changed release, refusal/decline, status failure, and
+account-switch with delayed POST response. Native-browser modal/focus,
+multiple concurrently mounted paid surfaces, and actual server/client
+configuration remain launch QA items.
+
+**PR #269 integration:** reviewed head 376a70c6f6b1467ac96a9703a2c817d89925133e.
+It independently edits `web/features/billing/ai_access.tsx` and
+`web/features/billing/BuyCredits.tsx` (also `api/billing.ts` on the earlier
+server slice). The imports and AiPaywall branch are straightforward to
+reconcile, but BuyCredits' request/phase/purchase-control changes overlap
+the resume implementation: do not blindly choose either file. Preserve
+#269's single-open, localized preview, consent and existing-transaction
+resume logic while adding the gate and the 428 status refresh for fresh
+purchase, not for payment completion. #269 introduces
+`PricingPurchasePanel.tsx`; this branch does not have that file, so the
+new direct pricing purchase surface must also be wrapped/tested after
+integration. Review whether resume can CREATE a new paid transaction;
+the legal server gate must cover new spending while not blocking history,
+status, refund or already-paid delivery. No main merge or #269 change is
+part of this draft. Do not activate until counsel, archive, retention
+and role/secret approval plus these integration checks are complete.
