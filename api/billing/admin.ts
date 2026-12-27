@@ -76,6 +76,61 @@ export async function overview(sql: BillingSql) {
   };
 }
 
+/**
+ * Directory starts at profiles, not payments: a newly registered user is visible
+ * even without a balance or purchase. Keyset pagination bounds the work; each
+ * lateral aggregate is restricted to a user on the selected page. The existing
+ * developer gate in billing.ts is mandatory before calling this handler.
+ */
+async function customers(sql: BillingSql, search: string, after: string | null, limit: number) {
+  const rows = await q(sql, `
+    WITH page AS MATERIALIZED (
+      SELECT id, email, role, billing_exempt, payment_risk_state, created_at
+        FROM public.profiles
+       WHERE ($2::uuid IS NULL OR id > $2::uuid)
+         AND ($1 = '' OR strpos(lower(COALESCE(email, '')), lower($1)) > 0 OR strpos(id::text, lower($1)) > 0)
+       ORDER BY id LIMIT $3
+    )
+    SELECT page.*, COALESCE(a.balance, 0)::text AS balance,
+           COALESCE(a.reserved, 0)::text AS reserved,
+           COALESCE(l.purchased_available, 0)::text AS purchased_available,
+           COALESCE(pay.money, '[]'::jsonb) AS payments_by_environment_currency,
+           COALESCE(ops.delivered, 0)::int AS delivered_operations,
+           COALESCE(ops.recorded, 0)::int AS operations_with_recorded_cost,
+           COALESCE(ops.missing, 0)::int AS delivered_without_recorded_cost,
+           COALESCE(ops.released, 0)::int AS released_operations,
+           ops.recorded_cost_usd::text AS recorded_delivered_cost_usd,
+           ops.last_delivered_at
+      FROM page
+      LEFT JOIN public.credit_accounts a ON a.user_id = page.id
+      LEFT JOIN LATERAL (
+        SELECT SUM(credits_granted - credits_consumed - credits_reserved - credits_revoked) AS purchased_available
+          FROM public.credit_lots WHERE user_id = page.id AND source_class = 'purchased' AND state = 'active'
+      ) l ON true
+      LEFT JOIN LATERAL (
+        SELECT jsonb_agg(to_jsonb(m) ORDER BY m.environment, m.currency) AS money
+          FROM (
+            SELECT environment, currency, COUNT(*)::int AS purchases,
+                   SUM(amount_total)::text AS gross, SUM(refunded_amount)::text AS refunded,
+                   COUNT(*) FILTER (WHERE amount_total IS NULL)::int AS unknown_amounts
+              FROM public.payments WHERE user_id = page.id AND checkout_state = 'completed'
+             GROUP BY environment, currency
+          ) m
+      ) pay ON true
+      LEFT JOIN LATERAL (
+        SELECT COUNT(*) FILTER (WHERE state = 'delivered') AS delivered,
+               COUNT(*) FILTER (WHERE state = 'delivered' AND provider_cost_usd IS NOT NULL) AS recorded,
+               COUNT(*) FILTER (WHERE state = 'delivered' AND provider_cost_usd IS NULL) AS missing,
+               COUNT(*) FILTER (WHERE state = 'released') AS released,
+               SUM(provider_cost_usd) FILTER (WHERE state = 'delivered') AS recorded_cost_usd,
+               MAX(finalized_at) FILTER (WHERE state = 'delivered') AS last_delivered_at
+          FROM public.ai_operations WHERE user_id = page.id
+      ) ops ON true
+      ORDER BY page.id`, [search, after, limit + 1]);
+  const items = rows.slice(0, limit);
+  return { customers: items, next_cursor: rows.length > limit ? items[items.length - 1].id : null };
+}
+
 /** The proportional partial-refund suggestion for one payment, and whether it may be issued here. */
 export async function refundSuggestion(sql: BillingSql, paymentId: string, ctx: Pick<AdminContext, 'environment' | 'legal'>) {
   const [p] = await q(sql,
@@ -122,6 +177,17 @@ export async function handleAdmin(route: string, req: VercelRequest, res: Vercel
   const id = String(req.query?.id ?? body.id ?? '');
 
   if (req.method === 'GET' && route === 'overview') { res.status(200).json({ ok: true, ...(await overview(sql)) }); return; }
+
+  if (route === 'customers') {
+    if (req.method !== 'GET') { fail(res, 404, 'NOT_FOUND'); return; }
+    const { search = '', after = '', limit = '25' } = req.query ?? {};
+    if (typeof search !== 'string' || search.length > 200 || typeof after !== 'string' || (after !== '' && !UUID.test(after))
+      || typeof limit !== 'string' || !/^\d{1,2}$/.test(limit) || Number(limit) < 1 || Number(limit) > 50) {
+      fail(res, 400, 'INVALID_REQUEST'); return;
+    }
+    res.status(200).json({ ok: true, ...(await customers(sql, search.trim(), after || null, Number(limit))) });
+    return;
+  }
 
   if (req.method === 'GET' && route === 'payments') {
     const status = typeof req.query?.status === 'string' ? req.query.status : null;

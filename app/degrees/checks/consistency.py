@@ -167,7 +167,10 @@ def check_totals(
     required = all mandatory credits + per category the larger of (its ``min_courses``
     smallest courses, ``min_credits``) + extra group-minimum courses (smallest remaining
     in the group) + the general requirement's credits when determinable (its official
-    ``credits_required`` when stated, else from its courses' credits).
+    ``credits_required`` when stated, else from its courses' credits). A category whose
+    pool is a subset of an already-accounted category's pool is nested inside it (e.g.
+    IE's 15 core credits inside its 24 cluster credits): only the part of its minimum
+    exceeding the containing minimum adds to required, never the whole minimum again.
     reachable = mandatory + every category course + the general requirement's capped amount.
     """
     extra = extra_credits or {}
@@ -187,6 +190,7 @@ def check_totals(
 
     picked: set[str] = set()
     group_counts: dict[str, int] = {}
+    needs: list[tuple[Any, float]] = []
     for cat in spec.categories:
         ranked = sorted(cat.course_ids, key=lambda c: (credit(c), c))
         n = cat.min_courses or 0
@@ -197,9 +201,25 @@ def check_totals(
         picked.update(ranked[:n])
         if cat.group:
             group_counts[cat.group] = group_counts.get(cat.group, 0) + n
-        required += need
-        if need:
-            parts.append(f"{cat.category_id} {_fmt(need)}")
+        needs.append((cat, need))
+    # Nested minimums: largest pools first, so a subset category (core inside
+    # clusters) is accounted inside its container instead of added on top. A
+    # nested category adds only its excess over the smallest containing
+    # minimum; a zero-minimum pool view never contains anything, so disjoint
+    # minimum categories inside it still add up in full.
+    accounted: list[tuple[set, float]] = []
+    for cat, need in sorted(needs, key=lambda item: (-len(set(item[0].course_ids)), -item[1])):
+        pool = set(cat.course_ids)
+        containers = [entry for entry in accounted if entry[1] > 0 and pool <= entry[0]]
+        if not containers:
+            contribution = need
+        else:
+            smallest = min(containers, key=lambda entry: len(entry[0]))
+            contribution = max(0.0, need - smallest[1])
+        accounted.append((pool, need))
+        required += contribution
+        if contribution:
+            parts.append(f"{cat.category_id} {_fmt(contribution)}")
 
     for group, minimum in spec.group_minimums.items():
         extra_n = minimum - group_counts.get(group, 0)

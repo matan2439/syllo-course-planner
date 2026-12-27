@@ -61,8 +61,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091117&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -71,7 +73,16 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "מטרתו של הקורס היא לשרת את קורסי הפיזיקה 1 ו-2 שמצריכים הכרה בסיסית של טכניקות מתמטיות טרם לימודן המפורט בקורסי המתמטיקה השונים. הקורס ינתן בסמסטר א' בהיקף של 2 שעות הרצאה שבועיות + 2 שעות תרגול שבועיות. החומר ילמד עם הנמקות אינטואיטיביות בלבד וללא הוכחות פורמליות ויתבסס על תרגול עצמי רב (תרגילי בית)",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [],
+          "syllabus_structure_he": "2.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026",
+          "syllabus_confidence": 0.6,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1118",
@@ -130,8 +141,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091118&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -140,7 +153,16 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "הקורס עוסק בעיקר במכניקה קלאסית, כלומר תנועה של גופים ומה שגורם לה, וככזה גם מהווה מבוא לפיזיקה באופן כללי, למהות של תורה פיזיקלית, ולאופן שבו הפיזיקה מנסה להבין את העולם סביבנו. בקורס נלמד על יחידות פיזיקאליות, סקלרים ווקטורים, קינמטיקה ב-1,2 ו-3 מימדים, כוחות וחוקי ניוטון, תנע קווי ומערכות עם מסה משתנה, עבודה ואנרגיה, מערכות ייחוס לא אינרציאליות, תנע זוויתי, מומנטי כוח, מערכות של גופים, דינאמיקה של גוף קשיח, ותנועה הרמונית פשוטה.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [],
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026",
+          "syllabus_confidence": 0.6,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1724",
@@ -199,8 +221,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091724&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -209,7 +233,16 @@
           "validation_errors": [],
           "credits": 6.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "7 שעות (5 שעות הרצאה + 2 שעות תרגול). תוכן הקורס:",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [],
+          "syllabus_structure_he": "5.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026",
+          "syllabus_confidence": 0.6,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1746",
@@ -268,8 +301,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091746&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -278,7 +313,16 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 9. טורים אינסופיים כגבולות של סכומים חלקיים, טורים מתבדרים, קריטריוני התכנסות ומבחן המנה, מבחן השורש , משפט Leibniz, התכנסות בהחלט ובתנאי, החלפת סדר אברים.",
+          "syllabus_summary_he": "היקף: 4 שעות הרצאה + 2 שעות תרגול תוכן הקורס:",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [],
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026",
+          "syllabus_confidence": 0.6,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1820",
@@ -337,8 +381,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091820&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -347,7 +393,16 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "שימו לב: החל מהשנה, קורס מועבר במתכונת היברידית. מטרת הקורס היא הקניית מיומנות תכנות בסיסית, פיתוח חשיבה אלגוריתמית, והתנסות עם פתרון בעיות נפוצות באמצעות כתיבת קוד תכנה. הקורס עוסק, בין השאר, בנושאים הבאים: תנאים; לולאות; מבני נתונים בסיסיים (לדוג', רשימה ומילון); פעולות קריאה וכתיבה מקובץ; רקורסיה; תכנות מונחה עצמים; כלים לחישוב מדעי; עיבוד תמונה; ניתוח נתונים.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [],
+          "syllabus_structure_he": "2.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026",
+          "syllabus_confidence": 0.6,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         }
       ],
       "total_weekly_hours": 27,
@@ -415,8 +470,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091745&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -425,7 +482,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "משקל: 3.5 דרישות קדם: שיטות דיפרנציאליות ואינטגרליות; אלגברה לינארית.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "שיטות דיפרנציאליות ואינטגרליות",
+            "אלגברה לינארית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1747",
@@ -484,8 +553,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091747&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -494,7 +565,19 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 1. סדרות וטורי פונקציות: התכנסות נקודתית ובמידה שווה, תכונות, מבחן M של ויירשטראס, רציפות, גזירות ואינטגרציה של הגבול.",
+          "syllabus_summary_he": "תוכן הקורס: 1. סדרות וטורי פונקציות: התכנסות נקודתית ובמידה שווה, תכונות, מבחן M של ויירשטראס, רציפות, גזירות ואינטגרציה של הגבול.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "אלגברה לינארית (05091824) או אלגברה ליניארית לחשמל ואל (05091724) + חדו''א 1ב (05091846) או חדו''א 1ב' להנדסת חשמל (05091746) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-1829",
@@ -553,8 +636,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091829&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -563,7 +648,19 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "חשמל: אלקטרוסטטיקה וחוק קולון, השדה החשמלי וחוק גאוס; פוטנציאל חשמלי ואנרגיה חשמלית; חוק גאוס הדיפרנציאלי, משוואות פואסון ולפלס; קבלים וחומרים דיאלקטריים; מעגלי זרם ישר; השדה המגנטי (מטענים וזרמים בשדות מגנטיים); חוקי ביו-סאוואר ואמפר; חוק ההשראה של פרדיי; התכונות המגנטיות של החומר; השראות; משוואות מקסוול אינטגרליות ודיפרנציאליות; גלים אלקטרומגנטיים.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "פיזיקה (1) (05091826) או מכניקה של חלקיקים (05421810) או מכניקה קלאסית להנדסת חשמל (05091118) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-3561",
@@ -622,8 +719,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123561&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -632,7 +731,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "הקורס עוסק בתכנון של מעגליים לוגיים ספרתיים ומטרתו להבין כיצד בונים מחשב פשוט משערים (כגון: שערי OR, AND, NOT) ודלגלגים (שהם רכיבי זכרון בסיסיים). הקורס מורכב מארבעה פרקים:",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "אלגברה לינארית (05091824) או אלגברה ליניארית לחשמל ואל (05091724) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         }
       ],
       "total_weekly_hours": 20,
@@ -769,8 +880,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092801&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -779,7 +892,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "תוכן מקוצר: היסטוריה של ההסתברות (הגישות הקלאסית והשכיחותית), קומבינטוריקה. מרחב מדגם ומאורעות, פונקצית הסתברות. הסתברות מותנית ומשפט בייס. משתנים אקראיים, פילוג ופילוג מותנה במאורע. תוחלת, שונות, אי שוויונות מרקוב וצ'בישב, מומנטים, פונקציה אופיינית. פלוגים: בינומי, בינומי שלילי, גאומטרי, היפרגאומטרי, פואסוני, מעריכי, גאוסי. פונקציה של משתנה אקראי. שני משתנים אקראיים: התפלגות משותפת ושולית, פונקציות של שני משתנים אקראיים. מומנטים משותפים, פונקציה אופיינית משותפת, פילוג מותנה, תוחלת מותנית, משפט התוחלת. צפיפות מינימום ומקסימום עבור מ\"מ בלתי תלויים ושווי התפלגות. וקטור אקראי. סדרה אקראית. פונקצי",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "חשבון דיפ' ואינ (05091843) או חדו''א 2ב' לחשמל (05091747) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-2843",
@@ -838,8 +963,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -848,7 +975,19 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "תוכן הקורס: 1. מרחבי מכפלה פנימית ומרחבים נורמיים, התכנסות בנורמה, שלמות.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "חשבון דיפ' ואינ (05091843) או חדו''א 2ב' לחשמל (05091747) או חדו''א 2ב' למכנית (05091647) או חדו''א 2ב' לביו-רפואית (05091547) או חדו''א 2ב' לתעשייה וניהול (05091447) + מד''ר (05091845) או מד''ר לחשמל ואלקטרוניקה (05091745) או מד''ר למכנית (05091645) או מד''ר לביו-רפואית (05091545) או מד''ר לתעשייה וניהול (05091445) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "2.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0509-2844",
@@ -907,8 +1046,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092844&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -917,7 +1058,20 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | קריטריון Cauchy-Hadamard  להתכנסות של טורי חזקות, גזירה ואינטגרציה של טורי חזקות. אפסים של פונקציות אנליטיות. מבחן M של Weierstrass להתכנסות במידה שווה של טורי פונקציות. החלפת סדר של סכום ואינטגרל. גבול במידה שווה של סדרת פונקציה אנליטית.",
+          "syllabus_summary_he": "משקל:                 2.5 דרישות קדם:        חשבון דיפרנציאלי ואינטגרלי; אלגברה לינארית;",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "חשבון דיפרנציאלי ואינטגרלי",
+            "אלגברה לינארית",
+            "שיטות דיפרנציאליות ואינטגרליות"
+          ],
+          "syllabus_structure_he": "2.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2830",
@@ -976,8 +1130,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122830&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -986,7 +1142,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "1. מבוא לקוונטים - אפקט פוטו-אלקטרי, פיתוח משוואת שרדינגר משיקולים בסיסיים. סקירה קצרה של שימושי אינפורמציה קוונטית. וקטורים ואופרטורים עבור המקרה של קיוביט. הנחות היסוד של תורת הקוונטים. 2. פתרון משוואת שרדינגר התלויה בזמן ומשוואת שרדינגר הסטציונרית. פתרונות סטציונריים ואופרטור הפרופגטור. אופרטוריים הרמיטיים ואוניטרים. ייצוג קיוביט על כדור בלוך. מטריצות פאולי.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "פיזיקה (2) (05091829) קורסים מקבילים מבוא להסתברות וסטטיסטיקה (05092801) + מעבדה בפיזיקה (05091834) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2832",
@@ -1045,8 +1213,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122832&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1055,7 +1225,19 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "הקורס \"מעגלים ומערכות לינאריות\"  מציג בפני הסטודנטים כלים הנדסיים יסודיים, אשר ילוו את תלמידי המגמות להנדסת חשמל ולהנדסת מחשבים בהמשך דרכם. הקורס נותן כלים בשני תחומים כללים עיקריים בהנדסה: 1) כלים לפתרון מעגלים חשמליים המהווה בסיס לכל תחומי החמרה בהנדסת חשמל 2) כלים לניתוח מערכות לינאריות הנותן בסיס לניתוח של מערכות בצורה כללית והסתכלות על מערכת ותכונותיה בכדי לאפיין ולתכנן מערכות על פי דרישות הנדסיות. חלק זה נותן כלים לתחומי הבקרה, אותות ומערכות.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "מד''ר לחשמל ואלקטרוניקה (05091745) או מד''ר (05091845) + פיזיקה (2) (05091829) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         }
       ],
       "total_weekly_hours": 22,
@@ -1227,18 +1409,9 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122508&year=2026",
-          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2025",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026",
           "syllabus_links": [
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250802&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250803&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250804&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250805&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250806&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250807&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250808&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250809&year=2025",
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250810&year=2025"
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026"
           ],
           "source_urls": [],
           "program_category_id": "mandatory",
@@ -1248,7 +1421,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "נושאי הקורס לפי שבועות 1 חזרה - פסי אנרגיה, נושאי מטען, מלמ אינטרינזי ואקסטרינזי",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "פיזיקה קוואנטית ומצב מוצק (05122830) או מבוא להתקנים (05122506) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2510",
@@ -1307,8 +1492,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122510&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1317,7 +1504,48 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מטלות: | בחינה סופית, בוחן אמצע.",
+          "syllabus_summary_he": "מבני נתונים ואלגוריתמים Data Structures and Algorithms",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "תכנות פייתון (0509.1820)  ומערכות לוגיות ספרתיות (0512.3561)",
+            "מטלות:",
+            "בחינה סופית",
+            "בוחן אמצע",
+            "הקדמה: חיפוש איבר ברשימה ממוינת",
+            "חיפוש בינארי.  הגדרת סדר הגודל של פונקציה",
+            "ניתוח נכונות וזמן ריצה של אלגוריתמים",
+            "בעיית המיון (Sorting): מיון הכנסה (Insertion Sort).  מיון מיזוג (Merge Sort). מיון \"מהיר\" ((Quick Sort . חסם תחתון למיון במודל ההשוואות ומושג עץ ההכרעה (Decision Tree). מיון בזמן ליניארי",
+            "טיפוסי נתונים מופשטים (Abstract Data Types) ומבני נתונים: מחסנית ותור. תור קדימויות וממוש ע\"י ערימה (Heap). עצי חיפוש בינאריים ועצי 2-3. ניהול קבוצות זרות",
+            "טכניקות אלגוריתמיות: פרדיגמת \"הפרד ומשול\"  (Divide and Conquer).   אלגוריתמים חמדניים (Greedy Algorithms). תכנון דינאמי  .(Dynamic Programming). תכנון לינארי",
+            "אלגוריתמים על גרפים: ייצוג גרפים. חיפוש על גרפים. מציאת עץ פורש מינימאלי",
+            "זרימה ברשתות",
+            "כתלות בזמן יתכנו נושאים נוספים כגון תכנון לינארי",
+            "ואלגוריתם select",
+            "ספרי לימוד:",
+            "Introduction to Algorithms (2nd edition)",
+            "Corman",
+            "Leiserson",
+            "Rivest",
+            "Stein",
+            "או",
+            "Introduction to Algorithms (1st edition)",
+            "Corman",
+            "Leiserson",
+            "Rivest",
+            "יש תרגום לעברית:  מבוא לאלגוריתמים",
+            "בהוצאת האוניברסיטה הפתוחה",
+            "Data Structures and Algorithms",
+            "Aho",
+            "Hopcroft",
+            "Ullman"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2525",
@@ -1376,8 +1604,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122525&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1386,7 +1616,19 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "מטרות הקורס: 1. למידת התשתית הפיסיקלית לניתוח שדות אלקטרומגנטיים במערכות שונות, במצבים סטטיים ומבוא למצבים דינמיים.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "אנליזה הרמונית (05092843) + פיזיקה (2) (05091829) או פיזיקה קלאסית 2 (03211119) + שיטות בפיזיקה עיונית 1 (03212130) קורסים מקבילים משוואות דיפרנציאליות חלקי (05092846) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+            "מופיעות בדף הידיעון של התוכנית"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2532",
@@ -1445,8 +1687,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122532&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1455,7 +1699,73 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_summary_he": "דרישות קדם: מבוא להסתברות וסטטיסטיקה, מבוא לניתוח אותות חלק א': משתנים אקראיים ופעולות עליהם",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "מבוא להסתברות וסטטיסטיקה",
+            "מבוא לניתוח אותות",
+            "חלק א': משתנים אקראיים ופעולות עליהם",
+            "1. הסתברות ומשתנים אקראיים (כשבועיים)",
+            "* חזרה על מושגי יסוד: מוטיבציה הנדסית",
+            "מרחב הסתברות",
+            "אקסיומות",
+            "* חזרה על מושגי יסוד עבור משתנה אקראי יחיד",
+            "* פונקציה אופיינית",
+            "מומנטים",
+            "* פונקציות של משתנים אקראיים",
+            "2. ווקטורים אקראיים (כשבועיים)",
+            "* שני משתנים אקראיים: פילוג משותף",
+            "מותנה ושולי",
+            "* וקטור של משתנים אקראיים",
+            "* וקטור גאוסי",
+            "3. שערוך (כשבועיים)",
+            "* שיערוך אופטימלי",
+            "קריטריוני שגיאה",
+            "* שערוך במובן של שגיאה ריבועית ממוצעת מינימלית (MMSE)",
+            "* שיערוך לינארי אופטימלי (LMMSE)",
+            "חלק ב': תהליכים אקראיים ופעולות עליהם",
+            "4. מבוא",
+            "הגדרות ותכונות (כשבוע)",
+            "* איך נוצר תהליך אקראי? (פרמטר אקראי",
+            "תהליך i.i.d",
+            "הגדרה רקורסיבית)",
+            "* פילוג משותף",
+            "פונקציית האוטוקורלציה",
+            "* סטאציונריות במובן הצר ( SSS) והרחב (WSS)",
+            "5. תהליכים בסיסיים בזמן בדיד ובזמן רציף (כשבוע)",
+            "* תהליך אוטו-רגרסיבי (תנאים לסטאציונריות",
+            "מרקוביות)",
+            "* צעד אקראי",
+            "רעש לבן בזמן בדיד",
+            "* תהליך אקראי גאוסי",
+            "* תהליך Wiener / תנועת Brown",
+            "6. ספקטרום הספק (כשבוע)",
+            "* הגדרות",
+            "פריודוגראמה",
+            "רעש לבן בזמן רציף",
+            "7. מעבר תהליכים WSS במערכות לינאריות (כשבועיים)",
+            "* סטאציונאריות משותפת של תהליכים אקראיים",
+            "* מעבר תהליך אקראי דרך מערכת לינארית",
+            "* שיערוך לינארי אופטימלי במובן MSE (מסנן וינר)",
+            "* מערכות מרובות כניסות ויציאות",
+            "* עיבוד מקבילי של פסי תדר",
+            "8. תהליכים אקראיים מתקדמים (כשבוע)",
+            "* תהליך אקראי Poisson",
+            "9. שרשראות מרקוב (כשבוע)",
+            "* מטריצת מעבר",
+            "פילוג סטציונארי",
+            "* אפיון שרשראות לפי גרף המצבים",
+            "10. ארגודיות (כשבוע)",
+            "* חוק המספרים הגדולים",
+            "* ארגודיות בתוחלת ובקורלציה"
+          ],
+          "syllabus_structure_he": "3.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026",
+          "syllabus_confidence": 0.8,
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done"
         },
         {
           "course_id": "0512-2835",
@@ -6391,20 +6701,19 @@
         "note": "TAU: 0512-4861 overlaps 0512-4860 (מעגלי RF); both cannot be taken. The board has no exclusion data."
       },
       {
-        "rule_id": "excl-0512-4506-as-printed",
+        "rule_id": "excl-0512-4506-0512-4507",
         "kind": "mutually_exclusive",
         "course_ids": [
-          "0512-4506"
+          "0512-4506",
+          "0512-4507"
         ],
-        "params": {
-          "other_course_as_printed": "05124506",
-          "other_name_as_printed": "מבוא לאלקטרניקת הספק"
-        },
+        "params": {},
         "source_ids": [
-          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4"
+          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
+          "tau:7622:2026:rama:22:kurs:0512-4507"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) \"overlaps מבוא לאלקטרניקת הספק 05124506\" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data."
+        "enforced_by": "evaluator",
+        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) overlaps מבוא לאלקטרניקת הספק and both cannot be taken. The printed number in the note is the course's own (05124506, a typo); the course of that name on the same official program page is 0512-4507 (מבוא לאלקטרוניקת הספק), so the exclusion is resolved by name to 0512-4507 and enforced by the evaluator. 0512-4507 is not offered in תשפ\"ז and is not in the elective pools, so in this catalog year the rule only guards a completed-course combination."
       },
       {
         "rule_id": "year-0509-4010",
@@ -6493,7 +6802,7 @@
         "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards place courses by year but do not block a later-year course while current-year courses are open."
       }
     ],
-    "board_data_version": "72181cbaff125333"
+    "board_data_version": "058feef95fe9ceb4"
   },
   "summary": {
     "total_courses": 21,
