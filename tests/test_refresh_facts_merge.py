@@ -251,3 +251,32 @@ def test_second_program_refresh_keeps_me_build_identical(monkeypatch, tmp_path):
     for name, src in committed.items():
         assert built[name].read_bytes() == src.read_bytes(), name
     assert degree.early_index_path(out).read_bytes() == degree.early_index_path().read_bytes()
+
+
+def test_syllabus_assessment_carries_from_facts_and_survives_refresh():
+    """Assessment read from the official IMS syllabus page lives in facts
+    (ims.syllabus_assessment_he) and is carried onto board records; a fresh
+    IMS search read of the same syllabus must not drop it, and a course with
+    no assessment in facts stays without one (never inferred)."""
+    board = {"semesters": [{"semester_id": "year_1_semester_a", "courses": [
+        {"course_id": "0368-1105"}, {"course_id": "0368-9999"}]}],
+        "metadata": {"program_repository_courses": []}}
+    facts = {"0368-1105": {"ims": {
+        "status": "offered", "url": "ims", "syllabus_url": "syl",
+        "syllabus_assessment_he": "בחינה סופית"}}}
+    assert rcd.apply_syllabus_assessment(board, facts) == 1
+    course = board["semesters"][0]["courses"][0]
+    assert course["syllabus_assessment_he"] == "בחינה סופית"
+    assert course["syllabus_source_url"] == "syl"
+    assert "syllabus_assessment_he" not in board["semesters"][0]["courses"][1]
+
+    old = {"ims": {"status": "offered", "url": "ims", "syllabus_url": "syl",
+                   "syllabus_assessment_he": "בחינה סופית"},
+           "program": None, "timetable": None, "offering": None}
+    new = {"ims": {"status": "offered", "url": "ims", "syllabus_url": "syl",
+                   "offered_semesters": ["A"]},
+           "program": None, "timetable": None,
+           "offering": {"status": "offered", "offered_semesters": ["A"],
+                        "url": "ims", "source": "ims"}}
+    merged = rcd.merge_fact(old, new, 2026, "7583")
+    assert merged["ims"]["syllabus_assessment_he"] == "בחינה סופית"

@@ -276,6 +276,46 @@ def test_totals_fail_when_group_minimum_cannot_be_met():
     assert not result.passed and "group core needs 2 more courses but only 0 remain" in result.problems
 
 
+def test_totals_nested_minimum_counts_inside_its_container():
+    # IE shape: 24 credits from all clusters, at least 15 of them core --
+    # the 15 are inside the 24, not on top (144 + 24 + 6, never + 15 again).
+    spec = _spec(
+        total=30, mandatory=[("A-1", "A")],
+        categories=[("clusters", ["C-1", "C-2", "C-3", "C-4"], {"min_credits": 16}),
+                    ("core", ["C-1", "C-2"], {"min_credits": 10}),
+                    ("pool_view", ["C-3", "C-4"], {})],
+    )
+    facts = {"A-1": _fact(8), **{f"C-{i}": _fact(8) for i in range(1, 5)}}
+    result = check_totals(spec, facts)  # required 8 + 16 = 24 <= 30
+    assert result.passed, result.problems
+    tight = _spec(total=20, mandatory=[("A-1", "A")],
+                  categories=[("clusters", ["C-1", "C-2", "C-3", "C-4"], {"min_credits": 16}),
+                              ("core", ["C-1", "C-2"], {"min_credits": 10})])
+    result = check_totals(tight, facts)
+    assert not result.passed
+    assert "minimum required 24 exceeds total 20" in result.problems[0]
+    assert "clusters 16" in result.problems[0] and "core" not in result.problems[0]
+
+
+def test_totals_nested_minimum_excess_and_zero_minimum_view():
+    facts = {f"C-{i}": _fact(8) for i in range(1, 5)}
+    # A nested minimum larger than its container adds only the excess.
+    spec = _spec(total=25, categories=[
+        ("clusters", ["C-1", "C-2", "C-3", "C-4"], {"min_credits": 16}),
+        ("core", ["C-1", "C-2"], {"min_credits": 20}),
+    ])
+    result = check_totals(spec, facts)  # required 16 + 4 excess = 20 <= 25
+    assert result.passed, result.problems
+    # Disjoint minimums inside a zero-minimum pool view still add up in full.
+    spec = _spec(total=20, categories=[
+        ("view", ["C-1", "C-2", "C-3", "C-4"], {}),
+        ("left", ["C-1", "C-2"], {"min_credits": 12}),
+        ("right", ["C-3", "C-4"], {"min_credits": 12}),
+    ])
+    result = check_totals(spec, facts)  # required 12 + 12 = 24 > 20
+    assert not result.passed and "minimum required 24 exceeds total 20" in result.problems[0]
+
+
 def test_totals_missing_credits_fails():
     assert not check_totals(_spec(mandatory=[("A-1", "A")]), {}).passed
 

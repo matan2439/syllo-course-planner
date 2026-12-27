@@ -58,6 +58,7 @@ BOARDS = [
     "mechanical_engineering_2027", "mechanical_engineering_years_1_2_2027",
     "electrical_engineering_2027", "electrical_engineering_years_1_2_2027",
     "computer_science_2027", "computer_science_years_1_2_2027",
+    "industrial_engineering_2027", "industrial_engineering_years_1_2_2027",
 ]
 OUTPUT = ROOT / "data" / "prerequisites" / "tau.json"
 DELAY_SECONDS = 1.2
