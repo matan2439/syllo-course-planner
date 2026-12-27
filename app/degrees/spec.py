@@ -102,8 +102,11 @@ class CourseRule(_Strict):
     """An official course-level rule the generic requirement fields cannot hold.
 
     ``enforced_by`` says honestly where it is enforced today: ``board`` only when the built
-    board demonstrably encodes it (the ``note`` names the board field), otherwise ``none``
-    (``check_rules_enforced`` then fails until something enforces it).
+    board demonstrably encodes it (the ``note`` names the board field), ``evaluator`` only
+    when the shared generic evaluator classifies the rule ``evaluated`` (supported kind,
+    sound shape, no unmodeled params — a rule that can only fail on part of its conditions
+    or can never pass stays ``none``), otherwise ``none`` (``check_rules_enforced`` then
+    fails until something enforces it).
     """
 
     rule_id: str = Field(min_length=1)
@@ -111,7 +114,7 @@ class CourseRule(_Strict):
     course_ids: list[str]
     params: dict = {}
     source_ids: list[str]
-    enforced_by: Literal["board", "none"]
+    enforced_by: Literal["board", "evaluator", "none"]
     note: str = Field(min_length=1, pattern=r"\S")
 
 

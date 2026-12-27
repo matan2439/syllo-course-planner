@@ -1,9 +1,12 @@
 """Data gates for the documented EE (electrical_engineering_2027) rules.
 
 These tests pin what main already declares/enforces so a board rebuild or a
-spec edit cannot silently drop or weaken a rule. They deliberately do NOT
-claim the 14 open audit items (docs/ee-rules-triage.md) are enforced: every
-one of them must stay ``enforced_by: none`` until its blocker is resolved.
+spec edit cannot silently drop or weaken a rule. Owner decision 2026-12-27:
+the nine rules the generic evaluator fully interprets (classification
+``evaluated``, no unmodeled params) are ``enforced_by: evaluator``. The ten
+remaining rules — unmodeled conditions, malformed shapes, kinds without an
+evaluator — must stay ``enforced_by: none`` until their blocker is resolved;
+claiming evaluator enforcement for them would be over-enforcement on paper.
 EE stays draft; nothing here promotes it.
 """
 import json
@@ -34,16 +37,27 @@ DEFINITE_OVERLAP_PAIRS = {
     "excl-0512-4861-0512-4860": {"0512-4861", "0512-4860"},
 }
 
-# The 14 open audit items: none may be silently flipped to enforced.
-OPEN_AUDIT_ITEMS = [
-    "core-four-distinct-tracks",
+# Evaluator-enforced since the owner decision of 2026-12-27: exactly the
+# rules classifyDegreeRule calls ``evaluated`` minus the board-enforced
+# offering window. No other rule may claim evaluator enforcement.
+EVALUATOR_ENFORCED = {
     "labs-two-distinct-tracks",
-    "english-two-courses",
-    "excl-0512-4506-as-printed",
+    "excl-0512-4264-0368-3235",
+    "excl-0512-1820-0368-2161",
+    "excl-0512-4400-0512-4495",
+    "excl-0512-4402-0368-2162",
+    "excl-0512-4861-0512-4860",
     "cohort-spring-0512-4162",
-    "year-0509-4010",
     "year-0512-3000",
     "cohort-0512-4013",
+}
+
+# The ten rules that stay unenforced: none may be silently flipped.
+OPEN_AUDIT_ITEMS = [
+    "core-four-distinct-tracks",
+    "english-two-courses",
+    "excl-0512-4506-as-printed",
+    "year-0509-4010",
     "load-min-75pct-approval",
     "duration-extension",
     "graduate-courses-max-2-per-semester",
@@ -136,6 +150,16 @@ def test_hardware_lab_window_declared_in_both_windows():
 def test_open_audit_items_stay_unenforced_until_unblocked():
     for rule_id in OPEN_AUDIT_ITEMS:
         assert RULES[rule_id]["enforced_by"] == "none", rule_id
+
+
+def test_evaluator_enforced_set_is_exactly_the_evaluated_rules():
+    assert {rid for rid, r in RULES.items()
+            if r["enforced_by"] == "evaluator"} == EVALUATOR_ENFORCED
+    assert {rid for rid, r in RULES.items()
+            if r["enforced_by"] == "board"} == {
+        "window-0512-4013", "duration-8-semesters"}
+    # Every rule is accounted for: 9 evaluator + 2 board + 10 none = 21.
+    assert len(EVALUATOR_ENFORCED) + 2 + len(OPEN_AUDIT_ITEMS) == len(RULES) == 21
 
 
 def test_early_window_rule_gap_is_exactly_the_documented_set():

@@ -7,14 +7,14 @@
  * blocked EE decision is invented here.
  *
  * Only ENFORCED rules are asserted. In the EE spec
- * (data/degrees/tau/electrical_engineering/2027/spec.json) exactly two
- * course_rules carry enforced_by other than 'none' (both 'board':
- * window-0512-4013, duration-8-semesters — pinned exactly below); the rest
- * (evaluator semantics: core-four-distinct-tracks, labs-two-distinct-tracks,
- * mutual exclusions, cohort/year/load/prerequisite policies, …) are
- * enforced_by:'none' pending Matan's decisions and are deliberately NOT
- * asserted. Labs needs_review / years A–B board / semester_board source gaps
- * are likewise untouched (see tests/test_ee_live_gate_readiness.py pins).
+ * (data/degrees/tau/electrical_engineering/2027/spec.json) the nine rules
+ * the generic evaluator fully interprets carry enforced_by:'evaluator'
+ * (owner decision 2026-12-27) and two carry 'board' (window-0512-4013,
+ * duration-8-semesters) — pinned exactly below. The remaining ten rules
+ * (unmodeled conditions, malformed shapes, kinds without an evaluator)
+ * stay enforced_by:'none' and are deliberately NOT asserted as enforced.
+ * Years A–B board / semester_board source gaps are likewise untouched
+ * (see tests/test_ee_live_gate_readiness.py pins).
  *
  * Property under test: for every synthetic student profile in a deterministic
  * (fixed-seed) matrix — varying degree stage (completed board-mandatory set),
@@ -427,7 +427,7 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
     }
   });
 
-  test('EE stays draft and only board-enforced rules are asserted (pins)', () => {
+  test('EE stays draft and enforced rules are exactly the evaluated+board set (pins)', () => {
     // Tripwire: opening EE to live must be a deliberate change that updates
     // this pin (and the live-gate pins), never a side effect.
     expect(getProgramEntry('electrical_engineering_2027')?.status).toBe('draft');
@@ -436,8 +436,17 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
       .map((r: any) => `${r.rule_id}:${r.enforced_by}`)
       .sort();
     expect(enforced).toEqual([
+      'cohort-0512-4013:evaluator',
+      'cohort-spring-0512-4162:evaluator',
       'duration-8-semesters:board',
+      'excl-0512-1820-0368-2161:evaluator',
+      'excl-0512-4264-0368-3235:evaluator',
+      'excl-0512-4400-0512-4495:evaluator',
+      'excl-0512-4402-0368-2162:evaluator',
+      'excl-0512-4861-0512-4860:evaluator',
+      'labs-two-distinct-tracks:evaluator',
       'window-0512-4013:board',
+      'year-0512-3000:evaluator',
     ]);
     // Defined minimums the quota/category leg relies on.
     expect([TOTAL_REQUIRED_HOURS, TRACK_MIN, LABS_MIN, SHAAR_MIN]).toEqual([179, 12, 2, 3]);

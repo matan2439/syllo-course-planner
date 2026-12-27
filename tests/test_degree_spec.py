@@ -352,7 +352,7 @@ def test_category_cap_below_min_or_negative_rejected():
 # special case was removed: the generic mechanism must reproduce it exactly.
 _SPEC_TO_PROGRAM_SHA256 = {
     "mechanical_engineering_2027": "2c87b21795d9448c5d248132895c451c73a44048ce73dc0df19a356b80e3788c",
-    "electrical_engineering_2027": "d7948add28c9ad98cd7f93e20ea2ab4508b354bf200aec0e0556f2b071a6bc24",
+    "electrical_engineering_2027": "6cf4b8129ba84771a24075dc7ee6670675abed3abd6c2dd31c59976919dce2ad",
     "computer_science_2027": "b6838d5b7e9be2c225618b753151ae53684e5c4d8b17864fcb458212a74fae4b",
 }
 

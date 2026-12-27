@@ -6,6 +6,9 @@ export interface DegreeRule {
   readonly kind: string;
   readonly course_ids: readonly string[];
   readonly params?: Readonly<Record<string, unknown>>;
+  /** Where enforcement honestly lives today ('board' | 'evaluator' |
+   * 'none', validated by degree-rule-schema); not evidence for evaluation. */
+  readonly enforced_by?: string;
 }
 
 export type DegreeRuleStatus = 'pass' | 'fail' | 'needs_review';

@@ -315,6 +315,37 @@ def test_rules_enforced_fails_per_unenforced_rule():
     assert result.problems == ["unenforced rule r2: note r2", "unenforced rule r3: note r3"]
 
 
+def test_evaluator_claim_requires_evaluated_shape_and_modeled_params():
+    def spec_with(rule):
+        data = _spec(categories=[("x", ["A-1"], {})]).model_dump(mode="json")
+        data["course_rules"] = [rule]
+        return DegreeSpec.model_validate(data)
+
+    base = {"rule_id": "r1", "source_ids": ["e"], "enforced_by": "evaluator",
+            "note": "note"}
+    # Sound evaluated shape passes.
+    ok = {**base, "kind": "mutually_exclusive", "course_ids": ["A-1", "A-2"],
+          "params": {}}
+    assert check_rules_enforced(spec_with(ok)).passed
+    # Unmodeled params (compound rule) cannot claim evaluator enforcement.
+    compound = {**base, "kind": "distinct_categories", "course_ids": ["A-1"],
+                "params": {"min_courses": 1, "min_distinct_categories": 1,
+                           "category_members": {"x": ["A-1"]},
+                           "within_track_courses_min": 12}}
+    result = check_rules_enforced(spec_with(compound))
+    assert not result.passed and "not modeled" in result.problems[0]
+    # Malformed shape (year rule with no timing) cannot claim it either.
+    malformed = {**base, "kind": "year_restriction", "course_ids": [],
+                 "params": {"rule": "progress each year"}}
+    result = check_rules_enforced(spec_with(malformed))
+    assert not result.passed
+    # Kind without an evaluator cannot claim it.
+    unsupported = {**base, "kind": "language_requirement", "course_ids": [],
+                   "params": {"language": "en", "min_courses": 2}}
+    result = check_rules_enforced(spec_with(unsupported))
+    assert not result.passed and "no evaluator" in result.problems[0]
+
+
 def test_known_gaps_fail_one_problem_per_gap():
     assert check_known_gaps(_spec()).passed
     data = _spec().model_dump(mode="json")
