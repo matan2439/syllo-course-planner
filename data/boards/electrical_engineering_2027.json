@@ -12114,9 +12114,7 @@
             "ml_ai": [
               "0512-4264"
             ]
-          },
-          "within_track_courses_min": 12,
-          "labs_excluded_from_track_count": true
+          }
         },
         "source_ids": [
           "tau:7622:2026:rama:28:hesber:d44979c2696d",
@@ -12169,8 +12167,8 @@
           "tau:7622:2026:rama:44:kurs:0512-4264:hearakurs:3db092bb8e16",
           "tau:7622:2026:rama:44:kurs:0512-4360:hearakurs:8801b1f56509"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 12 track courses over the degree (labs excluded), of which at least 4 are marked \"קורס ליבה\" and come from 4 different tracks. The core marking exists only in each listing's course note (\"קורס ליבה במסלול X\"; the listing data has no core field) and is attributed to the track the note names, not the section it is listed under (e.g. 0512-4264 is listed in 5 tracks, core of ml_ai only; 0512-4601 is core of optics_photonics and bioelectronics). Core courses not taught in תשפ\"ז (IMS not_offered): 0512-4262, 0555-4551. Nothing enforces this: the board has no core marking, and the 12-course minimum lives only in group_minimums.track (spec_to_program emits only the 'core' group to the board as core_courses_total_min), so the planner checks neither. Update: the generic track-course minimum is now carried in group_minimums.track and enforced by the builder and planner. The distinct-track core requirement in this rule remains unenforced."
+        "enforced_by": "evaluator",
+        "note": "TAU: 12 track courses over the degree (labs excluded), of which at least 4 are marked \"קורס ליבה\" and come from 4 different tracks. The core marking exists only in each listing's course note (\"קורס ליבה במסלול X\"; the listing data has no core field) and is attributed to the track the note names, not the section it is listed under (e.g. 0512-4264 is listed in 5 tracks, core of ml_ai only; 0512-4601 is core of optics_photonics and bioelectronics). Core courses not taught in תשפ\"ז (IMS not_offered): 0512-4262, 0555-4551. The 12-course track minimum is enforced separately via group_minimums.track in the builder and planner (labs excluded: the advanced_labs category is not in the track group), so this rule records only the distinct-track core requirement; category_members carries the core marking per track and the generic distinct_categories evaluator checks it."
       },
       {
         "rule_id": "labs-two-distinct-tracks",
@@ -12390,8 +12388,8 @@
         "source_ids": [
           "tau:7622:2026:rama:41:kurs:0509-4010:hearakurs:ede4eaeafe57"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 0509-4010 can be taken only in year 4, with an average of 85+, after an admission interview. The board's track placement does not restrict it to year 4."
+        "enforced_by": "evaluator",
+        "note": "TAU: 0509-4010 can be taken only in year 4, with an average of 85+, after an admission interview. The board's track placement does not restrict it to year 4. The year-4 timing is checked by the generic evaluator; the average and interview stay needs_review when the course is selected (no student evidence in the planner)."
       },
       {
         "rule_id": "year-0512-3000",

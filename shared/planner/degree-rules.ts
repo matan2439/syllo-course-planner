@@ -97,7 +97,12 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
  * may cover it. Only a hard `max_semesters` cap fails. A cohort course
  * placed outside an explicit `semesters`/`years` window in its params is a
  * definite failure; an unselected cohort course passes, because the
- * restriction does not apply to a course that was not taken.
+ * restriction does not apply to a course that was not taken. The same
+ * holds for personal eligibility recorded on a `year_restriction`
+ * (`min_average`, `admission_interview` — EE 0509-4010, year 4 only with
+ * an average of 85+ after an admission interview): timing can fail, a
+ * selected course inside the window stays needs_review naming the missing
+ * evidence, and an unselected course passes.
  *
  * `equivalent_to` states that the listed courses are the same course under
  * different numbers (e.g. ME 0542-1510 ≡ 0509-1510): selecting two of them
@@ -225,9 +230,19 @@ export function evaluateDegreeRules(
         const years = params.years;
         const from = params.from_semester;
         const semesters = params.semesters;
+        // Personal eligibility recorded on a year rule (EE 0509-4010: an
+        // average of 85+ and an admission interview) is recognized like the
+        // cohort_restriction conditions: the timing window can fail
+        // definitely, a selected course inside it stays needs_review naming
+        // the missing evidence, and an unselected course passes.
+        const minAverage = yearRule ? params.min_average : undefined;
+        const admissionInterview = yearRule ? params.admission_interview : undefined;
         if (yearRule
           ? ((years === undefined && from === undefined) ||
-             (years !== undefined && !integerList(years)) || (from !== undefined && !positiveInteger(from)))
+             (years !== undefined && !integerList(years)) || (from !== undefined && !positiveInteger(from)) ||
+             (minAverage !== undefined &&
+              !(typeof minAverage === 'number' && Number.isFinite(minAverage) && minAverage > 0)) ||
+             (admissionInterview !== undefined && admissionInterview !== true))
           : !integerList(semesters)) {
           return review('מגבלת הזמן חסרה או אינה משתמשת במספרי שנים וסמסטרים תקינים.');
         }
@@ -250,9 +265,22 @@ export function evaluateDegreeRules(
           }
         }
         if (missingEvidence) return review('לחלק מהקורסים אין סמסטר לימודים מזוהה; מצב הושלם או נלמד כעת לבדו אינו מעיד על המועד.');
+        if (yearRule && active.length &&
+            (minAverage !== undefined || admissionInterview !== undefined)) {
+          const missing: string[] = [];
+          if (minAverage !== undefined) missing.push(`ממוצע של ${String(minAverage)} לפחות`);
+          if (admissionInterview !== undefined) missing.push('ראיון קבלה');
+          const unknown = unknownParams(
+            ['years', 'from_semester', 'min_average', 'admission_interview']);
+          if (unknown.length) missing.push(`תנאים נוספים שאינם נבדקים (${unknown.join(', ')})`);
+          return review('השיבוצים שנבדקו עומדים במגבלת הזמן, אך בהערכה אין נתון ' +
+            `לאימות תנאי הזכאות האישיים: ${missing.join('; ')}.`);
+        }
         return finish(
           active.length ? 'כל השיבוצים שנבדקו עומדים במגבלת הזמן.' : 'לא נבחרו קורסים שעליהם חלה מגבלת הזמן.',
-          yearRule ? ['years', 'from_semester'] : ['semesters', 'max_courses'],
+          yearRule
+            ? ['years', 'from_semester', 'min_average', 'admission_interview']
+            : ['semesters', 'max_courses'],
         );
       }
       case 'annual': {

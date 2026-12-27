@@ -117,7 +117,7 @@ to live by this work; every program still passes its own live gate
 
 | Program | Rules | Evaluated | Compound (unmodeled params) | Unresolved alternative | Malformed | Unsupported kind | On board |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| EE 2027 | 21 | 9 (5 overlap pairs, `year-0512-3000`, `window-0512-4013`, both cohort) | 6 (core, `year-0509-4010`, both duration, both load) | 1 (labs) | 2 (4506 self-reference, year-progression) | 3 | main 21, early 10 |
+| EE 2027 | 21 | 12 (core, labs, 5 overlap pairs, `year-0509-4010`, `year-0512-3000`, `window-0512-4013`, both cohort) | 4 (both duration, both load) | 0 | 2 (4506 self-reference, year-progression) | 3 | main 21, early 11 |
 | ME 2027 | 14 | 5 (`annual-0542-3792`, `cohort-excellence-…`, `equiv-0542-1510-0509-1510`, `window-0542-2500`, `year-0509-4010`) | 4 (both duration, both load) | 0 | 1 (year-progression) | 4 | none |
 | CS 2027 | 4 | 0 | 1 (`merhivei-daat-max-one` degree cap) | 0 | 1 (year-two-gate) | 2 | none |
 

@@ -2,8 +2,8 @@
 
 These tests pin what main already declares/enforces so a board rebuild or a
 spec edit cannot silently drop or weaken a rule. Owner decision 2026-12-27:
-the nine rules the generic evaluator fully interprets (classification
-``evaluated``, no unmodeled params) are ``enforced_by: evaluator``. The ten
+the eleven rules the generic evaluator fully interprets (classification
+``evaluated``, no unmodeled params) are ``enforced_by: evaluator``. The eight
 remaining rules — unmodeled conditions, malformed shapes, kinds without an
 evaluator — must stay ``enforced_by: none`` until their blocker is resolved;
 claiming evaluator enforcement for them would be over-enforcement on paper.
@@ -41,6 +41,7 @@ DEFINITE_OVERLAP_PAIRS = {
 # rules classifyDegreeRule calls ``evaluated`` minus the board-enforced
 # offering window. No other rule may claim evaluator enforcement.
 EVALUATOR_ENFORCED = {
+    "core-four-distinct-tracks",
     "labs-two-distinct-tracks",
     "excl-0512-4264-0368-3235",
     "excl-0512-1820-0368-2161",
@@ -50,14 +51,20 @@ EVALUATOR_ENFORCED = {
     "cohort-spring-0512-4162",
     "year-0512-3000",
     "cohort-0512-4013",
+    "year-0509-4010",
 }
 
-# The ten rules that stay unenforced: none may be silently flipped.
+# The eight rules that stay unenforced: none may be silently flipped.
+# core-four-distinct-tracks closed 2026-12-27: its within-track-12/labs
+# params duplicated group_minimums.track (enforced in builder/planner,
+# advanced_labs outside the track group), so the rule now records only the
+# distinct-track core minimum the evaluator checks. year-0509-4010 closed
+# the same day: min_average/admission_interview are recognized eligibility
+# params on year_restriction (cohort pattern) -- timing fails, selected
+# stays needs_review, unselected passes.
 OPEN_AUDIT_ITEMS = [
-    "core-four-distinct-tracks",
     "english-two-courses",
     "excl-0512-4506-as-printed",
-    "year-0509-4010",
     "load-min-75pct-approval",
     "duration-extension",
     "graduate-courses-max-2-per-semester",
@@ -113,8 +120,14 @@ def test_track_minimum_and_core_rule_are_consistent():
     core = RULES["core-four-distinct-tracks"]
     assert core["params"]["min_courses"] == 4
     assert core["params"]["min_distinct_categories"] == 4
-    assert core["params"]["within_track_courses_min"] == 12
-    assert core["params"]["labs_excluded_from_track_count"] is True
+    # The 12-track minimum (labs excluded) lives in group_minimums.track,
+    # asserted above; advanced_labs must stay outside the track group so
+    # labs never count toward it, and the rule must not re-record it.
+    assert "within_track_courses_min" not in core["params"]
+    assert "labs_excluded_from_track_count" not in core["params"]
+    labs_cat = next(c for c in SPEC["categories"]
+                    if c["category_id"] == "advanced_labs")
+    assert labs_cat.get("group") != "track"
     members = core["params"]["category_members"]
     union = set().union(*(set(v) for v in members.values()))
     assert union == set(core["course_ids"])
@@ -158,7 +171,7 @@ def test_evaluator_enforced_set_is_exactly_the_evaluated_rules():
     assert {rid for rid, r in RULES.items()
             if r["enforced_by"] == "board"} == {
         "window-0512-4013", "duration-8-semesters"}
-    # Every rule is accounted for: 9 evaluator + 2 board + 10 none = 21.
+    # Every rule is accounted for: 11 evaluator + 2 board + 8 none = 21.
     assert len(EVALUATOR_ENFORCED) + 2 + len(OPEN_AUDIT_ITEMS) == len(RULES) == 21
 
 
