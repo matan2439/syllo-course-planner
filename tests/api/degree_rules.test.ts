@@ -73,16 +73,56 @@ describe('generic degree rules', () => {
     }), { completedCourseIds: ['unknown'] }).status).toBe('needs_review');
   });
 
-  test('does not certify compound core or ambiguous third-lab rules', () => {
+  test('does not certify a compound core rule with unmodeled params', () => {
     expect(evaluate({ ...core, params: { ...core.params, within_track_courses_min: 12 } }, {
       completedCourseIds: ['shared', 'only-a', 'only-c'],
     }).status).toBe('needs_review');
-    const labs = rule('distinct_categories', ['a', 'b', 'c'], {
+  });
+
+  test('same-category alternative route is data: ordinary and third-course routes pass, short selections fail with the remedy', () => {
+    const labs = rule('distinct_categories', ['a', 'b', 'c', 'd'], {
       min_courses: 2, min_distinct_categories: 2,
-      category_members: { x: ['a', 'b'], y: ['c'] }, same_track_requires_third_lab: true,
+      category_members: { x: ['a', 'b', 'd'], y: ['c'] },
+      same_track_requires_third_lab: true,
+      third_lab_counts_toward_theory_credits: false,
     });
-    expect(evaluate(labs, { completedCourseIds: ['a', 'b'] }).status).toBe('needs_review');
-    expect(evaluate(labs, { completedCourseIds: ['a', 'c'] }).status).toBe('needs_review');
+    // Ordinary route: the minimum from two distinct categories.
+    expect(evaluate(labs, { completedCourseIds: ['a', 'c'] }).status).toBe('pass');
+    // Same category only: incomplete, and the remedy is named.
+    const sameTrack = evaluate(labs, { completedCourseIds: ['a', 'b'] });
+    expect(sameTrack.status).toBe('fail');
+    expect(sameTrack.explanation).toMatch(/קורס נוסף מקטגוריה אחרת/);
+    // Prescribed alternative: same-category pair plus one from another
+    // category passes this rule; theory-credit accounting for the extra
+    // course is explicitly not certified.
+    const third = evaluate(labs, { completedCourseIds: ['a', 'b', 'c'] });
+    expect(third.status).toBe('pass');
+    expect(third.explanation).toMatch(/אינה מאשרת שיוך נק"ז תאורטי/);
+    // A third course from the same category still fails, as does a short
+    // or empty selection — the same completeness semantics as core.
+    expect(evaluate(labs, { completedCourseIds: ['a', 'b', 'd'] }).status).toBe('fail');
+    expect(evaluate(labs, { completedCourseIds: ['a'] }).status).toBe('fail');
+    expect(evaluate(labs).status).toBe('fail');
+    // Unmodeled extra conditions still block pass; malformed flags review.
+    expect(evaluate({ ...labs, params: { ...labs.params, requires_approval: true } }, {
+      completedCourseIds: ['a', 'c'],
+    }).status).toBe('needs_review');
+    expect(evaluate({ ...labs, params: { ...labs.params, same_track_requires_third_lab: 'yes' } }, {
+      completedCourseIds: ['a', 'c'],
+    }).status).toBe('needs_review');
+  });
+
+  test('real EE labs rule: two tracks pass, same track fails, third lab in another track passes', () => {
+    const labs = eeSpec.course_rules.find(r => r.rule_id === 'labs-two-distinct-tracks')!;
+    // enforced_by is untouched by evaluation; flipping it stays an owner
+    // release-gate decision, so EE remains draft either way.
+    expect(labs.enforced_by).toBe('none');
+    const status = (ids: string[]) =>
+      evaluateDegreeRules([labs], { completedCourseIds: ids })[0].status;
+    expect(status(['0512-4490', '0512-4290'])).toBe('pass'); // computer_systems + signal_processing
+    expect(status(['0512-4490', '0512-4491'])).toBe('fail'); // both computer_systems
+    expect(status(['0512-4490', '0512-4491', '0512-4290'])).toBe('pass'); // + signal_processing
+    expect(status([])).toBe('fail');
   });
 
   test('exclusions span completed, current, and planned courses, including external counterparts', () => {
@@ -209,7 +249,7 @@ describe('generic degree rules', () => {
     const byId = Object.fromEntries(results.map(r => [r.rule_id, r.status]));
     expect(results).toHaveLength(eeSpec.course_rules.length);
     expect(byId['core-four-distinct-tracks']).toBe('fail');
-    expect(byId['labs-two-distinct-tracks']).toBe('needs_review');
+    expect(byId['labs-two-distinct-tracks']).toBe('fail'); // No labs selected yet: completeness, like core.
     expect(byId['excl-0512-4506-as-printed']).toBe('needs_review');
     expect(byId['year-0509-4010']).toBe('needs_review');
     expect(byId['english-two-courses']).toBe('needs_review');
