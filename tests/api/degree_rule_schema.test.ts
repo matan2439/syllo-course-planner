@@ -68,15 +68,17 @@ describe('degree rule schema', () => {
     }
   });
 
-  test('EE classification is pinned: 9 evaluated, 6 compound, 1 unresolved, 2 malformed, 3 unsupported', () => {
+  test('EE classification is pinned: 10 evaluated, 6 compound, 2 malformed, 3 unsupported', () => {
     expect(summarizeDegreeRules(eeRules)).toEqual({
-      evaluated: 9,
+      evaluated: 10,
       evaluated_with_unmodeled_params: 6,
-      unresolved_alternative: 1,
       malformed: 2,
       unsupported_kind: 3,
     });
     expect(byClassification(eeRules, 'evaluated')).toEqual([
+      // distinct_categories alternative route (third lab) is evaluated
+      // data now: ordinary and same-track-plus-third routes both check.
+      'labs-two-distinct-tracks',
       'excl-0512-4264-0368-3235',
       'excl-0512-1820-0368-2161',
       'excl-0512-4400-0512-4495',
@@ -100,7 +102,6 @@ describe('degree rule schema', () => {
       'duration-extension',
       'graduate-courses-max-2-per-semester',
     ]);
-    expect(byClassification(eeRules, 'unresolved_alternative')).toEqual(['labs-two-distinct-tracks']);
     expect(byClassification(eeRules, 'malformed')).toEqual([
       'excl-0512-4506-as-printed',
       'year-progression',
@@ -111,7 +112,6 @@ describe('degree rule schema', () => {
     expect(summarizeDegreeRules(meRules)).toEqual({
       evaluated: 5,
       evaluated_with_unmodeled_params: 4,
-      unresolved_alternative: 0,
       malformed: 1,
       unsupported_kind: 4,
     });
@@ -124,7 +124,6 @@ describe('degree rule schema', () => {
     expect(summarizeDegreeRules(csRules)).toEqual({
       evaluated: 0,
       evaluated_with_unmodeled_params: 1,
-      unresolved_alternative: 0,
       malformed: 1,
       unsupported_kind: 2,
     });
@@ -141,11 +140,15 @@ describe('degree rule schema', () => {
         { placements: rule.course_ids.map(courseId => ({ courseId, semesterId: 7 })) },
       ];
       const statuses = contexts.map(c => evaluateDegreeRules([rule], c)[0].status);
-      if (classification === 'unsupported_kind' || classification === 'malformed' ||
-          classification === 'unresolved_alternative') {
+      if (classification === 'unsupported_kind' || classification === 'malformed') {
         expect(statuses).toEqual(['needs_review', 'needs_review', 'needs_review']);
       } else if (classification === 'evaluated_with_unmodeled_params') {
         expect(statuses).not.toContain('pass');
+      } else if (rule.kind === 'distinct_categories') {
+        // Completeness minimum: empty fails, selecting every listed
+        // course meets the count and the distinct-category matching.
+        expect(statuses[0]).toBe('fail');
+        expect(statuses[1]).toBe('pass');
       } else {
         // Evaluated exclusion/timing rules do not require taking a course.
         expect(statuses[0]).toBe('pass');
