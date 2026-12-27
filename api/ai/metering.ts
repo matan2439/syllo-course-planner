@@ -28,6 +28,7 @@ import type OpenAI from 'openai';
 import { withDurableResponsesClient } from './agent/durable_responses_transport';
 import { createOpenAIResponsesWireDeps } from './agent/openai_wire_deps';
 import { createProviderBudgetStore } from './agent/provider_budget_store';
+import { siteTermsAdmission, siteTermsRolloutEnabled } from '../legal/site_terms_rollout';
 import { SOL_LIMITS } from './agent/response_budget';
 import { CREDITS_PER_REPLY } from '../../shared/billing/pricing';
 
@@ -46,7 +47,7 @@ export interface MeteredOperation {
   release(reason?: string): Promise<void>;
 }
 
-export type MeterRefusal = 'auth_required' | 'insufficient' | 'unavailable';
+export type MeterRefusal = 'auth_required' | 'insufficient' | 'unavailable' | 'terms_required' | 'terms_unavailable';
 
 const UNMETERED_DEV: MeteredOperation = { funding: 'unmetered_dev', deliver: async () => {}, release: async () => {} };
 
@@ -70,6 +71,8 @@ export async function withMeteredProviderClient<T>(
   const cap = providerCapabilities.get(meter);
   if (!cap || cap.used || cap.model !== model) throw new Error('Provider scope unavailable');
   cap.used = true;
+  const terms=await siteTermsAdmission(cap.sql,cap.userId);
+  if(terms==='required' || terms==='unavailable')throw new Error('Site terms unavailable');
   if (cap.exempt) return execute(undefined); // existing server-verified developer exemption
   const apiKey = (process.env.OPENAI_API_KEY ?? '').trim();
   if (model !== SOL_LIMITS.model || !apiKey) throw new Error('Provider scope unavailable');
@@ -81,7 +84,7 @@ export async function withMeteredProviderClient<T>(
 }
 
 /** Existing local scripts without a database may still opt into local runs. */
-export const localUnmeteredAgentAllowed = () => !deployed() && !(process.env.DATABASE_URL ?? '').trim();
+export const localUnmeteredAgentAllowed = () => !siteTermsRolloutEnabled() && !deployed() && !(process.env.DATABASE_URL ?? '').trim();
 
 let shared: BillingSql | null | undefined;
 /** A small shared pool for billing calls; null when no DATABASE_URL (local dev). */
@@ -118,10 +121,13 @@ export async function openMeteredOperation(
   deps: MeteringDeps = {},
 ): Promise<MeteredOperation | { refused: MeterRefusal }> {
   const sql = (deps.sql ?? billingSql)();
-  if (!sql) return (deps.deployed ?? deployed)() || Boolean((process.env.DATABASE_URL ?? '').trim())
+  if (!sql) return siteTermsRolloutEnabled() || (deps.deployed ?? deployed)() || Boolean((process.env.DATABASE_URL ?? '').trim())
     ? { refused: 'unavailable' } : UNMETERED_DEV;
   const userId = await (deps.verifyUser ?? verifiedUserId)(req, res);
   if (!userId) return { refused: 'auth_required' };
+  const terms=await siteTermsAdmission(sql,userId);
+  if(terms==='required')return {refused:'terms_required'};
+  if(terms==='unavailable')return {refused:'terms_unavailable'};
 
   const operationId = randomUUID();
   let status: string;
@@ -193,6 +199,8 @@ export async function openMeteredOperation(
 const REFUSALS: Record<MeterRefusal, { status: number; code: string; message_he: string }> = {
   auth_required: { status: 401, code: 'AUTH_REQUIRED', message_he: 'יש להתחבר (תפריט החשבון) כדי להשתמש בעוזר ה-AI.' },
   insufficient: { status: 402, code: 'INSUFFICIENT_CREDITS', message_he: 'אין מספיק קרדיטים. אפשר לרכוש קרדיטים מתפריט החשבון.' },
+  terms_required: {status:428,code:'SITE_TERMS_REQUIRED',message_he:'יש לאשר את תנאי השימוש המעודכנים לפני השימוש בעוזר.'},
+  terms_unavailable: {status:503,code:'SITE_TERMS_UNAVAILABLE',message_he:'לא ניתן לאמת את תנאי השימוש כרגע. נא לנסות שוב.'},
   unavailable: { status: 503, code: 'BILLING_UNAVAILABLE', message_he: 'לא ניתן לאמת קרדיטים כרגע. נא לנסות שוב.' },
 };
 

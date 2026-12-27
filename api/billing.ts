@@ -28,6 +28,7 @@ import {
 import { handleAdmin, isAdmin } from './billing/admin';
 import { processPaddleEvent, raiseAlert } from './billing/process_event';
 import { reconcile } from './billing/reconcile';
+import { siteTermsAdmission } from './legal/site_terms_rollout';
 import { legalReadyForLiveSales } from './billing/launch_gate';
 import { IMMEDIATE_SERVICE_CONSENT_VERSION, LEGAL_VERSIONS, type AcceptedTerms } from '../shared/billing/legal_versions';
 
@@ -115,6 +116,9 @@ export function createBillingHandler(deps: BillingDeps = {}) {
     let config: PaddleConfig;
     try { config = getConfig(); } catch { return fail(res, 503, 'BILLING_NOT_CONFIGURED'); }
     if (!salesOpen(config.environment)) return fail(res, 503, 'BILLING_LAUNCH_PENDING');
+    const termsAdmission=await siteTermsAdmission(sql,userId,deps.env ?? process.env);
+    if(termsAdmission==='required')return fail(res,428,'SITE_TERMS_REQUIRED');
+    if(termsAdmission==='unavailable')return fail(res,503,'SITE_TERMS_UNAVAILABLE');
     const body = (req.body ?? {}) as Json;
     const pkg = packageById(body.package_id, deps.env);
     if (!pkg) return fail(res, 400, 'UNKNOWN_PACKAGE');

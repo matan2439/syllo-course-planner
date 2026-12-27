@@ -1,8 +1,8 @@
 # Site terms durable receipts — offline draft only
 
-**Not a production migration, legal opinion, or publication.** This patch does
-not mount a route, enforce acceptance, register a release, access a hosted
-database, archive actual lawfully approved documents, or change checkout.
+**Not a production migration, legal opinion, or publication.** This patch now stages default-off server route/admission wiring (see final section), but
+does not activate acceptance, register a release, access a hosted database,
+archive actual lawfully approved documents, or change live checkout.
 Do not apply it or enable customer acceptance before the legal and operational
 review in the staged acceptance prototype.
 
@@ -68,3 +68,53 @@ testing, key handling, logging controls and incident response before enabling.
 
 Test locally against synthetic PGlite data; never register real legal
 documents or run this migration against production without separate approval.
+
+## Default-off server route and paid admission fixture (draft)
+
+The staged `api/site-terms.ts` handler now has explicit draft rewrites for
+`GET/POST /api/legal/site-terms` and `GET /legal/archive/:version`.
+**Do not activate:** there are no approved actual document bytes, release
+registration or configured rollout values. The client dialog and its
+status/acceptance contracts remain unmounted pending counsel and UX review.
+Absent exact rollout opt-in, status returns `{rollout:"off"}` without auth or
+database access, all mutations/archive paths refuse, and existing paid
+admission behavior is unchanged. Server opt-in requires matching operator
+approved fingerprint, scoped high-entropy owner HMAC secret and canonical
+HTTPS origin as well as the registered active pointer. Never enable the
+server before reviewed client integration, otherwise paid users would be
+blocked with no new acceptance UI.
+
+The draft 002 migration adds immutable private UTF-8 text archives, with
+payload size limit and no browser grants. It inserts no text. The runtime
+checks hashes of both exact archived documents before any acceptance status,
+checks the manifest fingerprint independently, binds each challenge to a
+verified account/release, and uses the existing transactional receipt store.
+It never resolves a guest/adopts a guest receipt. GET/status/archive browsing
+cannot accept, POST requires exact configured origin and JSON; an owner
+switch or changed release makes the old form invalid. Approved archived
+version paths serve verified bytes as plain text with nosniff and restrictive
+CSP. This does not authorize an archive format or actual legal publication.
+
+When explicitly enabled, paid AI credit reservation and provider scope
+recheck account receipt; new checkout requires acceptance before Paddle
+transaction creation. Failed/unavailable legal state never buys/sends an AI
+operation or creates a checkout. Existing checkout legal gate, purchase
+disclosures and immediate-service consent remain separate. History, balance,
+refund requests, account operations, webhook processing and reconciliation
+are not conditioned on platform assent. An already-started service is not
+retroactively invalidated.
+
+Tests use only synthetic PGlite records and mocked HTTP handlers: default
+off/no DB or auth IO, absent approval, missing/wrong archive bytes, exact
+archive text, cross-origin/guest rejection, unselected or owner-injected
+form rejection, owner-bound idempotent acceptance, stale release requiring
+fresh assent, paid meter and checkout refusal, continuation of history
+access and accepted meter admission. No hosted migration, real receipt,
+provider/Paddle request, or production environment setting was made.
+
+Remaining: counsel-approved exact text, archive format, privacy/retention,
+erasure and access rights, privileged publication procedure and database
+permissions, secret storage/rotation, client gate mounting in paid-use and
+purchase controls (account-switch, stale-version and focus/keyboard
+rehearsal), actual staging and live rollout approval. Do not enable the
+server until these are complete.
