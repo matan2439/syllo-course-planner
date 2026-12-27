@@ -1,5 +1,16 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import BuyCredits from './BuyCredits'
+import * as paddleClient from './paddle-client'
+
+jest.mock('../../../shared/billing/legal_versions', () => ({
+  ...jest.requireActual('../../../shared/billing/legal_versions'),
+  IMMEDIATE_SERVICE_CONSENT_VERSION: null,
+}))
+const setImmediateVersion = (value: string | null) => {
+  jest.requireMock('../../../shared/billing/legal_versions').IMMEDIATE_SERVICE_CONSENT_VERSION = value
+}
+
+afterEach(() => jest.restoreAllMocks())
 
 const PKG = { id: 'credits_small', name_he: 'חבילה קטנה', credits: 50, paddle_price_id: 'pri_small' }
 
@@ -29,6 +40,7 @@ function mockApi(statuses: Array<Record<string, unknown>>) {
 }
 
 beforeEach(() => {
+  setImmediateVersion(null)
   process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN = 'test_token'
   jest.useRealTimers()
 })
@@ -142,4 +154,132 @@ test('a case awaiting the customer keeps a way to answer', async () => {
   expect(await screen.findByText('בקשת החזר ממתינה לתשובתך')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'הוספת פרטים לבקשה' }))
   expect(screen.getByRole('textbox')).toBeInTheDocument()
+})
+
+
+test('buy is blocked until a current localized quote is visible and agreement resets on each dialog', async () => {
+  const { paddle } = installPaddle()
+  let releaseQuote: ((data: any) => void) | undefined
+  paddle.PricePreview.mockImplementationOnce(() => new Promise(resolve => { releaseQuote = resolve }))
+  jest.spyOn(paddleClient, 'loadPaddle').mockResolvedValue(paddle as any)
+  const calls = mockApi([])
+  render(<BuyCredits onBalanceChanged={() => {}} />)
+  fireEvent.click(screen.getByRole('button', {name:'קניית קרדיטים'}))
+  const buy = await screen.findByRole('button',{name:/50 AI credits/})
+  fireEvent.click(screen.getByRole('checkbox'))
+  expect(buy).toBeDisabled()
+  fireEvent.click(buy)
+  expect(calls.filter(c=>c.url==='/api/billing/checkout')).toHaveLength(0)
+  await act(async()=>releaseQuote!({data:{details:{lineItems:[{price:{id:'pri_small'},product:{name:'Syllo'},formattedTotals:{total:'₪20.00'}}]}}}))
+  expect(buy).toHaveTextContent('₪20.00')
+  expect(buy).toBeEnabled()
+  expect(screen.getByRole('link',{name:'תנאי השימוש'})).toHaveAttribute('href','/terms')
+  expect(screen.getByRole('link',{name:'מדיניות הפרטיות'})).toHaveAttribute('href','/privacy')
+  fireEvent.click(screen.getByRole('button',{name:'סגירה'}))
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  await screen.findByRole('button',{name:/50 AI credits/})
+  expect(screen.getByRole('checkbox')).not.toBeChecked()
+  expect(screen.getByRole('button',{name:/50 AI credits/})).toBeDisabled()
+})
+
+test('a failed or missing matching price quote never allows the package to be bought', async () => {
+  const { paddle }=installPaddle()
+  paddle.PricePreview.mockResolvedValueOnce({data:{details:{lineItems:[]}}})
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  const calls=mockApi([])
+  render(<BuyCredits onBalanceChanged={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  await screen.findByText(/לא ניתן היה לקבל מחיר עדכני/)
+  fireEvent.click(screen.getByRole('checkbox'))
+  const buy=screen.getByRole('button',{name:/50 AI credits/})
+  expect(buy).toBeDisabled()
+  fireEvent.click(buy)
+  expect(calls.filter(c=>c.url==='/api/billing/checkout')).toHaveLength(0)
+})
+
+test('approved versioned immediate-service consent remains a separate unchecked requirement',async()=>{
+  setImmediateVersion('immediate-service-approved-test')
+  const { paddle }=installPaddle()
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  const calls=mockApi([])
+  render(<BuyCredits onBalanceChanged={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  const buy=await screen.findByRole('button',{name:/50 AI credits/})
+  await waitFor(()=>expect(buy).toHaveTextContent('$5.00'))
+  const boxes=screen.getAllByRole('checkbox')
+  expect(boxes).toHaveLength(2)
+  expect(boxes[1]).not.toBeChecked()
+  fireEvent.click(boxes[0])
+  expect(buy).toBeDisabled()
+  fireEvent.click(boxes[1])
+  expect(buy).toBeEnabled()
+  fireEvent.click(buy)
+  await waitFor(()=>expect(calls.find(c=>c.url==='/api/billing/checkout')?.body).toMatchObject({accepted:true,immediate_service_consent:true}))
+})
+
+test('a closed sales gate has no buy button, but the purchase history remains available',async()=>{
+  const { paddle }=installPaddle()
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  const calls=mockApi([])
+  const fetchMock=global.fetch as jest.Mock
+  const base=fetchMock.getMockImplementation()!
+  fetchMock.mockImplementation(async (url:string,init?:RequestInit)=>url.startsWith('/api/billing/packages')
+    ? {ok:true,json:async()=>({ok:true,environment:'production',packages:[]})} as Response
+    : base(url,init))
+  render(<BuyCredits onBalanceChanged={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  await screen.findByText('רכישת קרדיטים אינה זמינה כרגע.')
+  expect(screen.getByTestId('purchase-history')).toBeInTheDocument()
+  expect(screen.queryByRole('button',{name:/AI credits/})).not.toBeInTheDocument()
+  expect(paddle.PricePreview).not.toHaveBeenCalled()
+  expect(calls.filter(c=>c.url==='/api/billing/checkout')).toHaveLength(0)
+})
+
+test('a late quote from a dismissed dialog cannot enable the next dialog', async()=>{
+  const {paddle}=installPaddle()
+  let oldQuote: ((v:any)=>void)|undefined
+  let newQuote: ((v:any)=>void)|undefined
+  paddle.PricePreview.mockImplementationOnce(()=>new Promise(resolve=>{oldQuote=resolve}))
+    .mockImplementationOnce(()=>new Promise(resolve=>{newQuote=resolve}))
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  const calls=mockApi([])
+  render(<BuyCredits onBalanceChanged={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  await waitFor(()=>expect(oldQuote).toBeDefined())
+  fireEvent.click(screen.getByRole('button',{name:'סגירה'}))
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  const buy=await screen.findByRole('button',{name:/50 AI credits/})
+  await waitFor(()=>expect(newQuote).toBeDefined())
+  fireEvent.click(screen.getByRole('checkbox'))
+  const quote=(total:string)=>({data:{details:{lineItems:[{price:{id:'pri_small'},product:{name:'Syllo'},formattedTotals:{total}}]}}})
+  await act(async()=>oldQuote!(quote('$1.00')))
+  expect(buy).not.toHaveTextContent('$1.00')
+  expect(buy).toBeDisabled()
+  fireEvent.click(buy)
+  expect(calls.filter(c=>c.url==='/api/billing/checkout')).toHaveLength(0)
+  await act(async()=>newQuote!(quote('$6.99')))
+  expect(buy).toHaveTextContent('$6.99')
+  expect(buy).toBeEnabled()
+})
+
+test('closing before the server transaction resolves cannot open a stale checkout',async()=>{
+  const {paddle}=installPaddle()
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  mockApi([])
+  let complete: ((r:Response)=>void)|undefined
+  const f=global.fetch as jest.Mock, base=f.getMockImplementation()!
+  f.mockImplementation((url:string,init?:RequestInit)=>url==='/api/billing/checkout'
+    ? new Promise(resolve=>{complete=resolve})
+    : base(url,init))
+  render(<BuyCredits onBalanceChanged={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'קניית קרדיטים'}))
+  const buy=await screen.findByRole('button',{name:/50 AI credits/})
+  await waitFor(()=>expect(buy).toHaveTextContent('$5.00'))
+  fireEvent.click(screen.getByRole('checkbox'))
+  fireEvent.click(buy)
+  expect(complete).toBeDefined()
+  fireEvent.click(screen.getByRole('button',{name:'סגירה'}))
+  await act(async()=>complete!({ok:true,json:async()=>({ok:true,transaction_id:'txn_late'})} as Response))
+  expect(paddle.Checkout.open).not.toHaveBeenCalled()
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
