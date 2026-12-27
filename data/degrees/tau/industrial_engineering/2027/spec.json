@@ -5,38 +5,342 @@
   "total_required_credits": 182.0,
   "degree_years": 4,
   "catalog_year_policy": "start_year",
-  "mandatory_courses": [],
+  "mandatory_courses": [
+    {
+      "course_id": "0509-1424",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1446",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1820",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-1804",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2847",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1445",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1447",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1827",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-1817",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-1818",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2803",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-1819",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2120",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2123",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2804",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3133",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3802",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2102",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2119",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2124",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3137",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3803",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4163",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2901",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3110",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3123",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3136",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4182",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-2122",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3124",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-3135",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4173",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4126",
+      "year": 3,
+      "semester": "either",
+      "placement_rule": "choose_one_allowed_semester"
+    },
+    {
+      "course_id": "0571-4152",
+      "year": 3,
+      "semester": "either",
+      "placement_rule": "choose_one_allowed_semester"
+    },
+    {
+      "course_id": "0571-3134",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4107",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4117",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0571-4116",
+      "year": 4,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    }
+  ],
   "categories": [
     {
       "category_id": "operations_systems",
       "name_he": "מקבץ תפעול מערכות",
-      "min_courses": null,
+      "min_courses": 0,
       "min_credits": null,
-      "course_ids": [],
-      "group": null
+      "course_ids": [
+        "0542-4125",
+        "0542-4422",
+        "0571-4153",
+        "0571-4159",
+        "0571-4164",
+        "0571-4174",
+        "0571-4185",
+        "0571-4193"
+      ],
+      "group": "clusters"
     },
     {
       "category_id": "management",
       "name_he": "מקבץ ניהול",
-      "min_courses": null,
+      "min_courses": 0,
       "min_credits": null,
-      "course_ids": [],
-      "group": null
+      "course_ids": [
+        "0571-4138",
+        "0571-4175",
+        "0571-4179",
+        "0571-4191",
+        "0571-4804",
+        "0571-4805",
+        "0571-4808",
+        "0571-4811",
+        "0571-4812"
+      ],
+      "group": "clusters"
     },
     {
       "category_id": "information_systems",
       "name_he": "מקבץ מערכות מידע",
-      "min_courses": null,
+      "min_courses": 0,
       "min_credits": null,
-      "course_ids": [],
+      "course_ids": [
+        "0571-4160",
+        "0571-4166",
+        "0571-4172",
+        "0571-4184",
+        "0571-4187",
+        "0571-4188",
+        "0571-4190",
+        "0571-4245",
+        "0571-4813"
+      ],
+      "group": "clusters"
+    },
+    {
+      "category_id": "elective_clusters",
+      "name_he": "מקבצי בחירה — סה\"כ",
+      "min_courses": 0,
+      "min_credits": 24.0,
+      "course_ids": [
+        "0542-4125",
+        "0542-4422",
+        "0571-4153",
+        "0571-4159",
+        "0571-4164",
+        "0571-4174",
+        "0571-4185",
+        "0571-4193",
+        "0571-4138",
+        "0571-4175",
+        "0571-4179",
+        "0571-4191",
+        "0571-4804",
+        "0571-4805",
+        "0571-4808",
+        "0571-4811",
+        "0571-4812",
+        "0571-4160",
+        "0571-4166",
+        "0571-4172",
+        "0571-4184",
+        "0571-4187",
+        "0571-4188",
+        "0571-4190",
+        "0571-4245",
+        "0571-4813"
+      ],
       "group": null
     },
     {
-      "category_id": "faculty_elective",
-      "name_he": "שנה ד' - קורס בחירה פקולטי",
-      "min_courses": null,
-      "min_credits": null,
-      "course_ids": [],
+      "category_id": "elective_clusters_core",
+      "name_he": "מקבצי בחירה — קורסי ליבה",
+      "min_courses": 0,
+      "min_credits": 15.0,
+      "course_ids": [
+        "0571-4153",
+        "0571-4164",
+        "0571-4185",
+        "0571-4193",
+        "0571-4138",
+        "0571-4811",
+        "0571-4160",
+        "0571-4166",
+        "0571-4172",
+        "0571-4190"
+      ],
       "group": null
     }
   ],
@@ -1150,8 +1454,8 @@
     "tau:8913:2026:body:hesbernosaf:e063fc3661c8": {
       "mapped_to": [
         "total_required_credits",
-        "known_gaps[mandatory-and-facts-not-mapped]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]",
+        "known_gaps[mandatory-hours-source-inconsistency]",
+        "categories[elective_clusters]",
         "general_requirement"
       ]
     },
@@ -1207,88 +1511,88 @@
       "not_planning_rule": "Program name: single-major Industrial Engineering and Management; the program identity, no planning constraint."
     },
     "tau:8913:2026:rama:1": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:10": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:10:kurs:0571-2901": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2901]"
     },
     "tau:8913:2026:rama:10:kurs:0571-2901:hearakurs:e43f879c6ec4": {
       "not_planning_rule": "Course schedule detail (4 meetings of 3 hours during the semester); no constraint on course selection or placement."
     },
     "tau:8913:2026:rama:10:kurs:0571-3110": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3110]"
     },
     "tau:8913:2026:rama:10:kurs:0571-3123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3123]"
     },
     "tau:8913:2026:rama:10:kurs:0571-3136": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3136]"
     },
     "tau:8913:2026:rama:10:kurs:0571-4126": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4126]"
     },
     "tau:8913:2026:rama:10:kurs:0571-4126:hearakurs:8c6e1d71ffda": {
       "mapped_to": "course_rules[concurrent-0571-4126-0571-4152]"
     },
     "tau:8913:2026:rama:10:kurs:0571-4152": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4152]"
     },
     "tau:8913:2026:rama:10:kurs:0571-4152:hearakurs:5a76801c4041": {
       "mapped_to": "course_rules[concurrent-0571-4126-0571-4152]"
     },
     "tau:8913:2026:rama:10:kurs:0571-4182": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4182]"
     },
     "tau:8913:2026:rama:11": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:11:kurs:0571-2122": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2122]"
     },
     "tau:8913:2026:rama:11:kurs:0571-3124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3124]"
     },
     "tau:8913:2026:rama:11:kurs:0571-3135": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3135]"
     },
     "tau:8913:2026:rama:11:kurs:0571-4126": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4126]"
     },
     "tau:8913:2026:rama:11:kurs:0571-4126:hearakurs:8c6e1d71ffda": {
       "mapped_to": "course_rules[concurrent-0571-4126-0571-4152]"
     },
     "tau:8913:2026:rama:11:kurs:0571-4152": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4152]"
     },
     "tau:8913:2026:rama:11:kurs:0571-4152:hearakurs:5a76801c4041": {
       "mapped_to": "course_rules[concurrent-0571-4126-0571-4152]"
     },
     "tau:8913:2026:rama:11:kurs:0571-4173": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4173]"
     },
     "tau:8913:2026:rama:12": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:12:kurs:0571-3134": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3134]"
     },
     "tau:8913:2026:rama:12:kurs:0571-4107": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4107]"
     },
     "tau:8913:2026:rama:12:kurs:0571-4107:hearakurs:d6306d301a19": {
       "not_planning_rule": "Direct-to-master's track students register for פרויקט 1/2 without taking them; that variant is out of scope for this single-major program, where the projects are mandatory listings."
     },
     "tau:8913:2026:rama:12:kurs:0571-4117": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4117]"
     },
     "tau:8913:2026:rama:13": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:13:kurs:0571-4116": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4116]"
     },
     "tau:8913:2026:rama:13:kurs:0571-4116:hearakurs:f10862e23a01": {
       "not_planning_rule": "Direct-to-master's track students register for פרויקט 1/2 without taking them; that variant is out of scope for this single-major program, where the projects are mandatory listings."
@@ -1296,343 +1600,363 @@
     "tau:8913:2026:rama:14": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:14:hesber:065b7d9c0e62": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0542-4125": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0542-4125]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0542-4125:hearakurs:2ee228e18498": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0542-4125]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0542-4422": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0542-4422]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0542-4422:hearakurs:4fed43867dec": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0542-4422]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4153": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4153]",
+        "categories[elective_clusters_core].course_ids[0571-4153]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4153:hearakurs:df7521b81c14": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4153]",
+        "categories[elective_clusters_core].course_ids[0571-4153]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4159": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4159]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4164": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4164]",
+        "categories[elective_clusters_core].course_ids[0571-4164]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4164:hearakurs:7f985e8b96d9": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4164]",
+        "categories[elective_clusters_core].course_ids[0571-4164]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4174": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4174]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4174:hearakurs:506cc5d29dee": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4174]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4185": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4185]",
+        "categories[elective_clusters_core].course_ids[0571-4185]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4185:hearakurs:1ed860179b2e": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4185]",
+        "categories[elective_clusters_core].course_ids[0571-4185]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4193": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4193]",
+        "categories[elective_clusters_core].course_ids[0571-4193]"
       ]
     },
     "tau:8913:2026:rama:14:kurs:0571-4193:hearakurs:df7521b81c14": {
       "mapped_to": [
         "categories[operations_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4193]",
+        "categories[elective_clusters_core].course_ids[0571-4193]"
       ]
     },
     "tau:8913:2026:rama:15": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:15:hesber:38026243b02e": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4138": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4138]",
+        "categories[elective_clusters_core].course_ids[0571-4138]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4138:hearakurs:c81262719a4b": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4138]",
+        "categories[elective_clusters_core].course_ids[0571-4138]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4175": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4175]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4175:hearakurs:506cc5d29dee": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4175]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4179": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4179]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4179:hearakurs:ba52e51a3b21": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4179]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4191": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4191]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4191:hearakurs:9e02e073bff9": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4191]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4804": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4804]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4804:hearakurs:506cc5d29dee": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4804]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4805": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4805]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4805:hearakurs:c1db0f7ea985": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4805]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4808": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4808]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4808:hearakurs:506cc5d29dee": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4808]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4811": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4811]",
+        "categories[elective_clusters_core].course_ids[0571-4811]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4811:hearakurs:c81262719a4b": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4811]",
+        "categories[elective_clusters_core].course_ids[0571-4811]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4812": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4812]"
       ]
     },
     "tau:8913:2026:rama:15:kurs:0571-4812:hearakurs:37b129a60484": {
       "mapped_to": [
         "categories[management]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4812]"
       ]
     },
     "tau:8913:2026:rama:16": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:16:hesber:d3ccccf4576c": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4160": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4160]",
+        "categories[elective_clusters_core].course_ids[0571-4160]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4160:hearakurs:dafddf79c98f": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4160]",
+        "categories[elective_clusters_core].course_ids[0571-4160]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4166": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4166]",
+        "categories[elective_clusters_core].course_ids[0571-4166]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4166:hearakurs:dafddf79c98f": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4166]",
+        "categories[elective_clusters_core].course_ids[0571-4166]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4172": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4172]",
+        "categories[elective_clusters_core].course_ids[0571-4172]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4172:hearakurs:dafddf79c98f": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4172]",
+        "categories[elective_clusters_core].course_ids[0571-4172]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4184": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4184]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4184:hearakurs:58d626765602": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4184]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4187": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4187]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4187:hearakurs:17dd47b97676": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4187]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4188": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4188]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4188:hearakurs:769c19a108bc": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4188]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4190": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4190]",
+        "categories[elective_clusters_core].course_ids[0571-4190]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4190:hearakurs:3b7f00220b4a": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4190]",
+        "categories[elective_clusters_core].course_ids[0571-4190]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4245": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4245]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4245:hearakurs:c1db0f7ea985": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4245]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4813": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4813]"
       ]
     },
     "tau:8913:2026:rama:16:kurs:0571-4813:hearakurs:389b9009d7af": {
       "mapped_to": [
         "categories[information_systems]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters].course_ids[0571-4813]"
       ]
     },
     "tau:8913:2026:rama:19": {
@@ -1648,7 +1972,7 @@
       ]
     },
     "tau:8913:2026:rama:2": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:20": {
       "mapped_to": [
@@ -1685,487 +2009,487 @@
     },
     "tau:8913:2026:rama:25": {
       "mapped_to": [
-        "categories[faculty_elective]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "known_gaps[cluster-minimums-nested-totals-check]",
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:25:hesber:07c06e65a526": {
       "mapped_to": [
-        "categories[faculty_elective]",
+        "known_gaps[cluster-minimums-nested-totals-check]",
         "course_rules[year-faculty-elective-nano-satellites]",
-        "known_gaps[cluster-minimums-and-core-not-mapped]"
+        "categories[elective_clusters]"
       ]
     },
     "tau:8913:2026:rama:3": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:4": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:5": {
-      "mapped_to": "known_gaps[cluster-minimums-and-core-not-mapped]"
+      "mapped_to": "categories[elective_clusters]"
     },
     "tau:8913:2026:rama:5:hesber:ea8e2ce46700": {
-      "mapped_to": "known_gaps[cluster-minimums-and-core-not-mapped]"
+      "mapped_to": "categories[elective_clusters]"
     },
     "tau:8913:2026:rama:6": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:6:kurs:0509-1424": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1424]"
     },
     "tau:8913:2026:rama:6:kurs:0509-1446": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1446]"
     },
     "tau:8913:2026:rama:6:kurs:0509-1820": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1820]"
     },
     "tau:8913:2026:rama:6:kurs:0571-1804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1804]"
     },
     "tau:8913:2026:rama:6:kurs:0571-2847": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2847]"
     },
     "tau:8913:2026:rama:7": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:7:kurs:0509-1445": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1445]"
     },
     "tau:8913:2026:rama:7:kurs:0509-1447": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1447]"
     },
     "tau:8913:2026:rama:7:kurs:0509-1827": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1827]"
     },
     "tau:8913:2026:rama:7:kurs:0509-1827:hearakurs:4a791b108fc8": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1827]"
     },
     "tau:8913:2026:rama:7:kurs:0571-1817": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1817]"
     },
     "tau:8913:2026:rama:7:kurs:0571-1818": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1818]"
     },
     "tau:8913:2026:rama:7:kurs:0571-2803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2803]"
     },
     "tau:8913:2026:rama:8": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:8:kurs:0571-1819": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1819]"
     },
     "tau:8913:2026:rama:8:kurs:0571-2120": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2120]"
     },
     "tau:8913:2026:rama:8:kurs:0571-2123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2123]"
     },
     "tau:8913:2026:rama:8:kurs:0571-2804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2804]"
     },
     "tau:8913:2026:rama:8:kurs:0571-3133": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3133]"
     },
     "tau:8913:2026:rama:8:kurs:0571-3802": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3802]"
     },
     "tau:8913:2026:rama:9": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:9:kurs:0571-2102": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2102]"
     },
     "tau:8913:2026:rama:9:kurs:0571-2102:hearakurs:f73524a2b114": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2102]"
     },
     "tau:8913:2026:rama:9:kurs:0571-2119": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2119]"
     },
     "tau:8913:2026:rama:9:kurs:0571-2124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2124]"
     },
     "tau:8913:2026:rama:9:kurs:0571-2124:hearakurs:eb1ea7188f3a": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2124]"
     },
     "tau:8913:2026:rama:9:kurs:0571-3137": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3137]"
     },
     "tau:8913:2026:rama:9:kurs:0571-3803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3803]"
     },
     "tau:8913:2026:rama:9:kurs:0571-4163": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4163]"
     },
     "tau:8913:2026:timetable:0509-1424": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1424]"
     },
     "tau:8913:2026:timetable:0509-1445": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1445]"
     },
     "tau:8913:2026:timetable:0509-1446": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1446]"
     },
     "tau:8913:2026:timetable:0509-1447": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1447]"
     },
     "tau:8913:2026:timetable:0509-1820": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1820]"
     },
     "tau:8913:2026:timetable:0509-1827": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1827]"
     },
     "tau:8913:2026:timetable:0542-4125": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0542-4125]"
     },
     "tau:8913:2026:timetable:0542-4422": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0542-4422]"
     },
     "tau:8913:2026:timetable:0571-1804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1804]"
     },
     "tau:8913:2026:timetable:0571-1817": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1817]"
     },
     "tau:8913:2026:timetable:0571-1818": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1818]"
     },
     "tau:8913:2026:timetable:0571-1819": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1819]"
     },
     "tau:8913:2026:timetable:0571-2102": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2102]"
     },
     "tau:8913:2026:timetable:0571-2119": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2119]"
     },
     "tau:8913:2026:timetable:0571-2120": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2120]"
     },
     "tau:8913:2026:timetable:0571-2122": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2122]"
     },
     "tau:8913:2026:timetable:0571-2123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2123]"
     },
     "tau:8913:2026:timetable:0571-2124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2124]"
     },
     "tau:8913:2026:timetable:0571-2803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2803]"
     },
     "tau:8913:2026:timetable:0571-2804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2804]"
     },
     "tau:8913:2026:timetable:0571-2847": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2847]"
     },
     "tau:8913:2026:timetable:0571-2901": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2901]"
     },
     "tau:8913:2026:timetable:0571-3110": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3110]"
     },
     "tau:8913:2026:timetable:0571-3123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3123]"
     },
     "tau:8913:2026:timetable:0571-3124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3124]"
     },
     "tau:8913:2026:timetable:0571-3133": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3133]"
     },
     "tau:8913:2026:timetable:0571-3134": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3134]"
     },
     "tau:8913:2026:timetable:0571-3135": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3135]"
     },
     "tau:8913:2026:timetable:0571-3136": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3136]"
     },
     "tau:8913:2026:timetable:0571-3137": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3137]"
     },
     "tau:8913:2026:timetable:0571-3802": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3802]"
     },
     "tau:8913:2026:timetable:0571-3803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3803]"
     },
     "tau:8913:2026:timetable:0571-4107": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4107]"
     },
     "tau:8913:2026:timetable:0571-4116": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4116]"
     },
     "tau:8913:2026:timetable:0571-4117": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4117]"
     },
     "tau:8913:2026:timetable:0571-4126": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4126]"
     },
     "tau:8913:2026:timetable:0571-4138": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4138]"
     },
     "tau:8913:2026:timetable:0571-4152": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4152]"
     },
     "tau:8913:2026:timetable:0571-4159": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4159]"
     },
     "tau:8913:2026:timetable:0571-4160": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4160]"
     },
     "tau:8913:2026:timetable:0571-4163": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4163]"
     },
     "tau:8913:2026:timetable:0571-4166": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4166]"
     },
     "tau:8913:2026:timetable:0571-4172": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4172]"
     },
     "tau:8913:2026:timetable:0571-4173": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4173]"
     },
     "tau:8913:2026:timetable:0571-4174": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4174]"
     },
     "tau:8913:2026:timetable:0571-4175": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4175]"
     },
     "tau:8913:2026:timetable:0571-4179": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4179]"
     },
     "tau:8913:2026:timetable:0571-4182": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4182]"
     },
     "tau:8913:2026:timetable:0571-4184": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4184]"
     },
     "tau:8913:2026:timetable:0571-4185": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4185]"
     },
     "tau:8913:2026:timetable:0571-4187": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4187]"
     },
     "tau:8913:2026:timetable:0571-4188": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4188]"
     },
     "tau:8913:2026:timetable:0571-4190": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4190]"
     },
     "tau:8913:2026:timetable:0571-4191": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4191]"
     },
     "tau:8913:2026:timetable:0571-4804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4804]"
     },
     "tau:8913:2026:timetable:0571-4808": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4808]"
     },
     "tau:8913:2026:timetable:0571-4811": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4811]"
     },
     "tau:8913:2026:timetable:0571-4812": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4812]"
     },
     "tau:8913:2026:timetable:0571-4813": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4813]"
     },
     "tau:ims:2026:0509-1424": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1424]"
     },
     "tau:ims:2026:0509-1445": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1445]"
     },
     "tau:ims:2026:0509-1446": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1446]"
     },
     "tau:ims:2026:0509-1447": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1447]"
     },
     "tau:ims:2026:0509-1820": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1820]"
     },
     "tau:ims:2026:0509-1827": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0509-1827]"
     },
     "tau:ims:2026:0542-4125": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0542-4125]"
     },
     "tau:ims:2026:0542-4422": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0542-4422]"
     },
     "tau:ims:2026:0571-1804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1804]"
     },
     "tau:ims:2026:0571-1817": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1817]"
     },
     "tau:ims:2026:0571-1818": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1818]"
     },
     "tau:ims:2026:0571-1819": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-1819]"
     },
     "tau:ims:2026:0571-2102": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2102]"
     },
     "tau:ims:2026:0571-2119": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2119]"
     },
     "tau:ims:2026:0571-2120": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2120]"
     },
     "tau:ims:2026:0571-2122": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2122]"
     },
     "tau:ims:2026:0571-2123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2123]"
     },
     "tau:ims:2026:0571-2124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2124]"
     },
     "tau:ims:2026:0571-2803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2803]"
     },
     "tau:ims:2026:0571-2804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2804]"
     },
     "tau:ims:2026:0571-2847": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2847]"
     },
     "tau:ims:2026:0571-2901": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-2901]"
     },
     "tau:ims:2026:0571-3110": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3110]"
     },
     "tau:ims:2026:0571-3123": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3123]"
     },
     "tau:ims:2026:0571-3124": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3124]"
     },
     "tau:ims:2026:0571-3133": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3133]"
     },
     "tau:ims:2026:0571-3134": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3134]"
     },
     "tau:ims:2026:0571-3135": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3135]"
     },
     "tau:ims:2026:0571-3136": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3136]"
     },
     "tau:ims:2026:0571-3137": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3137]"
     },
     "tau:ims:2026:0571-3802": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3802]"
     },
     "tau:ims:2026:0571-3803": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-3803]"
     },
     "tau:ims:2026:0571-4107": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4107]"
     },
     "tau:ims:2026:0571-4116": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4116]"
     },
     "tau:ims:2026:0571-4117": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4117]"
     },
     "tau:ims:2026:0571-4126": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4126]"
     },
     "tau:ims:2026:0571-4138": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4138]"
     },
     "tau:ims:2026:0571-4152": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4152]"
     },
     "tau:ims:2026:0571-4153": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4153]"
     },
     "tau:ims:2026:0571-4159": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4159]"
     },
     "tau:ims:2026:0571-4160": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4160]"
     },
     "tau:ims:2026:0571-4163": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4163]"
     },
     "tau:ims:2026:0571-4164": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4164]"
     },
     "tau:ims:2026:0571-4166": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4166]"
     },
     "tau:ims:2026:0571-4172": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4172]"
     },
     "tau:ims:2026:0571-4173": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4173]"
     },
     "tau:ims:2026:0571-4174": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4174]"
     },
     "tau:ims:2026:0571-4175": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4175]"
     },
     "tau:ims:2026:0571-4179": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4179]"
     },
     "tau:ims:2026:0571-4182": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "mandatory_courses[0571-4182]"
     },
     "tau:ims:2026:0571-4184": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4184]"
     },
     "tau:ims:2026:0571-4185": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4185]"
     },
     "tau:ims:2026:0571-4187": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4187]"
     },
     "tau:ims:2026:0571-4188": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4188]"
     },
     "tau:ims:2026:0571-4190": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4190]"
     },
     "tau:ims:2026:0571-4191": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4191]"
     },
     "tau:ims:2026:0571-4193": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[operations_systems].course_ids[0571-4193]"
     },
     "tau:ims:2026:0571-4245": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4245]"
     },
     "tau:ims:2026:0571-4804": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4804]"
     },
     "tau:ims:2026:0571-4805": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4805]"
     },
     "tau:ims:2026:0571-4808": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4808]"
     },
     "tau:ims:2026:0571-4811": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4811]"
     },
     "tau:ims:2026:0571-4812": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[management].course_ids[0571-4812]"
     },
     "tau:ims:2026:0571-4813": {
-      "mapped_to": "known_gaps[mandatory-and-facts-not-mapped]"
+      "mapped_to": "categories[information_systems].course_ids[0571-4813]"
     }
   },
   "source_conflicts": [
@@ -2349,9 +2673,10 @@
   ],
   "known_gaps": [
     {
-      "gap_id": "mandatory-and-facts-not-mapped",
-      "description": "The 152 ש\"ס mandatory total is verified from the program text, but the mandatory course list by year/semester is not mapped into mandatory_courses yet, and official course facts (credits, offering semesters, assessment, prerequisites) have not been refreshed for this program.",
+      "gap_id": "mandatory-hours-source-inconsistency",
+      "description": "Mandatory list mapped: 38 unique courses by year/semester from the official tcid=8913 listings (0571-4126/0571-4152 in either semester of year 3, half cohort each). The program text states 152 ש\"ס mandatory and the year sections sum to 152 ש\"ס, but the unique listings sum to 154 weekly hours (shaotuni) / 144 weighted (mishkal, matching the year mishkal totals 51+47+33+13); the 2-hour weekly discrepancy is in the official source and is recorded, not reconciled by editing course data. Official facts were refreshed live 2026-12-27 for all 64 referenced courses (data/official/tau_course_facts_2026.json, tcid 8913: credits/weekly hours match the listings exactly, 59 offered, 5 cluster courses not offered in תשפ\"ז exactly as their listing notes state). Four year-2 mandatory courses are timetabled in the opposite semester to the program structure (0571-2804/0571-3802 structure A timetable B; 0571-2119/0571-3137 structure B timetable A), so check_mandatory_offered warns on them until boards encode the effective offering. IMS items in the committed evidence remain not_fetched (offline collection); the facts snapshot itself is live-fetched.",
       "source_ids": [
+        "tau:8913:2026:body:hesbernosaf:e063fc3661c8",
         "tau:8913:2026:rama:1",
         "tau:8913:2026:rama:2",
         "tau:8913:2026:rama:3",
@@ -2359,14 +2684,11 @@
       ]
     },
     {
-      "gap_id": "cluster-minimums-and-core-not-mapped",
-      "description": "Verified totals: 24 ש\"ס from the three elective clusters with at least 15 ש\"ס from core courses, and a year-4 faculty-elective section (0-3 ש\"ס). The categories are recorded by name only, with no minimums and no course_ids, until the core/enrichment tagging and the exact mapping to group_minimums/category fields are read from the full text; no minimum is copied from the 184/190/191 catalogs.",
+      "gap_id": "cluster-minimums-nested-totals-check",
+      "description": "Cluster minimums are mapped as generic categories (elective_clusters min_credits=24 ש\"ס over all 26 cluster courses, elective_clusters_core min_credits=15 ש\"ס over the 10 core-tagged courses, per-cluster pools with group=clusters). The nested 15-inside-24 minimum is double-counted by check_totals (144 mandatory mishkal + 24 + 15 + 6 general = 189 > 182), so the totals gate fails until the generic check accounts for subset categories; the data itself is the official rule and is not weakened to pass the gate. The year-4 faculty-elective nano-satellites course (0-3 ש\"ס, counts toward the cluster quota, no course code in the tree) stays a course_rule only, with no empty category.",
       "source_ids": [
-        "tau:8913:2026:rama:5",
-        "tau:8913:2026:rama:14",
-        "tau:8913:2026:rama:15",
-        "tau:8913:2026:rama:16",
-        "tau:8913:2026:rama:25"
+        "tau:8913:2026:rama:5:hesber:ea8e2ce46700",
+        "tau:8913:2026:rama:25:hesber:07c06e65a526"
       ]
     },
     {
