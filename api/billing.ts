@@ -5,6 +5,7 @@
  *
  *   GET  /api/billing/packages   public: purchasable packages (no prices — Paddle shows those)
  *   POST /api/billing/checkout   signed-in: create the Paddle transaction server-side
+ *   GET/POST /api/billing/resume signed-in: verify/resume an existing owned checkout
  *   POST /api/billing/webhook    Paddle only: signature-verified events
  *   GET  /api/billing/status     signed-in: one of MY checkouts (after Paddle.js reports success)
  *   GET  /api/billing/me         signed-in: my balance and per-purchase consumed / unused
@@ -152,6 +153,53 @@ export function createBillingHandler(deps: BillingDeps = {}) {
     }
   }
 
+  // A Paddle default-link URL is not authorization. Never resume another
+  // buyer's checkout or a previously approved but superseded purchase.
+  async function resume(req: VercelRequest, res: VercelResponse, userId: string, sql: BillingSql) {
+    let config: PaddleConfig;
+    try { config = getConfig(); } catch { return fail(res, 503, 'BILLING_NOT_CONFIGURED'); }
+    if (!salesOpen(config.environment)) return fail(res, 503, 'BILLING_LAUNCH_PENDING');
+    const isPost = req.method === 'POST';
+    const body = (req.body ?? {}) as Json;
+    const txnId = isPost ? body.transaction_id : req.query?.transaction_id;
+    if (typeof txnId !== 'string' || !/^txn_[0-9a-z]{26}$/.test(txnId)) return fail(res, 404, 'NOT_FOUND');
+    if (isPost) {
+      if (!String(req.headers['content-type'] ?? '').includes('application/json')) return fail(res, 415, 'JSON_REQUIRED');
+      if (body.disclosure_version !== LEGAL_VERSIONS.purchaseDisclosure || body.accepted !== true) return fail(res, 400, 'DISCLOSURE_REQUIRED');
+      if (IMMEDIATE_SERVICE_CONSENT_VERSION && body.immediate_service_consent !== true) return fail(res, 400, 'CONSENT_REQUIRED');
+    }
+    const [pay] = await sql.unsafe(
+      `SELECT p.id, p.package_id, p.package_version, p.credits_purchased, p.paddle_price_id, p.terms, p.checkout_state,
+              p.dispute_state, p.lot_id, pr.payment_risk_state
+         FROM public.payments p JOIN public.profiles pr ON pr.id = p.user_id
+         WHERE p.user_id = $1 AND p.paddle_transaction_id = $2 AND p.environment = $3
+           AND p.created_at > now() - interval '30 days'`, [userId, txnId, config.environment]);
+    if (!pay) return fail(res, 404, 'NOT_FOUND');
+    if (pay.payment_risk_state === 'payment_risk_restricted') return fail(res, 403, 'PURCHASE_RESTRICTED');
+    const pkg = packageById(pay.package_id, deps.env);
+    const terms = pay.terms && typeof pay.terms === 'object' ? pay.terms as Record<string, unknown> : null;
+    if (!pkg || Number(pay.package_version) !== pkg.version || Number(pay.credits_purchased) !== pkg.credits
+      || pay.paddle_price_id !== pkg.paddlePriceId || (pay.checkout_state !== 'checkout_created' && pay.checkout_state !== 'failed')
+      || pay.dispute_state !== 'none' || pay.lot_id != null || !terms || terms.supplier_terms !== LEGAL_VERSIONS.supplierTerms
+      || terms.refund_policy !== LEGAL_VERSIONS.refundPolicy || terms.privacy_policy !== LEGAL_VERSIONS.privacyPolicy
+      || terms.purchase_disclosure !== LEGAL_VERSIONS.purchaseDisclosure
+      || terms.immediate_service_consent !== IMMEDIATE_SERVICE_CONSENT_VERSION
+      || typeof terms.accepted_at !== 'string' || !Number.isFinite(Date.parse(terms.accepted_at))) return fail(res, 409, 'CHECKOUT_NOT_RESUMABLE');
+    if (!isPost) return res.status(200).json({ ok: true, package: { id: pkg.id, name_he: pkg.nameHe, credits: pkg.credits, paddle_price_id: pkg.paddlePriceId } });
+    // Verify the original provider transaction just before returning the ID.
+    // This never creates a new provider transaction, debits or grants credits.
+    let txn: Record<string, any>;
+    try { txn = await getApi(config).getTransaction(txnId); }
+    catch { return fail(res, 502, 'CHECKOUT_UNAVAILABLE'); }
+    const items = txn?.items;
+    if (txn?.id !== txnId || !['draft','ready'].includes(txn.status) || txn.collection_mode !== 'automatic'
+      || txn.discount_id !== null || txn.custom_data?.syllo_user_id !== userId
+      || txn.custom_data?.syllo_payment_id !== String(pay.id) || !Array.isArray(items) || items.length !== 1
+      || (items[0]?.price?.id ?? items[0]?.price_id) !== pkg.paddlePriceId || items[0]?.quantity !== 1)
+      return fail(res, 409, 'CHECKOUT_NOT_RESUMABLE');
+    return res.status(200).json({ ok: true, transaction_id: txnId });
+  }
+
   async function status(req: VercelRequest, res: VercelResponse, userId: string, sql: BillingSql) {
     const txnId = String(req.query?.transaction_id ?? '');
     const [row] = await sql.unsafe(
@@ -284,12 +332,13 @@ export function createBillingHandler(deps: BillingDeps = {}) {
       if (route === 'reconcile' && req.method === 'GET') { await cron(req, res); return; }
       if (route.startsWith('admin/')) { await admin(route.slice('admin/'.length), req, res); return; }
       const routes: Record<string, string> = { checkout: 'POST', status: 'GET', me: 'GET', 'refund-request': 'POST' };
-      if (routes[route] !== req.method) { fail(res, 404, 'NOT_FOUND'); return; }
+      if (!(route === 'resume' && (req.method === 'GET' || req.method === 'POST')) && routes[route] !== req.method) { fail(res, 404, 'NOT_FOUND'); return; }
       const userId = await verifyUser(req, res);
       if (!userId) { fail(res, 401, 'SIGN_IN_REQUIRED'); return; }
       const sql = getSql();
       if (!sql) { fail(res, 503, 'DATABASE_UNAVAILABLE'); return; }
       if (route === 'checkout') await checkout(req, res, userId, sql);
+      else if (route === 'resume') await resume(req, res, userId, sql);
       else if (route === 'status') await status(req, res, userId, sql);
       else if (route === 'refund-request') await refundRequest(req, res, userId, sql);
       else await me(res, userId, sql);

@@ -1,0 +1,9 @@
+# Existing Paddle payment links
+
+Paddle's default payment link appends `_ptxn`. Its script automatically opens that transaction at initialization, so Syllo must not initialize the script with an unverified parameter. Reference: https://developer.paddle.com/build/transactions/default-payment-link/
+
+The pricing page offers an explicit resume action rather than automatically opening the checkout. Signed-out customers use the existing sign-in flow. The read-only resume endpoint checks the current launch gate, authenticated owner, deployment environment, transaction age, risk state, pending local payment, package mapping and exact previously recorded purchase terms. It returns only the package. The URL parameter is removed after this check and before Paddle initializes. A current display quote and a fresh acknowledgment are required before the POST. This second request repeats the local checks, fetches the original Paddle transaction, and requires a ready/draft automatic checkout with identical owner/payment binding, price and quantity and no discount. It never creates a transaction or changes credits. A completed, restricted, stale or altered transaction is not reopened.
+
+The original acceptance receipt is retained. The fresh checkbox is an additional UI/request guard, not a substitute for versioned purchase or site terms. PricePreview is a current localized display estimate; the actual amount for an existing transaction is shown by Paddle itself before payment. Verified webhook settlement still remains the only source of credit grants.
+
+This is a code change and offline test, not authorization to activate Live sales or modify the default payment link. Real sandbox end-to-end checkout, legal review, payout setup, revenue/cost guard integration and verification of approved settings still precede a commercial launch.

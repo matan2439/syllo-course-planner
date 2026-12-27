@@ -25,11 +25,15 @@ let ready: Promise<PaddleGlobal> | null = null
 
 /** Loads and initializes Paddle.js once; later calls only swap the event listener. */
 export function loadPaddle(onEvent: (event: PaddleEventData) => void): Promise<PaddleGlobal> {
+  // Paddle.js automatically opens _ptxn on Initialize. The owned-link
+  // flow removes it only after the server validated the pending checkout.
+  if (new URL(window.location.href).searchParams.has('_ptxn')) return Promise.reject(new Error('Unverified checkout link'))
   listener = onEvent
   ready ??= new Promise<PaddleGlobal>((resolve, reject) => {
     const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
     if (!token) { reject(new Error('Paddle is not configured')); return }
     const init = () => {
+      if (new URL(window.location.href).searchParams.has('_ptxn')) { ready = null; reject(new Error('Unverified checkout link')); return }
       const paddle = window.Paddle
       if (!paddle) { reject(new Error('Paddle.js failed to load')); return }
       if (process.env.NEXT_PUBLIC_PADDLE_ENV !== 'production') paddle.Environment.set('sandbox')
