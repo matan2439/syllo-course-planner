@@ -5,6 +5,7 @@
  */
 import OpenAI from 'openai';
 import { usageFromAgentRun, type OperationUsage } from '../credits';
+import { withMeteredProviderClient, localUnmeteredAgentAllowed, type MeteredOperation } from '../metering';
 import { usageCompatFetch } from './openai_usage_compat';
 import {
   Agent,
@@ -80,6 +81,9 @@ export interface PlannerAgentDeps {
   onTextDelta?: (text: string) => void | Promise<void>;
   /** Wall-clock budget for the agent run; tests shorten it. */
   deadlineMs?: number;
+  /** The actual server-owned metering capability, never request JSON. */
+  meter?: MeteredOperation;
+  signal?: AbortSignal;
 }
 
 export function agentModelName(): string {
@@ -138,7 +142,9 @@ export function toInputItems(transcript: readonly ConversationTurn[], profile?: 
 }
 
 /** Tracing would send student data to OpenAI's trace store; opt-in only. */
-export function createAgentRunner(): Runner {
+function createAgentRunner(client?: OpenAI): Runner {
+  if (client) return new Runner({modelProvider:new OpenAIProvider({openAIClient:client,useResponses:true}),
+    tracingDisabled:true,traceIncludeSensitiveData:false});
   const apiKey = (process.env.OPENAI_API_KEY ?? '').trim();
   return new Runner({
     tracingDisabled: process.env.AI_AGENT_TRACING !== 'true',
@@ -148,11 +154,27 @@ export function createAgentRunner(): Runner {
   });
 }
 
+export async function withAgentRunner<T>(
+  model: string | Model, meter: MeteredOperation | undefined, run: (runner: Runner) => Promise<T>,
+): Promise<T> {
+  if (meter) {
+    if (typeof model !== 'string') throw new Error('Provider scope unavailable');
+    return withMeteredProviderClient(meter,model,client=>run(createAgentRunner(client)));
+  }
+  // A scripted model is an explicit internal dependency for offline tests.
+  // No route can choose one from its request. Real models require a metered
+  // capability except the pre-existing local/no-database script mode.
+  if (typeof model !== 'string') return run(new Runner({tracingDisabled:true,traceIncludeSensitiveData:false}));
+  if (!localUnmeteredAgentAllowed()) throw new Error('Provider scope unavailable');
+  return run(createAgentRunner());
+}
+
 export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAgentDeps = {}): Promise<PlannerAgentResult> {
   const { session } = input;
-  const runner = createAgentRunner();
+  const model = deps.model ?? agentModelName();
   let streamed = '';
-  const deadline = AbortSignal.timeout(deps.deadlineMs ?? AGENT_DEADLINE_MS);
+  const deadline = AbortSignal.any([AbortSignal.timeout(deps.deadlineMs ?? AGENT_DEADLINE_MS),
+    ...(deps.signal ? [deps.signal] : [])]);
   let runUsage = (): OperationUsage => ({});
   // Out of steps or time is not an outage: keep what was said and let the student narrow it.
   // Partial text the student receives is delivered service and is charged; the bare note is free.
@@ -166,73 +188,75 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
     };
   };
   try {
-    const result = await runner.run(
-      createCopilotAgent('plan', deps.model ?? agentModelName()),
-      toInputItems(input.transcript, input.preferenceProfile),
-      { context: session, maxTurns: MAX_TURNS, stream: true, signal: deadline },
-    );
-    runUsage = () => usageFromAgentRun(result.state.usage);
-    for await (const event of result) {
-      if (event.type === 'raw_model_stream_event' && event.data.type === 'output_text_delta') {
-        streamed += event.data.delta;
-        await deps.onTextDelta?.(event.data.delta);
+    return await withAgentRunner(model,deps.meter,async runner=>{
+      const result = await runner.run(
+        createCopilotAgent('plan', model),
+        toInputItems(input.transcript, input.preferenceProfile),
+        { context: session, maxTurns: MAX_TURNS, stream: true, signal: deadline },
+      );
+      runUsage = () => usageFromAgentRun(result.state.usage);
+      for await (const event of result) {
+        if (event.type === 'raw_model_stream_event' && event.data.type === 'output_text_delta') {
+          streamed += event.data.delta;
+          await deps.onTextDelta?.(event.data.delta);
+        }
       }
-    }
-    await result.completed;
-    const spoken = extractAllTextOutput(result.newItems).trim();
-    const events = [...session.events];
+      await result.completed;
+      const spoken = extractAllTextOutput(result.newItems).trim();
+      const events = [...session.events];
 
-    if (session.question) {
-      const messageHe = spoken || session.question.questionHe;
+      if (session.question) {
+        const messageHe = spoken || session.question.questionHe;
+        events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
+        const questionId = session.question.questionId;
+        events.push({
+          type: 'clarification',
+          question_he: session.question.questionHe,
+          ...(questionId ? {
+            question_id: questionId,
+            answer_type: questionId === 'max_weekly_hours' || questionId === 'degree_year' ? 'number' as const
+              : questionId === 'track_or_focus' ? 'text' as const : 'course_id_list' as const,
+          } : {}),
+          ...(session.question.optionsHe.length >= 2 ? { options_he: session.question.optionsHe } : {}),
+        });
+        return { outcome: 'conversation', nextAction: 'ask', messageHe, events, usage: usageFromAgentRun(result.state.usage) };
+      }
+
+      if (session.submission) {
+        const { summaryHe, tradeoffsHe, unresolvedConflictsHe, projectedPlacements } = session.submission;
+        const withTradeoffs = tradeoffsHe.length
+          ? `${summaryHe}\n\nמה לא הצלחתי לכבד במלואו:\n${tradeoffsHe.map((line) => `• ${line}`).join('\n')}`
+          : summaryHe;
+        // The server, not the model, states that a partial plan is not valid.
+        const withConflicts = unresolvedConflictsHe?.length
+          ? `${withTradeoffs}\n\n**התוכנית חלקית ואינה תקינה במלואה** — נשארה התנגשות שרק אתם יכולים להכריע בה:\n${unresolvedConflictsHe.map((line) => `• ${line}`).join('\n')}`
+          : withTradeoffs;
+        // The server, not the model, says that part of the plan rests on an estimate.
+        const messageHe = projectedPlacements?.length ? `${withConflicts}\n\n${PROJECTED_NOTE_HE}` : withConflicts;
+        events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
+        return {
+          outcome: 'proposal',
+          messageHe,
+          summaryHe,
+          tradeoffsHe,
+          events,
+          draftPlan: session.worker.getPlan(),
+          validation: session.worker.validateCandidate(),
+          ...(unresolvedConflictsHe?.length ? { unresolvedConflictsHe } : {}),
+          ...(projectedPlacements?.length ? { projectedPlacements } : {}),
+          usage: usageFromAgentRun(result.state.usage),
+        };
+      }
+
+      if (deadline.aborted) {
+        console.warn('[ai/planner-agent] deadline reached');
+        return stoppedEarly();
+      }
+      const answer = (typeof result.finalOutput === 'string' && result.finalOutput.trim()) || spoken;
+      const messageHe = answer || 'לא הצלחתי לנסח תשובה. אפשר לנסות לנסח את הבקשה אחרת?';
       events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
-      const questionId = session.question.questionId;
-      events.push({
-        type: 'clarification',
-        question_he: session.question.questionHe,
-        ...(questionId ? {
-          question_id: questionId,
-          answer_type: questionId === 'max_weekly_hours' || questionId === 'degree_year' ? 'number' as const
-            : questionId === 'track_or_focus' ? 'text' as const : 'course_id_list' as const,
-        } : {}),
-        ...(session.question.optionsHe.length >= 2 ? { options_he: session.question.optionsHe } : {}),
-      });
-      return { outcome: 'conversation', nextAction: 'ask', messageHe, events, usage: usageFromAgentRun(result.state.usage) };
-    }
-
-    if (session.submission) {
-      const { summaryHe, tradeoffsHe, unresolvedConflictsHe, projectedPlacements } = session.submission;
-      const withTradeoffs = tradeoffsHe.length
-        ? `${summaryHe}\n\nמה לא הצלחתי לכבד במלואו:\n${tradeoffsHe.map((line) => `• ${line}`).join('\n')}`
-        : summaryHe;
-      // The server, not the model, states that a partial plan is not valid.
-      const withConflicts = unresolvedConflictsHe?.length
-        ? `${withTradeoffs}\n\n**התוכנית חלקית ואינה תקינה במלואה** — נשארה התנגשות שרק אתם יכולים להכריע בה:\n${unresolvedConflictsHe.map((line) => `• ${line}`).join('\n')}`
-        : withTradeoffs;
-      // The server, not the model, says that part of the plan rests on an estimate.
-      const messageHe = projectedPlacements?.length ? `${withConflicts}\n\n${PROJECTED_NOTE_HE}` : withConflicts;
-      events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
-      return {
-        outcome: 'proposal',
-        messageHe,
-        summaryHe,
-        tradeoffsHe,
-        events,
-        draftPlan: session.worker.getPlan(),
-        validation: session.worker.validateCandidate(),
-        ...(unresolvedConflictsHe?.length ? { unresolvedConflictsHe } : {}),
-        ...(projectedPlacements?.length ? { projectedPlacements } : {}),
-        usage: usageFromAgentRun(result.state.usage),
-      };
-    }
-
-    if (deadline.aborted) {
-      console.warn('[ai/planner-agent] deadline reached');
-      return stoppedEarly();
-    }
-    const answer = (typeof result.finalOutput === 'string' && result.finalOutput.trim()) || spoken;
-    const messageHe = answer || 'לא הצלחתי לנסח תשובה. אפשר לנסות לנסח את הבקשה אחרת?';
-    events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
-    return { outcome: 'conversation', messageHe, events, ...(answer ? { usage: usageFromAgentRun(result.state.usage) } : {}) };
+      return { outcome: 'conversation', messageHe, events, ...(answer ? { usage: usageFromAgentRun(result.state.usage) } : {}) };
+    });
   } catch (error) {
     if (error instanceof MaxTurnsExceededError || deadline.aborted) {
       console.warn(`[ai/planner-agent] ${deadline.aborted ? 'deadline' : 'max turns'} reached`);

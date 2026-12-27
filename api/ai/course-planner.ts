@@ -30,7 +30,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import type { LanguageModel } from 'ai';
 import { z } from 'zod';
 import { streamCourseAdvisor } from './agent/course_advisor';
-import { agentModelName } from './agent/planner_agent';
+import { agentModelName, withAgentRunner } from './agent/planner_agent';
 import { openMeteredOperation, sendMeterRefusal, type MeteredOperation } from './metering';
 import type { OperationUsage } from './credits';
 
@@ -296,7 +296,8 @@ async function pipeTextStream(
   // ── Peek at the first chunk ──────────────────────────────────────────────
   let first: ReadableStreamReadResult<string>;
   try {
-    first = await reader.read();
+    do { first = await reader.read(); }
+    while (!first.done && !first.value.trim());
   } catch (err) {
     // Provider threw on first read — classify and return JSON error
     classifyAndSendProviderError(res, err, provider);
@@ -340,9 +341,8 @@ async function pipeTextStream(
     }
   } catch (err) {
     console.error('[ai] mid-stream error:', err instanceof Error ? err.message : String(err));
-  } finally {
-    res.end();
   }
+  // The caller ends the HTTP stream only AFTER durable run closure.
   return true;
 }
 
@@ -424,34 +424,52 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   if (!meter) return;
 
   let delivered = false;
+  let wroteResponse = false;
+  const disconnect = new AbortController();
+  const onClose = () => disconnect.abort();
+  res.once?.('close',onClose);
   let usage: (() => OperationUsage | undefined) | undefined;
   try {
-    const advisor = await streamCourseAdvisor({
-      message,
-      programId: program_id,
-      planContext: plan_context as Record<string, unknown>,
-      courseContext: course_context,
-      courseId: course_id,
-      history,
-      preferences,
-    }).catch((err) => {
-      classifyAndSendProviderError(res, err, 'openai');
-      return null;
+    await withAgentRunner(modelName,meter,async runner=>{
+      const advisor = await streamCourseAdvisor({
+        message,
+        programId: program_id,
+        planContext: plan_context as Record<string, unknown>,
+        courseContext: course_context,
+        courseId: course_id,
+        history,
+        preferences,
+      },{model:modelName,runner,signal:disconnect.signal}).catch((err) => {
+        wroteResponse=true;
+        classifyAndSendProviderError(res, err, 'openai');
+        return null;
+      });
+      if (!advisor) return;
+      usage = advisor.usage;
+      // Settle the run's promise so a late failure is logged, never unhandled.
+      const completed = advisor.completed.catch((err) => {
+        console.error('[ai] course advisor run failed:', err instanceof Error ? err.message : String(err));
+      });
+      console.log('[ai] stream started');
+      delivered = await pipeTextStream(res, advisor.textStream, 'openai', () => {
+        if (disconnect.signal.aborted) throw new Error('Client disconnected');
+        return meter.deliver();
+      });
+      wroteResponse=true;
+      if (!delivered) disconnect.abort();
+      await completed;
+      const finalUsage = delivered ? usage?.() : undefined;
+      if (finalUsage && meter.recordUsage) await meter.recordUsage(finalUsage).catch((err) => {
+        console.error('[ai] usage recording failed:', err instanceof Error ? err.message : String(err));
+      });
     });
-    if (!advisor) return;
-    usage = advisor.usage;
-    // Settle the run's promise so a late failure is logged, never unhandled.
-    const completed = advisor.completed.catch((err) => {
-      console.error('[ai] course advisor run failed:', err instanceof Error ? err.message : String(err));
-    });
-    console.log('[ai] stream started');
-    delivered = await pipeTextStream(res, advisor.textStream, 'openai', () => meter.deliver());
-    await completed;
-    const finalUsage = delivered ? usage?.() : undefined;
-    if (finalUsage && meter.recordUsage) await meter.recordUsage(finalUsage).catch((err) => {
-      console.error('[ai] usage recording failed:', err instanceof Error ? err.message : String(err));
-    });
+  } catch (err) {
+    console.error('[ai] course advisor provider scope failed');
+    if (!wroteResponse && !res.headersSent) sendMeterRefusal(res,'unavailable');
   } finally {
+    disconnect.abort();
+    res.off?.('close',onClose);
+    if (delivered) res.end();
     // One credit per answer that reached the student (they keep what they saw);
     // an empty or failed run returns the reserved credit.
     if (!delivered) await meter.release('no_reply');

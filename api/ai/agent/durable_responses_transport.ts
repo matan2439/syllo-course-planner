@@ -1,5 +1,5 @@
 /**
- * Offline staged SDK/transport integration. No endpoint mounts this module.
+ * Offline-tested SDK/transport integration. Draft route wiring only.
  * The caller must supply its server-owned metered identity, an exact count
  * implementation, and a trusted single-attempt raw fetch (no retry wrapper).
  */
@@ -18,6 +18,14 @@ const deadlineMs = 240_000; // shorter than the DB's fixed five minute lease
 const terminalTypes = new Set(['response.completed','response.incomplete','response.failed']);
 const record = (v: unknown): v is JsonObject => typeof v === 'object' && v !== null && !Array.isArray(v);
 const positiveInt = (v: unknown): v is number => Number.isSafeInteger(v) && Number(v) > 0;
+// The SDK may otherwise loop repeatedly on a completed but empty provider
+// output (observed up to maxTurns). Charge known provider cost, not user credit,
+// and stop generation rather than spend the customer's risk allowance.
+const hasMeaningfulOutput = (v: JsonObject) => Array.isArray(v.output) && v.output.some(item =>
+  record(item) && (item.type==='function_call' ||
+    (item.type==='message' && Array.isArray(item.content) && item.content.some(part=>record(part) &&
+      ((part.type==='output_text' && typeof part.text==='string' && part.text.trim()) ||
+      (part.type==='refusal' && typeof part.refusal==='string' && part.refusal.trim()))))));
 
 /** One opaque run, no exposed run/attempt IDs and no client reuse across replies. */
 export async function withDurableResponsesClient<T>(
@@ -103,7 +111,7 @@ export async function withDurableResponsesClient<T>(
         if (result.status!=='settled') throw new ReplyBudgetError('uncertain_usage');
         pending=undefined;
         // A valid known-cost incomplete/failed response is a terminal stop.
-        if (!record(value) || value.status!=='completed') throw new ReplyBudgetError('uncertain_usage');
+        if (!record(value) || value.status!=='completed' || !hasMeaningfulOutput(value)) throw new ReplyBudgetError('uncertain_usage');
       };
       const type=response.headers.get('content-type')??'';
       if (type.includes('application/json')) {

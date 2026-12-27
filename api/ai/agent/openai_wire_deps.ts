@@ -1,5 +1,5 @@
 /**
- * Staged production-shape dependency factory, NOT mounted in a route.
+ * Production-shape dependency factory, staged route wiring only.
  * One instance per metered reply, exclusively inside withDurableResponsesClient.
  * Count endpoint is distinct, non-generative and documented free; the
  * generation leg still REQUIRES the prior durable attempt authorization.

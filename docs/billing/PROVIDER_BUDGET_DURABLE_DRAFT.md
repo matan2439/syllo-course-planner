@@ -90,7 +90,7 @@ made by the prototype or tests.**
   New tables/functions revoke anon/authenticated/PUBLIC access and do not
   expose client-side writes. There is no user-credit or refund rule change.
 
-## Integration checklist (not done)
+## Integration and activation checklist (draft wiring complete, launch checks pending)
 
 1. Review exact real Paddle net revenue, provider rates, payment currency,
    refund and chargeback reserves, cash-flow delay and risk allowance with
@@ -98,9 +98,9 @@ made by the prototype or tests.**
    guarantee.** Decide explicit per-account risk, global risk, global total
    spend and operation limits before inserting a policy. Never try to force a
    credit charge for a failed/unserved reply to solve this.
-2. Refactor production `openMeteredOperation` to provide a server-only verified
-   owner and metered operation ID after a successful credit hold. Do not take
-   either from browser JSON. Wire `createProviderBudgetStore` into all paid
+2. The staged `openMeteredOperation` now provides a server-only verified
+   owner and metered operation ID after a successful credit hold, never
+   from browser JSON. The draft wires `createProviderBudgetStore` into both paid
    OpenAI Responses generation attempts after exact full input counting (as in
    PR #265). **Only dispatchAllowed: true** from a newly committed hold grants
    one network send using its outputLimit and model/tier. Never dispatch on
@@ -129,7 +129,7 @@ made by the prototype or tests.**
    for SQL/network latency. The lease bounds DB admission, not an external
    provider already authorized/sent before expiry. Do not equate lease expiry
    or close with provider cancellation or permission to release a hold.
-   Production routes remain unwired. Test original stream wire boundaries,
+   Both paid routes are now wired in the isolated draft; no production deployment. Test original stream wire boundaries,
    timeout, partial delivery, refund and explicit Apply before activation.
 4. Existing credit reserve/finalize/release row locks are respected; the cost
    gate adds its own serialized singleton row intentionally. Rehearse
@@ -182,7 +182,7 @@ completion, and a four-minute admission/abort deadline stays below the DB lease.
 The installed Agents SDK mock replay uses split SSE chunks, waits until the
 first visible text triggers actual synthetic credit finalization, then
 settles the first provider response and authorizes the tool-follow-up within
-the same run. No endpoint imports this module. All counts and sends in tests
+the same run. The existing paid-route draft integration uses this module. All counts and sends in tests
 are injected local, deterministic mocks; no credentials or paid calls.
 
 Future route integration must provide the trusted *single-attempt* raw
@@ -240,10 +240,48 @@ real billing separately, including infrastructure costs. This factory's
 network seam is a trusted single-attempt fetch (production default is native
 fetch, tests use only a fake). It makes one invocation per wire request;
 network/provider internal delivery behavior is not asserted to be exactly
-once. No endpoint or production configuration is changed.
+once. No production configuration or deployment is changed.
 
 The split SSE Agents SDK/PGlite integration test now uses this factory with an
 offline two-path fake fetch, asserting count→hold→wire→settle on each of two
 generations, real first-text credit finalization between them, one paid credit
 and a terminal close. Focused factory tests cover wrong route/controls/headers,
 count schema/status/size, cancellation and no repeated send after uncertainty.
+
+## Draft wiring of both paid HTTP routes
+
+The staged handlers now consume the same scoped provider transport:
+`api/ai/conversation.ts` and `api/ai/course-planner.ts`. Only a metered
+operation created by the real server can enter the scope. Metering retains a
+private WeakMap capability with the verified owner, generated operation ID,
+SQL connection and original model, not fields supplied by the browser. A
+fabricated/copied meter or a second use cannot enter, and paid model mismatch,
+missing API config, absent migration or policy, denied hold and uncertain
+authorization refuse rather than fall back to an unguarded SDK. The existing
+authenticated developer exemption and genuine local no-DB development
+mode remain separate; paid customer traffic has no unguarded fallback.
+A configured-but-unavailable database cannot silently turn into local dev.
+
+Paid Agents SDK runners disable tracing regardless of environment flags, use
+the one-use exact-count/raw transport, no app retries, and close the scope
+before finishing delivered streams. The production handler never accepts a
+client-selected SDK model, runner, or wire dependency. Socket close aborts
+the runner; scope cleanup is also registered with the existing function
+waitUntil. Known empty provider completions settle provider expense but
+stop the SDK's otherwise repeated empty-output loop; a reply with no
+meaningful user text still returns the user credit under existing policy.
+
+Synthetic tests exercise both real HTTP handlers with verified synthetic
+owner, synthetic PGlite credit/payment/expense backing, real installed Agents
+SDK and a fake two-path raw fetch. They split a first message before its
+terminal event, confirm actual credit finalization before the tool
+continuation, and check two durable settlements, one user credit and run
+closure. Disabled/missing policy, denied hold, ambiguous reserve ack,
+missing usage, empty output and forged capabilities do not bypass the
+guard. Simulated HTTP socket-close events while generation is pending abort
+wire fetching, retain the unknown hold, release the undelivered credit and
+close the scope in both routes. No provider/API calls, production DB migration, policy activation,
+production settings or deployment took place. Before launch, independently
+verify actual live model/count compatibility, multi-connection PostgreSQL
+races, price/net payout/risk caps, authenticated production permissions,
+end-to-end browser disconnect, reconciliation, and counsel/operator approval.

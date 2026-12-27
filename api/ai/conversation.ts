@@ -251,6 +251,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
     let meteringFailed = false;
     // A reply is charged BEFORE it is written: the student never holds an unbilled answer.
     const reply = async (body: unknown) => {
+      if (disconnect.signal.aborted) throw new Error('Client disconnected');
       if (billable && !streamedText) {
         try { await meter.deliver(billable); }
         catch (error) { meteringFailed = true; throw error; }
@@ -258,6 +259,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       replied = true;
       out.status(200).json(body);
     };
+    const disconnect = new AbortController();
+    const onClose = () => disconnect.abort();
+    res.once?.('close',onClose);
     try {
       const owner = await resolveOwner(req as unknown as { headers?: Record<string, string | string[] | undefined> }, res);
       // The co-pilot always reads the LIVE committed board: board edits mid-conversation are
@@ -445,7 +449,11 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         },
         {
           model: modelConfig.model,
+          meter,
+          signal: disconnect.signal,
           ...(streaming ? { onTextDelta: async (text: string) => {
+            if (disconnect.signal.aborted) throw new Error('Client disconnected');
+            if (!streamedText && !text.trim()) return;
             if (!streamedText) {
               try { await meter.deliver(); }
               catch (error) { meteringFailed = true; throw error; }
@@ -918,6 +926,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       if (meteringFailed) out.status(503).json({ ok: false, code: 'BILLING_UNAVAILABLE', message_he: 'לא ניתן לאמת קרדיטים כרגע. נא לנסות שוב.' });
       else out.status(500).json({ ok: false, code: 'INTERNAL_ERROR', message_he: 'אירעה שגיאה פנימית.' });
     } finally {
+      res.off?.('close',onClose);
       // A reply was charged before it was written; empty and failed runs release.
       if (!streamedText && (!replied || !billable)) await meter.release(billable ? 'reply_not_sent' : 'no_reply');
     }
