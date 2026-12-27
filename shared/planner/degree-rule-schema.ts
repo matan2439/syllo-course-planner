@@ -250,12 +250,23 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
   const done = (
     classification: DegreeRuleClassification,
     unmodeledParams: readonly string[] = [],
-  ): DegreeRuleValidation => ({
-    valid: classification !== 'malformed' && issues.length === 0,
-    classification,
-    unmodeledParams,
-    issues,
-  });
+  ): DegreeRuleValidation => {
+    // Honest enforcement: `evaluator` may only be claimed for a rule the
+    // evaluator fully interprets. A rule with unmodeled conditions (can
+    // fail on part, never pass), a malformed shape, or an unsupported kind
+    // claiming evaluator enforcement is over-enforcement on paper.
+    if (isRecord(rule) && rule.enforced_by === 'evaluator' &&
+        classification !== 'evaluated') {
+      issues.push(
+        `enforced_by 'evaluator' requires an evaluated rule, got ${classification}`);
+    }
+    return {
+      valid: classification !== 'malformed' && issues.length === 0,
+      classification,
+      unmodeledParams,
+      issues,
+    };
+  };
 
   if (!isRecord(rule)) {
     issues.push('rule is not an object');
@@ -268,8 +279,9 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
   if (rule.params !== undefined && !isRecord(rule.params)) {
     issues.push('params must be an object when present');
   }
-  if (rule.enforced_by !== undefined && rule.enforced_by !== 'board' && rule.enforced_by !== 'none') {
-    issues.push("enforced_by must be 'board' or 'none' when present");
+  if (rule.enforced_by !== undefined && rule.enforced_by !== 'board' &&
+      rule.enforced_by !== 'evaluator' && rule.enforced_by !== 'none') {
+    issues.push("enforced_by must be 'board', 'evaluator' or 'none' when present");
   }
   if (rule.source_ids !== undefined &&
       (!Array.isArray(rule.source_ids) || !rule.source_ids.every(id => typeof id === 'string'))) {

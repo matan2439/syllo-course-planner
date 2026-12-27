@@ -311,4 +311,32 @@ describe('degree rule schema', () => {
       expect(degreeRulePlannerSeverity(kind, 'fail')).toBe('error');
     }
   });
+
+  test('evaluator enforcement is honest: only evaluated rules may claim it', () => {
+    // Owner decision 2026-12-27 flipped EE's evaluated rules (minus the
+    // board-enforced window) to enforced_by:'evaluator'. Every EE rule
+    // claiming it must classify evaluated, and no other EE rule claims it.
+    const claiming = eeRules.filter(r => r.enforced_by === 'evaluator');
+    expect(claiming.map(r => r.rule_id).sort()).toEqual([
+      'cohort-0512-4013', 'cohort-spring-0512-4162',
+      'excl-0512-1820-0368-2161', 'excl-0512-4264-0368-3235',
+      'excl-0512-4400-0512-4495', 'excl-0512-4402-0368-2162',
+      'excl-0512-4861-0512-4860', 'labs-two-distinct-tracks',
+      'year-0512-3000',
+    ]);
+    for (const rule of claiming) {
+      expect(classifyDegreeRule(rule)).toBe('evaluated');
+      expect(validateDegreeRule(rule).valid).toBe(true);
+    }
+    // Over-enforcement guard: compound, malformed and unsupported rules
+    // claiming evaluator enforcement are invalid records.
+    const compound = eeRules.find(r => r.rule_id === 'core-four-distinct-tracks')!;
+    expect(validateDegreeRule({ ...compound, enforced_by: 'evaluator' }).valid).toBe(false);
+    const malformed = eeRules.find(r => r.rule_id === 'year-progression')!;
+    expect(validateDegreeRule({ ...malformed, enforced_by: 'evaluator' }).valid).toBe(false);
+    const unsupported = eeRules.find(r => r.rule_id === 'english-two-courses')!;
+    expect(validateDegreeRule({ ...unsupported, enforced_by: 'evaluator' }).valid).toBe(false);
+    // ME is untouched by the EE flip (owner decision: leave ME as is).
+    expect(meRules.some(r => r.enforced_by === 'evaluator')).toBe(false);
+  });
 });

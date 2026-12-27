@@ -253,9 +253,22 @@ def check_totals(
 def check_rules_enforced(
     spec: DegreeSpec, boards: dict | None = None, facts: dict | None = None,
 ) -> CheckResult:
-    """Every recorded course rule is enforced somewhere; ``enforced_by: none`` fails."""
+    """Every recorded course rule is enforced somewhere; ``enforced_by: none`` fails.
+
+    ``enforced_by: evaluator`` is only honest for a kind the shared generic
+    evaluator interprets (mirrors EVALUATED_DEGREE_RULE_KINDS in
+    shared/planner/degree-rule-schema.ts, which additionally requires the
+    rule to classify ``evaluated`` — no unmodeled params).
+    """
+    evaluated_kinds = {"mutually_exclusive", "equivalent_to", "distinct_categories",
+                       "year_restriction", "offering_window", "annual",
+                       "study_duration", "load_limit", "cohort_restriction"}
     problems = [
         f"unenforced rule {r.rule_id}: {r.note}" for r in spec.course_rules if r.enforced_by == "none"
+    ] + [
+        f"rule {r.rule_id} claims evaluator enforcement but kind {r.kind} has no evaluator"
+        for r in spec.course_rules
+        if r.enforced_by == "evaluator" and r.kind not in evaluated_kinds
     ]
     for rule in spec.course_rules:
         if rule.kind != "offering_window" or rule.enforced_by != "board":

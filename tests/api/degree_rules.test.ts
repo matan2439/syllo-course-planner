@@ -114,9 +114,9 @@ describe('generic degree rules', () => {
 
   test('real EE labs rule: two tracks pass, same track fails, third lab in another track passes', () => {
     const labs = eeSpec.course_rules.find(r => r.rule_id === 'labs-two-distinct-tracks')!;
-    // enforced_by is untouched by evaluation; flipping it stays an owner
-    // release-gate decision, so EE remains draft either way.
-    expect(labs.enforced_by).toBe('none');
+    // Owner decision 2026-12-27: evaluated EE rules are evaluator-enforced;
+    // EE itself remains draft until its live gate passes.
+    expect(labs.enforced_by).toBe('evaluator');
     const status = (ids: string[]) =>
       evaluateDegreeRules([labs], { completedCourseIds: ids })[0].status;
     expect(status(['0512-4490', '0512-4290'])).toBe('pass'); // computer_systems + signal_processing

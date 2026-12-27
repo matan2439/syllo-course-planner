@@ -26,7 +26,7 @@ def test_built_ee_offering_window_and_release_check():
     window_rule = next(rule for rule in spec.course_rules if rule.rule_id == RULE)
     assert window_rule.enforced_by == "board"
     eligibility = next(rule for rule in spec.course_rules if rule.rule_id == "cohort-0512-4013")
-    assert eligibility.enforced_by == "none"
+    assert eligibility.enforced_by == "evaluator"
     assert eligibility.model_dump() in boards["board"]["metadata"]["degree_rules"]
     spec = spec.model_copy(update={"course_rules": [window_rule]})
     assert check_rules_enforced(spec, boards, facts).passed
