@@ -171,6 +171,32 @@ def test_differing_repeated_section_gets_qualified_ids(program, env):
     assert any(i.startswith(f"tau:8715:2026:rama:{shared['ramaid']}~") for i in ids)
 
 
+def test_duplicate_course_listing_in_one_section(program, env):
+    """CS rama 12 lists one course twice (cancelled 3 ש"ס, active 4): both are
+    facts, neither collides; an identical third listing adds nothing."""
+    def _find(nodes):
+        for r in nodes:
+            if r.get("kurs"):
+                return r
+            if (found := _find(r.get("rama") or [])) is not None:
+                return found
+
+    section = _find(env["program"][0]["rama"])
+    kurs = section["kurs"][0]
+    variant = copy.deepcopy(kurs)
+    variant["mevutal"] = "0" if kurs.get("mevutal") == "1" else "1"
+    variant["mishkal"] = "99"
+    section["kurs"] += [variant, copy.deepcopy(variant)]
+    items = tau.tochniot_evidence(program, False, False)
+    ids = _ids(items)
+    assert len(ids) == len(set(ids))
+    show = kurs.get("kursshow") or kurs.get("kursid")
+    mine = [i for i in items if i.kind == "course_listing"
+            and f":rama:{section['ramaid']}:kurs:{show}" in i.id]
+    assert len(mine) == 2
+    assert sum(i.cancelled for i in mine) == 1
+
+
 def test_text_id_ignores_markup_and_whitespace():
     assert text_id("<p>a&nbsp; b</p>") == text_id("a b")
     assert len(text_id("x")) == 12

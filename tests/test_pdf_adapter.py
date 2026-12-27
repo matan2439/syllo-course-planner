@@ -237,6 +237,26 @@ def test_live_download_failure_raises(program, env, tmp_path, response):
         pdf.pdf_evidence(program, live=True, offline=False)
 
 
+def test_cms_host_failure_falls_back_to_alternate_official_host(program, env, monkeypatch):
+    """2026-12-26: exactsci-cms.tau.ac.il returned an empty reply while
+    exact-sciences.tau.ac.il served the same faculty-regulations path."""
+    cms = ("https://exactsci-cms.tau.ac.il/sites/exactsci.tau.ac.il/files/"
+           "media_server/Exact_Science/yedion/faculty_regulations.pdf")
+    env["links"] = [_link(cms, {"Title": TITLE, "list": "terms"})]
+
+    def fake_get(url, timeout=None, **kw):
+        env["gets"].append(url)
+        if "exactsci-cms" in url:
+            raise requests.ConnectionError("empty reply")
+        return FakeResponse(200, env["pdf"])
+
+    monkeypatch.setattr(pdf.requests, "get", fake_get)
+    items = pdf.pdf_evidence(program, live=True, offline=False)
+    assert items
+    assert env["gets"] == [cms, cms.replace("exactsci-cms.tau.ac.il", "exact-sciences.tau.ac.il")]
+    assert all(i.source_url == cms for i in items)  # ids stay keyed to the linked URL
+
+
 def test_offline_without_cache_raises(program, env):
     with pytest.raises(EvidenceFetchError):
         pdf.pdf_evidence(program, live=False, offline=True)

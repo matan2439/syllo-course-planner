@@ -347,7 +347,7 @@
   "source_conflicts": [
     {
       "course_id": "0368-3236",
-      "description": "The תשפ\"ז cache lists 0368-3236 twice under rama 12 (קורסי ליבה, year 3): a cancelled (mevutal=1) 3 ש\"ס listing and an active 4 ש\"ס listing; rama 9 (year-2 core) lists it active at 4 ש\"ס. The spec lists it once in cs_core; the active 4 ש\"ס value is the one used for totals. The duplicate listing also means evidence collection would emit the same course_listing id twice for rama 12 until the adapter or the source dedupes it.",
+      "description": "The תשפ\"ז cache lists 0368-3236 twice under rama 12 (קורסי ליבה, year 3): a cancelled (mevutal=1) 3 ש\"ס listing and an active 4 ש\"ס listing; rama 9 (year-2 core) lists it active at 4 ש\"ס. The spec lists it once in cs_core; the active 4 ש\"ס value is the one used for totals. Evidence collection keeps both rama 12 listings: the cancelled one under the plain id and the active one under a content-qualified id (adapter dedupe, 2026-12-27).",
       "sources": [
         "tau:7583:2026:rama:12:kurs:0368-3236",
         "tau:7583:2026:rama:9:kurs:0368-3236"
@@ -459,8 +459,8 @@
   ],
   "known_gaps": [
     {
-      "gap_id": "faculty-evidence-not-collected",
-      "description": "The faculty regulations PDF and the school regulations page have now been read (2026-12-26; see docs/cs-tau-source-audit.md): the PDF (תקנון לימודים והוראה, הפקולטה למדעים מדויקים, updated 15.10.2026, 34 pp.) downloaded from the alternate official host https://exact-sciences.tau.ac.il/sites/exactsci.tau.ac.il/files/media_server/Exact_Science/yedion/faculty_regulations.pdf while the program-page host exactsci-cms.tau.ac.il still returns an empty reply through the proxy, and https://exact-sciences.tau.ac.il/yedion_regulations_computer_bsc (תשפ\"ז, updated 22.06.2026). They verify the two-English-courses rule (faculty §3.26), שאר רוח quota/non-weighting (§3.24-3.25, §7.26), catalog-year policy = start year (ch. 3 intro), the year-2 gate and prerequisite policy (school page). What remains open is evidence collection itself: degree.py evidence/refresh for tcid 7583 fail because POST https://tochniot.tau.ac.il/graphql read-times-out through the proxy (20s and 90s attempts, 2026-12-26), so no evidence.json / coverage exists yet and the PDF text is not yet mapped into coverage entries.",
+      "gap_id": "evidence-coverage-not-mapped",
+      "description": "Evidence was collected 2026-12-27 (1464 items in evidence.json) from the 2026-12-25 tochniot cache for tcid 7583 (live GraphQL still read-times-out through the proxy, retried 2026-12-27) plus the faculty-regulations PDF downloaded via the alternate official host exact-sciences.tau.ac.il (652,821 bytes, 34 pp., identical size to the 2026-12-26 read). What remains open: coverage is still empty -- no evidence item is mapped to a spec home yet (degree.py todo), and the 160 IMS course_fact items are not_fetched (offline collection; IMS itself answers, see audit doc).",
       "source_ids": [
         "tau:7583:2026:body:terms:11c87f7daf8a",
         "tau:7583:2026:body:terms:fbbfd30d5c3c",
@@ -469,7 +469,7 @@
     },
     {
       "gap_id": "prerequisites-and-assessment-unverified",
-      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives), assessment types and weighted-hours exceptions are not verified for this program: the program-tree cache carries only drishotkedem/drishotmakbilot flags per listing. Course-detail pages are cached under data/raw_html/course_details/ but have not been mapped into this spec, and no official facts exist yet for tcid 7583 in data/official/tau_course_facts_2026.json (refresh not run), so offering semesters and credits cannot be checked by degree.py check.",
+      "description": "Prerequisite expressions (including parallel/concurrent requirements and OR alternatives), assessment types and weighted-hours exceptions are not verified for this program: the program-tree cache carries only drishotkedem/drishotmakbilot flags per listing. Course-detail pages are cached under data/raw_html/course_details/ but have not been mapped into this spec. Official facts for tcid 7583 now exist (refresh --offline from the 2026-12-25 cache, 2026-12-27: credits for 160/162 universe courses, offering for 157/162), so credits/offering/totals gate; assessment types still do not.",
       "source_ids": [
         "docs/cs-tau-source-audit.md",
         "data/raw_html/tau_program_7583_2026.json"

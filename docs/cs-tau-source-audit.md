@@ -226,3 +226,37 @@
 הצעד הבא כש-GraphQL יחזור: `degree.py evidence --live` ואז מיפוי coverage;
 שימו לב שה-adapter מוריד את ה-PDF מ-host ה-cms שתקוע — ייתכן שיידרש
 fallback ל-host החלופי שלעיל. CS נשאר draft; אין שינוי נראה באתר.
+
+## עדכון 2026-12-27: evidence ו-facts נאספו מהקאש; GraphQL חי עדיין תקוע
+
+ניסיון חוזר למקור החי באותו יום: `POST https://tochniot.tau.ac.il/graphql`
+עבור tcid 7583, shana 2026 — גם `ydtochnit` וגם `ydmaarechet` נפלו ב-read
+timeout של 20 שניות; בקרה: IMS ענה HTTP 200 תוך 2.2 שניות. החסם הוא
+ספציפית GraphQL דרך ה-proxy, כמו ב-26.12.
+
+מה שפתח את החסם: הקאש הרשמי מ-25.12 (`tau_program_7583_2026.json`,
+230,094 bytes; `tau_schedule_7583_2026.json`, 1,202,457 bytes — שניהם
+"תוכנית חד-חוגית במדעי המחשב") שרד ב-worktree קודם; ב-#246 ה-worktree ההוא
+לא היה זמין ולכן `evidence --offline` נכשל שם ב"offline and not cached".
+שני תיקוני adapter נדרשו לפני האיסוף:
+
+1. **כפילות 0368-3236 ב-rama 12** (מבוטל 3 ש"ס + פעיל 4 ש"ס) יצרה שני
+   `course_listing` עם אותו id ו-`collect_evidence` סירב. עכשיו חזרה זהה
+   היא עובדה אחת, וחזרה שונה מקבלת id מוסמך-תוכן — כמו sections.
+2. **fallback ל-host חלופי ב-PDF adapter**: `exactsci-cms.tau.ac.il` עדיין
+   מחזיר empty reply; אותו נתיב ב-`exact-sciences.tau.ac.il` ירד שוב:
+   652,821 bytes, 34 עמ׳ — גודל זהה לקריאת 26.12.
+
+תוצאות (איסוף offline, provenance נשמר ב-`fetched_at`/`from_cache`):
+
+| פלט | מצב |
+|---|---|
+| `evidence.json` | **נאסף**: 1,464 פריטים (course_fact 317, course_listing 193, policy_text 12, program_text 3, rule_text 922, section 17) |
+| facts (`tau_course_facts_2026.json`) | **עודכן**: תצוגת 7583 ל-162/162 קורסי היקום; נק"ז ל-160 (חסרים רק 1884-0101/0102, כפי שה-spec ציין), היצע ל-157; שום עובדה קיימת של ME/EE לא נדרסה |
+| שערי spec | `check_totals` ו-`check_mandatory_offered` עוברים; `check_courses_known` עובר עם 4 אזהרות בלבד (2 קורסי יזמות בלי נק"ז, היצע לא ידוע ל-0368-3090/3429/3568) |
+| coverage | עדיין ריק: 1,464/1,464 פריטים unaccounted — מיפוי הוא הצעד הבא (`degree.py todo`) |
+| IMS | 160 פריטי IMS הם `not_fetched` (איסוף offline); IMS עצמו עונה — שליפה חיה שלהם לא תלויה ב-GraphQL |
+| שאר רוח | ללא שינוי: אין קטלוג מאומת; 28/52 בלי רשומת קטלוג, needs_review נשאר |
+
+CS נשאר draft, לא נפתח live, אין שינוי נראה באתר. ה-gap ב-spec שונה שם
+ל-`evidence-coverage-not-mapped`.
