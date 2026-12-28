@@ -122,11 +122,17 @@ export default function ProgramsClient({
   families,
   currentId,
 }: {
-  university: UniversityVM
+  university: UniversityVM | null
   families: ProgramFamilyVM[]
   currentId: string | null
 }) {
   const { t, locale } = useLocale()
+  if (!university) return (
+    <ProductShell title={t('בחירת תוכנית', 'Choose a program')} width="narrow">
+      <p role="status">{t('מוסד הלימודים שנבחר אינו זמין.', 'The selected institution is not available.')}</p>
+      <Link href="/universities">{t('בחירת מוסד לימודים', 'Choose an institution')}</Link>
+    </ProductShell>
+  )
   return (
     <ProductShell
       title={t('בחירת תוכנית', 'Choose a program')}
@@ -135,13 +141,14 @@ export default function ProgramsClient({
     >
       <div className="mb-4 flex items-center gap-2 text-sm">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static brand tile */}
-        <img src={university.logo} alt="" width={28} height={28} className="h-7 w-7" />
+        {university.logo && <img src={university.logo} alt="" width={28} height={28} className="h-7 w-7" />}
         <span className="font-semibold">{locale === 'en' ? university.nameEn : university.nameHe}</span>
         {UNIVERSITIES.length > 1 && (
           <Link href="/universities" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">{t('שינוי', 'Change')}</Link>
         )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {families.length === 0 && <p role="status">{t('עדיין אין תוכניות זמינות במוסד הזה.', 'No programs are available at this institution yet.')}</p>}
         {families.map((f, i) => (
           <ProgramFamilyCard
             key={f.id}
