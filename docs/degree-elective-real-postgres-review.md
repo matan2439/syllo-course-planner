@@ -50,3 +50,33 @@ this. All review JSON bindings now use explicit `::text::jsonb`, with a
 real-server JSON array shape assertion on the status seed. This corrects only
 the review database binding, not the placement guard or release conditions.
 The second official service run must be checked before claiming success.
+
+## Verified independent-session outcome (second official service run)
+
+[GitHub Actions run 52365981702](https://github.com/matan2439/syllo-course-planner/actions/runs/52365981702),
+job 161969639277, tested commit `f534bab351d342a1107ca2ed04ed3a01f7a7fe6e`,
+completed successfully on PostgreSQL 16.16. **48 tests, 4 suites passed**
+including all five real-session tests and every previous focused proof.
+The actual job log includes:
+
+```text
+INDEPENDENT_BACKENDS {"pidA":93,"pidB":94,"pidObserver":92}
+OBSERVED_SCOPE_LOCK_WAIT {"waiter":94,"blockers":[93]}
+COMMIT_RACE {"winner":"biomedical_engineering_years_1_2_2027","claims":1,"boards":1}
+OBSERVED_SCOPE_LOCK_WAIT {"waiter":94,"blockers":[93]}
+ROLLBACK_RACE {"winner":"biomedical_engineering_2027","claims":1,"boards":1}
+ISOLATION_WHILE_LOCKED {"heldBy":93,"independentBackend":94}
+Test Suites: 4 passed, 4 total
+Tests:       48 passed, 48 total
+```
+
+These observations prove the intended canonical lock awaited by independent
+PostgreSQL sessions, exactly-one projected elective claim after both the
+commit and rollback races, and isolation while a different owner or
+institution scope remains locked. Stale CAS/status, absent or unverified
+status, historical duplicate preservation, and unsupported annual/ME
+compulsory alternative policies all pass in this bounded synthetic proof.
+The first failed run's decoded JSON issue was resolved by explicit text
+binding; no eligibility guard was relaxed. No independent-session production
+schema/adapter was tested or mounted. Actual production integration and
+BME admission remain blocked.
