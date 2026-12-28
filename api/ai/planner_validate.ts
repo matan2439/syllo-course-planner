@@ -45,6 +45,7 @@ export function degreeRuleResults(state: PlanState, model: ConstraintModel): Deg
     completedCourseIds: model.completedCourseIds,
     currentCourseIds: model.currentlyPlannedCourseIds,
     exclusionCourseIds: model.degreeRuleExclusionCourseIds,
+    selectedDegreeTrackIds: model.selectedDegreeTrackIds,
   }).map(result => {
     // First definition with this id wins, exactly as the severity lookup
     // behaved before the schema annotation existed.

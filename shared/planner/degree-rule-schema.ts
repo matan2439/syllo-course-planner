@@ -38,6 +38,7 @@
  * for the full mapping and the remaining steps.
  */
 import type { DegreeRule, DegreeRuleStatus } from './degree-rules';
+import { parseSelectedTrackAllocation, SELECTED_TRACK_ALLOCATION_PARAMS } from './selected-track-allocation';
 
 /** Every rule kind a DegreeSpec may record (mirrors app/degrees/spec.py). */
 export const DEGREE_RULE_KINDS = [
@@ -50,6 +51,7 @@ export const DEGREE_RULE_KINDS = [
   'same_semester',
   'general_requirement_exemption',
   'distinct_categories',
+  'selected_track_allocation',
   'mutually_exclusive',
   'language_requirement',
   'load_limit',
@@ -66,6 +68,7 @@ export const EVALUATED_DEGREE_RULE_KINDS = [
   'mutually_exclusive',
   'equivalent_to',
   'distinct_categories',
+  'selected_track_allocation',
   'year_restriction',
   'offering_window',
   'annual',
@@ -101,6 +104,7 @@ export const EARLY_WINDOW_DEGREE_RULE_KINDS = [
  * for that split — consumers read it instead of re-deriving kind checks. */
 export const COMPLETENESS_DEGREE_RULE_KINDS = [
   'distinct_categories',
+  'selected_track_allocation',
 ] as const;
 
 export type CompletenessDegreeRuleKind = (typeof COMPLETENESS_DEGREE_RULE_KINDS)[number];
@@ -135,6 +139,7 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   // Equivalent courses (same course, different numbers): selecting two
   // together fails; no params are modeled.
   equivalent_to: [],
+  selected_track_allocation: SELECTED_TRACK_ALLOCATION_PARAMS,
   distinct_categories: [
     'min_courses',
     'min_distinct_categories',
@@ -410,6 +415,10 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       if (ids.size < 2 || ids.size !== courseIds.length || ![...ids].every(isCourseId)) {
         return malformed(`${kind} needs at least two distinct course_ids`);
       }
+      return classified();
+    }
+    case 'selected_track_allocation': {
+      if (!parseSelectedTrackAllocation(courseIds, params)) return malformed('selected_track_allocation needs a canonical elective pool, valid track/core membership, counts and official semester hours');
       return classified();
     }
     case 'distinct_categories': {
