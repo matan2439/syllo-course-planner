@@ -301,3 +301,25 @@ Keep the degree draft. The objective is the same user experience as ME without
 hiding contradictions or declaring the current board complete.
 
 A read-only check of the public IMS course pages for 0571-4126 and 0571-4152 on 2026-12-28 returned HTTP 200 but no readable 2026 course/year or exam links; the official public pages were also unavailable through the search reader. No actual exam date was verified or inferred from that response. The committed program evidence and timetable facts above remain the basis for the pair rule.
+
+## עדכון 2026-12-28 (ב'): דרישת אנגלית אומתה ממקור כלל-אוניברסיטאי
+
+- **היעדר בטקסט התוכנית נשאר נכון:** פריט ה-`hesbernosaf` ב-evidence
+  (`tau:8913:2026:body:hesbernosaf:e063fc3661c8`) הוא פירוט מכסה בלבד,
+  וב-364 משפטי תקנון הפקולטה (`Terms_BA.pdf`) אין אזכור אנגלית. לכן
+  הכלל לא הועתק מטקסט התוכנית של EE (7622).
+- **מקור רשמי כלל-אוניברסיטאי (נקרא 2026-12-28):**
+  https://humanities.tau.ac.il/node/11983 (ידיעון תשפ"ב, אוניברסיטת
+  תל אביב): "החל בשנת הלימודים תשפ"ב נדרשים תלמידי התואר הראשון
+  **בכל חוגי הלימוד באוניברסיטה** ללמוד שני קורסים אקדמים בשפה
+  האנגלית… היקף כל קורס 2 ש"ס לפחות. תלמיד לא יוכל לסיים את
+  לימודיו ללא סיום מטלה זו בהצלחה." IE הוא תואר ראשון חד-חוגי
+  בפקולטה להנדסה, ולכן הכלל חל עליו.
+- **נרשם כנתונים:** כלל `english-two-courses`
+  (`language_requirement`, `min_courses: 2`, `enforced_by: none`)
+  ב-spec, עם מסמך זה כ-`source_id` (תקדים CS). ה-gap
+  `english-requirement-not-in-evidence` נסגר ונמחק.
+- **לא מאומת:** אילו קורסי IE נספרים לשניים — ב-evidence רק ארבע
+  הערות קורס אומרות שקורס ניתן באנגלית (0571-2102, 0571-2124,
+  0571-4187, 0571-4164), ואין נתון שפת-הוראה לכל קורס, ולכן הכלל
+  לא נאכף. IE נשאר draft, אין שינוי נראה באתר.
