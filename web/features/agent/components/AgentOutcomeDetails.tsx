@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 /**
  * Slice 9 — compact, accessible progressive disclosure for the structured agent
  * outcomes (clarification_required / validation_failed / blocked / error).
@@ -25,28 +27,28 @@ export type AgentOutcome =
   | 'blocked'
   | 'error'
 
-const ANSWER_TYPE_HE: Record<string, string> = {
-  course_ids: 'רשימת קורסים',
-  course_id_list: 'רשימת קורסים',
-  number: 'מספר',
-  text: 'טקסט חופשי',
-  single_choice: 'בחירה אחת',
-  multi_choice: 'בחירה מרובה',
-  boolean: 'כן / לא',
+const ANSWER_TYPE: Record<string, { he: string; en: string }> = {
+  course_ids: { he: 'רשימת קורסים', en: 'Course list' },
+  course_id_list: { he: 'רשימת קורסים', en: 'Course list' },
+  number: { he: 'מספר', en: 'Number' },
+  text: { he: 'טקסט חופשי', en: 'Free text' },
+  single_choice: { he: 'בחירה אחת', en: 'Single choice' },
+  multi_choice: { he: 'בחירה מרובה', en: 'Multiple choice' },
+  boolean: { he: 'כן / לא', en: 'Yes / No' },
 }
 
-const CLARIFICATION_HE: Record<string, string> = {
-  completed_courses: 'אילו קורסים כבר השלמת?',
-  current_courses: 'אילו קורסים את/ה לומד/ת כעת?',
-  excluded_courses: 'האם יש קורסים שברצונך להחריג מהתוכנית?',
-  max_weekly_hours: 'מהי מגבלת שעות הלימוד השבועיות שלך?',
-  track_or_focus: 'באיזה מסלול או תחום התמקדות בחרת?',
+const CLARIFICATION: Record<string, { he: string; en: string }> = {
+  completed_courses: { he: 'אילו קורסים כבר השלמת?', en: "Which courses have you already completed?" },
+  current_courses: { he: 'אילו קורסים את/ה לומד/ת כעת?', en: "Which courses are you taking now?" },
+  excluded_courses: { he: 'האם יש קורסים שברצונך להחריג מהתוכנית?', en: "Are there courses you'd like to exclude from the plan?" },
+  max_weekly_hours: { he: 'מהי מגבלת שעות הלימוד השבועיות שלך?', en: "What's your weekly study-hours limit?" },
+  track_or_focus: { he: 'באיזה מסלול או תחום התמקדות בחרת?', en: "Which track or focus area did you choose?" },
 }
 
-const CLARIFICATION_ACTION: Record<string, { href: string; label: string }> = {
-  completed_courses: { href: '#completed-courses-control', label: 'עדכון קורסים שהושלמו' },
-  excluded_courses: { href: '#excluded-courses-control', label: 'עדכון קורסים להחרגה' },
-  max_weekly_hours: { href: '#max-weekly-hours-control', label: 'עדכון מגבלת שעות' },
+const CLARIFICATION_ACTION: Record<string, { href: string; label: { he: string; en: string } }> = {
+  completed_courses: { href: '#completed-courses-control', label: { he: 'עדכון קורסים שהושלמו', en: 'Update completed courses' } },
+  excluded_courses: { href: '#excluded-courses-control', label: { he: 'עדכון קורסים להחרגה', en: 'Update excluded courses' } },
+  max_weekly_hours: { href: '#max-weekly-hours-control', label: { he: 'עדכון מגבלת שעות', en: 'Update hours limit' } },
 }
 
 export default function AgentOutcomeDetails({
@@ -60,6 +62,7 @@ export default function AgentOutcomeDetails({
   validationFindings?: AgentValidationFindingVM[]
   errors?: string[]
 }) {
+  const { t, locale } = useLocale()
   const [open, setOpen] = useState(false)
   const regionId = useId()
 
@@ -78,22 +81,22 @@ export default function AgentOutcomeDetails({
         aria-controls={regionId}
         className="rounded-md px-2 py-1 text-[var(--purple-strong)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
       >
-        {open ? 'הסתר פרטים' : 'הצג פרטים'}
+        {open ? t('הסתר פרטים', 'Hide details') : t('הצג פרטים', 'Show details')}
       </button>
 
       {open && (
-        <div id={regionId} role="region" aria-label="פרטי מצב ההצעה" className="mt-2 flex flex-col gap-3">
+        <div id={regionId} role="region" aria-label={t('פרטי מצב ההצעה', 'Proposal status details')} className="mt-2 flex flex-col gap-3">
           {hasClarification && clarificationItems.map((item) => (
             <div key={item.reasonCode} className="rounded-lg border border-[var(--border)] p-3">
-              <p className="font-medium text-[var(--text)]">{CLARIFICATION_HE[item.reasonCode] ?? item.messageHe}</p>
+              <p className="font-medium text-[var(--text)]">{CLARIFICATION[item.reasonCode]?.[locale] ?? item.messageHe}</p>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
                 {item.answerable
-                  ? `ניתן לענות${item.answerType ? ` · סוג תשובה: ${ANSWER_TYPE_HE[item.answerType] ?? item.answerType}` : ''}`
-                  : 'דרושה הכרעה סמכותית — לא ניתן לפתור זאת כהעדפת סטודנט'}
+                  ? t(`ניתן לענות${item.answerType ? ` · סוג תשובה: ${ANSWER_TYPE[item.answerType]?.he ?? item.answerType}` : ''}`, `You can answer${item.answerType ? ` · Answer type: ${ANSWER_TYPE[item.answerType]?.en ?? item.answerType}` : ''}`)
+                  : t('דרושה הכרעה סמכותית — לא ניתן לפתור זאת כהעדפת סטודנט', "An authoritative decision is required — this can't be resolved as a student preference")}
               </p>
               {item.answerable && item.applyBlocked && (
                 <p className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-300">
-                  התשובה נדרשת לפני החלת התוכנית.
+                  {t('התשובה נדרשת לפני החלת התוכנית.', 'An answer is required before applying the plan.')}
                 </p>
               )}
               {item.answerable && CLARIFICATION_ACTION[item.reasonCode] && (
@@ -101,11 +104,11 @@ export default function AgentOutcomeDetails({
                   href={CLARIFICATION_ACTION[item.reasonCode].href}
                   className="mt-2 inline-flex rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--purple-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                 >
-                  {CLARIFICATION_ACTION[item.reasonCode].label}
+                  {CLARIFICATION_ACTION[item.reasonCode].label[locale]}
                 </a>
               )}
               {item.courseIds && item.courseIds.length > 0 && (
-                <p className="mt-1 text-xs text-[var(--text-muted)]">קורסים מושפעים: <span dir="ltr">{item.courseIds.join(', ')}</span></p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">{t('קורסים מושפעים:', 'Affected courses:')} <span dir="ltr">{item.courseIds.join(', ')}</span></p>
               )}
               {item.detail && <p className="mt-1 text-xs text-[var(--text-muted)]">{item.detail}</p>}
             </div>
@@ -115,26 +118,26 @@ export default function AgentOutcomeDetails({
             <div key={f.code + f.courseId} className="rounded-lg border border-amber-400/60 p-3">
               <p className="font-medium text-[var(--text)]">{f.messageHe}</p>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
-                עובדות סותרות: {f.detail}
+                {t('עובדות סותרות:', 'Conflicting facts:')} {f.detail}
               </p>
               {f.provenance?.source && (
-                <p className="mt-1 text-xs text-[var(--text-muted)]">מקור: <span dir="ltr">{f.provenance.source}</span></p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">{t('מקור:', 'Source:')} <span dir="ltr">{f.provenance.source}</span></p>
               )}
               <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
-                לא ניתן להחיל את התוכנית עד שתתקבל הכרעה סמכותית לגבי הנתון.
+                {t('לא ניתן להחיל את התוכנית עד שתתקבל הכרעה סמכותית לגבי הנתון.', "The plan can't be applied until an authoritative decision is made on this data.")}
               </p>
             </div>
           ))}
 
           {hasBlocked && (
-            <ul aria-label="סיבות חסימה" className="flex flex-col gap-1 text-xs text-red-700 dark:text-red-300">
+            <ul aria-label={t('סיבות חסימה', 'Blocking reasons')} className="flex flex-col gap-1 text-xs text-red-700 dark:text-red-300">
               {errors.map((e, i) => <li key={i}>{e}</li>)}
             </ul>
           )}
 
           {isError && (
             <p className="text-xs text-[var(--text-muted)]">
-              אירעה שגיאה פנימית בעת יצירת ההצעה. אפשר לנסות לבנות מחדש. לא בוצע שינוי בתוכנית הנוכחית.
+              {t('אירעה שגיאה פנימית בעת יצירת ההצעה. אפשר לנסות לבנות מחדש. לא בוצע שינוי בתוכנית הנוכחית.', 'An internal error occurred while creating the proposal. Try building again. No change was made to your current plan.')}
             </p>
           )}
         </div>

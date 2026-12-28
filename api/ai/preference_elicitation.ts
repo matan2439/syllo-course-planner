@@ -34,20 +34,23 @@ export interface ElicitationQuestionDef {
   impact: number;
   answerType: 'single_choice' | 'number' | 'boolean' | 'text';
   question_he: string;
+  question_en?: string;
   rationale_he: string;
+  rationale_en?: string;
   /**
    * Short Hebrew name for WHAT this question is about. Needed because an
    * indifferent answer stores no option value, so there is nothing to look a
    * label up by — without this the summary fell back to the internal token.
    */
   subject_he?: string;
-  options?: Array<{ value: string; label_he: string }>;
+  subject_en?: string;
+  options?: Array<{ value: string; label_he: string; label_en?: string }>;
   /**
    * T6 — options derived from THIS request's real candidate differences, rather
    * than a fixed list. Used by the topic question so the student is only ever
    * offered choices that can actually change the outcome.
    */
-  optionsFrom?: (ctx: ElicitationContext) => Array<{ value: string; label_he: string }>;
+  optionsFrom?: (ctx: ElicitationContext) => Array<{ value: string; label_he: string; label_en?: string }>;
   allowIndifferent: boolean;
   allowFreeText: boolean;
   /** Optional extra relevance gate beyond impact + irrelevantTopicIds. */
@@ -123,6 +126,18 @@ export interface ElicitationContext {
  * carried as the option VALUE (it is the shared vocabulary between profile and
  * evidence) but never shown as a label.
  */
+export const TOPIC_INTEREST_LABELS_EN: Record<string, string> = {
+  engineering_design: 'Engineering design',
+  finite_element_analysis: 'Finite element analysis',
+  solid_mechanics: 'Solid mechanics',
+  robotics: 'Robotics',
+  control: 'Control and systems',
+  manufacturing: 'Manufacturing and machining processes',
+  materials: 'Materials',
+  thermofluids: 'Fluids, energy and heat transfer',
+  programming_electronics: 'Programming and electronics',
+};
+
 export const TOPIC_INTEREST_LABELS_HE: Record<string, string> = {
   engineering_design: 'תכן ועיצוב הנדסי',
   finite_element_analysis: 'ניתוח אלמנטים סופיים',
@@ -158,11 +173,13 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     id: 'workload_target', category: 'workload', affects: 'max_weekly_hours', impact: 0.9,
     answerType: 'single_choice',
     question_he: 'מה חשוב לך יותר כרגע: שבוע קל יותר, או לסיים כמה שיותר קורסים מוקדם?',
+    question_en: 'What matters more right now: a lighter week, or finishing as many courses as early as possible?',
     rationale_he: 'זה קובע כמה קורסים לשבץ בכל סמסטר ומשפיע ישירות על העומס השבועי.',
-    subject_he: 'עומס שבועי',
+    rationale_en: 'This decides how many courses go into each semester and directly affects your weekly load.',
+    subject_he: 'עומס שבועי', subject_en: 'Weekly load',
     options: [
-      { value: 'lighter_week', label_he: 'שבוע קל יותר' },
-      { value: 'finish_sooner', label_he: 'לסיים מוקדם' },
+      { value: 'lighter_week', label_he: 'שבוע קל יותר', label_en: 'A lighter week' },
+      { value: 'finish_sooner', label_he: 'לסיים מוקדם', label_en: 'Finish sooner' },
     ],
     allowIndifferent: true, allowFreeText: true,
   },
@@ -170,11 +187,13 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     id: 'semester_balance', category: 'semester_balance', affects: 'balance_score', impact: 0.6,
     answerType: 'single_choice',
     question_he: 'יש שתי אפשרויות חוקיות: מערכת מרוכזת יותר או עומס מאוזן בין הסמסטרים. מה עדיף לך?',
+    question_en: 'There are two valid options: a more compact schedule or a balanced load across semesters. Which do you prefer?',
     rationale_he: 'קורסים שחוקיים בשני הסמסטרים יכולים להתאזן — זה משנה את פיזור העומס.',
-    subject_he: 'פיזור העומס בין הסמסטרים',
+    rationale_en: 'Courses valid in both semesters can be balanced — this changes how the load is spread.',
+    subject_he: 'פיזור העומס בין הסמסטרים', subject_en: 'Load balance across semesters',
     options: [
-      { value: 'balanced', label_he: 'עומס מאוזן' },
-      { value: 'compact', label_he: 'מערכת מרוכזת' },
+      { value: 'balanced', label_he: 'עומס מאוזן', label_en: 'Balanced load' },
+      { value: 'compact', label_he: 'מערכת מרוכזת', label_en: 'Compact schedule' },
     ],
     allowIndifferent: true, allowFreeText: true,
   },
@@ -182,11 +201,13 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     id: 'time_of_day', category: 'time_of_day', affects: 'schedule_shape', impact: 0.4,
     answerType: 'single_choice',
     question_he: 'האם שעות בוקר מוקדמות מפריעות לך?',
+    question_en: 'Do early morning hours bother you?',
     rationale_he: 'אם כן, אפשר להעדיף שיבוצים מאוחרים יותר כשקיימת אפשרות חוקית.',
-    subject_he: 'שעות הלימוד',
+    rationale_en: 'If so, later placements can be preferred when a valid option exists.',
+    subject_he: 'שעות הלימוד', subject_en: 'Study hours',
     options: [
-      { value: 'avoid_morning', label_he: 'עדיף להימנע מבוקר' },
-      { value: 'morning_ok', label_he: 'בוקר בסדר' },
+      { value: 'avoid_morning', label_he: 'עדיף להימנע מבוקר', label_en: 'Prefer to avoid mornings' },
+      { value: 'morning_ok', label_he: 'בוקר בסדר', label_en: 'Mornings are fine' },
     ],
     allowIndifferent: true, allowFreeText: true,
   },
@@ -198,14 +219,15 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     affects: 'grounded_course_feature', impact: 0.5,
     answerType: 'single_choice',
     question_he: 'יש כמה הרכבים חוקיים שנבדלים ביניהם באופן ההוראה. איזה סוג קורס מתאים לך יותר?',
+    question_en: 'Several valid combinations differ in teaching mode. Which kind of course suits you better?',
     rationale_he: 'לפי הסילבוסים הרשמיים, חלק מהקורסים האפשריים מועברים כמעבדה או כפרויקט — זה יכול לשנות איזו תוכנית תיבחר.',
-    subject_he: 'אופן ההוראה',
+    subject_he: 'אופן ההוראה', subject_en: 'Teaching mode',
     options: [
-      { value: 'practical_laboratory', label_he: 'מעדיף/ה קורסים עם מעבדה או עבודה מעשית' },
+      { value: 'practical_laboratory', label_he: 'מעדיף/ה קורסים עם מעבדה או עבודה מעשית', label_en: 'I prefer courses with a lab or practical work' },
       // K8 — added after the coverage audit measured the same official
       // delivery-mode field at 8/8 and an end-to-end selection change was proven.
-      { value: 'project_based', label_he: 'מעדיף/ה קורסים מבוססי פרויקט' },
-      { value: 'no_feature_preference', label_he: 'אין לי העדפה בעניין הזה' },
+      { value: 'project_based', label_he: 'מעדיף/ה קורסים מבוססי פרויקט', label_en: 'I prefer project-based courses' },
+      { value: 'no_feature_preference', label_he: 'אין לי העדפה בעניין הזה', label_en: 'No preference on this' },
     ],
     allowIndifferent: true, allowFreeText: false,
     // Asked ONLY when the answer can actually change the selected plan.
@@ -222,12 +244,14 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     affects: 'grounded_topic_interest', impact: 0.45,
     answerType: 'single_choice',
     question_he: 'יש כמה הרכבים חוקיים שנבדלים בתוכן הקורסים. יש תחום תוכן שמעניין אותך במיוחד?',
+    question_en: 'Several valid combinations differ in course content. Is there a content area that interests you especially?',
     rationale_he: 'לפי שדה "תוכן הקורס ומטרתו" בסילבוסים הרשמיים, חלק מהקורסים האפשריים עוסקים בתחומים שונים — זה יכול לשנות איזו תוכנית תיבחר.',
-    subject_he: 'תחום תוכן',
+    subject_he: 'תחום תוכן', subject_en: 'Content area',
     optionsFrom: (ctx) =>
       (ctx.topicInterestImpact?.distinguishingTopics ?? []).map((value) => ({
         value,
         label_he: ctx.topicInterestImpact?.topicLabels?.[value] ?? TOPIC_INTEREST_LABELS_HE[value] ?? value,
+        label_en: TOPIC_INTEREST_LABELS_EN[value] ?? value,
       })),
     allowIndifferent: true, allowFreeText: false,
     relevantWhen: (ctx) => {
@@ -257,8 +281,9 @@ export const DEFAULT_QUESTION_CATALOG: ElicitationQuestionDef[] = [
     affects: 'grounded_objective_priority', impact: 0.55,
     answerType: 'single_choice',
     question_he: 'החלופות מתאימות לכל הדרישות שלך, אבל יש ביניהן פשרה. מה חשוב לך יותר לצורך ההמלצה?',
+    question_en: 'The alternatives meet all your requirements, but there is a trade-off between them. What matters more for the recommendation?',
     rationale_he: 'כל החלופות עומדות באותן דרישות ומגבלות. התשובה משפיעה רק על סדר ההעדפה בין המטרות שאישרת, ורק אחרי בנייה מחדש.',
-    subject_he: 'סדר החשיבות בין ההעדפות',
+    subject_he: 'סדר החשיבות בין ההעדפות', subject_en: 'Priority order among preferences',
     optionsFrom: (ctx) =>
       (ctx.objectivePriorityImpact?.options ?? []).map((o) => ({ value: o.value, label_he: o.labelHe })),
     // No free text: a priority is an explicit bounded choice, and an

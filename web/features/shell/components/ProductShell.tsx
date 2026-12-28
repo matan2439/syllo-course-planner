@@ -37,11 +37,13 @@ export default function ProductShell({
   preferLightweightBackground?: boolean
   children: ReactNode
 }) {
-  const { t, dir } = useLocale()
+  const { t, dir, locale } = useLocale()
   const query = programQuery(programId)
   const program = programId ? getProgram(programId) : null
   const programLabel = program
-    ? [program.name, program.track, program.year].filter(Boolean).join(' · ')
+    ? locale === 'en'
+      ? [program.nameEn, program.yearEn].filter(Boolean).join(' · ')
+      : [program.name, program.track, program.year].filter(Boolean).join(' · ')
     : ''
   const lightweightBg = preferLightweightBackground ?? false
   return (

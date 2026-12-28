@@ -1,5 +1,8 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+import { categoryTitle } from '../../courses/components/course-category'
+
 import { evaluateDegreeRules, type DegreeRule, type DegreeRuleStatus } from '../../../../shared/planner/degree-rules'
 import {
   classifyDegreeRule, degreeRulePlannerSeverity, isDegreeRuleKind,
@@ -11,14 +14,19 @@ import type { RequirementsVM } from '../../../lib/requirements'
  * kind the schema does not know) keep the generic fallback below — the map
  * is keyed by the schema's kind list so a renamed kind fails type-check
  * instead of silently falling back. */
-const LABELS: Partial<Record<DegreeRuleKind, string>> = {
-  distinct_categories: 'בחירה ממסלולים שונים', mutually_exclusive: 'חפיפה בין קורסים',
-  year_restriction: 'שנת לימוד ותנאי קבלה', offering_window: 'מועד לימוד הקורס',
-  language_requirement: 'קורסים באנגלית', cohort_restriction: 'תנאים אישיים',
-  load_limit: 'היקף הלימודים', study_duration: 'משך הלימודים', prerequisite_policy: 'דרישות קדם',
-  annual: 'קורס שנתי',
+const LABELS: Partial<Record<DegreeRuleKind, { he: string; en: string }>> = {
+  distinct_categories: { he: 'בחירה ממסלולים שונים', en: 'Electives from different tracks' },
+  mutually_exclusive: { he: 'חפיפה בין קורסים', en: 'Course overlap' },
+  year_restriction: { he: 'שנת לימוד ותנאי קבלה', en: 'Study year and admission conditions' },
+  offering_window: { he: 'מועד לימוד הקורס', en: 'When the course is taken' },
+  language_requirement: { he: 'קורסים באנגלית', en: 'Courses in English' },
+  cohort_restriction: { he: 'תנאים אישיים', en: 'Personal conditions' },
+  load_limit: { he: 'היקף הלימודים', en: 'Study load' },
+  study_duration: { he: 'משך הלימודים', en: 'Study duration' },
+  prerequisite_policy: { he: 'דרישות קדם', en: 'Prerequisites' },
+  annual: { he: 'קורס שנתי', en: 'Annual course' },
 }
-const FALLBACK_LABEL = 'תנאי נוסף לתואר'
+const FALLBACK_LABEL = { he: 'תנאי נוסף לתואר', en: 'Additional degree condition' }
 
 export interface DegreeRulePresentation {
   readonly kindLabel: string
@@ -35,11 +43,11 @@ export interface DegreeRulePresentation {
  * is unchanged from the previous hardcoded version: pass is תקין, a failure
  * (placement error or completeness warning alike) is טרם הושלם, and
  * anything needing review is נדרשת בדיקה. */
-export function degreeRulePresentation(rule: DegreeRule, status: DegreeRuleStatus): DegreeRulePresentation {
+export function degreeRulePresentation(rule: DegreeRule, status: DegreeRuleStatus, locale: 'he' | 'en' = 'he'): DegreeRulePresentation {
   const severity = degreeRulePlannerSeverity(rule.kind, status)
   return {
-    kindLabel: (isDegreeRuleKind(rule.kind) && LABELS[rule.kind]) || FALLBACK_LABEL,
-    statusLabel: severity === null ? 'תקין' : status === 'fail' ? 'טרם הושלם' : 'נדרשת בדיקה',
+    kindLabel: ((isDegreeRuleKind(rule.kind) && LABELS[rule.kind]) || FALLBACK_LABEL)[locale],
+    statusLabel: severity === null ? (locale === 'en' ? 'OK' : 'תקין') : status === 'fail' ? (locale === 'en' ? 'Not yet complete' : 'טרם הושלם') : (locale === 'en' ? 'Needs review' : 'נדרשת בדיקה'),
     classification: classifyDegreeRule(rule),
     severity,
   }
@@ -57,21 +65,22 @@ export default function DegreeRulesPanel({ rules, requirements, semesters, compl
   completedCourseIds?: readonly string[]
   currentCourseIds?: readonly string[]
 }) {
+  const { t, locale, dir } = useLocale()
   if (!rules.length && !requirements) return null
   const results = evaluateDegreeRules(rules, {
     placements: semesters.flatMap(s => s.courseIds.map(courseId => ({ courseId, semesterId: s.semesterId }))),
     completedCourseIds, currentCourseIds,
   })
-  return <details className="my-3 rounded-lg border border-[var(--border)] p-3" dir="rtl">
-    <summary className="cursor-pointer font-semibold">כללי התואר</summary>
+  return <details className="my-3 rounded-lg border border-[var(--border)] p-3" dir={dir}>
+    <summary className="cursor-pointer font-semibold">{t('כללי התואר', 'Degree rules')}</summary>
     {requirements && <ul className="my-2 list-inside list-disc space-y-1 text-sm">
-      <li>סה״כ נדרש לתואר: {requirements.totalRequiredHours} ש״ס</li>
-      {requirements.core.min > 0 && <li>לפחות {requirements.core.min} קורסי ליבה</li>}
-      {requirements.categories.filter(c => c.minCourses > 0).map(c => <li key={c.id}>{c.title}: לפחות {c.minCourses} קורסים</li>)}
+      <li>{t(`סה״כ נדרש לתואר: ${requirements.totalRequiredHours} ש״ס`, `Total required for the degree: ${requirements.totalRequiredHours} weekly hours`)}</li>
+      {requirements.core.min > 0 && <li>{t(`לפחות ${requirements.core.min} קורסי ליבה`, `At least ${requirements.core.min} core courses`)}</li>}
+      {requirements.categories.filter(c => c.minCourses > 0).map(c => <li key={c.id}>{categoryTitle(c.id, c.title, locale)}: {t(`לפחות ${c.minCourses} קורסים`, `at least ${c.minCourses} courses`)}</li>)}
     </ul>}
-    {results.length > 0 && <p className="my-2 text-sm text-[var(--text-muted)]">{results.filter(r => r.status === 'pass').length}/{results.length} בדיקות הושלמו. אישורים ותנאים אישיים מצריכים בדיקה נוספת.</p>}
+    {results.length > 0 && <p className="my-2 text-sm text-[var(--text-muted)]">{t(`${results.filter(r => r.status === 'pass').length}/${results.length} בדיקות הושלמו. אישורים ותנאים אישיים מצריכים בדיקה נוספת.`, `${results.filter(r => r.status === 'pass').length}/${results.length} checks passed. Approvals and personal conditions need further review.`)}</p>}
     <ul className="space-y-2">{results.map((result, index) => {
-      const presentation = degreeRulePresentation(rules[index], result.status)
+      const presentation = degreeRulePresentation(rules[index], result.status, locale)
       return <li key={result.rule_id} className="rounded border border-[var(--border)] p-2 text-sm"
         data-classification={presentation.classification} data-severity={presentation.severity ?? undefined}>
         <strong>{presentation.kindLabel} · {presentation.statusLabel}</strong>
