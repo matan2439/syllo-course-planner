@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import type { RequirementsVM } from '../../../lib/requirements'
+import { describeDegreeAmountReview } from '../../../../shared/planner/degree_amount_review'
 import { categoryAccentColor, categoryTitle } from '../../courses/components/course-category'
 import { useLocale } from '../../locale/LocaleProvider'
 import { useDismissOnOutside } from '../../shell/use-dismiss-on-outside'
@@ -31,6 +32,10 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
   const close = useCallback(() => setOpen(false), [])
   useDismissOnOutside(open, rootRef, close)
   if (!requirements) return null
+  if (requirements.degreeAmountReview) return <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium" title={describeDegreeAmountReview(requirements.degreeAmountReview)}>
+    <span aria-hidden="true" className="size-2 rounded-full bg-amber-400" />
+    {t('מכסת התואר טעונה בירור', 'Degree quota needs review')}
+  </span>
   // The core header must agree with the subcategory rows below it: those add
   // named completed courses the server snapshot does not know, so sum the
   // core rows the same way and never show less than the server counted.

@@ -5,7 +5,8 @@
  * an unknown program gets none, and topic-profile resolver selection is by
  * registry base with ME/EE behavior unchanged and no cross-program fallback.
  */
-import { PROGRAM_REGISTRY } from '../../shared/programs';
+import { PROGRAM_REGISTRY, isServableProgramId } from '../../shared/programs';
+import { loadLocalBoardJson } from '../../api/ai/board_loader';
 import {
   ACADEMIC_FOCUS_AREAS,
   isAcademicFocusArea,
@@ -29,13 +30,41 @@ const EE_CAPABILITIES = [
   'quantum_engineering', 'energy_power', 'computer_systems',
 ];
 
-test('every registry capability of every program is a known AcademicFocusArea', () => {
+test('every registry capability is recognized; only hidden drafts may be unseeded', () => {
   for (const program of PROGRAM_REGISTRY) {
-    expect(program.capabilities.length).toBeGreaterThan(0);
+    // Source mapping may precede ontology extraction, but an open/public program
+    // must still declare capabilities. This is not a release-gate waiver.
+    if (program.status !== 'draft' || program.publicPlanner) {
+      expect(program.capabilities.length).toBeGreaterThan(0);
+    }
     for (const capability of program.capabilities) {
       expect(isAcademicFocusArea(capability)).toBe(true);
     }
     expect(capabilitiesFor(program.id)).toEqual(program.capabilities);
+  }
+});
+
+test('unseeded hidden drafts stay unavailable in production and never inherit another degree’s topics', () => {
+  const previous = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = 'production';
+  try {
+    for (const program of PROGRAM_REGISTRY.filter(p => p.capabilities.length === 0)) {
+      expect(program.status).toBe('draft');
+      expect(program.publicPlanner).not.toBe(true);
+      expect(isServableProgramId(program.id)).toBe(false);
+      expect(loadLocalBoardJson(program.id)).toBeNull();
+      expect(capabilitiesFor(program.id)).toEqual([]);
+      const plan = [{ semester_id: 'year_1_semester_a', course_ids: ['0542-4010'] }];
+      expect(buildGeneratePlanInterestEvaluation(plan,
+        { focusAreas: [{ area: 'strength_analysis', weight: 1 }] }, program.id).unmatchedCourseIds)
+        .toEqual(['0542-4010']);
+      expect(buildCourseFitByIdFromTopicProfiles({ semesters: [
+        { courses: [{ course_id: '0542-4010' }] },
+      ] }, ['solid_mechanics'], program.id)).toBeUndefined();
+    }
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previous;
   }
 });
 

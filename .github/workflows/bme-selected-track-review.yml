@@ -1,0 +1,47 @@
+name: Hidden BME selected track allocation review
+
+on:
+  push:
+    branches: [draft/bme-selected-track-allocation-review]
+    paths:
+      - '.github/workflows/bme-selected-track-review.yml'
+      - 'shared/planner/**'
+      - 'api/ai/planner_*.ts'
+      - 'app/degrees/**'
+      - 'data/degrees/tau/biomedical_engineering/2027/spec.json'
+      - 'tests/api/bme_selected_track_allocation.test.ts'
+      - 'tests/api/degree_rule_schema.test.ts'
+      - 'tests/test_biomedical_degree_draft.py'
+
+permissions:
+  contents: read
+
+jobs:
+  allocation-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Actual BME allocation and existing ME EE CS rule and planner regression
+        run: >-
+          node --experimental-vm-modules node_modules/jest/bin/jest.js
+          --runInBand --runTestsByPath tests/api/bme_selected_track_allocation.test.ts
+          tests/api/degree_rules.test.ts tests/api/degree_rule_schema.test.ts
+          tests/api/planner_validate.test.ts tests/api/planner_model.test.ts
+      - run: npm run typecheck
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Real BME source and generic requirement builder checks
+        run: >-
+          python -m pytest -q tests/test_biomedical_degree_draft.py
+          tests/test_degree_spec.py tests/test_degree_checks_consistency.py
+          tests/test_build_early_years_board.py

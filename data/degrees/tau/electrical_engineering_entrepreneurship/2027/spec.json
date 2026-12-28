@@ -1,0 +1,1330 @@
+{
+  "program_id": "electrical_engineering_entrepreneurship_2027",
+  "institution": "tau",
+  "source_year": 2026,
+  "total_required_credits": 185,
+  "degree_years": 4,
+  "catalog_year_policy": "start_year",
+  "mandatory_courses": [
+    {
+      "course_id": "0509-1117",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1118",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1724",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1746",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1820",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1745",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1747",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1829",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3561",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1834",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2801",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2843",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2844",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2830",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2832",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-5211",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2846",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2508",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2510",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2525",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2532",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2835",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-5212",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3513",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3526",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3543",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "1884-0101",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3514",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3581",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "1884-0102",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-5010",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3582",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-4001",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-4000",
+      "year": 4,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "track_18",
+      "name_he": "מסלול תקשורת",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0510-6101",
+        "0510-6102",
+        "0512-4009",
+        "0512-4100",
+        "0512-4161",
+        "0512-4162",
+        "0512-4163",
+        "0512-4164",
+        "0512-4264",
+        "0512-4462",
+        "0512-4602",
+        "0512-4652"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_19",
+      "name_he": "מסלול עיבוד אותות",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0510-6202",
+        "0510-7255",
+        "0512-4162",
+        "0512-4200",
+        "0512-4261",
+        "0512-4262",
+        "0512-4263",
+        "0512-4264",
+        "0512-4295",
+        "0512-4296",
+        "0512-4603",
+        "0555-4570"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_20",
+      "name_he": "מסלול מערכות מחשב",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0368-3065",
+        "0510-6401",
+        "0510-7255",
+        "0512-1820",
+        "0512-4009",
+        "0512-4163",
+        "0512-4262",
+        "0512-4264",
+        "0512-4400",
+        "0512-4402",
+        "0512-4461",
+        "0512-4462",
+        "0512-4703"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_21",
+      "name_he": "מסלול בקרה ומערכות אוטונומיות",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4264",
+        "0512-4300",
+        "0512-4360",
+        "0512-4362",
+        "0512-4364",
+        "0512-4365",
+        "0542-4621"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_22",
+      "name_he": "מסלול אנרגיה ומקורות מתחדשים",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-3571",
+        "0512-3572",
+        "0512-4362",
+        "0512-4502",
+        "0512-4503",
+        "0512-4504",
+        "0512-4505",
+        "0512-4506",
+        "0512-4507",
+        "0512-4510"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_23",
+      "name_he": "מסלול אופטיקה ופוטוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0510-6610",
+        "0512-4601",
+        "0512-4602",
+        "0512-4603",
+        "0512-4605",
+        "0512-4660",
+        "0512-4670",
+        "0512-4704",
+        "0512-4862"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_24",
+      "name_he": "מסלול התקנים וננו אלקטרוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0510-6701",
+        "0512-4165",
+        "0512-4601",
+        "0512-4700",
+        "0512-4702",
+        "0512-4704",
+        "0512-4705",
+        "0512-4802"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_25",
+      "name_he": "מסלול אלקטרומגנטיות וקרינה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4800",
+        "0512-4802",
+        "0512-4804",
+        "0512-4861",
+        "0512-4862"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_26",
+      "name_he": "מסלול ביו- אלקטרוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4138",
+        "0512-4262",
+        "0512-4601",
+        "0555-2106",
+        "0555-3240",
+        "0555-4520",
+        "0555-4550",
+        "0555-4560"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_44",
+      "name_he": "מסלול למידת מכונה ובינה מלאכותית",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0510-5210",
+        "0510-6202",
+        "0510-7255",
+        "0512-4262",
+        "0512-4263",
+        "0512-4264",
+        "0512-4265",
+        "0512-4266",
+        "0512-4360",
+        "0542-4621"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_40",
+      "name_he": "מסלול מדע וטכנולוגיה קוונטית",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0321-3818",
+        "0321-3819",
+        "0510-5004",
+        "0512-4125",
+        "0512-4804"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_43",
+      "name_he": "מסלול מעגלים משולבים VLSI",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4164",
+        "0512-4400",
+        "0512-4652",
+        "0512-4703",
+        "0512-4706",
+        "0512-4707",
+        "0512-4711"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_27",
+      "name_he": "מסלול חומרים אלקטרוניים",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0509-1815",
+        "0510-6701",
+        "0512-4700",
+        "0581-1111",
+        "0581-3121",
+        "0581-3122",
+        "0581-4321",
+        "0581-5312"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "track_41",
+      "name_he": "מסלול רב תחומי",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0509-4010",
+        "0512-3000",
+        "0512-3010",
+        "0512-4125",
+        "0512-4820",
+        "0555-4000"
+      ],
+      "group": "track"
+    },
+    {
+      "category_id": "lab_32",
+      "name_he": "מעבדה מתקדמת מסלול עיבוד אותות",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4290",
+        "0512-4291"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_33",
+      "name_he": "מעבדה מתקדמת מסלול מערכות מחשב",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4490",
+        "0512-4491",
+        "0512-4492",
+        "0512-4494"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_34",
+      "name_he": "מעבדה מתקדמת מסלול בקרה ומערכות אוטונומיות",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-3542",
+        "0512-4390"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_35",
+      "name_he": "מעבדה מתקדמת מסלול אנרגיה ומקורות מתחדשים",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4590"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_36",
+      "name_he": "מעבדה מתקדמת מסלול אופטיקה ופוטוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4690"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_37",
+      "name_he": "מעבדה מתקדמת  מסלול התקנים וננו אלקטרוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4790"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_38",
+      "name_he": "מעבדה מתקדמת מסלול אלקטרומגנטיות וקרינה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4890"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_39",
+      "name_he": "מעבדה מתקדמת מסלול ביו אלקטרוניקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0555-4282"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_46",
+      "name_he": "מעבדה מתקדמת במסלול למידת מכונה ובינה מלאכותית",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4291"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_49",
+      "name_he": "מעבדה מתקדמת מסלול מדע וטכנולוגיה קוונטית",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4126"
+      ],
+      "group": "lab"
+    },
+    {
+      "category_id": "lab_45",
+      "name_he": "מעבדה מתקדמת מסלול מעגלים משולבים VLSI",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4791"
+      ],
+      "group": "lab"
+    }
+  ],
+  "group_minimums": {
+    "track": 11,
+    "lab": 2
+  },
+  "general_requirement": {
+    "category_id": "shaar_ruach",
+    "name_he": "קורס שאר רוח אחד",
+    "min_courses": 1,
+    "credits_required": 2,
+    "needs_review": true,
+    "course_ids": [],
+    "note": "One 2 semester-hour humanities course; no reconciled personal eligibility or pool assumed."
+  },
+  "double_counting": "forbidden",
+  "ui": {
+    "validate_course_rules": true
+  },
+  "legacy": {},
+  "degree_amount_review": {
+    "status": "needs_review",
+    "scope": {
+      "institution": "tau",
+      "program_id": "electrical_engineering_entrepreneurship_2027",
+      "source_year": 2026,
+      "tcid": "8128"
+    },
+    "reported_degree_semester_hours": 185,
+    "reported_mandatory_semester_hours": 133,
+    "listed_mandatory_semester_hours": 133,
+    "listed_mandatory_weighted_credits": 129,
+    "degree_weighted_credit_quota": null,
+    "degree_source_ids": [
+      "tau:8128:2026:summary:quota",
+      "tau:8128:2026:body:hesbernosaf:c4d6a41b573e"
+    ],
+    "mandatory_source_ids": [
+      "tau:8128:2026:rama:2:kurs:0509-1117",
+      "tau:8128:2026:rama:2:kurs:0509-1118",
+      "tau:8128:2026:rama:2:kurs:0509-1724",
+      "tau:8128:2026:rama:2:kurs:0509-1746",
+      "tau:8128:2026:rama:2:kurs:0509-1820",
+      "tau:8128:2026:rama:3:kurs:0509-1745",
+      "tau:8128:2026:rama:3:kurs:0509-1747",
+      "tau:8128:2026:rama:3:kurs:0509-1829",
+      "tau:8128:2026:rama:3:kurs:0512-3561",
+      "tau:8128:2026:rama:10:kurs:0509-1834",
+      "tau:8128:2026:rama:10:kurs:0509-2801",
+      "tau:8128:2026:rama:10:kurs:0509-2843",
+      "tau:8128:2026:rama:10:kurs:0509-2844",
+      "tau:8128:2026:rama:10:kurs:0512-2830",
+      "tau:8128:2026:rama:10:kurs:0512-2832",
+      "tau:8128:2026:rama:10:kurs:0509-5211",
+      "tau:8128:2026:rama:11:kurs:0509-2846",
+      "tau:8128:2026:rama:11:kurs:0512-2508",
+      "tau:8128:2026:rama:11:kurs:0512-2510",
+      "tau:8128:2026:rama:11:kurs:0512-2525",
+      "tau:8128:2026:rama:11:kurs:0512-2532",
+      "tau:8128:2026:rama:11:kurs:0512-2835",
+      "tau:8128:2026:rama:11:kurs:0509-5212",
+      "tau:8128:2026:rama:13:kurs:0512-3513",
+      "tau:8128:2026:rama:13:kurs:0512-3526",
+      "tau:8128:2026:rama:13:kurs:0512-3543",
+      "tau:8128:2026:rama:13:kurs:1884-0101",
+      "tau:8128:2026:rama:15:kurs:0512-3514",
+      "tau:8128:2026:rama:15:kurs:0512-3581",
+      "tau:8128:2026:rama:15:kurs:1884-0102",
+      "tau:8128:2026:rama:17:kurs:0509-5010",
+      "tau:8128:2026:rama:17:kurs:0512-3582",
+      "tau:8128:2026:rama:17:kurs:0512-4001",
+      "tau:8128:2026:rama:18:kurs:0512-4000"
+    ]
+  },
+  "course_rules": [
+    {
+      "rule_id": "two-distinct-advanced-labs",
+      "kind": "distinct_categories",
+      "course_ids": [
+        "0512-3542",
+        "0512-4126",
+        "0512-4290",
+        "0512-4291",
+        "0512-4390",
+        "0512-4490",
+        "0512-4491",
+        "0512-4492",
+        "0512-4494",
+        "0512-4590",
+        "0512-4690",
+        "0512-4790",
+        "0512-4791",
+        "0512-4890",
+        "0555-4282"
+      ],
+      "params": {
+        "min_courses": 2,
+        "min_distinct_categories": 2,
+        "category_members": {
+          "lab_32": [
+            "0512-4290",
+            "0512-4291"
+          ],
+          "lab_33": [
+            "0512-4490",
+            "0512-4491",
+            "0512-4492",
+            "0512-4494"
+          ],
+          "lab_34": [
+            "0512-3542",
+            "0512-4390"
+          ],
+          "lab_35": [
+            "0512-4590"
+          ],
+          "lab_36": [
+            "0512-4690"
+          ],
+          "lab_37": [
+            "0512-4790"
+          ],
+          "lab_38": [
+            "0512-4890"
+          ],
+          "lab_39": [
+            "0555-4282"
+          ],
+          "lab_46": [
+            "0512-4291"
+          ],
+          "lab_49": [
+            "0512-4126"
+          ],
+          "lab_45": [
+            "0512-4791"
+          ]
+        }
+      },
+      "source_ids": [
+        "tau:8128:2026:rama:8:hesber:51b45cfbd74b"
+      ],
+      "enforced_by": "evaluator",
+      "note": "Two distinct advanced laboratory courses from two different tracks; direct 8128 membership, not parent pool."
+    }
+  ],
+  "known_gaps": [
+    {
+      "gap_id": "core-four-and-capstone",
+      "description": "11 track courses, at least 4 core courses from 4 different tracks, at least 3 (12 semester hours) adapted to individual capstone. Core note-to-track assignment and individual capstone authority unresolved; do not copy parent 12-track rule or certify.",
+      "source_ids": [
+        "tau:8128:2026:body:hesbernosaf:c4d6a41b573e",
+        "tau:8128:2026:rama:7:hesber:85b5a152f71f"
+      ]
+    },
+    {
+      "gap_id": "overlapping-minor-amount",
+      "description": "34 semester-hour minor includes programming, capstone phase B and electives selected for capstone; already in degree. 185 degree semester hours, 133 mandatory semester hours and 129 listed weighted credits; whole-degree weighted quota unknown, source ranges and overlap must not be added.",
+      "source_ids": [
+        "tau:8128:2026:body:hesbernosaf:c4d6a41b573e",
+        "tau:8128:2026:summary:quota"
+      ]
+    },
+    {
+      "gap_id": "humanities-and-english",
+      "description": "One 2-hour humanities course replaces parent 3-course requirement; two entrepreneurship courses replace two humanities courses, English-language 2 courses required. Personal eligibility, current pool and language evidence unresolved.",
+      "source_ids": [
+        "tau:8128:2026:body:hesbernosaf:c4d6a41b573e",
+        "tau:8128:2026:rama:9:hesber:13042fe30a60"
+      ]
+    },
+    {
+      "gap_id": "course-rules-and-offerings",
+      "description": "Remaining listing notes, exclusions, prerequisites, cohort rules, per-group assessment/exams, source and eligibility require verification. Missing variant schedule groups not interpreted as negative offering.",
+      "source_ids": [
+        "tau:8128:2026:body:hesbernosaf:c4d6a41b573e"
+      ]
+    },
+    {
+      "gap_id": "faculty-requirements",
+      "description": "Linked current common faculty regulations require separate verified applicability; do not inherit entire base planner.",
+      "source_ids": [
+        "tau:8128:2026:body:hesbernosaf:c4d6a41b573e"
+      ]
+    }
+  ],
+  "coverage": {
+    "tau:8128:2026:body:hesbernosaf:c4d6a41b573e": {
+      "mapped_to": "known_gaps[overlapping-minor-amount]"
+    },
+    "tau:8128:2026:rama:2:kurs:0509-1117": {
+      "mapped_to": "mandatory_courses[0509-1117]"
+    },
+    "tau:8128:2026:rama:2:kurs:0509-1118": {
+      "mapped_to": "mandatory_courses[0509-1118]"
+    },
+    "tau:8128:2026:rama:2:kurs:0509-1724": {
+      "mapped_to": "mandatory_courses[0509-1724]"
+    },
+    "tau:8128:2026:rama:2:kurs:0509-1746": {
+      "mapped_to": "mandatory_courses[0509-1746]"
+    },
+    "tau:8128:2026:rama:2:kurs:0509-1820": {
+      "mapped_to": "mandatory_courses[0509-1820]"
+    },
+    "tau:8128:2026:rama:3:kurs:0509-1745": {
+      "mapped_to": "mandatory_courses[0509-1745]"
+    },
+    "tau:8128:2026:rama:3:kurs:0509-1747": {
+      "mapped_to": "mandatory_courses[0509-1747]"
+    },
+    "tau:8128:2026:rama:3:kurs:0509-1829": {
+      "mapped_to": "mandatory_courses[0509-1829]"
+    },
+    "tau:8128:2026:rama:3:kurs:0512-3561": {
+      "mapped_to": "mandatory_courses[0512-3561]"
+    },
+    "tau:8128:2026:rama:10:kurs:0509-1834": {
+      "mapped_to": "mandatory_courses[0509-1834]"
+    },
+    "tau:8128:2026:rama:10:kurs:0509-2801": {
+      "mapped_to": "mandatory_courses[0509-2801]"
+    },
+    "tau:8128:2026:rama:10:kurs:0509-2843": {
+      "mapped_to": "mandatory_courses[0509-2843]"
+    },
+    "tau:8128:2026:rama:10:kurs:0509-2844": {
+      "mapped_to": "mandatory_courses[0509-2844]"
+    },
+    "tau:8128:2026:rama:10:kurs:0512-2830": {
+      "mapped_to": "mandatory_courses[0512-2830]"
+    },
+    "tau:8128:2026:rama:10:kurs:0512-2832": {
+      "mapped_to": "mandatory_courses[0512-2832]"
+    },
+    "tau:8128:2026:rama:10:kurs:0509-5211": {
+      "mapped_to": "mandatory_courses[0509-5211]"
+    },
+    "tau:8128:2026:rama:11:kurs:0509-2846": {
+      "mapped_to": "mandatory_courses[0509-2846]"
+    },
+    "tau:8128:2026:rama:11:kurs:0512-2508": {
+      "mapped_to": "mandatory_courses[0512-2508]"
+    },
+    "tau:8128:2026:rama:11:kurs:0512-2510": {
+      "mapped_to": "mandatory_courses[0512-2510]"
+    },
+    "tau:8128:2026:rama:11:kurs:0512-2525": {
+      "mapped_to": "mandatory_courses[0512-2525]"
+    },
+    "tau:8128:2026:rama:11:kurs:0512-2532": {
+      "mapped_to": "mandatory_courses[0512-2532]"
+    },
+    "tau:8128:2026:rama:11:kurs:0512-2835": {
+      "mapped_to": "mandatory_courses[0512-2835]"
+    },
+    "tau:8128:2026:rama:11:kurs:0509-5212": {
+      "mapped_to": "mandatory_courses[0509-5212]"
+    },
+    "tau:8128:2026:rama:13:kurs:0512-3513": {
+      "mapped_to": "mandatory_courses[0512-3513]"
+    },
+    "tau:8128:2026:rama:13:kurs:0512-3526": {
+      "mapped_to": "mandatory_courses[0512-3526]"
+    },
+    "tau:8128:2026:rama:13:kurs:0512-3543": {
+      "mapped_to": "mandatory_courses[0512-3543]"
+    },
+    "tau:8128:2026:rama:13:kurs:1884-0101": {
+      "mapped_to": "mandatory_courses[1884-0101]"
+    },
+    "tau:8128:2026:rama:15:kurs:0512-3514": {
+      "mapped_to": "mandatory_courses[0512-3514]"
+    },
+    "tau:8128:2026:rama:15:kurs:0512-3581": {
+      "mapped_to": "mandatory_courses[0512-3581]"
+    },
+    "tau:8128:2026:rama:15:kurs:1884-0102": {
+      "mapped_to": "mandatory_courses[1884-0102]"
+    },
+    "tau:8128:2026:rama:17:kurs:0509-5010": {
+      "mapped_to": "mandatory_courses[0509-5010]"
+    },
+    "tau:8128:2026:rama:17:kurs:0512-3582": {
+      "mapped_to": "mandatory_courses[0512-3582]"
+    },
+    "tau:8128:2026:rama:17:kurs:0512-4001": {
+      "mapped_to": "mandatory_courses[0512-4001]"
+    },
+    "tau:8128:2026:rama:18:kurs:0512-4000": {
+      "mapped_to": "mandatory_courses[0512-4000]"
+    },
+    "tau:8128:2026:rama:7:hesber:85b5a152f71f": {
+      "mapped_to": "known_gaps[core-four-and-capstone]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0510-6101": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0510-6102": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4264": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4100": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4161": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4162": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4163": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4164": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4462": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4602": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0510-7400": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4009": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4652": {
+      "mapped_to": "categories[track_18]"
+    },
+    "tau:8128:2026:rama:19:kurs:0510-6202": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0510-7255": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4200": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4261": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4162": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4262": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4263": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4264": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4603": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0555-4570": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4295": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:19:kurs:0512-4296": {
+      "mapped_to": "categories[track_19]"
+    },
+    "tau:8128:2026:rama:20:kurs:0368-3065": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0510-6401": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0510-7255": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4163": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4262": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4264": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4400": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4402": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4461": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4462": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4009": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0510-7438": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4703": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0512-1820": {
+      "mapped_to": "categories[track_20]"
+    },
+    "tau:8128:2026:rama:20:kurs:0510-7400": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:20:kurs:0512-4493": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4264": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4300": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4360": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0542-4621": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4362": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4364": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:21:kurs:0512-4365": {
+      "mapped_to": "categories[track_21]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-3571": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-3572": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4362": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4502": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4503": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4504": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4505": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4506": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4507": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4631": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:22:kurs:0512-4510": {
+      "mapped_to": "categories[track_22]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4601": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4602": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4603": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4660": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4670": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4704": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4862": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0510-6610": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:23:kurs:0510-7650": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:23:kurs:0512-4605": {
+      "mapped_to": "categories[track_23]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4631": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:24:kurs:0510-6701": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4165": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4601": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4700": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4702": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4704": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4705": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4710": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4802": {
+      "mapped_to": "categories[track_24]"
+    },
+    "tau:8128:2026:rama:24:kurs:0512-4803": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4800": {
+      "mapped_to": "categories[track_25]"
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4802": {
+      "mapped_to": "categories[track_25]"
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4803": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4804": {
+      "mapped_to": "categories[track_25]"
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4861": {
+      "mapped_to": "categories[track_25]"
+    },
+    "tau:8128:2026:rama:25:kurs:0512-4862": {
+      "mapped_to": "categories[track_25]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-4551": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:26:kurs:0512-4601": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-3240": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0512-4262": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-4520": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-4550": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0512-4138": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-4560": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:26:kurs:0555-2106": {
+      "mapped_to": "categories[track_26]"
+    },
+    "tau:8128:2026:rama:44:kurs:0542-4621": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4262": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4263": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4264": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4265": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4266": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0512-4360": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0510-5210": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0510-6202": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:44:kurs:0510-6404": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:44:kurs:0510-7255": {
+      "mapped_to": "categories[track_44]"
+    },
+    "tau:8128:2026:rama:40:kurs:0321-3819": {
+      "mapped_to": "categories[track_40]"
+    },
+    "tau:8128:2026:rama:40:kurs:0321-3818": {
+      "mapped_to": "categories[track_40]"
+    },
+    "tau:8128:2026:rama:40:kurs:0510-5004": {
+      "mapped_to": "categories[track_40]"
+    },
+    "tau:8128:2026:rama:40:kurs:0512-4125": {
+      "mapped_to": "categories[track_40]"
+    },
+    "tau:8128:2026:rama:40:kurs:0512-4804": {
+      "mapped_to": "categories[track_40]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4711": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4164": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4400": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4652": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4703": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4706": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4707": {
+      "mapped_to": "categories[track_43]"
+    },
+    "tau:8128:2026:rama:43:kurs:0512-4710": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:27:kurs:0509-1815": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0510-6701": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0581-1111": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0581-3121": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0581-3122": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0581-4321": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0581-5312": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:27:kurs:0512-4700": {
+      "mapped_to": "categories[track_27]"
+    },
+    "tau:8128:2026:rama:41:kurs:0512-4820": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:41:kurs:0512-4125": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:41:kurs:0509-4010": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:41:kurs:0512-3010": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:41:kurs:0512-3000": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:41:kurs:0555-4000": {
+      "mapped_to": "categories[track_41]"
+    },
+    "tau:8128:2026:rama:8:hesber:51b45cfbd74b": {
+      "mapped_to": "course_rules[two-distinct-advanced-labs]"
+    },
+    "tau:8128:2026:rama:31:kurs:0512-4190": {
+      "not_planning_rule": "Cancelled or expressly hidden from current public pathway; no eligibility claim."
+    },
+    "tau:8128:2026:rama:32:kurs:0512-4290": {
+      "mapped_to": "categories[lab_32]"
+    },
+    "tau:8128:2026:rama:32:kurs:0512-4291": {
+      "mapped_to": "categories[lab_32]"
+    },
+    "tau:8128:2026:rama:33:kurs:0512-4490": {
+      "mapped_to": "categories[lab_33]"
+    },
+    "tau:8128:2026:rama:33:kurs:0512-4491": {
+      "mapped_to": "categories[lab_33]"
+    },
+    "tau:8128:2026:rama:33:kurs:0512-4492": {
+      "mapped_to": "categories[lab_33]"
+    },
+    "tau:8128:2026:rama:33:kurs:0512-4494": {
+      "mapped_to": "categories[lab_33]"
+    },
+    "tau:8128:2026:rama:34:kurs:0512-3542": {
+      "mapped_to": "categories[lab_34]"
+    },
+    "tau:8128:2026:rama:34:kurs:0512-4390": {
+      "mapped_to": "categories[lab_34]"
+    },
+    "tau:8128:2026:rama:35:kurs:0512-4590": {
+      "mapped_to": "categories[lab_35]"
+    },
+    "tau:8128:2026:rama:36:kurs:0512-4690": {
+      "mapped_to": "categories[lab_36]"
+    },
+    "tau:8128:2026:rama:37:kurs:0512-4790": {
+      "mapped_to": "categories[lab_37]"
+    },
+    "tau:8128:2026:rama:38:kurs:0512-4890": {
+      "mapped_to": "categories[lab_38]"
+    },
+    "tau:8128:2026:rama:39:kurs:0555-4282": {
+      "mapped_to": "categories[lab_39]"
+    },
+    "tau:8128:2026:rama:46:kurs:0512-4291": {
+      "mapped_to": "categories[lab_46]"
+    },
+    "tau:8128:2026:rama:49:kurs:0512-4126": {
+      "mapped_to": "categories[lab_49]"
+    },
+    "tau:8128:2026:rama:45:kurs:0512-4791": {
+      "mapped_to": "categories[lab_45]"
+    },
+    "tau:8128:2026:rama:9:hesber:13042fe30a60": {
+      "mapped_to": "general_requirement"
+    },
+    "tau:8128:2026:summary:quota": {
+      "mapped_to": "total_required_credits"
+    }
+  }
+}

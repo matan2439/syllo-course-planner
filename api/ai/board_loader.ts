@@ -10,6 +10,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { isServableProgramId } from '../../shared/programs';
+import { humanitiesReviewOptions } from './tau_humanities_review';
 import { withGatewayPlaceholders } from '../../shared/planner/gateway-placeholder';
 
 const BOARDS_DIR = join(__dirname, '..', '..', 'data', 'boards');
@@ -19,7 +20,9 @@ export function loadLocalBoardJson(programId: string): any | null {
   const filePath = join(BOARDS_DIR, `${programId}.json`);
   try {
     // Virtual שער רוח placeholder slots ride along with the catalog (never in the data file).
-    return withGatewayPlaceholders(JSON.parse(readFileSync(filePath, 'utf8')));
+    const board = withGatewayPlaceholders(JSON.parse(readFileSync(filePath, 'utf8')));
+    const review = humanitiesReviewOptions(programId);
+    return review ? { ...board, metadata: { ...board.metadata, humanities_review: review } } : board;
   } catch {
     return null;
   }

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { adaptRequirements } from '../../../lib/requirements'
 import { render, screen, fireEvent } from '@testing-library/react'
 import ProgressBadge from './ProgressBadge'
 import { categoryAccentColor } from '../../courses/components/course-category'
@@ -163,4 +165,17 @@ test('exactly at quota (185/185) the popover still shows the traceable split, in
   expect(screen.getByText('הושלם ונספר בלי שם קורס (למשל שער רוח)')).toBeInTheDocument()
   expect(screen.getByText(/שווה בדיוק למכסה/)).toBeInTheDocument()
   expect(screen.queryByText(/חריגה של/)).not.toBeInTheDocument()
+})
+
+test('real hidden IE early board displays review rather than a completed quota', () => {
+  const board = JSON.parse(readFileSync('../data/boards/industrial_engineering_years_1_2_2027.json', 'utf8'))
+  const requirements = adaptRequirements(board)!
+  expect(requirements).toMatchObject({ valid: false, degreeAmountReview: { status: 'needs_review' } })
+  render(<ProgressBadge requirements={requirements} completedHours={1000} />)
+  const badge = screen.getByText('מכסת התואר טעונה בירור')
+  expect(badge).toBeInTheDocument()
+  expect(badge).toHaveAttribute('title', expect.stringContaining('182'))
+  expect(badge).toHaveAttribute('title', expect.stringContaining('154'))
+  expect(badge).toHaveAttribute('title', expect.stringContaining('144'))
+  expect(screen.queryByText('1105/105 ש״ש')).not.toBeInTheDocument()
 })

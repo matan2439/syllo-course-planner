@@ -28,8 +28,13 @@ import { HARD_LOAD_CAP, DEFAULT_MAX_HOURS_PER_SEMESTER, SOFT_LOAD_MAX, ABSOLUTE_
 import { type ConstraintModel, type CategoryReq, type PlanState, type DistributionPolicy, emptyState } from './planner_types';
 import { computeAcademicProgress, type AcademicProgress } from './academic_progress';
 import { MAX_DEGREE_YEAR } from '../../shared/planner/window_board';
+import { readBoardDegreeAmountReview } from '../../shared/planner/degree_amount_review';
 
 export interface BuildModelOptions {
+  /** Explicit selected track IDs, not preferred tracks or inferred membership. */
+  selectedDegreeTrackIds?: readonly string[];
+  degreeTrackChoiceRevision?: number;
+  degreeTrackCatalogKey?: string;
   /** course_ids the user has completed (merged with board metadata.completed_course_ids). */
   completedCourseIds?: string[];
   /** Per category id: completed courses the student counted but did not identify (e.g. שער רוח). */
@@ -190,6 +195,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   // Program requirements — degree hours + category requirements, from metadata.
   const catMeta = boardJson?.metadata?.program_requirements_categories;
   const degreeRequiredHours = Number(catMeta?.total_required_hours) || DEGREE_REQUIRED_HOURS;
+  const degreeAmountReview = readBoardDegreeAmountReview(boardJson?.metadata, boardJson?.metadata?.window_of_program_id ?? opts.programId);
 
   /**
    * ONE authoritative recognition of what the student already completed,
@@ -315,6 +321,13 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   return {
     profiles,
     degreeRules: boardJson?.metadata?.degree_rules,
+    ...(Array.isArray(boardJson?.metadata?.degree_rules)
+      && boardJson.metadata.degree_rules.some((rule: { kind?: string }) => rule?.kind === 'selected_track_allocation')
+      && opts.selectedDegreeTrackIds !== undefined
+      ? { selectedDegreeTrackIds: [...opts.selectedDegreeTrackIds],
+          ...(opts.degreeTrackChoiceRevision !== undefined ? { degreeTrackChoiceRevision: opts.degreeTrackChoiceRevision } : {}),
+          ...(opts.degreeTrackCatalogKey !== undefined ? { degreeTrackCatalogKey: opts.degreeTrackCatalogKey } : {}),
+        } : {}),
     degreeRuleExclusionCourseIds: boardJson?.metadata?.degree_rules ? new Set([
       ...reportedCompletedCourseIds, ...reportedCurrentlyPlannedCourseIds,
     ]) : undefined,
@@ -326,6 +339,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
     categories,
     academicProgress,
     degreeRequiredHours,
+    ...(degreeAmountReview ? { degreeAmountReview } : {}),
     priorHours,
     maxHoursPerSemester: opts.maxHoursPerSemester ?? DEFAULT_MAX_HOURS_PER_SEMESTER,
     hardCap: opts.hardCap ?? HARD_LOAD_CAP,

@@ -1,0 +1,1475 @@
+{
+  "program_id": "industrial_engineering_2027",
+  "source_year": 2026,
+  "tcid": "8913",
+  "scope": "review_only_official_listings_not_syllabus_content",
+  "sections": [
+    {
+      "category_id": "operations_systems",
+      "label_he": "מקבץ תפעול מערכות",
+      "evidence_id": "tau:8913:2026:rama:14",
+      "course_count": 8
+    },
+    {
+      "category_id": "management",
+      "label_he": "מקבץ ניהול",
+      "evidence_id": "tau:8913:2026:rama:15",
+      "course_count": 9
+    },
+    {
+      "category_id": "information_systems",
+      "label_he": "מקבץ מערכות מידע",
+      "evidence_id": "tau:8913:2026:rama:16",
+      "course_count": 9
+    }
+  ],
+  "courses": [
+    {
+      "course_id": "0509-1424",
+      "name_he": "אלגברה ליניארית לתלמידי הנדסת תעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:6:kurs:0509-1424"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0509-1445",
+      "name_he": "משוואות דיפרנציאליות רגילות לתעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0509-1445"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0509-1446",
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסת תעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:6:kurs:0509-1446"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0509-1447",
+      "name_he": "חשבון דיפרנציאלי ואינטגרלי  2ב להנדסת תעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0509-1447"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0509-1820",
+      "name_he": "תכנות - (פייתון)",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:6:kurs:0509-1820"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0509-1827",
+      "name_he": "פיזיקה לתלמידי הנדסת תעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0509-1827"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0542-4125",
+      "name_he": "מבוא להנדסת סביבה",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0542-4125"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0542-4125"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0542-4422",
+      "name_he": "תכן הנדסי: מבוא ושיטות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0542-4422"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0542-4422"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-1804",
+      "name_he": "כלכלה למהנדסי תעשייה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "כלכלה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:6:kurs:0571-1804"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:6:kurs:0571-1804"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-1817",
+      "name_he": "מבוא להנדסת תעשייה וניהול",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0571-1817"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-1818",
+      "name_he": "מבני נתונים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0571-1818"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-1819",
+      "name_he": "חשבונאות תעשייתית ותמחיר",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "חשבונאות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-1819"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-1819"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2102",
+      "name_he": "הנדסת שיטות",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-2102"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2119",
+      "name_he": "מבוא למימון וכלכלה הנדסית",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "מימון וכלכלה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:9:kurs:0571-2119"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-2119"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2120",
+      "name_he": "תכנון מערכות בסיסי נתונים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "information_systems",
+          "raw_title_phrase": "מערכות בסיסי נתונים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-2120"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-2120"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2122",
+      "name_he": "התנהגות ארגונית",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "organizational_management",
+          "raw_title_phrase": "התנהגות ארגונית",
+          "evidence_ids": [
+            "tau:8913:2026:rama:11:kurs:0571-2122"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:11:kurs:0571-2122"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2123",
+      "name_he": "הנדסת מערכות מידע",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "information_systems",
+          "raw_title_phrase": "מערכות מידע",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-2123"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-2123"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2124",
+      "name_he": "ניתוח וניהול מוצרים דיגיטליים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "organizational_management",
+          "raw_title_phrase": "ניהול מוצרים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:9:kurs:0571-2124"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-2124"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2803",
+      "name_he": "מבוא להסתברות",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "הסתברות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:7:kurs:0571-2803"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:7:kurs:0571-2803"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2804",
+      "name_he": "סטטיסטיקה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "סטטיסטיקה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-2804"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-2804"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2847",
+      "name_he": "מבוא למתמטיקה בדידה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:6:kurs:0571-2847"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-2901",
+      "name_he": "כתיבה טכנית",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-2901"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3110",
+      "name_he": "סימולציה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-3110"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3123",
+      "name_he": "ניתוח מערכות מלאי",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "מערכות מלאי",
+          "evidence_ids": [
+            "tau:8913:2026:rama:10:kurs:0571-3123"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-3123"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3124",
+      "name_he": "ניתוח מערכות ייצור",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "מערכות ייצור",
+          "evidence_ids": [
+            "tau:8913:2026:rama:11:kurs:0571-3124"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:11:kurs:0571-3124"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3133",
+      "name_he": "אופטימיזציה ומטה יוריסטיקות",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "אופטימיזציה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-3133"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-3133"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3134",
+      "name_he": "ניטור סטטיסטי וזיהוי אנומליות",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "ניטור סטטיסטי",
+          "evidence_ids": [
+            "tau:8913:2026:rama:12:kurs:0571-3134"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:12:kurs:0571-3134"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3135",
+      "name_he": "ניהול פרוייקטים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "organizational_management",
+          "raw_title_phrase": "ניהול פרוייקטים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:11:kurs:0571-3135"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:11:kurs:0571-3135"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3136",
+      "name_he": "הבטים קוגניטיביים בהנדסת גורמי אנוש",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "human_factors",
+          "raw_title_phrase": "הנדסת גורמי אנוש",
+          "evidence_ids": [
+            "tau:8913:2026:rama:10:kurs:0571-3136"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-3136"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3137",
+      "name_he": "ניתוח נתונים סטטיסטי",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "ניתוח נתונים סטטיסטי",
+          "evidence_ids": [
+            "tau:8913:2026:rama:9:kurs:0571-3137"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-3137"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3802",
+      "name_he": "מודלים דטרמיניסטיים בחקר ביצועים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "חקר ביצועים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:8:kurs:0571-3802"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:8:kurs:0571-3802"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-3803",
+      "name_he": "מודלים סטוכסטיים בחקר ביצועים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "חקר ביצועים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:9:kurs:0571-3803"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-3803"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4107",
+      "name_he": "פרוייקט 1",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:12:kurs:0571-4107"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4116",
+      "name_he": "פרוייקט 2",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:13:kurs:0571-4116"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4117",
+      "name_he": "תכן מפעלים",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "תכן מפעלים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:12:kurs:0571-4117"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:12:kurs:0571-4117"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4126",
+      "name_he": "מערכות ייצור ממוחשבות",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "מערכות ייצור",
+          "evidence_ids": [
+            "tau:8913:2026:rama:10:kurs:0571-4126",
+            "tau:8913:2026:rama:11:kurs:0571-4126"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-4126",
+        "tau:8913:2026:rama:11:kurs:0571-4126"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4138",
+      "name_he": "ניתוח החלטות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4138"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4138"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4152",
+      "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "ייצור משולב מחשב",
+          "evidence_ids": [
+            "tau:8913:2026:rama:10:kurs:0571-4152",
+            "tau:8913:2026:rama:11:kurs:0571-4152"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-4152",
+        "tau:8913:2026:rama:11:kurs:0571-4152"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4153",
+      "name_he": "ניתוח מערכות לוגיסטיות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4153"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "מערכות לוגיסטיות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:14:kurs:0571-4153"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4153"
+      ],
+      "offering_status": "not_offered",
+      "offered_semesters": [],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4159",
+      "name_he": "מערכות שירות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4159"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "מערכות שירות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:14:kurs:0571-4159"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4159"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4160",
+      "name_he": "איחזור מידע ומערכות המלצה",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4160"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "information_systems",
+          "raw_title_phrase": "איחזור מידע ומערכות המלצה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4160"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4160"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4163",
+      "name_he": "מבוא ללמידת מכונה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "machine_learning_ai",
+          "raw_title_phrase": "למידת מכונה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:9:kurs:0571-4163"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:9:kurs:0571-4163"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4164",
+      "name_he": "מודלים כמותיים של ביצועי אנוש",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4164"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "human_factors",
+          "raw_title_phrase": "ביצועי אנוש",
+          "evidence_ids": [
+            "tau:8913:2026:rama:14:kurs:0571-4164"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4164"
+      ],
+      "offering_status": "not_offered",
+      "offered_semesters": [],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4166",
+      "name_he": "תכן והערכה של ממשק אדם-מחשב",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4166"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "human_factors",
+          "raw_title_phrase": "ממשק אדם-מחשב",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4166"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4166"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4172",
+      "name_he": "הנדסת נתוני עתק",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4172"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "נתוני עתק",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4172"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4172"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4173",
+      "name_he": "תורת המשחקים ויישומיה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:11:kurs:0571-4173"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4174",
+      "name_he": "תיכון וחשיבה המצאתית",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4174"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4174"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4175",
+      "name_he": "ניהול משאבי אנוש",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4175"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "organizational_management",
+          "raw_title_phrase": "ניהול משאבי אנוש",
+          "evidence_ids": [
+            "tau:8913:2026:rama:15:kurs:0571-4175"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4175"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4179",
+      "name_he": "אתיקת נתונים",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4179"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4179"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4182",
+      "name_he": "מבוא ללמידה עמוקה",
+      "requirement": "mandatory",
+      "cluster_memberships": [],
+      "title_topic_hints": [
+        {
+          "area": "machine_learning_ai",
+          "raw_title_phrase": "למידה עמוקה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:10:kurs:0571-4182"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:10:kurs:0571-4182"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4184",
+      "name_he": "יישומי למידה עמוקה",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4184"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "machine_learning_ai",
+          "raw_title_phrase": "למידה עמוקה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4184"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4184"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4185",
+      "name_he": "כלים ויישומים לניתוח סדרות עתיות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4185"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "סדרות עתיות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:14:kurs:0571-4185"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4185"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4187",
+      "name_he": "הנדסת נתונים מרחביים",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4187"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "נתונים מרחביים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4187"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4187"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4188",
+      "name_he": "ויזואליזציה",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4188"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4188"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4190",
+      "name_he": "מבוא לסטטיסטיקה במימדים גבוהים",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4190"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "data_statistics",
+          "raw_title_phrase": "סטטיסטיקה",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4190"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4190"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4191",
+      "name_he": "ניתוח מכרזים ושווקים",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4191"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "מכרזים ושווקים",
+          "evidence_ids": [
+            "tau:8913:2026:rama:15:kurs:0571-4191"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4191"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4193",
+      "name_he": "לוגיסטיקה הומניטרית",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "operations_systems",
+          "evidence_id": "tau:8913:2026:rama:14:kurs:0571-4193"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "operations_logistics",
+          "raw_title_phrase": "לוגיסטיקה הומניטרית",
+          "evidence_ids": [
+            "tau:8913:2026:rama:14:kurs:0571-4193"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:14:kurs:0571-4193"
+      ],
+      "offering_status": "not_offered",
+      "offered_semesters": [],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4245",
+      "name_he": "רשתות מורכבות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4245"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4245"
+      ],
+      "offering_status": "not_offered",
+      "offered_semesters": [],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4804",
+      "name_he": "מימון חברות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4804"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "מימון חברות",
+          "evidence_ids": [
+            "tau:8913:2026:rama:15:kurs:0571-4804"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4804"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4805",
+      "name_he": "מבוא לשיווק",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4805"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "שיווק",
+          "evidence_ids": [
+            "tau:8913:2026:rama:15:kurs:0571-4805"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4805"
+      ],
+      "offering_status": "not_offered",
+      "offered_semesters": [],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4808",
+      "name_he": "דיני עסקים",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4808"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4808"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4811",
+      "name_he": "הנדסת התנהגות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4811"
+        }
+      ],
+      "title_topic_hints": [],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4811"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "A"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4812",
+      "name_he": "הנדסה שיווקית ומחקר שוק כמותי",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "management",
+          "evidence_id": "tau:8913:2026:rama:15:kurs:0571-4812"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "economics_finance_marketing",
+          "raw_title_phrase": "מחקר שוק כמותי",
+          "evidence_ids": [
+            "tau:8913:2026:rama:15:kurs:0571-4812"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:15:kurs:0571-4812"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    },
+    {
+      "course_id": "0571-4813",
+      "name_he": "בינה מלאכותית יישומית למערכות הנדסיות",
+      "requirement": "elective",
+      "cluster_memberships": [
+        {
+          "category_id": "information_systems",
+          "evidence_id": "tau:8913:2026:rama:16:kurs:0571-4813"
+        }
+      ],
+      "title_topic_hints": [
+        {
+          "area": "machine_learning_ai",
+          "raw_title_phrase": "בינה מלאכותית",
+          "evidence_ids": [
+            "tau:8913:2026:rama:16:kurs:0571-4813"
+          ],
+          "scope": "title_only"
+        }
+      ],
+      "title_evidence_ids": [
+        "tau:8913:2026:rama:16:kurs:0571-4813"
+      ],
+      "offering_status": "offered",
+      "offered_semesters": [
+        "B"
+      ],
+      "syllabus_topic_status": "not_verified"
+    }
+  ]
+}

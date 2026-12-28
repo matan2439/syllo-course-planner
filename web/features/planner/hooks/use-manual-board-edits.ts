@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch, type MutableRefObject, type SetStateAction } from 'react'
 import type { BoardModel, GeneratedPlanModel } from '../../../../shared/planner/model'
+import { hasExactIeCohortRule, isIeCohortMember, IE_COHORT_RULE, IE_COHORT_SEMESTERS } from '../../../../shared/planner/ie-cohort-pair'
+import type { DegreeRule } from '../../../../shared/planner/degree-rules'
 import type { CommittedBoardState } from '../../../../shared/planner/api-client'
 import type {
   editBoard, GeneratePlanRequest, LoadedPlanningContext, ManualBoardEditResult,
@@ -29,7 +31,7 @@ export function useManualBoardEdits({
   loadedAcademicContext, proposal, buildRequest, convProfileRef, establishPlanningContextFn, editBoardFn,
   contextVersion, contextReady,
   showRejectedDrop, showJustPlaced, setMessages, onCommittedCourseIdsChange, onManualAddSettled, onEditCommitted,
-  prerequisiteInfoByCourseId = {}, completedCourseIds = [], currentlyTakingCourseIds = [], onManualAddCancelled,
+  prerequisiteInfoByCourseId = {}, completedCourseIds = [], currentlyTakingCourseIds = [], onManualAddCancelled, degreeRules = [],
 }: {
   programId: string
   current: BoardModel | null
@@ -58,12 +60,14 @@ export function useManualBoardEdits({
   currentlyTakingCourseIds?: readonly string[]
   /** The student backed out of a warned add that has no semester choice to return to. */
   onManualAddCancelled?: () => void
+  degreeRules?: readonly DegreeRule[]
 }) {
   const [manualEditPhase, setManualEditPhase] = useState<'idle' | 'saving'>('idle')
   const [manualEditError, setManualEditError] = useState<string | null>(null)
   // A manual add paused on a verified-prerequisite warning. Warning, not a
   // block: confirming re-runs the same add with the warning acknowledged.
   const [prerequisiteWarning, setPrerequisiteWarning] = useState<MissingPrerequisites | null>(null)
+  const [cohortMoveIntent, setCohortMoveIntent] = useState<{ courseId: string; semesterId: string; boardVersion: string | null; contextVersion: string } | null>(null)
   const manualEditKeyRef = useRef<{ identity: string; operationId: string } | null>(null)
   const editInFlightRef = useRef(false)
   const submittedIntentRef = useRef<ManualAddIntent | null>(null)
@@ -194,8 +198,17 @@ export function useManualBoardEdits({
     }
   }
 
-  const commitManualMove = async (courseId: string, semesterId: string) => {
+  const commitManualMove = async (courseId: string, semesterId: string, confirmation?: { rule_id: string; assigned_semester_id: string; source: 'student_reported_faculty_assignment' }) => {
     if (!current || editInFlightRef.current) return
+    if (isIeCohortMember(programId, courseId) && !confirmation) {
+      if (!hasExactIeCohortRule(degreeRules) || !IE_COHORT_SEMESTERS.some(id => id === semesterId)) {
+        setManualEditError('יש לבחור את הסמסטר המותר שהוקצה לך לפי כלל המחזור הרשמי.')
+        showRejectedDrop(semesterId)
+        return
+      }
+      setCohortMoveIntent({ courseId, semesterId, boardVersion, contextVersion })
+      return
+    }
     const operationId = beginEdit('move_course', courseId, semesterId)
     try {
       const academicStatusDigest = await resolveAcademicStatusDigest(current)
@@ -204,6 +217,7 @@ export function useManualBoardEdits({
         expected_board_version: boardVersion, operation_id: operationId,
         course_id: courseId, semester_id: semesterId,
         academic_status_digest: academicStatusDigest,
+        ...(confirmation ? { cohort_confirmation: confirmation } : {}),
       })
       editInFlightRef.current = false
       setManualEditPhase('idle')
@@ -215,13 +229,29 @@ export function useManualBoardEdits({
         return
       }
       showJustPlaced(semesterId)
-      adoptCommittedBoard(current, result.board, 'הקורס הועבר בלוח לאחר אימות השרת. יש לבנות מחדש כדי לעדכן את הצעת העוזר.')
+      adoptCommittedBoard(current, result.board, confirmation
+        ? 'שני הקורסים הועברו יחד לפי שיוך המחזור שדיווחת. זהו תכנון בלבד, לא אימות של השיוך מול הפקולטה.'
+        : 'הקורס הועבר בלוח לאחר אימות השרת. יש לבנות מחדש כדי לעדכן את הצעת העוזר.')
     } catch {
       editInFlightRef.current = false
       setManualEditPhase('idle')
       setManualEditError(SAVE_FAILED_HE)
     }
   }
+
+  const confirmCohortMove = () => {
+    const intent = cohortMoveIntent
+    if (!intent) return
+    setCohortMoveIntent(null)
+    if (intent.boardVersion !== boardVersion || intent.contextVersion !== contextVersion) {
+      setManualEditError('הלוח או המצב האקדמי השתנו. יש לבחור שוב את הסמסטר שהוקצה לך.')
+      return
+    }
+    void commitManualMove(intent.courseId, intent.semesterId, {
+      rule_id: IE_COHORT_RULE, assigned_semester_id: intent.semesterId, source: 'student_reported_faculty_assignment',
+    })
+  }
+  const cancelCohortMove = () => setCohortMoveIntent(null)
 
   /** Add a semester past the board's own columns, or remove an empty added one. */
   const commitSemesterChange = async (operation: 'add_semester' | 'remove_semester', semesterId: string) => {
@@ -290,5 +320,6 @@ export function useManualBoardEdits({
   return {
     manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange,
     prerequisiteWarning, confirmPrerequisiteWarning, cancelPrerequisiteWarning,
+    cohortMoveIntent, confirmCohortMove, cancelCohortMove,
   }
 }

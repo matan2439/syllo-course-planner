@@ -1,5 +1,8 @@
 'use client'
 import DegreeRulesPanel, { currentCourseIdsFromStatus } from './DegreeRulesPanel'
+import BmeTrackChoicePanel from './BmeTrackChoicePanel'
+import { useBmeTrackChoice } from '../hooks/use-bme-track-choice'
+import { isBmeDegreePreview } from '../../../../shared/planner/bme-track-choice'
 import type { DegreeRule } from '../../../../shared/planner/degree-rules'
 
 /**
@@ -182,6 +185,8 @@ export default function NativePlannerJourney({
     gatewayAssessments, setGatewayAssessments,
     preferenceVersion, updatePreferenceVersion,
   } = usePlannerInputs()
+  const trackChoice = useBmeTrackChoice(programId, degreeRules.some(r => r.kind === 'selected_track_allocation'), updatePreferenceVersion)
+  const bmeReview = isBmeDegreePreview(programId)
   // Seed the profile fields from the saved document once, then save every later edit.
   const studiesSeeded = useRef<'no' | 'this-render' | 'yes'>('no')
   useEffect(() => {
@@ -301,6 +306,7 @@ export default function NativePlannerJourney({
   const {
     manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange,
     prerequisiteWarning, confirmPrerequisiteWarning, cancelPrerequisiteWarning,
+    cohortMoveIntent, confirmCohortMove, cancelCohortMove,
   } = useManualBoardEdits({
     programId, current, setCurrent, boardVersion, setBoardVersion, manualAddIntent,
     loadedAcademicContext, proposal, buildRequest, convProfileRef, establishPlanningContextFn, editBoardFn,
@@ -313,7 +319,7 @@ export default function NativePlannerJourney({
     // warning is worse than none here.
     completedCourseIds: completedCourseIdsOf(academicStatus),
     currentlyTakingCourseIds: currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus),
-    onManualAddCancelled,
+    onManualAddCancelled, degreeRules,
   })
   // Surface board prompts to a workspace that may be covering the board
   // (phone catalog stay-open add): fire once per new warning/error. The
@@ -427,6 +433,19 @@ export default function NativePlannerJourney({
             {manualEditError}
           </p>
         )}
+        {cohortMoveIntent && (
+          <section role="alertdialog" aria-label={t('אישור שיוך מחזור', 'Confirm assigned cohort')} className="flex min-w-0 flex-col gap-3 rounded-xl border border-amber-400/60 bg-amber-50 p-4 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            <h2 className="text-sm font-bold">{t('העברת שני הקורסים יחד', 'Move both courses together')}</h2>
+            <p className="text-sm">{cohortMoveIntent.semesterId === 'year_3_semester_a'
+              ? t('הפקולטה קבעה שחצי מהמחזור ילמד בסמסטר 5 וחצי בסמסטר 6. האם הוקצית אישית לסמסטר 5?', 'The faculty assigns half the cohort to semester 5 and half to semester 6. Were you personally assigned semester 5?')
+              : t('הפקולטה קבעה שחצי מהמחזור ילמד בסמסטר 5 וחצי בסמסטר 6. האם הוקצית אישית לסמסטר 6?', 'The faculty assigns half the cohort to semester 5 and half to semester 6. Were you personally assigned semester 6?')}</p>
+            <p className="text-sm">{t('אם תאשר, מערכות ייצור ממוחשבות ומעבדת CIM יועברו יחד. הדיווח שלך אינו אישור רשמי מהפקולטה.', 'If confirmed, Computerized Manufacturing Systems and the CIM lab move together. Your report is not official faculty verification.')}</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={confirmCohortMove} disabled={manualEditPhase === 'saving'} className="rounded-full border border-amber-600/60 px-4 py-2 text-sm font-semibold">{t('כן, זה הסמסטר שהוקצה לי', 'Yes, this is my assigned semester')}</button>
+              <button type="button" onClick={cancelCohortMove} className="rounded-full border border-[var(--border)] px-4 py-2 text-sm">{t('לא יודע / ביטול', 'Not sure / Cancel')}</button>
+            </div>
+          </section>
+        )}
         {prerequisiteWarning && (
           <PrerequisiteWarningPrompt
             warning={prerequisiteWarning}
@@ -486,9 +505,12 @@ export default function NativePlannerJourney({
           programId={programId}
           getStudentContext={courseChatContext}
         />
+        {trackChoice && <BmeTrackChoicePanel choice={trackChoice} />}
+        {bmeReview && <p className="text-sm" role="note">{t('תצוגת בדיקה: החלת תוכנית עדיין חסומה עד לאימות אטומי של הבחירה במסלולים.', 'Review preview: applying a plan is blocked until track selection can be verified atomically.')}</p>}
         <DegreeRulesPanel rules={degreeRules} requirements={degreeRequirements ?? (current ? adaptRequirementsFromModel(current) : null)} semesters={current?.semesters.map(s => ({ semesterId: s.semesterId, courseIds: s.courses.map(c => c.courseId) })) ?? []}
           completedCourseIds={academicStatus.confirmed ? completedCourseIdsOf(academicStatus) : []}
-          currentCourseIds={currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus)} />
+          currentCourseIds={currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus)}
+          selectedDegreeTrackIds={trackChoice?.snapshot?.data?.track_ids} />
         {manualEditPhase === 'saving' && <p role="status" aria-live="polite" className="text-sm text-[var(--text-muted)]">{t('שומר ומאמת…', 'Saving and validating…')}</p>}
       </div>
 
@@ -572,7 +594,7 @@ export default function NativePlannerJourney({
             removed={removed}
             stale={stale}
             staleReason={staleReason}
-            canApply={canApply && applyPhase === 'idle'}
+            canApply={canApply && applyPhase === 'idle' && !bmeReview}
             applying={applyPhase === 'applying'}
             applyError={applyError}
             onApply={apply}

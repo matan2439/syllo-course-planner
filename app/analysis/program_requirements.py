@@ -267,6 +267,21 @@ def resolve_category_course_ids(cat: dict[str, Any]) -> list[str]:
     return ids
 
 
+DEGREE_AMOUNT_REVIEW_WARNING = 'מכסת התואר וחשבון השעות טעונים בירור מול המקור הרשמי; אין אישור להשלמת התואר.'
+
+
+def apply_degree_amount_review(snapshot: dict[str, Any], review: dict | None) -> dict[str, Any]:
+    """Attach descriptive degree amounts without certifying the unresolved totals."""
+    if review is None:
+        return snapshot
+    snapshot["degree_amount_review"] = review
+    snapshot["valid"] = False
+    if DEGREE_AMOUNT_REVIEW_WARNING not in snapshot["warnings"]:
+        snapshot["warnings"].append(DEGREE_AMOUNT_REVIEW_WARNING)
+    snapshot["explanation"] = DEGREE_AMOUNT_REVIEW_WARNING
+    return snapshot
+
+
 def get_program_categories_for_frontend(
     program_requirements: dict[str, Any],
 ) -> dict[str, Any]:
@@ -317,6 +332,8 @@ def get_program_categories_for_frontend(
     }
     if reqs.get("group_minimums"):
         result["group_minimums"] = dict(reqs["group_minimums"])
+    if program_requirements.get("degree_amount_review") is not None:
+        result["degree_amount_review"] = program_requirements["degree_amount_review"]
     return result
 
 
@@ -586,7 +603,7 @@ def validate_program_plan(
             parts.append(f"קורסי ליבה: {core_selected}/{core_total_min}")
         explanation = "דרישות לא מסופקות: " + "; ".join(parts)
 
-    return {
+    return apply_degree_amount_review({
         **({"group_results": group_results} if group_results else {}),
         "valid":                       valid,
         "total_required_hours":        total_hours,
@@ -601,4 +618,4 @@ def validate_program_plan(
         "missing_required_categories": missing_required_categories,
         "warnings":                    warnings,
         "explanation":                 explanation,
-    }
+    }, program_requirements.get("degree_amount_review"))

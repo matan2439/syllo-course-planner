@@ -669,16 +669,35 @@ def test_no_max_means_no_cap_fields_and_unchanged_validation():
         assert "max_credits" not in r["category_results"][0]
 
 
-def test_no_shipped_spec_states_a_category_cap():
-    # Impact check: ME (live) / EE / CS (draft) declare no category max today,
-    # so enforcing caps cannot change any shipped program's validation.
-    import glob as _glob
-    for path in sorted(_glob.glob("data/degrees/*/*/2027/spec.json")):
-        spec = json.loads(Path(path).read_text(encoding="utf-8"))
+def test_only_documented_specs_state_exact_category_caps():
+    # Impact guard: ME/EE/CS and every other current spec still declare no
+    # category maxima. The new hidden Materials draft has two source-backed
+    # exactly-one rules, not a blanket exemption for future drafts.
+    from app.degrees.registry import get_program
+
+    expected = {
+        "materials_engineering_2027": {
+            "project_research_prerequisite": (1, None),
+            "advanced_lab_choice": (1, None),
+        },
+    }
+    seen = set()
+    for path in sorted(Path("data/degrees").glob("*/*/2027/spec.json")):
+        spec = json.loads(path.read_text(encoding="utf-8"))
+        pid = spec["program_id"]
         capped = {c["category_id"]: (c.get("max_courses"), c.get("max_credits"))
                   for c in spec["categories"]
                   if c.get("max_courses") is not None or c.get("max_credits") is not None}
-        assert capped == {}, f"{path}: unexpected category caps {capped}"
+        assert capped == expected.get(pid, {}), f"{path}: unexpected category caps {capped}"
+        if pid in expected:
+            entry = get_program(pid)
+            assert entry.status == "draft" and not entry.public_planner
+            seen.add(pid)
+            categories = {c["category_id"]: c for c in spec["categories"]}
+            assert categories["project_research_prerequisite"]["course_ids"] == ["0581-4291"]
+            assert set(categories["advanced_lab_choice"]["course_ids"]) == {"0581-3132", "0581-3134"}
+            assert all(categories[category]["min_courses"] == 1 for category in expected[pid])
+    assert seen == set(expected)
 
 
 def test_frontend_block_forwards_caps_only_when_stated():

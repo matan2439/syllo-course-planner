@@ -265,6 +265,8 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
         "program_id": base,
         "program_name_he": late_block.get("program_name_he"),
         "total_required_hours": round(mandatory_hours, 1),
+        **({"degree_amount_review": late_block["degree_amount_review"]}
+           if "degree_amount_review" in late_block else {}),
         "ui": {"other_category_label": late_block.get("other_category_label")},
         "requirements": {
             "mandatory_courses": {"courses": specs, "course_ids": [s["course_id"] for s in specs]},
