@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const amount = z.number().finite().nonnegative();
 const sourceIds = z.array(z.string().trim().min(1)).min(1);
-const sourceReview = z.object({
+const exactSourceReview = z.object({
   status: z.literal('needs_review'),
   scope: z.object({
     institution: z.string().min(1), program_id: z.string().min(1),
@@ -17,8 +17,15 @@ const sourceReview = z.object({
   mandatory_source_ids: sourceIds,
 }).strict();
 
+const rangeSourceReview = exactSourceReview.extend({
+  reported_degree_semester_hours: z.null(),
+  reported_degree_semester_hours_range: z.tuple([amount, amount]).refine(([low, high]) => low < high),
+  reported_mandatory_weighted_credits: amount,
+}).strict();
+const sourceReview = z.union([exactSourceReview, rangeSourceReview]);
+
 export const degreeAmountReviewSchema = z.union([
-  sourceReview,
+  exactSourceReview, rangeSourceReview,
   z.object({ status: z.literal('needs_review'), source_data_invalid: z.literal(true) }).strict(),
 ]);
 export type DegreeAmountReview = z.infer<typeof degreeAmountReviewSchema>;
@@ -45,6 +52,12 @@ export function readBoardDegreeAmountReview(meta: any, expectedProgramId?: strin
 
 export function describeDegreeAmountReview(review: DegreeAmountReview): string {
   if ('source_data_invalid' in review) return DEGREE_AMOUNT_REVIEW_WARNING;
+  if ('reported_degree_semester_hours_range' in review) {
+    return `לפי ידיעון התואר (${review.scope.source_year}): ${review.reported_degree_semester_hours_range.join('–')} ש״ס (טווח מתואר, לא מכסה מאושרת); ` +
+      `חובה לפי התקציר: ${review.reported_mandatory_semester_hours} ש״ס, ${review.reported_mandatory_weighted_credits} נ״ז משוקללות; ` +
+      `רשימת חובה קבועה בלבד: ${review.listed_mandatory_semester_hours} ש״ס, ${review.listed_mandatory_weighted_credits} נ״ז משוקללות. ` +
+      'מכסת נ״ז משוקללות לכל התואר לא נקבעה. ' + DEGREE_AMOUNT_REVIEW_WARNING;
+  }
   return `לפי ידיעון התואר (${review.scope.source_year}): ${review.reported_degree_semester_hours} ש״ס לכל התואר; ` +
     `קורסי חובה: ${review.reported_mandatory_semester_hours} ש״ס לפי התקציר, ` +
     `${review.listed_mandatory_semester_hours} ש״ס לפי רשימת הקורסים, ` +

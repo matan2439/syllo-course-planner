@@ -252,6 +252,21 @@ class DegreeAmountReview(_Strict):
         return self
 
 
+class DegreeAmountRangeReview(DegreeAmountReview):
+    """A descriptive source interval, not an exact required target or a cap."""
+    reported_degree_semester_hours: None
+    reported_degree_semester_hours_range: tuple[float, float]
+    reported_mandatory_weighted_credits: float = Field(ge=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def _valid_range(self):
+        from math import isfinite
+        low, high = self.reported_degree_semester_hours_range
+        if not (isfinite(low) and isfinite(high) and 0 <= low < high):
+            raise ValueError("source review needs a finite descriptive range")
+        return self
+
+
 class DegreeSpec(_Strict):
     """A degree's requirements in the one generic format.
 
@@ -274,7 +289,7 @@ class DegreeSpec(_Strict):
     # The numeric legacy field is unchanged; an explicit contract is opt-in.
     # This slice does not model normative intervals or ambiguous source ranges.
     total_metric: ExplicitTotalMetric | None = None
-    degree_amount_review: DegreeAmountReview | None = None
+    degree_amount_review: DegreeAmountReview | DegreeAmountRangeReview | None = None
     degree_years: int = Field(default=4, ge=3, le=6)
     catalog_year_policy: Optional[CatalogYearPolicy] = None
     mandatory_courses: list[MandatoryCourse]
@@ -321,7 +336,10 @@ class DegreeSpec(_Strict):
                 self.institution, self.program_id, self.source_year
             ):
                 raise ValueError("degree amount review scope disagrees with spec")
-            if review.reported_degree_semester_hours != self.total_required_credits:
+            if isinstance(review, DegreeAmountRangeReview):
+                if review.reported_degree_semester_hours_range[0] != self.total_required_credits:
+                    raise ValueError("legacy layout target must remain the reported range's lower end")
+            elif review.reported_degree_semester_hours != self.total_required_credits:
                 raise ValueError("reported degree hours disagree with exact source summary")
             if self.total_metric is not None:
                 raise ValueError("unresolved amount review cannot coexist with a resolved total metric")

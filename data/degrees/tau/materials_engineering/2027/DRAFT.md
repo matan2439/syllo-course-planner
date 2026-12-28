@@ -89,3 +89,34 @@ offline nonpublic drafts; freshness remains skipped. The two new projects
 remain unavailable, so the new gate **fails** rather than certifying
 graduation. This does not resolve the separate credit/hour, advanced-lab,
 research prerequisite, admission, humanities or other known gaps.
+
+## Explicit local two-window preview harness
+
+The isolated builder now emits a descriptive range review (178–179 semester
+hours, not a single exact total/cap), 161 semester hours and 156.5 weighted
+credits as reported for mandatory requirements, and separately the 40 fixed
+current listings (155 semester hours / 151.5 weighted credits). Lab choice,
+corrosion replacement, the source accounting conflict and weighted whole-degree
+quota remain unresolved. The exact offline totals gate now fails closed.
+
+`tests/fixtures/materials_local_preview.json` is a compact projection of the
+actual two-window isolated build; it is a test fixture, not a published board.
+`MaterialsLocalPreview.tsx` is an explicit local-review-only component with no
+route, network, default loader or apply action. It accepts scoped generated
+early/late windows only, uses the real canonical board/repository/requirements
+readers and ProgressBadge, and distinguishes each fixed project requirement
+from a confirmed offering. Both new projects remain visible but unavailable
+(5 semester hours / 5 weighted credits each); canceled IDs are rejected.
+The two lab choices appear only in late window with verified year-4-A
+availability and a 1-of-2 choice. All 40 mandatory rows remain present.
+The ordinary planner report remains needs_review/invalid even at high prior
+hours. Tests regenerate the fixture's source projection in a disposable
+directory and render the local preview in the existing React test harness.
+No publication, no live loader fallback, no hosted data or inference.
+
+Run `npm test -- --runInBand --testPathPattern=tests/api/materials_local_preview.test.ts`,
+`cd web && npm test -- --runInBand features/planner/components/MaterialsLocalPreview.test.tsx`
+or the Python `tests/test_materials_local_preview.py` build proof. Future real
+preview navigation requires explicit product review; this component is not
+reachable from production. The source approval and all other launch blockers
+above remain unresolved.
