@@ -1,0 +1,47 @@
+name: BME canonical elective isolated PostgreSQL rehearsal
+
+on:
+  push:
+    branches: [draft/bme-degree-elective-real-pg-review]
+    paths:
+      - '.github/workflows/bme-degree-claim-review.yml'
+      - 'tests/api/degree_claim_real_pg.test.ts'
+      - 'tests/api/helpers/degree_claim_review.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  independent-sessions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: review
+          POSTGRES_PASSWORD: review
+          POSTGRES_DB: bme_degree_claim_review
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U review -d bme_degree_claim_review"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      BME_REVIEW_PG_DISPOSABLE: "1"
+      BME_REVIEW_PG_URL: postgres://review:review@127.0.0.1:5432/bme_degree_claim_review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Independent backends, actual lock waits, rollback and isolation
+        run: >-
+          node --experimental-vm-modules node_modules/jest/bin/jest.js
+          --runInBand --runTestsByPath tests/api/degree_claim_real_pg.test.ts
+          tests/api/degree_claim_review.test.ts tests/api/mixed_year_elective_window_guard.test.ts
+          tests/api/board_repository.test.ts

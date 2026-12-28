@@ -45,7 +45,7 @@ async function seedStatus(ownerId: string, institution = 'tau', degreeId = DEGRE
                             { courseId: LAB, semesterId: S4 },
                             { courseId: LAB, semesterId: S5 },
                           ]) {
-  await pg.query('INSERT INTO review_degree_status VALUES ($1,$2,$3,1,$4,$5::jsonb)',
+  await pg.query('INSERT INTO review_degree_status VALUES ($1,$2,$3,1,$4,$5::text::jsonb)',
     [ownerId, institution, degreeId, verified, JSON.stringify(placements)]);
 }
 
@@ -56,7 +56,7 @@ async function seedBoard(i: ReviewAdmission, courseId: string): Promise<BoardRec
     proposalId: 'historical-proposal', candidateId: 'historical-candidate', idempotencyKey: 'historical-key',
   }, 1_700_000_000_000);
   if (!transition.result.ok || !transition.record) throw new Error('fixture CAS failed');
-  await pg.query('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::jsonb)',
+  await pg.query('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::text::jsonb)',
     [i.ownerId, i.institution, i.degreeId, i.windowId, JSON.stringify(transition.record)]);
   return transition.record;
 }

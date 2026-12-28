@@ -7,7 +7,6 @@
  * ONLY admission of a verified, single, voluntary elective; not annual
  * courses, compulsory alternatives, removals or cross-window moves.
  */
-import type { PGlite } from '@electric-sql/pglite';
 import {
   nextRecord,
   type BoardRecord,
@@ -66,6 +65,15 @@ CREATE TABLE review_elective_claims (
 );
 `;
 
+/** Shared by the PGlite proof and the independent disposable PostgreSQL
+ * session rehearsal. No production adapter or environment is consulted. */
+export interface ReviewTransaction {
+  query<T = Record<string, unknown>>(query: string, parameters?: unknown[]): Promise<{ rows: T[] }>;
+}
+export interface ReviewDatabase {
+  transaction<T>(fn: (tx: ReviewTransaction) => Promise<T>): Promise<T>;
+}
+
 export interface ReviewAdmission {
   ownerId: string;
   institution: string;
@@ -96,7 +104,8 @@ function fingerprint(i: ReviewAdmission): string {
 
 /** One projected elective claim, not a statement of earned credits or admission to class. */
 export async function reviewAdmit(
-  pg: PGlite, i: ReviewAdmission, opts: { failAfterClaim?: boolean; now?: number } = {},
+  pg: ReviewDatabase, i: ReviewAdmission,
+  opts: { failAfterClaim?: boolean; now?: number; afterClaim?: () => Promise<void> } = {},
 ): Promise<ReviewResult> {
   return pg.transaction(async (tx): Promise<ReviewResult> => {
     const scope = [i.ownerId, i.institution, i.degreeId];
@@ -180,14 +189,17 @@ export async function reviewAdmit(
     const inserted = await tx.query(`
       INSERT INTO review_elective_claims
       (owner_id,institution,degree_id,course_id,window_id,semester_id,request_fingerprint,receipt)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8::text::jsonb)
       ON CONFLICT (owner_id,institution,degree_id,course_id) DO NOTHING RETURNING course_id`,
     [...scope, i.courseId, i.windowId, i.semesterId, fingerprint(i), JSON.stringify(transition.result.board)]);
     if (inserted.rows.length !== 1) return { ok: false, reason: 'already_claimed' };
+    // Test-only barrier holds the real database transaction while a separate
+    // backend attempts the same canonical scope lock.
+    if (opts.afterClaim) await opts.afterClaim();
     if (opts.failAfterClaim) throw new Error('synthetic failure after canonical claim');
     await tx.query(`
       INSERT INTO review_window_boards (owner_id,institution,degree_id,window_id,board_record)
-      VALUES ($1,$2,$3,$4,$5::jsonb)
+      VALUES ($1,$2,$3,$4,$5::text::jsonb)
       ON CONFLICT (owner_id,institution,degree_id,window_id)
       DO UPDATE SET board_record=EXCLUDED.board_record`,
     [...scope, i.windowId, JSON.stringify(transition.record)]);
