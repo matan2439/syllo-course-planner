@@ -120,3 +120,39 @@ may independently fail if it lacks the legacy weighted amount. Do not
 migrate or release explicit specs until metric propagation into course
 facts, boards, validation, planner, progress and user interface is complete
 and each applicable source/cohort rule has been reconciled.
+
+## Stacked exact feasibility prototype (not mounted)
+
+The offline exact-selection gate above remains unchanged. The separate
+`metric_feasibility.audit_elective_totals` proof enumerates the exact set of
+attainable degree sums for independent disjoint elective pools with finite
+verified member quantities, mandatory courses, count minima/caps and
+independently sourced typed metric bounds. A category metric may differ
+from the degree metric: category checks use the former; degree sums use the
+latter, with no conversion or fallback. A caller must trace the typed
+category bounds and complete constraint coverage to the applicable official
+cohort; the proof checks that category bounds match the existing spec, but
+cannot prove that source texts were interpreted correctly.
+
+Example: mandatory 4 hours, choose exactly one of 2 or 6 hours. The lower
+and upper feasible sums are 6 and 10; 8 lies inside that interval but is not
+attainable. If the same courses have weighted amounts 2 and 4 instead,
+8 weighted credits is attainable. The proof returns the complete sorted
+set, not a min/max approximation and not a claim of schedule feasibility.
+The search budget counts combinations, selected members and cross-category
+sum transitions (deterministically capped at 50,000 work units); a budget
+or exact-arithmetic failure discards the entire partial result.
+
+The proof refuses any incomplete constraint coverage, unresolved conflict,
+unknown/nonaffirmative offering, missing metric, duplicate/overlapping
+course or category ID, general/group/conditional rules, and unscoped
+category bounds. Every listed member is validated before enumeration,
+including members not selected in a feasible result. Existing four degree
+specs, board metadata, runtime planner and offline gate remain untouched.
+Before mounting: store explicit per-category rule provenance in DegreeSpec,
+verify cohort-specific offerings and exclusions, model general/group/nested
+and conditional constraints, decide exact vs interval total semantics from
+source, and separately propagate both units through course facts, board
+representation, optimizer, validation, progress, and UI. A numeric total
+certificate is not a certificate for registration, category interactions,
+prerequisites, semesters, conflicts, or final degree completion.
