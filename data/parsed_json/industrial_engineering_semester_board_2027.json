@@ -2797,7 +2797,7 @@
         "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
       }
     ],
-    "board_data_version": "a68c9fa0c12a21eb"
+    "board_data_version": "acc006f95bf96ec0"
   },
   "summary": {
     "total_courses": 15,

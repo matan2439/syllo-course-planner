@@ -1296,7 +1296,8 @@
             {
               "course_id": "0512-2830",
               "name_he": null,
-              "known_in_db": false
+              "known_in_db": false,
+              "name_en": "Quantum and Solid State Physics"
             }
           ],
           "instructor_uncertainty": {
@@ -6790,7 +6791,7 @@
         "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards place courses by year but do not block a later-year course while current-year courses are open."
       }
     ],
-    "board_data_version": "a8465eb1a4a84fd3"
+    "board_data_version": "e2bc5653375e20d3"
   },
   "summary": {
     "total_courses": 21,

@@ -8818,7 +8818,7 @@
         "note": "TAU faculty regulations (read 2026-12-27 as pdf:* evidence): registration for a course is conditional on its prerequisites and on year-progression requirements; a student whose prerequisite grade is not yet published may register conditionally only with teaching-committee approval, and the committee decides how studies continue when prerequisite duties are unfulfilled. Prerequisite records themselves are ingested for all 162 universe courses; the planner models neither grades nor committee approvals, so this policy is recorded and shown as not yet enforced, like the live degrees' prerequisite policies."
       }
     ],
-    "board_data_version": "bedab88568b99730"
+    "board_data_version": "19c91b4b52476838"
   },
   "summary": {
     "total_courses": 1,
