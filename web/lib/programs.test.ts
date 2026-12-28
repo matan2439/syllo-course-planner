@@ -84,9 +84,9 @@ test('availability matches the shipped planner boards, not registry status', () 
   ).toMatchObject({ status: 'live', available: false });
   expect(isProgramAvailable('mechanical_engineering_2025')).toBe(false);
   expect(isProgramAvailable(undefined)).toBe(false);
-  // Draft but explicitly public, with a shipped board.
+  // Live and explicitly public, with a shipped board.
   expect(getProgram('electrical_engineering_2027')).toMatchObject({
-    status: 'draft',
+    status: 'live',
     available: true,
   });
 });

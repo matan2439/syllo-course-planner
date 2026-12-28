@@ -7,10 +7,10 @@
  * asserts the registry status stays 'live'.
  *
  * Only ENFORCED rules are asserted. In the EE spec
- * (data/degrees/tau/electrical_engineering/2027/spec.json) eleven rules
+ * (data/degrees/tau/electrical_engineering/2027/spec.json) twelve rules
  * carry enforced_by:'evaluator' (owner decisions 2026-12-27) and two carry
  * 'board' (window-0512-4013, duration-8-semesters) — pinned exactly below.
- * The remaining eight rules stay enforced_by:'none' under the waiver and are
+ * The remaining seven rules stay enforced_by:'none' under the waiver and are
  * deliberately NOT asserted as enforced; they are shown to users as not yet
  * enforced, exactly as in the live mechanical degree.
  *
@@ -442,6 +442,7 @@ describe('planner property: no silent hard-constraint violation (EE)', () => {
       'excl-0512-4264-0368-3235:evaluator',
       'excl-0512-4400-0512-4495:evaluator',
       'excl-0512-4402-0368-2162:evaluator',
+      'excl-0512-4506-0512-4507:evaluator',
       'excl-0512-4861-0512-4860:evaluator',
       'labs-two-distinct-tracks:evaluator',
       'window-0512-4013:board',

@@ -56,12 +56,12 @@ describe('/programs', () => {
     expect(screen.getAllByText(/לא זמינה כרגע/).length).toBeGreaterThanOrEqual(2)
   })
 
-  it('marks the draft electrical program and does not repeat its name as description', async () => {
+  it('shows the live electrical program without a draft badge or disclaimer', async () => {
     render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
 
-    expect(screen.getByText('בפיתוח · בקרוב')).toBeInTheDocument()
+    expect(screen.queryByText('בפיתוח · בקרוב')).not.toBeInTheDocument()
     expect(screen.getAllByText('תוכנית חד-חוגית בהנדסת חשמל')).toHaveLength(1)
-    expect(screen.getByText(/חלק מכללי התואר עדיין אינם נבדקים/)).toBeInTheDocument()
+    expect(screen.queryByText(/חלק מכללי התואר עדיין אינם נבדקים/)).not.toBeInTheDocument()
   })
 
   it('does not create a separate explorer as a substitute for a degree planner', async () => {
@@ -71,7 +71,7 @@ describe('/programs', () => {
       render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
       const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
       expect(links.some((href) => href?.includes('explorer'))).toBe(false)
-      // Electrical opens the real planner, marked as a draft above.
+      // Electrical opens the real planner as a live program.
       expect(links).toContain('/planner?program=electrical_engineering_2027')
     } finally {
       if (previous === undefined) delete process.env.ENABLE_EE_EXPLORER

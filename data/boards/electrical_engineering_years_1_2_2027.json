@@ -6435,20 +6435,19 @@
         "note": "TAU: 0512-4861 overlaps 0512-4860 (מעגלי RF); both cannot be taken. The board has no exclusion data."
       },
       {
-        "rule_id": "excl-0512-4506-as-printed",
+        "rule_id": "excl-0512-4506-0512-4507",
         "kind": "mutually_exclusive",
         "course_ids": [
-          "0512-4506"
+          "0512-4506",
+          "0512-4507"
         ],
-        "params": {
-          "other_course_as_printed": "05124506",
-          "other_name_as_printed": "מבוא לאלקטרניקת הספק"
-        },
+        "params": {},
         "source_ids": [
-          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4"
+          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
+          "tau:7622:2026:rama:22:kurs:0512-4507"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) \"overlaps מבוא לאלקטרניקת הספק 05124506\" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data."
+        "enforced_by": "evaluator",
+        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) overlaps מבוא לאלקטרניקת הספק and both cannot be taken. The printed number in the note is the course's own (05124506, a typo); the course of that name on the same official program page is 0512-4507 (מבוא לאלקטרוניקת הספק), so the exclusion is resolved by name to 0512-4507 and enforced by the evaluator. 0512-4507 is not offered in תשפ\"ז and is not in the elective pools, so in this catalog year the rule only guards a completed-course combination."
       },
       {
         "rule_id": "year-0509-4010",

@@ -2,8 +2,8 @@
 
 These tests pin what main already declares/enforces so a board rebuild or a
 spec edit cannot silently drop or weaken a rule. Owner decision 2026-12-27:
-the eleven rules the generic evaluator fully interprets (classification
-``evaluated``, no unmodeled params) are ``enforced_by: evaluator``. The eight
+the twelve rules the generic evaluator fully interprets (classification
+``evaluated``, no unmodeled params) are ``enforced_by: evaluator``. The seven
 remaining rules — unmodeled conditions, malformed shapes, kinds without an
 evaluator — must stay ``enforced_by: none`` until their blocker is resolved;
 claiming evaluator enforcement for them would be over-enforcement on paper.
@@ -27,14 +27,16 @@ BOARDS = {
 }
 RULES = {r["rule_id"]: r for r in SPEC["course_rules"]}
 
-# The five definite overlap pairs from the PR #142 audit (the sixth,
-# excl-0512-4506-as-printed, is self-referential and stays unresolved).
+# The six definite overlap pairs from the PR #142 audit. The sixth was
+# self-referential as printed (05124506) and is resolved by name to
+# 0512-4507, the course of that name on the same official page.
 DEFINITE_OVERLAP_PAIRS = {
     "excl-0512-4264-0368-3235": {"0512-4264", "0368-3235"},
     "excl-0512-1820-0368-2161": {"0512-1820", "0368-2161"},
     "excl-0512-4400-0512-4495": {"0512-4400", "0512-4495"},
     "excl-0512-4402-0368-2162": {"0512-4402", "0368-2162"},
     "excl-0512-4861-0512-4860": {"0512-4861", "0512-4860"},
+    "excl-0512-4506-0512-4507": {"0512-4506", "0512-4507"},
 }
 
 # Evaluator-enforced since the owner decision of 2026-12-27: exactly the
@@ -48,13 +50,14 @@ EVALUATOR_ENFORCED = {
     "excl-0512-4400-0512-4495",
     "excl-0512-4402-0368-2162",
     "excl-0512-4861-0512-4860",
+    "excl-0512-4506-0512-4507",
     "cohort-spring-0512-4162",
     "year-0512-3000",
     "cohort-0512-4013",
     "year-0509-4010",
 }
 
-# The eight rules that stay unenforced: none may be silently flipped.
+# The seven rules that stay unenforced: none may be silently flipped.
 # core-four-distinct-tracks closed 2026-12-27: its within-track-12/labs
 # params duplicated group_minimums.track (enforced in builder/planner,
 # advanced_labs outside the track group), so the rule now records only the
@@ -64,7 +67,6 @@ EVALUATOR_ENFORCED = {
 # stays needs_review, unselected passes.
 OPEN_AUDIT_ITEMS = [
     "english-two-courses",
-    "excl-0512-4506-as-printed",
     "load-min-75pct-approval",
     "duration-extension",
     "graduate-courses-max-2-per-semester",
@@ -94,7 +96,7 @@ def test_main_board_carries_every_spec_rule_verbatim():
             assert carried[field] == rule[field], (rule_id, field)
 
 
-def test_both_windows_encode_the_five_definite_overlap_pairs():
+def test_both_windows_encode_the_six_definite_overlap_pairs():
     for name, board in BOARDS.items():
         carried = board_rules(board)
         for rule_id, pair in DEFINITE_OVERLAP_PAIRS.items():
@@ -103,12 +105,13 @@ def test_both_windows_encode_the_five_definite_overlap_pairs():
             assert carried[rule_id]["kind"] == "mutually_exclusive"
 
 
-def test_self_referential_overlap_is_not_inferred():
-    rule = RULES["excl-0512-4506-as-printed"]
-    # The printed note names 0512-4506 itself; 0512-4507 must not be guessed.
-    assert rule["course_ids"] == ["0512-4506"]
-    assert "0512-4507" not in rule["course_ids"]
-    assert rule["enforced_by"] == "none"
+def test_self_referential_overlap_resolved_by_name():
+    rule = RULES["excl-0512-4506-0512-4507"]
+    # The printed note names 0512-4506 itself (a typo); the course of the
+    # printed name on the same official page is 0512-4507.
+    assert rule["course_ids"] == ["0512-4506", "0512-4507"]
+    assert rule["params"] == {}
+    assert rule["enforced_by"] == "evaluator"
 
 
 def test_track_minimum_and_core_rule_are_consistent():
@@ -171,7 +174,7 @@ def test_evaluator_enforced_set_is_exactly_the_evaluated_rules():
     assert {rid for rid, r in RULES.items()
             if r["enforced_by"] == "board"} == {
         "window-0512-4013", "duration-8-semesters"}
-    # Every rule is accounted for: 11 evaluator + 2 board + 8 none = 21.
+    # Every rule is accounted for: 12 evaluator + 2 board + 7 none = 21.
     assert len(EVALUATOR_ENFORCED) + 2 + len(OPEN_AUDIT_ITEMS) == len(RULES) == 21
 
 
