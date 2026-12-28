@@ -296,6 +296,7 @@ def check_rules_enforced(
                              "admission_interview"},
         "offering_window": {"semesters", "max_courses"},
         "annual": {"semesters"},
+        "same_semester": {"semesters"},
         "study_duration": {"max_semesters", "semesters", "years"},
         "load_limit": {"max_courses", "scope", "max_per_semester",
                        "min_load_fraction_without_approval"},
@@ -323,6 +324,11 @@ def check_rules_enforced(
             "year_restriction": bool(ids) and bool(
                 {"years", "from_semester"} & set(params)),
             "offering_window": bool(ids) and bool(params.get("semesters")),
+            "same_semester": distinct and len(ids) >= 2
+                             and isinstance(params.get("semesters"), list)
+                             and bool(params.get("semesters"))
+                             and all(type(n) is int and n > 0 for n in params.get("semesters", []))
+                             and len(set(params.get("semesters", []))) == len(params.get("semesters", [])),
             "annual": distinct and isinstance(params.get("semesters"), list)
                       and len(params["semesters"]) >= 2,
             "study_duration": bool(

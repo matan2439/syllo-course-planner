@@ -248,3 +248,56 @@ offline). IE נשאר draft, אין שינוי נראה באתר, ME/EE/CS לא 
 - IE נשאר draft, אין שינוי נראה באתר החי, מכנית לא נגעה. עדיין חוסם live:
   חמש ההערכות, ארבעת קורסי שנה ב' בסמסטר הפוך למבנה, אי-עקביות 152/144,
   8 כללי `none`, אימות אנגלית, ותחומי עניין IE (החלטת מתן).
+
+
+## 2026-12-28: verified same-semester draft placement and readiness regression
+
+This is a review-only engineering slice, not live certification. The official
+2026/27 program tree in the committed evidence explicitly states on both course
+listings that 0571-4126 (computerized manufacturing systems) and 0571-4152 (CIM
+lab) are taken together, half the cohort in semester 5 and half in semester 6:
+`tau:8913:2026:rama:10:kurs:0571-4126:hearakurs:8c6e1d71ffda` and
+`tau:8913:2026:rama:10:kurs:0571-4152:hearakurs:5a76801c4041`, repeated in
+rama 11. Both official timetable facts list A and B; IMS prerequisites list
+4126 as a corequisite of 4152. The old board split the two courses.
+
+* The generic `same_semester` rule checks that identified placements share a
+  single permitted study-semester. Unlike an ordinary corequisite, an earlier
+  term is not enough. A split or out-of-window placement fails; missing placement
+  evidence needs review. IE's personal cohort allocation remains unknown and
+  `cohort_split` is deliberately unmodeled: the rule remains
+  `enforced_by: none` and a joined plan still needs review. No waiver.
+* The offline builder co-locates flexible mandatory groups only in their
+  common permitted offering window; a source disagreement or absent common
+  term is warned, never silently converted into an offering. IE now has both
+  courses in semester 6 as a provisional least-loaded default (both semesters
+  5 and 6 remain available); the semester choice is not an individual cohort
+  assignment. All exact course records and catalog facts are unchanged.
+* Rebuilt both board artifacts plus the previously missing engineering-only
+  semester JSON from committed facts, twice, with identical file hashes.
+  Both windows carry local rules as appropriate, and the main board carries
+  all nine mapped course rules. No program status change. A test-only isolated
+  editable preview reads actual IE repository GET responses, verifies all 26
+  professional electives plus 88 humanities across both active windows with
+  no early-window placement widening, and confirms production remains 404.
+* Real planner validation rejects splitting the paired courses and reports
+  unresolved cohort assignment for a structurally joined plan. Atomic pair
+  move/edit actions and an explicit cohort intake question are still required
+  before a student can safely change their assigned term; no live assistant
+  quality claim follows from the deterministic tests.
+
+### Remaining IE release blockers compared with Mechanical
+
+| Area | Verified now | Still needed |
+|---|---|---|
+| Catalog / degree structure | 38 mandatory, 26 professional electives, 88 humanities; 633/633 evidence items mapped, both windows and engineering-only artifact reproducible | Resolve stated 152 mandatory vs 144 weighted / 154 weekly source mismatch; do not adjust facts to meet quota. |
+| Offerings / registration | 64/64 professional/mandatory facts, 59 offered and five explicit not-offered; pair shares both offered terms | Four Year 2 courses (2804/3802 structure A but timetable B; 2119/3137 structure B but timetable A) remain source conflicts; confirm with official 2026/27 source before changing placements. |
+| Assessment / prerequisite | All 152 catalog prerequisite records, 33/38 mandatory syllabus assessments | Five unpublished current-year syllabi remain unknown (2122/3134/3802/4117/4152). Freshness/evidence not fully fetched; exact student/course-group/term assessment provenance remains required. |
+| Rules / planning | 8-semester board and structural concurrent placement checked, unknown cohort never certified | Eight full rules still unenforced (six faculty-wide, concurrent cohort, nano-satellite elective without official course code). English course requirement not evidenced; IE ontology/topic profiles partial; actual atomic pair move, cohort question, qualification/approval logic and unresolved prereq policy remain. |
+| Catalog, weekly timetable, exams, bidding | Actual repository preview regression plus shared timetable/exam/bidding offline fixtures | Verify current official group/exam records on IE-specific preview, no fabricated dates, actual bidding procedure and personal cohort, end-to-end user workflow. |
+| AI | Offline real IE model rule validation and existing generic multi-turn clarification contract tests | Real IE-specific conversation/grounding and user-approved plan replay, no paid inference or actual proposal/application used here. |
+
+Keep the degree draft. The objective is the same user experience as ME without
+hiding contradictions or declaring the current board complete.
+
+A read-only check of the public IMS course pages for 0571-4126 and 0571-4152 on 2026-12-28 returned HTTP 200 but no readable 2026 course/year or exam links; the official public pages were also unavailable through the search reader. No actual exam date was verified or inferred from that response. The committed program evidence and timetable facts above remain the basis for the pair rule.

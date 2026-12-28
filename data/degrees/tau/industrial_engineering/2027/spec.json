@@ -473,7 +473,9 @@
     "0571-4245",
     "0571-4813"
   ],
-  "ui": {},
+  "ui": {
+    "validate_course_rules": true
+  },
   "legacy": {},
   "coverage": {
     "pdf:b6a7c762f8db:00099565646a": {
@@ -2718,16 +2720,12 @@
     },
     {
       "rule_id": "concurrent-0571-4126-0571-4152",
-      "kind": "prerequisite_policy",
+      "kind": "same_semester",
       "course_ids": [
         "0571-4126",
         "0571-4152"
       ],
       "params": {
-        "concurrent_pair": [
-          "0571-4126",
-          "0571-4152"
-        ],
         "semesters": [
           5,
           6
@@ -2741,7 +2739,7 @@
         "tau:8913:2026:rama:11:kurs:0571-4152:hearakurs:5a76801c4041"
       ],
       "enforced_by": "none",
-      "note": "Program tree (שנה ג' סמסטר א'/ב'): מערכות ייצור ממוחשבות (0571-4126) and מעבדה בייצור משולב מחשב (0571-4152) must be taken in parallel with each other; half the class takes the pair in semester 5 and half in semester 6. The registrar prerequisites data records 0571-4126 as a corequisite of 0571-4152 (data/prerequisites/tau.json), but the board places the either-semester pair in opposite semesters (4152 in year_3_semester_a, 4126 in year_3_semester_b) and no evaluator enforces same-semester pairing yet."
+      "note": "Official program tree (year 3, both semesters): 0571-4126 and 0571-4152 must be studied together; half the cohort is assigned semester 5 and half semester 6. The same_semester evaluator rejects split or out-of-window placements, and the draft board builder co-locates them in a shared permitted semester. The individual cohort assignment is unknown; cohort_split remains unmodeled and the rule remains enforced_by=none until all of its conditions can be certified."
     },
     {
       "rule_id": "year-faculty-elective-nano-satellites",

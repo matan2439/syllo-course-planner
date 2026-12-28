@@ -29,8 +29,8 @@ const byClassification = (rules: DegreeRule[], classification: string) =>
 
 describe('degree rule schema', () => {
   test('kind registry mirrors the spec schema and nests evaluated/early kinds', () => {
-    expect(DEGREE_RULE_KINDS).toHaveLength(13);
-    expect(new Set(DEGREE_RULE_KINDS).size).toBe(13);
+    expect(DEGREE_RULE_KINDS).toHaveLength(14);
+    expect(new Set(DEGREE_RULE_KINDS).size).toBe(14);
     for (const kind of EVALUATED_DEGREE_RULE_KINDS) expect(isDegreeRuleKind(kind)).toBe(true);
     for (const kind of EARLY_WINDOW_DEGREE_RULE_KINDS) {
       expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
@@ -39,8 +39,8 @@ describe('degree rule schema', () => {
     expect(EARLY_WINDOW_DEGREE_RULE_KINDS).not.toContain('distinct_categories');
     expect(isDegreeRuleKind('future_rule')).toBe(false);
     // Every recorded kind is either evaluated (can pass/fail) or
-    // explanatory (structured needs_review only), never both: 9 + 4 = 13.
-    expect(EVALUATED_DEGREE_RULE_KINDS).toHaveLength(9);
+    // explanatory (structured needs_review only), never both: 10 + 4 = 14.
+    expect(EVALUATED_DEGREE_RULE_KINDS).toHaveLength(10);
     expect([...EXPLANATORY_DEGREE_RULE_KINDS].sort()).toEqual([
       'general_requirement_exemption', 'language_requirement',
       'prerequisite_policy', 'prerequisite_substitute',
@@ -335,7 +335,7 @@ describe('degree rule schema', () => {
     // degree-wide kinds rides an early-years window board.
     expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
     expect([...EARLY_WINDOW_DEGREE_RULE_KINDS])
-      .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window', 'cohort_restriction']);
+      .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window', 'cohort_restriction', 'same_semester']);
     for (const kind of ['annual', 'study_duration', 'load_limit', 'equivalent_to', 'cohort_restriction'] as const) {
       expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
       expect(isCompletenessDegreeRuleKind(kind)).toBe(false);
