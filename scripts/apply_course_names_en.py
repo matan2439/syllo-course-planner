@@ -66,3 +66,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# English names: official IMS first, meaning-based translation otherwise.
