@@ -20,6 +20,7 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import officialExamsHandler from './official-exams';
+import { hasTauAcademicSources } from '../../shared/programs';
 import type {
   ScheduleGroup,
   ScheduleGroupsResponse,
@@ -187,6 +188,12 @@ async function _handle(req: VercelRequest, res: VercelResponse): Promise<void> {
     return;
   }
 
+  // Program-less calls are the existing TAU-only public interface. New scoped
+  // callers must identify a known servable TAU board, never another school.
+  if (req.query.program !== undefined && !hasTauAcademicSources(req.query.program)) {
+    res.status(404).json({ error: 'Schedule source not available for this program.', code: 'NO_SCHEDULE_SOURCE' });
+    return;
+  }
   const searchRaw = Array.isArray(req.query.search) ? req.query.search[0] : req.query.search;
   if (searchRaw) {
     const semester = parseSemester(req.query.semester) ?? 1;

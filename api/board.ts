@@ -21,6 +21,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import postgres from 'postgres';
 import { loadLocalBoardJson } from './ai/board_loader';
 import { isPublicDraftPlanner, isServableProgramId } from '../shared/programs';
+import { boardIdentity } from '../shared/planner/program-identity';
 import { withGatewayPlaceholders } from '../shared/planner/gateway-placeholder';
 
 // ── Parsing ───────────────────────────────────────────────────────────────────
@@ -36,9 +37,8 @@ export interface ParsedProgramId {
  * Returns null for anything else.
  */
 export function parseProgramVersionId(programId: string): ParsedProgramId | null {
-  const m = programId.match(/^(.+)_(\d{4})$/);
-  if (!m) return null;
-  return { base: m[1], year: parseInt(m[2], 10) };
+  const identity = boardIdentity(programId);
+  return identity ? { base: identity.databaseProgramKey, year: identity.academicYear } : null;
 }
 
 // ── Database ──────────────────────────────────────────────────────────────────

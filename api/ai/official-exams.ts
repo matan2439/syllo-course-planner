@@ -1,8 +1,7 @@
 /** Public, read-only TAU exam dates. Discover exam links from the exact year's
  * official course page; never guess a group or a date, or use bid-it as evidence. */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getProgramEntry, isServableProgramId } from '../../shared/programs';
-import { programIdOfBoard } from '../../shared/planner/window_board';
+import { hasTauAcademicSources } from '../../shared/programs';
 import { officialExamSchema, type OfficialExam, type OfficialExamResponse } from '../../shared/planner/official-exams';
 
 const ROOT = 'https://ims.tau.ac.il/tal/kr/';
@@ -121,8 +120,7 @@ export function createOfficialExamsHandler(fetchImpl: typeof fetch = fetch) {
   return async (req: VercelRequest, res: VercelResponse) => {
     if (req.method !== 'GET') { res.status(405).json({error: 'METHOD_NOT_ALLOWED'}); return; }
     const { program, year, semester, courses } = req.query;
-    const entry = typeof program === 'string' ? getProgramEntry(programIdOfBoard(program)) : null;
-    if (!entry || entry.institution !== 'tau' || !isServableProgramId(program as string)) { res.status(404).json({ error: 'NO_OFFICIAL_SOURCE' }); return; }
+    if (!hasTauAcademicSources(program)) { res.status(404).json({ error: 'NO_OFFICIAL_SOURCE' }); return; }
     const currentYear = new Date().getUTCFullYear();
     if (typeof year !== 'string' || !/^20\d{2}$/.test(year) || +year < currentYear - 8 || +year > currentYear + 6
         || (semester !== '1' && semester !== '2') || typeof courses !== 'string') {

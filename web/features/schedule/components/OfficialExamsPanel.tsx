@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react'
 import type { SemesterTerm } from '../../../../shared/planner/schedule'
 import type { OfficialExam, OfficialExamResponse } from '../../../../shared/planner/official-exams'
 import { examWarnings, DEFAULT_EXAM_GAP_DAYS } from '../../../../shared/planner/student-schedule-tools'
-import { getProgramEntry } from '../../../../shared/programs'
-import { programIdOfBoard } from '../../../../shared/planner/window_board'
+import { hasTauAcademicSources } from '../../../../shared/programs'
 import { fetchOfficialExamDates } from '../../../lib/planner/official-exams-client'
 import { formatOfficialStartGap, officialExamStartGapMinutes, officialExamStartMinute } from '../../../lib/planner/official-exam-gaps'
 import { useLocale } from '../../locale/LocaleProvider'
@@ -18,7 +17,7 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
   minGapDays?: number; fetchDates?: typeof fetchOfficialExamDates;
 }) {
   const {t, locale} = useLocale()
-  const supported = getProgramEntry(programIdOfBoard(programId))?.institution === 'tau'
+  const supported = hasTauAcademicSources(programId)
   const ids = [...new Set(courses.map(c=>c.courseId).filter(id=>/^\d{4}-\d{4}$/.test(id)))].sort()
   const key = [programId, term.year,term.semester,semesterId,ids.join(',')].join('|')
   const [result,setResult] = useState<{ key: string; data: OfficialExamResponse | null; error: boolean } | null>(null)
@@ -57,7 +56,8 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
     if (exams.filter(e=>e.courseId===exam.courseId).length<=1) return courseName
     return `${courseName} (${roundLabel(exam.kind)}, ${t('קבוצות','Groups')} ${exam.groupIds.join(', ')}, ${dateLabel(exam.date)} ${exam.start??t('שעה לא ידועה','Time unknown')})`
   }
-  if (!supported || !courses.length) return null
+  if (!courses.length) return null
+  if (!supported) return <p role="status">{t('אין מקור מאומת למועדי בחינות בתוכנית זו.', 'No verified exam source is available for this program.')}</p>
   return <section className="my-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3" aria-label={t('לוח בחינות רשמי','Official exam calendar')}>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div><h3 className="text-sm font-bold">{t('לוח בחינות לסמסטר','Semester exam calendar')}</h3>

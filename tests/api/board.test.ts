@@ -139,6 +139,20 @@ describe('GET /api/board/[programId] handler', () => {
     expect((res.status as jest.Mock).mock.calls[0][0]).toBe(400);
   });
 
+  it('rejects a foreign namespace before querying the legacy database', async () => {
+    const res = makeRes();
+    await handler(makeReq('other:mechanical_engineering_2027'), res);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(mockSql).not.toHaveBeenCalled();
+  });
+
+  it('rejects path-like identifiers before querying the database', async () => {
+    const res = makeRes();
+    await handler(makeReq('../mechanical_engineering_2027'), res);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(mockSql).not.toHaveBeenCalled();
+  });
+
   // ── 503 no database — ONLY when no committed local board exists ───────────
   // (A program WITH a committed data/boards/<id>.json falls back to it — see
   //  the "committed local board fallback" block below. These use a program id

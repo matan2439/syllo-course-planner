@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { hasTauAcademicSources } from '../../../../shared/programs'
 import type { SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleGrid, { type GridBlock } from './WeeklyScheduleGrid'
 import ScheduleOptions from './ScheduleOptions'
@@ -53,7 +54,21 @@ function groupDescription(group: ScheduleGroup, locale: Locale): string {
     : `${group.kind} · קבוצה ${groupLabel(group)} · ללא שעות`
 }
 
-export default function WeeklyScheduleDrawer({
+/** The current timetable and exam sources are TAU-only. A scope switch
+ * unmounts old results, selections and pending requests before showing any
+ * data for the newly selected program. Unsupported programs never fetch. */
+export default function WeeklyScheduleDrawer(props: Parameters<typeof TauScheduleDrawer>[0]) {
+  const { t } = useLocale()
+  const supported = hasTauAcademicSources(props.programId)
+  const onBiddingTimetableChange = props.onBiddingTimetableChange
+  useEffect(() => {
+    if (!supported) onBiddingTimetableChange?.(null)
+  }, [supported, onBiddingTimetableChange])
+  if (!supported) return <p role="status">{t('אין מקור לנתוני שעות ובחינות בתוכנית זו.', 'No timetable or exam source is available for this program.')}</p>
+  return <TauScheduleDrawer key={props.programId} {...props}/>
+}
+
+function TauScheduleDrawer({
   programId,
   semesterDestinations,
   semesterCourses,
@@ -156,7 +171,7 @@ export default function WeeklyScheduleDrawer({
       setScheduleResult({ key: requestKey, data: { semester: term.semester, courses: [], source: 'bidit', fetchedAt: new Date().toISOString() } })
       return
     }
-    fetchScheduleGroupsFn(candidateCourseIds, term.semester).then(
+    fetchScheduleGroupsFn(candidateCourseIds, term.semester, undefined, programId).then(
       (data) => { if (live) { setFetchError(null); setScheduleResult({ key: requestKey, data }) } },
       () => {
         if (live) {
@@ -370,7 +385,7 @@ export default function WeeklyScheduleDrawer({
   const runSearch = async () => {
     if (!searchText.trim()) { setSearchResults([]); setSearchError(null); return }
     try {
-      const result = await fetchCourseSearchFn(searchText.trim(), term.semester)
+      const result = await fetchCourseSearchFn(searchText.trim(), term.semester, undefined, programId)
       setSearchError(null)
       setSearchResults(result.results)
     } catch {

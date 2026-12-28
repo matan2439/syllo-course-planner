@@ -84,6 +84,7 @@ from app.analysis.board_audit import compute_board_hash  # noqa: E402
 from app.degrees.curation import apply_curation, curation_path, load_curation  # noqa: E402
 from app.degrees.facts import load_program_facts  # noqa: E402
 from app.degrees.offering_windows import apply_offering_windows  # noqa: E402
+from app.degrees.identity import board_artifact_path, early_board_id, board_identity  # noqa: E402
 from app.degrees.registry import ProgramEntry, get_program  # noqa: E402
 from app.degrees.spec import DegreeSpec, load_spec, spec_path, spec_to_program  # noqa: E402
 
@@ -141,10 +142,12 @@ TIMESTAMP_FIELDS = frozenset({"syllabus_last_fetched_at"})
 def board_paths(program: ProgramEntry, data_dir: Path | None = None) -> dict[str, Path]:
     """Every board file a program build writes, keyed the way curation.json names them."""
     data = Path(data_dir) if data_dir is not None else DATA
+    identity = board_identity(program.id)
+    semester_dir = data / "parsed_json" / Path(*identity.segments[:-1])
     return {
-        "semester_board": data / "parsed_json" / program.board_json_file,
-        "board": data / "boards" / f"{program.id}.json",
-        "early_years": data / "boards" / f"{program.base}_years_{EARLY_START_YEAR}_{EARLY_START_YEAR + 1}_{program.year}.json",
+        "semester_board": semester_dir / program.board_json_file,
+        "board": board_artifact_path(data / "boards", program.id),
+        "early_years": board_artifact_path(data / "boards", early_board_id(program.id, EARLY_START_YEAR)),
     }
 
 
@@ -458,6 +461,8 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     from app.pipeline.generate_board import generate
     import build_early_years_board as early
 
+    if entry.institution != "tau" or board_identity(entry.id).institution_id is not None:
+        raise DegreeCliError(f"{entry.id}: institution-specific facts adapter not wired into this TAU build pipeline")
     rcd = _refresh_module()
     spec_file = spec_path(entry)
     spec = load_spec(spec_file)
@@ -1102,8 +1107,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_init(args)
     if not args.program:
         ap.error(f"{args.command} needs --program")
-    if ":" in args.program:  # board/spec/report paths are named after the id: no id->path mapping yet
-        print(f"{args.program}: prefixed ids need a filesystem slug — not supported yet", file=sys.stderr)
+    if ":" in args.program:  # portable board paths exist; facts/report/DB pipelines still need scoping
+        print(f"{args.program}: namespaced pipelines are offline-only until institution adapters are wired", file=sys.stderr)
         return 2
     args.out_dir = args.out_dir.resolve()
     os.chdir(ROOT)  # the legacy builders resolve data/... relative to the repo root

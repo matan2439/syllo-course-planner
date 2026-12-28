@@ -105,11 +105,11 @@ describe('TauProgramProvider.loadBoard', () => {
     expect(board).toEqual({ semesters: ['local'], metadata: {} });
   });
 
-  it('malformed program_id with a dbUrl: skips the DB query entirely, goes to local loader', async () => {
+  it('malformed program_id with a dbUrl: rejects before DB or local artifact lookup', async () => {
     mockLoadLocalBoardJson.mockReturnValue(null);
     const board = await provider.loadBoard('not-a-valid-id', 'postgres://fake');
     expect(mockQueryBoardJson).not.toHaveBeenCalled();
-    expect(mockLoadLocalBoardJson).toHaveBeenCalledWith('not-a-valid-id');
+    expect(mockLoadLocalBoardJson).not.toHaveBeenCalled();
     expect(board).toBeNull();
   });
 

@@ -1,4 +1,4 @@
-import { PROGRAM_REGISTRY, isServableProgramId, type ProgramEntry } from '../../shared/programs'
+import { PROGRAM_REGISTRY, isRegistryProgramVisible, isServableProgramId, type ProgramEntry } from '../../shared/programs'
 import { DEFAULT_INSTITUTION_ID, getInstitution } from '../../shared/institutions'
 import shippedBoards from './shipped-program-boards.json'
 
@@ -53,7 +53,7 @@ function toVM(e: ProgramEntry): ProgramVM {
   }
 }
 
-const VISIBLE = PROGRAM_REGISTRY.filter((e) => getInstitution(e.institution)?.active && isServableProgramId(e.id))
+const VISIBLE = PROGRAM_REGISTRY.filter((e) => getInstitution(e.institution)?.active && isRegistryProgramVisible(e.id))
 
 const PROGRAMS: Record<string, ProgramVM> = Object.fromEntries(VISIBLE.map((e) => [e.id, toVM(e)]))
 

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import registry from '../data/config/programs.json';
 import { CATALOG_YEAR_POLICIES, DEFAULT_INSTITUTION_ID } from './institutions';
 import { programIdOfBoard } from './planner/window_board';
+import { legacyBoardIdentity } from './planner/program-identity';
 
 /**
  * The single degree registry. data/config/programs.json is read by this module (TypeScript)
@@ -95,7 +96,23 @@ export function isPublicDraftPlanner(id: string): boolean {
  * integration previews. Ids unknown to the registry
  * (committed test boards) stay servable; live/archived are served.
  */
+export function isRegistryProgramVisible(id: string): boolean {
+  const entry = getProgramEntry(programIdOfBoard(id));
+  return !!entry && (entry.status !== 'draft' || isPublicDraftPlanner(id) || isEditableDegreePreview(id));
+}
+
 export function isServableProgramId(id: string): boolean {
-  return getProgramEntry(programIdOfBoard(id))?.status !== 'draft'
-    || isPublicDraftPlanner(id) || isEditableDegreePreview(id);
+  // Namespaced artifacts are offline-only until catalog and workspace isolation are complete.
+  if (!legacyBoardIdentity(id)) return false;
+  // Legacy unregistered test boards remain servable; this is NOT picker visibility.
+  return !getProgramEntry(programIdOfBoard(id)) || isRegistryProgramVisible(id);
+}
+
+/** Both existing academic timetable providers query TAU exclusively.
+ * Explicitly scoped requests must never borrow course numbers from TAU for an
+ * unknown or unsupported institution. Even a visible registry entry can be
+ * offline-only until its own catalog adapters are implemented. */
+export function hasTauAcademicSources(id: unknown): boolean {
+  return typeof id === 'string' && isServableProgramId(id)
+    && getProgramEntry(programIdOfBoard(id))?.institution === DEFAULT_INSTITUTION_ID;
 }

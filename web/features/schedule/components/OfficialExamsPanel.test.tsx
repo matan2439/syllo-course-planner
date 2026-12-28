@@ -1,4 +1,4 @@
-import { render,screen,fireEvent,waitFor } from '@testing-library/react'
+import { act,render,screen,fireEvent,waitFor } from '@testing-library/react'
 import OfficialExamsPanel from './OfficialExamsPanel'
 import { LocaleProvider, LOCALE_STORAGE_KEY } from '../../locale/LocaleProvider'
 import type { OfficialExamResponse } from '../../../../shared/planner/official-exams'
@@ -103,4 +103,19 @@ test('round switching recalculates the two published times instead of carrying a
   fireEvent.click(screen.getByRole('button',{name:'מועד ב׳'}))
   expect(screen.getByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
   expect(screen.queryByText('24 שעות בין זמני ההתחלה')).not.toBeInTheDocument()
+})
+
+test('an in-flight TAU exam response cannot appear under either unsupported school with the same course IDs', async()=>{
+ let complete!: (value: OfficialExamResponse) => void
+ const f=jest.fn().mockImplementationOnce(()=>new Promise<OfficialExamResponse>(resolve=>{complete=resolve}))
+ const props={term,semesterId:'year_3_semester_a',courses,fetchDates:f}
+ const {rerender}=render(<OfficialExamsPanel programId="mechanical_engineering_2027" {...props}/>)
+ await waitFor(()=>expect(f).toHaveBeenCalledTimes(1))
+ rerender(<OfficialExamsPanel programId="alpha:engineering_2027" {...props}/>)
+ expect(screen.getByText('אין מקור מאומת למועדי בחינות בתוכנית זו.')).toBeInTheDocument()
+ await act(async()=>{complete(response)})
+ rerender(<OfficialExamsPanel programId="beta:engineering_2027" {...props}/>)
+ expect(screen.getByText('אין מקור מאומת למועדי בחינות בתוכנית זו.')).toBeInTheDocument()
+ expect(screen.queryByRole('grid')).not.toBeInTheDocument()
+ expect(f).toHaveBeenCalledTimes(1)
 })

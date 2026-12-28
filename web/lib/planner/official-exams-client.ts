@@ -1,7 +1,9 @@
 import { officialExamResponseSchema, type OfficialExamResponse } from '../../../shared/planner/official-exams';
 import type { SemesterTerm } from '../../../shared/planner/schedule';
+import { hasTauAcademicSources } from '../../../shared/programs';
 
 export async function fetchOfficialExamDates(programId: string, term: SemesterTerm, courseIds: string[], fetchImpl: typeof fetch = fetch): Promise<OfficialExamResponse> {
+  if (!hasTauAcademicSources(programId)) throw new Error('EXAMS_UNAVAILABLE');
   const chunks: string[][] = [];
   for (let i=0; i<courseIds.length; i+=12) chunks.push(courseIds.slice(i,i+12));
   const results: OfficialExamResponse[] = [];

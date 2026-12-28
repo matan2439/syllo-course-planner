@@ -38,3 +38,18 @@ describe('fetchCourseSearch', () => {
     expect(url).toContain('semester=1');
   });
 });
+
+test('scope is forwarded for TAU and unsupported institutions never fetch matching TAU course IDs', async () => {
+  const groupFetch = fakeFetch({ semester: 1, courses: [], source: 'bidit', fetchedAt: 't' });
+  const searchFetch = fakeFetch({ results: [], source: 'bidit', fetchedAt: 't' });
+  await fetchScheduleGroups(['0542-4220'], 1, groupFetch, 'mechanical_engineering_2027');
+  await fetchCourseSearch('0542-4220', 1, searchFetch, 'electrical_engineering_years_1_2_2027');
+  expect((groupFetch as jest.Mock).mock.calls[0][0]).toContain('program=mechanical_engineering_2027');
+  expect((searchFetch as jest.Mock).mock.calls[0][0]).toContain('program=electrical_engineering_years_1_2_2027');
+  const f = fakeFetch({});
+  for (const id of ['alpha:engineering_2027','beta:engineering_2027','unknown_2027']) {
+    await expect(fetchScheduleGroups(['0542-4220'], 1, f, id)).rejects.toThrow('NO_SCHEDULE_SOURCE');
+    await expect(fetchCourseSearch('0542-4220', 1, f, id)).rejects.toThrow('NO_SCHEDULE_SOURCE');
+  }
+  expect(f).not.toHaveBeenCalled();
+});
