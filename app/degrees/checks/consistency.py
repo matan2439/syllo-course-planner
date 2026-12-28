@@ -14,7 +14,8 @@ from app.analysis.program_requirements import _get_unified_categories
 from app.degrees.checks import CheckResult
 from app.degrees.offering_windows import offering_window_ordinals, window_semesters
 from app.degrees.registry import load_institution
-from app.degrees.metric_audit import CatalogScope, ResolvedTotalRule, ScopedFacts, audit_selection_total
+from app.degrees.metric_audit import CatalogScope, ResolvedTotalRule, ScopedFacts
+from app.degrees.metric_feasibility import audit_elective_totals
 from app.degrees.spec import DegreeSpec, spec_to_program
 
 WARN = "warn:"
@@ -161,34 +162,31 @@ def check_mandatory_offered(spec: DegreeSpec, facts: dict) -> CheckResult:
 
 
 def _check_explicit_totals(spec: DegreeSpec, facts: dict, catalog_scope: CatalogScope | None) -> CheckResult:
-    """Exact total only for a forced complete selection. Variable elective pools
-    and rule interactions need an actual feasibility model, not a greedy guess.
-    """
+    """Exact bounded audit, never the legacy min/max approximation."""
     declared = spec.total_metric
     if catalog_scope is None or catalog_scope != declared.scope:
         return _result("totals", ["cannot compute explicit total: catalog scope missing or mismatched"])
-    if spec.source_conflicts:
-        return _result("totals", ["cannot compute explicit total: unresolved official source conflicts"])
-    ids = [m.course_id for m in spec.mandatory_courses]
-    if spec.general_requirement or spec.group_minimums or spec.course_rules:
-        return _result("totals", ["cannot compute explicit total: general/group/course rules require feasibility audit"])
+    bounds = {}
     for cat in spec.categories:
-        if cat.min_credits is not None or cat.max_credits is not None:
-            return _result("totals", [f"cannot compute explicit total: category {cat.category_id} has unscoped metric bounds"])
-        if (cat.min_courses or 0) != len(cat.course_ids) or (
-            cat.max_courses is not None and cat.max_courses < len(cat.course_ids)
-        ):
-            return _result("totals", [f"cannot compute explicit total: variable selection in category {cat.category_id} requires feasibility audit"])
-        ids.extend(cat.course_ids)
+        if cat.amount_metric is not None:
+            bounds[cat.category_id] = ResolvedTotalRule(
+                scope=cat.amount_metric.scope, metric=cat.amount_metric.metric,
+                minimum=cat.min_credits if cat.min_credits is not None else 0,
+                maximum=cat.max_credits, source_ids=tuple(cat.amount_metric.source_ids),
+            )
     # The legacy extra_credits supplement is deliberately ignored on this path.
-    rule = ResolvedTotalRule(
-        scope=declared.scope, metric=declared.metric, minimum=spec.total_required_credits,
-        maximum=spec.total_required_credits, source_ids=tuple(declared.source_ids),
+    audit = audit_elective_totals(
+        spec, ScopedFacts(catalog_scope, facts), bounds,
+        constraints_complete=declared.constraints_complete,
     )
-    audit = audit_selection_total(rule, ScopedFacts(catalog_scope, facts), ids, selection_complete=True)
-    if audit.status == "passes_total":
+    if audit.status == "feasible_total":
         return _result("totals", [])
-    return _result("totals", [f"explicit {audit.metric}: {p}" for p in audit.problems])
+    if audit.status == "infeasible_total":
+        return _result("totals", [
+            f"explicit {declared.metric}: exact target {spec.total_required_credits:g} "
+            f"is not attainable ({len(audit.attainable_totals)} distinct totals)"
+        ])
+    return _result("totals", [f"explicit {declared.metric}: {p}" for p in audit.problems])
 
 
 def check_totals(
