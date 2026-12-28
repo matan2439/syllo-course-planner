@@ -1,3 +1,4 @@
+import { bmeTrackChoiceSnapshotSchema, type BmeTrackChoice, type BmeTrackChoiceSnapshot } from '../../../../shared/planner/bme-track-choice';
 import { completedStudiesSchema, programWorkspaceSchema, weeklyScheduleSchema, type CompletedStudies, type ProgramWorkspace } from '../../../../shared/planner/student-workspace';
 import type { CommunityCourseNote, CourseNote, HiddenCommunityNote } from '../../../../shared/planner/course-notes';
 import type { BiddingDraft, BiddingHistory } from '../../../../shared/planner/bidding';
@@ -54,4 +55,14 @@ export async function loadCompletedStudies(programId: string): Promise<{ revisio
 }
 export async function saveCompletedStudies(programId: string, revision: number, data: CompletedStudies): Promise<number> {
   return (await request(URL, { scope: 'studies', program_id: programId, expected_revision: revision, data })).revision;
+}
+
+/** Draft-only canonical degree choice; CAS conflict is never silently retried. */
+export async function loadBmeTrackChoiceDocument(programId: string): Promise<BmeTrackChoiceSnapshot> {
+  const res = await request(URL + '?scope=degree_tracks&program_id=' + encodeURIComponent(programId));
+  return bmeTrackChoiceSnapshotSchema.parse({ revision: res.revision, data: res.data });
+}
+export async function saveBmeTrackChoiceDocument(programId: string, revision: number, data: BmeTrackChoice): Promise<BmeTrackChoiceSnapshot> {
+  const res = await request(URL, { scope: 'degree_tracks', program_id: programId, expected_revision: revision, data });
+  return bmeTrackChoiceSnapshotSchema.parse({ revision: res.revision, data: res.data });
 }

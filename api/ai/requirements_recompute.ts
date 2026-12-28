@@ -12,9 +12,12 @@
  * check needs - e.g. a board generated before `is_core` / `mandatory_course_ids` were emitted.
  */
 
+import { type DegreeAmountReview, readBoardDegreeAmountReview, DEGREE_AMOUNT_REVIEW_WARNING } from '../../shared/planner/degree_amount_review';
+
 // A type alias (not an interface) so it is assignable to the wire schema's passthrough shape.
 export type RecomputedRequirements = {
   valid: boolean;
+  degree_amount_review?: DegreeAmountReview;
   total_required_hours: number;
   planned_hours: number;
   unknown_hours_courses: number;
@@ -37,6 +40,7 @@ export type RecomputedRequirements = {
     max_credits?: number;
     excess_credits?: number;
     needs_review: boolean;
+    membership_view_only?: boolean;
     is_core: boolean;
     selected_courses: string[];
     selected_count: number;
@@ -58,6 +62,7 @@ interface CategoryBlock {
   max_courses?: number;
   max_credits?: number;
   needs_review?: boolean;
+  membership_view_only?: boolean;
   is_core: boolean;
   course_ids: string[];
 }
@@ -115,16 +120,24 @@ export function recomputeRequirements(
   identifiedProgress: readonly string[] = [],
   /** Named completed ids (see completedCourseIdsFromContext): already inside the category counts above. */
   identifiedCompleted: readonly string[] = [],
+  /** Detached hidden fixture review only; a program can explicitly have no core-count minimum.
+   * Default remains fail-closed for legacy boards whose required fields might be absent. */
+  reviewOptions: { allowExplicitNoCoreMinimum?: boolean } = {},
 ): RecomputedRequirements | null {
   const meta = boardJson?.metadata;
   const block = meta?.program_requirements_categories;
   // Only boards that ship a base snapshot show a badge at all; without one there is nothing to refresh.
   if (!meta?.program_requirements_validation || !block) return null;
+  const review = readBoardDegreeAmountReview(meta, meta.window_of_program_id);
   const totalHours = block.total_required_hours;
   const coreTotalMin = block.core_courses_total_min;
   const groupMinimums = block.group_minimums as Record<string, number> | undefined;
   if (typeof totalHours !== 'number') return null;
-  if (typeof coreTotalMin !== 'number' && !(coreTotalMin == null && groupMinimums && Object.keys(groupMinimums).length)) return null;
+  const reviewedNoCountMinimum = reviewOptions.allowExplicitNoCoreMinimum === true
+    && coreTotalMin === null && Array.isArray(block.categories)
+    && block.categories.some((cat: CategoryBlock) => typeof cat.min_credits === 'number' && cat.min_credits > 0);
+  if (typeof coreTotalMin !== 'number' && !reviewedNoCountMinimum
+      && !(coreTotalMin == null && groupMinimums && Object.keys(groupMinimums).length)) return null;
   if (!Array.isArray(block.mandatory_course_ids) || !Array.isArray(block.categories)) return null;
   const categories = block.categories as CategoryBlock[];
   if (categories.some((c) => typeof c.is_core !== 'boolean' || !Array.isArray(c.course_ids))) return null;
@@ -203,6 +216,7 @@ export function recomputeRequirements(
     ...identifiedCompleted.map((c) => normalizeCourseIdLikePython(String(c))),
   ]);
   const effectiveUnnamed = (cat: CategoryBlock): number => {
+    if (cat.membership_view_only) return 0;
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const namedInPool = [...namedCompleted].filter((id) => pool.has(id)).length;
     return Math.max(0, (unidentifiedCompletedByCategory[cat.category_id] ?? 0) - namedInPool);
@@ -224,7 +238,7 @@ export function recomputeRequirements(
     const maxCourses = typeof cat.max_courses === 'number' && Number.isInteger(cat.max_courses) && cat.max_courses >= 0
       ? cat.max_courses : null;
     const maxCredits = typeof cat.max_credits === 'number' && cat.max_credits >= 0 ? cat.max_credits : null;
-    const needsReview = Boolean(cat.needs_review);
+    const needsReview = Boolean(cat.needs_review || cat.membership_view_only);
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const selected = [...allCourseIds].filter((id) => pool.has(id)).sort();
     const count = selected.length + effectiveUnnamed(cat);
@@ -261,7 +275,8 @@ export function recomputeRequirements(
       is_core: cat.is_core,
       selected_courses: selected,
       selected_count: count,
-      satisfied,
+      satisfied: satisfied && !cat.membership_view_only,
+      ...(cat.membership_view_only ? { membership_view_only: true } : {}),
       missing_count: Math.max(0, minCourses - count),
     });
   }
@@ -320,7 +335,7 @@ export function recomputeRequirements(
     }
   }
 
-  const valid = missingMandatory.length === 0 && missingRequiredCategories.length === 0;
+  const valid = !review && missingMandatory.length === 0 && missingRequiredCategories.length === 0;
   let explanation: string;
   if (valid) {
     explanation = 'כל דרישות הקטגוריות מסופקות.';
@@ -333,8 +348,14 @@ export function recomputeRequirements(
     explanation = `דרישות לא מסופקות: ${parts.join('; ')}`;
   }
 
+  if (review) {
+    warnings.push(DEGREE_AMOUNT_REVIEW_WARNING);
+    explanation = DEGREE_AMOUNT_REVIEW_WARNING;
+  }
+
   return {
     valid,
+    ...(review ? { degree_amount_review: review } : {}),
     total_required_hours: totalHours,
     planned_hours: round1(plannedHours),
     unknown_hours_courses: unknownHoursCount,

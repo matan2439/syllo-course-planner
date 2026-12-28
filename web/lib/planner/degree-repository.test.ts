@@ -2,7 +2,7 @@
 import { GET } from '../../app/api/repository/[boardId]/route'
 import { PROGRAM_REGISTRY, isServableProgramId } from '../../../shared/programs'
 import { windowBoardId } from '../../../shared/planner/window_board'
-import { isProgramAvailable } from '../programs'
+import { isProgramAvailable, listProgramFamilies, resolveProgram } from '../programs'
 import type { RepoCourseVM, RepositoryVM } from '../repository'
 import { allowedRepositoryDestinations, mergeDegreeRepositories } from './degree-repository'
 
@@ -52,5 +52,27 @@ test.each(served.map(entry => entry.id))('%s: actual repository GET responses yi
     for (const row of merged.categories.flatMap(c => c.courses)) {
       if (activeRows.has(row.id)) expect(row).toBe(activeRows.get(row.id))
     }
+  }
+})
+
+
+test('all unseeded hidden draft degrees remain absent from the picker and production repository routes', async () => {
+  const previous = process.env.VERCEL_ENV
+  process.env.VERCEL_ENV = 'production'
+  try {
+    const hidden = PROGRAM_REGISTRY.filter(entry => entry.status === 'draft' && !entry.publicPlanner && !entry.capabilities.length)
+    const visible = listProgramFamilies().flatMap(family => [family.defaultProgram.id, ...family.archivePrograms.map(p => p.id)])
+    for (const entry of hidden) {
+      expect(visible).not.toContain(entry.id)
+      expect(resolveProgram(entry.id)).toBeNull()
+      expect(isProgramAvailable(entry.id)).toBe(false)
+      for (const boardId of [entry.id, windowBoardId(entry.id, 1)]) {
+        const response = await GET(new Request('http://localhost/'), { params: Promise.resolve({ boardId }) })
+        expect(response.status).toBe(404)
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_ENV
+    else process.env.VERCEL_ENV = previous
   }
 })

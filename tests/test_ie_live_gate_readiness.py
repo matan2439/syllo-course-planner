@@ -254,9 +254,10 @@ def test_official_facts_and_nested_totals():
     Credits/weekly hours match the evidence listings; the 5 not-offered
     cluster courses are exactly the ones whose listing notes say לא יינתן
     בתשפ"ז. check_totals now accounts the nested 15-inside-24 cluster
-    minimum inside its container (144 mandatory mishkal + 24 + 6 = 174
-    <= 182), so totals passes; the 8-hour shortfall against the stated
-    152 mandatory is the pinned source inconsistency, not hidden.
+    minimum inside its container in legacy arithmetic. The explicit
+    source review now refuses certification: 152 mandatory reported
+    semester hours, 154 listed semester hours, and 144 weighted
+    credits are distinct; no weighted degree quota is inferred.
     """
     spec = _spec()
     facts = load_program_facts(2026, "8913")
@@ -269,7 +270,9 @@ def test_official_facts_and_nested_totals():
     assert not_offered == {"0571-4153", "0571-4164", "0571-4193",
                            "0571-4245", "0571-4805"}
     totals = check_totals(spec, facts)
-    assert totals.passed and totals.problems == []
+    # Numeric min/max compatibility cannot certify this known unit discrepancy.
+    assert not totals.passed
+    assert totals.problems == ["official degree amount reconciliation needs review; no certified total"]
     known = check_courses_known(spec, facts)
     assert known.passed
     assert known.problems == [

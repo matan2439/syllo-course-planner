@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { completedStudiesSchema, preferencesSchema, programIdSchema, programWorkspaceSchema, restorePlanSchema, shareBidsSchema, workspaceWriteSchema } from '../../shared/planner/student-workspace';
 import { validateBiddingDraft, biddingBundleSignature } from '../../shared/planner/bidding';
 import { resolveRequestOwner } from './auth_session';
+import { bmeTrackChoiceSnapshotSchema, isBmeTrackChoiceScope } from '../../shared/planner/bme-track-choice';
+import { BME_TRACK_DOCUMENT_SCOPE } from './bme_track_choice';
 import { readAnonymousOwner, appendSetCookie, serializeSessionCookie, isWellFormedOwnerId } from './session_owner';
 import { getStudentWorkspaceStore } from './student_workspace_store';
 import { aggregateBiddingHistory, type ObservationInput } from './student_bidding_history';
@@ -25,6 +27,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('Vary', 'Cookie');
   if (req.method !== 'GET' && req.method !== 'POST') { error(res, 405, 'METHOD_NOT_ALLOWED'); return; }
+  const choosingTracks = req.method === 'GET' ? req.query?.scope === 'degree_tracks' : req.body?.scope === 'degree_tracks';
+  const trackProgram = req.method === 'GET' ? req.query?.program_id : req.body?.program_id;
+  if (choosingTracks && (typeof trackProgram !== 'string' || !isBmeTrackChoiceScope(trackProgram))) {
+    error(res, 404, 'PROGRAM_NOT_FOUND'); return;
+  }
   // Reject cross-site mutations; same-origin cookies are the authorization credential.
   const origin = req.headers.origin;
   const forwardedHost = (process.env.VERCEL === '1' || process.env.AI_DEV_MODE === 'true') ? req.headers['x-forwarded-host'] : undefined;
@@ -76,6 +83,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         const beforeYear = Math.min(year.data, academicStartYear);
         const rows = await store.observations(program.data, beforeYear, semester.data as 1 | 2, round.data);
         res.status(200).json({ ok: true, history: aggregateBiddingHistory(rows, beforeYear) }); return;
+      }
+      if (scope === 'degree_tracks') {
+        const record = await store.load(ownerId, BME_TRACK_DOCUMENT_SCOPE);
+        const snapshot = bmeTrackChoiceSnapshotSchema.safeParse(record ?? { revision: 0, data: null });
+        if (!snapshot.success) { error(res, 503, 'WORKSPACE_SCHEMA_MISMATCH'); return; }
+        res.status(200).json({ ok: true, ...snapshot.data }); return;
       }
       if (scope === 'studies') {
         const record = await store.load(ownerId, `studies:${program.data}`);
@@ -183,7 +196,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const request = workspaceWriteSchema.safeParse(req.body);
     if (!request.success) { error(res, 400, 'INVALID_REQUEST'); return; }
     const body = request.data;
-    const scope = body.scope === 'preferences' ? 'preferences' : `${body.scope}:${body.program_id}`;
+    const scope = body.scope === 'preferences' ? 'preferences'
+      : body.scope === 'degree_tracks' ? BME_TRACK_DOCUMENT_SCOPE : `${body.scope}:${body.program_id}`;
     const result = await store.save(ownerId, scope, body.expected_revision, body.data);
     if (!result.ok) { res.status(409).json({ ok: false, code: 'WORKSPACE_VERSION_CONFLICT', revision: result.revision }); return; }
     res.status(200).json(result);

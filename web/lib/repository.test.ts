@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 /**
  * Adapter contract: metadata.program_repository_courses from the board JSON
  * → grouped view model for the Next-native read-only repository surface.
@@ -234,4 +235,18 @@ test('offered_in_year survives the adapter and distinguishes not-offered from un
   expect(offeringStatus(byId['0542-4120'])).toBe('offered');
   // Offered in year but no semester data is still unknown, not invented.
   expect(offeringStatus({ offered: [], offeredInYear: true })).toBe('unknown');
+});
+
+test('actual hidden variant displays overlapping membership views without duplicating course identity or catalog count',()=>{
+ const raw=JSON.parse(readFileSync('../tests/fixtures/ee_entrepreneurship_membership_review.json','utf8'));
+ const repo=adaptRepository(raw);
+ expect(repo.totalCourses).toBe(102);
+ expect(repo.categories.every(c=>c.membershipViewOnly)).toBe(true);
+ const occurrences=repo.categories.flatMap(c=>c.courses);
+ const unique=new Map<string,typeof occurrences>();
+ for(const c of occurrences) unique.set(c.id,[...(unique.get(c.id)??[]),c]);
+ expect(unique.size).toBe(102);
+ expect([...unique.values()].filter(v=>v.length>1)).toHaveLength(27);
+ for(const v of unique.values()) expect(v.every(c=>c===v[0])).toBe(true);
+ expect(adaptRepository(rawBoard).categories.every(c=>!c.membershipViewOnly)).toBe(true);
 });

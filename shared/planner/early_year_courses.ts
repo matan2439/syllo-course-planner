@@ -15,7 +15,7 @@
 
 import earlyYearIndex from '../../data/config/early_year_courses.json'
 import previewEarlyYearIndex from '../../data/config/preview_early_year_courses.json'
-import { isEditableDegreePreview, isPublicDraftPlanner } from '../programs'
+import { getProgramEntry, isEditableDegreePreview, isPublicDraftPlanner } from '../programs'
 import { programIdOfBoard } from './window_board'
 
 export interface EarlyYearCourse {
@@ -51,14 +51,16 @@ const baseOf = (programId: string) => programId.replace(/_\d{4}$/, '')
 
 /**
  * Program id (or one of its window boards) → its official early-year courses. A program
- * without its own generated entry uses the newest entry of its program family (same base
+ * without its own generated entry may use the newest entry of its program family (same base
  * id prefix, e.g. an archived catalog year or a track of the same degree); none → empty
  * list, and the UI offers only the explicit "none completed" answer.
- * ponytail: family = id prefix; add an explicit alias in the generator if a family ever splits.
+ * Known nonpublic drafts never inherit a live family index; their explicit preview uses only
+ * its own preview index. Legacy prefix fallback is preserved for other existing ids.
  */
 export function earlyYearCoursesFor(programId: string): EarlyYearCourse[] {
   const program = programIdOfBoard(programId)
   if (isPublicDraftPlanner(program) || isEditableDegreePreview(program)) return PREVIEW_EARLY_YEARS_BY_PROGRAM[program] ?? []
+  if (getProgramEntry(program)?.status === 'draft') return []
   const index = EARLY_YEARS_BY_PROGRAM
   const own = index[program]
   if (own) return own

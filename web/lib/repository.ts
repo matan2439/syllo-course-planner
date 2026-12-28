@@ -115,6 +115,7 @@ export function offeringStatus(course: {
 export type RepoCategoryVM = {
   id: string
   title: string
+  membershipViewOnly?: boolean
   courses: RepoCourseVM[]
 }
 
@@ -263,14 +264,14 @@ export function adaptRepository(
   // it alone undercounts every non-primary track (ml_ai showed 4 of 10,
   // vlsi 3 of 7). Courses in no declared category keep their primary one.
   const declared = ((raw.metadata?.program_requirements_categories as
-    { categories?: Array<{ category_id?: string; name_he?: string; course_ids?: string[] }> } | undefined)
+    { categories?: Array<{ category_id?: string; name_he?: string; course_ids?: string[]; membership_view_only?: boolean }> } | undefined)
     ?.categories ?? []).filter((c) => c?.category_id)
-  const memberships = new Map<string, Array<{ id: string; title: string }>>()
+  const memberships = new Map<string, Array<{ id: string; title: string; membershipViewOnly?: boolean }>>()
   for (const category of declared) {
     for (const courseId of category.course_ids ?? []) {
       const list = memberships.get(courseId) ?? []
       if (!list.some((entry) => entry.id === category.category_id)) {
-        list.push({ id: category.category_id as string, title: category.name_he ?? 'קורסים נוספים' })
+        list.push({ id: category.category_id as string, title: category.name_he ?? 'קורסים נוספים', ...(category.membership_view_only ? { membershipViewOnly: true } : {}) })
       }
       memberships.set(courseId, list)
     }
@@ -305,7 +306,8 @@ export function adaptRepository(
     for (const target of targets) {
       let cat = byId.get(target.id)
       if (!cat) {
-        cat = { id: target.id, title: target.title, courses: [] }
+        cat = { id: target.id, title: target.title, courses: [],
+          ...('membershipViewOnly' in target && target.membershipViewOnly ? { membershipViewOnly: true } : {}) }
         byId.set(target.id, cat)
         categories.push(cat) // first-appearance order, as shipped by the data
       }

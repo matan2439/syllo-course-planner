@@ -26,11 +26,12 @@ export function manualBoardValidationContext(model: ConstraintModel, before?: Pl
  * For a move, exclude the moved course from the comparison baseline so its
  * own offering/prerequisites are always rechecked at the new destination. */
 export function validateManualBoardChange(
-  state: PlanState, before: PlanState, model: ConstraintModel, movedCourseId?: string,
+  state: PlanState, before: PlanState, model: ConstraintModel, movedCourseId?: string | readonly string[],
 ) {
   const ctx = manualBoardValidationContext(model, before);
-  const baseline = movedCourseId ? { semesters: Object.fromEntries(
-    Object.entries(before.semesters).map(([id, ids]) => [id, ids.filter(c => c !== movedCourseId)]),
+  const moved = new Set(typeof movedCourseId === 'string' ? [movedCourseId] : movedCourseId ?? []);
+  const baseline = moved.size ? { semesters: Object.fromEntries(
+    Object.entries(before.semesters).map(([id, ids]) => [id, ids.filter(c => !moved.has(c))]),
   ) } : before;
   const existing = new Map<string, number>();
   for (const error of validatePlanState(baseline, model, {}, ctx).errors) {

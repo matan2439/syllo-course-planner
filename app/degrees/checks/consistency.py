@@ -14,7 +14,9 @@ from app.analysis.program_requirements import _get_unified_categories
 from app.degrees.checks import CheckResult
 from app.degrees.offering_windows import offering_window_ordinals, window_semesters
 from app.degrees.registry import load_institution
-from app.degrees.spec import DegreeSpec, spec_to_program
+from app.degrees.metric_audit import CatalogScope, ResolvedTotalRule, ScopedFacts
+from app.degrees.metric_feasibility import audit_elective_totals
+from app.degrees.spec import DegreeSpec, spec_to_program, SELECTED_TRACK_ALLOCATION_PARAMS, selected_track_allocation_shape
 
 WARN = "warn:"
 
@@ -159,8 +161,37 @@ def check_mandatory_offered(spec: DegreeSpec, facts: dict) -> CheckResult:
     return _result("mandatory_offered", problems)
 
 
+def _check_explicit_totals(spec: DegreeSpec, facts: dict, catalog_scope: CatalogScope | None) -> CheckResult:
+    """Exact bounded audit, never the legacy min/max approximation."""
+    declared = spec.total_metric
+    if catalog_scope is None or catalog_scope != declared.scope:
+        return _result("totals", ["cannot compute explicit total: catalog scope missing or mismatched"])
+    bounds = {}
+    for cat in spec.categories:
+        if cat.amount_metric is not None:
+            bounds[cat.category_id] = ResolvedTotalRule(
+                scope=cat.amount_metric.scope, metric=cat.amount_metric.metric,
+                minimum=cat.min_credits if cat.min_credits is not None else 0,
+                maximum=cat.max_credits, source_ids=tuple(cat.amount_metric.source_ids),
+            )
+    # The legacy extra_credits supplement is deliberately ignored on this path.
+    audit = audit_elective_totals(
+        spec, ScopedFacts(catalog_scope, facts), bounds,
+        constraints_complete=declared.constraints_complete,
+    )
+    if audit.status == "feasible_total":
+        return _result("totals", [])
+    if audit.status == "infeasible_total":
+        return _result("totals", [
+            f"explicit {declared.metric}: exact target {spec.total_required_credits:g} "
+            f"is not attainable ({len(audit.attainable_totals)} distinct totals)"
+        ])
+    return _result("totals", [f"explicit {declared.metric}: {p}" for p in audit.problems])
+
+
 def check_totals(
-    spec: DegreeSpec, facts: dict, extra_credits: Optional[dict[str, float]] = None
+    spec: DegreeSpec, facts: dict, extra_credits: Optional[dict[str, float]] = None,
+    *, catalog_scope: CatalogScope | None = None,
 ) -> CheckResult:
     """Minimum required credits must fit the total, and a full selection must reach it.
 
@@ -173,6 +204,10 @@ def check_totals(
     exceeding the containing minimum adds to required, never the whole minimum again.
     reachable = mandatory + every category course + the general requirement's capped amount.
     """
+    if spec.degree_amount_review is not None:
+        return _result("totals", ["official degree amount reconciliation needs review; no certified total"])
+    if spec.total_metric is not None:
+        return _check_explicit_totals(spec, facts, catalog_scope)
     extra = extra_credits or {}
     problems: list[str] = []
 
@@ -288,6 +323,7 @@ def check_rules_enforced(
     supported_params = {
         "mutually_exclusive": set(),
         "equivalent_to": set(),
+        "selected_track_allocation": SELECTED_TRACK_ALLOCATION_PARAMS,
         "distinct_categories": {"min_courses", "min_distinct_categories",
                                 "category_members",
                                 "same_track_requires_third_lab",
@@ -318,6 +354,7 @@ def check_rules_enforced(
         shape_ok = {
             "mutually_exclusive": distinct and len(ids) >= 2,
             "equivalent_to": distinct and len(ids) >= 2,
+            "selected_track_allocation": selected_track_allocation_shape(ids, params),
             "distinct_categories": bool(ids) and all(
                 k in params for k in
                 ("min_courses", "min_distinct_categories", "category_members")),
@@ -400,6 +437,8 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
     category beside it). A dropped requirement stays red until the board carries it --
     never a silent drop.
     """
+    if spec.total_metric is not None:
+        return _result("board_carries_requirements", ["explicit total metric cannot reach the legacy runtime yet"])
     problems: list[str] = []
     program = spec_to_program(spec)
     reqs = program["requirements"]

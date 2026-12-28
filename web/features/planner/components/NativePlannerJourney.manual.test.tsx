@@ -219,3 +219,40 @@ test('cancelling the warning after picking among several semesters returns to th
   expect(editBoardFn).not.toHaveBeenCalled()
   expect(cancelled).not.toHaveBeenCalled()
 })
+
+test('IE real board asks for reported cohort before sending one group move; cancellation sends nothing', async () => {
+  const board = require('../../../../data/boards/industrial_engineering_2027.json')
+  const { IE_COHORT_COURSES, IE_COHORT_RULE } = require('../../../../shared/planner/ie-cohort-pair')
+  const group = new Set<string>(IE_COHORT_COURSES)
+  const initial = boardResponseToModel(board)
+  const target = A
+  const program = 'industrial_engineering_2027'
+  const semesters = initial.semesters.map(s => ({
+    semesterId: s.semesterId, courseIds: [
+      ...s.courses.map(c => c.courseId).filter(id => !group.has(id)),
+      ...(s.semesterId === target ? IE_COHORT_COURSES : []),
+    ],
+  }))
+  const editBoardFn = jest.fn(async (): Promise<ManualBoardEditResult> => ({
+    ok: true, replayed: false, operationId: 'ie_edit', board: { programId: program, version: 'bv_1', semesters },
+  }))
+  render(<NativePlannerJourney {...deps()} programId={program} getBoardFn={async () => initial}
+    degreeRules={board.metadata.degree_rules} editBoardFn={editBoardFn} />)
+  const move = await screen.findByRole('button', { name: 'העבר מערכות ייצור ממוחשבות אל שנה ג׳ — סמסטר א׳' })
+  fireEvent.click(move)
+  expect(await screen.findByRole('alertdialog', { name: 'אישור שיוך מחזור' })).toBeInTheDocument()
+  expect(editBoardFn).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'לא יודע / ביטול' }))
+  expect(screen.queryByRole('alertdialog', { name: 'אישור שיוך מחזור' })).toBeNull()
+  expect(editBoardFn).not.toHaveBeenCalled()
+  fireEvent.click(move)
+  fireEvent.click(await screen.findByRole('button', { name: 'כן, זה הסמסטר שהוקצה לי' }))
+  await waitFor(() => expect(editBoardFn).toHaveBeenCalledTimes(1))
+  expect(editBoardFn).toHaveBeenCalledWith(expect.objectContaining({
+    operation: 'move_course', program_id: program, course_id: IE_COHORT_COURSES[0], semester_id: target,
+    cohort_confirmation: { rule_id: IE_COHORT_RULE, assigned_semester_id: target, source: 'student_reported_faculty_assignment' },
+  }))
+  const destination = screen.getByRole('region', { name: 'שנה ג׳ — סמסטר א׳' })
+  await waitFor(() => expect(within(destination).getByText('מערכות ייצור ממוחשבות')).toBeInTheDocument())
+  expect(within(destination).getByText('מעבדה בייצור משולב מחשב (Cim)')).toBeInTheDocument()
+})

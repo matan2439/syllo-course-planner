@@ -6,6 +6,7 @@
  */
 import type { RawBoard } from './board'
 import type { BoardModel } from '../../shared/planner/model'
+import { readBoardDegreeAmountReview, type DegreeAmountReview } from '../../shared/planner/degree_amount_review'
 
 type RawCategoryResult = {
   category_id: string
@@ -46,6 +47,7 @@ export type RequirementCategoryVM = {
 
 export type RequirementsVM = {
   valid: boolean
+  degreeAmountReview?: DegreeAmountReview
   plannedHours: number
   totalRequiredHours: number
   remainingHours: number
@@ -61,8 +63,10 @@ export function adaptRequirements(raw: RawBoard): RequirementsVM | null {
     | undefined
   if (!v || typeof v.total_required_hours !== 'number') return null
 
+  const review = readBoardDegreeAmountReview(raw.metadata)
   return {
-    valid: v.valid,
+    valid: v.valid && !review,
+    ...(review ? { degreeAmountReview: review } : {}),
     plannedHours: v.planned_hours,
     totalRequiredHours: v.total_required_hours,
     remainingHours: v.remaining_hours,
@@ -95,7 +99,8 @@ export function adaptRequirementsFromModel(model: BoardModel): RequirementsVM | 
   const v = model.requirementsValidation
   if (!v) return null
   return {
-    valid: v.valid,
+    valid: v.valid && !v.degreeAmountReview,
+    ...(v.degreeAmountReview ? { degreeAmountReview: v.degreeAmountReview } : {}),
     plannedHours: v.plannedHours,
     totalRequiredHours: v.totalRequiredHours,
     remainingHours: v.remainingHours,

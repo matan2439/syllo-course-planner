@@ -1,0 +1,62 @@
+import { readFileSync } from 'node:fs';
+import { recomputeRequirements } from '../../api/ai/requirements_recompute';
+import { buildConstraintModel } from '../../api/ai/planner_model';
+import { evaluateDegreeRules } from '../../shared/planner/degree-rules';
+import { validateCandidate } from '../../api/ai/planner_validate';
+import { emptyState } from '../../api/ai/planner_types';
+const f = JSON.parse(readFileSync('tests/fixtures/ee_entrepreneurship_membership_review.json','utf8'));
+const cats = f.metadata.program_requirements_categories.categories;
+const courses = f.metadata.program_repository_courses;
+const memberships = new Map<string,string[]>();
+for (const cat of cats) for (const c of cat.course_ids) memberships.set(c,[...(memberships.get(c)??[]),cat.category_id]);
+test('actual emitter has one identity per course, separate membership-only views and no false allocation',()=>{
+  expect(courses).toHaveLength(102);
+  expect(new Set(courses.map((c:any)=>c.course_id)).size).toBe(102);
+  const overlaps = [...memberships].filter(([,v])=>v.length>1);
+  expect(overlaps).toHaveLength(27);
+  expect(cats.filter((c:any)=>c.group).every((c:any)=>c.membership_view_only)).toBe(true);
+  const [id,views]=overlaps[0];
+  const hours=courses.find((c:any)=>c.course_id===id).weekly_hours;
+  const r=recomputeRequirements(f,[{semesterId:'year_3_semester_a',courseIds:[id,id]}],Object.fromEntries(views.map(v=>[v,10])))!;
+  expect(r.valid).toBe(false);
+  expect(r.planned_hours).toBe(hours);
+  expect(r.category_results.filter(c=>views.includes(c.category_id)).every(c=>c.membership_view_only&&c.needs_review&&!c.satisfied&&c.selected_count===1)).toBe(true);
+  expect(r.group_results!.find(g=>g.group==='track')!.selected_count).toBe(1);
+  const model=buildConstraintModel(f,{programId:'electrical_engineering_entrepreneurship_2027',priorHours:200});
+  expect(model.categories.filter(c=>c.id.startsWith('track_')||c.id.startsWith('lab_'))).toHaveLength(0);
+  expect(validateCandidate(emptyState(model.knownSemesterIds),model).valid).toBe(false);
+});
+test('existing exact lab matcher rejects duplicate and same-track courses, accepts two distinct lab tracks only',()=>{
+ const rule=f.metadata.degree_rules.find((r:any)=>r.rule_id==='two-distinct-advanced-labs');
+ const result=(ids:string[])=>evaluateDegreeRules([rule],{placements:ids.map(courseId=>({courseId,semesterId:'year_4_semester_a'})),completedCourseIds:new Set()})[0].status;
+ expect(result(['0512-4290','0512-4290'])).toBe('fail');
+ expect(result(['0512-4490','0512-4491'])).toBe('fail');
+ // 4291 is officially listed under lab_32 and lab_46; 4290 and 4291 are separate identities.
+ expect(result(['0512-4290','0512-4291'])).toBe('pass');
+ expect(result(['0512-4290','0512-4490'])).toBe('pass');
+ expect(courses.some((c:any)=>c.course_id==='0555-4551')).toBe(false);
+});
+
+test('literal named core notes get an exact one-course/one-track diagnostic, never an allocation certificate',()=>{
+ const rule=f.metadata.degree_rules.find((r:any)=>r.rule_id==='four-distinct-core-tracks-review');
+ expect(rule.enforced_by).toBe('none');
+ expect(rule.course_ids).toHaveLength(28);
+ const result=(ids:string[])=>evaluateDegreeRules([rule],{placements:ids.map(courseId=>({courseId,semesterId:'year_4_semester_a'})),completedCourseIds:new Set()})[0];
+ const dup=result(['0512-4601','0512-4601','0512-4601','0512-4601']);
+ expect(dup.status).toBe('needs_review');
+ expect(dup.explanation).toContain('1/4 מסלולים');
+ const same=result(['0512-4100','0512-4161','0512-4264','0512-4602']);
+ expect(same.status).toBe('needs_review');
+ expect(same.explanation).toContain('3/4 מסלולים');
+ const exact=result(['0512-4601','0512-4602','0512-4264','0512-4100']);
+ expect(exact.status).toBe('needs_review');
+ expect(exact.explanation).toContain('4/4 מסלולים');
+ expect(exact.explanation).toContain('0512-4601 → track_26');
+ expect(exact.explanation).toContain('0512-4602 → track_23');
+ expect(exact.explanation).toContain('0512-4264 → track_44');
+ const held=result(['0555-4551','0512-4262','0512-4264','0512-4100']);
+ expect(held.status).toBe('needs_review');
+ expect(held.explanation).toContain('2/4 מסלולים');
+ expect(held.explanation).not.toContain('0555-4551 →');
+ expect(held.explanation).not.toContain('0512-4262 →');
+});

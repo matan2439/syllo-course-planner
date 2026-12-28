@@ -132,3 +132,20 @@ export function buildGeneratePlanInterestEvaluation(
     plannedCourseIds,
   });
 }
+
+/**
+ * Opt-in review-only draft counterpart to the live evaluation above. Reuses
+ * its exact proposal flattening boundary, but returns source-labelled
+ * evidence rather than numeric academic-interest fit. No live caller opts in
+ * and the ordinary evaluation/score functions remain unchanged.
+ */
+export { scopedDraftInterestChoices } from './scoped_draft_interest';
+import { resolveScopedDraftInterest } from './scoped_draft_interest';
+
+export function buildScopedDraftInterestEvaluation(
+  semesters: ProposalSemester[],
+  rawProfile: unknown,
+  programId: string,
+) {
+  return resolveScopedDraftInterest(programId, rawProfile, extractPlannedCourseIds(semesters));
+}

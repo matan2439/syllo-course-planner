@@ -1,3 +1,4 @@
+import type { DegreeAmountReview } from './degree_amount_review';
 /**
  * Canonical planner MODELS + primitives — the exact internal representation,
  * shared by api/ (root) and web/ (Next). Runtime-neutral: no React, Next,
@@ -117,6 +118,7 @@ export interface BoardRequirementCategoryModel {
 /** Pass-through of shipped numbers only — never recomputed client-side. */
 export interface BoardRequirementsModel {
   valid: boolean;
+  degreeAmountReview?: DegreeAmountReview;
   totalRequiredHours: number;
   plannedHours: number;
   remainingHours: number;
