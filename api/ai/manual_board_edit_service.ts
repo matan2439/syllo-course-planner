@@ -5,6 +5,8 @@ import { buildModel } from './generate-plan';
 import { addedSemesterIds, planContextToState, withCommittedColumns } from './planner_model';
 import { validateManualBoardChange } from './manual_board_validation';
 import { programIdOfBoard } from '../../shared/planner/window_board';
+import { isEditableDegreePreview } from '../../shared/programs';
+import { hasExactIeCohortRule, isIeCohortMember, IE_COHORT_COURSES, IE_COHORT_RULE, IE_COHORT_SEMESTERS } from '../../shared/planner/ie-cohort-pair';
 
 export type ManualAddFailureCode =
   | 'ACADEMIC_STATUS_MISMATCH'
@@ -177,6 +179,50 @@ export function prepareManualCourseMove(input: PrepareManualCourseMoveInput):
   const profile = model.profiles.get(request.course_id);
   if (!profile) return { ok: false, code: 'UNKNOWN_COURSE' };
   const initialState = boardState(currentBoard, context, model);
+  if (isIeCohortMember(request.program_id, request.course_id)) {
+    const refuse = (message: string) => ({ ok: false as const, code: 'PLAN_INVALID' as const, details: [message] });
+    if (!isEditableDegreePreview(request.program_id) || !hasExactIeCohortRule(model.degreeRules)) {
+      return refuse('לא ניתן להזיז את קבוצת הקורסים: כלל המחזור הרשמי אינו זמין לבדיקה.');
+    }
+    const confirmation = request.cohort_confirmation;
+    if (!confirmation || confirmation.rule_id !== IE_COHORT_RULE ||
+        confirmation.assigned_semester_id !== request.semester_id ||
+        confirmation.source !== 'student_reported_faculty_assignment' ||
+        !IE_COHORT_SEMESTERS.some(id => id === request.semester_id)) {
+      return refuse('שני הקורסים נלמדים יחד בסמסטר 5 או 6 לפי שיוך הפקולטה. יש לאשר במפורש את הסמסטר שהוקצה לך לפני העברתם יחד.');
+    }
+    const completed = statusIds(context.personalStatus, 'completed');
+    const taking = statusIds(context.personalStatus, 'currently_taking');
+    for (const id of IE_COHORT_COURSES) {
+      const p = model.profiles.get(id);
+      const placements = Object.values(initialState.semesters).flat().filter(courseId => courseId === id);
+      if (!p || placements.length !== 1) {
+        return refuse('לא ניתן להעביר את הקבוצה יחד: שני הקורסים חייבים להופיע פעם אחת בלוח. אין להוסיף קורס חסר אוטומטית.');
+      }
+      if (completed.has(id) || model.completedCourseIds.has(id) || taking.has(id) ||
+          model.currentlyPlannedCourseIds?.has(id) || model.pinnedCourseIds.has(id) ||
+          model.disallowedCourseIds.has(id) || p.excluded) {
+        return refuse('לא ניתן להעביר את הקבוצה: לפחות אחד מהקורסים הושלם, נלמד כעת, נעול או מוחרג.');
+      }
+    }
+    if (IE_COHORT_COURSES.every(id => initialState.semesters[request.semester_id]?.includes(id))) {
+      return { ok: false, code: 'COURSE_ALREADY_PRESENT' };
+    }
+    const group = new Set<string>(IE_COHORT_COURSES);
+    const state = { semesters: Object.fromEntries(model.knownSemesterIds.map(id => [
+      id, (initialState.semesters[id] ?? []).filter(courseId => !group.has(courseId)),
+    ])) };
+    state.semesters[request.semester_id] = [...state.semesters[request.semester_id], ...IE_COHORT_COURSES];
+    const validation = validateManualBoardChange(state, initialState, model, IE_COHORT_COURSES);
+    if (!validation.valid) return { ok: false, code: 'PLAN_INVALID', details: validation.errors };
+    // One complete state for existing repository CAS; self-report is NOT eligibility.
+    return { ok: true, semesters: model.knownSemesterIds.map(semesterId => ({
+      semesterId, courseIds: [...new Set(state.semesters[semesterId] ?? [])].sort(),
+    })) };
+  }
+  if (request.cohort_confirmation) {
+    return { ok: false, code: 'PLAN_INVALID', details: ['אישור מחזור אינו חל על קורס או תוכנית לימודים אלה.'] };
+  }
   const sourceSemesterIds = model.knownSemesterIds
     .filter((semesterId) => initialState.semesters[semesterId]?.includes(request.course_id));
   if (!sourceSemesterIds.length) return { ok: false, code: 'COURSE_NOT_PRESENT' };
