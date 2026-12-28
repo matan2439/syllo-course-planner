@@ -1,0 +1,5201 @@
+{
+  "program_id": "biomedical_engineering_2027",
+  "institution": "tau",
+  "source_year": 2026,
+  "total_required_credits": 190.0,
+  "degree_years": 4,
+  "catalog_year_policy": "start_year",
+  "mandatory_courses": [
+    {
+      "course_id": "0509-1524",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1546",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1820",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1101",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1121",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1151",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1545",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1547",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1826",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1834",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1140",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1820",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-1132",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1829",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2843",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2844",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-1201",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-2106",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-2240",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2846",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-1202",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-1203",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-2401",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3121",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3115",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3150",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-2280",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3120",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3260",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-4422",
+      "year": 3,
+      "semester": "either",
+      "placement_rule": "choose_one_allowed_semester"
+    },
+    {
+      "course_id": "0555-3190",
+      "year": 3,
+      "semester": "either",
+      "placement_rule": "choose_one_allowed_semester"
+    },
+    {
+      "course_id": "0555-4540",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-2403",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-3261",
+      "year": 3,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-4100",
+      "year": 4,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0555-4200",
+      "year": 4,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "bme_electives",
+      "name_he": "קורסי בחירה",
+      "min_courses": 10,
+      "min_credits": 40.0,
+      "course_ids": [
+        "0509-4010",
+        "0512-2510",
+        "0512-2532",
+        "0512-4138",
+        "0542-4224",
+        "0542-4620",
+        "0542-4621",
+        "0542-4624",
+        "0542-4722",
+        "0555-2407",
+        "0555-2910",
+        "0555-3100",
+        "0555-3110",
+        "0555-3122",
+        "0555-3140",
+        "0555-3160",
+        "0555-3170",
+        "0555-3240",
+        "0555-4000",
+        "0555-4432",
+        "0555-4450",
+        "0555-4452",
+        "0555-4510",
+        "0555-4520",
+        "0555-4530",
+        "0555-4550",
+        "0555-4555",
+        "0555-4560",
+        "0555-4561",
+        "0555-4562",
+        "0555-4563",
+        "0555-4565",
+        "0555-4570",
+        "0555-4575",
+        "0555-4576",
+        "0555-4610",
+        "0555-4630",
+        "0555-4711",
+        "0555-4712",
+        "0555-4713",
+        "0555-4715",
+        "0555-4716",
+        "0555-4717",
+        "0555-4718",
+        "0555-4720",
+        "0555-4750",
+        "0555-4760"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "imaging_and_sensing",
+      "name_he": "דימות וחישה",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [
+        "0509-4010",
+        "0512-2510",
+        "0512-2532",
+        "0512-4138",
+        "0555-2910",
+        "0555-3100",
+        "0555-3110",
+        "0555-3122",
+        "0555-3170",
+        "0555-3240",
+        "0555-4000",
+        "0555-4432",
+        "0555-4450",
+        "0555-4452",
+        "0555-4510",
+        "0555-4520",
+        "0555-4530",
+        "0555-4555",
+        "0555-4560",
+        "0555-4561",
+        "0555-4562",
+        "0555-4563",
+        "0555-4565",
+        "0555-4570",
+        "0555-4575",
+        "0555-4576",
+        "0555-4712"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "materials_and_tissue",
+      "name_he": "הנדסת חומרים ורקמות",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [
+        "0509-4010",
+        "0512-2510",
+        "0512-2532",
+        "0512-4138",
+        "0555-2407",
+        "0555-2910",
+        "0555-3100",
+        "0555-3122",
+        "0555-3160",
+        "0555-4000",
+        "0555-4432",
+        "0555-4450",
+        "0555-4452",
+        "0555-4510",
+        "0555-4530",
+        "0555-4550",
+        "0555-4555",
+        "0555-4610",
+        "0555-4630",
+        "0555-4711",
+        "0555-4712",
+        "0555-4715",
+        "0555-4716",
+        "0555-4717",
+        "0555-4718",
+        "0555-4750",
+        "0555-4760"
+      ],
+      "group": null
+    },
+    {
+      "category_id": "biomechanics",
+      "name_he": "ביו מכניקה של גוף האדם",
+      "min_courses": null,
+      "min_credits": null,
+      "course_ids": [
+        "0509-4010",
+        "0512-2510",
+        "0512-2532",
+        "0512-4138",
+        "0542-4224",
+        "0542-4620",
+        "0542-4621",
+        "0542-4624",
+        "0542-4722",
+        "0555-2407",
+        "0555-2910",
+        "0555-3100",
+        "0555-3122",
+        "0555-3140",
+        "0555-3160",
+        "0555-4000",
+        "0555-4432",
+        "0555-4450",
+        "0555-4452",
+        "0555-4555",
+        "0555-4711",
+        "0555-4713",
+        "0555-4720"
+      ],
+      "group": null
+    }
+  ],
+  "group_minimums": {},
+  "group_legacy_keys": {},
+  "general_requirement": {
+    "category_id": "shaar_ruach",
+    "name_he": "קורסי שאר רוח",
+    "credits_required": 6,
+    "course_ids": [],
+    "needs_review": true,
+    "note": "2026/27 BME handbook explicitly lists 6 semester hours (2 in each of years 2, 3, 4). Current eligible pool and course-level requirements not yet reconciled."
+  },
+  "double_counting": "forbidden",
+  "allowed_double_counted": [],
+  "ui": {},
+  "legacy": {},
+  "coverage": {
+    "tau:7623:2026:body:teurtochnit": {
+      "not_planning_rule": "Program identity/degree title or unit label."
+    },
+    "tau:7623:2026:body:teurtoar": {
+      "not_planning_rule": "Program identity/degree title or unit label."
+    },
+    "tau:7623:2026:body:teurshaot": {
+      "not_planning_rule": "Program identity/degree title or unit label."
+    },
+    "tau:7623:2026:body:hesbernosaf:460efa685c14": {
+      "mapped_to": [
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-hackathon-design-exclusion]",
+        "known_gaps[hour-credit-metric]"
+      ]
+    },
+    "tau:7623:2026:body:terms:8026588cd798": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "tau:7623:2026:body:terms:c5e1f668e848": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:5d14156e4221": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:3ec196486867": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:d6d67e2105ad": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:af00ab942e7e": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:94a41bd710ac": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:563222606199": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:038a1f3d66af": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:d9d8c77d61b6": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:body:terms:3654e1f75808": {
+      "not_planning_rule": "Previous-year archive; not evidence of current degree rules."
+    },
+    "tau:7623:2026:rama:1": {
+      "mapped_to": [
+        "degree_years",
+        "total_required_credits"
+      ]
+    },
+    "tau:7623:2026:rama:7": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:7:kurs:0509-1524": {
+      "mapped_to": "mandatory_courses[0509-1524]"
+    },
+    "tau:7623:2026:rama:7:kurs:0509-1546": {
+      "mapped_to": "mandatory_courses[0509-1546]"
+    },
+    "tau:7623:2026:rama:7:kurs:0509-1820": {
+      "mapped_to": [
+        "mandatory_courses[0509-1820]",
+        "course_rules[bme-creative-laboratory-early]"
+      ]
+    },
+    "tau:7623:2026:rama:7:kurs:0555-1101": {
+      "mapped_to": "mandatory_courses[0555-1101]"
+    },
+    "tau:7623:2026:rama:7:kurs:0555-1101:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:7:kurs:0555-1121": {
+      "mapped_to": "mandatory_courses[0555-1121]"
+    },
+    "tau:7623:2026:rama:7:kurs:0555-1151": {
+      "mapped_to": "mandatory_courses[0555-1151]"
+    },
+    "tau:7623:2026:rama:8": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:8:kurs:0509-1545": {
+      "mapped_to": "mandatory_courses[0509-1545]"
+    },
+    "tau:7623:2026:rama:8:kurs:0509-1547": {
+      "mapped_to": "mandatory_courses[0509-1547]"
+    },
+    "tau:7623:2026:rama:8:kurs:0509-1826": {
+      "mapped_to": "mandatory_courses[0509-1826]"
+    },
+    "tau:7623:2026:rama:8:kurs:0509-1834": {
+      "mapped_to": "mandatory_courses[0509-1834]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1140": {
+      "mapped_to": "mandatory_courses[0555-1140]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1140:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1820": {
+      "mapped_to": "mandatory_courses[0555-1820]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1820:hearakurs:f73524a2b114": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1132": {
+      "mapped_to": "mandatory_courses[0555-1132]"
+    },
+    "tau:7623:2026:rama:8:kurs:0555-1132:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:31": {
+      "mapped_to": "known_gaps[promoted-electives]"
+    },
+    "tau:7623:2026:rama:31:hesber:34f53eafcb6e": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:31:kurs:0555-2910": {
+      "mapped_to": [
+        "categories[bme_electives].course_ids[0555-2910]",
+        "known_gaps[promoted-electives]"
+      ]
+    },
+    "tau:7623:2026:rama:31:kurs:0555-2910:hearakurs:7967062f7428": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:2": {
+      "mapped_to": [
+        "degree_years",
+        "total_required_credits"
+      ]
+    },
+    "tau:7623:2026:rama:9": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:9:kurs:0509-1829": {
+      "mapped_to": "mandatory_courses[0509-1829]"
+    },
+    "tau:7623:2026:rama:9:kurs:0509-2843": {
+      "mapped_to": "mandatory_courses[0509-2843]"
+    },
+    "tau:7623:2026:rama:9:kurs:0509-2844": {
+      "mapped_to": "mandatory_courses[0509-2844]"
+    },
+    "tau:7623:2026:rama:9:kurs:0512-1201": {
+      "mapped_to": "mandatory_courses[0512-1201]"
+    },
+    "tau:7623:2026:rama:9:kurs:0555-2106": {
+      "mapped_to": "mandatory_courses[0555-2106]"
+    },
+    "tau:7623:2026:rama:9:kurs:0555-2106:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:9:kurs:0555-2240": {
+      "mapped_to": "mandatory_courses[0555-2240]"
+    },
+    "tau:7623:2026:rama:10": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:10:kurs:0509-2846": {
+      "mapped_to": "mandatory_courses[0509-2846]"
+    },
+    "tau:7623:2026:rama:10:kurs:0512-1202": {
+      "mapped_to": "mandatory_courses[0512-1202]"
+    },
+    "tau:7623:2026:rama:10:kurs:0512-1203": {
+      "mapped_to": "mandatory_courses[0512-1203]"
+    },
+    "tau:7623:2026:rama:10:kurs:0555-2401": {
+      "mapped_to": "mandatory_courses[0555-2401]"
+    },
+    "tau:7623:2026:rama:10:kurs:0555-3121": {
+      "mapped_to": "mandatory_courses[0555-3121]"
+    },
+    "tau:7623:2026:rama:10:kurs:0555-3115": {
+      "mapped_to": "mandatory_courses[0555-3115]"
+    },
+    "tau:7623:2026:rama:28": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:28:hesber:018f72267be0": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:32": {
+      "mapped_to": "known_gaps[promoted-electives]"
+    },
+    "tau:7623:2026:rama:32:hesber:cebdc51295ae": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:32:kurs:0555-2910": {
+      "mapped_to": [
+        "categories[bme_electives].course_ids[0555-2910]",
+        "known_gaps[promoted-electives]"
+      ]
+    },
+    "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:3": {
+      "mapped_to": [
+        "degree_years",
+        "total_required_credits"
+      ]
+    },
+    "tau:7623:2026:rama:11": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-3150": {
+      "mapped_to": "mandatory_courses[0555-3150]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-2280": {
+      "mapped_to": "mandatory_courses[0555-2280]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-3120": {
+      "mapped_to": "mandatory_courses[0555-3120]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-3260": {
+      "mapped_to": "mandatory_courses[0555-3260]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-4422": {
+      "mapped_to": "mandatory_courses[0555-4422]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-4422:hearakurs:b6f6e1052028": {
+      "mapped_to": [
+        "known_gaps[year3-rotation]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-rotation-0555-4422]"
+      ]
+    },
+    "tau:7623:2026:rama:11:kurs:0555-3190": {
+      "mapped_to": "mandatory_courses[0555-3190]"
+    },
+    "tau:7623:2026:rama:11:kurs:0555-3190:hearakurs:255f37d15a90": {
+      "mapped_to": [
+        "known_gaps[year3-rotation]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-rotation-0555-3190]"
+      ]
+    },
+    "tau:7623:2026:rama:12": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-4540": {
+      "mapped_to": "mandatory_courses[0555-4540]"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-2403": {
+      "mapped_to": "mandatory_courses[0555-2403]"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-3261": {
+      "mapped_to": "mandatory_courses[0555-3261]"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-3261:hearakurs:f73524a2b114": {
+      "mapped_to": [
+        "known_gaps[year3-rotation]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:12:kurs:0555-3190": {
+      "mapped_to": "mandatory_courses[0555-3190]"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-3190:hearakurs:255f37d15a90": {
+      "mapped_to": [
+        "known_gaps[year3-rotation]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-rotation-0555-3190]"
+      ]
+    },
+    "tau:7623:2026:rama:12:kurs:0555-4422": {
+      "mapped_to": "mandatory_courses[0555-4422]"
+    },
+    "tau:7623:2026:rama:12:kurs:0555-4422:hearakurs:b6f6e1052028": {
+      "mapped_to": [
+        "known_gaps[year3-rotation]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-rotation-0555-4422]"
+      ]
+    },
+    "tau:7623:2026:rama:29": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:29:hesber:9789c4245dff": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:4": {
+      "mapped_to": [
+        "degree_years",
+        "total_required_credits"
+      ]
+    },
+    "tau:7623:2026:rama:13": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:13:kurs:0555-4100": {
+      "mapped_to": "mandatory_courses[0555-4100]"
+    },
+    "tau:7623:2026:rama:13:kurs:0555-4100:hearakurs:d6306d301a19": {
+      "mapped_to": "known_gaps[remaining-course-notes]"
+    },
+    "tau:7623:2026:rama:14": {
+      "mapped_to": "total_required_credits"
+    },
+    "tau:7623:2026:rama:14:kurs:0555-4200": {
+      "mapped_to": "mandatory_courses[0555-4200]"
+    },
+    "tau:7623:2026:rama:14:kurs:0555-4200:hearakurs:d6306d301a19": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "known_gaps[conditional-variants]"
+      ]
+    },
+    "tau:7623:2026:rama:14:kurs:0509-4010": {
+      "mapped_to": [
+        "categories[bme_electives].course_ids[0509-4010]",
+        "known_gaps[promoted-electives]"
+      ]
+    },
+    "tau:7623:2026:rama:14:kurs:0509-4010:hearakurs:0c986f114ee0": {
+      "mapped_to": [
+        "known_gaps[promoted-electives]",
+        "known_gaps[conditional-variants]",
+        "course_rules[bme-nanosatellite-term]",
+        "course_rules[bme-nanosatellite-interview]"
+      ]
+    },
+    "tau:7623:2026:rama:30": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:30:hesber:a8bd6dc84211": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:5": {
+      "mapped_to": [
+        "categories[bme_electives]",
+        "known_gaps[track-selection]"
+      ]
+    },
+    "tau:7623:2026:rama:5:hesber:39f45f8c1f60": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-two-track-core-selection]",
+        "known_gaps[overlapping-track-counting]"
+      ]
+    },
+    "tau:7623:2026:rama:15": {
+      "mapped_to": [
+        "categories[imaging_and_sensing]",
+        "known_gaps[track-selection]"
+      ]
+    },
+    "tau:7623:2026:rama:15:hesber:04f583d3d4f1": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-two-track-core-selection]",
+        "known_gaps[overlapping-track-counting]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-2910": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-2910]",
+        "categories[bme_electives].course_ids[0555-2910]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3170": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-3170]",
+        "categories[bme_electives].course_ids[0555-3170]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3170:hearakurs:2cfb8f391eb4": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4510": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4510]",
+        "categories[bme_electives].course_ids[0555-4510]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4510:hearakurs:a24d60e2c1b5": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4575": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4575]",
+        "categories[bme_electives].course_ids[0555-4575]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4575:hearakurs:bbd2a7001f1e": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3110": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-3110]",
+        "categories[bme_electives].course_ids[0555-3110]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3110:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3122": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-3122]",
+        "categories[bme_electives].course_ids[0555-3122]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3122:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3240": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-3240]",
+        "categories[bme_electives].course_ids[0555-3240]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3240:hearakurs:4d46e4c0b291": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4000": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4000]",
+        "categories[bme_electives].course_ids[0555-4000]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4000:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4432": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4432]",
+        "categories[bme_electives].course_ids[0555-4432]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4432:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4450": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4450]",
+        "categories[bme_electives].course_ids[0555-4450]",
+        "known_gaps[hour-credit-metric]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4450:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4452": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4452]",
+        "categories[bme_electives].course_ids[0555-4452]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4452:hearakurs:85a6a6aec0cc": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4520": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4520]",
+        "categories[bme_electives].course_ids[0555-4520]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4520:hearakurs:f5de9472faef": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4530": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4530]",
+        "categories[bme_electives].course_ids[0555-4530]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4530:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4555": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4555]",
+        "categories[bme_electives].course_ids[0555-4555]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4555:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4560": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4560]",
+        "categories[bme_electives].course_ids[0555-4560]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4560:hearakurs:61cb5c100f40": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4561": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4561]",
+        "categories[bme_electives].course_ids[0555-4561]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4561:hearakurs:f0759e19f3b8": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4562": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4562]",
+        "categories[bme_electives].course_ids[0555-4562]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4562:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4563": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4563]",
+        "categories[bme_electives].course_ids[0555-4563]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4563:hearakurs:f02bb7fb5495": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4565": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4565]",
+        "categories[bme_electives].course_ids[0555-4565]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4565:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4570": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4570]",
+        "categories[bme_electives].course_ids[0555-4570]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4570:hearakurs:07ac793942c6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4576": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4576]",
+        "categories[bme_electives].course_ids[0555-4576]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4576:hearakurs:a6dfc7577d13": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4712": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-4712]",
+        "categories[bme_electives].course_ids[0555-4712]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-4712:hearakurs:a41d23e5bcce": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-2510": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0512-2510]",
+        "categories[bme_electives].course_ids[0512-2510]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-2510:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-2532": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0512-2532]",
+        "categories[bme_electives].course_ids[0512-2532]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-2532:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-4138": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0512-4138]",
+        "categories[bme_electives].course_ids[0512-4138]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0512-4138:hearakurs:b8d9d4655e03": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0509-4010": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0509-4010]",
+        "categories[bme_electives].course_ids[0509-4010]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0509-4010:hearakurs:0c986f114ee0": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-nanosatellite-term]",
+        "course_rules[bme-nanosatellite-interview]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3100": {
+      "mapped_to": [
+        "categories[imaging_and_sensing].course_ids[0555-3100]",
+        "categories[bme_electives].course_ids[0555-3100]"
+      ]
+    },
+    "tau:7623:2026:rama:15:kurs:0555-3100:idkunkurs:46b047d51308": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21": {
+      "mapped_to": [
+        "categories[materials_and_tissue]",
+        "known_gaps[track-selection]"
+      ]
+    },
+    "tau:7623:2026:rama:21:hesber:1c6a215a413e": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-two-track-core-selection]",
+        "course_rules[bme-tissue-research-annual]",
+        "known_gaps[overlapping-track-counting]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3160": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-3160]",
+        "categories[bme_electives].course_ids[0555-3160]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3160:hearakurs:8aa4706e474e": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4750": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4750]",
+        "categories[bme_electives].course_ids[0555-4750]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4750:hearakurs:553c4d144a12": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4760": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4760]",
+        "categories[bme_electives].course_ids[0555-4760]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4760:hearakurs:4f6f8f38e544": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-2407": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-2407]",
+        "categories[bme_electives].course_ids[0555-2407]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-2407:hearakurs:e6a6bba9c2f0": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3122": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-3122]",
+        "categories[bme_electives].course_ids[0555-3122]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3122:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4000": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4000]",
+        "categories[bme_electives].course_ids[0555-4000]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4000:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4432": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4432]",
+        "categories[bme_electives].course_ids[0555-4432]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4432:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4450": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4450]",
+        "categories[bme_electives].course_ids[0555-4450]",
+        "known_gaps[hour-credit-metric]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4450:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4510": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4510]",
+        "categories[bme_electives].course_ids[0555-4510]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4510:hearakurs:a24d60e2c1b5": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4530": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4530]",
+        "categories[bme_electives].course_ids[0555-4530]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4530:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4550": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4550]",
+        "categories[bme_electives].course_ids[0555-4550]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4550:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4452": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4452]",
+        "categories[bme_electives].course_ids[0555-4452]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4452:hearakurs:85a6a6aec0cc": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4555": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4555]",
+        "categories[bme_electives].course_ids[0555-4555]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4555:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4610": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4610]",
+        "categories[bme_electives].course_ids[0555-4610]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4610:hearakurs:270ddc89b5cc": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4630": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4630]",
+        "categories[bme_electives].course_ids[0555-4630]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4630:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4711": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4711]",
+        "categories[bme_electives].course_ids[0555-4711]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4711:hearakurs:fde2111d3c98": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4712": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4712]",
+        "categories[bme_electives].course_ids[0555-4712]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4712:hearakurs:a41d23e5bcce": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4715": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4715]",
+        "categories[bme_electives].course_ids[0555-4715]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4715:hearakurs:e13e2d6683b6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4716": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4716]",
+        "categories[bme_electives].course_ids[0555-4716]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4716:hearakurs:fd688bba4451": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4717": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4717]",
+        "categories[bme_electives].course_ids[0555-4717]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4717:hearakurs:b5798a9bafb2": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4718": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-4718]",
+        "categories[bme_electives].course_ids[0555-4718]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-4718:hearakurs:0f2e34de997a": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-2910": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-2910]",
+        "categories[bme_electives].course_ids[0555-2910]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-2510": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0512-2510]",
+        "categories[bme_electives].course_ids[0512-2510]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-2510:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-2532": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0512-2532]",
+        "categories[bme_electives].course_ids[0512-2532]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-2532:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-4138": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0512-4138]",
+        "categories[bme_electives].course_ids[0512-4138]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0512-4138:hearakurs:b8d9d4655e03": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0509-4010": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0509-4010]",
+        "categories[bme_electives].course_ids[0509-4010]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0509-4010:hearakurs:0c986f114ee0": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-nanosatellite-term]",
+        "course_rules[bme-nanosatellite-interview]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3100": {
+      "mapped_to": [
+        "categories[materials_and_tissue].course_ids[0555-3100]",
+        "categories[bme_electives].course_ids[0555-3100]"
+      ]
+    },
+    "tau:7623:2026:rama:21:kurs:0555-3100:idkunkurs:46b047d51308": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22": {
+      "mapped_to": [
+        "categories[biomechanics]",
+        "known_gaps[track-selection]"
+      ]
+    },
+    "tau:7623:2026:rama:22:hesber:c89780b6d9aa": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-two-track-core-selection]",
+        "known_gaps[overlapping-track-counting]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-2407": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-2407]",
+        "categories[bme_electives].course_ids[0555-2407]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-2407:hearakurs:e6a6bba9c2f0": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3140": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-3140]",
+        "categories[bme_electives].course_ids[0555-3140]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3140:hearakurs:259856c6891d": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4450": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4450]",
+        "categories[bme_electives].course_ids[0555-4450]",
+        "known_gaps[hour-credit-metric]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4450:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4711": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4711]",
+        "categories[bme_electives].course_ids[0555-4711]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4711:hearakurs:fde2111d3c98": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-2910": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-2910]",
+        "categories[bme_electives].course_ids[0555-2910]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-2910:hearakurs:7967062f7428": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-creative-laboratory-early]",
+        "known_gaps[early-elective-repository]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3122": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-3122]",
+        "categories[bme_electives].course_ids[0555-3122]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3122:hearakurs:e651f8e629f6": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3160": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-3160]",
+        "categories[bme_electives].course_ids[0555-3160]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3160:hearakurs:8aa4706e474e": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4000": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4000]",
+        "categories[bme_electives].course_ids[0555-4000]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4000:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4432": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4432]",
+        "categories[bme_electives].course_ids[0555-4432]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4432:hearakurs:bfacb894b494": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4452": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4452]",
+        "categories[bme_electives].course_ids[0555-4452]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4452:hearakurs:85a6a6aec0cc": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4555": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4555]",
+        "categories[bme_electives].course_ids[0555-4555]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4555:hearakurs:2c2b0d15e3d9": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4713": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4713]",
+        "categories[bme_electives].course_ids[0555-4713]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4713:hearakurs:51d82d627b9c": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4720": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-4720]",
+        "categories[bme_electives].course_ids[0555-4720]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-4720:hearakurs:fa127df6f5c1": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-2510": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0512-2510]",
+        "categories[bme_electives].course_ids[0512-2510]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-2510:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-2532": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0512-2532]",
+        "categories[bme_electives].course_ids[0512-2532]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-2532:hearakurs:e0101fc83a70": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-4138": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0512-4138]",
+        "categories[bme_electives].course_ids[0512-4138]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0512-4138:hearakurs:b8d9d4655e03": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4224": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0542-4224]",
+        "categories[bme_electives].course_ids[0542-4224]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4224:hearakurs:ef21a1172687": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4620": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0542-4620]",
+        "categories[bme_electives].course_ids[0542-4620]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4620:hearakurs:a5d2f84c36b3": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4621": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0542-4621]",
+        "categories[bme_electives].course_ids[0542-4621]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4621:hearakurs:0e723b8d9af7": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4624": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0542-4624]",
+        "categories[bme_electives].course_ids[0542-4624]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4624:hearakurs:f7133a379f67": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4722": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0542-4722]",
+        "categories[bme_electives].course_ids[0542-4722]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0542-4722:hearakurs:fd1d30d6df7a": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0509-4010": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0509-4010]",
+        "categories[bme_electives].course_ids[0509-4010]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0509-4010:hearakurs:0c986f114ee0": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]",
+        "course_rules[bme-nanosatellite-term]",
+        "course_rules[bme-nanosatellite-interview]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3100": {
+      "mapped_to": [
+        "categories[biomechanics].course_ids[0555-3100]",
+        "categories[bme_electives].course_ids[0555-3100]"
+      ]
+    },
+    "tau:7623:2026:rama:22:kurs:0555-3100:idkunkurs:46b047d51308": {
+      "mapped_to": [
+        "known_gaps[track-selection]",
+        "known_gaps[remaining-course-notes]"
+      ]
+    },
+    "tau:7623:2026:rama:23": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:hesber:3c3e7af4cba2": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2548": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2548:hearakurs:9b091f90bb7d": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-1101": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-1101:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2549": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2549:hearakurs:8a8061be3629": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2580": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2580:hearakurs:a864bb712d1f": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-1515": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-1515:hearakurs:a864bb712d1f": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-2106": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-2106:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2526": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0455-2526:hearakurs:97f6571e4292": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-1140": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-1140:hearakurs:7dad28e6a898": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:23:kurs:0555-2240": {
+      "mapped_to": "known_gaps[conditional-variants]"
+    },
+    "tau:7623:2026:rama:26": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:26:hesber:42f3405193d4": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:rama:27": {
+      "mapped_to": [
+        "general_requirement",
+        "known_gaps[current-humanities-pool]"
+      ]
+    },
+    "tau:7623:2026:timetable:0509-1524": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1546": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1820": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1101": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1121": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1151": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1545": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1547": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1826": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1834": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1140": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1820": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-1132": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2910": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-1829": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-2843": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-2844": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-1201": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2106": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2240": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-2846": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-1202": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-1203": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2401": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3121": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3115": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3150": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2280": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3120": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3260": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4422": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3190": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4540": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2403": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3261": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4100": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4200": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0509-4010": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3170": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4510": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4575": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3110": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3122": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3240": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4450": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4520": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4530": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4555": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4560": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4562": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4570": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4576": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-2510": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-2532": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0512-4138": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3100": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3160": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4750": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4760": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-2407": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4550": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4610": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4630": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4711": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4715": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4716": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4717": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4718": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-3140": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0555-4713": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0542-4224": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0542-4621": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0542-4624": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0542-4722": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0455-2548": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0455-2549": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0455-2580": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0455-1515": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "tau:7623:2026:timetable:0455-2526": {
+      "mapped_to": "known_gaps[syllabus-prerequisites]"
+    },
+    "pdf:b6a7c762f8db:8026588cd798": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:255066fca2a0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4dd5e3fd6589": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a9b1ca40990d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fefc74939dd1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5c08d5e1fa28": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1db101def279": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c98cf96bbac2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9e804bec0268": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d2ab4ad7ad22": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4c0e7bbf7f85": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b2281f6e7172": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2c55f8e62f65": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fa9621ee17ed": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5dc2a9f73b8b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:52867f8d3255": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c97f59f76269": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:96f4d4fcdab3": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:054faa375f0f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7634a7906a00": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:edbdff08434b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d489cad48102": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cf96b673698f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:30895cfe35c6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6f0ee4a2c32a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1f4d5ad63256": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0760f2da0050": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1a374fea14b7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2f8a03e6d754": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7e0daa794207": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5c3c4b6b373f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:bb66623d4974": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5deab68e2b89": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c180fe31bac9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8f2f27662fd8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:465edf364e86": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3e06df846001": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4de53c9ece1b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c49582f0e9aa": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5ae1d62a780a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c87be0e77dbf": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b733c0860f49": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e603457c9e68": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:68db8fb5fac7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7b9e703bca69": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:555ebdb6ffcb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3aa5ced77d7b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c4c07aa049a9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9ec76a7eef44": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:98e7360952f2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e00151c860e5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:48e4d8c7acbe": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2a86089e60fa": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c003f6bd7ab6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6ca97b0c0826": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9112bb620960": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:558521713b64": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0eb51cd39178": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:be218ee9e055": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:dcdff07206c1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3fce779bfac0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:35c7efa86140": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c2e87c63658f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:175943d1045d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ecb07a19e0c0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5c4d4a88f663": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:83b1a53b94ee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1a4bd9a41fdb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ecc1103b80f1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b1dd8d6c6d04": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1f7e061011cb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:90452f7f5212": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:67ceb9c45e27": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f7f28eedd1bb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1f6b3973ec7c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:45f1ae29345a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2850176772e9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:91d58afd3877": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2a637bf8c7b2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3e9ed5c0d5e9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:33c1cb32ab5e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4b6570581159": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:368782fa9498": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:97579c914ed4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:eeddd0f91a7b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c6ef37f0a48b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1a4a296bfe65": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d039194ebce1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:864c5f96bd10": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3c2214af742c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c375a7651daa": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:be4571b49ab4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:88701007681d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d9bf2b628375": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:630f0a423dee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1ad93e5257f2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e8cc13bea111": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:58eac64ff015": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:62c8fcbb8a03": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:88971bae3ca9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:24fc5e6ad8af": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:bf883e50ddfc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:040525879ab9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0536ccd68c99": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9bf160b78a85": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f30eb181f08c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e35c04fcae50": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b5b4e37314e6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:de262cb576ca": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5abf3663b159": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:96b2638af609": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:17ad2222f031": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1e832a3205e0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:187597e16421": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fb08e02746d5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:34dc353be036": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b1d5a953524f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:483f0fa81eeb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6bd6b2ded320": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8da235b66379": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:dc6787223251": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0292cad40dcb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:297dc287297c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d7c2e2cb6478": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:322516cd1355": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b16f58af31a7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:770160d775fd": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c578ac2bf188": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f27bb23a2a05": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:265805e47e93": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c8330ce0ca0d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8a868dd39a84": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:acefcb9a329e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0a6be5854015": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:003731b6b3b3": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:998ed25ccb23": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:91d8eb22f4cc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1e5473b7a0af": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6361b65c58d4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3c46e3e8425d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d0766b1de227": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:204a97a8ca0b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9edc5102cf4f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:73996ab6a900": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b0a865b99eb6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4bf197f380eb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4d489f238794": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:37b66eb5d14d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:77ba1ece62b9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3620fa4f2130": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0238b51ee4ec": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5518ca9fcfbb": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a90ce8f4df34": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b4a3448958d0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c780510d5806": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:956d720aa1ab": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6d66c18dfbca": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:93e9acecf4ee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d71d56c3b2f7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f12d72061103": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c8775e4c596d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e3b0fc364f96": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:84c5208db500": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cd7fac20cd67": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:375ae3be5829": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5bc5fdf9eea9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0aba715ee136": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:aa642be8574e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:74f72fee88a1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3d9a1ea993b1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ab0f8838980f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6edd6cd939f7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7170670095c8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:63e5eb512808": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8571426880bf": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:96a4963ad386": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8fb6d0933bea": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c839dda674b9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7adcf322b4ab": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:295016ae1c33": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3ae77baa215c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:95dce922b7cf": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e7e1aabcec58": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:69983f6a9334": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d90a0cd58779": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:be91231a460b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ea724922d75a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3292c24ca03a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ae212a330829": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8fe4e7b588e4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:adb98a383019": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:de91a80fe651": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c1c88600e167": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:559eb03249ee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8089a1365354": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e29edac69a1c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c360b82bfc8a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b38812b0c4c7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a4d4e4d013f1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c000f61d2dad": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:feb821fa7f28": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1151bb302df0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:bc8c8d78885d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ab3bff1a1647": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2aa5af88a818": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c4fb556ea4d2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1c5154b179e4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:982f435c222a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2c98e358a4c7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:11d238f6fbba": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8238b47339f4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cb870c84df16": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:beae57f2eb91": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2baabfb47a3f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6985bcfb7600": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6484a8d5980d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ac8f30492678": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:761206b5f378": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3e88b6b28c9b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:775272e13180": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:103ba15c27c9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8d4dd0ca6e70": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d6f9fc336a02": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1b6dc2593503": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:996625d0d363": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6b87a0d4544c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fa2b944a2c94": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9b6331160db8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8f47d0df7539": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:79de4b136498": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:89dce83899ae": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:35abae027f00": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:16ceaa601312": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8bd9bb016c18": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4a7c83efacb7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9f1d8dbd4d80": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:38ebc4de26c8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:dba44e9f390c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:df4019e1846d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:afe8608f8aac": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:821069c9a891": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ff1a3a39aea7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:037cc0cfa7bc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2494083bdc08": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a72cf4983f55": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f7616208d904": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d012aec13139": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b0b0179006c6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:af56b8038add": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0dd6a37d863d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:30e7aece36d6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a8bd3c334cd9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:77e4164f994b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:82b0601bddee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4ec440e96c88": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cf8ecc518498": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7ee9d5a7e980": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:76d868eeaf4a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4f91181c5d1f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:10e62bb2b953": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:68bc0f639e90": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e3b17e8013bd": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8e4e25710589": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1fe3238a8884": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3f72e0663ede": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8028a47a3a9c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a5bc2ab56e30": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1c4100ce68e5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d6a457792692": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9fb07c93ad08": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:10f7d786e951": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7f406f70f400": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:785c506ff720": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:946c8dbb7ca7": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0eefd431040e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c76f5fea63fc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:08a119c3f3ac": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c7b925a0876e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:5bd8b1cc3f1b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:995382ba9d58": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:de707a4d86ad": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e39ef246d5de": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f765e8ffdc57": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8a413fb6f330": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f3132b7a076c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8a010693f348": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:57e13bd3eab6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b3b9c66480f2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9dadb4e3022c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:02ffe90f7f64": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0b926f336d1e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3de9ae1989c0": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:13a7a0b3c386": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6a7740e055e3": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ab2b7d88a779": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2e759ea36ed1": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:43e46677d733": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c0368658f240": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:61c8457a255f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c127c1a95bfc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0513a4b744e4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:42971476285c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4fdf55c6d82c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:00099565646a": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:72736799efc8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b6b2d93e349c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f6f92bd06cbd": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f8a905ca1a4e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d6b2b80d2f7c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f665b874be18": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:54dda7a6a0ca": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3bb26be7a9d2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:7b5a306e27d3": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4faae8cefee4": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3e7c3950bafc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:abf039c252b6": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6dc224cf0688": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:28755d61874e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:331fa1f6baed": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:8ca98f0bc674": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ddd89d97f536": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2f614df6be32": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:f339a6d00837": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d94cf3deaf2c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:97acac8f5af2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:83ef551e90f2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:e5829bf1e47e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:329d71ddef42": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:16361fb475ee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:b4763b531f0c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1d7b2bfa0d38": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:6ff28fe51ac9": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:05a503563b11": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cc40f6e0d173": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3fb0b38675de": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:0f3f88f78722": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ccb0b05954cc": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ed29f5662fcf": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:639ca72b8bc5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a41d6d17c84d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:faf2ca915d64": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:3ad8376c8130": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:4fe4a12ef97d": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:37d1bcdaee0f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:28a8c30af30f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:ebcf4ddebc9b": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:2fca8e7cd12e": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:d2b8ee2cc7d5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fc950b131da5": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:a76011dc1e0f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fe45acf97d02": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:edcf80b45b68": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cd95ef150f3f": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1c0800404039": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:24d3744dddd2": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:9819d046f731": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:fd326875a551": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:82ca09a85191": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:cd4530b20239": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:25501ba6d27c": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1ea559e9ebe8": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:c6aae2082dee": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:77251359dfab": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "pdf:b6a7c762f8db:1dfafe6cd192": {
+      "mapped_to": [
+        "known_gaps[faculty-regulations]"
+      ]
+    },
+    "tau:ims:2026:0509-4010:group:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2407:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2407:group:02:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2910:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2910:group:02:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3160:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3160:group:02:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3160:group:03:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3170:group:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3170:group:02:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:group:02:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:group:03:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:group:04:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:group:05:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4100:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4200:group:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:02:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:03:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:04:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:05:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:group:06:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0509-4010:syllabus:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2407:syllabus:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-2910:syllabus:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]",
+        "course_rules[bme-creative-laboratory-early]"
+      ]
+    },
+    "tau:ims:2026:0555-2910:syllabus:02:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]",
+        "course_rules[bme-creative-laboratory-early]"
+      ]
+    },
+    "tau:ims:2026:0555-3160:syllabus:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3170:syllabus:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:syllabus:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-3190:syllabus:03:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4200:syllabus:01:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:syllabus:01:A": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    },
+    "tau:ims:2026:0555-4422:syllabus:03:B": {
+      "mapped_to": [
+        "known_gaps[syllabus-prerequisites]"
+      ]
+    }
+  },
+  "source_conflicts": [],
+  "course_rules": [
+    {
+      "rule_id": "bme-two-track-core-selection",
+      "kind": "distinct_categories",
+      "course_ids": [
+        "0509-4010",
+        "0512-2510",
+        "0512-2532",
+        "0512-4138",
+        "0542-4224",
+        "0542-4620",
+        "0542-4621",
+        "0542-4624",
+        "0542-4722",
+        "0555-2407",
+        "0555-2910",
+        "0555-3100",
+        "0555-3110",
+        "0555-3122",
+        "0555-3140",
+        "0555-3160",
+        "0555-3170",
+        "0555-3240",
+        "0555-4000",
+        "0555-4432",
+        "0555-4450",
+        "0555-4452",
+        "0555-4510",
+        "0555-4520",
+        "0555-4530",
+        "0555-4550",
+        "0555-4555",
+        "0555-4560",
+        "0555-4561",
+        "0555-4562",
+        "0555-4563",
+        "0555-4565",
+        "0555-4570",
+        "0555-4575",
+        "0555-4576",
+        "0555-4610",
+        "0555-4630",
+        "0555-4711",
+        "0555-4712",
+        "0555-4713",
+        "0555-4715",
+        "0555-4716",
+        "0555-4717",
+        "0555-4718",
+        "0555-4720",
+        "0555-4750",
+        "0555-4760"
+      ],
+      "params": {
+        "min_courses": 8,
+        "min_distinct_categories": 2,
+        "category_members": {
+          "imaging_and_sensing": [
+            "0509-4010",
+            "0512-2510",
+            "0512-2532",
+            "0512-4138",
+            "0555-2910",
+            "0555-3100",
+            "0555-3110",
+            "0555-3122",
+            "0555-3170",
+            "0555-3240",
+            "0555-4000",
+            "0555-4432",
+            "0555-4450",
+            "0555-4452",
+            "0555-4510",
+            "0555-4520",
+            "0555-4530",
+            "0555-4555",
+            "0555-4560",
+            "0555-4561",
+            "0555-4562",
+            "0555-4563",
+            "0555-4565",
+            "0555-4570",
+            "0555-4575",
+            "0555-4576",
+            "0555-4712"
+          ],
+          "materials_and_tissue": [
+            "0509-4010",
+            "0512-2510",
+            "0512-2532",
+            "0512-4138",
+            "0555-2407",
+            "0555-2910",
+            "0555-3100",
+            "0555-3122",
+            "0555-3160",
+            "0555-4000",
+            "0555-4432",
+            "0555-4450",
+            "0555-4452",
+            "0555-4510",
+            "0555-4530",
+            "0555-4550",
+            "0555-4555",
+            "0555-4610",
+            "0555-4630",
+            "0555-4711",
+            "0555-4712",
+            "0555-4715",
+            "0555-4716",
+            "0555-4717",
+            "0555-4718",
+            "0555-4750",
+            "0555-4760"
+          ],
+          "biomechanics": [
+            "0509-4010",
+            "0512-2510",
+            "0512-2532",
+            "0512-4138",
+            "0542-4224",
+            "0542-4620",
+            "0542-4621",
+            "0542-4624",
+            "0542-4722",
+            "0555-2407",
+            "0555-2910",
+            "0555-3100",
+            "0555-3122",
+            "0555-3140",
+            "0555-3160",
+            "0555-4000",
+            "0555-4432",
+            "0555-4450",
+            "0555-4452",
+            "0555-4555",
+            "0555-4711",
+            "0555-4713",
+            "0555-4720"
+          ]
+        },
+        "selected_category_count": 2,
+        "min_courses_per_selected_category": 4,
+        "required_core_members": {
+          "imaging_and_sensing": [
+            "0555-3170",
+            "0555-4510",
+            "0555-4575"
+          ],
+          "materials_and_tissue": [
+            "0555-3160",
+            "0555-4750",
+            "0555-4760"
+          ],
+          "biomechanics": [
+            "0555-2407",
+            "0555-3140",
+            "0555-4711"
+          ]
+        },
+        "additional_electives": 2,
+        "biomechanics_min_semester_hours": 17.5,
+        "unique_courses_required": true
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:15:hesber:04f583d3d4f1",
+        "tau:7623:2026:rama:21:hesber:1c6a215a413e",
+        "tau:7623:2026:rama:22:hesber:c89780b6d9aa",
+        "tau:7623:2026:rama:5:hesber:39f45f8c1f60"
+      ],
+      "enforced_by": "none",
+      "note": "Exact official compound track rule, not the generic distinct-category minimum. Selected two tracks each must include their 3 core courses plus fourth course; only two remaining electives may come from any eligible track. Biomechanics needs 17.5 hours. Unenforced because evaluator cannot model selected track core/subset, overlapping membership or separate hour metric."
+    },
+    {
+      "rule_id": "bme-tissue-research-annual",
+      "kind": "annual",
+      "course_ids": [
+        "0555-4750",
+        "0555-4760"
+      ],
+      "params": {
+        "semesters": [
+          "A",
+          "B"
+        ],
+        "conditional_selected_track": "materials_and_tissue"
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:21:hesber:1c6a215a413e"
+      ],
+      "enforced_by": "none",
+      "note": "Handbook describes tissue research methods (1) and (2) as annual lab, compulsory for selected tissue track; unconditional annual pairing not inferred."
+    },
+    {
+      "rule_id": "bme-rotation-0555-3190",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0555-3190"
+      ],
+      "params": {
+        "years": [
+          3
+        ],
+        "semesters": [
+          5,
+          6
+        ],
+        "cohort_assignment": "assigned_half_of_year",
+        "once": true
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:11:kurs:0555-3190:hearakurs:255f37d15a90",
+        "tau:7623:2026:rama:12:kurs:0555-3190:hearakurs:255f37d15a90"
+      ],
+      "enforced_by": "none",
+      "note": "Each course is offered in semesters 5 and 6 to alternate halves. Actual student cohort must determine placement; cannot infer arbitrary choice."
+    },
+    {
+      "rule_id": "bme-rotation-0555-4422",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0555-4422"
+      ],
+      "params": {
+        "years": [
+          3
+        ],
+        "semesters": [
+          5,
+          6
+        ],
+        "cohort_assignment": "assigned_half_of_year",
+        "once": true
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:11:kurs:0555-4422:hearakurs:b6f6e1052028",
+        "tau:7623:2026:rama:12:kurs:0555-4422:hearakurs:b6f6e1052028"
+      ],
+      "enforced_by": "none",
+      "note": "Each course is offered in semesters 5 and 6 to alternate halves. Actual student cohort must determine placement; cannot infer arbitrary choice."
+    },
+    {
+      "rule_id": "bme-hackathon-design-exclusion",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0555-3100",
+        "0555-4422"
+      ],
+      "params": {
+        "years": [
+          3
+        ],
+        "forbidden_same_semester": true,
+        "once": [
+          "0555-3100"
+        ]
+      },
+      "source_ids": [
+        "tau:7623:2026:body:hesbernosaf:460efa685c14"
+      ],
+      "enforced_by": "none",
+      "note": "Hackathon may be taken only once and not in same semester as engineering design. Both can appear in different semesters. Do not substitute whole-degree mutual exclusion."
+    },
+    {
+      "rule_id": "bme-nanosatellite-term",
+      "kind": "offering_window",
+      "course_ids": [
+        "0509-4010"
+      ],
+      "params": {
+        "semesters": [
+          8
+        ],
+        "max_courses": 1
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:14:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:15:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:21:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:22:kurs:0509-4010:hearakurs:0c986f114ee0"
+      ],
+      "enforced_by": "none",
+      "note": "Official study semester 8 only. Not yet marked board-enforced because generic early-year board does not expose this course as a repository item, and all-window enforcement is not verified."
+    },
+    {
+      "rule_id": "bme-nanosatellite-interview",
+      "kind": "year_restriction",
+      "course_ids": [
+        "0509-4010"
+      ],
+      "params": {
+        "years": [
+          4
+        ],
+        "admission_interview": true
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:14:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:15:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:21:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:22:kurs:0509-4010:hearakurs:0c986f114ee0"
+      ],
+      "enforced_by": "none",
+      "note": "Interview is required, so a planning result cannot claim admission without verification."
+    },
+    {
+      "rule_id": "bme-creative-laboratory-early",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0555-2910"
+      ],
+      "params": {
+        "years": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "counts_against_total_electives": true,
+        "capacity": 30,
+        "prerequisite_alternative_text": "Python or another basic programming course",
+        "max_degree_elective_count": 1,
+        "verified_prerequisite_course_id": "0509-1820",
+        "accepted_equivalence_requires_confirmation": true
+      },
+      "source_ids": [
+        "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:22:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:31:hesber:34f53eafcb6e",
+        "tau:7623:2026:rama:31:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:32:hesber:cebdc51295ae",
+        "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:7:kurs:0509-1820",
+        "tau:ims:2026:0555-2910:syllabus:01:A",
+        "tau:ims:2026:0555-2910:syllabus:02:B"
+      ],
+      "enforced_by": "none",
+      "note": "The creative lab counts toward the same 10-elective quota and is also permitted in years 1 and 2. Current generic early board lacks elective repository; capacity and alternative accepted prerequisite remain unresolved. Count this distinct course once toward the degree, regardless of window. Official year-1 program places Python in semester 1; a new student cannot be assumed eligible in that same term. Earlier approved programming completion/equivalence must be verified."
+    }
+  ],
+  "known_gaps": [
+    {
+      "gap_id": "track-selection",
+      "description": "Choose two of three tracks, four courses in each including the three designated core courses, plus two additional electives. Biomechanics has 17.5 hours and requires specific treatment. Generic category minimum alone does not implement this rule.",
+      "source_ids": [
+        "tau:7623:2026:rama:5",
+        "tau:7623:2026:rama:5:hesber:39f45f8c1f60",
+        "tau:7623:2026:rama:15",
+        "tau:7623:2026:rama:15:hesber:04f583d3d4f1",
+        "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:15:kurs:0555-3170:hearakurs:2cfb8f391eb4",
+        "tau:7623:2026:rama:15:kurs:0555-4510:hearakurs:a24d60e2c1b5",
+        "tau:7623:2026:rama:15:kurs:0555-4575:hearakurs:bbd2a7001f1e",
+        "tau:7623:2026:rama:15:kurs:0555-3110:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:15:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-3240:hearakurs:4d46e4c0b291",
+        "tau:7623:2026:rama:15:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:15:kurs:0555-4520:hearakurs:f5de9472faef",
+        "tau:7623:2026:rama:15:kurs:0555-4530:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:15:kurs:0555-4560:hearakurs:61cb5c100f40",
+        "tau:7623:2026:rama:15:kurs:0555-4561:hearakurs:f0759e19f3b8",
+        "tau:7623:2026:rama:15:kurs:0555-4562:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4563:hearakurs:f02bb7fb5495",
+        "tau:7623:2026:rama:15:kurs:0555-4565:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4570:hearakurs:07ac793942c6",
+        "tau:7623:2026:rama:15:kurs:0555-4576:hearakurs:a6dfc7577d13",
+        "tau:7623:2026:rama:15:kurs:0555-4712:hearakurs:a41d23e5bcce",
+        "tau:7623:2026:rama:15:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:15:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:15:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:15:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:15:kurs:0555-3100:idkunkurs:46b047d51308",
+        "tau:7623:2026:rama:21",
+        "tau:7623:2026:rama:21:hesber:1c6a215a413e",
+        "tau:7623:2026:rama:21:kurs:0555-3160:hearakurs:8aa4706e474e",
+        "tau:7623:2026:rama:21:kurs:0555-4750:hearakurs:553c4d144a12",
+        "tau:7623:2026:rama:21:kurs:0555-4760:hearakurs:4f6f8f38e544",
+        "tau:7623:2026:rama:21:kurs:0555-2407:hearakurs:e6a6bba9c2f0",
+        "tau:7623:2026:rama:21:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:21:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:21:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4510:hearakurs:a24d60e2c1b5",
+        "tau:7623:2026:rama:21:kurs:0555-4530:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4550:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:21:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4610:hearakurs:270ddc89b5cc",
+        "tau:7623:2026:rama:21:kurs:0555-4630:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4711:hearakurs:fde2111d3c98",
+        "tau:7623:2026:rama:21:kurs:0555-4712:hearakurs:a41d23e5bcce",
+        "tau:7623:2026:rama:21:kurs:0555-4715:hearakurs:e13e2d6683b6",
+        "tau:7623:2026:rama:21:kurs:0555-4716:hearakurs:fd688bba4451",
+        "tau:7623:2026:rama:21:kurs:0555-4717:hearakurs:b5798a9bafb2",
+        "tau:7623:2026:rama:21:kurs:0555-4718:hearakurs:0f2e34de997a",
+        "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:21:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:21:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:21:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:21:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:21:kurs:0555-3100:idkunkurs:46b047d51308",
+        "tau:7623:2026:rama:22",
+        "tau:7623:2026:rama:22:hesber:c89780b6d9aa",
+        "tau:7623:2026:rama:22:kurs:0555-2407:hearakurs:e6a6bba9c2f0",
+        "tau:7623:2026:rama:22:kurs:0555-3140:hearakurs:259856c6891d",
+        "tau:7623:2026:rama:22:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:22:kurs:0555-4711:hearakurs:fde2111d3c98",
+        "tau:7623:2026:rama:22:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:22:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:22:kurs:0555-3160:hearakurs:8aa4706e474e",
+        "tau:7623:2026:rama:22:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:22:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:22:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:22:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:22:kurs:0555-4713:hearakurs:51d82d627b9c",
+        "tau:7623:2026:rama:22:kurs:0555-4720:hearakurs:fa127df6f5c1",
+        "tau:7623:2026:rama:22:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:22:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:22:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:22:kurs:0542-4224:hearakurs:ef21a1172687",
+        "tau:7623:2026:rama:22:kurs:0542-4620:hearakurs:a5d2f84c36b3",
+        "tau:7623:2026:rama:22:kurs:0542-4621:hearakurs:0e723b8d9af7",
+        "tau:7623:2026:rama:22:kurs:0542-4624:hearakurs:f7133a379f67",
+        "tau:7623:2026:rama:22:kurs:0542-4722:hearakurs:fd1d30d6df7a",
+        "tau:7623:2026:rama:22:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:22:kurs:0555-3100:idkunkurs:46b047d51308"
+      ]
+    },
+    {
+      "gap_id": "promoted-electives",
+      "description": "Creative engineering laboratory is permitted in years 1–2 against the elective quota; nanosatellite course year 4 semester B requires selection by interview. These offering and admission restrictions are not yet enforced.",
+      "source_ids": [
+        "tau:7623:2026:rama:31",
+        "tau:7623:2026:rama:31:hesber:34f53eafcb6e",
+        "tau:7623:2026:rama:31:kurs:0555-2910",
+        "tau:7623:2026:rama:31:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:32",
+        "tau:7623:2026:rama:32:hesber:cebdc51295ae",
+        "tau:7623:2026:rama:32:kurs:0555-2910",
+        "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:14:kurs:0555-4200:hearakurs:d6306d301a19",
+        "tau:7623:2026:rama:14:kurs:0509-4010",
+        "tau:7623:2026:rama:14:kurs:0509-4010:hearakurs:0c986f114ee0"
+      ]
+    },
+    {
+      "gap_id": "conditional-variants",
+      "description": "Premedical cluster (16 additional hours and conditional exemptions), direct MSc and iGEM exceptions require separate variant mapping; not automatically granted in ordinary BME.",
+      "source_ids": [
+        "tau:7623:2026:rama:14:kurs:0555-4200:hearakurs:d6306d301a19",
+        "tau:7623:2026:rama:14:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:23",
+        "tau:7623:2026:rama:23:hesber:3c3e7af4cba2",
+        "tau:7623:2026:rama:23:kurs:0455-2548",
+        "tau:7623:2026:rama:23:kurs:0455-2548:hearakurs:9b091f90bb7d",
+        "tau:7623:2026:rama:23:kurs:0555-1101",
+        "tau:7623:2026:rama:23:kurs:0555-1101:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:23:kurs:0455-2549",
+        "tau:7623:2026:rama:23:kurs:0455-2549:hearakurs:8a8061be3629",
+        "tau:7623:2026:rama:23:kurs:0455-2580",
+        "tau:7623:2026:rama:23:kurs:0455-2580:hearakurs:a864bb712d1f",
+        "tau:7623:2026:rama:23:kurs:0455-1515",
+        "tau:7623:2026:rama:23:kurs:0455-1515:hearakurs:a864bb712d1f",
+        "tau:7623:2026:rama:23:kurs:0555-2106",
+        "tau:7623:2026:rama:23:kurs:0555-2106:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:23:kurs:0455-2526",
+        "tau:7623:2026:rama:23:kurs:0455-2526:hearakurs:97f6571e4292",
+        "tau:7623:2026:rama:23:kurs:0555-1140",
+        "tau:7623:2026:rama:23:kurs:0555-1140:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:23:kurs:0555-2240"
+      ]
+    },
+    {
+      "gap_id": "year3-rotation",
+      "description": "Year 3 alternating placements of maSKILLim and hackathon/design activities must be combined with cohort placement, only-once and no-same-term restrictions before planning is enabled.",
+      "source_ids": [
+        "tau:7623:2026:rama:11:kurs:0555-4422:hearakurs:b6f6e1052028",
+        "tau:7623:2026:rama:11:kurs:0555-3190:hearakurs:255f37d15a90",
+        "tau:7623:2026:rama:12:kurs:0555-3261:hearakurs:f73524a2b114",
+        "tau:7623:2026:rama:12:kurs:0555-3190:hearakurs:255f37d15a90",
+        "tau:7623:2026:rama:12:kurs:0555-4422:hearakurs:b6f6e1052028"
+      ]
+    },
+    {
+      "gap_id": "current-humanities-pool",
+      "description": "The program directly verifies six humanities hours; verify the current official catalog and eligible course IDs rather than copy another degree.",
+      "source_ids": [
+        "tau:7623:2026:rama:28",
+        "tau:7623:2026:rama:28:hesber:018f72267be0",
+        "tau:7623:2026:rama:29",
+        "tau:7623:2026:rama:29:hesber:9789c4245dff",
+        "tau:7623:2026:rama:30",
+        "tau:7623:2026:rama:30:hesber:a8bd6dc84211",
+        "tau:7623:2026:rama:26",
+        "tau:7623:2026:rama:26:hesber:42f3405193d4",
+        "tau:7623:2026:rama:27"
+      ]
+    },
+    {
+      "gap_id": "syllabus-prerequisites",
+      "description": "Bounded current IMS evidence: exact term/group links and public summaries only; absence or unpublished means unknown, not no prerequisites. 0509-1845 and 0555-2250 found in sources but not current ordinary BME spec; resolve official program-specific equivalents, not assume. No grading weights established. All other course/group prerequisite and grading evidence is incomplete.",
+      "source_ids": [
+        "tau:7623:2026:timetable:0509-1524",
+        "tau:7623:2026:timetable:0509-1546",
+        "tau:7623:2026:timetable:0509-1820",
+        "tau:7623:2026:timetable:0555-1101",
+        "tau:7623:2026:timetable:0555-1121",
+        "tau:7623:2026:timetable:0555-1151",
+        "tau:7623:2026:timetable:0509-1545",
+        "tau:7623:2026:timetable:0509-1547",
+        "tau:7623:2026:timetable:0509-1826",
+        "tau:7623:2026:timetable:0509-1834",
+        "tau:7623:2026:timetable:0555-1140",
+        "tau:7623:2026:timetable:0555-1820",
+        "tau:7623:2026:timetable:0555-1132",
+        "tau:7623:2026:timetable:0555-2910",
+        "tau:7623:2026:timetable:0509-1829",
+        "tau:7623:2026:timetable:0509-2843",
+        "tau:7623:2026:timetable:0509-2844",
+        "tau:7623:2026:timetable:0512-1201",
+        "tau:7623:2026:timetable:0555-2106",
+        "tau:7623:2026:timetable:0555-2240",
+        "tau:7623:2026:timetable:0509-2846",
+        "tau:7623:2026:timetable:0512-1202",
+        "tau:7623:2026:timetable:0512-1203",
+        "tau:7623:2026:timetable:0555-2401",
+        "tau:7623:2026:timetable:0555-3121",
+        "tau:7623:2026:timetable:0555-3115",
+        "tau:7623:2026:timetable:0555-3150",
+        "tau:7623:2026:timetable:0555-2280",
+        "tau:7623:2026:timetable:0555-3120",
+        "tau:7623:2026:timetable:0555-3260",
+        "tau:7623:2026:timetable:0555-4422",
+        "tau:7623:2026:timetable:0555-3190",
+        "tau:7623:2026:timetable:0555-4540",
+        "tau:7623:2026:timetable:0555-2403",
+        "tau:7623:2026:timetable:0555-3261",
+        "tau:7623:2026:timetable:0555-4100",
+        "tau:7623:2026:timetable:0555-4200",
+        "tau:7623:2026:timetable:0509-4010",
+        "tau:7623:2026:timetable:0555-3170",
+        "tau:7623:2026:timetable:0555-4510",
+        "tau:7623:2026:timetable:0555-4575",
+        "tau:7623:2026:timetable:0555-3110",
+        "tau:7623:2026:timetable:0555-3122",
+        "tau:7623:2026:timetable:0555-3240",
+        "tau:7623:2026:timetable:0555-4450",
+        "tau:7623:2026:timetable:0555-4520",
+        "tau:7623:2026:timetable:0555-4530",
+        "tau:7623:2026:timetable:0555-4555",
+        "tau:7623:2026:timetable:0555-4560",
+        "tau:7623:2026:timetable:0555-4562",
+        "tau:7623:2026:timetable:0555-4570",
+        "tau:7623:2026:timetable:0555-4576",
+        "tau:7623:2026:timetable:0512-2510",
+        "tau:7623:2026:timetable:0512-2532",
+        "tau:7623:2026:timetable:0512-4138",
+        "tau:7623:2026:timetable:0555-3100",
+        "tau:7623:2026:timetable:0555-3160",
+        "tau:7623:2026:timetable:0555-4750",
+        "tau:7623:2026:timetable:0555-4760",
+        "tau:7623:2026:timetable:0555-2407",
+        "tau:7623:2026:timetable:0555-4550",
+        "tau:7623:2026:timetable:0555-4610",
+        "tau:7623:2026:timetable:0555-4630",
+        "tau:7623:2026:timetable:0555-4711",
+        "tau:7623:2026:timetable:0555-4715",
+        "tau:7623:2026:timetable:0555-4716",
+        "tau:7623:2026:timetable:0555-4717",
+        "tau:7623:2026:timetable:0555-4718",
+        "tau:7623:2026:timetable:0555-3140",
+        "tau:7623:2026:timetable:0555-4713",
+        "tau:7623:2026:timetable:0542-4224",
+        "tau:7623:2026:timetable:0542-4621",
+        "tau:7623:2026:timetable:0542-4624",
+        "tau:7623:2026:timetable:0542-4722",
+        "tau:7623:2026:timetable:0455-2548",
+        "tau:7623:2026:timetable:0455-2549",
+        "tau:7623:2026:timetable:0455-2580",
+        "tau:7623:2026:timetable:0455-1515",
+        "tau:7623:2026:timetable:0455-2526",
+        "tau:ims:2026:0509-4010:group:01:B",
+        "tau:ims:2026:0555-2407:group:01:A",
+        "tau:ims:2026:0555-2407:group:02:A",
+        "tau:ims:2026:0555-2910:group:01:A",
+        "tau:ims:2026:0555-2910:group:02:B",
+        "tau:ims:2026:0555-3160:group:01:A",
+        "tau:ims:2026:0555-3160:group:02:A",
+        "tau:ims:2026:0555-3160:group:03:A",
+        "tau:ims:2026:0555-3170:group:01:B",
+        "tau:ims:2026:0555-3170:group:02:B",
+        "tau:ims:2026:0555-3190:group:01:A",
+        "tau:ims:2026:0555-3190:group:02:A",
+        "tau:ims:2026:0555-3190:group:03:B",
+        "tau:ims:2026:0555-3190:group:04:B",
+        "tau:ims:2026:0555-3190:group:05:B",
+        "tau:ims:2026:0555-4100:group:01:A",
+        "tau:ims:2026:0555-4200:group:01:B",
+        "tau:ims:2026:0555-4422:group:01:A",
+        "tau:ims:2026:0555-4422:group:02:A",
+        "tau:ims:2026:0555-4422:group:03:B",
+        "tau:ims:2026:0555-4422:group:04:B",
+        "tau:ims:2026:0555-4422:group:05:B",
+        "tau:ims:2026:0555-4422:group:06:B",
+        "tau:ims:2026:0509-4010:syllabus:01:B",
+        "tau:ims:2026:0555-2407:syllabus:01:A",
+        "tau:ims:2026:0555-2910:syllabus:01:A",
+        "tau:ims:2026:0555-2910:syllabus:02:B",
+        "tau:ims:2026:0555-3160:syllabus:01:A",
+        "tau:ims:2026:0555-3170:syllabus:01:B",
+        "tau:ims:2026:0555-3190:syllabus:01:A",
+        "tau:ims:2026:0555-3190:syllabus:03:B",
+        "tau:ims:2026:0555-4200:syllabus:01:B",
+        "tau:ims:2026:0555-4422:syllabus:01:A",
+        "tau:ims:2026:0555-4422:syllabus:03:B"
+      ]
+    },
+    {
+      "gap_id": "faculty-regulations",
+      "description": "Official linked engineering faculty regulations (13 pages) fetched and extracted; all still need rule-level applicability and enforcement review. Its honors table refers to a previous year; no stale annual thresholds imported.",
+      "source_ids": [
+        "pdf:b6a7c762f8db:8026588cd798",
+        "pdf:b6a7c762f8db:255066fca2a0",
+        "pdf:b6a7c762f8db:4dd5e3fd6589",
+        "pdf:b6a7c762f8db:a9b1ca40990d",
+        "pdf:b6a7c762f8db:fefc74939dd1",
+        "pdf:b6a7c762f8db:5c08d5e1fa28",
+        "pdf:b6a7c762f8db:1db101def279",
+        "pdf:b6a7c762f8db:c98cf96bbac2",
+        "pdf:b6a7c762f8db:9e804bec0268",
+        "pdf:b6a7c762f8db:d2ab4ad7ad22",
+        "pdf:b6a7c762f8db:4c0e7bbf7f85",
+        "pdf:b6a7c762f8db:b2281f6e7172",
+        "pdf:b6a7c762f8db:2c55f8e62f65",
+        "pdf:b6a7c762f8db:fa9621ee17ed",
+        "pdf:b6a7c762f8db:5dc2a9f73b8b",
+        "pdf:b6a7c762f8db:52867f8d3255",
+        "pdf:b6a7c762f8db:c97f59f76269",
+        "pdf:b6a7c762f8db:96f4d4fcdab3",
+        "pdf:b6a7c762f8db:054faa375f0f",
+        "pdf:b6a7c762f8db:7634a7906a00",
+        "pdf:b6a7c762f8db:edbdff08434b",
+        "pdf:b6a7c762f8db:d489cad48102",
+        "pdf:b6a7c762f8db:cf96b673698f",
+        "pdf:b6a7c762f8db:30895cfe35c6",
+        "pdf:b6a7c762f8db:6f0ee4a2c32a",
+        "pdf:b6a7c762f8db:1f4d5ad63256",
+        "pdf:b6a7c762f8db:0760f2da0050",
+        "pdf:b6a7c762f8db:1a374fea14b7",
+        "pdf:b6a7c762f8db:2f8a03e6d754",
+        "pdf:b6a7c762f8db:7e0daa794207",
+        "pdf:b6a7c762f8db:5c3c4b6b373f",
+        "pdf:b6a7c762f8db:bb66623d4974",
+        "pdf:b6a7c762f8db:5deab68e2b89",
+        "pdf:b6a7c762f8db:c180fe31bac9",
+        "pdf:b6a7c762f8db:8f2f27662fd8",
+        "pdf:b6a7c762f8db:465edf364e86",
+        "pdf:b6a7c762f8db:3e06df846001",
+        "pdf:b6a7c762f8db:4de53c9ece1b",
+        "pdf:b6a7c762f8db:c49582f0e9aa",
+        "pdf:b6a7c762f8db:5ae1d62a780a",
+        "pdf:b6a7c762f8db:c87be0e77dbf",
+        "pdf:b6a7c762f8db:b733c0860f49",
+        "pdf:b6a7c762f8db:e603457c9e68",
+        "pdf:b6a7c762f8db:68db8fb5fac7",
+        "pdf:b6a7c762f8db:7b9e703bca69",
+        "pdf:b6a7c762f8db:555ebdb6ffcb",
+        "pdf:b6a7c762f8db:3aa5ced77d7b",
+        "pdf:b6a7c762f8db:c4c07aa049a9",
+        "pdf:b6a7c762f8db:9ec76a7eef44",
+        "pdf:b6a7c762f8db:98e7360952f2",
+        "pdf:b6a7c762f8db:e00151c860e5",
+        "pdf:b6a7c762f8db:48e4d8c7acbe",
+        "pdf:b6a7c762f8db:2a86089e60fa",
+        "pdf:b6a7c762f8db:c003f6bd7ab6",
+        "pdf:b6a7c762f8db:6ca97b0c0826",
+        "pdf:b6a7c762f8db:9112bb620960",
+        "pdf:b6a7c762f8db:558521713b64",
+        "pdf:b6a7c762f8db:0eb51cd39178",
+        "pdf:b6a7c762f8db:be218ee9e055",
+        "pdf:b6a7c762f8db:dcdff07206c1",
+        "pdf:b6a7c762f8db:3fce779bfac0",
+        "pdf:b6a7c762f8db:35c7efa86140",
+        "pdf:b6a7c762f8db:c2e87c63658f",
+        "pdf:b6a7c762f8db:175943d1045d",
+        "pdf:b6a7c762f8db:ecb07a19e0c0",
+        "pdf:b6a7c762f8db:5c4d4a88f663",
+        "pdf:b6a7c762f8db:83b1a53b94ee",
+        "pdf:b6a7c762f8db:1a4bd9a41fdb",
+        "pdf:b6a7c762f8db:ecc1103b80f1",
+        "pdf:b6a7c762f8db:b1dd8d6c6d04",
+        "pdf:b6a7c762f8db:1f7e061011cb",
+        "pdf:b6a7c762f8db:90452f7f5212",
+        "pdf:b6a7c762f8db:67ceb9c45e27",
+        "pdf:b6a7c762f8db:f7f28eedd1bb",
+        "pdf:b6a7c762f8db:1f6b3973ec7c",
+        "pdf:b6a7c762f8db:45f1ae29345a",
+        "pdf:b6a7c762f8db:2850176772e9",
+        "pdf:b6a7c762f8db:91d58afd3877",
+        "pdf:b6a7c762f8db:2a637bf8c7b2",
+        "pdf:b6a7c762f8db:3e9ed5c0d5e9",
+        "pdf:b6a7c762f8db:33c1cb32ab5e",
+        "pdf:b6a7c762f8db:4b6570581159",
+        "pdf:b6a7c762f8db:368782fa9498",
+        "pdf:b6a7c762f8db:97579c914ed4",
+        "pdf:b6a7c762f8db:eeddd0f91a7b",
+        "pdf:b6a7c762f8db:c6ef37f0a48b",
+        "pdf:b6a7c762f8db:1a4a296bfe65",
+        "pdf:b6a7c762f8db:d039194ebce1",
+        "pdf:b6a7c762f8db:864c5f96bd10",
+        "pdf:b6a7c762f8db:3c2214af742c",
+        "pdf:b6a7c762f8db:c375a7651daa",
+        "pdf:b6a7c762f8db:be4571b49ab4",
+        "pdf:b6a7c762f8db:88701007681d",
+        "pdf:b6a7c762f8db:d9bf2b628375",
+        "pdf:b6a7c762f8db:630f0a423dee",
+        "pdf:b6a7c762f8db:1ad93e5257f2",
+        "pdf:b6a7c762f8db:e8cc13bea111",
+        "pdf:b6a7c762f8db:58eac64ff015",
+        "pdf:b6a7c762f8db:62c8fcbb8a03",
+        "pdf:b6a7c762f8db:88971bae3ca9",
+        "pdf:b6a7c762f8db:24fc5e6ad8af",
+        "pdf:b6a7c762f8db:bf883e50ddfc",
+        "pdf:b6a7c762f8db:040525879ab9",
+        "pdf:b6a7c762f8db:0536ccd68c99",
+        "pdf:b6a7c762f8db:9bf160b78a85",
+        "pdf:b6a7c762f8db:f30eb181f08c",
+        "pdf:b6a7c762f8db:e35c04fcae50",
+        "pdf:b6a7c762f8db:b5b4e37314e6",
+        "pdf:b6a7c762f8db:de262cb576ca",
+        "pdf:b6a7c762f8db:5abf3663b159",
+        "pdf:b6a7c762f8db:96b2638af609",
+        "pdf:b6a7c762f8db:17ad2222f031",
+        "pdf:b6a7c762f8db:1e832a3205e0",
+        "pdf:b6a7c762f8db:187597e16421",
+        "pdf:b6a7c762f8db:fb08e02746d5",
+        "pdf:b6a7c762f8db:34dc353be036",
+        "pdf:b6a7c762f8db:b1d5a953524f",
+        "pdf:b6a7c762f8db:483f0fa81eeb",
+        "pdf:b6a7c762f8db:6bd6b2ded320",
+        "pdf:b6a7c762f8db:8da235b66379",
+        "pdf:b6a7c762f8db:dc6787223251",
+        "pdf:b6a7c762f8db:0292cad40dcb",
+        "pdf:b6a7c762f8db:297dc287297c",
+        "pdf:b6a7c762f8db:d7c2e2cb6478",
+        "pdf:b6a7c762f8db:322516cd1355",
+        "pdf:b6a7c762f8db:b16f58af31a7",
+        "pdf:b6a7c762f8db:770160d775fd",
+        "pdf:b6a7c762f8db:c578ac2bf188",
+        "pdf:b6a7c762f8db:f27bb23a2a05",
+        "pdf:b6a7c762f8db:265805e47e93",
+        "pdf:b6a7c762f8db:c8330ce0ca0d",
+        "pdf:b6a7c762f8db:8a868dd39a84",
+        "pdf:b6a7c762f8db:acefcb9a329e",
+        "pdf:b6a7c762f8db:0a6be5854015",
+        "pdf:b6a7c762f8db:003731b6b3b3",
+        "pdf:b6a7c762f8db:998ed25ccb23",
+        "pdf:b6a7c762f8db:91d8eb22f4cc",
+        "pdf:b6a7c762f8db:1e5473b7a0af",
+        "pdf:b6a7c762f8db:6361b65c58d4",
+        "pdf:b6a7c762f8db:3c46e3e8425d",
+        "pdf:b6a7c762f8db:d0766b1de227",
+        "pdf:b6a7c762f8db:204a97a8ca0b",
+        "pdf:b6a7c762f8db:9edc5102cf4f",
+        "pdf:b6a7c762f8db:73996ab6a900",
+        "pdf:b6a7c762f8db:b0a865b99eb6",
+        "pdf:b6a7c762f8db:4bf197f380eb",
+        "pdf:b6a7c762f8db:4d489f238794",
+        "pdf:b6a7c762f8db:37b66eb5d14d",
+        "pdf:b6a7c762f8db:77ba1ece62b9",
+        "pdf:b6a7c762f8db:3620fa4f2130",
+        "pdf:b6a7c762f8db:0238b51ee4ec",
+        "pdf:b6a7c762f8db:5518ca9fcfbb",
+        "pdf:b6a7c762f8db:a90ce8f4df34",
+        "pdf:b6a7c762f8db:b4a3448958d0",
+        "pdf:b6a7c762f8db:c780510d5806",
+        "pdf:b6a7c762f8db:956d720aa1ab",
+        "pdf:b6a7c762f8db:6d66c18dfbca",
+        "pdf:b6a7c762f8db:93e9acecf4ee",
+        "pdf:b6a7c762f8db:d71d56c3b2f7",
+        "pdf:b6a7c762f8db:f12d72061103",
+        "pdf:b6a7c762f8db:c8775e4c596d",
+        "pdf:b6a7c762f8db:e3b0fc364f96",
+        "pdf:b6a7c762f8db:84c5208db500",
+        "pdf:b6a7c762f8db:cd7fac20cd67",
+        "pdf:b6a7c762f8db:375ae3be5829",
+        "pdf:b6a7c762f8db:5bc5fdf9eea9",
+        "pdf:b6a7c762f8db:0aba715ee136",
+        "pdf:b6a7c762f8db:aa642be8574e",
+        "pdf:b6a7c762f8db:74f72fee88a1",
+        "pdf:b6a7c762f8db:3d9a1ea993b1",
+        "pdf:b6a7c762f8db:ab0f8838980f",
+        "pdf:b6a7c762f8db:6edd6cd939f7",
+        "pdf:b6a7c762f8db:7170670095c8",
+        "pdf:b6a7c762f8db:63e5eb512808",
+        "pdf:b6a7c762f8db:8571426880bf",
+        "pdf:b6a7c762f8db:96a4963ad386",
+        "pdf:b6a7c762f8db:8fb6d0933bea",
+        "pdf:b6a7c762f8db:c839dda674b9",
+        "pdf:b6a7c762f8db:7adcf322b4ab",
+        "pdf:b6a7c762f8db:295016ae1c33",
+        "pdf:b6a7c762f8db:3ae77baa215c",
+        "pdf:b6a7c762f8db:95dce922b7cf",
+        "pdf:b6a7c762f8db:e7e1aabcec58",
+        "pdf:b6a7c762f8db:69983f6a9334",
+        "pdf:b6a7c762f8db:d90a0cd58779",
+        "pdf:b6a7c762f8db:be91231a460b",
+        "pdf:b6a7c762f8db:ea724922d75a",
+        "pdf:b6a7c762f8db:3292c24ca03a",
+        "pdf:b6a7c762f8db:ae212a330829",
+        "pdf:b6a7c762f8db:8fe4e7b588e4",
+        "pdf:b6a7c762f8db:adb98a383019",
+        "pdf:b6a7c762f8db:de91a80fe651",
+        "pdf:b6a7c762f8db:c1c88600e167",
+        "pdf:b6a7c762f8db:559eb03249ee",
+        "pdf:b6a7c762f8db:8089a1365354",
+        "pdf:b6a7c762f8db:e29edac69a1c",
+        "pdf:b6a7c762f8db:c360b82bfc8a",
+        "pdf:b6a7c762f8db:b38812b0c4c7",
+        "pdf:b6a7c762f8db:a4d4e4d013f1",
+        "pdf:b6a7c762f8db:c000f61d2dad",
+        "pdf:b6a7c762f8db:feb821fa7f28",
+        "pdf:b6a7c762f8db:1151bb302df0",
+        "pdf:b6a7c762f8db:bc8c8d78885d",
+        "pdf:b6a7c762f8db:ab3bff1a1647",
+        "pdf:b6a7c762f8db:2aa5af88a818",
+        "pdf:b6a7c762f8db:c4fb556ea4d2",
+        "pdf:b6a7c762f8db:1c5154b179e4",
+        "pdf:b6a7c762f8db:982f435c222a",
+        "pdf:b6a7c762f8db:2c98e358a4c7",
+        "pdf:b6a7c762f8db:11d238f6fbba",
+        "pdf:b6a7c762f8db:8238b47339f4",
+        "pdf:b6a7c762f8db:cb870c84df16",
+        "pdf:b6a7c762f8db:beae57f2eb91",
+        "pdf:b6a7c762f8db:2baabfb47a3f",
+        "pdf:b6a7c762f8db:6985bcfb7600",
+        "pdf:b6a7c762f8db:6484a8d5980d",
+        "pdf:b6a7c762f8db:ac8f30492678",
+        "pdf:b6a7c762f8db:761206b5f378",
+        "pdf:b6a7c762f8db:3e88b6b28c9b",
+        "pdf:b6a7c762f8db:775272e13180",
+        "pdf:b6a7c762f8db:103ba15c27c9",
+        "pdf:b6a7c762f8db:8d4dd0ca6e70",
+        "pdf:b6a7c762f8db:d6f9fc336a02",
+        "pdf:b6a7c762f8db:1b6dc2593503",
+        "pdf:b6a7c762f8db:996625d0d363",
+        "pdf:b6a7c762f8db:6b87a0d4544c",
+        "pdf:b6a7c762f8db:fa2b944a2c94",
+        "pdf:b6a7c762f8db:9b6331160db8",
+        "pdf:b6a7c762f8db:8f47d0df7539",
+        "pdf:b6a7c762f8db:79de4b136498",
+        "pdf:b6a7c762f8db:89dce83899ae",
+        "pdf:b6a7c762f8db:35abae027f00",
+        "pdf:b6a7c762f8db:16ceaa601312",
+        "pdf:b6a7c762f8db:8bd9bb016c18",
+        "pdf:b6a7c762f8db:4a7c83efacb7",
+        "pdf:b6a7c762f8db:9f1d8dbd4d80",
+        "pdf:b6a7c762f8db:38ebc4de26c8",
+        "pdf:b6a7c762f8db:dba44e9f390c",
+        "pdf:b6a7c762f8db:df4019e1846d",
+        "pdf:b6a7c762f8db:afe8608f8aac",
+        "pdf:b6a7c762f8db:821069c9a891",
+        "pdf:b6a7c762f8db:ff1a3a39aea7",
+        "pdf:b6a7c762f8db:037cc0cfa7bc",
+        "pdf:b6a7c762f8db:2494083bdc08",
+        "pdf:b6a7c762f8db:a72cf4983f55",
+        "pdf:b6a7c762f8db:f7616208d904",
+        "pdf:b6a7c762f8db:d012aec13139",
+        "pdf:b6a7c762f8db:b0b0179006c6",
+        "pdf:b6a7c762f8db:af56b8038add",
+        "pdf:b6a7c762f8db:0dd6a37d863d",
+        "pdf:b6a7c762f8db:30e7aece36d6",
+        "pdf:b6a7c762f8db:a8bd3c334cd9",
+        "pdf:b6a7c762f8db:77e4164f994b",
+        "pdf:b6a7c762f8db:82b0601bddee",
+        "pdf:b6a7c762f8db:4ec440e96c88",
+        "pdf:b6a7c762f8db:cf8ecc518498",
+        "pdf:b6a7c762f8db:7ee9d5a7e980",
+        "pdf:b6a7c762f8db:76d868eeaf4a",
+        "pdf:b6a7c762f8db:4f91181c5d1f",
+        "pdf:b6a7c762f8db:10e62bb2b953",
+        "pdf:b6a7c762f8db:68bc0f639e90",
+        "pdf:b6a7c762f8db:e3b17e8013bd",
+        "pdf:b6a7c762f8db:8e4e25710589",
+        "pdf:b6a7c762f8db:1fe3238a8884",
+        "pdf:b6a7c762f8db:3f72e0663ede",
+        "pdf:b6a7c762f8db:8028a47a3a9c",
+        "pdf:b6a7c762f8db:a5bc2ab56e30",
+        "pdf:b6a7c762f8db:1c4100ce68e5",
+        "pdf:b6a7c762f8db:d6a457792692",
+        "pdf:b6a7c762f8db:9fb07c93ad08",
+        "pdf:b6a7c762f8db:10f7d786e951",
+        "pdf:b6a7c762f8db:7f406f70f400",
+        "pdf:b6a7c762f8db:785c506ff720",
+        "pdf:b6a7c762f8db:946c8dbb7ca7",
+        "pdf:b6a7c762f8db:0eefd431040e",
+        "pdf:b6a7c762f8db:c76f5fea63fc",
+        "pdf:b6a7c762f8db:08a119c3f3ac",
+        "pdf:b6a7c762f8db:c7b925a0876e",
+        "pdf:b6a7c762f8db:5bd8b1cc3f1b",
+        "pdf:b6a7c762f8db:995382ba9d58",
+        "pdf:b6a7c762f8db:de707a4d86ad",
+        "pdf:b6a7c762f8db:e39ef246d5de",
+        "pdf:b6a7c762f8db:f765e8ffdc57",
+        "pdf:b6a7c762f8db:8a413fb6f330",
+        "pdf:b6a7c762f8db:f3132b7a076c",
+        "pdf:b6a7c762f8db:8a010693f348",
+        "pdf:b6a7c762f8db:57e13bd3eab6",
+        "pdf:b6a7c762f8db:b3b9c66480f2",
+        "pdf:b6a7c762f8db:9dadb4e3022c",
+        "pdf:b6a7c762f8db:02ffe90f7f64",
+        "pdf:b6a7c762f8db:0b926f336d1e",
+        "pdf:b6a7c762f8db:3de9ae1989c0",
+        "pdf:b6a7c762f8db:13a7a0b3c386",
+        "pdf:b6a7c762f8db:6a7740e055e3",
+        "pdf:b6a7c762f8db:ab2b7d88a779",
+        "pdf:b6a7c762f8db:2e759ea36ed1",
+        "pdf:b6a7c762f8db:43e46677d733",
+        "pdf:b6a7c762f8db:c0368658f240",
+        "pdf:b6a7c762f8db:61c8457a255f",
+        "pdf:b6a7c762f8db:c127c1a95bfc",
+        "pdf:b6a7c762f8db:0513a4b744e4",
+        "pdf:b6a7c762f8db:42971476285c",
+        "pdf:b6a7c762f8db:4fdf55c6d82c",
+        "pdf:b6a7c762f8db:00099565646a",
+        "pdf:b6a7c762f8db:72736799efc8",
+        "pdf:b6a7c762f8db:b6b2d93e349c",
+        "pdf:b6a7c762f8db:f6f92bd06cbd",
+        "pdf:b6a7c762f8db:f8a905ca1a4e",
+        "pdf:b6a7c762f8db:d6b2b80d2f7c",
+        "pdf:b6a7c762f8db:f665b874be18",
+        "pdf:b6a7c762f8db:54dda7a6a0ca",
+        "pdf:b6a7c762f8db:3bb26be7a9d2",
+        "pdf:b6a7c762f8db:7b5a306e27d3",
+        "pdf:b6a7c762f8db:4faae8cefee4",
+        "pdf:b6a7c762f8db:3e7c3950bafc",
+        "pdf:b6a7c762f8db:abf039c252b6",
+        "pdf:b6a7c762f8db:6dc224cf0688",
+        "pdf:b6a7c762f8db:28755d61874e",
+        "pdf:b6a7c762f8db:331fa1f6baed",
+        "pdf:b6a7c762f8db:8ca98f0bc674",
+        "pdf:b6a7c762f8db:ddd89d97f536",
+        "pdf:b6a7c762f8db:2f614df6be32",
+        "pdf:b6a7c762f8db:f339a6d00837",
+        "pdf:b6a7c762f8db:d94cf3deaf2c",
+        "pdf:b6a7c762f8db:97acac8f5af2",
+        "pdf:b6a7c762f8db:83ef551e90f2",
+        "pdf:b6a7c762f8db:e5829bf1e47e",
+        "pdf:b6a7c762f8db:329d71ddef42",
+        "pdf:b6a7c762f8db:16361fb475ee",
+        "pdf:b6a7c762f8db:b4763b531f0c",
+        "pdf:b6a7c762f8db:1d7b2bfa0d38",
+        "pdf:b6a7c762f8db:6ff28fe51ac9",
+        "pdf:b6a7c762f8db:05a503563b11",
+        "pdf:b6a7c762f8db:cc40f6e0d173",
+        "pdf:b6a7c762f8db:3fb0b38675de",
+        "pdf:b6a7c762f8db:0f3f88f78722",
+        "pdf:b6a7c762f8db:ccb0b05954cc",
+        "pdf:b6a7c762f8db:ed29f5662fcf",
+        "pdf:b6a7c762f8db:639ca72b8bc5",
+        "pdf:b6a7c762f8db:a41d6d17c84d",
+        "pdf:b6a7c762f8db:faf2ca915d64",
+        "pdf:b6a7c762f8db:3ad8376c8130",
+        "pdf:b6a7c762f8db:4fe4a12ef97d",
+        "pdf:b6a7c762f8db:37d1bcdaee0f",
+        "pdf:b6a7c762f8db:28a8c30af30f",
+        "pdf:b6a7c762f8db:ebcf4ddebc9b",
+        "pdf:b6a7c762f8db:2fca8e7cd12e",
+        "pdf:b6a7c762f8db:d2b8ee2cc7d5",
+        "pdf:b6a7c762f8db:fc950b131da5",
+        "pdf:b6a7c762f8db:a76011dc1e0f",
+        "pdf:b6a7c762f8db:fe45acf97d02",
+        "pdf:b6a7c762f8db:edcf80b45b68",
+        "pdf:b6a7c762f8db:cd95ef150f3f",
+        "pdf:b6a7c762f8db:1c0800404039",
+        "pdf:b6a7c762f8db:24d3744dddd2",
+        "pdf:b6a7c762f8db:9819d046f731",
+        "pdf:b6a7c762f8db:fd326875a551",
+        "pdf:b6a7c762f8db:82ca09a85191",
+        "pdf:b6a7c762f8db:cd4530b20239",
+        "pdf:b6a7c762f8db:25501ba6d27c",
+        "pdf:b6a7c762f8db:1ea559e9ebe8",
+        "pdf:b6a7c762f8db:c6aae2082dee",
+        "pdf:b6a7c762f8db:77251359dfab",
+        "pdf:b6a7c762f8db:1dfafe6cd192",
+        "tau:7623:2026:body:terms:8026588cd798"
+      ]
+    },
+    {
+      "gap_id": "remaining-course-notes",
+      "description": "Remaining enrollment rules, non-offered courses and catalog restrictions require individual interpretation; no unsupported assumptions made.",
+      "source_ids": [
+        "tau:7623:2026:body:hesbernosaf:460efa685c14",
+        "tau:7623:2026:rama:7:kurs:0555-1101:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:8:kurs:0555-1140:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:8:kurs:0555-1820:hearakurs:f73524a2b114",
+        "tau:7623:2026:rama:8:kurs:0555-1132:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:9:kurs:0555-2106:hearakurs:7dad28e6a898",
+        "tau:7623:2026:rama:11:kurs:0555-4422:hearakurs:b6f6e1052028",
+        "tau:7623:2026:rama:11:kurs:0555-3190:hearakurs:255f37d15a90",
+        "tau:7623:2026:rama:12:kurs:0555-3261:hearakurs:f73524a2b114",
+        "tau:7623:2026:rama:12:kurs:0555-3190:hearakurs:255f37d15a90",
+        "tau:7623:2026:rama:12:kurs:0555-4422:hearakurs:b6f6e1052028",
+        "tau:7623:2026:rama:13:kurs:0555-4100:hearakurs:d6306d301a19",
+        "tau:7623:2026:rama:5:hesber:39f45f8c1f60",
+        "tau:7623:2026:rama:15:hesber:04f583d3d4f1",
+        "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:15:kurs:0555-3170:hearakurs:2cfb8f391eb4",
+        "tau:7623:2026:rama:15:kurs:0555-4510:hearakurs:a24d60e2c1b5",
+        "tau:7623:2026:rama:15:kurs:0555-4575:hearakurs:bbd2a7001f1e",
+        "tau:7623:2026:rama:15:kurs:0555-3110:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:15:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-3240:hearakurs:4d46e4c0b291",
+        "tau:7623:2026:rama:15:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:15:kurs:0555-4520:hearakurs:f5de9472faef",
+        "tau:7623:2026:rama:15:kurs:0555-4530:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:15:kurs:0555-4560:hearakurs:61cb5c100f40",
+        "tau:7623:2026:rama:15:kurs:0555-4561:hearakurs:f0759e19f3b8",
+        "tau:7623:2026:rama:15:kurs:0555-4562:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:15:kurs:0555-4563:hearakurs:f02bb7fb5495",
+        "tau:7623:2026:rama:15:kurs:0555-4565:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:15:kurs:0555-4570:hearakurs:07ac793942c6",
+        "tau:7623:2026:rama:15:kurs:0555-4576:hearakurs:a6dfc7577d13",
+        "tau:7623:2026:rama:15:kurs:0555-4712:hearakurs:a41d23e5bcce",
+        "tau:7623:2026:rama:15:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:15:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:15:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:15:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:15:kurs:0555-3100:idkunkurs:46b047d51308",
+        "tau:7623:2026:rama:21:hesber:1c6a215a413e",
+        "tau:7623:2026:rama:21:kurs:0555-3160:hearakurs:8aa4706e474e",
+        "tau:7623:2026:rama:21:kurs:0555-4750:hearakurs:553c4d144a12",
+        "tau:7623:2026:rama:21:kurs:0555-4760:hearakurs:4f6f8f38e544",
+        "tau:7623:2026:rama:21:kurs:0555-2407:hearakurs:e6a6bba9c2f0",
+        "tau:7623:2026:rama:21:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:21:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:21:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4510:hearakurs:a24d60e2c1b5",
+        "tau:7623:2026:rama:21:kurs:0555-4530:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:21:kurs:0555-4550:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:21:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4610:hearakurs:270ddc89b5cc",
+        "tau:7623:2026:rama:21:kurs:0555-4630:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:21:kurs:0555-4711:hearakurs:fde2111d3c98",
+        "tau:7623:2026:rama:21:kurs:0555-4712:hearakurs:a41d23e5bcce",
+        "tau:7623:2026:rama:21:kurs:0555-4715:hearakurs:e13e2d6683b6",
+        "tau:7623:2026:rama:21:kurs:0555-4716:hearakurs:fd688bba4451",
+        "tau:7623:2026:rama:21:kurs:0555-4717:hearakurs:b5798a9bafb2",
+        "tau:7623:2026:rama:21:kurs:0555-4718:hearakurs:0f2e34de997a",
+        "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:21:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:21:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:21:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:21:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:21:kurs:0555-3100:idkunkurs:46b047d51308",
+        "tau:7623:2026:rama:22:hesber:c89780b6d9aa",
+        "tau:7623:2026:rama:22:kurs:0555-2407:hearakurs:e6a6bba9c2f0",
+        "tau:7623:2026:rama:22:kurs:0555-3140:hearakurs:259856c6891d",
+        "tau:7623:2026:rama:22:kurs:0555-4450:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:22:kurs:0555-4711:hearakurs:fde2111d3c98",
+        "tau:7623:2026:rama:22:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:22:kurs:0555-3122:hearakurs:e651f8e629f6",
+        "tau:7623:2026:rama:22:kurs:0555-3160:hearakurs:8aa4706e474e",
+        "tau:7623:2026:rama:22:kurs:0555-4000:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:22:kurs:0555-4432:hearakurs:bfacb894b494",
+        "tau:7623:2026:rama:22:kurs:0555-4452:hearakurs:85a6a6aec0cc",
+        "tau:7623:2026:rama:22:kurs:0555-4555:hearakurs:2c2b0d15e3d9",
+        "tau:7623:2026:rama:22:kurs:0555-4713:hearakurs:51d82d627b9c",
+        "tau:7623:2026:rama:22:kurs:0555-4720:hearakurs:fa127df6f5c1",
+        "tau:7623:2026:rama:22:kurs:0512-2510:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:22:kurs:0512-2532:hearakurs:e0101fc83a70",
+        "tau:7623:2026:rama:22:kurs:0512-4138:hearakurs:b8d9d4655e03",
+        "tau:7623:2026:rama:22:kurs:0542-4224:hearakurs:ef21a1172687",
+        "tau:7623:2026:rama:22:kurs:0542-4620:hearakurs:a5d2f84c36b3",
+        "tau:7623:2026:rama:22:kurs:0542-4621:hearakurs:0e723b8d9af7",
+        "tau:7623:2026:rama:22:kurs:0542-4624:hearakurs:f7133a379f67",
+        "tau:7623:2026:rama:22:kurs:0542-4722:hearakurs:fd1d30d6df7a",
+        "tau:7623:2026:rama:22:kurs:0509-4010:hearakurs:0c986f114ee0",
+        "tau:7623:2026:rama:22:kurs:0555-3100:idkunkurs:46b047d51308"
+      ]
+    },
+    {
+      "gap_id": "hour-credit-metric",
+      "description": "Official 190 semester hours (lecture/tutorial/lab) and 184–190 weighted credits are distinct; generic total check sums weighted credits against semester-hour target. Keep both original values; no waiver. Course 0555-4450 is listed with 4 hours and blank weighted credits; do not infer weight. Generic courses-known and totals checks fail on this row.",
+      "source_ids": [
+        "tau:7623:2026:body:hesbernosaf:460efa685c14",
+        "tau:7623:2026:rama:15:kurs:0555-4450",
+        "tau:7623:2026:rama:21:kurs:0555-4450",
+        "tau:7623:2026:rama:22:kurs:0555-4450"
+      ]
+    },
+    {
+      "gap_id": "overlapping-track-counting",
+      "description": "Ordinary elective pool and three track views overlap. Current generic category validator treats these as multiple countable buckets. Need nested/non-counting track membership and a unique course allocation before enabling planning.",
+      "source_ids": [
+        "tau:7623:2026:rama:15:hesber:04f583d3d4f1",
+        "tau:7623:2026:rama:21:hesber:1c6a215a413e",
+        "tau:7623:2026:rama:22:hesber:c89780b6d9aa",
+        "tau:7623:2026:rama:5:hesber:39f45f8c1f60"
+      ]
+    },
+    {
+      "gap_id": "early-elective-repository",
+      "description": "Actual generic offline draft build omitted all early-year electives (0 repository rows); the creative lab is officially available in years 1–2. Main board alone cannot implement this requirement. A per-window category containing only the lab would survive filtering, but duplicating it in the existing main pool fails double-counting; removing it from the main pool loses official late-year eligibility and the shared 10-course/40-hour quota. A source-specific placement projection on the same canonical course, with one degree-level elective count and verified programming prerequisite, is needed.",
+      "source_ids": [
+        "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:22:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:31:hesber:34f53eafcb6e",
+        "tau:7623:2026:rama:31:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:32:hesber:cebdc51295ae",
+        "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428"
+      ]
+    }
+  ]
+}
