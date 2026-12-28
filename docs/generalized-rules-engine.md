@@ -22,7 +22,7 @@ to live by this work; every program still passes its own live gate
 
 ## Already data-driven (no per-program code)
 
-- **Evaluator**: 9 of 13 kinds are interpreted generically —
+- **Evaluator**: 10 of 14 kinds are interpreted generically —
   `mutually_exclusive` (overlap pairs, incl. reported external counterparts),
   `equivalent_to` (same course under different numbers, e.g. ME
   0542-1510 ≡ 0509-1510: selecting two equivalents together fails as a
@@ -126,8 +126,8 @@ to live by this work; every program still passes its own live gate
 `shared/planner/degree-rule-schema.ts` adds the missing typed contract
 without touching the evaluator or any existing file:
 
-- `DEGREE_RULE_KINDS` (13, mirrors `app/degrees/spec.py`),
-  `EVALUATED_DEGREE_RULE_KINDS` (9), `EARLY_WINDOW_DEGREE_RULE_KINDS` (3),
+- `DEGREE_RULE_KINDS` (14, mirrors `app/degrees/spec.py`),
+  `EVALUATED_DEGREE_RULE_KINDS` (10), `EARLY_WINDOW_DEGREE_RULE_KINDS` (5),
   `SUPPORTED_RULE_PARAMS` per evaluated kind.
 - `validateDegreeRule` / `classifyDegreeRule` / `summarizeDegreeRules`:
   structural validation plus the five-way classification above. Shape checks
@@ -177,3 +177,17 @@ layer the next steps build on.
 5. **CS program as the generalization proof**: spec + categories + rules
    only; any new program-keyed code it forces is the remaining hardcoded
    surface to extract. Still behind its own live gate before opening.
+
+
+### Same-semester course groups
+
+`same_semester` has distinct course IDs and a nonempty, unique positive
+`semesters` ordinal list. It rejects a proven split or out-of-window placement;
+historical or incomplete placement evidence requires review. Extra params
+block a pass, even when the structural condition succeeds. IE's official
+concurrent lecture/lab rule has an unmodeled cohort allocation, so it is
+not labeled enforced. Flexible mandatory default grouping uses the common
+program/official offering intersection and reports unresolved groups. The
+early window carries the rule only when every member and a permitted ordinal
+are present. Atomic interactive pair moves and personal cohort evidence remain
+separate requirements, not guaranteed by this rule.

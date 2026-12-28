@@ -14,6 +14,7 @@ from app.analysis.program_requirements import _get_unified_categories
 from app.degrees.checks import CheckResult
 from app.degrees.offering_windows import offering_window_ordinals, window_semesters
 from app.degrees.registry import load_institution
+from app.degrees.metric_audit import CatalogScope, ResolvedTotalRule, ScopedFacts, audit_selection_total
 from app.degrees.spec import DegreeSpec, spec_to_program
 
 WARN = "warn:"
@@ -159,8 +160,40 @@ def check_mandatory_offered(spec: DegreeSpec, facts: dict) -> CheckResult:
     return _result("mandatory_offered", problems)
 
 
+def _check_explicit_totals(spec: DegreeSpec, facts: dict, catalog_scope: CatalogScope | None) -> CheckResult:
+    """Exact total only for a forced complete selection. Variable elective pools
+    and rule interactions need an actual feasibility model, not a greedy guess.
+    """
+    declared = spec.total_metric
+    if catalog_scope is None or catalog_scope != declared.scope:
+        return _result("totals", ["cannot compute explicit total: catalog scope missing or mismatched"])
+    if spec.source_conflicts:
+        return _result("totals", ["cannot compute explicit total: unresolved official source conflicts"])
+    ids = [m.course_id for m in spec.mandatory_courses]
+    if spec.general_requirement or spec.group_minimums or spec.course_rules:
+        return _result("totals", ["cannot compute explicit total: general/group/course rules require feasibility audit"])
+    for cat in spec.categories:
+        if cat.min_credits is not None or cat.max_credits is not None:
+            return _result("totals", [f"cannot compute explicit total: category {cat.category_id} has unscoped metric bounds"])
+        if (cat.min_courses or 0) != len(cat.course_ids) or (
+            cat.max_courses is not None and cat.max_courses < len(cat.course_ids)
+        ):
+            return _result("totals", [f"cannot compute explicit total: variable selection in category {cat.category_id} requires feasibility audit"])
+        ids.extend(cat.course_ids)
+    # The legacy extra_credits supplement is deliberately ignored on this path.
+    rule = ResolvedTotalRule(
+        scope=declared.scope, metric=declared.metric, minimum=spec.total_required_credits,
+        maximum=spec.total_required_credits, source_ids=tuple(declared.source_ids),
+    )
+    audit = audit_selection_total(rule, ScopedFacts(catalog_scope, facts), ids, selection_complete=True)
+    if audit.status == "passes_total":
+        return _result("totals", [])
+    return _result("totals", [f"explicit {audit.metric}: {p}" for p in audit.problems])
+
+
 def check_totals(
-    spec: DegreeSpec, facts: dict, extra_credits: Optional[dict[str, float]] = None
+    spec: DegreeSpec, facts: dict, extra_credits: Optional[dict[str, float]] = None,
+    *, catalog_scope: CatalogScope | None = None,
 ) -> CheckResult:
     """Minimum required credits must fit the total, and a full selection must reach it.
 
@@ -173,6 +206,8 @@ def check_totals(
     exceeding the containing minimum adds to required, never the whole minimum again.
     reachable = mandatory + every category course + the general requirement's capped amount.
     """
+    if spec.total_metric is not None:
+        return _check_explicit_totals(spec, facts, catalog_scope)
     extra = extra_credits or {}
     problems: list[str] = []
 
@@ -296,6 +331,7 @@ def check_rules_enforced(
                              "admission_interview"},
         "offering_window": {"semesters", "max_courses"},
         "annual": {"semesters"},
+        "same_semester": {"semesters"},
         "study_duration": {"max_semesters", "semesters", "years"},
         "load_limit": {"max_courses", "scope", "max_per_semester",
                        "min_load_fraction_without_approval"},
@@ -323,6 +359,11 @@ def check_rules_enforced(
             "year_restriction": bool(ids) and bool(
                 {"years", "from_semester"} & set(params)),
             "offering_window": bool(ids) and bool(params.get("semesters")),
+            "same_semester": distinct and len(ids) >= 2
+                             and isinstance(params.get("semesters"), list)
+                             and bool(params.get("semesters"))
+                             and all(type(n) is int and n > 0 for n in params.get("semesters", []))
+                             and len(set(params.get("semesters", []))) == len(params.get("semesters", [])),
             "annual": distinct and isinstance(params.get("semesters"), list)
                       and len(params["semesters"]) >= 2,
             "study_duration": bool(
@@ -394,6 +435,8 @@ def check_board_carries_requirements(spec: DegreeSpec) -> CheckResult:
     category beside it). A dropped requirement stays red until the board carries it --
     never a silent drop.
     """
+    if spec.total_metric is not None:
+        return _result("board_carries_requirements", ["explicit total metric cannot reach the legacy runtime yet"])
     problems: list[str] = []
     program = spec_to_program(spec)
     reqs = program["requirements"]

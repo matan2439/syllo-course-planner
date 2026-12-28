@@ -58,10 +58,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROGRAM_ID = "industrial_engineering_2027"
 
-# Both window boards are committed; the registry's boardJsonFile semester
-# board is not (data/parsed_json/ is gitignored, only ME's is force-added --
-# same pin as CS/EE).
-KNOWN_MISSING_SOURCES = {"semester_board"}
+# All spec/evidence/board sources, including the generated engineering-only artifact, are committed.
+KNOWN_MISSING_SOURCES = set()
 
 # Cluster pools plus the nested official minimums as generic categories:
 # 24 ש"ס from the three clusters, at least 15 of them core-tagged. The
@@ -79,7 +77,7 @@ KNOWN_CATEGORIES = {
 # two program rules. duration-8-semesters is enforced_by="board" like ME/EE
 # (the boards cover exactly 8 semesters); the other eight stay "none" --
 # six faculty-wide ones ME also leaves unenforced, the concurrent pair
-# (registrar corequisite data exists, no same-semester evaluator), and the
+# (same-semester evaluator exists; individual cohort allocation still unknown), and the
 # nano-satellites faculty elective (no course code to enforce against).
 KNOWN_UNENFORCED_RULES = {
     "load-min-75pct-approval",
@@ -320,11 +318,24 @@ def test_boards_carry_the_spec_as_generic_data():
         "year_2_semester_a": 6, "year_2_semester_b": 6}
     assert {sid: len([1 for s, _ in placed["main"] if s == sid])
             for sid in {s for s, _ in placed["main"]}} == {
-        "year_3_semester_a": 6, "year_3_semester_b": 5,
+        "year_3_semester_a": 5, "year_3_semester_b": 6,
         "year_4_semester_a": 3, "year_4_semester_b": 1}
     all_placed = [c for rows in placed.values() for _, c in rows]
     assert {c["course_id"] for c in all_placed} == {
         m.course_id for m in spec.mandatory_courses}
+    pair_ids = {"0571-4126", "0571-4152"}
+    pair_placements = [(sid, c) for sid, c in placed["main"] if c["course_id"] in pair_ids]
+    assert len(pair_placements) == 2
+    assert len({sid for sid, _ in pair_placements}) == 1
+    assert pair_placements[0][0] in {"year_3_semester_a", "year_3_semester_b"}
+    assert all(set(c["effective_allowed_semesters"]) == {"year_3_semester_a", "year_3_semester_b"} for _, c in pair_placements)
+    pair = next(r for r in main["metadata"]["degree_rules"] if r["rule_id"] == "concurrent-0571-4126-0571-4152")
+    assert pair["kind"] == "same_semester" and pair["enforced_by"] == "none"
+    assert pair["params"] == {"semesters": [5, 6], "cohort_split": "half the class in semester 5, half in semester 6"}
+    assert not any(r["rule_id"] == pair["rule_id"] for r in early["metadata"]["degree_rules"])
+    parsed = json.loads((DATA / "parsed_json" / _program().board_json_file).read_text(encoding="utf-8"))
+    assert {c["course_id"]: sem["semester_id"] for sem in parsed["semesters"] for c in sem["courses"]} == {
+        c["course_id"]: sid for sid, c in placed["main"]}
     assert all(c.get("name_he") and c.get("weekly_hours") for c in all_placed)
     assert not [c for c in all_placed if c.get("assessment_type")]
     repository = main["metadata"]["program_repository_courses"]

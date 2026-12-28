@@ -12,6 +12,7 @@ from typing import Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.degrees.registry import ProgramEntry, load_institution
+from app.degrees.metric_audit import CatalogScope, Metric
 
 ROOT = Path(__file__).resolve().parents[2]
 DEGREES_DIR = ROOT / "data" / "degrees"
@@ -79,7 +80,7 @@ CoverageEntry = Union[MappedTo, NotPlanningRule]
 
 RuleKind = Literal[
     "equivalent_to", "prerequisite_substitute", "year_restriction", "cohort_restriction",
-    "offering_window", "annual", "general_requirement_exemption",
+    "offering_window", "annual", "same_semester", "general_requirement_exemption",
     # "N courses from K different categories" (e.g. TAU EE: 4 core courses from 4 tracks).
     # params: min_courses, min_distinct_categories, category_members {category_id: [course ids]}.
     "distinct_categories",
@@ -154,6 +155,20 @@ class SourceConflict(_Strict):
     sources: list[str]
 
 
+class ExplicitTotalMetric(_Strict):
+    """An explicitly resolved *exact* total, for the offline audit only."""
+    scope: CatalogScope
+    metric: Metric
+    comparison: Literal["exact"]
+    source_ids: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _source_present(self):
+        if any(not source.strip() for source in self.source_ids):
+            raise ValueError("each total metric source must be named")
+        return self
+
+
 class DegreeSpec(_Strict):
     """A degree's requirements in the one generic format.
 
@@ -173,6 +188,9 @@ class DegreeSpec(_Strict):
     institution: str
     source_year: int
     total_required_credits: float
+    # The numeric legacy field is unchanged; an explicit contract is opt-in.
+    # This slice does not model normative intervals or ambiguous source ranges.
+    total_metric: ExplicitTotalMetric | None = None
     degree_years: int = Field(default=4, ge=3, le=6)
     catalog_year_policy: Optional[CatalogYearPolicy] = None
     mandatory_courses: list[MandatoryCourse]
@@ -188,6 +206,27 @@ class DegreeSpec(_Strict):
     source_conflicts: list[SourceConflict] = []
     course_rules: list[CourseRule] = []
     known_gaps: list[KnownGap] = []
+
+    @model_validator(mode="before")
+    @classmethod
+    def _explicit_total_number(cls, raw):
+        if isinstance(raw, dict) and raw.get("total_metric") is not None:
+            if type(raw.get("total_required_credits")) not in (int, float):
+                raise ValueError("explicit total requires a numeric target")
+        return raw
+
+    @model_validator(mode="after")
+    def _total_metric_scope(self):
+        if self.total_metric is not None:
+            from math import isfinite
+            scope = self.total_metric.scope
+            if (scope.institution, scope.program_id, scope.source_year) != (
+                self.institution, self.program_id, self.source_year
+            ):
+                raise ValueError("total metric scope disagrees with spec")
+            if not isfinite(self.total_required_credits) or self.total_required_credits < 0:
+                raise ValueError("explicit total must be finite and nonnegative")
+        return self
 
     @model_validator(mode="after")
     def _distinct_category_rules(self):
@@ -251,6 +290,8 @@ def write_spec(spec: DegreeSpec, path: Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = spec.model_dump(mode="json")
+    if data.get("total_metric") is None:
+        data.pop("total_metric", None)
     # Unstated caps stay absent from the file (like the legacy emission), so
     # rewriting a shipped spec does not add null max_* noise to every category.
     for cat in data.get("categories", []):
@@ -301,6 +342,8 @@ def spec_to_program(spec: DegreeSpec) -> dict:
     Only legacy pieces are emitted: mandatory_courses (all years) is not part of the
     enriched dict, which points at its Y3/Y4 courses file via legacy requirements.
     """
+    if spec.total_metric is not None:
+        raise ValueError("explicit total metric cannot reach the legacy runtime yet")
     legacy = spec.legacy
     cats = {c.category_id: c for c in spec.categories}
 

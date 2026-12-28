@@ -15,7 +15,7 @@ maps the rule layer in detail.
 | Categories, min/max courses/credits, groups | spec `categories[]` (`min_courses`, `min_credits`, `max_courses`, `max_credits`, `group`), `group_minimums` (+ `group_legacy_keys` only for a migrated program keeping its legacy key names, e.g. ME `core`) | planner category goals (incl. cap-only categories), requirement recompute, UI sidebar (`ui.sidebar_order`) |
 | שאר רוח / general requirement | spec `general_requirement` (+ per-program verified catalog) | general-requirement pool, placeholders until verified |
 | Double counting | spec `double_counting`, `allowed_double_counted` | consistency check |
-| Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 13 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (9 kinds today), planner severity from schema |
+| Course rules (overlap, windows, distinct tracks, …) | spec `course_rules[]`: 14 kinds, `params`, `source_ids`, `enforced_by` | `shared/planner/degree-rules.ts` evaluator (10 kinds today), planner severity from schema |
 | Prerequisites, equivalences, substitutes | course facts + `equivalent_to` / `prerequisite_substitute` / `prerequisite_policy` rules | prerequisite enforcement (facts-driven); `equivalent_to` evaluator fails selecting two equivalents together; substitute/policy rules explain themselves in `needs_review` until a prerequisite-graph/recognition/status model exists |
 | Assessment / grade history | course facts (syllabus summaries, averages) | course details; missing = stated "לא ידוע", never invented |
 | Evidence + coverage | `evidence.json`, spec `coverage`, `known_gaps`, `source_conflicts` | `degree.py check` coverage/freshness/consistency/plannability |
@@ -144,7 +144,7 @@ must keep legacy key names declares them as spec data (`group_legacy_keys`, ME
 `core` → `core_courses_total_min`/`core_categories`), with `spec_to_program`
 output pinned byte-identical for ME/EE/CS. Evaluator branches for
 `annual`/`study_duration`/`load_limit`/`equivalent_to`/`cohort_restriction`
-are in (9 of 13 kinds evaluated, the other 4 — `language_requirement`,
+are in (10 of 14 kinds evaluated, the other 4 — `language_requirement`,
 `prerequisite_substitute`, `general_requirement_exemption`,
 `prerequisite_policy` — explanatory only;
 see `docs/generalized-rules-engine.md`), with
@@ -179,3 +179,8 @@ course identities and foreign keys, source evidence, repository/session ID
 boundaries, and planner round-trips are tested. In particular a prefixed
 program ID is recognized by registry validation but not all runtime paths
 or Windows filesystem paths yet; no foreign program was enabled by this change.
+
+
+The `same_semester` rule adds structural validation for simultaneous courses;
+personal cohort conditions still need evidence. IE is draft-only until those
+and the other source/readiness gaps are resolved.
