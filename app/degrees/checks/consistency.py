@@ -329,7 +329,9 @@ def check_rules_enforced(
                 {"max_semesters", "semesters", "years"} & set(params)),
             "load_limit": bool(
                 {"max_courses", "max_per_semester",
-                 "min_load_fraction_without_approval"} & set(params)),
+                 "min_load_fraction_without_approval",
+                 "max_timetable_overlap_hours_without_approval",
+                 "exam_overlap_requires_approval"} & set(params)),
             "cohort_restriction": distinct and bool(ids) and bool(params),
         }[rule.kind]
         if not shape_ok:

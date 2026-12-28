@@ -15,6 +15,7 @@ describe('/programs', () => {
       // No "שינוי" university link while a single university is supported.
       '/planner', // mechanical 2027 (default program, no query)
       '/planner?program=electrical_engineering_2027',
+      '/planner?program=computer_science_2027', // live since 2026-12-28
     ])
     // No dead-end links to programs whose board does not ship.
     expect(links.some((href) => href?.includes('2025'))).toBe(false)

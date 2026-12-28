@@ -36,9 +36,10 @@ evaluator), evidence/coverage, known gaps, boards, live gate.
 Exit 0 only when everything including live is done; it never opens a program.
 
 Today: ME live 9/10 (spec rules mostly not carried to its board — the known
-asymmetry), EE live 9/10 since 2026-12-28 (unenforced rules waived by owner decision, RELEASE.md beside its spec), CS draft 7/10
-(rules, gaps, live gate), IE draft 7/10 (rules, gaps, live gate; boards,
-verified שאר רוח pool and registrar prerequisites are in).
+asymmetry), EE live 9/10 and CS live 9/10 since 2026-12-28 (unenforced rules
+waived by owner decision, RELEASE.md beside each spec; CS known gaps closed
+into recorded rules), IE draft 7/10 (rules, gaps, live gate; boards, verified
+שאר רוח pool and registrar prerequisites are in).
 
 ## Synthetic end-to-end proof (one degree, every layer)
 

@@ -155,6 +155,11 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   // Course-count caps over the listed courses (degree or per semester).
   // A minimum load fraction is recognized but uncheckable without a
   // full-load baseline and approval state, so it never passes.
+  // Registration-overlap bounds (max_timetable_overlap_hours_without_approval,
+  // exam_overlap_requires_approval) are validated as a sound shape below but
+  // deliberately stay unmodeled params: the context carries no lesson/exam
+  // times, so such a rule classifies evaluated_with_unmodeled_params and
+  // stays needs_review, never a fabricated pass.
   load_limit: ['max_courses', 'scope', 'max_per_semester', 'min_load_fraction_without_approval'],
   // Recognized eligibility conditions. The time window (semesters/years)
   // is checked against placements and can fail; the personal conditions
@@ -488,9 +493,15 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       const {
         max_courses: maxCourses, scope, max_per_semester: maxPerSemester,
         min_load_fraction_without_approval: minFraction,
+        max_timetable_overlap_hours_without_approval: maxOverlap,
+        exam_overlap_requires_approval: examOverlap,
       } = params;
       if (ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
-          (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined) ||
+          (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined &&
+           maxOverlap === undefined && examOverlap === undefined) ||
+          (maxOverlap !== undefined &&
+           !(typeof maxOverlap === 'number' && Number.isFinite(maxOverlap) && maxOverlap >= 0)) ||
+          (examOverlap !== undefined && examOverlap !== true) ||
           (maxCourses !== undefined && !isNonnegativeInteger(maxCourses)) ||
           (maxPerSemester !== undefined && !isNonnegativeInteger(maxPerSemester)) ||
           (minFraction !== undefined &&
@@ -504,7 +515,7 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
           // otherwise the counted set is undefined, not "every course".
           (!ids.size && (maxCourses !== undefined || maxPerSemester !== undefined) &&
            params.course_level === undefined)) {
-        return malformed('load_limit needs a valid bound (max_courses+scope, max_per_semester, or min_load_fraction_without_approval) over an identified course set');
+        return malformed('load_limit needs a valid bound (max_courses+scope, max_per_semester, min_load_fraction_without_approval, or a registration-overlap bound) over an identified course set');
       }
       return classified();
     }

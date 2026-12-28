@@ -106,6 +106,13 @@ KNOWN_CROSS_WINDOW_PLACEMENT = {
 # section 4, "No mapping needed"), so the prerequisite is satisfiable as listed.
 # Pinned so a new retired reference is a visible finding, not a silent one.
 KNOWN_RETIRED_EXTERNAL_PREREQS = {
+    # CS went live 2026-12-28 (owner waiver on unenforced rules, RELEASE.md
+    # beside its spec). 0365-1102 and 0510-7401 sit in "any" groups with
+    # current alternatives, so those requirements are satisfiable as listed;
+    # 0671-1001 is the sole prerequisite of the שאר רוח course 0671-2063,
+    # which stays blocked until an equivalence or waiver is recorded.
+    # Pins moved here from test_cs_live_gate_readiness.py.
+    "computer_science_2027": {"0365-1102", "0510-7401", "0671-1001"},
     # EE retired references (moved from test_ee_live_gate_readiness.py):
     # 0509-1824/0509-1843/0509-1845/0512-3632 have approved equivalences;
     # 0509-1846/0512-2507/0512-2509/0512-2526/0512-2531/0671-1035 need none
@@ -297,8 +304,9 @@ def test_no_duplicate_course_codes(program):
     )
 
     # Categories partition the repository, except a course the spec explicitly
-    # lists in allowed_double_counted (EE multi-track courses sit in several
-    # track categories by design): the duplicated set must be exactly that
+    # lists in allowed_double_counted (EE multi-track courses and CS
+    # math-elective courses sit in several categories by design): the
+    # duplicated set must be exactly that
     # documented list, none listed but absent from the repository, none
     # uncategorized.
     spec = load_spec(spec_path(program))

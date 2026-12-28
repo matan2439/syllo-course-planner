@@ -353,7 +353,7 @@ def test_category_cap_below_min_or_negative_rejected():
 _SPEC_TO_PROGRAM_SHA256 = {
     "mechanical_engineering_2027": "2c87b21795d9448c5d248132895c451c73a44048ce73dc0df19a356b80e3788c",
     "electrical_engineering_2027": "673516d69879fdf2235e7435e7d9fd07afc3436b36406716315b58dc821f7614",
-    "computer_science_2027": "27dfd916de49c62ded47c15c52d2f5108e854ac67ada94e4fe9be161b0aa8dbd",  # 2026-12-28: verified שאר רוח catalog_file, needs_review off
+    "computer_science_2027": "a50e2645c7db9d2700f8912e1e45d043a4ded1a68638c3322843836e535f0bfa",  # 2026-12-28: live; registration/prereq gaps closed into recorded rules, known_gaps empty
 }
 
 
