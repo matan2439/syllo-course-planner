@@ -1402,7 +1402,7 @@
           "category_id": "shaar_ruach",
           "name_he": "קורסי שאר רוח",
           "min_courses": 0,
-          "needs_review": true,
+          "needs_review": false,
           "is_core": false,
           "selected_courses": [],
           "selected_count": 0,
@@ -1499,7 +1499,7 @@
           "category_id": "shaar_ruach",
           "name_he": "קורסי שאר רוח",
           "min_courses": 0,
-          "needs_review": true,
+          "needs_review": false,
           "is_core": false,
           "course_ids": [
             "0609-1004",
@@ -2712,10 +2712,2194 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
         "offering_source_confidence": "high",
         "official_data_year": 2026
+      },
+      {
+        "course_id": "0609-1004",
+        "name_he": "הוראה וטכנולוגיה בעידן הידע",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100401&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100401&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ג"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1005",
+        "name_he": "תולדות האנושות - 3,000 השנים הראשונות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100501&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100501&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "20/01/2027",
+                  "25/02/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1006",
+        "name_he": "ישן וחדש במגילות במדבר יהודה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100601&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100601&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "27/01/2027",
+                  "23/02/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1007",
+        "name_he": "תעלומת הבלש: מה מסתירים מאיתנו ומה יכולים לגלות לנו בלשים ספרותיים",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100701&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100701&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          },
+          "B": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1008",
+        "name_he": "מיינדפולנס ובודהיזם: פרקטיקה ותיאוריה אז והיום",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100801&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100801&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "19/07/2027",
+                  "17/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1009",
+        "name_he": "עניין של חיים ומוות: רפואה ובריאות בתקופה הטרום מודרנית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100901&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100901&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ה"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "09/02/2027",
+                  "04/03/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1010",
+        "name_he": "חברה דמוקרטית, תרבות וחינוך",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101001&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101001&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ג"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "03/02/2027",
+                  "24/02/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1011",
+        "name_he": "להיות פלסטיני: ספרות, היסטוריה ושאלת הזהות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ב"
+                ],
+                "begin_hours": [
+                  "18:00"
+                ],
+                "end_hours": [
+                  "20:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1012",
+        "name_he": "להתאהב בשייקספיר: אהבה וחיזור בדמיון השייקספירי",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0609-1013-01",
+        "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101301&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0609-1015",
+        "name_he": "מבוא לבלשנות: בונים תיאוריה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101501&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101501&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "א"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1017",
+        "name_he": "הארכאולוגיה מהי?",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101701&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101701&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ג"
+                ],
+                "begin_hours": [
+                  "14:00"
+                ],
+                "end_hours": [
+                  "16:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "24/01/2027",
+                  "15/02/2027"
+                ]
+              }
+            ]
+          },
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ב"
+                ],
+                "begin_hours": [
+                  "14:00"
+                ],
+                "end_hours": [
+                  "16:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "06/07/2027",
+                  "16/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1019",
+        "name_he": "מטמורפוזות: גלגולים ומוטציות בספרות עולם",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101901&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101901&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "א"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "26/07/2027",
+                  "08/09/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1020",
+        "name_he": "מהי גזענות? היסטוריה, תאוריה ומאבק",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102001&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102001&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1022",
+        "name_he": "חיות מחמד: היסטוריה ותרבות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0609-1023",
+        "name_he": "היסטוריה של האקטואליה-פלשתינה /ארץ ישראל 1917 - 1948",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0609-1211",
+        "name_he": "החייתי והאמנותי: בעלי חיים בספרות ובקולנוע לילדים ולנוער",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ד"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "סדנה",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1212",
+        "name_he": "קורס חירום :  מהי דמוקרטיה ?",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121201&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121201&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "א"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "28/07/2027",
+                  "05/09/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0609-1221",
+        "name_he": "תרבות פופולרית ומדיה בסין העכשווית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0612-2143",
+        "name_he": "צדק חברתי בתנ\"ך ובעולם העתיק",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0612-6050",
+        "name_he": "יסודות הסיפור המקראי",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0612-6052",
+        "name_he": "עיונים בספר בראשית: קורות אברהם ויעקב (ת\"ט)",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0631-1130",
+        "name_he": "מבוא לדת האסלאם",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631113001&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631113001&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ה"
+                ],
+                "begin_hours": [
+                  "12:00"
+                ],
+                "end_hours": [
+                  "14:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "04/07/2027",
+                  "08/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0631-2483",
+        "name_he": "סוגיות אקטואליות-חברתיות בעולם הערבי",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0631-4188",
+        "name_he": "השלום באסלאם",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0659-5155",
+        "name_he": "שאלות יסוד בהיסטוריה של מדעי החברה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0659-6126",
+        "name_he": "היסטוריה אינטלקטואלית א'",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0669-6175",
+        "name_he": "מבוא ללימודי אדם-חיה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669617501&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669617501&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ד"
+                ],
+                "begin_hours": [
+                  "10:00"
+                ],
+                "end_hours": [
+                  "12:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0669-6187",
+        "name_he": "חיות אנושיות, אנשים חייתיים ויחסי אדם-חיה ביפן",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0669-6207",
+        "name_he": "כשרומיאו ויוליה הכירו בחתונמי - המדיה בחיפוש זוגיות רומנטית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-1031",
+        "name_he": "מבוא לתרבות אנטוליה: היסטוריה וארכיאולוגיה של אנטוליה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671103101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671103101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "B": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ד"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "11/07/2027",
+                  "05/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0671-1045",
+        "name_he": "מבוא לתרבות מצרים הפרעונית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671104501&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671104501&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ג"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "26/01/2027",
+                  "01/03/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0671-1054",
+        "name_he": "מבוא לתקופות נאולית-כלקולית-ברונזה קדומה-ביניימית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-1091",
+        "name_he": "שפה חזותית בדרום-מערב אסיה: 3,500 - 500 לפני הספירה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671109101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671109101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ד"
+                ],
+                "begin_hours": [
+                  "16:00"
+                ],
+                "end_hours": [
+                  "18:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "05/02/2027",
+                  "08/03/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0671-1127",
+        "name_he": "על הארמים: מבוא לארכיאולוגיה של סוריה בתקופת הברזל",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2063",
+        "name_he": "יסודות הארכיאוזואולוגיה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2126",
+        "name_he": "ארכיאולוגיה של יוון ב\"תקופת האופל\" והתקופה הארכאית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2521",
+        "name_he": "שיטות תארוך בארכיאולוגיה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2537",
+        "name_he": "בעלי חיים וחברה בתקופות היסטוריות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2558",
+        "name_he": "איך ילדים יודעים? תהליכי למידה בתקופת האבן",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2648",
+        "name_he": "מבוא למדעי הארכיאולוגיה",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2649",
+        "name_he": "עולמות הצבא הרומי",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264901&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264901&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ב"
+                ],
+                "begin_hours": [
+                  "14:00"
+                ],
+                "end_hours": [
+                  "16:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [],
+                "assessment_dates": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0671-2673",
+        "name_he": "זרים במצרים העתיקה: מהגרים, כובשים, ונכבשים",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0671-2674",
+        "name_he": "ממלכות ישראל ויהודה: בין מלוכה לגלות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0672-1109",
+        "name_he": "מבוא למיתולוגיה יוונית",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0672110901&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0672110901&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "ג"
+                ],
+                "begin_hours": [
+                  "14:00"
+                ],
+                "end_hours": [
+                  "16:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "28/01/2027",
+                  "04/03/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0677-1061",
+        "name_he": "מפגשים בין תרבותיים בימי הביניים",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "0677-1514",
+        "name_he": "משפט אייכמן: הרקע ההיסטורי, המשפטי, הפוליטי והמדיני",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677151401&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_2_semester_a"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677151401&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "weekly_hours_verified_from_bidit": true,
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 2,
+            "groups": [
+              {
+                "days": [
+                  "א"
+                ],
+                "begin_hours": [
+                  "12:00"
+                ],
+                "end_hours": [
+                  "14:00"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "27/01/2027",
+                  "02/03/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "0677-1515",
+        "name_he": "משפט אייכמן כאירוע מכונן בהתגבשות תודעת השואה בארץ",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": null,
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_b",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "1880-0710",
+        "name_he": "ללמוד איך ללמוד",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880071001&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880071001&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "31/01/2027",
+                  "28/02/2027"
+                ]
+              }
+            ]
+          },
+          "B": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "11/07/2027",
+                  "08/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "1880-0901",
+        "name_he": "משבר האקלים וקיימות: מבט רב תחומי",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880090101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7583",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880090101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026,
+        "weekly_hours_source": "program_requirement",
+        "bidit_schedule_2027": {
+          "A": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "24/01/2027",
+                  "25/02/2027"
+                ]
+              }
+            ]
+          },
+          "B": {
+            "weekly_hours": 0,
+            "groups": [
+              {
+                "days": [
+                  "---"
+                ],
+                "begin_hours": [
+                  "---"
+                ],
+                "end_hours": [
+                  "---"
+                ],
+                "teaching_format": "שיעור",
+                "assessment": [
+                  "בחינה סופית",
+                  "בחינה סופית"
+                ],
+                "assessment_dates": [
+                  "04/07/2027",
+                  "01/08/2027"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "course_id": "1884-0101",
+        "name_he": "יסודות היזמות והניהול",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010101&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840101&year=2026",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010101&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026
+      },
+      {
+        "course_id": "1884-0102",
+        "name_he": "כלים ושיטות ביזמות",
+        "credits": 2,
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A",
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "shaar_ruach",
+        "program_category_name_he": "קורסי שאר רוח",
+        "source": "shaar_ruach_general_requirement",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010201&year=2026",
+        "official_details_available": false,
+        "is_mandatory": false,
+        "placement_policy": "flexible",
+        "effective_allowed_semesters": [
+          "year_1_semester_a",
+          "year_1_semester_b",
+          "year_2_semester_a",
+          "year_2_semester_b"
+        ],
+        "offering_source_confidence": "high",
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840102&year=2026",
+        "does_not_count_as_engineering_elective": true,
+        "assessment_analysis_status": "not_started",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010201&year=2026"
+        ],
+        "syllabus_ai_analysis_status": "pending",
+        "official_data_year": 2026
       }
     ],
     "window_of_program_id": "computer_science_2027",
-    "board_data_version": "92b5993da935056d",
+    "board_data_version": "cde85872c3c1901d",
     "degree_rules": [
       {
         "rule_id": "year-two-gate",

@@ -19,12 +19,14 @@ hours/credits/names/assessment on placed courses, offered/not-offered
 distinction, duplicate codes, board/spec quota agreement, category
 fillability from offered courses) run here against the boards, with the
 remaining gaps pinned exact-set (three repository courses whose offering
-is unknown, an empty
-שאר רוח pool). Prerequisite records closed 2026-12-27: all 162 universe
+is unknown). Prerequisite records closed 2026-12-27: all 162 universe
 courses ingested from the official IMS registrar pages, like ME/EE. Display names come
 from the facts IMS name where fetched and otherwise from the committed
-evidence course listings (the builder's generic fallback); only the two
-entrepreneurship שאר רוח courses have no name anywhere. Coverage was fully
+evidence course listings (the builder's generic fallback). The שאר רוח
+catalog closed 2026-12-28: a verified per-program catalog_file (52
+courses: 50 rama-17 from the committed official evidence + 1884-0101/0102
+from official IMS pages) ships as the pool on both window boards
+(Years 1-2 early + Year 3 main, no Year 4), needs_review off. Coverage was fully
 mapped 2026-12-27 (1464/1464, like ME/EE); the mapping surfaced two
 mutually-exclusive course pairs and unmodeled registration/admission
 constraints, pinned below.
@@ -48,11 +50,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from app.analysis.semester_board import (
-    _SHAAR_RUACH_PATH,
-    _SHAAR_RUACH_SEMESTER_IDS,
-    _build_program_repository_courses,
-)
+from app.analysis.semester_board import _build_program_repository_courses
 from app.degrees.checks import (
     check_board_carries_requirements,
     check_coverage,
@@ -87,10 +85,10 @@ KNOWN_MISSING_SOURCES = set()
 KNOWN_UNKNOWN_OFFERING = {"0368-3090", "0368-3429", "0368-3568"}
 
 # Universe courses with no display name in any committed source (facts IMS
-# name or evidence course listing): the two entrepreneurship שאר רוח courses,
-# whose credits are likewise unstated. Every placed/repository course is
-# named; these two sit only in the (empty-pool) general requirement.
-KNOWN_UNNAMED_COURSES = {"1884-0101", "1884-0102"}
+# name or evidence course listing): none since 2026-12-28, when the two
+# entrepreneurship שאר רוח courses got official IMS names/credits/offering
+# in the facts snapshot. Every placed/repository course is named.
+KNOWN_UNNAMED_COURSES = set()
 
 # The 19 mandatory courses and their fixed placements, exactly as the spec
 # records them (year 1: 4+5, year 2: 5+4, year 3: 1). Pinned so a placement
@@ -146,7 +144,6 @@ KNOWN_UNENFORCED_RULES = {
 KNOWN_GAPS = {
     "prerequisites-and-assessment-unverified",
     "registration-admission-constraints-unmodeled",
-    "shar-ruach-general-requirement-mismatch",
 }
 
 # Category min_credits now carried to the board (#232 enforces min_credits
@@ -178,16 +175,15 @@ KNOWN_MANDATORY_PREREQ_STATUSES = {"verified": 16, "verified_none": 3}
 # until an equivalence or waiver is recorded; pinned so it stays visible.
 KNOWN_RETIRED_EXTERNAL_PREREQS = {"0365-1102", "0510-7401", "0671-1001"}
 
-# שאר רוח (exact sciences) pool vs the only catalog file the builder can load
-# from (data/general_courses_shaar_ruach.json, the engineering שער רוח pool,
-# 88 courses). Since #233 the builder filters that file to a program's own
-# verified course_ids and ships an empty pool while needs_review is true, so
-# CS no longer inherits the engineering catalog -- but only 24 of the spec's
-# 52 general courses exist in that file at all. These 28 official CS שאר רוח
-# courses have no catalog record (name/semesters/assessment) anywhere, so
-# even verifying the list could not offer them yet. The builder's default
-# semester window is also year-3/4, but CS is a 3-year degree.
-KNOWN_GENERAL_NOT_IN_CATALOG_FILE = {
+# שאר רוח (exact sciences) verified catalog, closed 2026-12-28: the spec
+# declares its own catalog_file with exactly the 52 listed courses (50
+# rama-17 records from the committed official evidence -- name, 2 ש"ס,
+# tcid 7583 timetable semesters -- plus 1884-0101/0102 from official IMS
+# 2026 pages: name, 2 semester hours, offered A+B). 28 of the 52 do not
+# exist in the engineering catalog file at all; the builder must load the
+# program's own file, never that one. Assessment types for the 50 rama
+# courses stay unrecorded (prerequisites-and-assessment gap).
+KNOWN_GENERAL_NOT_IN_ENGINEERING_CATALOG = {
     "0609-1012", "0609-1013-01", "0609-1022", "0609-1023", "0609-1221",
     "0612-2143", "0612-6050", "0612-6052", "0631-2483", "0631-4188",
     "0659-5155", "0659-6126", "0669-6187", "0669-6207", "0671-1054",
@@ -280,8 +276,8 @@ def test_quota_and_category_minimums():
     assert general["credits_required"] == 6
     assert len(general["course_ids"]) == 52
     assert len(set(general["course_ids"])) == 52
-    # The pool is not yet a verified catalog (pinned below).
-    assert general["needs_review"] is True
+    # Verified catalog since 2026-12-28 (pinned below).
+    assert general["needs_review"] is False
 
     minimums = sum(cat.min_credits for cat in spec.categories)
     assert minimums == 36
@@ -326,10 +322,10 @@ def test_double_counting_is_exactly_the_allowed_list():
 def test_official_facts_gate_credits_offering_and_totals():
     """Official facts for tcid 7583 exist since 2026-12-27 (refresh --offline
     from the 2026-12-25 tochniot cache; live GraphQL still times out through
-    the proxy): all 162 universe courses have a 7583 view, credits for 160
-    (only the two entrepreneurship שאר רוח courses 1884-0101/0102 are
-    unstated), offering for 157. Credits/offering/totals now gate; the exact
-    remaining warnings are pinned."""
+    the proxy): all 162 universe courses have a 7583 view and credits
+    (1884-0101/0102 closed 2026-12-28 from official IMS syllabus pages:
+    2 semester hours, offered A+B), offering for 159. Credits/offering/
+    totals now gate; the exact remaining warnings are pinned."""
     program, spec = _program(), _spec()
     facts = load_program_facts(program.source_year, program.source_ids["tcid"])
     assert len(facts) == 162
@@ -338,7 +334,6 @@ def test_official_facts_gate_credits_offering_and_totals():
     known = check_courses_known(spec, facts)
     assert known.passed
     assert known.problems == [
-        "warn: general requirement: 2 course(s) have no credits",
         "warn: offering unknown for 0368-3090",
         "warn: offering unknown for 0368-3429",
         "warn: offering unknown for 0368-3568",
@@ -496,46 +491,61 @@ def test_min_credits_reach_the_board():
     assert result.passed and result.problems == []
 
 
-def test_shaar_ruach_pool_is_empty_until_a_verified_catalog_exists():
-    """Since #233 the builder never offers CS the engineering שער רוח catalog:
-    while the spec list needs_review, the built general pool is exactly empty
-    and placeholders carry the 6 ש"ס quota. The remaining gap is the missing
-    verified CS catalog itself -- 28 of the 52 listed courses have no record
-    in the only catalog file, the default window assumes a 4th year, and the
-    institution config still names the requirement קורסי שער רוח, not שאר רוח."""
+def test_shaar_ruach_verified_catalog_ships_as_own_pool():
+    """Closed 2026-12-28: CS שאר רוח is a verified per-program catalog
+    (general_requirement.catalog_file, 52 records), not the engineering
+    שער רוח file and not an empty pool. The built pool is exactly the 52
+    listed courses, each named, 2 ש"ס, with an offered semester; on the
+    committed boards it rides the 3-year window (Years 1-2 early board +
+    Year-3 main board, never a Year 4). The institution config still
+    names the shared category קורסי שער רוח; the program's own name_he
+    (קורסי שאר רוח) is what boards carry."""
     spec = _spec()
-    assert _SHAAR_RUACH_PATH == Path("data/general_courses_shaar_ruach.json")
-    assert _SHAAR_RUACH_SEMESTER_IDS == (
-        "year_3_semester_a", "year_3_semester_b",
-        "year_4_semester_a", "year_4_semester_b",
-    )
-    assert spec.degree_years == 3  # builder window assumes a 4th year
-    assert spec.general_requirement["needs_review"] is True
+    general = spec.general_requirement
+    assert general["needs_review"] is False
+    assert general["catalog_file"] == \
+        "data/degrees/tau/computer_science/2027/shaar_ruach_catalog.json"
+
+    catalog = json.loads((ROOT / general["catalog_file"]).read_text(encoding="utf-8"))
+    records = {c["course_id"]: c for c in catalog["courses"]}
+    assert set(records) == set(general["course_ids"]) and len(records) == 52
+    for record in records.values():
+        assert record["name_he"] and record["credits"] == 2
+        assert record["weekly_hours"] == 2 and record["offered_semesters"]
+        assert record["source_ids"]
+
+    engineering = json.loads(
+        (DATA / "general_courses_shaar_ruach.json").read_text(encoding="utf-8"))
+    engineering_ids = {c["course_id"] for c in engineering["courses"]}
+    assert len(engineering_ids) == 88
+    assert set(general["course_ids"]) - engineering_ids == \
+        KNOWN_GENERAL_NOT_IN_ENGINEERING_CATALOG
 
     built_pool = [
         c for c in _build_program_repository_courses(spec_to_program(spec))
         if c["category_id"] == "shaar_ruach"
     ]
-    assert built_pool == [], (
-        f"CS general pool is no longer empty ({len(built_pool)} courses) -- "
-        "a verified catalog may have landed; shrink this pin to the remaining gap."
-    )
+    assert {c["course_id"] for c in built_pool} == set(general["course_ids"])
+    assert {c["program_category_name_he"] for c in built_pool} == {"קורסי שאר רוח"}
 
-    catalog = json.loads((DATA / "general_courses_shaar_ruach.json").read_text(encoding="utf-8"))
-    catalog_ids = {c["course_id"] for c in catalog["courses"]}
-    assert len(catalog_ids) == 88
-    pool = set(spec.general_requirement["course_ids"])
-    assert pool - catalog_ids == KNOWN_GENERAL_NOT_IN_CATALOG_FILE
-    assert len(pool & catalog_ids) == 24
-    assert len(catalog_ids - pool) == 64
+    program = _program()
+    for key, semesters in (("board", {"year_3_semester_a", "year_3_semester_b"}),
+                           ("early_years", {"year_1_semester_a", "year_1_semester_b",
+                                            "year_2_semester_a", "year_2_semester_b"})):
+        pool = [c for c in _repository(_board(program, key))
+                if c["category_id"] == "shaar_ruach"]
+        assert {c["course_id"] for c in pool} == set(general["course_ids"]), key
+        for course in pool:
+            effective = set(course["effective_allowed_semesters"])
+            assert effective and effective <= semesters, (key, course["course_id"])
 
     institution = load_institution(spec.institution)["generalRequirement"]
     assert institution["categoryId"] == "shaar_ruach"
     assert institution["nameHe"] == "קורסי שער רוח"
-    assert spec.general_requirement["name_he"] == "קורסי שאר רוח"
-    # Carried numerically only: 3 courses x 2 credits = the stated 6.
-    assert spec.general_requirement["min_courses"] * institution["creditsPerCourse"] \
-        == spec.general_requirement["credits_required"]
+    assert general["name_he"] == "קורסי שאר רוח"
+    # Carried numerically: 3 courses x 2 credits = the stated 6.
+    assert general["min_courses"] * institution["creditsPerCourse"] \
+        == general["credits_required"]
 
 
 def test_evidence_coverage_fully_mapped():
@@ -592,8 +602,8 @@ def test_boards_place_mandatory_with_names_hours_and_credits():
     each named, with weekly hours and credits summing to the implied 86 ש"ס
     mandatory quota. Names prove the builder's evidence-listing fallback:
     facts carry an IMS name for only 25/162 universe courses, yet every
-    placed and repository course is named; only the two entrepreneurship
-    שאר רוח courses (empty general pool) have no name anywhere."""
+    placed and repository course is named (the two entrepreneurship
+    שאר רוח courses got official IMS names 2026-12-28)."""
     program, spec = _program(), _spec()
     mandatory = _mandatory_records(program)
     assert set(mandatory) == set(KNOWN_MANDATORY_PLACEMENTS)
@@ -609,11 +619,12 @@ def test_boards_place_mandatory_with_names_hours_and_credits():
     assert [cid for _sem, cid in
             [(s, c["course_id"]) for s, c in _placed(board)]] == ["0368-3133"]
     assert len(_placed(early)) == 18
-    # Main board repository is the full 91-course category pool; the early
-    # window is confined to the categories the official program allows in
-    # Years 1-2 (core 13 + math elective 11; elective/workshop/seminar are
-    # Year-3 categories and no longer leak into the early window).
-    for key, window, size in (("board", board, 91), ("early_years", early, 24)):
+    # Main board repository is the full category pool (91) plus the 52
+    # verified שאר רוח courses; the early window is confined to the
+    # categories the official program allows in Years 1-2 (core 13 + math
+    # elective 11 + שאר רוח 52; elective/workshop/seminar are Year-3
+    # categories and no longer leak into the early window).
+    for key, window, size in (("board", board, 143), ("early_years", early, 76)):
         repository = _repository(window)
         assert len(repository) == size, f"{program.id}/{key}: repository {len(repository)} != {size}"
         unnamed = {c["course_id"] for c in repository if not c.get("name_he")}
@@ -674,8 +685,8 @@ def test_boards_have_no_duplicate_course_codes():
     """EE-style duplicate/coverage gate: no repository duplicates, nothing both
     placed and in the repository, no cross-window placement, category listings
     duplicate exactly the spec's allowed_double_counted, and the category
-    union is exactly the repository (the general requirement lists its 52
-    courses but ships an empty pool while needs_review, pinned separately)."""
+    union (general requirement included, verified catalog since
+    2026-12-28) is exactly the repository."""
     program, spec = _program(), _spec()
     boards = {key: _board(program, key) for key in ("board", "early_years")}
     placed = {key: _placed(board) for key, board in boards.items()}
@@ -694,7 +705,6 @@ def test_boards_have_no_duplicate_course_codes():
 
     assert spec.double_counting == "allowed_listed"
     category_ids = [cid for cat in _categories(boards["board"])
-                    if cat["category_id"] != "shaar_ruach"
                     for cid in cat["course_ids"]]
     dups = {cid for cid, n in Counter(category_ids).items() if n > 1}
     assert dups == set(spec.allowed_double_counted) == KNOWN_MULTI_HOME
@@ -707,14 +717,14 @@ def test_boards_have_no_duplicate_course_codes():
     general = next(cat for cat in _categories(boards["board"])
                    if cat["category_id"] == "shaar_ruach")
     assert set(general["course_ids"]) == set(spec.general_requirement["course_ids"])
-    assert not set(general["course_ids"]) & repo_ids  # empty pool, needs_review
+    assert set(general["course_ids"]) <= repo_ids  # verified pool ships
 
 
 def test_board_quota_and_category_consistency():
     """Quota agreement between spec and boards and category fillability from
-    offered courses (EE-style). The general requirement is the one unfillable
-    category -- empty pool until a verified שאר רוח catalog exists -- pinned
-    by the exact empty intersection, not skipped."""
+    offered courses (EE-style), general requirement included: its verified
+    52-course pool fills the 3-course / 6 ש"ס minimum from offered
+    courses alone."""
     program, spec = _program(), _spec()
     board, early = _board(program, "board"), _board(program, "early_years")
     requirements = board["metadata"]["program_requirements_categories"]
@@ -747,4 +757,8 @@ def test_board_quota_and_category_consistency():
             f"{program.id}: {category.category_id} needs {category.min_credits} "
             f"ש\"ס but offered/unknown courses carry {fillable_credits}"
         )
-    assert set(general["course_ids"]) & offered == set()  # unfillable until verified
+    general_offered = set(general["course_ids"]) & offered
+    assert len(general_offered) == 52
+    assert general["min_courses"] <= len(general_offered)
+    assert sum(repository[cid]["credits"] for cid in general_offered) \
+        >= spec.general_requirement["credits_required"]

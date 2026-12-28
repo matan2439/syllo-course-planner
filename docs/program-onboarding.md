@@ -72,8 +72,10 @@ Not crossed by the synthetic proof (still manual / separately tested):
 the publish flip itself (`degree.py publish`, tested in
 `tests/test_degree_publish.py`), evidence-file reading and the full
 `degree.py check` CLI, facts refresh / institution adapters, a *verified*
-general-requirement catalog (the pool still loads from the one catalog
-file, filtered to the program's `course_ids`), interest/capability
+general-requirement catalog (the pool loads the program's own
+`general_requirement.catalog_file` when declared -- CS שאר רוח since
+2026-12-28 -- else the engineering catalog file, always filtered to the
+program's `course_ids`), interest/capability
 profiles (the synthetic entry declares none), and `ui.sidebar_order`
 consumption (carried in spec data; board category order is spec order).
 
@@ -125,7 +127,9 @@ consumption (carried in spec data; board category order is spec order).
   are the source (extraction #2, done — see below); what remains manual is
   choosing a new program's capability list from its spec and seeding its
   topic-profile catalog, without which its courses honestly resolve unmatched.
-- שאר רוח catalog per faculty (verified course list; placeholders until then).
+- שאר רוח catalog per faculty (verified course list as spec data:
+  `general_requirement.catalog_file`, CS done 2026-12-28; placeholders
+  until a faculty's catalog is verified).
 
 ## Next generic extractions, in order
 
