@@ -52,6 +52,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/ai/official-exams.ts",
+      "use": "@vercel/node"
+    },
+    {
       "src": "api/ai/course-insights.ts",
       "use": "@vercel/node",
       "config": {
@@ -112,6 +116,10 @@
     {
       "source": "/api/ai/schedule-groups",
       "destination": "/api/ai/schedule-groups.ts"
+    },
+    {
+      "source": "/api/ai/official-exams",
+      "destination": "/api/ai/official-exams.ts"
     },
     {
       "source": "/api/ai/course-insights",
