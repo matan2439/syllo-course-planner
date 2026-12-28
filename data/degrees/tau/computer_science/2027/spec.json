@@ -270,8 +270,8 @@
     "name_he": "קורסי שאר רוח",
     "min_courses": 3,
     "credits_required": 6,
-    "needs_review": true,
-    "note": "TAU CS (tcid 7583, תשפ\"ז cache rama 4/17): 6 ש\"ס of שאר רוח (the exact-sciences faculty programme, not the engineering שער רוח). course_ids are the 50 courses listed in rama 17 (2 ש\"ס each) plus 1884-0101 and 1884-0102, which the rama 4 text says CS students may register for and which count as שאר רוח; their credits are not stated in the cache. min_courses 3 follows from 6 ש\"ס at 2 ש\"ס per listed course. needs_review stays true: this list is not yet a verified catalog (no names/semesters/assessment for most courses, entrepreneurship credits unstated), so the board builder ships an empty pool for this category — never the engineering שער רוח catalog data/general_courses_shaar_ruach.json — and load-time placeholders carry the 6 ש\"ס quota (3 x 2). See known_gaps[shar-ruach-general-requirement-mismatch].",
+    "needs_review": false,
+    "note": "TAU CS (tcid 7583, תשפ\"ז): 6 ש\"ס of שאר רוח (the exact-sciences faculty programme, not the engineering שער רוח). course_ids are the 50 courses listed in rama 17 (2 ש\"ס each, verified 2026-12-28 against the committed official evidence: names, credits and tcid 7583 timetable semesters) plus 1884-0101 and 1884-0102, which the rama 4 text says CS students may register for and which count as שאר רוח (official IMS 2026: names, 2 semester hours, offered A+B). min_courses 3 follows from 6 ש\"ס at 2 ש\"ס per course. The verified per-program catalog is catalog_file (52 records); the board builder loads only that file for this program, filtered to course_ids — never the engineering שער רוח catalog data/general_courses_shaar_ruach.json. Assessment types for the 50 rama courses remain unrecorded (known_gaps[prerequisites-and-assessment-unverified]).",
     "course_ids": [
       "0609-1004",
       "0609-1005",
@@ -325,7 +325,8 @@
       "1880-0901",
       "1884-0101",
       "1884-0102"
-    ]
+    ],
+    "catalog_file": "data/degrees/tau/computer_science/2027/shaar_ruach_catalog.json"
   },
   "double_counting": "allowed_listed",
   "allowed_double_counted": [
@@ -4956,16 +4957,6 @@
         "data/raw_html/tau_program_7583_2026.json",
         "data/prerequisites/tau.json",
         "data/official/tau_course_facts_2026.json"
-      ]
-    },
-    {
-      "gap_id": "shar-ruach-general-requirement-mismatch",
-      "description": "שאר רוח (exact sciences) is not the engineering שער רוח programme: data/config/institutions.json still names the institution-level requirement קורסי שער רוח (categoryId shaar_ruach, 2 credits/course, source humanities.tau.ac.il/shar_ruach/courses). The board builder now filters the engineering catalog to a program's own verified general_requirement.course_ids and ships an empty pool while needs_review is true, so a CS board no longer offers the wrong pool; placeholders carry the 6 ש\"ס quota. Still missing for live: a verified CS שאר רוח catalog (the official rama 17 list has 50 courses, only 24 of which are in the engineering catalog file, plus 1884-0101/1884-0102 whose credits are unstated in the cache) with names, offering semesters and assessment types, and a 3-year semester window instead of the engineering year-3/4 default.",
-      "source_ids": [
-        "data/config/institutions.json",
-        "tau:7583:2026:rama:17",
-        "tau:7583:2026:rama:4:hesber:6d6bfaebf529",
-        "tau:7583:2026:rama:17:hesber:5e187d3e8844"
       ]
     },
     {

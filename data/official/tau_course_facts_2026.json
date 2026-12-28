@@ -19030,41 +19030,79 @@
   },
   "1884-0101": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "יסודות היזמות והניהול",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010101&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840101&year=2026"
     },
     "programs": {
       "7583": {
         "offering": {
-          "offered_semesters": [],
-          "reason": "not cached",
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
           "source": "ims",
-          "status": "unknown",
+          "status": "offered",
           "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840101&year=2026"
         },
-        "program": null,
-        "timetable": null
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
       }
     }
   },
   "1884-0102": {
     "ims": {
-      "reason": "not cached",
-      "status": "unknown",
+      "name_he": "כלים ושיטות ביזמות",
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "status": "offered",
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010201&year=2026",
       "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840102&year=2026"
     },
     "programs": {
       "7583": {
         "offering": {
-          "offered_semesters": [],
-          "reason": "not cached",
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
           "source": "ims",
-          "status": "unknown",
+          "status": "offered",
           "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=18840102&year=2026"
         },
-        "program": null,
-        "timetable": null
+        "program": {
+          "credits": 2,
+          "teaching_format": [
+            {
+              "hours": 2,
+              "type": "שיעור"
+            }
+          ],
+          "weekly_hours": 2
+        },
+        "timetable": [
+          "A",
+          "B"
+        ]
       }
     }
   }
