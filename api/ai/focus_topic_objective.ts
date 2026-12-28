@@ -23,6 +23,7 @@ const FOCUS_TO_TOPIC: Partial<Record<AcademicFocusArea, TopicId>> = {
   materials: 'materials',
   energy: 'energy_systems',
   robotics: 'robotics',
+  biomechanics: 'biomechanics',
   // Electrical Engineering
   communications: 'communications_networking',
   signal_processing: 'signal_processing',
@@ -35,6 +36,18 @@ const FOCUS_TO_TOPIC: Partial<Record<AcademicFocusArea, TopicId>> = {
   quantum_engineering: 'quantum_information',
   energy_power: 'power_systems',
   computer_systems: 'embedded_systems',
+  // Computer Science
+  algorithms: 'algorithms',
+  data_structures: 'data_structures',
+  theory_of_computation: 'theory_of_computation',
+  software_engineering: 'software_engineering',
+  compilers: 'compilers',
+  mathematics: 'mathematics',
+  probability_statistics: 'probability_statistics',
+  // Industrial Engineering
+  operations_logistics: 'operations_logistics',
+  management: 'management',
+  information_systems_data: 'information_systems_data',
 };
 
 const STYLE_TO_OBJECTIVE: Partial<Record<CourseStyle, {

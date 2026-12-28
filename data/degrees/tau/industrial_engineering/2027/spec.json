@@ -2795,13 +2795,6 @@
         "data/prerequisites/tau.json",
         "docs/industrial-engineering-tau-source-audit.md"
       ]
-    },
-    {
-      "gap_id": "capabilities-partial-ontology-gap",
-      "description": "Registry capabilities are partial and honest: only existing focus areas that genuinely fit part of the program (manufacturing, probability_statistics, ml_ai). There are no IE focus areas (operations/logistics, management, information systems/data) in ACADEMIC_FOCUS_AREAS and no topic-profile catalog is seeded, so IE courses resolve unmatched until Matan approves adding IE areas to the ontology in a separate generic PR.",
-      "source_ids": [
-        "docs/industrial-engineering-tau-source-audit.md"
-      ]
     }
   ]
 }

@@ -85,6 +85,19 @@ const TOPIC_LABEL_HE: Record<TopicId, string> = {
   quantum_information: 'אינפורמציה וטכנולוגיות קוונטיות',
   power_systems: 'מערכות הספק והמרת אנרגיה',
   embedded_systems: 'מחשבים ומערכות משובצות',
+  // CS topics
+  algorithms: 'אלגוריתמים',
+  data_structures: 'מבני נתונים',
+  theory_of_computation: 'תורת החישוביות',
+  software_engineering: 'הנדסת תוכנה',
+  compilers: 'קומפילציה ושפות תכנות',
+  mathematics: 'מתמטיקה',
+  probability_statistics: 'הסתברות וסטטיסטיקה',
+  // IE topics
+  operations_logistics: 'תפעול ולוגיסטיקה',
+  management: 'ניהול',
+  information_systems_data: 'מערכות מידע ונתונים',
+  biomechanics: 'ביומכניקה והנדסה ביו־רפואית',
 };
 
 /**

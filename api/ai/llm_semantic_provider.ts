@@ -80,6 +80,26 @@ export interface LlmSemanticProviderOptions {
 
 /** Neutral, generic gloss of each ontology capability (NOT per-course answers). */
 const CAPABILITY_GLOSS: Record<string, string> = {
+  operations_logistics:
+    'operations and logistics — inventory, supply chain, service/queueing systems, production systems, operations research (Hebrew: לוגיסטיקה, מלאי, שרשרת אספקה, מערכות שירות, חקר ביצועים).',
+  management:
+    'management — project/human-resource management, organizational behavior, decision analysis, marketing, finance (Hebrew: ניהול, התנהגות ארגונית, שיווק, מימון).',
+  information_systems_data:
+    'information systems and data — data engineering, big data, information retrieval, recommender systems, human-computer interaction (Hebrew: מערכות מידע, הנדסת נתונים, נתוני עתק, איחזור מידע).',
+  algorithms:
+    'algorithms — design and analysis of algorithms, approximation/graph algorithms (Hebrew: אלגוריתמים).',
+  data_structures:
+    'data structures — advanced/concurrent data structures (Hebrew: מבני נתונים).',
+  theory_of_computation:
+    'theory of computation — complexity, automata, computability (Hebrew: סיבוכיות, אוטומטים, חישוביות).',
+  software_engineering:
+    'software engineering — software design, verification and validation (Hebrew: הנדסת תוכנה, אימות תוכנה).',
+  compilers:
+    'compilers and programming languages — compilation, formal foundations of programming languages (Hebrew: קומפילציה, שפות תכנות).',
+  mathematics:
+    'mathematics — combinatorics, algebra, topology, number theory, analysis (Hebrew: מתמטיקה, קומבינטוריקה, אלגברה).',
+  probability_statistics:
+    'probability and statistics — statistical inference, stochastic models (Hebrew: הסתברות, סטטיסטיקה).',
   mechanical_design:
     'mechanical/engineering design — design methods or a design process, designing a product/part/mechanism/device, prototyping, or CAD/analysis tooling used as part of a design activity (Hebrew: תכן/עיצוב הנדסי, שיטות/תהליך תכן, אב טיפוס).',
 };

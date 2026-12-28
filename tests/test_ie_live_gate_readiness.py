@@ -25,8 +25,9 @@ missing before live: those five assessments, the four
 mandatory courses timetabled opposite the program structure, the
 152-vs-144 mandatory-hours source inconsistency, nine unenforced rules
 (six of them faculty-wide rules ME also leaves unenforced, plus the
-university-wide English requirement verified 2026-12-28), and Matan's
-decision on IE interest areas in the ontology. ``docs/industrial-engineering-tau-source-audit.md`` records the
+university-wide English requirement verified 2026-12-28). IE interest
+areas (operations/logistics, management, information systems/data) were
+approved by Matan 2026-12-28 and are in the ontology + registry. ``docs/industrial-engineering-tau-source-audit.md`` records the
 source audit.
 
 When IE goes live, the registry-driven live gates take over: move any
@@ -97,7 +98,6 @@ KNOWN_UNENFORCED_RULES = {
 KNOWN_GAPS = {
     "mandatory-hours-source-inconsistency",
     "assessment-not-mapped",
-    "capabilities-partial-ontology-gap",
 }
 
 # Four year-2 mandatory courses are timetabled in the opposite semester to
