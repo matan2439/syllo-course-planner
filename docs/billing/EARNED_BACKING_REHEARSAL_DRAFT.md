@@ -50,3 +50,48 @@ work but cannot unspend money. Actual cash/remittance proof, approved global
 and per-account exposure, fees/tax/chargeback risk, legacy provider usage
 reconciliation, legal/data retention and database roles remain mandatory.
 No earnings or break-even guarantee is implied.
+
+## Cross-draft operation binding rehearsal
+
+This independently stacked review draft uses #270's source and **only the
+pinned #265 SQL** from commit
+`95395e09c37d89a8168af43ec8af8051f8ec1c17`. It does not merge those branches
+or register migrations. The amount accepted for the full operation is no
+longer supplied by the rehearsal caller: it comes from the locked #265
+operation policy, up to its exact 300,000,000 nano-USD ceiling. Locks follow
+provider-policy first, payment → account → operation → lot next. The original
+#270 wrapper now delegates through an offline transaction seam so the earned
+hold, exact #265 run, and immutable owner/run/payment/lot/cap/rate binding can
+commit atomically. A denied run or failed binding insert rolls all of them back.
+
+The separate attempt rehearsal rechecks locked relational identity, the same
+policy bound/rate/environment, the hold journal and current adjusted USD
+evidence before using the actual #265 SQL reservation. It checks capture
+freshness again after reservation, before COMMIT. It returns only an accounting
+test result, not an authorization or output limit. Unknown / changed evidence,
+mismatched ownership or lot, unlinked run, refund, stale policy, expired /
+blocked run or uncertain attempts fail closed. Settled or uncertain attempts
+never automatically release the full payment-level exposure.
+
+Reproduce without combining branches (the script verifies the pinned file's
+SHA-256); both drafts' SQL apply only to PGlite, with synthetic fixture policy:
+
+```sh
+git show 95395e09c37d89a8168af43ec8af8051f8ec1c17:scripts/migrations/billing/006_provider_budget_draft.sql > /tmp/syllo-provider-budget-draft.sql
+node --import tsx scripts/rehearsals/provider-earned-linkage.ts /tmp/syllo-provider-budget-draft.sql
+```
+
+10/10 pinned integration scenarios and 15/15 existing durable revenue regression
+tests passed locally, both standalone and root TypeScript passed. PGlite here
+is one connection: stacked draft #283 independently proved the prior
+payment-level lock schedules on PostgreSQL, **not** concurrency of this
+new global-policy-first bridge. Real independent-session integration and
+different lock/settlement schedules remain untested. Most importantly the
+existing #265 SQL functions still permit standalone provider-ledger opens /
+reservations if called directly; the bridge denies such unlinked runs but
+does not revoke those paths. Production integration must enforce the same
+binding at every wire dispatch and eliminate all direct/bypass authorization,
+validate real full token counts, approved account/global cash exposure,
+reconciliation, roles and legal policy. No provider dispatch, legal
+acceptance, settings, commercial launch or guarantee of profitability follows
+from this rehearsal.
