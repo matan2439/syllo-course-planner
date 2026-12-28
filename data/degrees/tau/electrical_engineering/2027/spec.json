@@ -761,6 +761,9 @@
     "tau:7622:2026:rama:26:kurs:0555-4520": {
       "mapped_to": "categories[bioelectronics].course_ids[0555-4520]"
     },
+    "tau:7622:2026:rama:26:kurs:0555-4520:idkunkurs:ff32f55f3153": {
+      "not_planning_rule": "Recommendation only (מומלץ ללמוד מספר קורסים בעיבוד אותות לפני לקיחת הקורס, added to the official program 15/12/2026): advisory preparation for 0555-4520, not a prerequisite or placement constraint."
+    },
     "tau:7622:2026:rama:26:kurs:0555-4550": {
       "mapped_to": "categories[bioelectronics].course_ids[0555-4550]"
     },
@@ -1881,7 +1884,7 @@
       "mapped_to": "course_rules[core-four-distinct-tracks]"
     },
     "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4": {
-      "mapped_to": "course_rules[excl-0512-4506-0512-4507]"
+      "mapped_to": "course_rules[excl-0512-4506-as-printed]"
     },
     "tau:7622:2026:rama:22:kurs:0512-4507": {
       "not_planning_rule": "Specialization-track course that TAU marks as not taught in תשפ\"ז (IMS 2026: not_offered, no timetable groups; listings cancelled or not); it cannot be planned this catalog year, so it is not in the spec elective pools (see source_conflicts for the uncancelled ones)."
@@ -3638,7 +3641,7 @@
     },
     {
       "course_id": "0512-4506",
-      "description": "The overlap note on 0512-4506 names \"מבוא לאלקטרניקת הספק 05124506\" - its own number; the course called מבוא לאלקטרוניקת הספק on the same page is 0512-4507. Resolved by name 2026-12-27: see course_rules[excl-0512-4506-0512-4507] (enforced_by=evaluator).",
+      "description": "The overlap note on 0512-4506 names \"מבוא לאלקטרניקת הספק 05124506\" - its own number; the course called מבוא לאלקטרוניקת הספק on the same page is 0512-4507. Not resolved; see course_rules[excl-0512-4506-as-printed].",
       "sources": [
         "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
         "tau:7622:2026:rama:22:kurs:0512-4507"
@@ -3910,7 +3913,7 @@
         "tau:7622:2026:body:hesbernosaf:aa55c5c97c7b"
       ],
       "enforced_by": "none",
-      "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text). Not enforceable as data yet: no official source checked carries a language-of-instruction field per course -- the board/facts have none, and the IMS syllabus page (checked 2026-12-27, e.g. 0509-1117) lists lecturer/format/hours/content/assignments but no teaching language. The evaluator therefore reports needs_review; what closes it is an official per-course language datum (or a TAU list of English-taught courses) ingested into the facts snapshot."
+      "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field."
     },
     {
       "rule_id": "excl-0512-4264-0368-3235",
@@ -3988,19 +3991,20 @@
       "note": "TAU: 0512-4861 overlaps 0512-4860 (מעגלי RF); both cannot be taken. The board has no exclusion data."
     },
     {
-      "rule_id": "excl-0512-4506-0512-4507",
+      "rule_id": "excl-0512-4506-as-printed",
       "kind": "mutually_exclusive",
       "course_ids": [
-        "0512-4506",
-        "0512-4507"
+        "0512-4506"
       ],
-      "params": {},
+      "params": {
+        "other_course_as_printed": "05124506",
+        "other_name_as_printed": "מבוא לאלקטרניקת הספק"
+      },
       "source_ids": [
-        "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
-        "tau:7622:2026:rama:22:kurs:0512-4507"
+        "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4"
       ],
-      "enforced_by": "evaluator",
-      "note": "TAU: 0512-4506 (אלקטרוניקת הספק) overlaps מבוא לאלקטרניקת הספק and both cannot be taken. The printed number in the note is the course's own (05124506, a typo); the course of that name on the same official program page is 0512-4507 (מבוא לאלקטרוניקת הספק), so the exclusion is resolved by name to 0512-4507 and enforced by the evaluator. 0512-4507 is not offered in תשפ\"ז and is not in the elective pools, so in this catalog year the rule only guards a completed-course combination."
+      "enforced_by": "none",
+      "note": "TAU: 0512-4506 (אלקטרוניקת הספק) \"overlaps מבוא לאלקטרניקת הספק 05124506\" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data."
     },
     {
       "rule_id": "cohort-spring-0512-4162",

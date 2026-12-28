@@ -240,3 +240,53 @@ def test_run_checks_exposes_skipped_freshness_offline(monkeypatch, tmp_path):
     assert run.skipped == ["freshness"] and not run.passed
     assert "freshness" not in [r.name for r in run.results]
     assert run.report.rstrip().endswith("Result: FAIL")
+
+
+def test_publish_waiver_only_for_unenforced_rules(sandbox, monkeypatch, capsys):
+    """Owner waiver: a rules_enforced failure made solely of unenforced rules may
+    publish (the live mechanical degree's state), recorded in RELEASE.md."""
+    results = [*ALL_PASS, CheckResult(name="rules_enforced", passed=False, problems=[
+        "unenforced rule english-two-courses: no language data",
+        "unenforced rule duration-extension: faculty regulation"])]
+    monkeypatch.setattr(degree, "run_checks", lambda entry, live, offline: _run(results))
+    note = "owner approved 2026-12-28: open live like mechanical"
+    assert degree.main(["publish", "--program", NEW_ID,
+                        "--waive-unenforced-rules", note]) == 0
+    out = capsys.readouterr().out
+    assert "waived by owner decision" in out and "2 unenforced rules" in out
+    assert _status(sandbox["registry"], NEW_ID) == "live"
+    release = spec_mod.spec_path(registry.get_program(NEW_ID)).with_name("RELEASE.md").read_text(encoding="utf-8")
+    assert "Waiver — unenforced rules (owner decision)" in release
+    assert note in release
+    assert "unenforced rule english-two-courses" in release
+    assert "rules_enforced: FAIL (waived" in release
+
+
+def test_publish_waiver_refuses_anything_else(sandbox, monkeypatch, capsys):
+    before = sandbox["registry"].read_bytes()
+    # A non-unenforced rules problem is not waivable.
+    results = [*ALL_PASS, CheckResult(name="rules_enforced", passed=False, problems=[
+        "unenforced rule a: note", "rule b claims evaluator enforcement but kind x has no evaluator"])]
+    monkeypatch.setattr(degree, "run_checks", lambda entry, live, offline: _run(results))
+    assert degree.main(["publish", "--program", NEW_ID,
+                        "--waive-unenforced-rules", "owner note"]) == 1
+    assert "registry unchanged" in capsys.readouterr().err
+    # Another failing check alongside unenforced rules is not waivable either.
+    results = [*ALL_PASS,
+               CheckResult(name="rules_enforced", passed=False,
+                           problems=["unenforced rule a: note"]),
+               CheckResult(name="plannable", passed=False, problems=["over cap"])]
+    monkeypatch.setattr(degree, "run_checks", lambda entry, live, offline: _run(results))
+    assert degree.main(["publish", "--program", NEW_ID,
+                        "--waive-unenforced-rules", "owner note"]) == 1
+    capsys.readouterr()
+    # Without the flag, unenforced rules alone still refuse.
+    results = [*ALL_PASS, CheckResult(name="rules_enforced", passed=False,
+                                      problems=["unenforced rule a: note"])]
+    monkeypatch.setattr(degree, "run_checks", lambda entry, live, offline: _run(results))
+    assert degree.main(["publish", "--program", NEW_ID]) == 1
+    capsys.readouterr()
+    # An empty note is not an owner decision.
+    assert degree.main(["publish", "--program", NEW_ID,
+                        "--waive-unenforced-rules", "  "]) == 2
+    assert sandbox["registry"].read_bytes() == before

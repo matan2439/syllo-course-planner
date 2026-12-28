@@ -72,7 +72,9 @@ def test_real_programs_state_is_pinned():
     assert not me["rules"].done  # 14 spec rules, most not carried to the board yet
 
     _, ee = _real("electrical_engineering_2027")
-    assert not ee["live_gate"].done and not ee["rules"].done
+    # Live since 2026-12-28 with the owner's unenforced-rules waiver, exactly
+    # like ME: live_gate done, rules item still honestly not done.
+    assert ee["live_gate"].done and not ee["rules"].done
     # annual/study_duration/load_limit now have generic evaluator branches;
     # the rules item still fails on enforced_by=none (owner decision), not
     # on a missing evaluator.

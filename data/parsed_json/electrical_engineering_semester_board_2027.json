@@ -71,17 +71,17 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123513&kv=08&sem=20261",
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123513&kv=10&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512351310",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3513-10.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "pending",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123513&kv=08&sem=20261",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512351310",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3513-10.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123513&kv=10&sem=20261"
+          "official_data_year": 2026
         },
         {
           "course_id": "0512-3526",
@@ -150,10 +150,16 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123526&kv=07&sem=20261",
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123526&kv=09&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512352609",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3526-09.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
           "syllabus_summary_he": "מופיע בסילבוס המפורט",
           "syllabus_topics_he": [],
@@ -164,13 +170,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512352601&year=2026",
-          "syllabus_confidence": 0.8,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123526&kv=07&sem=20261",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512352609",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3526-09.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123526&kv=09&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.816377+00:00",
+          "syllabus_confidence": 0.8
         },
         {
           "course_id": "0512-3543",
@@ -239,10 +240,16 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123543&kv=07&sem=20261",
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123543&kv=09&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512354309",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3543-09.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
           "syllabus_summary_he": "יציבות של מערכות לינאריות, במובן מרחב המצב ובמובן input-output. מבחן Routh ליציבות. מבנה וחשיבות של מערכות משוב, מבנה קלאסי של מערכת משוב לינארית, בדיקה אלגברית של יציבותה. אנליזת יציבות באמצעות מקום גיאומטרי של שורשים (Root Locus). דיאגרמות Bode ו Nyquist, קריטריון Nyquist. אפיון מערכות משוב בתחום הזמן ובתחום התדר, שגיאת מצב מתמיד ושגיאה חולפת, ניתוח מערכת מסדר שני. בקרים מסוג PI ו- PD,ו- anti wind-up. שולי הגבר (gain margin) ושולי פזה (phase margin). קריטריוני תכנון מערכות משוב: מקדמי שגיאה, רגישות, שיכוך הפרעות, רוחב סרט. רשתות קיזוז (פיגור קידום, קידום פיגור). ניתוח מערכות בקרה במישור המצב",
           "syllabus_topics_he": [],
@@ -253,13 +260,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | יציבות של מערכות לינאריות, במובן מרחב המצב ובמובן input-output. מבחן Routh ליציבות. מבנה וחשיבות של מערכות משוב, מבנה קלאסי של מערכת משוב לינארית, בדיקה אלגברית של יציבותה. אנליזת יציבות באמצעות מקום גיאומטרי של שורשים (Root Locus). דיאגרמות Bode ו Nyquist, קריטריון Nyquist. אפיון מערכות משוב בתחום הזמן ובתחום התדר, שגיאת מצב מתמיד ושגיאה חולפת, ניתוח מערכת מסדר שני. בקרים מסוג PI ו- PD,ו- anti wind-up. שולי הגבר (gain margin) ושולי פזה (phase margin). קריטריוני תכנון מערכות משוב: מקדמי שגיאה, רגישות, שיכוך הפרעות, רוחב סרט. רשתות קיזוז (פיגור קידום, קידום פיגור). ניתוח מערכות בקרה במישור המצב. קונטרולביליות ואובסרובילות,stabilizability and detectability . משוב מצב באמצעות השמת קטבים. מבוא לבקרה אופטימלית: משוואת ריקאטי האלגברית. צופה ומשוב דנמי בעזרת צופה, עקרון ההפרדה בתכנון בקר בעזרת צופה.",
           "syllabus_structure_he": "2.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354301&year=2026",
-          "syllabus_confidence": 0.8,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123543&kv=07&sem=20261",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512354309",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3543-09.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123543&kv=09&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.821536+00:00",
+          "syllabus_confidence": 0.8
         }
       ],
       "total_weekly_hours": 11,
@@ -337,10 +339,16 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123514&kv=06&sem=20261",
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123514&kv=09&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512351409",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3514-09.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
           "syllabus_summary_he": "הקורס נועד להקנות לסטודנטים ידע עיוני ומעשי במבנה, בעקרונות הפעולה ובכללי התכנון של מעגלים חשמליים המממשים פונקציות לוגיות. במסגרת הקורס נלמדות אבני הבניין המרכזיות של מערכות ספרתיות, ובהן שערים לוגיים, מתנדים, רכיבי זיכרון, וממירים בין אותות אנלוגיים לדיגיטליים (ADC ו-DAC).",
           "syllabus_topics_he": [],
@@ -351,13 +359,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512351401&year=2026",
-          "syllabus_confidence": 0.8,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123514&kv=06&sem=20261",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512351409",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3514-09.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123514&kv=09&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.826265+00:00",
+          "syllabus_confidence": 0.8
         },
         {
           "course_id": "0512-3581",
@@ -426,10 +429,15 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123581&kv=09&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512358109",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3581-09.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
           "syllabus_summary_he": "מעבדה ראשונה באלקטרוניקה, בלימודי הנדסת חשמל ואלקטרוניקה: הכרת מכשירי מדידה (אוסצילוסקופ, מחולל אותות, ספקי כוח, DVM).",
           "syllabus_topics_he": [],
@@ -440,12 +448,8 @@
           "syllabus_assessment_he": "בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358101&year=2026",
-          "syllabus_confidence": 0.8,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512358109",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3581-09.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123581&kv=09&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.835963+00:00",
+          "syllabus_confidence": 0.8
         }
       ],
       "total_weekly_hours": 8,
@@ -523,10 +527,15 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123582&kv=10&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512358210",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3582-10.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
           "syllabus_summary_he": "מעבדה באלקטרוניקה B במעבדה זו הסטודנטים מתנסים במימוש ובבדיקה של -",
           "syllabus_topics_he": [],
@@ -537,12 +546,8 @@
           "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358201&year=2026",
-          "syllabus_confidence": 0.8,
-          "syllabus_text_available": true,
-          "assessment_analysis_status": "not_started",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512358210",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3582-10.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123582&kv=10&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.840885+00:00",
+          "syllabus_confidence": 0.8
         },
         {
           "course_id": "0512-4001",
@@ -611,12 +616,15 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400102",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4001-02.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 0,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
-          "syllabus_text_available": true,
           "syllabus_summary_he": "מטרת הפרויקט היא לאפשר לסטודנטים להתנסות בתכן, פיתוח, מימוש ולבסוף הצגה של (לדוגמא) מערכת\\מעגל\\התקן\\אלגוריתם בתחום של הנדסת חשמל, זאת כהמשך ישיר, ויישומי, ללימודים התיאורטיים במסלולי הלימוד השונים. נושא הפרויקט יכול להיות בכל אחד (ושילוב של מספר תחומים) מתחומי ההתמחות השונים בבי\"ס להנדסת חשמל: מחשבים, תקשורת, בקרה, עיבוד אותות, התקנים אלקטרוניים, אלקטרואופטיקה, קרינה וגלים, אנרגיה ומערכות הספק, ביו-אלקטרוניקה, חומרים, חמרה, תכנה, זמן אמת וסימולציה.",
           "syllabus_topics_he": [],
           "syllabus_prerequisites_he": [
@@ -637,10 +645,8 @@
           "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | משקל: 0 נקודות (הציון הסופי והנקודות בקורס ניתנות בסיום הפרויקט בשלב ב') | בחלק א' (0512.4001), המתבצע בסמסטר הראשון של שנת הלימודים האחרונה, על הסטודנט להיות עם פרויקט מאושר במנהלת הפרויקטים, לכל המאוחר בשבוע הראשון לסמסטר. בנוסף יש להגיש את תוכנית העבודה בתאריך יעד שיימסר בתחילת הסמסטר ולהתחיל בעבודה על הפרויקט. בסיום הסמסטר, על הסטודנטים להכין מצגת המסכמת את עבודתם במהלך חלק זה. חלק א' הוא תנאי קדם לחלק ב'. סטודנט שלא יקבל ציון עובר על חלק א' ייאלץ להירשם לחלק זה מחדש בסמסטר העוקב.",
           "syllabus_structure_he": null,
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400101&year=2026",
-          "syllabus_confidence": 0.6,
-          "assessment_analysis_status": "not_started",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400102",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4001-02.html"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.846354+00:00",
+          "syllabus_confidence": 0.6
         }
       ],
       "total_weekly_hours": 4,
@@ -720,12 +726,16 @@
           "needs_category_review": false,
           "validation_status": "ok",
           "validation_errors": [],
+          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124000&kv=02&sem=20261",
+          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400002",
+          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4000-02.html",
+          "syllabus_text_available": true,
+          "syllabus_ai_analysis_status": "done",
+          "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 6,
           "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "done",
           "official_data_year": 2026,
-          "syllabus_text_available": true,
           "syllabus_summary_he": "מטרת הפרויקט היא לאפשר לסטודנטים להתנסות בתכן, פיתוח, מימוש ולבסוף הצגה של (לדוגמא) מערכת\\מעגל\\התקן\\אלגוריתם בתחום של הנדסת חשמל, זאת כהמשך ישיר, ויישומי, ללימודים התיאורטיים במסלולי הלימוד השונים. נושא הפרויקט יכול להיות בכל אחד (ושילוב של מספר תחומים) מתחומי ההתמחות השונים בבי\"ס להנדסת חשמל: מחשבים, תקשורת, בקרה, עיבוד אותות, התקנים אלקטרוניים, אלקטרואופטיקה, קרינה וגלים, אנרגיה ומערכות הספק, ביו-אלקטרוניקה, חומרים, חמרה, תכנה, זמן אמת וסימולציה.",
           "syllabus_topics_he": [],
           "syllabus_prerequisites_he": [
@@ -746,11 +756,8 @@
           "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | דרישות קדם: ציון עובר בפרויקט שלב א' (0512.4001)",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400001&year=2026",
-          "syllabus_confidence": 0.8,
-          "assessment_analysis_status": "not_started",
-          "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400002",
-          "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4000-02.html",
-          "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124000&kv=02&sem=20261"
+          "syllabus_last_fetched_at": "2026-12-28T09:15:02.851903+00:00",
+          "syllabus_confidence": 0.8
         }
       ],
       "total_weekly_hours": 4,
@@ -1315,6 +1322,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106101&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106101&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510610101",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6101-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1333,11 +1344,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106101&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510610101",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6101-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106101&kv=01&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.856578+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-6102",
@@ -1378,6 +1386,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106102&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510610201",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6102-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1396,10 +1407,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106102&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510610201",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6102-01.html",
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.861162+00:00",
+        "syllabus_confidence": 0.6,
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106102&kv=01&sem=20262"
       },
       {
@@ -1441,6 +1450,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124009&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124009&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400902",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4009-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1459,11 +1472,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400901&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124009&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400902",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4009-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124009&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.865861+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4100",
@@ -1504,6 +1514,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124100&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124100&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512410002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4100-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1513,7 +1527,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "חלק ראשון - אותות קומפלקסים: הגדרה, תכונות ושערוך אופטימלי של משתנים, וקטורים ותהליך אקראי קומפלקסי. חלק שני - אפנון אנלוגי: ייצוג baseband של סיגנל, התמרת הילברט ופילטר הילברט, שיטות אפנון אנלוגי (DSB-SC, AM, SSB), גילוי אופטימלי (MMSE, LMMSE), ניתוח ספקטרלי וביצועי SNR. מבוא מקוצר לשיטות אפנוני זווית (PM, FM). חלק שלישי - אפנון דיגיטלי: דגימה, קוונטיזציה ורעש קוונטיזציה. אותות ציקלו-סטציונריים. קונסטלציות שידור. הפרעות בין סימבולים (ISI) - דיאגרמת עין, קריטריון נייקוויסט ופולסי נייקוויסט. מסנן מתואם.",
+        "syllabus_summary_he": "שעות: 4 ש\"ס משקל: 3.5",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "אותות אקראיים ורעש",
@@ -1536,11 +1550,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512410001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124100&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512410002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4100-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124100&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.870581+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4161",
@@ -1581,6 +1592,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124161&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124161&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416102",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4161-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1596,11 +1611,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416101&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124161&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416102",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4161-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124161&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.875256+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4162",
@@ -1641,6 +1653,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124162&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124162&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4162-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1659,11 +1675,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124162&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4162-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124162&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.881530+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4163",
@@ -1704,6 +1717,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124163&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416302",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4163-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1719,10 +1735,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416301&year=2026",
-        "syllabus_confidence": 0.6,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124163&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4163-02.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.886089+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0512-4164",
@@ -1763,6 +1777,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124164&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124164&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416402",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4164-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1771,11 +1789,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124164&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416402",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4164-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124164&kv=02&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4264",
@@ -1816,6 +1830,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124264&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124264&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426403",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4264-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1834,11 +1852,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426401&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124264&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426403",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4264-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124264&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.893757+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4462",
@@ -1879,6 +1894,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124462&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124462&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512446202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4462-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1888,7 +1907,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "בקורס יוצגו מושגי יסוד בתקשורת מחשבים, בהתבסס על משפחת פרוטוקולי TCP/IP ורשת האינטרנט. בין הנושאים בקורס: קודים לתיקון שגיאות, ערוצים מרובי-גישה, רשתות מקומיות (LAN), מיתוג, ניתוב, תזמון, בקרת זרימה, אבטחת מידע ותכנות שקעים (sockets). הקורס כולל משימות תכנות משמעותיות: שליטה בשפת C היא דרישת קדם.",
+        "syllabus_summary_he": "שעות:                4 ש\"ס משקל:               3.5",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "מערכות הפעלה (מבוא לתכנות מערכות)",
@@ -1905,11 +1924,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124462&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512446202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4462-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124462&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.898221+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4602",
@@ -1950,6 +1966,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124602&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124602&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4602-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -1958,11 +1978,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124602&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4602-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124602&kv=02&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4652",
@@ -2003,6 +2019,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124652&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124652&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512465202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4652-02.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2021,11 +2041,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124652&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512465202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4652-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124652&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.906384+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-6202",
@@ -2066,6 +2083,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106202&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106202&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510620201",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6202-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2074,11 +2095,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106202&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510620201",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6202-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106202&kv=01&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0510-7255",
@@ -2119,6 +2136,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05107255&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510725502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-7255-02.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2134,10 +2154,8 @@
         "syllabus_assessment_he": "Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510725502&year=2026",
-        "syllabus_confidence": 0.4,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510725502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-7255-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05107255&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.914832+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4200",
@@ -2202,6 +2220,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124200&kv=04&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124200&kv=06&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512420006",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4200-06.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2214,11 +2236,7 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "syllabus_summary_he": "The Z transform, review and extensions. Pole Zero and region convergence(ROC) analysis, relation to stability and causality. Inverse Z transform. Transform analysis of linear time invariant (LTI) systems. Minimum phase systems. Discrete time processing of continuous time signals, review and extensions. Sampling rate conversions. Polyphase decompositions. Design of digital filters. Design of finite impulse response (FIR) filters, windows and frequency sampling. Linear phase filters. Optimal (minimax) design of FIR filters. Design of infinite impulse response (IIR) filters from analog filters. Discrete Fourier series (DFS). Discrete Fourier transform (DFT). Circular convolution and linear convolution using the DFT. The fast Fourier transform (FFT) for fast calculation of the DFT. Applications for linear convolution with Overlap & Add and Overlap & Save.",
-        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025",
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124200&kv=04&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512420006",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4200-06.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124200&kv=06&sem=20261"
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025"
       },
       {
         "course_id": "0512-4261",
@@ -2259,6 +2277,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124261&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124261&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426102",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4261-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2277,11 +2299,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124261&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426102",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4261-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124261&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.923628+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4263",
@@ -2322,6 +2341,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124263&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124263&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426302",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4263-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2340,11 +2363,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426301&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124263&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4263-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124263&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.928427+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4295",
@@ -2385,6 +2405,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124295&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124295&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4295-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2403,11 +2427,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429501&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124295&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4295-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124295&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.933866+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4296",
@@ -2448,6 +2469,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124296&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124296&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429602",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4296-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2466,11 +2491,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429601&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124296&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429602",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4296-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124296&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.938318+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4603",
@@ -2511,6 +2533,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124603&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124603&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460302",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4603-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2550,11 +2576,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460301&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124603&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4603-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124603&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.942795+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0555-4570",
@@ -2595,6 +2618,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554570&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554570&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555457002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4570-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2610,11 +2637,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555457001&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554570&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555457002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4570-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554570&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.947587+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0368-3065",
@@ -2655,6 +2679,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03683065&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683065&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368306503",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3065-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2673,11 +2701,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368306501&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03683065&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368306503",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3065-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683065&kv=03&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.952732+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-6401",
@@ -2718,6 +2743,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106401&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106401&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510640101",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6401-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2736,11 +2765,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106401&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510640101",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6401-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106401&kv=01&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.957525+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-1820",
@@ -2782,6 +2808,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05121820&kv=05&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05121820&kv=08&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512182008",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-1820-08.html",
         "credits": 3.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2792,11 +2822,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05121820&kv=05&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512182008",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-1820-08.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05121820&kv=08&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4400",
@@ -2838,6 +2864,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124400&kv=04&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124400&kv=07&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512440007",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4400-07.html",
         "credits": 3.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2855,11 +2885,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440001&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124400&kv=04&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512440007",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4400-07.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124400&kv=07&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.968683+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4402",
@@ -2900,6 +2927,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124402&kv=05&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124402&kv=07&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512440207",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4402-07.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2915,11 +2946,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440205&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124402&kv=05&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512440207",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4402-07.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124402&kv=07&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.973366+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4461",
@@ -2960,6 +2988,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124461&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124461&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512446103",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4461-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -2979,11 +3011,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124461&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512446103",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4461-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124461&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.978047+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4703",
@@ -3025,6 +3054,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124703&kv=10&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124703&kv=10&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470310",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4703-10.html",
         "credits": 3.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3042,11 +3075,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470301&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124703&kv=10&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470310",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4703-10.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124703&kv=10&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.982408+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4300",
@@ -3087,6 +3117,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124300&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124300&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512430003",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4300-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3095,11 +3129,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124300&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512430003",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4300-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124300&kv=03&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4360",
@@ -3140,6 +3170,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124360&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124360&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436003",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4360-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3155,11 +3189,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436001&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124360&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436003",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4360-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124360&kv=03&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.990306+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4362",
@@ -3220,6 +3251,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124362&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124362&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436203",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4362-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3228,11 +3263,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124362&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436203",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4362-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124362&kv=03&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4365",
@@ -3273,6 +3304,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124365&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124365&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4365-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3291,11 +3326,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436501&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124365&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512436502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4365-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124365&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:02.997004+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0542-4621",
@@ -3353,6 +3385,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05424621&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05424621&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0542462101",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0542-4621-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3371,11 +3407,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542462101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05424621&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0542462101",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0542-4621-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05424621&kv=01&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.000453+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-3571",
@@ -3417,6 +3450,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123571&kv=04&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123571&kv=05&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512357105",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3571-05.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3427,11 +3464,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05123571&kv=04&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512357105",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3571-05.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123571&kv=05&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-3572",
@@ -3473,6 +3506,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123572&kv=04&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512357204",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3572-04.html",
         "credits": 1,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3483,10 +3519,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512357204",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3572-04.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123572&kv=04&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4502",
@@ -3527,6 +3560,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124502&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124502&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4502-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3545,11 +3582,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512450201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124502&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4502-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124502&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.012786+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4503",
@@ -3590,6 +3624,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124503&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124503&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450302",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4503-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3598,11 +3636,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124503&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4503-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124503&kv=02&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4504",
@@ -3643,6 +3677,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124504&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124504&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450402",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4504-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3651,11 +3689,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124504&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450402",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4504-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124504&kv=02&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4505",
@@ -3696,6 +3730,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124505&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124505&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450503",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4505-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3704,11 +3742,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124505&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450503",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4505-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124505&kv=03&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4506",
@@ -3749,6 +3783,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124506&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124506&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450602",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4506-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3757,11 +3795,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124506&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512450602",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4506-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124506&kv=02&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4510",
@@ -3802,6 +3836,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124510&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124510&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512451002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4510-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3820,11 +3858,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124510&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512451002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4510-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124510&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.030458+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-6610",
@@ -3849,7 +3884,7 @@
         "assessment_analysis_status": "not_started",
         "assessment_ai_notes": null,
         "syllabus_text_available": true,
-        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_analysis_status": "done",
         "syllabus_ai_topics": [],
         "syllabus_ai_complexity_notes": null,
         "tau_factor_lookup_id": "05106610",
@@ -3865,6 +3900,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106610&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106610&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510661001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6610-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3874,10 +3913,17 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106610&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510661001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6610-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106610&kv=01&sem=20262"
+        "syllabus_summary_he": "משקל: 3 נקודות קדם: מבוא לאופטיקה מודרנית ואלקטרואופטיקה",
+        "syllabus_topics_he": [],
+        "syllabus_prerequisites_he": [
+          "אופטיקה קלאסית (05124660) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "מופיעות בדף הידיעון של התוכנית"
+        ],
+        "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+        "syllabus_structure_he": "3.0 שעות הרצאה",
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510661001&year=2026",
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.034723+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4601",
@@ -3918,6 +3964,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124601&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124601&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460102",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4601-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -3926,11 +3976,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124601&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460102",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4601-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124601&kv=02&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4605",
@@ -3971,6 +4017,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124605&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124605&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4605-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4066,11 +4116,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460501&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124605&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512460502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4605-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124605&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.043630+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4660",
@@ -4111,6 +4158,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124660&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124660&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512466002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4660-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4164,11 +4215,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512466001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124660&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512466002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4660-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124660&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.048573+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4670",
@@ -4209,6 +4257,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124670&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124670&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512467002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4670-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4217,11 +4269,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124670&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512467002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4670-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124670&kv=02&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4704",
@@ -4262,6 +4310,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124704&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124704&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470402",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4704-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4363,11 +4415,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470401&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124704&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470402",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4704-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124704&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.059276+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4862",
@@ -4408,6 +4457,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124862&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512486202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4862-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4426,10 +4478,8 @@
         "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | לא יהיה מבחן פרונטלי סופי. הציון ייקבע ע\"י שיקלול ציוני הפרויקטים.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486201&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512486202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4862-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124862&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.064212+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-6701",
@@ -4470,6 +4520,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106701&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106701&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510670101",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6701-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4478,11 +4532,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106701&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510670101",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6701-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106701&kv=01&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4165",
@@ -4523,6 +4573,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124165&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4165-02.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4538,10 +4591,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
-        "syllabus_confidence": 0.6,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124165&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512416502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4165-02.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.071918+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0512-4700",
@@ -4600,6 +4651,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124700&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124700&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470003",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4700-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4618,11 +4673,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124700&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470003",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4700-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124700&kv=03&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.075198+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4702",
@@ -4679,6 +4731,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124702&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124702&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4702-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4694,11 +4750,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124702&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4702-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124702&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.078582+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4705",
@@ -4739,6 +4792,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124705&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124705&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4705-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4747,11 +4804,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124705&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4705-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124705&kv=02&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4802",
@@ -4792,6 +4845,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124802&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124802&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480202",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4802-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4810,11 +4867,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124802&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480202",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4802-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124802&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.087194+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4800",
@@ -4855,6 +4909,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124800&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124800&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4800-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4870,11 +4928,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480001&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124800&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4800-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124800&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.091816+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4804",
@@ -4915,6 +4970,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124804&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124804&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480401",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4804-01.html",
         "credits": 2,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4933,11 +4992,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480401&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124804&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512480401",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4804-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124804&kv=01&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.098721+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4861",
@@ -4978,6 +5034,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124861&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124861&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512486102",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4861-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -4996,11 +5056,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124861&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512486102",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4861-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124861&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.103237+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4138",
@@ -5041,6 +5098,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124138&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124138&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512413802",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4138-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5056,11 +5117,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512413801&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124138&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512413802",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4138-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124138&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.107730+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0555-2106",
@@ -5101,6 +5159,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05552106&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05552106&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555210603",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-2106-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5119,11 +5181,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555210601&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05552106&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555210603",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-2106-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05552106&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.112190+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0555-3240",
@@ -5164,6 +5223,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05553240&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05553240&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555324002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-3240-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5176,17 +5239,14 @@
         "syllabus_summary_he": "ללמוד על אינטראקציית שדות אלקטרומגנטיים וגלים עם רקמות ותנועה אקראית של פוטונים בתווך לא מסודר. ידע",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "אופטיקה ולייזרים ברפואה (05554530) + מערכות פיזיולוגיות בגוף ה (05552250) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "אופטיקה ולייזרים ברפואה (05554530) + מערכות פיזיולוגיות בגוף ה (05552250) או מבוא ללייזרים (05124601) או עיבוד אופטי (05124603) או אופטיקה קלאסית (05124660) או התפשטות ופיזור גלים (05124862) או מבוא לאינטראקציית אור-חומ (05124605) קורסים מקבילים אופטיקה ולייזרים ברפואה (05554530) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555324001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05553240&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555324002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-3240-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05553240&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.117041+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0555-4520",
@@ -5227,6 +5287,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554520&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554520&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555452002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4520-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5245,11 +5309,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554520&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555452002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4520-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554520&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.121433+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0555-4550",
@@ -5307,6 +5368,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554550&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554550&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555455002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4550-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5315,11 +5380,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554550&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555455002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4550-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554550&kv=02&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0555-4560",
@@ -5360,6 +5421,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554560&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554560&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555456003",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4560-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5378,11 +5443,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555456001&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05554560&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555456003",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4560-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05554560&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.128475+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0509-1815",
@@ -5423,6 +5485,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05091815&kv=04&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0509181506",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0509-1815-06.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5438,10 +5503,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026",
-        "syllabus_confidence": 0.6,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05091815&kv=04&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0509181506",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0509-1815-06.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.133046+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0581-1111",
@@ -5482,6 +5545,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05811111&kv=04&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05811111&kv=06&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581111106",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-1111-06.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5500,11 +5567,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05811111&kv=04&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581111106",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-1111-06.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05811111&kv=06&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.141385+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0581-3121",
@@ -5545,6 +5609,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05813121&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05813121&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581312103",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-3121-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5560,11 +5628,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312101&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05813121&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581312103",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-3121-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05813121&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.152024+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0581-3122",
@@ -5605,6 +5670,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05813122&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05813122&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581312203",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-3122-03.html",
         "credits": 4.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5620,11 +5689,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312201&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05813122&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0581312203",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0581-3122-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05813122&kv=03&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.159580+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0321-3818",
@@ -5665,6 +5731,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03213818&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03213818&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0321381802",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0321-3818-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5677,17 +5747,14 @@
         "syllabus_summary_he": "הקורס מציג את העקרונות הפיזיקליים העומדים בבסיס עיבוד מידע קוונטי וחומרה לחישוב קוונטי. נפתח את השפה הבסיסית של קיוביטים, אינטראקציית אור?חומר, דה-קוהרנטיות, שזירה ושערים קוונטיים, ונשתמש בה כדי להבין את פעולתן של פלטפורמות ניסיוניות מובילות כגון מעגלים על-מוליכים, יונים לכודים ואטומים נייטרליים.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "קוונטים 1 (03212103) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "קוונטים 1 (03212103) או פיזיקה קוואנטית ומצב מוצק (05122830) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381801&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03213818&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0321381802",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0321-3818-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03213818&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.164511+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0321-3819",
@@ -5728,6 +5795,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03213819&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03213819&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0321381902",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0321-3819-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5740,17 +5811,14 @@
         "syllabus_summary_he": "לתלמידי שנה ג ותארים מתקדמים בפיזיקה, וכן לתלמידי כימיה, הנדסת חשמל ומדעי מחשב 3 ש\"ש הרצאה + 1 ש\"ש תרגול",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "קוונטים 1 (03212103) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "קוונטים 1 (03212103) או פיזיקה קוואנטית ומצב מוצק (05122830) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381901&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03213819&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0321381902",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0321-3819-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03213819&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.169454+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-5004",
@@ -5791,6 +5859,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05105004&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05105004&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510500401",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-5004-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5809,11 +5881,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05105004&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510500401",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-5004-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05105004&kv=01&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.173851+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4125",
@@ -5854,6 +5923,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124125&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124125&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512412502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4125-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5869,11 +5942,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412501&year=2026",
-        "syllabus_confidence": 0.4,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124125&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512412502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4125-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124125&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.178197+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0509-4010",
@@ -5929,6 +5999,8 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0509401001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0509-4010-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5937,9 +6009,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0509401001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0509-4010-01.html"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-3000",
@@ -5981,6 +6051,8 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512300002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3000-02.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -5991,9 +6063,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512300002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3000-02.html"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-3010",
@@ -6034,6 +6104,8 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512301001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3010-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6049,9 +6121,8 @@
         "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | קורס \"פרויקט מיוחד\" בנוי במתכונת האקתון. הסטודנטים יתחלקו לצוות פיתוח של עד 5 סטודנטים וכל צוות יקבל משימה הנדסית יחודית. על הצוות יהיה להשלים את המשימה בפרק זמן של חמישה ימים (מיום ראשון עד יום חמישי). כל אחד מהפרויקטים ידרוש ידע ממגוון רחב של תחומים כגון: חומרה, פיסיקה, עיבוד אותות, אלגוריתמיקה ותכנות. בסיום השבוע יציג כל צוות את תוצרי הפרויקט בפני המדריכים והצוותים האחרים. הציון על הפרויקט יינתן בסוף שבוע העבודה על סמך תהליך ביצוע העבודה בצווותים, איכות הפיתרון ואיכות הצגת התוצרים.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512301001&year=2026",
-        "syllabus_confidence": 0.6,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512301001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3010-01.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.187781+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0512-4820",
@@ -6092,6 +6163,9 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124820&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512482002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4820-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6107,10 +6181,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
-        "syllabus_confidence": 0.6,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124820&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512482002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4820-02.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.192087+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0512-4706",
@@ -6151,6 +6223,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124706&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124706&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470602",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4706-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6169,11 +6245,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470601&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124706&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470602",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4706-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124706&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.204141+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4707",
@@ -6214,6 +6287,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124707&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124707&kv=03&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470703",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4707-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6232,11 +6309,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מטרת הקורס לספק לסטודנטים ידע על תכנון VLSI דיגיטלי. הקורס יכלול מידע כללי על שוק הרכיבים, היסטוריה. ידע בסיסי בשפת ורילוג, סינתזה לוגית של שפה עילית. תכנון פיזי של הרכיב. תכנון היררכי של ריצפת הרכיב. מיקום אוטומטי של התאים חיווט אוטומטי. בדיקת תזמון הרכיב, דרישות ולימוד קריאת דוחות. תכנון מתקדם של רכיבי הספק נמוך (מספר ספקים או הפסקת מתחים). הכנת הרכיב לייצור. דרישות לבדיקתו של הרכיב והכנת וקטורי בדיקה. | מבחן גמר 80% | 6 STA  ניתוח תיזמון סטטי. אילוצי תכנון , ביצוע ריצה וקריאת דוחות.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470701&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124707&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512470703",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4707-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124707&kv=03&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.209288+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4711",
@@ -6277,6 +6351,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124711&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124711&kv=03&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512471103",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4711-03.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6295,11 +6373,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512471101&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124711&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512471103",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4711-03.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124711&kv=03&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.213929+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0510-5210",
@@ -6340,6 +6415,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05105210&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05105210&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510521001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-5210-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6348,11 +6427,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05105210&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510521001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-5210-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05105210&kv=01&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0510-6404",
@@ -6393,6 +6468,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106404&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106404&kv=01&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510640401",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6404-01.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6411,11 +6490,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640401&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05106404&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0510640401",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0510-6404-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106404&kv=01&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.221275+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4265",
@@ -6456,6 +6532,10 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124265&kv=01&sem=20262",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124265&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426502",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4265-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6474,11 +6554,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426501&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124265&kv=01&sem=20262",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426502",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4265-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124265&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.225784+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4266",
@@ -6519,6 +6596,10 @@
         "conceptual_complexity_score": 2.15,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124266&kv=01&sem=20261",
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124266&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426602",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4266-02.html",
         "credits": 4,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6537,11 +6618,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426601&year=2026",
-        "syllabus_confidence": 0.8,
-        "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05124266&kv=01&sem=20261",
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512426602",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4266-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124266&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.230460+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4290",
@@ -6582,6 +6660,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124290&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4290-02.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6591,7 +6672,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "הסטודנטים המשתתפים במעבדה יחקרו תופעות ופעולות עיבוד אות נפוצות. הניסויים במעבדה מבוססים על ערכת פיתוח Xilinx Zenboard, הכוללת מעגלי דגימה, ומעבד משולב חומרה+תוכנה (FPGA+ARM). הניסויים מבוססים על מימושי חומרה (Verilog) ותוכנה (שפת C) עבור המעבד, וכן סימולציות וניתוח נתונים ב-Python. ניסויים: 1. Introduction to the environment & fixed-point arithmetic. 2. Basic signal processing operations. 3. Digital filtering. 4. Adaptive digital filtering. 5. Spectral analysis (DFT & FFT). 6. Spectral analysis of random processes.",
+        "syllabus_summary_he": "שעות:  3 ש\"ס משקל:  1.5",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "מבוא לעיבוד אותות סטטיסטי (או במקביל)",
@@ -6613,10 +6694,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429001&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4290-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124290&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.235103+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4291",
@@ -6657,6 +6736,8 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429103",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4291-03.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6672,9 +6753,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429101&year=2026",
-        "syllabus_confidence": 0.6,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512429103",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4291-03.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.239417+00:00",
+        "syllabus_confidence": 0.6
       },
       {
         "course_id": "0512-4490",
@@ -6715,6 +6795,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124490&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4490-01.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6733,10 +6816,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449001&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4490-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124490&kv=01&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.245863+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4491",
@@ -6777,6 +6858,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124491&kv=02&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449102",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4491-02.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6795,10 +6879,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | המעבדה מיועדת לחזק את הידע שרכשו התלמידים בקורס על ידי מימוש חלקים מסוויטת הפרוטוקולים TCP/IP, החל משכבה 2. המעבדה כוללת כשש מטלות, עם פגישה פרונטלית לקראת כל מטלה. עבודת המעבדה מתבצעת בזוגות, באמצעות שימוש בכלי תוכנה הניתנים להתקנה על מחשב אישי. המימוש בשפת C (או ++C).",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449101&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449102",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4491-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124491&kv=02&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.250389+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4492",
@@ -6840,6 +6922,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124492&kv=10&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449210",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4492-10.html",
         "credits": 2,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6857,10 +6942,8 @@
         "syllabus_assessment_he": "Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449201&year=2026",
-        "syllabus_confidence": 0.4,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449210",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4492-10.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124492&kv=10&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.255243+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4494",
@@ -6901,6 +6984,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124494&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449401",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4494-01.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6909,10 +6995,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512449401",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4494-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124494&kv=01&sem=20262"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-3542",
@@ -6954,6 +7037,9 @@
         "conceptual_complexity_score": 2.55,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123542&kv=09&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512354209",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3542-09.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -6971,10 +7057,8 @@
         "syllabus_assessment_he": "Lab report Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354201&year=2026",
-        "syllabus_confidence": 0.4,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512354209",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-3542-09.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05123542&kv=09&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.263225+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4390",
@@ -7016,6 +7100,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124390&kv=08&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512439008",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4390-08.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7033,10 +7120,8 @@
         "syllabus_assessment_he": "Lab report Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512439001&year=2026",
-        "syllabus_confidence": 0.4,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512439008",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4390-08.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124390&kv=08&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.268074+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4590",
@@ -7078,6 +7163,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124590&kv=04&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512459004",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4590-04.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7088,10 +7176,7 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512459004",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4590-04.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124590&kv=04&sem=20261"
+        "official_data_year": 2026
       },
       {
         "course_id": "0512-4690",
@@ -7133,6 +7218,8 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512469002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4690-02.html",
         "credits": 3,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7203,9 +7290,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מרכיבי הציון: 30% בוחן כניסה, 30% מהלך הניסוי, 40% דו\"ח מסכם",
         "syllabus_structure_he": "4.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512469001&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512469002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4690-02.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.277390+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4790",
@@ -7247,6 +7333,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124790&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512479002",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4790-02.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7267,10 +7356,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479001&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512479002",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4790-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124790&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.282660+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4890",
@@ -7311,6 +7398,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124890&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512489001",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4890-01.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7354,10 +7444,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512489001&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512489001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4890-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124890&kv=01&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.289150+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0555-4282",
@@ -7398,6 +7486,8 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555428201",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4282-01.html",
         "credits": 3.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7413,9 +7503,8 @@
         "syllabus_assessment_he": "Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555428201&year=2026",
-        "syllabus_confidence": 0.4,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0555428201",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0555-4282-01.html"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.294006+00:00",
+        "syllabus_confidence": 0.4
       },
       {
         "course_id": "0512-4791",
@@ -7456,6 +7545,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124791&kv=01&sem=20262",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512479101",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4791-01.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7474,10 +7566,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479101&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512479101",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4791-01.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124791&kv=01&sem=20262"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.298455+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4126",
@@ -7518,6 +7608,9 @@
         "conceptual_complexity_score": 2.4,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124126&kv=02&sem=20261",
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512412602",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4126-02.html",
         "credits": 1.5,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [
@@ -7536,10 +7629,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | כל החומרים ודוחות המעבדה יהיו בשפה האנגלית.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412601&year=2026",
-        "syllabus_confidence": 0.8,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512412602",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4126-02.html",
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05124126&kv=02&sem=20261"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:03.303236+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4013",
@@ -7581,14 +7672,14 @@
         "conceptual_complexity_score": 2.0,
         "prerequisite_depth_score": 1.0,
         "assessment_intensity_score": 1.0,
+        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512401306",
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4013-06.html",
         "credits": 2,
         "weekly_hours_source": "tau_program_2026",
         "effective_allowed_semesters": [],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512401306",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4013-06.html",
         "offering_window_semesters": []
       }
     ],
@@ -7833,7 +7924,7 @@
           "tau:7622:2026:body:hesbernosaf:aa55c5c97c7b"
         ],
         "enforced_by": "none",
-        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text). Not enforceable as data yet: no official source checked carries a language-of-instruction field per course -- the board/facts have none, and the IMS syllabus page (checked 2026-12-27, e.g. 0509-1117) lists lecturer/format/hours/content/assignments but no teaching language. The evaluator therefore reports needs_review; what closes it is an official per-course language datum (or a TAU list of English-taught courses) ingested into the facts snapshot."
+        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field."
       },
       {
         "rule_id": "excl-0512-4264-0368-3235",
@@ -7911,19 +8002,20 @@
         "note": "TAU: 0512-4861 overlaps 0512-4860 (מעגלי RF); both cannot be taken. The board has no exclusion data."
       },
       {
-        "rule_id": "excl-0512-4506-0512-4507",
+        "rule_id": "excl-0512-4506-as-printed",
         "kind": "mutually_exclusive",
         "course_ids": [
-          "0512-4506",
-          "0512-4507"
+          "0512-4506"
         ],
-        "params": {},
+        "params": {
+          "other_course_as_printed": "05124506",
+          "other_name_as_printed": "מבוא לאלקטרניקת הספק"
+        },
         "source_ids": [
-          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
-          "tau:7622:2026:rama:22:kurs:0512-4507"
+          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4"
         ],
-        "enforced_by": "evaluator",
-        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) overlaps מבוא לאלקטרניקת הספק and both cannot be taken. The printed number in the note is the course's own (05124506, a typo); the course of that name on the same official program page is 0512-4507 (מבוא לאלקטרוניקת הספק), so the exclusion is resolved by name to 0512-4507 and enforced by the evaluator. 0512-4507 is not offered in תשפ\"ז and is not in the elective pools, so in this catalog year the rule only guards a completed-course combination."
+        "enforced_by": "none",
+        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) \"overlaps מבוא לאלקטרניקת הספק 05124506\" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data."
       },
       {
         "rule_id": "cohort-spring-0512-4162",
@@ -8139,7 +8231,7 @@
         "note": "TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses."
       }
     ],
-    "board_data_version": "aafe3921b9bb7e6b"
+    "board_data_version": "60ea6ffb09b8dcb4"
   },
   "summary": {
     "total_courses": 8,

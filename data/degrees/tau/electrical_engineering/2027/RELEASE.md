@@ -1,0 +1,188 @@
+# Release — electrical_engineering_2027
+
+Date: 2026-12-28
+Program: תוכנית חד-חוגית בהנדסת חשמל (Electrical Engineering)
+Status: live
+
+## Evidence (997 items)
+- course_fact: 268
+- course_listing: 181
+- policy_text: 11
+- program_text: 3
+- rule_text: 485
+- section: 49
+
+## Checks (live)
+- coverage: PASS
+- freshness: PASS
+- courses_known: PASS
+- double_counting: PASS
+- mandatory_offered: PASS
+- degree_length: PASS
+- totals: PASS
+- board_carries_requirements: PASS
+- plannable: PASS
+- rules_enforced: FAIL (waived: unenforced rules only, see below)
+- known_gaps: PASS
+
+## Waiver — unenforced rules (owner decision)
+
+Owner decision: Owner decision 2026-12-28 (Matan): open electrical engineering live like mechanical, with a conscious waiver on the faculty-regulation rules that live mechanical also leaves unenforced.
+
+Published with these recorded rules still unenforced (enforced_by="none"); they are shown to users as not yet enforced, exactly as in the already-live mechanical degree. Shrink this list as enforcement lands:
+
+- unenforced rule duration-extension: TAU engineering regulations (Terms_BA.pdf p1, p13): a student may extend the degree by one more year with the teaching committee's approval (further extension in exceptional cases); a pregnancy/parenthood-eligible student may extend by up to 2 semesters without extension fees. The boards have no semester beyond year 4.
+- unenforced rule english-two-courses: TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field.
+- unenforced rule excl-0512-4506-as-printed: TAU: 0512-4506 (אלקטרוניקת הספק) "overlaps מבוא לאלקטרניקת הספק 05124506" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data.
+- unenforced rule graduate-courses-max-2-per-semester: TAU engineering regulations (Terms_BA.pdf p2): an undergraduate may take graduate courses only with a high average and the track head's approval, and never more than two graduate courses per semester. The boards do not model graduate courses or this cap.
+- unenforced rule load-min-75pct-approval: TAU engineering regulations (Terms_BA.pdf p1): the normal format is a full program and the student may set their own pace, but studying less than 75% of a full load needs a request to the track head. The boards carry no load bounds (semester total_weekly_hours is informational only).
+- unenforced rule prereq-before-or-concurrent: TAU engineering regulations (Terms_BA.pdf p1): a prerequisite (קורס קדם) is taken before or in parallel with the course; meeting it means attending the prerequisite and being eligible for its exam (not passing it). The board records carry prerequisite data but no planner check applies this before-or-parallel semantics.
+- unenforced rule prereq-conditional-reserve-or-eligible-student: TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses.
+- unenforced rule year-progression: TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards place courses by year but do not block a later-year course while current-year courses are open.
+
+## Sources
+- https://engineering.tau.ac.il/sites/engineering.tau.ac.il/files/media_server/Engineering/yedion/Terms_BA.pdf (fetched_at 2026-12-28T09:20:04.302065+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03213818&year=2026 (fetched_at 2026-12-28T09:15:30.160336+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03213819&year=2026 (fetched_at 2026-12-28T09:15:31.802616+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683065&year=2026 (fetched_at 2026-12-28T09:15:33.017499+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091117&year=2026 (fetched_at 2026-12-28T09:15:35.071949+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091118&year=2026 (fetched_at 2026-12-28T09:15:37.003325+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091724&year=2026 (fetched_at 2026-12-28T09:15:43.830836+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091745&year=2026 (fetched_at 2026-12-28T09:15:45.727030+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091746&year=2026 (fetched_at 2026-12-28T09:15:47.221048+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091747&year=2026 (fetched_at 2026-12-28T09:15:48.734293+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091815&year=2026 (fetched_at 2026-12-28T09:15:50.453641+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091820&year=2026 (fetched_at 2026-12-28T09:15:52.232422+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091829&year=2026 (fetched_at 2026-12-28T09:15:54.161032+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091834&year=2026 (fetched_at 2026-12-28T09:15:55.658974+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092801&year=2026 (fetched_at 2026-12-28T09:15:57.326213+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026 (fetched_at 2026-12-28T09:15:59.376409+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092844&year=2026 (fetched_at 2026-12-28T09:16:01.022721+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092846&year=2026 (fetched_at 2026-12-28T09:16:03.361305+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05094010&year=2026 (fetched_at 2026-12-28T09:16:10.105117+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05105004&year=2026 (fetched_at 2026-12-28T09:16:11.394615+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05105210&year=2026 (fetched_at 2026-12-28T09:16:13.153381+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106101&year=2026 (fetched_at 2026-12-28T09:16:14.747251+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106102&year=2026 (fetched_at 2026-12-28T09:16:17.079854+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106202&year=2026 (fetched_at 2026-12-28T09:16:18.952016+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106401&year=2026 (fetched_at 2026-12-28T09:16:20.600520+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106404&year=2026 (fetched_at 2026-12-28T09:16:22.216106+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106610&year=2026 (fetched_at 2026-12-28T09:16:23.966870+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05106701&year=2026 (fetched_at 2026-12-28T09:16:26.609234+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05107255&year=2026 (fetched_at 2026-12-28T09:16:27.967077+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05107400&year=2026 (fetched_at 2026-12-28T09:16:29.648964+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05107438&year=2026 (fetched_at 2026-12-28T09:16:31.197283+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05107650&year=2026 (fetched_at 2026-12-28T09:16:32.493141+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05121820&year=2026 (fetched_at 2026-12-28T09:16:34.430545+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122508&year=2026 (fetched_at 2026-12-28T09:16:35.892734+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122510&year=2026 (fetched_at 2026-12-28T09:16:37.644328+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122525&year=2026 (fetched_at 2026-12-28T09:16:39.053831+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122532&year=2026 (fetched_at 2026-12-28T09:16:40.506840+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122830&year=2026 (fetched_at 2026-12-28T09:16:42.290200+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122832&year=2026 (fetched_at 2026-12-28T09:16:43.676997+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05122835&year=2026 (fetched_at 2026-12-28T09:16:45.388607+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123000&year=2026 (fetched_at 2026-12-28T09:16:46.868604+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123010&year=2026 (fetched_at 2026-12-28T09:16:52.640384+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123513&year=2026 (fetched_at 2026-12-28T09:16:54.385183+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123514&year=2026 (fetched_at 2026-12-28T09:16:56.158286+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123526&year=2026 (fetched_at 2026-12-28T09:16:57.663547+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123542&year=2026 (fetched_at 2026-12-28T09:16:59.382988+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123543&year=2026 (fetched_at 2026-12-28T09:17:02.227208+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123561&year=2026 (fetched_at 2026-12-28T09:17:04.484729+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123571&year=2026 (fetched_at 2026-12-28T09:17:05.924343+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123572&year=2026 (fetched_at 2026-12-28T09:17:08.033237+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123581&year=2026 (fetched_at 2026-12-28T09:17:10.128861+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05123582&year=2026 (fetched_at 2026-12-28T09:17:11.921008+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124000&year=2026 (fetched_at 2026-12-28T09:17:13.813172+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124001&year=2026 (fetched_at 2026-12-28T09:17:15.436219+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124009&year=2026 (fetched_at 2026-12-28T09:17:16.898608+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124013&year=2026 (fetched_at 2026-12-28T09:17:18.311683+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124100&year=2026 (fetched_at 2026-12-28T09:17:19.699070+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124125&year=2026 (fetched_at 2026-12-28T09:17:21.433099+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124126&year=2026 (fetched_at 2026-12-28T09:17:22.763988+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124138&year=2026 (fetched_at 2026-12-28T09:17:24.202503+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124161&year=2026 (fetched_at 2026-12-28T09:17:27.482426+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124162&year=2026 (fetched_at 2026-12-28T09:17:29.257685+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124163&year=2026 (fetched_at 2026-12-28T09:17:31.427997+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124164&year=2026 (fetched_at 2026-12-28T09:17:33.228231+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124165&year=2026 (fetched_at 2026-12-28T09:17:36.024585+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124190&year=2026 (fetched_at 2026-12-28T09:17:37.366396+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124200&year=2026 (fetched_at 2026-12-28T09:17:41.194005+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124261&year=2026 (fetched_at 2026-12-28T09:17:42.610039+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124262&year=2026 (fetched_at 2026-12-28T09:17:44.090293+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124263&year=2026 (fetched_at 2026-12-28T09:17:46.890531+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124264&year=2026 (fetched_at 2026-12-28T09:17:48.227267+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124265&year=2026 (fetched_at 2026-12-28T09:17:49.589482+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124266&year=2026 (fetched_at 2026-12-28T09:17:52.770230+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124290&year=2026 (fetched_at 2026-12-28T09:17:55.223807+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124291&year=2026 (fetched_at 2026-12-28T09:17:57.059610+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124295&year=2026 (fetched_at 2026-12-28T09:17:58.940444+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124296&year=2026 (fetched_at 2026-12-28T09:18:01.253892+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124300&year=2026 (fetched_at 2026-12-28T09:18:02.793715+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124360&year=2026 (fetched_at 2026-12-28T09:18:04.288206+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124362&year=2026 (fetched_at 2026-12-28T09:18:07.108029+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124364&year=2026 (fetched_at 2026-12-28T09:18:08.759673+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124365&year=2026 (fetched_at 2026-12-28T09:18:10.929477+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124390&year=2026 (fetched_at 2026-12-28T09:18:12.829944+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124400&year=2026 (fetched_at 2026-12-28T09:18:15.309000+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124402&year=2026 (fetched_at 2026-12-28T09:18:17.720067+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124461&year=2026 (fetched_at 2026-12-28T09:18:20.436223+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124462&year=2026 (fetched_at 2026-12-28T09:18:22.306239+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124490&year=2026 (fetched_at 2026-12-28T09:18:23.588893+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124491&year=2026 (fetched_at 2026-12-28T09:18:24.891920+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124492&year=2026 (fetched_at 2026-12-28T09:18:26.690761+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124493&year=2026 (fetched_at 2026-12-28T09:18:27.958411+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124494&year=2026 (fetched_at 2026-12-28T09:18:29.703168+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124502&year=2026 (fetched_at 2026-12-28T09:18:31.387157+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124503&year=2026 (fetched_at 2026-12-28T09:18:32.837049+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124504&year=2026 (fetched_at 2026-12-28T09:18:34.780402+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124505&year=2026 (fetched_at 2026-12-28T09:18:36.395549+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124506&year=2026 (fetched_at 2026-12-28T09:18:38.003089+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124507&year=2026 (fetched_at 2026-12-28T09:18:40.294626+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124510&year=2026 (fetched_at 2026-12-28T09:18:42.228538+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124590&year=2026 (fetched_at 2026-12-28T09:18:43.626382+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124601&year=2026 (fetched_at 2026-12-28T09:18:45.037623+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124602&year=2026 (fetched_at 2026-12-28T09:18:46.464936+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124603&year=2026 (fetched_at 2026-12-28T09:18:48.041847+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124605&year=2026 (fetched_at 2026-12-28T09:18:49.727531+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124631&year=2026 (fetched_at 2026-12-28T09:18:52.462711+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124652&year=2026 (fetched_at 2026-12-28T09:18:55.212322+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124660&year=2026 (fetched_at 2026-12-28T09:18:56.688395+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124670&year=2026 (fetched_at 2026-12-28T09:18:58.142174+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124690&year=2026 (fetched_at 2026-12-28T09:18:59.789139+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124700&year=2026 (fetched_at 2026-12-28T09:19:01.055612+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124702&year=2026 (fetched_at 2026-12-28T09:19:02.777115+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124703&year=2026 (fetched_at 2026-12-28T09:19:04.599964+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124704&year=2026 (fetched_at 2026-12-28T09:19:05.944912+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124705&year=2026 (fetched_at 2026-12-28T09:19:07.310565+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124706&year=2026 (fetched_at 2026-12-28T09:19:09.257759+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124707&year=2026 (fetched_at 2026-12-28T09:19:10.619709+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124710&year=2026 (fetched_at 2026-12-28T09:19:12.323964+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124711&year=2026 (fetched_at 2026-12-28T09:19:13.713182+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124790&year=2026 (fetched_at 2026-12-28T09:19:15.392705+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124791&year=2026 (fetched_at 2026-12-28T09:19:17.150062+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124800&year=2026 (fetched_at 2026-12-28T09:19:18.564869+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124802&year=2026 (fetched_at 2026-12-28T09:19:21.183956+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124803&year=2026 (fetched_at 2026-12-28T09:19:22.504995+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124804&year=2026 (fetched_at 2026-12-28T09:19:24.326157+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124820&year=2026 (fetched_at 2026-12-28T09:19:25.964793+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124861&year=2026 (fetched_at 2026-12-28T09:19:30.839025+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124862&year=2026 (fetched_at 2026-12-28T09:19:32.579261+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05124890&year=2026 (fetched_at 2026-12-28T09:19:34.271200+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05424621&year=2026 (fetched_at 2026-12-28T09:19:35.932072+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05552106&year=2026 (fetched_at 2026-12-28T09:19:38.554091+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05553240&year=2026 (fetched_at 2026-12-28T09:19:41.058327+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554000&year=2026 (fetched_at 2026-12-28T09:19:43.004977+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554282&year=2026 (fetched_at 2026-12-28T09:19:44.447704+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554520&year=2026 (fetched_at 2026-12-28T09:19:46.150949+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554550&year=2026 (fetched_at 2026-12-28T09:19:47.532178+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554551&year=2026 (fetched_at 2026-12-28T09:19:49.489230+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554560&year=2026 (fetched_at 2026-12-28T09:19:50.873904+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05554570&year=2026 (fetched_at 2026-12-28T09:19:52.306287+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05811111&year=2026 (fetched_at 2026-12-28T09:19:54.156569+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05813121&year=2026 (fetched_at 2026-12-28T09:19:55.868210+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05813122&year=2026 (fetched_at 2026-12-28T09:19:57.649901+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05814321&year=2026 (fetched_at 2026-12-28T09:19:59.052936+00:00)
+- https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05815312&year=2026 (fetched_at 2026-12-28T09:20:00.515291+00:00)
+- https://tochniot.tau.ac.il/graphql (fetched_at 2026-12-28T09:15:04.835958+00:00)
+- https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622 (fetched_at 2026-12-28T09:15:12.688197+00:00)
