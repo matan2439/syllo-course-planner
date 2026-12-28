@@ -1,0 +1,2268 @@
+{
+  "purpose": "review-only evidence: no planner consumption or approval to enroll",
+  "source_year": 2026,
+  "academic_year": "2026/27",
+  "retrieved_at": "2026-12-28T17:18:38.817761+00:00",
+  "handbook": {
+    "tcid": "7739",
+    "tclongkey": "060901010000",
+    "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7739",
+    "api": "https://tochniot.tau.ac.il/graphql",
+    "body_selector": "ydtochnit",
+    "schedule_selector": "ydmaarechet",
+    "raw_handbook_count": 88,
+    "raw_schedule_count": 88
+  },
+  "general_policy_url": "https://humanities.tau.ac.il/shar_ruach/about",
+  "degree_program_sources": [
+    {
+      "program": "mechanical",
+      "tcid": "8715",
+      "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8715"
+    },
+    {
+      "program": "electrical",
+      "tcid": "7622",
+      "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7622"
+    },
+    {
+      "program": "industrial",
+      "tcid": "8913",
+      "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8913"
+    },
+    {
+      "program": "biomedical",
+      "tcid": "7623",
+      "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7623"
+    },
+    {
+      "program": "materials",
+      "tcid": "7843",
+      "url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7843"
+    }
+  ],
+  "portal_pages": [
+    {
+      "semester": "A",
+      "tab": 0,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses",
+      "ids": [
+        "0609-1003",
+        "0609-1005",
+        "0609-1006",
+        "0609-1007",
+        "0609-1013",
+        "0609-1014",
+        "0609-1021",
+        "1880-0710",
+        "1880-0901"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "A",
+      "tab": 1,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses?tab=1",
+      "ids": [
+        "0609-1002",
+        "0609-1009",
+        "0609-1010",
+        "0609-1017"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "A",
+      "tab": 2,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses?tab=2",
+      "ids": [
+        "0609-1228",
+        "0609-1229",
+        "0609-1303"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "A",
+      "tab": 3,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses?tab=3",
+      "ids": [
+        "0607-5402",
+        "0608-1015",
+        "0608-1110",
+        "0608-1152",
+        "0616-1027",
+        "0616-1311",
+        "0616-3227",
+        "0616-6042",
+        "0618-1019",
+        "0618-1030",
+        "0618-1059",
+        "0621-1219",
+        "0631-1010",
+        "0631-2468",
+        "0631-3496",
+        "0659-5155",
+        "0659-6126",
+        "0669-6207",
+        "0671-1045",
+        "0671-1091",
+        "0671-2063",
+        "0671-2521",
+        "0671-2537",
+        "0671-2649",
+        "0672-1109",
+        "0677-1061",
+        "0677-1514",
+        "0697-1010",
+        "0697-1115"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "A",
+      "tab": 4,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses?tab=4",
+      "ids": [],
+      "engineering_language_excluded": true
+    },
+    {
+      "semester": "B",
+      "tab": 0,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses_2",
+      "ids": [
+        "0609-1006",
+        "0609-1007",
+        "0609-1008",
+        "0609-1012",
+        "0609-1020",
+        "0609-1023"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "B",
+      "tab": 1,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses_2?tab=1",
+      "ids": [
+        "0609-1004",
+        "0609-1011",
+        "0609-1015",
+        "0609-1017",
+        "0609-1019",
+        "0609-1022"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "B",
+      "tab": 2,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses_2?tab=2",
+      "ids": [
+        "0609-1211",
+        "0609-1212",
+        "0609-1221"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "B",
+      "tab": 3,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses_2?tab=3",
+      "ids": [
+        "0607-5448",
+        "0608-1177",
+        "0608-2105",
+        "0612-2143",
+        "0612-6050",
+        "0616-3228",
+        "0618-1016",
+        "0618-1037",
+        "0618-1042",
+        "0621-1101",
+        "0621-1182",
+        "0631-1130",
+        "0631-2483",
+        "0631-4188",
+        "0659-3056",
+        "0669-6175",
+        "0669-6187",
+        "0671-1031",
+        "0671-1054",
+        "0671-1127",
+        "0671-2126",
+        "0671-2558",
+        "0671-2648",
+        "0671-2674",
+        "0677-1515",
+        "1880-1031"
+      ],
+      "engineering_language_excluded": false
+    },
+    {
+      "semester": "B",
+      "tab": 4,
+      "url": "https://humanities.tau.ac.il/shar_ruach/courses_2?tab=4",
+      "ids": [],
+      "engineering_language_excluded": true
+    }
+  ],
+  "old_catalog": {
+    "ref": "a4ff3790c9b0b1b313268f71c0cf3a692f24dfa0",
+    "path": "data/general_courses_shaar_ruach.json",
+    "normalized_ids": [
+      "0608-1010",
+      "0608-1110",
+      "0608-1152",
+      "0608-1153",
+      "0608-1177",
+      "0609-1002",
+      "0609-1003",
+      "0609-1004",
+      "0609-1005",
+      "0609-1006",
+      "0609-1007",
+      "0609-1008",
+      "0609-1009",
+      "0609-1010",
+      "0609-1011",
+      "0609-1013",
+      "0609-1014",
+      "0609-1015",
+      "0609-1017",
+      "0609-1018",
+      "0609-1019",
+      "0609-1020",
+      "0609-1021",
+      "0609-1201",
+      "0609-1209",
+      "0609-1211",
+      "0609-1212",
+      "0609-1225",
+      "0609-1226",
+      "0609-1303",
+      "0612-6041",
+      "0612-6044",
+      "0616-1311",
+      "0618-1016",
+      "0618-1042",
+      "0618-1059",
+      "0621-1101",
+      "0621-1194",
+      "0621-1219",
+      "0621-1220",
+      "0622-1001",
+      "0622-1004",
+      "0622-2001",
+      "0627-1010",
+      "0631-1130",
+      "0631-2468",
+      "0631-2503",
+      "0631-3496",
+      "0662-1011",
+      "0662-1180",
+      "0662-1757",
+      "0662-2253",
+      "0662-2615",
+      "0662-2620",
+      "0662-2642",
+      "0662-2649",
+      "0662-2653",
+      "0662-2656",
+      "0669-6175",
+      "0669-6198",
+      "0669-6203",
+      "0671-1031",
+      "0671-1045",
+      "0671-1091",
+      "0671-1130",
+      "0671-1238",
+      "0671-2215",
+      "0671-2331",
+      "0671-2383",
+      "0671-2649",
+      "0671-2668",
+      "0671-2669",
+      "0671-2670",
+      "0671-4389",
+      "0672-1102",
+      "0672-1109",
+      "0672-1202",
+      "0672-1557",
+      "0677-1283",
+      "0677-1514",
+      "0687-1113",
+      "0687-1115",
+      "0723-2022",
+      "0723-2047",
+      "0723-2052",
+      "1673-4026",
+      "1880-0710",
+      "1880-0901"
+    ]
+  },
+  "courses": [
+    {
+      "course_id": "0607-5402",
+      "name_he": "חיות בסרט",
+      "handbook_codes": [
+        "0607-5402"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0607-5448",
+      "name_he": "לדעת, לזהות, לפעול - המעבדה להשפעה פמיניסטית - מבט עיוני",
+      "handbook_codes": [
+        "0607-5448"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0608-1015",
+      "name_he": "מגדר בחברה הפלסטינית",
+      "handbook_codes": [
+        "0608-1015"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0608-1110",
+      "name_he": "מבוא לפילוסופיה פמיניסטית: מחשבות נשים",
+      "handbook_codes": [
+        "0608-1110"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0608-1152",
+      "name_he": "תלמה ולואיז באקדמיה: כשקרימינולוגיה פוגשת מגדר",
+      "handbook_codes": [
+        "0608-1152"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0608-1177",
+      "name_he": "כסף מסובב את העולם - אי שוויון מגדרי בעולם קפיטליסטי",
+      "handbook_codes": [
+        "0608-1177"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0608-2105",
+      "name_he": "מבוא לפמיניזם מזרחי: הסיפור שסיפרה לי סבתא",
+      "handbook_codes": [
+        "0608-2105"
+      ],
+      "handbook_hours": 4,
+      "handbook_credits": 4,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": [
+        "credit_hours_recognition_review"
+      ]
+    },
+    {
+      "course_id": "0609-1002",
+      "name_he": "מבוא לפילוסופיה של המדע",
+      "handbook_codes": [
+        "0609-1002"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1003",
+      "name_he": "מהי תרבות? בין מערב למזרח",
+      "handbook_codes": [
+        "0609-1003"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1004",
+      "name_he": "הוראה וטכנולוגיה בעידן הידע",
+      "handbook_codes": [
+        "0609-1004"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1005",
+      "name_he": "תולדות האנושות - 3,000 השנים הראשונות",
+      "handbook_codes": [
+        "0609-1005-01"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1006",
+      "name_he": "ישן וחדש במגילות במדבר יהודה",
+      "handbook_codes": [
+        "0609-1006"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A",
+        "B"
+      ],
+      "review_flags": [
+        "portal_timetable_term_mismatch"
+      ]
+    },
+    {
+      "course_id": "0609-1007",
+      "name_he": "תעלומת הבלש: מה מסתירים מאיתנו ומה יכולים לגלות לנו בלשים ספרותיים",
+      "handbook_codes": [
+        "0609-1007-01",
+        "0609-1007-02"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        },
+        {
+          "group": "02",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "A",
+        "B"
+      ],
+      "portal_semesters": [
+        "A",
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1008",
+      "name_he": "מיינדפולנס ובודהיזם: פרקטיקה ותיאוריה אז והיום",
+      "handbook_codes": [
+        "0609-1008"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1009",
+      "name_he": "עניין של חיים ומוות: רפואה ובריאות בתקופה הטרום מודרנית",
+      "handbook_codes": [
+        "0609-1009"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1010",
+      "name_he": "חברה דמוקרטית, תרבות וחינוך",
+      "handbook_codes": [
+        "0609-1010"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1011",
+      "name_he": "להיות פלסטיני: ספרות, היסטוריה ושאלת הזהות",
+      "handbook_codes": [
+        "0609-1011"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1012",
+      "name_he": "להתאהב בשייקספיר: אהבה וחיזור בדמיון השייקספירי",
+      "handbook_codes": [
+        "0609-1012"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1013",
+      "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
+      "handbook_codes": [
+        "0609-1013"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": [
+        "mandatory_in_person_session"
+      ]
+    },
+    {
+      "course_id": "0609-1014",
+      "name_he": "הבית והמשפחה בספרות",
+      "handbook_codes": [
+        "0609-1014"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1015",
+      "name_he": "מבוא לבלשנות: בונים תיאוריה",
+      "handbook_codes": [
+        "0609-1015"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1017",
+      "name_he": "הארכאולוגיה מהי?",
+      "handbook_codes": [
+        "0609-1017-01",
+        "0609-1017-02"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        },
+        {
+          "group": "02",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "A",
+        "B"
+      ],
+      "portal_semesters": [
+        "A",
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1019",
+      "name_he": "מטמורפוזות: גלגולים ומוטציות בספרות עולם",
+      "handbook_codes": [
+        "0609-1019"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1020",
+      "name_he": "מהי גזענות? היסטוריה, תאוריה ומאבק",
+      "handbook_codes": [
+        "0609-1020"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1021",
+      "name_he": "חידת הדרך : מבוא לפילוסופיה סינית",
+      "handbook_codes": [
+        "0609-1021"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1022",
+      "name_he": "חיות מחמד: היסטוריה ותרבות",
+      "handbook_codes": [
+        "0609-1022"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1023",
+      "name_he": "היסטוריה של האקטואליה-פלשתינה /ארץ ישראל 1918 - 1948",
+      "handbook_codes": [
+        "0609-1023"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1211",
+      "name_he": "החייתי והאמנותי: בעלי חיים בספרות ובקולנוע לילדים ולנוער",
+      "handbook_codes": [
+        "0609-1211"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1212",
+      "name_he": "קורס חירום :  מהי דמוקרטיה ?",
+      "handbook_codes": [
+        "0609-1212"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1221",
+      "name_he": "תרבות פופולרית ומדיה בסין העכשווית",
+      "handbook_codes": [
+        "0609-1221"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1228",
+      "name_he": "סיפורים מהמזרח התיכון: חיים רגילים בזמנים סוערים",
+      "handbook_codes": [
+        "0609-1228"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1229",
+      "name_he": "המלחמה: בתנ\"ך ובמחשבת ישראל",
+      "handbook_codes": [
+        "0609-1229"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0609-1303",
+      "name_he": "אלוהים מחפש משמעות: חקר הדת, מושג האל ותפיסת האדם במדעי הרוח והחברה",
+      "handbook_codes": [
+        "0609-1303"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0612-2143",
+      "name_he": "צדק חברתי בתנ\"ך ובעולם העתיק",
+      "handbook_codes": [
+        "0612-2143"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0612-6050",
+      "name_he": "יסודות הסיפור המקראי",
+      "handbook_codes": [
+        "0612-6050"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0616-1027",
+      "name_he": "קריאה בספרות האגדה - ת' חז\"ל",
+      "handbook_codes": [
+        "0616-1027"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0616-1311",
+      "name_he": "ארבעה נכנסו לפרדס: מבוא למיסטיקה יהודית",
+      "handbook_codes": [
+        "0616-1311"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0616-3227",
+      "name_he": "אתיקה בעידן הדיגיטלי",
+      "handbook_codes": [
+        "0616-3227"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0616-3228",
+      "name_he": "סקס, סמים, אימהות ויהודים - קריאה בכתבים של זיגמונד (שלמה) פרויד",
+      "handbook_codes": [
+        "0616-3228"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0616-6042",
+      "name_he": "חסידות אשכנז בימי הביניים",
+      "handbook_codes": [
+        "0616-6042"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0618-1016",
+      "name_he": "מבוא לפילוסופיה של הדת",
+      "handbook_codes": [
+        "0618-1016"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0618-1019",
+      "name_he": "מבוא לפילוסופיה פוליטית",
+      "handbook_codes": [
+        "0618-1019"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0618-1030",
+      "name_he": "מבוא לפילוסופיה יוונית",
+      "handbook_codes": [
+        "0618-1030"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": [
+        "corequisite_details_required"
+      ]
+    },
+    {
+      "course_id": "0618-1037",
+      "name_he": "מבוא לתורת ההכרה ומטאפיזיקה",
+      "handbook_codes": [
+        "0618-1037"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0618-1042",
+      "name_he": "מבוא לפילוסופיה הודית",
+      "handbook_codes": [
+        "0618-1042"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0618-1059",
+      "name_he": "מבוא לאסתטיקה ולפילוסופיה של האמנות",
+      "handbook_codes": [
+        "0618-1059"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0621-1101",
+      "name_he": "מרומא לביזנטיון: העולם היווני מדיוקלטיאנוס ועד תום המחלוקת האיקונוקלאסטית",
+      "handbook_codes": [
+        "0621-1101"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0621-1182",
+      "name_he": "עושים היסטוריה: מחקר ותאוריה",
+      "handbook_codes": [
+        "0621-1182"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0621-1219",
+      "name_he": "מבוא לאירופה הקדם מודרנית 1500-400",
+      "handbook_codes": [
+        "0621-1219"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-1010",
+      "name_he": "טקסטים מודרניים ודקדוקם",
+      "handbook_codes": [
+        "0631-1010"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-1130",
+      "name_he": "מבוא לדת האסלאם",
+      "handbook_codes": [
+        "0631-1130"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-2015",
+      "name_he": "יצירות מופת בתרבות הערבית-יהודית",
+      "handbook_codes": [
+        "0631-2015"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [],
+      "review_flags": [
+        "handbook_only_needs_listing_reconciliation",
+        "arabic_speaker_condition"
+      ]
+    },
+    {
+      "course_id": "0631-2468",
+      "name_he": "מבוא לפילוסופיה אסלאמית",
+      "handbook_codes": [
+        "0631-2468"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-2483",
+      "name_he": "סוגיות אקטואליות-חברתיות בעולם הערבי",
+      "handbook_codes": [
+        "0631-2483"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-3496",
+      "name_he": "תולדות הספרות הקלאסית א'",
+      "handbook_codes": [
+        "0631-3496"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0631-4188",
+      "name_he": "השלום באסלאם",
+      "handbook_codes": [
+        "0631-4188"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": [
+        "arabic_speaker_condition"
+      ]
+    },
+    {
+      "course_id": "0659-3056",
+      "name_he": "מבוא לתיאוריה ביקורתית",
+      "handbook_codes": [
+        "0659-3056"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0659-5155",
+      "name_he": "שאלות יסוד בהיסטוריה של מדעי החברה",
+      "handbook_codes": [
+        "0659-5155"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0659-6126",
+      "name_he": "היסטוריה אינטלקטואלית א'",
+      "handbook_codes": [
+        "0659-6126"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0662-2648",
+      "name_he": "ממיתוס לאוונגרד",
+      "handbook_codes": [
+        "0662-2648"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [],
+      "review_flags": [
+        "handbook_only_needs_listing_reconciliation"
+      ]
+    },
+    {
+      "course_id": "0669-6175",
+      "name_he": "מבוא ללימודי אדם-חיה",
+      "handbook_codes": [
+        "0669-6175"
+      ],
+      "handbook_hours": 4,
+      "handbook_credits": 4,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": [
+        "credit_hours_recognition_review"
+      ]
+    },
+    {
+      "course_id": "0669-6187",
+      "name_he": "חיות אנושיות, אנשים חייתיים ויחסי אדם-חיה ביפן",
+      "handbook_codes": [
+        "0669-6187"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0669-6207",
+      "name_he": "כשרומיאו ויוליה הכירו בחתונמי - המדיה בחיפוש זוגיות רומנטית",
+      "handbook_codes": [
+        "0669-6207"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-1031",
+      "name_he": "מבוא לתרבות אנטוליה: היסטוריה וארכיאולוגיה של אנטוליה",
+      "handbook_codes": [
+        "0671-1031"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-1045",
+      "name_he": "מבוא לתרבות מצרים הפרעונית",
+      "handbook_codes": [
+        "0671-1045"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-1054",
+      "name_he": "מבוא לתקופות נאולית-כלקולית-ברונזה קדומה-ביניימית",
+      "handbook_codes": [
+        "0671-1054"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-1091",
+      "name_he": "שפה חזותית בדרום-מערב אסיה: 3,500 - 500 לפני הספירה",
+      "handbook_codes": [
+        "0671-1091"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-1127",
+      "name_he": "על הארמים: מבוא לארכיאולוגיה של סוריה בתקופת הברזל",
+      "handbook_codes": [
+        "0671-1127"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-2063",
+      "name_he": "יסודות הארכיאוזואולוגיה",
+      "handbook_codes": [
+        "0671-2063"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": [
+        "prerequisite_details_required"
+      ]
+    },
+    {
+      "course_id": "0671-2126",
+      "name_he": "ארכיאולוגיה של יוון ב\"תקופת האופל\" והתקופה הארכאית",
+      "handbook_codes": [
+        "0671-2126"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": [
+        "prerequisite_details_required"
+      ]
+    },
+    {
+      "course_id": "0671-2521",
+      "name_he": "שיטות תארוך בארכיאולוגיה",
+      "handbook_codes": [
+        "0671-2521"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-2537",
+      "name_he": "בעלי חיים וחברה בתקופות היסטוריות",
+      "handbook_codes": [
+        "0671-2537"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": [
+        "prerequisite_details_required"
+      ]
+    },
+    {
+      "course_id": "0671-2558",
+      "name_he": "איך ילדים יודעים? תהליכי למידה בתקופת האבן",
+      "handbook_codes": [
+        "0671-2558"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-2648",
+      "name_he": "מבוא למדעי הארכיאולוגיה",
+      "handbook_codes": [
+        "0671-2648"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-2649",
+      "name_he": "עולמות הצבא הרומי",
+      "handbook_codes": [
+        "0671-2649"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0671-2674",
+      "name_he": "ממלכות ישראל ויהודה: בין מלוכה לגלות",
+      "handbook_codes": [
+        "0671-2674"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0672-1109",
+      "name_he": "מבוא למיתולוגיה יוונית",
+      "handbook_codes": [
+        "0672-1109"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0677-1061",
+      "name_he": "מפגשים בין תרבותיים בימי הביניים",
+      "handbook_codes": [
+        "0677-1061"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0677-1514",
+      "name_he": "משפט אייכמן: הרקע ההיסטורי, המשפטי, הפוליטי והמדיני",
+      "handbook_codes": [
+        "0677-1514"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0677-1515",
+      "name_he": "משפט אייכמן כאירוע מכונן בהתגבשות תודעת השואה בארץ",
+      "handbook_codes": [
+        "0677-1515"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0697-1002",
+      "name_he": "מבוא למדעי הדתות: אנתרופולוגיה וסוציולוגיה של הדת",
+      "handbook_codes": [
+        "0697-1002"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [],
+      "review_flags": [
+        "handbook_only_needs_listing_reconciliation"
+      ]
+    },
+    {
+      "course_id": "0697-1010",
+      "name_he": "מבוא למדעי הדתות: פילוסופיה ופסיכולוגיה של הדת",
+      "handbook_codes": [
+        "0697-1010"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "0697-1115",
+      "name_he": "מבוא למדעי הדתות: דתות העולם ולימודים בין-דתיים",
+      "handbook_codes": [
+        "0697-1115"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "1880-0710",
+      "name_he": "ללמוד איך ללמוד",
+      "handbook_codes": [
+        "1880-0710-01"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "1880-0901",
+      "name_he": "משבר האקלים וקיימות: מבט רב תחומי",
+      "handbook_codes": [
+        "1880-0901-01"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20261"
+        }
+      ],
+      "schedule_semesters": [
+        "A"
+      ],
+      "portal_semesters": [
+        "A"
+      ],
+      "review_flags": []
+    },
+    {
+      "course_id": "1880-1031",
+      "name_he": "ישיר ולעניין-בונים דמוקרטיה בקמפוס",
+      "handbook_codes": [
+        "1880-1031-01"
+      ],
+      "handbook_hours": 2,
+      "handbook_credits": 2,
+      "schedule_groups": [
+        {
+          "group": "01",
+          "term": "20262"
+        }
+      ],
+      "schedule_semesters": [
+        "B"
+      ],
+      "portal_semesters": [
+        "B"
+      ],
+      "review_flags": []
+    }
+  ],
+  "independent_ims_checks": [
+    {
+      "course_id": "0609-1006",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091006&year=2026",
+      "result": "A group 01 only"
+    },
+    {
+      "course_id": "0608-1010",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06081010&year=2026",
+      "result": "B group 01; not listed in TCID 7739"
+    },
+    {
+      "course_id": "0609-1018",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091018&year=2026",
+      "result": "No matching data in 2026/27; no inference about eligibility in other years"
+    },
+    {
+      "course_id": "0612-6041",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06126041&year=2026",
+      "result": "No matching data in 2026/27; no inference about eligibility in other years"
+    },
+    {
+      "course_id": "0671-2215",
+      "url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712215&year=2026",
+      "result": "No matching data in 2026/27; no inference about eligibility in other years"
+    }
+  ],
+  "policy_findings": {
+    "all_five_single_majors_require_shas": 6,
+    "ordinary_course_shas": 2,
+    "engineering_language_courses_excluded": true,
+    "other_humanities_courses": "Prior coordination with Shaar Ruach secretariat and satisfaction of prerequisites required; not automatic pool",
+    "music_tech": "ME/IE/BME program texts explicitly exempt music-tech students; verify separate variant rules, never apply globally",
+    "credit_conflict": "Handbook lists two 4-shas/4-credit records; engineering recognition amount unresolved",
+    "scope": "Exact 2026/27 listed membership and published timetable only. No individual registration eligibility, recognized credit or guarantees."
+  }
+}
