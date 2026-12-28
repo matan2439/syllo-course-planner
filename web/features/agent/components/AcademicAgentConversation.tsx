@@ -3,6 +3,7 @@
 import ChatText from './ChatText'
 import ProposalCard from './ProposalCard'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { refreshTermsOnRefusal } from '../../legal/SiteTermsGate'
 import { useAuth } from '../../auth/AuthProvider'
 import { AiAccessNotice, AiPaywall, useAiAccess } from '../../billing/ai_access'
 import {
@@ -71,7 +72,11 @@ export function wireTranscript(transcript: readonly ConversationTurn[]): Convers
   return recent.map((turn) => ({ ...turn, text: turn.text.trim().slice(0, MAX_TEXT) }))
 }
 
-const browserFetch =((url: string, init?: unknown) => fetch(url, init as RequestInit)) as ClientDeps['fetchImpl']
+const browserFetch =(async (url: string, init?: unknown) => {
+  const response=await fetch(url,init as RequestInit)
+  refreshTermsOnRefusal(response.status)
+  return response
+}) as ClientDeps['fetchImpl']
 const defaultSendConversation: SendConversation = (request, onProgress) => sendConversation(
   { fetchImpl: browserFetch, baseUrl: '' },
   request,

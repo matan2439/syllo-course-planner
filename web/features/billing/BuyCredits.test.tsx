@@ -1,5 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import BuyCredits from './BuyCredits'
+import PricingPurchasePanel from './PricingPurchasePanel'
+import { TERMS_PRESENTATION_VERSION } from '../../../shared/legal/site_terms'
+jest.mock('../auth/AuthProvider',()=>({useAuth:()=>({user:{id:'fixture-account'},loading:false,enabled:true,profile:null})}))
 import * as paddleClient from './paddle-client'
 
 jest.mock('../../../shared/billing/legal_versions', () => ({
@@ -338,4 +341,65 @@ test('sign-out unmount while ownership lookup is pending cannot initialize or op
  await act(async()=>complete!({ok:true,json:async()=>({ok:true,package:PKG})} as Response))
  expect(paddleClient.loadPaddle).not.toHaveBeenCalled()
  expect(paddle.Checkout.open).not.toHaveBeenCalled()
+})
+
+
+test('pricing resume entry shares the site receipt gate; 428 reopens only the owned checkout with fresh quote and unchecked consent',async()=>{
+  process.env.NEXT_PUBLIC_SITE_TERMS_ROLLOUT='enabled'
+  Object.defineProperties(HTMLDialogElement.prototype,{
+    showModal:{configurable:true,value:function(this:HTMLDialogElement){this.setAttribute('open','')}},
+    close:{configurable:true,value:function(this:HTMLDialogElement){this.removeAttribute('open')}},
+  })
+  const {paddle}=installPaddle()
+  jest.spyOn(paddleClient,'loadPaddle').mockResolvedValue(paddle as any)
+  const id='txn_01h2b0qpjc0xt8k5aw6nsdec4p'
+  window.history.replaceState(null,'','/pricing?_ptxn='+id)
+  let accepted=false,releaseId=1,resumePosts=0
+  const release=()=>({state:'published',releaseId:'synthetic-'+releaseId,presentationVersion:TERMS_PRESENTATION_VERSION,
+    terms:{version:'terms-'+releaseId,sha256:'a'.repeat(64),href:'/legal/archive/terms-'+releaseId},
+    privacyNotice:{version:'notice-'+releaseId,sha256:'b'.repeat(64),href:'/legal/archive/notice-'+releaseId}})
+  const status=()=>accepted?{state:'accepted',release:release(),acceptedAt:'2026-12-28T00:00:00Z'}:
+    {state:'required',release:release(),challenge:'synthetic-challenge-'+releaseId+'0'.repeat(30)}
+  const calls:Array<{url:string,method?:string,body?:any}>=[]
+  global.fetch=jest.fn(async(url:string,init?:RequestInit)=>{
+    calls.push({url,method:init?.method,body:init?.body&&JSON.parse(String(init.body))})
+    let body:any,code=200
+    if(url==='/api/legal/site-terms'){
+      if(init?.method==='POST'){accepted=true;body={ok:true,status:status()}}
+      else body={rollout:'on',status:status()}
+    }else if(url==='/api/billing/packages')body={ok:true,environment:'production',packages:[{...PKG,credits:10}]}
+    else if(url.includes('/resume?'))body={ok:true,package:PKG}
+    else if(url==='/api/billing/me')body={ok:true,purchases:[{payment_id:'1',status:'completed',credits:{purchased:50,consumed:12,unused:38,in_use:0,revoked:0}}]}
+    else if(url==='/api/billing/resume'){
+      if(++resumePosts===1){accepted=false;releaseId=2;code=428;body={ok:false,code:'SITE_TERMS_REQUIRED'}}
+      else body={ok:true,transaction_id:id}
+    }else throw Error('unexpected '+url)
+    return {ok:code===200,status:code,json:async()=>body} as Response
+  }) as never
+  try{
+    render(<><PricingPurchasePanel/><BuyCredits onBalanceChanged={()=>{}} trigger={false}/></>)
+    fireEvent.click(await screen.findByRole('button',{name:'המשך רכישה קיימת'}))
+    const consent=await screen.findByRole('checkbox')
+    expect(consent).not.toBeChecked()
+    expect(screen.queryByRole('button',{name:/50 AI credits/})).toBeNull()
+    expect(screen.getByRole('button',{name:'בקשת החזר'})).toBeInTheDocument()
+    fireEvent.click(consent);fireEvent.click(screen.getByRole('button',{name:'אישור והמשך'}))
+    const first=await screen.findByRole('button',{name:/50 AI credits/})
+    await waitFor(()=>expect(first).toHaveTextContent('$5.00'))
+    fireEvent.click(screen.getByRole('checkbox'));fireEvent.click(first)
+    await screen.findByRole('button',{name:'אישור והמשך'})
+    const next=screen.getByRole('checkbox')
+    expect(next).not.toBeChecked()
+    expect(paddle.Checkout.open).not.toHaveBeenCalled()
+    fireEvent.click(next);fireEvent.click(screen.getByRole('button',{name:'אישור והמשך'}))
+    const final=await screen.findByRole('button',{name:/50 AI credits/})
+    await waitFor(()=>expect(final).toHaveTextContent('$5.00'))
+    expect(final).toBeDisabled()
+    expect(screen.getByRole('checkbox')).not.toBeChecked()
+    expect(paddle.PricePreview).toHaveBeenCalledTimes(2)
+    fireEvent.click(screen.getByRole('checkbox'));fireEvent.click(final)
+    await waitFor(()=>expect(paddle.Checkout.open).toHaveBeenCalledWith({transactionId:id}))
+    expect(calls.filter(c=>c.url==='/api/billing/resume'&&c.method==='POST')).toHaveLength(2)
+    expect(calls.some(c=>c.url==='/api/billing/checkout')).toBe(false)
+  }finally{delete process.env.NEXT_PUBLIC_SITE_TERMS_ROLLOUT;window.history.replaceState(null,'','/')}
 })

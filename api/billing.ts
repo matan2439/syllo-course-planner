@@ -29,6 +29,7 @@ import {
 import { handleAdmin, isAdmin } from './billing/admin';
 import { processPaddleEvent, raiseAlert } from './billing/process_event';
 import { reconcile } from './billing/reconcile';
+import { siteTermsAdmission } from './legal/site_terms_rollout';
 import { legalReadyForLiveSales } from './billing/launch_gate';
 import { IMMEDIATE_SERVICE_CONSENT_VERSION, LEGAL_VERSIONS, type AcceptedTerms } from '../shared/billing/legal_versions';
 
@@ -116,6 +117,9 @@ export function createBillingHandler(deps: BillingDeps = {}) {
     let config: PaddleConfig;
     try { config = getConfig(); } catch { return fail(res, 503, 'BILLING_NOT_CONFIGURED'); }
     if (!salesOpen(config.environment)) return fail(res, 503, 'BILLING_LAUNCH_PENDING');
+    const termsAdmission=await siteTermsAdmission(sql,userId,deps.env ?? process.env);
+    if(termsAdmission==='required')return fail(res,428,'SITE_TERMS_REQUIRED');
+    if(termsAdmission==='unavailable')return fail(res,503,'SITE_TERMS_UNAVAILABLE');
     const body = (req.body ?? {}) as Json;
     const pkg = packageById(body.package_id, deps.env);
     if (!pkg) return fail(res, 400, 'UNKNOWN_PACKAGE');
@@ -186,6 +190,12 @@ export function createBillingHandler(deps: BillingDeps = {}) {
       || terms.immediate_service_consent !== IMMEDIATE_SERVICE_CONSENT_VERSION
       || typeof terms.accepted_at !== 'string' || !Number.isFinite(Date.parse(terms.accepted_at))) return fail(res, 409, 'CHECKOUT_NOT_RESUMABLE');
     if (!isPost) return res.status(200).json({ ok: true, package: { id: pkg.id, name_he: pkg.nameHe, credits: pkg.credits, paddle_price_id: pkg.paddlePriceId } });
+    // GET only verifies the existing owned link and package. Before a
+    // resumable checkout can be opened, require the current legal receipt;
+    // history, refunds and completed-payment processing remain independent.
+    const termsAdmission=await siteTermsAdmission(sql,userId,deps.env ?? process.env);
+    if(termsAdmission==='required')return fail(res,428,'SITE_TERMS_REQUIRED');
+    if(termsAdmission==='unavailable')return fail(res,503,'SITE_TERMS_UNAVAILABLE');
     // Verify the original provider transaction just before returning the ID.
     // This never creates a new provider transaction, debits or grants credits.
     let txn: Record<string, any>;

@@ -45,6 +45,13 @@ jest.mock('../../api/ai/metering', () => ({
   openMeteredOperation: (...args: unknown[]) => mockOpenMeter(...args),
 }));
 
+// The actual durable scope is exercised in the separate PGlite route tests.
+// This existing suite keeps its intentionally mocked advisor/meter.
+jest.mock('../../api/ai/agent/planner_agent',()=>({
+  ...jest.requireActual('../../api/ai/agent/planner_agent'),
+  withAgentRunner: async (_model:unknown,_meter:unknown,run:(runner:unknown)=>Promise<unknown>)=>run({}),
+}));
+
 // ── imports ───────────────────────────────────────────────────────────────────
 
 import handler from '../../api/ai/course-planner';
@@ -348,7 +355,7 @@ describe('POST /api/ai/course-planner — API key handling', () => {
     const { streamCourseAdvisor } = jest.requireMock('../../api/ai/agent/course_advisor');
     expect(streamCourseAdvisor).toHaveBeenCalledWith(expect.objectContaining({
       message: VALID_BODY.message, programId: VALID_BODY.program_id,
-    }));
+    }),expect.objectContaining({runner:expect.anything()}));
     expect(res.write).toHaveBeenCalledWith('מדובר בתוכנית לימודים מאוזנת.');
   });
 });

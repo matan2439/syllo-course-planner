@@ -24,6 +24,12 @@ import { finalizeCredits, releaseCredits, reserveCredits, type BillingSql, type 
 import { PG_OPTS } from './_quota';
 import { databaseUrl } from '../db_env';
 import type { OwnerRequestLike, OwnerResponseLike } from './session_owner';
+import type OpenAI from 'openai';
+import { withDurableResponsesClient } from './agent/durable_responses_transport';
+import { createOpenAIResponsesWireDeps } from './agent/openai_wire_deps';
+import { createProviderBudgetStore } from './agent/provider_budget_store';
+import { siteTermsAdmission, siteTermsRolloutEnabled } from '../legal/site_terms_rollout';
+import { SOL_LIMITS } from './agent/response_budget';
 import { CREDITS_PER_REPLY } from '../../shared/billing/pricing';
 
 export const CREDITS_PER_OPERATION = CREDITS_PER_REPLY;
@@ -41,9 +47,44 @@ export interface MeteredOperation {
   release(reason?: string): Promise<void>;
 }
 
-export type MeterRefusal = 'auth_required' | 'insufficient' | 'unavailable';
+export type MeterRefusal = 'auth_required' | 'insufficient' | 'unavailable' | 'terms_required' | 'terms_unavailable';
 
 const UNMETERED_DEV: MeteredOperation = { funding: 'unmetered_dev', deliver: async () => {}, release: async () => {} };
+
+// Not a serialized identity or request property. Only an operation actually
+// admitted by this module can acquire a provider scope. Injected HTTP/body
+// IDs, forged funding tags and detached copies cannot become capabilities.
+type ProviderCapability = {
+  userId: string; operationId: string; model: string; sql: CreditsSql;
+  exempt: boolean; used: boolean; wire?: typeof fetch;
+};
+const providerCapabilities = new WeakMap<MeteredOperation, ProviderCapability>();
+
+export async function withMeteredProviderClient<T>(
+  meter: MeteredOperation, model: string,
+  execute: (client: OpenAI | undefined) => Promise<T>,
+): Promise<T> {
+  if (meter === UNMETERED_DEV) {
+    if (!localUnmeteredAgentAllowed()) throw new Error('Provider scope unavailable');
+    return execute(undefined); // existing local no-DB development path
+  }
+  const cap = providerCapabilities.get(meter);
+  if (!cap || cap.used || cap.model !== model) throw new Error('Provider scope unavailable');
+  cap.used = true;
+  const terms=await siteTermsAdmission(cap.sql,cap.userId);
+  if(terms==='required' || terms==='unavailable')throw new Error('Site terms unavailable');
+  if (cap.exempt) return execute(undefined); // existing server-verified developer exemption
+  const apiKey = (process.env.OPENAI_API_KEY ?? '').trim();
+  if (model !== SOL_LIMITS.model || !apiKey) throw new Error('Provider scope unavailable');
+  const run=withDurableResponsesClient({userId:cap.userId,operationId:cap.operationId},
+    {store:createProviderBudgetStore(cap.sql),...createOpenAIResponsesWireDeps(apiKey,cap.wire)},execute);
+  // Keep the durable cleanup alive even when an HTTP client disconnects.
+  waitUntil(run.catch(()=>{}));
+  return run;
+}
+
+/** Existing local scripts without a database may still opt into local runs. */
+export const localUnmeteredAgentAllowed = () => !siteTermsRolloutEnabled() && !deployed() && !(process.env.DATABASE_URL ?? '').trim();
 
 let shared: BillingSql | null | undefined;
 /** A small shared pool for billing calls; null when no DATABASE_URL (local dev). */
@@ -62,12 +103,14 @@ export function billingSql(): BillingSql | null {
 }
 
 /** Deployed on Vercel (preview or production): metering is mandatory. */
-const deployed = () => Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const deployed = () => Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NODE_ENV==='production');
 
 export interface MeteringDeps {
   verifyUser?: (req: OwnerRequestLike, res: OwnerResponseLike) => Promise<string | null>;
   sql?: () => CreditsSql | null;
   deployed?: () => boolean;
+  /** Test-only transport seam; deployed routes never supply it. */
+  providerWire?: typeof fetch;
 }
 
 /** Admit one AI operation, or say why it must be refused. */
@@ -78,9 +121,13 @@ export async function openMeteredOperation(
   deps: MeteringDeps = {},
 ): Promise<MeteredOperation | { refused: MeterRefusal }> {
   const sql = (deps.sql ?? billingSql)();
-  if (!sql) return (deps.deployed ?? deployed)() ? { refused: 'unavailable' } : UNMETERED_DEV;
+  if (!sql) return siteTermsRolloutEnabled() || (deps.deployed ?? deployed)() || Boolean((process.env.DATABASE_URL ?? '').trim())
+    ? { refused: 'unavailable' } : UNMETERED_DEV;
   const userId = await (deps.verifyUser ?? verifiedUserId)(req, res);
   if (!userId) return { refused: 'auth_required' };
+  const terms=await siteTermsAdmission(sql,userId);
+  if(terms==='required')return {refused:'terms_required'};
+  if(terms==='unavailable')return {refused:'terms_unavailable'};
 
   const operationId = randomUUID();
   let status: string;
@@ -93,6 +140,9 @@ export async function openMeteredOperation(
     return { refused: 'unavailable' };
   }
   if (status === 'insufficient') return { refused: 'insufficient' };
+  // Fresh random operation IDs cannot legitimately be replayed; an unknown
+  // status must not construct an entitled operation.
+  if (status !== 'applied' && status !== 'exempt') return { refused: 'unavailable' };
 
   // Settled exactly once. Vercel freezes the instance when the response ends, so
   // the settlement is also registered with waitUntil (a no-op outside Vercel);
@@ -118,7 +168,7 @@ export async function openMeteredOperation(
     waitUntil(settlement.catch(() => {}));
     return settlement;
   };
-  return {
+  const meter: MeteredOperation = {
     funding: status === 'exempt' ? 'exempt' : 'credits',
     deliver: (usage = {}) => settle('finalize', async () => {
       const result = await finalizeCredits(sql, operationId, { model: opts.model, ...usage });
@@ -141,11 +191,16 @@ export async function openMeteredOperation(
       );
     }),
   };
+  providerCapabilities.set(meter, {userId,operationId,model:opts.model,sql,exempt:status==='exempt',
+    used:false,wire:deps.providerWire});
+  return meter;
 }
 
 const REFUSALS: Record<MeterRefusal, { status: number; code: string; message_he: string }> = {
   auth_required: { status: 401, code: 'AUTH_REQUIRED', message_he: 'יש להתחבר (תפריט החשבון) כדי להשתמש בעוזר ה-AI.' },
   insufficient: { status: 402, code: 'INSUFFICIENT_CREDITS', message_he: 'אין מספיק קרדיטים. אפשר לרכוש קרדיטים מתפריט החשבון.' },
+  terms_required: {status:428,code:'SITE_TERMS_REQUIRED',message_he:'יש לאשר את תנאי השימוש המעודכנים לפני השימוש בעוזר.'},
+  terms_unavailable: {status:503,code:'SITE_TERMS_UNAVAILABLE',message_he:'לא ניתן לאמת את תנאי השימוש כרגע. נא לנסות שוב.'},
   unavailable: { status: 503, code: 'BILLING_UNAVAILABLE', message_he: 'לא ניתן לאמת קרדיטים כרגע. נא לנסות שוב.' },
 };
 

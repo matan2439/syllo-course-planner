@@ -5,10 +5,10 @@
  * plan; planning belongs to the planning co-pilot.
  */
 import { usageFromAgentRun, type OperationUsage } from '../credits';
-import { assistant, user, system, type AgentInputItem, type Model } from '@openai/agents';
+import { assistant, user, system, type AgentInputItem, type Model, type Runner } from '@openai/agents';
 import { loadLocalBoardJson } from '../board_loader';
 import { PlanningSession } from './session';
-import { agentModelName, createAgentRunner, createCopilotAgent } from './planner_agent';
+import { agentModelName, withAgentRunner, createCopilotAgent } from './planner_agent';
 import type { CourseInsightsProvider } from '../course_insights';
 
 export interface CourseChatTurn {
@@ -51,7 +51,7 @@ export function courseAdvisorInputItems(input: CourseAdvisorInput): AgentInputIt
 
 export async function streamCourseAdvisor(
   input: CourseAdvisorInput,
-  deps: { model?: string | Model; insights?: CourseInsightsProvider } = {},
+  deps: { model?: string | Model; insights?: CourseInsightsProvider; runner?: Runner; signal?: AbortSignal } = {},
 ): Promise<CourseAdvisorStream> {
   const board = loadLocalBoardJson(input.programId);
   const model = deps.model ?? agentModelName();
@@ -68,12 +68,17 @@ export async function streamCourseAdvisor(
     : undefined;
   // No program data → no tools; answer from the course card alone.
   const agent = session ? createCopilotAgent('course', model) : createCopilotAgent('course', model).clone({ tools: [] });
-  const result = await createAgentRunner().run(
-    agent,
-    courseAdvisorInputItems(input),
-    { stream: true, context: session, maxTurns: 10 },
-  );
-  // The SDK's shim types its web stream separately from lib.dom's; same object at runtime.
-  return { textStream: result.toTextStream() as unknown as ReadableStream<string>, completed: result.completed,
-    usage: () => usageFromAgentRun(result.state.usage) };
+  const start = async (runner: Runner) => {
+    const result = await runner.run(
+      agent,
+      courseAdvisorInputItems(input),
+      { stream: true, context: session, maxTurns: 10, signal: deps.signal },
+    );
+    // The SDK's shim types its web stream separately from lib.dom's; same object at runtime.
+    return { textStream: result.toTextStream() as unknown as ReadableStream<string>, completed: result.completed,
+      usage: () => usageFromAgentRun(result.state.usage) };
+  };
+  // A paid route supplies its scoped runner and consumes the stream before
+  // closing that scope. Standalone model scripts are local-only or scripted.
+  return deps.runner ? start(deps.runner) : withAgentRunner(model,undefined,start);
 }

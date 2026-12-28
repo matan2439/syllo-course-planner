@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import { CREDITS_PER_REPLY } from '../../../shared/billing/pricing'
+import SiteTermsGate from '../legal/SiteTermsGate'
 import { paddleClientConfigured } from './paddle-client'
 
 /**
@@ -67,7 +68,7 @@ const PAYWALL: Record<'signed_out' | 'never_purchased', { title: string; text: s
 
 /** First-time users see the panel blurred behind a short explanation; everyone else sees it as is. */
 export function AiPaywall({ access, children }: { access: AiAccess; children: ReactNode }) {
-  if (access !== 'signed_out' && access !== 'never_purchased') return <>{children}</>
+  if (access !== 'signed_out' && access !== 'never_purchased') return <SiteTermsGate>{children}</SiteTermsGate>
   const copy = PAYWALL[access]
   const unavailable = access === 'never_purchased' && !creditsPurchaseAvailable()
   return (
