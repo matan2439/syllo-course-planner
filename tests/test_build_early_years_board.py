@@ -26,7 +26,8 @@ def test_preview_index_is_generated_from_built_boards_without_changing_standard(
     board = json.loads((ROOT / "data" / "boards" / "electrical_engineering_years_1_2_2027.json").read_text(encoding="utf-8"))
     expected = [
         {"courseId": c["course_id"], "nameHe": c["name_he"],
-         "semesterId": s["semester_id"], "weeklyHours": c.get("weekly_hours") or 0}
+         "semesterId": s["semester_id"], "weeklyHours": c.get("weekly_hours") or 0,
+         **({"nameEn": c["name_en"]} if c.get("name_en") else {})}
         for s in board["semesters"] for c in s["courses"] if c.get("is_mandatory")
     ]
     assert len(expected) == 21
