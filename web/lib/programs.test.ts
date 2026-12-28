@@ -90,3 +90,34 @@ test('availability matches the shipped planner boards, not registry status', () 
     available: true,
   });
 });
+
+test('new university with the same family slug has its own defaults and archive', () => {
+  const { buildProgramFamilies } = require('./programs') as typeof import('./programs')
+  const { getProgramEntry } = require('../../shared/programs') as typeof import('../../shared/programs')
+  const tau = getProgramEntry('mechanical_engineering_2027')!
+  const other = { ...tau, institution: 'other', id: 'other:mechanical_engineering_2027', nameHe: 'תואר במוסד אחר' }
+  const archive = { ...other, id: 'other:mechanical_engineering_2026', year: 2026, sourceYear: 2025, isFamilyDefault: false }
+  const programs = [tau, other, archive]
+  expect(buildProgramFamilies(programs, 'tau')[0].defaultProgram.id).toBe(tau.id)
+  const result = buildProgramFamilies(programs, 'other')
+  expect(result).toHaveLength(1)
+  expect(result[0].defaultProgram).toMatchObject({ id: other.id, institution: 'other', name: other.nameHe })
+  expect(result[0].archivePrograms.map(p => p.id)).toEqual([archive.id])
+  expect(buildProgramFamilies(programs, 'missing')).toEqual([])
+})
+
+test('board manifest follows registered files without adding client code or exposing test fixtures', () => {
+  const { mkdtempSync, writeFileSync, rmSync, mkdirSync } = require('node:fs')
+  const { tmpdir } = require('node:os')
+  const { shippedProgramIds } = require('../scripts/generate-program-board-manifest.cjs')
+  const dir = mkdtempSync(path.join(tmpdir(), 'syllo-manifest-'))
+  try {
+    const rows = [{ id: 'new_degree_2031' }, { id: 'missing_2031' }, { id: 'folder_2031' }, { id: '../escape' }, { id: 'college:future_degree_2031' }]
+    writeFileSync(path.join(dir, 'new_degree_2031.json'), '{}')
+    writeFileSync(path.join(dir, 'unregistered_fixture.json'), '{}')
+    if (process.platform !== 'win32') writeFileSync(path.join(dir, 'college:future_degree_2031.json'), '{}')
+    mkdirSync(path.join(dir, 'folder_2031.json'))
+    expect(shippedProgramIds(rows, dir)).toEqual(['new_degree_2031'])
+    expect(isProgramAvailable('computer_science_2027')).toBe(false)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})

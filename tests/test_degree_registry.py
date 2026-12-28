@@ -90,3 +90,16 @@ def test_get_program_reads_the_registry_path_at_call_time(monkeypatch, tmp_path)
     monkeypatch.setattr(registry, "DEFAULT_PATH", _write_registry(tmp_path, [_raw(id="bar_2027", familyId="bar")]))
     assert get_program("bar_2027").family_id == "bar"
     assert isinstance(registry.load_registry()[0], ProgramEntry)
+
+
+def test_default_family_is_scoped_to_institution(tmp_path):
+    tau = _raw(id="bar_2027", familyId="bar")
+    college = _raw(id="college:bar_2027", institution="college", familyId="bar")
+    assert [p.id for p in load_registry(_write_registry(tmp_path, [tau, college]))] == ["bar_2027", "college:bar_2027"]
+    with pytest.raises(ValueError, match="college:bar"):
+        load_registry(_write_registry(tmp_path, [tau, {**college, "isFamilyDefault": False}]))
+
+
+def test_foreign_program_cannot_claim_unprefixed_legacy_id(tmp_path):
+    with pytest.raises(ValueError, match="explicit id prefix"):
+        load_registry(_write_registry(tmp_path, [_raw(id="bar_2027", institution="college", familyId="bar")]))

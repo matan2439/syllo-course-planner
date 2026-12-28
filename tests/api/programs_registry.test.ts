@@ -68,3 +68,15 @@ describe('the registry validates itself', () => {
     expect(parseRegistry([...PROGRAM_REGISTRY])).toHaveLength(PROGRAM_REGISTRY.length);
   });
 });
+
+test('the same academic family slug can have independent defaults at two institutions', () => {
+  const me = getProgramEntry('mechanical_engineering_2027')!;
+  const college = { ...me, id: 'college:mechanical_engineering_2027', institution: 'college' };
+  expect(parseRegistry([me, college]).map(p => p.id)).toEqual([me.id, college.id]);
+  expect(() => parseRegistry([me, { ...college, isFamilyDefault: false }])).toThrow(/college:mechanical_engineering/);
+});
+
+test('a non-default institution may not claim an unprefixed legacy program id', () => {
+  const me = getProgramEntry('mechanical_engineering_2027')!;
+  expect(() => parseRegistry([{ ...me, institution: 'college' }])).toThrow(/explicit id prefix/)
+})

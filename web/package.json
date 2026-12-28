@@ -8,7 +8,11 @@
     "start": "next start --port 3001",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "predev": "node scripts/generate-program-board-manifest.cjs",
+    "prebuild": "node scripts/generate-program-board-manifest.cjs",
+    "pretest": "node scripts/generate-program-board-manifest.cjs",
+    "pretypecheck": "node scripts/generate-program-board-manifest.cjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",

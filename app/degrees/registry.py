@@ -40,6 +40,8 @@ class ProgramEntry(BaseModel):
     def _id_matches_base_and_year(self):
         # shared/programs.ts parseRegistry: same rules.
         prefix, _, bare = self.id.rpartition(":")
+        if not prefix and self.institution != "tau":
+            raise ValueError(f"{self.id}: non-default institution requires an explicit id prefix")
         if prefix and prefix != self.institution:
             raise ValueError(f"{self.id}: id prefix must be the institution ({self.institution})")
         if bare != f"{self.base}_{self.year}":
@@ -51,14 +53,15 @@ class ProgramEntry(BaseModel):
 
 def validate_registry(entries: list[ProgramEntry]) -> list[ProgramEntry]:
     """Registry-wide rules (shared/programs.ts parseRegistry: same rules): ids are unique and
-    every family has exactly one default entry. Per-entry id/base/year rules are on ProgramEntry."""
+    every institution-scoped family has exactly one default entry. Per-entry id/base/year rules are on ProgramEntry."""
     ids = [e.id for e in entries]
     dups = sorted({i for i in ids if ids.count(i) > 1})
     if dups:
         raise ValueError(f"duplicate program ids: {dups}")
     defaults: dict[str, int] = {}
     for e in entries:
-        defaults[e.family_id] = defaults.get(e.family_id, 0) + int(e.is_family_default)
+        key = f"{e.institution}:{e.family_id}"
+        defaults[key] = defaults.get(key, 0) + int(e.is_family_default)
     bad = {f: n for f, n in sorted(defaults.items()) if n != 1}
     if bad:
         raise ValueError(f"every family needs exactly one isFamilyDefault entry: {bad}")

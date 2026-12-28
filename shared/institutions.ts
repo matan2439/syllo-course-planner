@@ -13,6 +13,7 @@ export const institutionSchema = z.object({
   nameHe: z.string().min(1),
   nameEn: z.string().min(1),
   active: z.boolean(),
+  logo: z.string().regex(/^\/universities\/[a-zA-Z0-9_.-]+$/).optional(),
   programIdPattern: z.string().min(1),
   boardFormat: z.enum(BOARD_FORMATS),
   credits: z.object({ unitHe: z.string(), unitEn: z.string() }),
