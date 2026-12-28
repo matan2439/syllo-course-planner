@@ -59,3 +59,5 @@ The scoped, branch-only CI verifies isolated MemoryStudentWorkspaceStore,
 actual model/reload and fingerprint, preview Apply refusal, existing route
 regressions, explicit UI confirmation/CAS failure, and API/Web typechecking.
 Actual pass counts will be recorded only after CI completes.
+
+Initial exact commit 452fef36 passed [CI run 52372976245](https://github.com/matan2439/syllo-course-planner/actions/runs/52372976245): 82 API, 40 Web tests and both typechecks. A final focused recovery regression additionally tests reload/confirm after a competing revision, clear and reconfirm after an incomplete choice, stale Apply refusal, and no cross-degree/window model bleed. Its repeat CI must be verified separately.

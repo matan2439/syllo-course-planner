@@ -25,8 +25,9 @@ export type BmeTrackChoiceSnapshot = z.infer<typeof bmeTrackChoiceSnapshotSchema
 
 export function isBmeHiddenDraft(id: string): boolean {
   const programId = programIdOfBoard(id);
+  if (programId !== BME_TRACK_PROGRAM_ID) return false;
   const entry = getProgramEntry(programId);
-  return programId === BME_TRACK_PROGRAM_ID && entry?.status === 'draft' && !entry.publicPlanner;
+  return entry?.status === 'draft' && !entry.publicPlanner;
 }
 export function isBmeDegreePreview(id: string): boolean {
   return isBmeHiddenDraft(id) && isEditableDegreePreview(programIdOfBoard(id));

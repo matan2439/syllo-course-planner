@@ -116,6 +116,12 @@ test('real generate-plan model ignores forged requests and uses actual stored re
   expect(m.selectedDegreeTrackIds).toEqual(pair);
   expect(m.degreeTrackChoiceRevision).toBe(1);
   expect(status(m)).toBe('pass');
+  const other = buildModel(BOARD, ctx, {}, ME, undefined, undefined, undefined, undefined,
+    { aiProposal: true, bmeTrackChoice: saved });
+  expect(other.selectedDegreeTrackIds).toBeUndefined();
+  const early = buildModel({ ...BOARD, metadata: { ...BOARD.metadata, degree_rules: [] } }, ctx, {}, windowBoardId(PROGRAM, 1),
+    undefined, undefined, undefined, undefined, { aiProposal: true, bmeTrackChoice: saved });
+  expect(early.selectedDegreeTrackIds).toBeUndefined();
   // Same pair saved again changes the authoritative revision, invalidating
   // a proposal constructed before another confirmed write.
   await call('POST', write(pair, 1));
@@ -148,15 +154,25 @@ test('actual authoritative reload fingerprints chosen tracks; stale or biomechan
   await call('POST', write([], 2));
   expect((await validate()).valid).toBe(false);
   expect((await validate()).constraintFingerprint).not.toBe(good.constraintFingerprint);
+  // Recover from a cleared/incomplete choice by confirming a fresh revision.
+  expect((await call('POST', write(pair, 3))).body.revision).toBe(4);
+  const recovered = await validate();
+  expect(recovered.valid).toBe(true);
+  expect(recovered.constraintFingerprint).not.toBe(good.constraintFingerprint);
 });
 
 test('hidden preview Apply stays blocked even with a saved choice, and makes no board mutation', async () => {
   await call('POST', write(pair));
-  const res = await call('POST', { program_id: PROGRAM, proposal_id: 'p_1', candidate_id: 'c_1',
+  const stale = { program_id: PROGRAM, proposal_id: 'p_1', candidate_id: 'c_1',
     expected_board_version: null, expected_profile_version: 1, idempotency_key: 'idem-track',
     academic_status: { completed: [] },
-  }, OWNER, {}, apply);
+  };
+  const res = await call('POST', stale, OWNER, {}, apply);
   expect(res.statusCode).toBe(422);
   expect(res.body.code).toBe('CANDIDATE_NOT_APPLYABLE');
+  await call('POST', write(bioPair, 1));
+  const retried = await call('POST', stale, OWNER, {}, apply);
+  expect(retried.statusCode).toBe(422);
+  expect(retried.body.code).toBe('CANDIDATE_NOT_APPLYABLE');
   expect(await getBoardRepository().load(OWNER, PROGRAM)).toBeNull();
 });
