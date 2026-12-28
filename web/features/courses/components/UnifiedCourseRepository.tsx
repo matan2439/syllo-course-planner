@@ -8,7 +8,7 @@ import CourseDetailsPanel from './CourseDetailsPanel'
 import { filterRepository, repositorySemester, type RepositoryFilters } from '../../../lib/repository-filters'
 import { Badge, Card, EmptyState } from '../../../components/ui'
 import { writeRepositoryDrag, type PlannerDragPayload } from '../../../lib/planner/drag-payload'
-import { categoryAccentClass, categoryAccentStyle } from './course-category'
+import { categoryAccentClass, categoryAccentStyle, categoryTitle } from './course-category'
 import { useLocale } from '../../locale/LocaleProvider'
 import { useAuth } from '../../auth/AuthProvider'
 import RepositoryDiscoveryControls, { assessmentLabel, RepositoryAppliedFilters, RepositorySortControl } from './RepositoryDiscoveryControls'
@@ -54,7 +54,7 @@ export default function UnifiedCourseRepository({
   onSavedSearchesChange?: (searches: SavedCourseSearch[]) => void
   savedSearchesReady?: boolean
 }) {
-  const { t, dir } = useLocale()
+  const { t, dir, locale } = useLocale()
   const { user, loading: authLoading } = useAuth()
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<RepositoryFilters>({})
@@ -193,9 +193,9 @@ export default function UnifiedCourseRepository({
           <button type="button" onClick={() => { setQuery(''); setFilters({ sort: filters.sort }) }} className="mt-3 rounded-lg border border-[var(--border)] px-3 py-2 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{t('איפוס החיפוש והמסננים', 'Reset search and filters')}</button>
         </EmptyState>
       ) : filtered.map((category) => (
-        <section key={category.id} aria-label={category.title} className="flex flex-col gap-3">
+        <section key={category.id} aria-label={categoryTitle(category.id, category.title, locale)} className="flex flex-col gap-3">
           <h3 className="flex items-center gap-2 pt-1 text-sm font-semibold">
-            <span>{category.title}</span><span className="text-[11px] font-normal tabular-nums text-[var(--text-muted)]">{category.courses.length}</span>
+            <span>{categoryTitle(category.id, category.title, locale)}</span><span className="text-[11px] font-normal tabular-nums text-[var(--text-muted)]">{category.courses.length}</span>
           </h3>
           <div className="repository-course-grid grid grid-cols-1 gap-3 [@container_course-repository_(min-width:55rem)]:grid-cols-2">
             {category.courses.map((course) => {
@@ -230,7 +230,7 @@ export default function UnifiedCourseRepository({
                 <Card style={categoryAccentStyle(category.id)} className={`flex flex-col gap-3 px-3.5 py-3 ${categoryAccentClass(category.id)}`}>
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-semibold leading-6">{course.name}</h4>
+                    <h4 className="text-sm font-semibold leading-6">{course.isPlaceholder ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`) : course.name}</h4>
                     <button type="button" disabled={authLoading} aria-pressed={favorites.includes(course.id)} aria-label={favorites.includes(course.id) ? t(`הסרת ${course.name} מהמועדפים`, `Remove ${course.name} from favorites`) : t(`שמירת ${course.name} במועדפים`, `Save ${course.name} to favorites`)} onClick={() => toggleFavorite(course.id)} className="shrink-0 rounded-md px-1.5 py-0.5 text-lg leading-6 text-[var(--text-muted)] aria-pressed:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{favorites.includes(course.id) ? '★' : '☆'}</button>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -262,7 +262,7 @@ export default function UnifiedCourseRepository({
                     <button
                       type="button"
                       aria-label={t(`פרטים על ${course.name}`, `Details about ${course.name}`)}
-                      onClick={() => showDetails(course, category.title)}
+                      onClick={() => showDetails(course, categoryTitle(category.id, category.title, locale))}
                       className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                     >
                       {t('פרטים', 'Details')}

@@ -12,8 +12,10 @@ export type ProgramVM = {
   id: string
   name: string
   institution: string
+  nameEn: string
   track: string | null
   year: string
+  yearEn: string
   description: string
   boardJsonFile: string
   status: ProgramEntry['status']
@@ -33,6 +35,7 @@ export function isProgramAvailable(id: string | undefined): boolean {
 export type ProgramFamilyVM = {
   id: string
   name: string
+  nameEn: string
   track: string | null
   description: string
   defaultProgram: ProgramVM
@@ -44,8 +47,10 @@ function toVM(e: ProgramEntry): ProgramVM {
     id: e.id,
     name: e.nameHe,
     institution: e.institution,
+    nameEn: e.nameEn,
     track: e.track,
     year: e.yearLabelHe,
+    yearEn: String(e.year),
     description: e.descriptionHe,
     boardJsonFile: e.boardJsonFile,
     status: e.status,
@@ -71,6 +76,7 @@ export function buildProgramFamilies(entries: readonly ProgramEntry[], instituti
     out.push({
       id: familyId,
       name: def.nameHe,
+      nameEn: def.nameEn,
       track: def.track,
       description: def.familyDescriptionHe,
       defaultProgram: toProgram(def),

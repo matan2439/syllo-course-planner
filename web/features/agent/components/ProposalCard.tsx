@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 /**
  * Reusable proposal card rendered inside the conversation after the agent submits a plan.
  * Displays the agent's structured summary (summary_he), unmet-request callout (tradeoffs_he),
@@ -15,6 +17,7 @@ export default function ProposalCard({
   proposal: ConversationProposal
   onShowProposal?: () => void
 }) {
+  const { t } = useLocale()
   const altCount = proposal.alternatives.length
   const hasMultiple = altCount > 1
   const hasSummary = Boolean(proposal.summary_he?.trim())
@@ -22,23 +25,23 @@ export default function ProposalCard({
 
   return (
     <section
-      aria-label="הצעת תוכנית מוכנה"
+      aria-label={t('הצעת תוכנית מוכנה', 'Plan proposal ready')}
       className="rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <p className="font-semibold text-emerald-800 dark:text-emerald-200">
-          ✓ ההצעה מוכנה — הלוח מציג תצוגה מקדימה
+          {t('✓ ההצעה מוכנה — הלוח מציג תצוגה מקדימה', '✓ Proposal ready — the board shows a preview')}
         </p>
         {hasMultiple && (
           <span className="shrink-0 rounded-full bg-emerald-600/15 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
-            {altCount} חלופות
+            {t(`${altCount} חלופות`, `${altCount} alternatives`)}
           </span>
         )}
       </div>
 
       <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-        עברו עליה ואשרו כדי להחיל — הלוח לא משתנה בלי אישורכם.
+        {t('עברו עליה ואשרו כדי להחיל — הלוח לא משתנה בלי אישורכם.', "Review and confirm to apply — the board won't change without your approval.")}
       </p>
 
       {/* Structured summary from the agent */}
@@ -53,9 +56,9 @@ export default function ProposalCard({
         <div
           className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/5 px-2.5 py-2 text-xs"
           role="note"
-          aria-label="בקשות שלא כובדו במלואן"
+          aria-label={t('בקשות שלא כובדו במלואן', 'Requests not fully honored')}
         >
-          <p className="font-semibold text-amber-800 dark:text-amber-200">לא כובד במלואו:</p>
+          <p className="font-semibold text-amber-800 dark:text-amber-200">{t('לא כובד במלואו:', 'Not fully honored:')}</p>
           <ul className="mt-1 flex flex-col gap-0.5 text-[var(--text-muted)]">
             {tradeoffs.map((line, i) => (
               // Tradeoffs are agent prose: render markdown links/bold like the chat
@@ -76,7 +79,7 @@ export default function ProposalCard({
           onClick={onShowProposal}
           className="mt-2.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
         >
-          לפרטי ההצעה
+          {t('לפרטי ההצעה', 'Proposal details')}
         </button>
       )}
     </section>

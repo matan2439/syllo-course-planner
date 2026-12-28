@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return plannerApiOrigin
-      ? [{ source: '/api/:path*', destination: `${plannerApiOrigin}/api/:path*` }]
+      ? [{ source: '/api/:path((?!repository/).*)', destination: `${plannerApiOrigin}/api/:path` }]
       : []
   },
 }
