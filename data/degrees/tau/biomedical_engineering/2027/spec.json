@@ -467,7 +467,10 @@
       "mapped_to": "mandatory_courses[0509-1546]"
     },
     "tau:7623:2026:rama:7:kurs:0509-1820": {
-      "mapped_to": "mandatory_courses[0509-1820]"
+      "mapped_to": [
+        "mandatory_courses[0509-1820]",
+        "course_rules[bme-creative-laboratory-early]"
+      ]
     },
     "tau:7623:2026:rama:7:kurs:0555-1101": {
       "mapped_to": "mandatory_courses[0555-1101]"
@@ -4022,12 +4025,14 @@
     },
     "tau:ims:2026:0555-2910:syllabus:01:A": {
       "mapped_to": [
-        "known_gaps[syllabus-prerequisites]"
+        "known_gaps[syllabus-prerequisites]",
+        "course_rules[bme-creative-laboratory-early]"
       ]
     },
     "tau:ims:2026:0555-2910:syllabus:02:B": {
       "mapped_to": [
-        "known_gaps[syllabus-prerequisites]"
+        "known_gaps[syllabus-prerequisites]",
+        "course_rules[bme-creative-laboratory-early]"
       ]
     },
     "tau:ims:2026:0555-3160:syllabus:01:A": {
@@ -4387,7 +4392,10 @@
         ],
         "counts_against_total_electives": true,
         "capacity": 30,
-        "prerequisite_alternative_text": "Python or another basic programming course"
+        "prerequisite_alternative_text": "Python or another basic programming course",
+        "max_degree_elective_count": 1,
+        "verified_prerequisite_course_id": "0509-1820",
+        "accepted_equivalence_requires_confirmation": true
       },
       "source_ids": [
         "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
@@ -4396,10 +4404,13 @@
         "tau:7623:2026:rama:31:hesber:34f53eafcb6e",
         "tau:7623:2026:rama:31:kurs:0555-2910:hearakurs:7967062f7428",
         "tau:7623:2026:rama:32:hesber:cebdc51295ae",
-        "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428"
+        "tau:7623:2026:rama:32:kurs:0555-2910:hearakurs:7967062f7428",
+        "tau:7623:2026:rama:7:kurs:0509-1820",
+        "tau:ims:2026:0555-2910:syllabus:01:A",
+        "tau:ims:2026:0555-2910:syllabus:02:B"
       ],
       "enforced_by": "none",
-      "note": "The creative lab counts toward the same 10-elective quota and is also permitted in years 1 and 2. Current generic early board lacks elective repository; capacity and alternative accepted prerequisite remain unresolved."
+      "note": "The creative lab counts toward the same 10-elective quota and is also permitted in years 1 and 2. Current generic early board lacks elective repository; capacity and alternative accepted prerequisite remain unresolved. Count this distinct course once toward the degree, regardless of window. Official year-1 program places Python in semester 1; a new student cannot be assumed eligible in that same term. Earlier approved programming completion/equivalence must be verified."
     }
   ],
   "known_gaps": [
@@ -5175,7 +5186,7 @@
     },
     {
       "gap_id": "early-elective-repository",
-      "description": "Actual generic offline draft build omitted all early-year electives (0 repository rows); the creative lab is officially available in years 1–2. Main board alone cannot implement this requirement.",
+      "description": "Actual generic offline draft build omitted all early-year electives (0 repository rows); the creative lab is officially available in years 1–2. Main board alone cannot implement this requirement. A per-window category containing only the lab would survive filtering, but duplicating it in the existing main pool fails double-counting; removing it from the main pool loses official late-year eligibility and the shared 10-course/40-hour quota. A source-specific placement projection on the same canonical course, with one degree-level elective count and verified programming prerequisite, is needed.",
       "source_ids": [
         "tau:7623:2026:rama:15:kurs:0555-2910:hearakurs:7967062f7428",
         "tau:7623:2026:rama:21:kurs:0555-2910:hearakurs:7967062f7428",

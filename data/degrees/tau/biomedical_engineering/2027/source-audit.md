@@ -59,3 +59,29 @@ Generated boards intentionally not committed because known release gates remain
 red. Generic onboarding 6/10; previous 7/10 counted a zero-rule draft as done,
 while this pass explicitly encodes missing enforcement. 45 focused pytest tests
 passed (including four program-specific source and readiness tests).
+
+## Early elective and overlapping membership contract
+
+The current handbook lists 0555-2910 in years 1 and 2 as well as the late
+elective pool. Both current semester A group 01 and semester B group 02
+syllabi list 0509-1820 (Python); the program places Python in year 1 semester
+A and accepts another basic programming course conditional on verification.
+Do not assume an incoming student has already satisfied the prerequisite,
+especially for study semester 1.
+
+The real official-year extraction identifies precisely one course in the 47
+elective pool as early-eligible (0555-2910) and all four category views drop
+out in the real window filter. A hypothetical standalone category containing
+that lab survives the filter but the real double-counting gate rejects it.
+Removing the lab from the main pool would instead remove its legitimate
+late-year placement and shared quota accounting. A correct implementation
+needs a non-counting placement view of a canonical degree course, persisted
+cross-window identity/history, one quota count, and program-specific
+prerequisite proof. No duplicate-counting waiver or enabling flag was added.
+
+A second source-bound counterexample consists of ten common course members of
+all three tracks, none of them designated core. An ordinary minimum count
+and distinct-category matching would accept that set, although not one
+required core course is met. The exact compound rule cannot be replaced by
+those two generic conditions. Both new regressions passed, bringing focused
+tests to 47. All runtime enforcement stays blocked.
