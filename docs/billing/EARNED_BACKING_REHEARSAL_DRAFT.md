@@ -95,3 +95,35 @@ validate real full token counts, approved account/global cash exposure,
 reconciliation, roles and legal policy. No provider dispatch, legal
 acceptance, settings, commercial launch or guarantee of profitability follows
 from this rehearsal.
+
+
+## Independent-session test for the linked rehearsal
+
+This separate stacked test-only draft exercises the exact #284 bridge and
+pinned #265 migration in a fresh disposable PostgreSQL cluster, on a private
+Unix socket with no TCP listener or supplied DSN or app credentials. Actual
+distinct backend PIDs and `pg_blocking_pids()` verify that each tested competing
+transaction waits before the holder commits or rolls back. This job runs only
+against the unmerged #284 branch.
+
+It covers two open races (same payment cap, same operation but different run),
+competing-run rollback and actual binding insertion failure, concurrent
+attempts, lock-only observation invalidation, real synthetic refund processor in
+both orders, and uncertainty becoming committed while another attempt waits.
+A final negative test intentionally invokes the existing separately unmounted
+#265 SQL run and attempt directly in the isolated fixture: if these calls can
+record a hold without #270 backing, the test verifies that the #284 bridge
+rejects the unlinked run. This demonstrates a remaining bypass to close before
+runtime integration; it does not send any provider request or claim to fix the
+bypass.
+
+Reproduce from an isolated checkout containing the pinned #265 object:
+```sh
+git show 95395e09c37d89a8168af43ec8af8051f8ec1c17:scripts/migrations/billing/006_provider_budget_draft.sql > /tmp/syllo-offline-provider.sql
+node --import tsx scripts/rehearsals/provider-earned-linkage-pg.ts /usr/lib/postgresql/16/bin /tmp/syllo-offline-provider.sql
+```
+The harness validates the exact SHA-256 of the separate provider migration.
+No migration runner, runtime authorization, wire call, hosted DB, production
+setting or actual checkout is involved. CI must report the actual assertion
+results; these schedules do not prove arbitrary schedules or crash recovery,
+cash-backed proceeds, authorized roles or that every runtime dispatch is bound.

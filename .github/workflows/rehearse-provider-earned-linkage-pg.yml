@@ -1,0 +1,36 @@
+name: Offline linked payment and provider concurrency
+on:
+  pull_request:
+    branches: [test/provider-earned-whole-operation-link-dec28]
+    paths:
+      - 'scripts/rehearsals/provider-earned-linkage-pg.ts'
+      - '.github/workflows/rehearse-provider-earned-linkage-pg.yml'
+      - 'api/billing/**'
+      - 'scripts/migrations/revenue_evidence/**'
+permissions:
+  contents: read
+jobs:
+  linked-independent-postgres-backends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Type-check standalone rehearsal
+        run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/provider-earned-linkage-pg.ts
+      - name: Pinned provider draft and fresh private PostgreSQL cluster
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg="$(find /usr/lib/postgresql -type f -path '*/bin/postgres' | sort -V | tail -n1)"
+          test -x "$pg"
+          sql="$(mktemp /tmp/syllo-offline-provider-XXXXXX.sql)"
+          trap 'rm -f "$sql"' EXIT
+          git show 95395e09c37d89a8168af43ec8af8051f8ec1c17:scripts/migrations/billing/006_provider_budget_draft.sql > "$sql"
+          node --import tsx scripts/rehearsals/provider-earned-linkage-pg.ts "$(dirname "$pg")" "$sql"
