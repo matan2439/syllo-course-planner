@@ -125,23 +125,29 @@ describe('degree rule schema', () => {
         'equiv-0542-1510-0509-1510', 'window-0542-2500', 'year-0509-4010']);
   });
 
-  test('CS classification is pinned: 3 evaluated, 1 malformed, 2 unsupported', () => {
+  test('CS classification is pinned: 7 evaluated, 1 compound, 1 malformed, 3 unsupported', () => {
     expect(summarizeDegreeRules(csRules)).toEqual({
-      evaluated: 3,
-      evaluated_with_unmodeled_params: 0,
+      evaluated: 7,
+      evaluated_with_unmodeled_params: 1,
       malformed: 1,
-      unsupported_kind: 2,
+      unsupported_kind: 3,
     });
     // The מרחיבי דעת cap and both overlap pairs are evaluator-enforced as
-    // data since 2026-12-27 (the cap's group label lives in its note, not
-    // an unmodeled param).
+    // data since 2026-12-27; the three registration/admission cohort rules
+    // joined them 2026-12-28 (closing the registration known_gap), and the
+    // annual workshop span classifies evaluated but stays enforced_by=none
+    // (the board carries it as one single-semester entry).
     expect(byClassification(csRules, 'evaluated')).toEqual([
       'merhivei-daat-max-one',
       'excl-0368-3273-0365-2304',
       'excl-0368-3095-0368-3079',
+      'admission-0368-3245-interview',
+      'registration-0368-4178-lecturer-approval',
+      'cohort-0368-3569-research-track',
+      'annual-0368-3569',
     ]);
     expect(byClassification(csRules, 'evaluated_with_unmodeled_params'))
-      .toEqual([]);
+      .toEqual(['registration-overlap-approval']);
   });
 
   test('classification agrees with the evaluator on every real rule', () => {
@@ -241,8 +247,8 @@ describe('degree rule schema', () => {
       { applies_to: 'active reserve duty' }))).toBe('malformed');
     // The real explanatory rules are exactly the unsupported inventory:
     // EE language + both policies, ME exemption + substitute + both
-    // policies, CS category substitute + language. Counts are unchanged
-    // by the explanatory branches.
+    // policies, CS category substitute + language + prereq policy (the
+    // registration known_gap closed into recorded rules 2026-12-28).
     expect(byClassification(eeRules, 'unsupported_kind')).toEqual([
       'english-two-courses', 'prereq-before-or-concurrent',
       'prereq-conditional-reserve-or-eligible-student',
@@ -254,6 +260,7 @@ describe('degree rule schema', () => {
     ]);
     expect(byClassification(csRules, 'unsupported_kind')).toEqual([
       'core-substitutes-elective-one-way', 'english-two-courses',
+      'prereq-registration-policy',
     ]);
     expect(classifyDegreeRule(rule('cohort_restriction', ['a'], { cohort: 'x', semesters: [5] })))
       .toBe('evaluated');
@@ -273,6 +280,16 @@ describe('degree rule schema', () => {
     expect(classifyDegreeRule(rule('load_limit', [], { max_per_semester: 2 }))).toBe('malformed');
     expect(classifyDegreeRule(rule('load_limit', [], { max_per_semester: 2, course_level: 'graduate' })))
       .toBe('evaluated_with_unmodeled_params');
+    // Registration-overlap bound (CS faculty regulations): a sound shape with
+    // no listed courses, but the overlap params stay unmodeled (no lesson/exam
+    // times in the context), so it can never pass and stays enforced_by=none.
+    expect(classifyDegreeRule(rule('load_limit', [], {
+      max_timetable_overlap_hours_without_approval: 1,
+      exam_overlap_requires_approval: true,
+    }))).toBe('evaluated_with_unmodeled_params');
+    expect(classifyDegreeRule(rule('load_limit', [], {
+      max_timetable_overlap_hours_without_approval: -1,
+    }))).toBe('malformed');
     expect(validateDegreeRule(rule('future_rule', [])).valid).toBe(false);
     expect(validateDegreeRule(null).classification).toBe('malformed');
     expect(validateDegreeRule({ rule_id: '', kind: 'mutually_exclusive', course_ids: ['a', 'b'] }).valid)

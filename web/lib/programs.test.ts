@@ -89,4 +89,9 @@ test('availability matches the shipped planner boards, not registry status', () 
     status: 'live',
     available: true,
   });
+  // Live since 2026-12-28, with a shipped board.
+  expect(getProgram('computer_science_2027')).toMatchObject({
+    status: 'live',
+    available: true,
+  });
 });

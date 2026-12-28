@@ -28,6 +28,7 @@ export type ProgramVM = {
 const SHIPPED_BOARD_PROGRAM_IDS = new Set([
   'mechanical_engineering_2027',
   'electrical_engineering_2027',
+  'computer_science_2027',
 ])
 
 export function isProgramAvailable(id: string | undefined): boolean {
