@@ -115,6 +115,9 @@ export function recomputeRequirements(
   identifiedProgress: readonly string[] = [],
   /** Named completed ids (see completedCourseIdsFromContext): already inside the category counts above. */
   identifiedCompleted: readonly string[] = [],
+  /** Detached hidden fixture review only; a program can explicitly have no core-count minimum.
+   * Default remains fail-closed for legacy boards whose required fields might be absent. */
+  reviewOptions: { allowExplicitNoCoreMinimum?: boolean } = {},
 ): RecomputedRequirements | null {
   const meta = boardJson?.metadata;
   const block = meta?.program_requirements_categories;
@@ -124,7 +127,11 @@ export function recomputeRequirements(
   const coreTotalMin = block.core_courses_total_min;
   const groupMinimums = block.group_minimums as Record<string, number> | undefined;
   if (typeof totalHours !== 'number') return null;
-  if (typeof coreTotalMin !== 'number' && !(coreTotalMin == null && groupMinimums && Object.keys(groupMinimums).length)) return null;
+  const reviewedNoCountMinimum = reviewOptions.allowExplicitNoCoreMinimum === true
+    && coreTotalMin === null && Array.isArray(block.categories)
+    && block.categories.some((cat: CategoryBlock) => typeof cat.min_credits === 'number' && cat.min_credits > 0);
+  if (typeof coreTotalMin !== 'number' && !reviewedNoCountMinimum
+      && !(coreTotalMin == null && groupMinimums && Object.keys(groupMinimums).length)) return null;
   if (!Array.isArray(block.mandatory_course_ids) || !Array.isArray(block.categories)) return null;
   const categories = block.categories as CategoryBlock[];
   if (categories.some((c) => typeof c.is_core !== 'boolean' || !Array.isArray(c.course_ids))) return null;
