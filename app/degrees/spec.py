@@ -26,6 +26,19 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class ExplicitAmountMetric(_Strict):
+    """Scope and named source evidence for an independently interpreted amount."""
+    scope: CatalogScope
+    metric: Metric
+    source_ids: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _source_present(self):
+        if any(not source.strip() for source in self.source_ids):
+            raise ValueError("each metric source must be named")
+        return self
+
+
 class MandatoryCourse(_Strict):
     course_id: str
     year: int
@@ -42,6 +55,8 @@ class Category(_Strict):
     # allowed. Enforced wherever min_* is (validate / recompute / planner).
     max_courses: Optional[int] = Field(default=None, ge=0)
     max_credits: Optional[float] = Field(default=None, ge=0)
+    # For opt-in exact audit only. Never infer this from the degree metric.
+    amount_metric: ExplicitAmountMetric | None = None
     course_ids: list[str]
     group: Optional[str] = None
 
@@ -155,18 +170,12 @@ class SourceConflict(_Strict):
     sources: list[str]
 
 
-class ExplicitTotalMetric(_Strict):
+class ExplicitTotalMetric(ExplicitAmountMetric):
     """An explicitly resolved *exact* total, for the offline audit only."""
-    scope: CatalogScope
-    metric: Metric
     comparison: Literal["exact"]
-    source_ids: list[str] = Field(min_length=1)
-
-    @model_validator(mode="after")
-    def _source_present(self):
-        if any(not source.strip() for source in self.source_ids):
-            raise ValueError("each total metric source must be named")
-        return self
+    # Source/cohort and constraint completeness must be attested before an
+    # exact numeric result is certified. This does not attest schedulability.
+    constraints_complete: bool = Field(default=False, strict=True)
 
 
 class DegreeSpec(_Strict):
@@ -213,6 +222,20 @@ class DegreeSpec(_Strict):
         if isinstance(raw, dict) and raw.get("total_metric") is not None:
             if type(raw.get("total_required_credits")) not in (int, float):
                 raise ValueError("explicit total requires a numeric target")
+            from math import isfinite
+            for cat in raw.get("categories", []):
+                if not isinstance(cat, dict):
+                    continue
+                for key in ("min_courses", "max_courses"):
+                    value = cat.get(key)
+                    if value is not None and (type(value) is not int or value < 0):
+                        raise ValueError(f"explicit category {key} requires a nonnegative integer")
+                for key in ("min_credits", "max_credits"):
+                    value = cat.get(key)
+                    if value is not None and (
+                        type(value) not in (int, float) or not isfinite(value) or value < 0
+                    ):
+                        raise ValueError(f"explicit category {key} requires a finite nonnegative number")
         return raw
 
     @model_validator(mode="after")
@@ -226,6 +249,15 @@ class DegreeSpec(_Strict):
                 raise ValueError("total metric scope disagrees with spec")
             if not isfinite(self.total_required_credits) or self.total_required_credits < 0:
                 raise ValueError("explicit total must be finite and nonnegative")
+        for cat in self.categories:
+            if cat.amount_metric is None:
+                continue
+            if self.total_metric is None:
+                raise ValueError("explicit category metric requires an explicit degree metric")
+            if cat.amount_metric.scope != self.total_metric.scope:
+                raise ValueError(f"category {cat.category_id}: amount metric scope disagrees with degree")
+            if cat.min_credits is None and cat.max_credits is None:
+                raise ValueError(f"category {cat.category_id}: amount metric needs a declared bound")
         return self
 
     @model_validator(mode="after")
@@ -295,7 +327,7 @@ def write_spec(spec: DegreeSpec, path: Path) -> None:
     # Unstated caps stay absent from the file (like the legacy emission), so
     # rewriting a shipped spec does not add null max_* noise to every category.
     for cat in data.get("categories", []):
-        for field in ("max_courses", "max_credits"):
+        for field in ("max_courses", "max_credits", "amount_metric"):
             if cat.get(field) is None:
                 cat.pop(field, None)
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"

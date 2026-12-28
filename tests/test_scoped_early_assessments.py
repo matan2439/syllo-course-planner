@@ -19,9 +19,12 @@ from app.degrees.registry import get_program
 from app.degrees.spec import load_spec, spec_path
 
 CASES = [
-    ("mechanical_engineering_2027", {"0542-1510": "A", "0542-1810": "B", "0542-1820": "B"}),
+    ("mechanical_engineering_2027", {"0542-1510": "A", "0542-1810": "B", "0542-1820": "B",
+                                     "0509-1624": "A", "0509-1646": "A", "0542-1821": "A",
+                                     "0509-1645": "B", "0509-1647": "B", "0509-2844": "A"}),
     ("electrical_engineering_2027", {"0509-1118": "A", "0509-1724": "A", "0509-2801": "A",
-                                    "0509-2843": "A", "0509-1820": "A"}),
+                                    "0509-2843": "A", "0509-1820": "A", "0509-1117": "A",
+                                    "0509-1746": "A", "0509-1745": "B", "0509-2844": "A"}),
 ]
 FIELDS = ("syllabus_assessment_he", "syllabus_assessment_scope", "syllabus_source_url",
           "syllabus_url", "syllabus_links")
@@ -78,6 +81,11 @@ def test_scope_survives_actual_early_build(tmp_path, program_id, verified):
         assert old["0512-3561"][0].endswith("_b")
         assert not new["0512-3561"][1].get("syllabus_assessment_he")
         assert not new["0512-3561"][1].get("syllabus_assessment_scope")
+        # Published A source cannot stand in for an early-board B placement.
+        for cid in ("0509-1747", "0509-1829"):
+            assert old[cid][0].endswith("_b")
+            assert not new[cid][1].get("syllabus_assessment_he")
+            assert not new[cid][1].get("syllabus_assessment_scope")
 
 
 def test_old_ee_enrichment_is_preserved_for_scope_review_not_silently_applied():
