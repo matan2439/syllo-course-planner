@@ -113,8 +113,12 @@ describeReal('bme canonical elective claim — independent disposable PostgreSQL
   });
 
   async function status(i: ReviewAdmission, verified = true) {
-    await observer.unsafe('INSERT INTO review_degree_status VALUES ($1,$2,$3,1,$4,$5::jsonb)',
+    await observer.unsafe('INSERT INTO review_degree_status VALUES ($1,$2,$3,1,$4,$5::text::jsonb)',
       [...scope(i), verified, JSON.stringify([{ courseId: LAB, semesterId: S4 }, { courseId: LAB, semesterId: S5 }])]);
+    const [decoded] = await observer.unsafe<{ kind: string; eligible_placements: unknown }[]>(
+      'SELECT jsonb_typeof(eligible_placements) AS kind, eligible_placements FROM review_degree_status WHERE owner_id=$1 AND institution=$2 AND degree_id=$3', scope(i));
+    expect(decoded.kind).toBe('array');
+    expect(Array.isArray(decoded.eligible_placements)).toBe(true);
   }
 
   async function state(i: ReviewAdmission) {
@@ -201,7 +205,7 @@ describeReal('bme canonical elective claim — independent disposable PostgreSQL
       semesters: [{ semesterId: S4, courseIds: ['1234-5678'] }],
       proposalId: 'old', candidateId: 'old', idempotencyKey: 'old',
     }, 1_700_000_000_000);
-    await observer.unsafe('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::jsonb)',
+    await observer.unsafe('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::text::jsonb)',
       [...scope(i), E, JSON.stringify(existing.record)]);
     const before = await state(i);
     expect(await reviewAdmit(adapter(a), i)).toEqual({ ok: false, reason: 'BOARD_VERSION_CONFLICT' });
@@ -254,7 +258,7 @@ describeReal('bme canonical elective claim — independent disposable PostgreSQL
         semesters: [{ semesterId: target.semesterId, courseIds: [LAB] }],
         proposalId: 'old-' + target.windowId, candidateId: 'old', idempotencyKey: 'old',
       }, 1_700_000_000_000);
-      await observer.unsafe('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::jsonb)',
+      await observer.unsafe('INSERT INTO review_window_boards VALUES ($1,$2,$3,$4,$5::text::jsonb)',
         [...scope(target), target.windowId, JSON.stringify(old.record)]);
     }
     const before = await state(i);

@@ -40,3 +40,13 @@ Local focused verification: **43 tests passed, 5 real-PostgreSQL tests
 skipped** because the cloud local socket was unavailable. This is not an
 actual independent-session pass; workflow result must be verified before
 claiming that. No production data, status, runtime mounting or deployment.
+
+Initial official service run 52365401835 instantiated three distinct real
+PostgreSQL backends (101, 102, 100), but all five real tests stopped before
+semantic admission with `placement_unverified`. The existing repository
+`jsonb_params.test.ts` documents that postgres.js serializes a pre-stringified
+JSON input bound directly to `::jsonb` as a JSON **string**: PGlite misses
+this. All review JSON bindings now use explicit `::text::jsonb`, with a
+real-server JSON array shape assertion on the status seed. This corrects only
+the review database binding, not the placement guard or release conditions.
+The second official service run must be checked before claiming success.

@@ -189,7 +189,7 @@ export async function reviewAdmit(
     const inserted = await tx.query(`
       INSERT INTO review_elective_claims
       (owner_id,institution,degree_id,course_id,window_id,semester_id,request_fingerprint,receipt)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8::text::jsonb)
       ON CONFLICT (owner_id,institution,degree_id,course_id) DO NOTHING RETURNING course_id`,
     [...scope, i.courseId, i.windowId, i.semesterId, fingerprint(i), JSON.stringify(transition.result.board)]);
     if (inserted.rows.length !== 1) return { ok: false, reason: 'already_claimed' };
@@ -199,7 +199,7 @@ export async function reviewAdmit(
     if (opts.failAfterClaim) throw new Error('synthetic failure after canonical claim');
     await tx.query(`
       INSERT INTO review_window_boards (owner_id,institution,degree_id,window_id,board_record)
-      VALUES ($1,$2,$3,$4,$5::jsonb)
+      VALUES ($1,$2,$3,$4,$5::text::jsonb)
       ON CONFLICT (owner_id,institution,degree_id,window_id)
       DO UPDATE SET board_record=EXCLUDED.board_record`,
     [...scope, i.windowId, JSON.stringify(transition.record)]);
