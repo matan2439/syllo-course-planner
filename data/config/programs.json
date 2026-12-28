@@ -234,6 +234,28 @@
       "status": "draft",
       "isFamilyDefault": true,
       "capabilities": []
+    },
+    {
+      "id": "electrical_engineering_entrepreneurship_2027",
+      "institution": "tau",
+      "base": "electrical_engineering_entrepreneurship",
+      "year": 2027,
+      "sourceYear": 2026,
+      "nameHe": "תוכנית חד-חוגית בהנדסת חשמל",
+      "nameEn": "Electrical Engineering — Entrepreneurship minor",
+      "track": "חטיבה ביזמות",
+      "familyId": "electrical_engineering",
+      "familyDescriptionHe": "תוכנית חד-חוגית בהנדסת חשמל",
+      "descriptionHe": "חטיבה ביזמות — טיוטה בלבד; אינה תואר נפרד",
+      "yearLabelHe": "2027 (תשפ״ז)",
+      "boardJsonFile": "electrical_engineering_entrepreneurship_semester_board_2027.json",
+      "sourceIds": {
+        "tcid": "8128"
+      },
+      "status": "draft",
+      "publicPlanner": false,
+      "isFamilyDefault": false,
+      "capabilities": []
     }
   ]
 }
