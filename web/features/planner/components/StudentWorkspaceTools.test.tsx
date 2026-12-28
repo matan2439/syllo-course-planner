@@ -192,3 +192,27 @@ test.each(['selected', 'recovered'])('hydrates the %s slot bidding when its week
   expect(savedData.plans).toEqual([first, second]);
   expect(client.restoreStudentPlan).not.toHaveBeenCalled();
 });
+
+test('timetable import through the bidding portal saves only the active plan and opens the existing timetable', async () => {
+  const original = { ...createEmptyBiddingDraft(2026), budget: 50, rulesConfirmed: true, entries: [{ id: 'old', label: 'ישן', kind: 'course' as const, courseId: 'C1', group: '01', points: 20, priority: 4, outcome: 'accepted' as const, members: [] }] };
+  const first = { ...plan('plan_11111111', 'C1'), bidding: original }, second = { ...plan('plan_22222222', 'C2'), bidding: createEmptyBiddingDraft(2025) };
+  const data = programWorkspaceSchema.parse({ plans: [first, second], activePlanId: first.id, bidding: original });
+  (client.loadStudentWorkspace as jest.Mock).mockResolvedValue({ revision: 1, data });
+  const target = document.createElement('div'); document.body.appendChild(target);
+  const onOpenTimetable = jest.fn();
+  const view = render(<StudentWorkspaceTools {...props()} biddingTarget={target} onOpenTimetable={onOpenTimetable} biddingTimetable={{ semesterId: 'A', term: { year: 2026, semester: 1 }, source: 'bidit', fetchedAt: '2026-10-01', hasClashes: false, rows: [{ courseId: 'C1', name: 'קורס', groupId: '02', group: '02', kind: 'שיעור', sourceYear: 2026, slots: [{ day: 'א', start: '10:00', end: '12:00' }] }] }} />);
+  try {
+    const button = await screen.findByRole('button', { name: 'הוספת 1 קבוצות חסרות לטיוטה' });
+    await waitFor(() => expect(button).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'בחירת קבוצות במערכת' }));
+    expect(onOpenTimetable).toHaveBeenCalledTimes(1);
+    expect(client.saveStudentWorkspace).not.toHaveBeenCalled();
+    fireEvent.click(button);
+    await waitFor(() => expect(client.saveStudentWorkspace).toHaveBeenCalled());
+    const saved = (client.saveStudentWorkspace as jest.Mock).mock.calls.at(-1)[2];
+    expect(saved.plans[0].bidding.entries).toEqual([...original.entries, expect.objectContaining({ courseId: 'C1', group: '02', priority: 5, points: 5 })]);
+    expect(saved.plans[1]).toEqual(data.plans[1]);
+    expect(saved.plans[0].weeklySchedule).toEqual(EMPTY_WEEKLY_SCHEDULE);
+    expect(saved.bidding).toEqual(saved.plans[0].bidding);
+  } finally { view.unmount(); target.remove(); }
+});

@@ -14,6 +14,7 @@ import { CourseNotesContext, type CourseNotesLibrary } from '../../courses/compo
 import SiteTour, { startTour, type TourStep } from '../../tour/SiteTour'
 import UnifiedCourseRepository, { type SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleDrawer from '../../schedule/components/WeeklyScheduleDrawer'
+import type { BiddingTimetable } from '../../bidding/timetable-import'
 import type { PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { LAST_PROGRAM_KEY } from '../../shell/last-program'
 import { scheduleSlotsForBoard, semesterWindowForDegreeYear, semesterWindowSlots, withAddedSemesters, type SemesterWindow } from '../../../lib/planner/semester-window'
@@ -218,6 +219,10 @@ export default function UnifiedPlannerWorkspace({
   const [capturedBoard, setCapturedBoard] = useState<{ scope: string; value: BoardSnapshot } | null>(null)
   const [capturedWeekly, setCapturedWeekly] = useState<{ scope: string; value: SavedWeeklySchedule } | null>(null)
   const [restoredWeekly, setRestoredWeekly] = useState<{ scope: string; value: SavedWeeklySchedule; epoch: number } | null>(null)
+  const [capturedBiddingTimetable, setCapturedBiddingTimetable] = useState<{ scope: string; value: BiddingTimetable } | null>(null)
+  const onBiddingTimetableChange = useCallback((value: BiddingTimetable | null) => {
+    setCapturedBiddingTimetable(previous => value ? { scope: scopeKey, value } : previous?.scope === scopeKey ? null : previous)
+  }, [scopeKey])
   const onBoardSnapshot = useCallback((value: BoardSnapshot) => setCapturedBoard({ scope: scopeKey, value }), [scopeKey])
   const onWeeklyState = useCallback((value: WeeklyScheduleState) => {
     const parsed = weeklyScheduleSchema.safeParse(value)
@@ -232,11 +237,13 @@ export default function UnifiedPlannerWorkspace({
   }, [scopeKey])
   const onPlanRestored = useCallback((value: SavedWeeklySchedule) => {
     setCapturedBoard(null)
+    setCapturedBiddingTimetable(null)
     setCapturedWeekly({ scope: scopeKey, value })
     setRestoredWeekly((old) => ({ scope: scopeKey, value, epoch: (old?.epoch ?? 0) + 1 }))
     setOwner((current) => ({ ...current, epoch: current.epoch + 1 }))
   }, [scopeKey])
   const onWeeklyHydrated = useCallback((value: SavedWeeklySchedule) => {
+    setCapturedBiddingTimetable(null)
     setCapturedWeekly({ scope: scopeKey, value })
     setRestoredWeekly((old) => ({ scope: scopeKey, value, epoch: (old?.epoch ?? 0) + 1 }))
   }, [scopeKey])
@@ -484,7 +491,9 @@ export default function UnifiedPlannerWorkspace({
             await restorePreparer.current.prepare()
           }}
           onRestored={onPlanRestored} onWeeklyHydrated={onWeeklyHydrated} onSearchLibrary={onSearchLibrary} onNotesLibrary={onNotesLibrary} onStudiesStore={onStudiesStore}
-          biddingTarget={biddingSlot} />}
+          biddingTarget={biddingSlot}
+          biddingTimetable={capturedBiddingTimetable?.scope === scopeKey ? capturedBiddingTimetable.value : null}
+          onOpenTimetable={() => { setMainTab('schedule'); setRailTab(null) }} />}
         {mainTab === 'board' && hasBothWindows && (
           <label className="planner-years" data-highlight-id="years-view">
             <span className="sr-only">{t('שנים מוצגות', 'Years shown')}</span>
@@ -603,6 +612,7 @@ export default function UnifiedPlannerWorkspace({
             storageScope={ownerId ? `${programId}:account:${ownerId}` : ownerId === undefined ? `${programId}:pending` : programId}
             initialState={restoredWeekly?.scope === scopeKey ? restoredWeekly.value : undefined}
             onStateChange={onWeeklyState}
+            onBiddingTimetableChange={onBiddingTimetableChange}
             currentDegreeYear={currentDegreeYear}
             semesterDestinations={scheduleSemesters.map((s) => ({ ...s, label: semesterLabel(s.id, s.label, locale) }))}
             semesterCourses={semesterCourses}

@@ -10,6 +10,8 @@ import {
 import { useLocale } from '../locale/LocaleProvider'
 import type { BiddingRoundSnapshot, BiddingRoundTransition } from '../../../shared/planner/bidding-rounds'
 import BiddingRoundTools from './BiddingRoundTools'
+import BiddingTimetablePreview from './BiddingTimetablePreview'
+import { timetableImport, type BiddingTimetable } from './timetable-import'
 
 export interface BiddingPanelProps {
   programId: string
@@ -21,6 +23,8 @@ export interface BiddingPanelProps {
   roundSnapshots?: readonly BiddingRoundSnapshot[]
   onRoundSnapshot?: (snapshot: BiddingRoundSnapshot) => void
   onRoundTransition?: (transition: BiddingRoundTransition) => void
+  timetable?: BiddingTimetable | null
+  onOpenTimetable?: () => void
 }
 
 const CONTROL = 'min-w-0 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-sm text-[var(--text)]'
@@ -39,7 +43,7 @@ function newId() {
 }
 
 /** Controlled draft editor. The owner must remount this panel when the authenticated owner changes. */
-export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHistory, onShare, roundSnapshots = [], onRoundSnapshot, onRoundTransition }: BiddingPanelProps) {
+export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHistory, onShare, roundSnapshots = [], onRoundSnapshot, onRoundTransition, timetable, onOpenTimetable }: BiddingPanelProps) {
   const { t, locale, dir } = useLocale()
   const context = `${programId}:${draft.academicYear}:${draft.semester}:${draft.round}`
   const contextRef = useRef(context)
@@ -108,6 +112,37 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
       group: addGroup.trim(), points: Math.max(1, draft.minimumBid), priority: sorted.length + 1, outcome: 'pending', members: [] }] })
     setAddGroup('')
   }
+  const importTimetable = () => {
+    if (!timetable) return
+    const result = timetableImport(draft, timetable)
+    if (!result.allowed) return
+    // Append only: preserve priorities and every existing choice, bid, result and transfer edge.
+    const priority = draft.entries.reduce((max, entry) => Math.max(max, entry.priority), 0)
+    if (priority + result.additions.length > 1000) {
+      setError(t('טווח העדיפויות מלא. סדרו מחדש את הבחירות לפני הוספה.', 'Priority range is full. Reorder choices before adding more.'))
+      return
+    }
+    update({
+      ...(!result.sameTerm ? { academicYear: timetable.term.year, semester: timetable.term.semester, rulesConfirmed: false } : {}),
+      entries: [...draft.entries, ...result.additions.map((row, index): BiddingEntry => ({
+        id: newId(), kind: 'course', courseId: row.courseId, label: row.name, group: row.group,
+        points: Math.max(1, draft.minimumBid), priority: priority + index + 1, outcome: 'pending', members: [],
+      }))],
+    })
+    setMessage(t('הקבוצות נוספו לטיוטה בלבד. בדקו את הניקוד והכללים לפני הזנה באתר הרשמי.', 'Groups added to the draft only. Review points and rules before entering them on the official site.'))
+  }
+  const importPacket = () => {
+    if (!timetable) return
+    const result = timetableImport(draft, timetable)
+    if (!result.packetAllowed) return
+    const priority = draft.entries.reduce((max, entry) => Math.max(max, entry.priority), 0)
+    if (priority >= 1000) return
+    update({
+      ...(!result.sameTerm ? { academicYear: timetable.term.year, semester: timetable.term.semester, rulesConfirmed: false } : {}),
+      entries: [...draft.entries, { id: newId(), kind: 'bundle', label: `${t('מנה', 'Packet')} ${draft.entries.length + 1}`,
+        group: '', points: Math.max(1, draft.minimumBid), priority: priority + 1, outcome: 'pending', members: result.members }],
+    })
+  }
   const addPacket = () => {
     if (draft.entries.length >= 200) return
     update({ entries: [...sorted, { id: newId(), kind: 'bundle', label: `${t('מנה', 'Packet')} ${sorted.length + 1}`,
@@ -171,19 +206,26 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
 
   return <section dir={dir} aria-label={t('תכנון בידינג', 'Bidding preparation')} className="space-y-4 text-start text-[var(--text)]">
 
-    {(onRoundSnapshot || onRoundTransition || roundSnapshots.length > 0) && <BiddingRoundTools draft={draft} snapshots={roundSnapshots} onChange={onChange} onSnapshot={onRoundSnapshot} onTransition={onRoundTransition} />}
+    {(timetable || onOpenTimetable) && <BiddingTimetablePreview timetable={timetable ?? null} draft={draft} onOpenTimetable={onOpenTimetable} onImport={importTimetable} onImportPacket={importPacket} />}
 
     <fieldset className={`${BOX} space-y-3`}>
-      <legend className="px-1 text-sm font-semibold">{t('תקציב וכללי המקצה', 'Budget and round rules')}</legend>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <legend className="px-1 text-sm font-semibold">{t('2. הגדרת תקציב וכללי מקצה', '2. Set budget and round rules')}</legend>
+      <div className="flex flex-wrap items-baseline gap-2 text-sm"><bdi>{draft.academicYear}–{draft.academicYear + 1}</bdi> · {t('סמסטר', 'Semester')} {draft.semester === 1 ? t('א׳', '1') : t('ב׳', '2')} · {t('מקצה', 'Round')} {draft.round}</div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={t('תקציב נקודות אישי', 'Personal points budget')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={draft.budget} onChange={(e) => rule({ budget: Number(e.target.value) })} /></Field>
+        <Field label={t('מקצה', 'Round')}><input className={CONTROL} type="number" min={1} max={20} step={1} value={draft.round} onChange={(e) => rule({ round: Number(e.target.value) })} /></Field>
+      </div>
+      <details className="rounded-lg border border-[var(--border)] p-2">
+        <summary className="cursor-pointer text-sm font-medium">{t('שנת רישום, סמסטר וכללים נוספים', 'Year, semester and more rules')}</summary>
+      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={t('שנת רישום (שנת התחלה)', 'Academic year (start year)')}><input className={CONTROL} type="number" min={2000} max={2200} step={1} value={draft.academicYear} onChange={(e) => rule({ academicYear: Number(e.target.value) })} /></Field>
         <Field label={t('סמסטר', 'Semester')}><select className={CONTROL} value={draft.semester} onChange={(e) => rule({ semester: Number(e.target.value) as 1 | 2 })}><option value={1}>{t('א׳', '1')}</option><option value={2}>{t('ב׳', '2')}</option></select></Field>
-        <Field label={t('מקצה', 'Round')}><input className={CONTROL} type="number" min={1} max={20} step={1} value={draft.round} onChange={(e) => rule({ round: Number(e.target.value) })} /></Field>
-        <Field label={t('תקציב נקודות אישי', 'Personal points budget')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={draft.budget} onChange={(e) => rule({ budget: Number(e.target.value) })} /></Field>
         <Field label={t('מינימום לבחירה (מלבד חלופה באפס)', 'Minimum bid (except zero fallback)')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={draft.minimumBid} onChange={(e) => rule({ minimumBid: Number(e.target.value) })} /></Field>
         <Field label={t('העברת נקודות', 'Point transfers')}><select className={CONTROL} value={draft.transferMode} onChange={(e) => rule({ transferMode: e.target.value as BiddingDraft['transferMode'] })}><option value="automatic">{t('לפי העדיפות הבאה', 'Next priority')}</option><option value="manual">{t('ליעד שאני בוחר', 'Designated target')}</option></select></Field>
       </div>
-      <Field label={t('מקור ותאריך אימות הכללים (אופציונלי)', 'Rules source and verification date (optional)')}><input className={CONTROL} type="text" maxLength={1000} value={draft.rulesSource} onChange={(e) => rule({ rulesSource: e.target.value })} placeholder={t('מכתב הפקולטה, שנתון או כתובת מקור', 'Faculty letter, handbook or source URL')} /></Field>
+      <div className="mt-2"><Field label={t('מקור ותאריך אימות הכללים (אופציונלי)', 'Rules source and verification date (optional)')}><input className={CONTROL} type="text" maxLength={1000} value={draft.rulesSource} onChange={(e) => rule({ rulesSource: e.target.value })} placeholder={t('מכתב הפקולטה, שנתון או כתובת מקור', 'Faculty letter, handbook or source URL')} /></Field></div>
+      </details>
+      <p className="text-xs text-[var(--text-muted)]">{t(`מינימום ${draft.minimumBid} · העברה: ${draft.transferMode === 'automatic' ? 'לפי עדיפות' : 'יעד ידני'}`, `Minimum ${draft.minimumBid} · Transfers: ${draft.transferMode === 'automatic' ? 'next priority' : 'designated target'}`)}</p>
       <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={draft.rulesConfirmed} onChange={(e) => update({ rulesConfirmed: e.target.checked })} />{t('בדקתי את התקציב, המינימום וכללי ההעברה למקצה הזה מול המקור הרשמי.', 'I checked this round’s budget, minimum bid and transfer rules against the official source.')}</label>
     </fieldset>
 
@@ -191,14 +233,17 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
     {validation.issues.length > 0 && <div role="alert" className="text-sm text-amber-700 dark:text-amber-300"><ul className="list-inside list-disc space-y-1">{validation.issues.map((issue, index) => <li key={`${issue.code}-${issue.entryId}-${index}`}>{issue.entryId && <span>{draft.entries.find((e) => e.id === issue.entryId)?.label}: </span>}{t(issue.messageHe, issue.messageEn)}</li>)}</ul></div>}
 
     <div className={`${BOX} space-y-3`}>
-      <h3 className="font-semibold">{t('בחירות וקבוצות לפי סדר עדיפות', 'Choices and groups in priority order')}</h3>
+      <h3 className="font-semibold">{t('3. דירוג בחירות וחלוקת נקודות', '3. Rank choices and allocate points')}</h3>
       <p className="text-xs text-[var(--text-muted)]">{t('ניקוד 0 מסמן חלופה. מנות חלופיות מדורגות באותה רשימה; שמות הקורסים נשמרים כפי שפורסמו.', 'Zero points marks a fallback. Alternative packets share this priority list; course names retain their published language.')}</p>
-      <div className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
+      <details className="rounded-lg border border-[var(--border)] p-2">
+        <summary className="cursor-pointer text-sm font-medium">{t('הוספת קורס או מנה ידנית', 'Add a course or packet manually')}</summary>
+      <div className="mt-2 grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
         <Field label={t('קורס להוספה', 'Course to add')}><select className={CONTROL} value={addCourseId} onChange={(e) => setAddCourseId(e.target.value)}><option value="">{t('בחירת קורס', 'Select a course')}</option>{courseOptions.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.id}</option>)}</select></Field>
         <Field label={t('קבוצה להוספה', 'Group to add')}><input className={CONTROL} maxLength={100} value={addGroup} onChange={(e) => setAddGroup(e.target.value)} /></Field>
         <button type="button" className={BUTTON} disabled={!addCourseId || !addGroup.trim() || draft.entries.length >= 200} onClick={addCourse}>{t('הוספת קורס', 'Add course')}</button>
       </div>
-      <button type="button" className={BUTTON} disabled={draft.entries.length >= 200} onClick={addPacket}>{t('הוספת מנה', 'Add packet')}</button>
+      <button type="button" className={`${BUTTON} mt-2`} disabled={draft.entries.length >= 200} onClick={addPacket}>{t('הוספת מנה', 'Add packet')}</button>
+      </details>
       {sorted.length === 0 && <p className="text-sm text-[var(--text-muted)]">{t('הוסיפו קורס או מנה כדי להתחיל.', 'Add a course or packet to begin.')}</p>}
       {sorted.map((entry, index) => <EntryEditor key={entry.id} entry={entry} courseOptions={courseOptions} allEntries={sorted} transferMode={draft.transferMode}
         canMoveUp={index > 0} canMoveDown={index < sorted.length - 1} onChange={(patch) => changeEntry(entry.id, patch)}
@@ -206,8 +251,10 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
     </div>
 
     <div className={`${BOX} space-y-3`}>
-      <h3 className="font-semibold">{t('היסטוריה והצעת הקצאה', 'History and allocation proposal')}</h3>
-      <p className="text-xs text-[var(--text-muted)]">{t('רק תוצאות משנים קודמות ובהסכמה, באותו קורס/קבוצה, סמסטר ומקצה, עם לפחות 5 משתתפים שונים. קבלה בעבר אינה מבטיחה קבלה כעת.', 'Only consented earlier-year results for the same course/group, semester and round, with at least 5 distinct contributors. Earlier acceptance does not guarantee acceptance now.')}</p>
+      <h3 className="font-semibold">{t('הצעת חלוקת נקודות', 'Point allocation suggestion')}</h3>
+      <details className="rounded-lg border border-[var(--border)] p-2">
+        <summary className="cursor-pointer text-sm font-medium">{t('נתונים היסטוריים (אופציונלי)', 'Historical data (optional)')}</summary>
+      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('רק תוצאות משנים קודמות ובהסכמה, באותו קורס/קבוצה, סמסטר ומקצה, עם לפחות 5 משתתפים שונים. קבלה בעבר אינה מבטיחה קבלה כעת.', 'Only consented earlier-year results for the same course/group, semester and round, with at least 5 distinct contributors. Earlier acceptance does not guarantee acceptance now.')}</p>
       <p className="text-xs text-[var(--text-muted)]">{t('ניקודי קבלה מוצגים רק עם לפחות 5 משתתפים שהתקבלו. ניקוד חסר אינו אפס.', 'Accepted scores appear only with at least 5 accepted contributors. A missing score is not zero.')}</p>
       <button type="button" className={BUTTON} disabled={historyBusy} onClick={() => void load()}>{historyBusy ? t('טוען…', 'Loading…') : t('טעינת סיכומים היסטוריים', 'Load historical summaries')}</button>
       {historySnapshot?.context === context && <div aria-live="polite" className="space-y-2 text-sm">
@@ -219,6 +266,7 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
           </p>)}
         {history.generatedAt && <p className="text-xs text-[var(--text-muted)]">{t('הסיכום הופק', 'Summary generated')}: <bdi>{history.generatedAt}</bdi></p>}
       </div>}
+      </details>
       <div><button type="button" className={PRIMARY} disabled={draft.entries.length === 0} onClick={() => { setProposal(proposeBiddingAllocation(draft, history)); setError('') }}>{t('הצעת הקצאה', 'Suggest allocation')}</button></div>
       {visibleProposal && <div className="space-y-2 text-sm" aria-live="polite">
         <p>{visibleProposal.method === 'priority' ? t('כלל אצבע לפי עדיפות — אין מספיק היסטוריה תואמת.', 'Priority heuristic — insufficient matching history.') : t('כלל אצבע לפי עדיפות וניקודי קבלה היסטוריים מצטברים.', 'Heuristic using priority and aggregated historical accepted scores.')}</p>
@@ -232,8 +280,8 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
       </div>}
     </div>
 
-    <div className={`${BOX} space-y-3`}>
-      <h3 className="font-semibold">{t('תרחיש העברות: מה יקרה אם אדחה?', 'What-if transfers: what if I am rejected?')}</h3>
+    <details className={`${BOX} space-y-3`}>
+      <summary className="cursor-pointer font-semibold">{t('תרחיש העברות: מה יקרה אם אדחה?', 'What-if transfers: what if I am rejected?')}</summary>
       <p className="text-xs text-[var(--text-muted)]">{t('תרחיש בלבד: אינו משנה תוצאות ואינו מנבא ביקוש.', 'Scenario only: it does not change results or predict demand.')}</p>
       <div className="flex flex-wrap gap-3">{sorted.map((e) => <label key={e.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={assumptions[e.id] === 'rejected'} onChange={(event) => {
         setAssumptions((current) => { const next = { ...current }; if (event.target.checked) next[e.id] = 'rejected'; else delete next[e.id]; return next }); setSimulation(null)
@@ -245,16 +293,20 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
         {visibleSimulation.transfers.map((transfer, index) => <p key={index} className="text-xs">{draft.entries.find((e) => e.id === transfer.from)?.label} → {draft.entries.find((e) => e.id === transfer.to)?.label}: {transfer.points}</p>)}
         <p>{t('נקודות ללא יעד', 'Unallocated points')}: {visibleSimulation.unallocated} · {t('תקציב שלא הוקצה', 'Unused budget')}: {visibleSimulation.remainingBudget}</p>
       </div>}
-    </div>
+    </details>
 
     <div className={`${BOX} space-y-3`}>
-      <h3 className="font-semibold">{t('ייצוא ושיתוף בהסכמה', 'Export and consented sharing')}</h3>
+      <h3 className="font-semibold">{t('4. העתקה לרישום ידני', '4. Copy for manual registration')}</h3>
       <button type="button" className={BUTTON} disabled={!validation.valid || !draft.entries.length} onClick={() => void copy()}>{t('העתקת טיוטה להזנה ידנית', 'Copy manual-entry draft')}</button>
       {copyText !== null && <Field label={t('טקסט להזנה ידנית', 'Manual-entry text')}><textarea className={`${CONTROL} min-h-40`} readOnly value={copyText} onFocus={(e) => e.currentTarget.select()} /></Field>}
-      <p className="text-xs text-[var(--text-muted)]">{t('נדרשת התחברות לשיתוף. רק תוצאות שהושלמו משמשות לסיכומים מצטברים; דחייה מקבוצה סגורה או ביטול אינם ראיה לסף ניקוד. אין חשיפה של דיווח אישי או זהות. ניתן לבטל שיתוף בכל עת.', 'Sharing requires sign-in. Completed results supply aggregate summaries; closed groups and cancellations do not indicate score thresholds. Individual reports and identities are not exposed. You can withdraw at any time.')}</p>
+      <details className="rounded-lg border border-[var(--border)] p-2">
+        <summary className="cursor-pointer text-sm font-medium">{t('דיווח תוצאות ושיתוף בהסכמה', 'Report and share results with consent')}</summary>
+      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('נדרשת התחברות לשיתוף. רק תוצאות שהושלמו משמשות לסיכומים מצטברים; דחייה מקבוצה סגורה או ביטול אינם ראיה לסף ניקוד. אין חשיפה של דיווח אישי או זהות. ניתן לבטל שיתוף בכל עת.', 'Sharing requires sign-in. Completed results supply aggregate summaries; closed groups and cancellations do not indicate score thresholds. Individual reports and identities are not exposed. You can withdraw at any time.')}</p>
       <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{t('אני מסכים/ה לתרום את הניקוד והתוצאות שהושלמו לסיכומים מצטברים לצורך שיפור ההמלצות.', 'I consent to contribute my points and completed results to aggregate summaries that improve recommendations.')}</label>
       <div className="flex flex-wrap gap-2"><button type="button" className={PRIMARY} disabled={!consent || !validation.valid || !hasResults || shareBusy} onClick={() => void share(true)}>{t('שיתוף תוצאות שהושלמו', 'Share completed results')}</button><button type="button" className={BUTTON} disabled={shareBusy} onClick={() => void share(false)}>{t('ביטול שיתוף התוצאות', 'Withdraw shared results')}</button></div>
+      </details>
     </div>
+    {(onRoundSnapshot || onRoundTransition || roundSnapshots.length > 0) && <div className={BOX}><h3 className="mb-2 font-semibold">{t('לאחר הבידינג: תוצאות והמקצה הבא', 'After bidding: results and next round')}</h3><BiddingRoundTools draft={draft} snapshots={roundSnapshots} onChange={onChange} onSnapshot={onRoundSnapshot} onTransition={onRoundTransition} /></div>}
     {message && <p role="status" className="text-sm">{message}</p>}
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
   </section>
@@ -273,16 +325,18 @@ function EntryEditor({ entry, courseOptions, allEntries, transferMode, canMoveUp
   return <fieldset className={`${BOX} space-y-3`}>
     <legend className="px-1 text-sm font-semibold">{entry.priority}. {entry.label}</legend>
     <div className="flex flex-wrap items-center gap-2">
-      <span className="me-auto text-xs text-[var(--text-muted)]">{entry.kind === 'bundle' ? t('מנה חלופית', 'Alternative packet') : t('קורס וקבוצה', 'Course and group')}</span>
+      <span className="me-auto text-xs text-[var(--text-muted)]">{entry.kind === 'bundle' ? t('מנה חלופית', 'Alternative packet') : entry.courseId} · {t('קבוצה', 'Group')} <bdi>{entry.group || '—'}</bdi>{entry.outcome !== 'pending' && <> · {outcomeOptions.find(([key]) => key === entry.outcome)?.[1]}</>}</span>
       <button type="button" className={BUTTON} aria-label={t(`העלאת עדיפות ${entry.label}`, `Move up ${entry.label}`)} disabled={!canMoveUp} onClick={() => onMove(-1)}>↑</button>
       <button type="button" className={BUTTON} aria-label={t(`הורדת עדיפות ${entry.label}`, `Move down ${entry.label}`)} disabled={!canMoveDown} onClick={() => onMove(1)}>↓</button>
       <button type="button" className={BUTTON} aria-label={t(`מחיקת ${entry.label}`, `Delete ${entry.label}`)} onClick={onDelete}>{t('מחיקה', 'Delete')}</button>
     </div>
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="max-w-[13rem]"><Field label={t('ניקוד התחלתי', 'Initial points')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={entry.points} onChange={(e) => onChange({ points: Number(e.target.value) })} /></Field></div>
+    <details className="rounded-lg border border-[var(--border)] p-2" open={entry.kind === 'bundle' ? true : undefined}>
+      <summary className="cursor-pointer text-sm font-medium">{t('עריכת קבוצה ותוצאה', 'Edit group and result')}</summary>
+    <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <Field label={t('שם הבחירה', 'Entry name')}><input className={CONTROL} maxLength={200} value={entry.label} onChange={(e) => onChange({ label: e.target.value })} /></Field>
       {entry.kind === 'course' && <Field label={t('קורס', 'Course')}><select className={CONTROL} value={entry.courseId ?? ''} onChange={(e) => onChange({ courseId: e.target.value || undefined, label: courseOptions.find((c) => c.id === e.target.value)?.name ?? entry.label })}><option value="">{t('בחירת קורס', 'Select a course')}</option>{!knownCourse && entry.courseId && <option value={entry.courseId}>{entry.label} · {entry.courseId}</option>}{courseOptions.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.id}</option>)}</select></Field>}
       <Field label={t('קבוצה/מזהה מנה', 'Group/packet identifier')}><input className={CONTROL} maxLength={100} value={entry.group} onChange={(e) => onChange({ group: e.target.value })} /></Field>
-      <Field label={t('ניקוד התחלתי', 'Initial points')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={entry.points} onChange={(e) => onChange({ points: Number(e.target.value) })} /></Field>
       {transferMode === 'manual' && <Field label={t('יעד העברה בדחייה', 'Transfer target on rejection')}><select className={CONTROL} value={entry.transferTo ?? ''} onChange={(e) => onChange({ transferTo: e.target.value || null })}><option value="">{t('ללא יעד', 'No target')}</option>{allEntries.filter((e) => e.id !== entry.id).map((e) => <option key={e.id} value={e.id}>{e.priority}. {e.label}</option>)}</select></Field>}
       <Field label={t('תוצאה בדיווח הסטודנט', 'Student-reported result')}><select className={CONTROL} value={entry.outcome} onChange={(e) => onChange({ outcome: e.target.value as BiddingOutcome })}>{outcomeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
       <Field label={t('ניקוד סופי מדווח (אופציונלי)', 'Reported final points (optional)')}><input className={CONTROL} type="number" min={0} max={1_000_000_000} step={1} value={entry.effectivePoints ?? ''} onChange={(e) => onChange({ effectivePoints: e.target.value === '' ? undefined : Number(e.target.value) })} /></Field>
@@ -301,6 +355,7 @@ function EntryEditor({ entry, courseOptions, allEntries, transferMode, canMoveUp
         <button type="button" className={BUTTON} disabled={!memberCourse || !memberGroup.trim() || entry.members.length >= 50} onClick={() => { onChange({ members: [...entry.members, { courseId: memberCourse, group: memberGroup.trim() }] }); setMemberCourse(''); setMemberGroup('') }}>{t('הוספת קורס למנה', 'Add packet member')}</button>
       </div>
     </div>}
+    </details>
   </fieldset>
 }
 
