@@ -1,0 +1,151 @@
+{
+  "source_note": "Minimal field projection from exact official ydtochnit 2026/27 response. Original paths and flags retained; this is a parser fixture, not a verified degree or eligibility model.",
+  "source_programs": {
+    "8805": {
+      "source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8805",
+      "full_body_sha256": "3eacc170476cfb9149e5c1b0f6058350c270f0ec6484c41071f6597f36e667d6",
+      "body": [
+        {
+          "teurshana": "תשפ\"ז (2026-2027)",
+          "tclongkey": "054211010842",
+          "teurtochnit": "תוכנית לימודים לתואר ראשון בהנדסה מכנית עם מקבץ במוזיקה וטכנולוגיה",
+          "teurtoar": "B.Sc. בהנדסה מכנית",
+          "teurshaot": "ש\"ס",
+          "rama": [
+            {
+              "ramaid": "1",
+              "teurrama": "שנה א'",
+              "rama": [
+                {
+                  "ramaid": "7",
+                  "teurrama": "סמסטר א",
+                  "kurs": [
+                    {
+                      "kursid": "05421510",
+                      "kursshow": "0542-1510",
+                      "teurkurs": "גרפיקה הנדסית",
+                      "shaotuni": "5",
+                      "mishkal": "4",
+                      "drishotkedem": "0",
+                      "ofenhoraa1": "שיעור ותרגיל",
+                      "ofenhoraa2": "מעבדה",
+                      "ofenhoraa3": "",
+                      "shaot1": "3",
+                      "shaot2": "2",
+                      "shaot3": "",
+                      "mevutal": "0",
+                      "hidekurs": "0"
+                    },
+                    {
+                      "kursid": "05421821",
+                      "kursshow": "0542-1821",
+                      "teurkurs": "תכנות בסיסי להנדסה מכנית",
+                      "shaotuni": "4",
+                      "mishkal": "3.5",
+                      "drishotkedem": "0",
+                      "ofenhoraa1": "שיעור",
+                      "ofenhoraa2": "תרגיל",
+                      "ofenhoraa3": "",
+                      "shaot1": "2",
+                      "shaot2": "2",
+                      "shaot3": "",
+                      "mevutal": "0",
+                      "hidekurs": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ramaid": "5",
+              "teurrama": "קורסים מבית הספר למוזיקה",
+              "rama": [
+                {
+                  "ramaid": "10",
+                  "teurrama": "קורסי חובה ובחירה מבית הספר למוזיקה",
+                  "kurs": [
+                    {
+                      "kursid": "08421206",
+                      "kursshow": "0842-1206",
+                      "teurkurs": "יסודות המרקם והצורה I",
+                      "shaotuni": "4",
+                      "mishkal": "4",
+                      "drishotkedem": "0",
+                      "ofenhoraa1": "שיעור ותרגיל",
+                      "ofenhoraa2": "",
+                      "ofenhoraa3": "",
+                      "shaot1": "4",
+                      "shaot2": "",
+                      "shaot3": "",
+                      "mevutal": "0",
+                      "hidekurs": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "7844": {
+      "source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7844",
+      "full_body_sha256": "e1c2720d0c60a53ea971df500f4d1b59dc83240467be2ae66765e85b6a09ab9c",
+      "body": [
+        {
+          "teurshana": "תשפ\"ז (2026-2027)",
+          "tclongkey": "058111010351",
+          "teurtochnit": "תואר כפול  במדע והנדסה של חומרים ובכימיה",
+          "teurtoar": "B.Sc. בכימיה , במדע והנדסה של  חומרים (תעודות נפרדות)",
+          "teurshaot": "ש\"ס",
+          "rama": [
+            {
+              "ramaid": "3",
+              "teurrama": "שנה ג",
+              "rama": [
+                {
+                  "ramaid": "12",
+                  "teurrama": "שנה ג - סמסטר א",
+                  "kurs": [
+                    {
+                      "kursid": "05814371",
+                      "kursshow": "0581-4371",
+                      "teurkurs": "חומרים במערכות אנרגיה",
+                      "shaotuni": "4",
+                      "mishkal": "4",
+                      "drishotkedem": "0",
+                      "ofenhoraa1": "שיעור",
+                      "ofenhoraa2": "תרגיל",
+                      "ofenhoraa3": "",
+                      "shaot1": "3",
+                      "shaot2": "1",
+                      "shaot3": "",
+                      "mevutal": "0",
+                      "hidekurs": "1"
+                    },
+                    {
+                      "kursid": "03513311",
+                      "kursshow": "0351-3311",
+                      "teurkurs": "יסודות הטכנולוגיה האלקטרוכימית",
+                      "shaotuni": "4",
+                      "mishkal": "4",
+                      "drishotkedem": "0",
+                      "ofenhoraa1": "שיעור",
+                      "ofenhoraa2": "תרגיל",
+                      "ofenhoraa3": "",
+                      "shaot1": "3",
+                      "shaot2": "1",
+                      "shaot3": "",
+                      "mevutal": "0",
+                      "hidekurs": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
