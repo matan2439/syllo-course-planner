@@ -72,6 +72,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/waitlist.ts",
+      "use": "@vercel/node"
+    },
+    {
       "src": "data/**",
       "use": "@vercel/static"
     }
@@ -116,6 +120,10 @@
     {
       "source": "/api/ai/course-insights",
       "destination": "/api/ai/course-insights.ts"
+    },
+    {
+      "source": "/api/waitlist",
+      "destination": "/api/waitlist.ts"
     },
     {
       "source": "/api/billing/:path*",

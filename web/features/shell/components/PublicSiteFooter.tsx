@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/privacy', label: 'מדיניות פרטיות / Privacy', short: 'פרטיות', en: 'Privacy policy' },
   { href: '/refund-policy', label: 'מדיניות החזרים / Refunds', short: 'החזרים', en: 'Refund policy' },
   { href: '/contact', label: 'יצירת קשר', short: 'יצירת קשר', en: 'Contact' },
+  { href: '/waitlist', label: 'הרשמה מוקדמת לתואר חדש', short: 'הרשמה מוקדמת', en: 'Degree waitlist' },
 ] as const
 
 export default function PublicSiteFooter({ compact = false }: { compact?: boolean }) {

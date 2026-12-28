@@ -28,7 +28,7 @@ test('a selected institution shows only its own family, and an unshipped board c
   expect(screen.queryByText('תוכנית חד-חוגית בהנדסת חשמל')).not.toBeInTheDocument()
   expect(screen.queryByText('תוכנית חד-חוגית במדעי המחשב')).not.toBeInTheDocument()
   expect(screen.getByText(/הנתונים של תוכנית זו עדיין אינם זמינים/)).toBeInTheDocument()
-  expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/universities'])
+  expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/universities', '/waitlist'])
 })
 
 test('returning from a program resolves its institution without the university query parameter', async () => {
