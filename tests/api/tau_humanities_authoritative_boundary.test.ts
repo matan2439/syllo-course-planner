@@ -7,6 +7,7 @@ jest.mock('../../api/db_env', () => ({ databaseUrl: () => '' }));
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { mountCurrentIeHumanitiesForReview } from '../../api/ai/tau_humanities_review';
 import { validateAuthoritativeCandidate } from '../../api/ai/authoritative_candidate_validation';
 import { programProviderFor } from '../../api/ai/program_provider';
 import { getAcademicContextStore, getBoardRepository } from '../../api/ai/apply_runtime';
@@ -49,5 +50,16 @@ test('authoritative Apply accepts retention plus sourced engineering, but fails 
   expect(result).toEqual({ valid: true, constraintFingerprint: 'cf_current' });
   expect(await validateAuthoritativeCandidate({
     ...input, expectedBoardVersion: 'bv_0', semesters: saved,
+  })).toEqual({ valid: false, constraintFingerprint: 'cf_humanities_review' });
+});
+
+test('detached mounted exact fixture allows ordinary nominal source option through actual authoritative Apply', async () => {
+  const mounted = mountCurrentIeHumanitiesForReview(programId, board);
+  jest.mocked(programProviderFor).mockReturnValue({ loadBoard: jest.fn().mockResolvedValue(mounted) } as any);
+  expect(await validateAuthoritativeCandidate({
+    ...input, semesters: [{ semesterId, courseIds: ['0669-6175', '0607-5402'] }],
+  })).toEqual({ valid: true, constraintFingerprint: 'cf_current' });
+  expect(await validateAuthoritativeCandidate({
+    ...input, semesters: [{ semesterId, courseIds: ['0669-6175', '0608-1010'] }],
   })).toEqual({ valid: false, constraintFingerprint: 'cf_humanities_review' });
 });
