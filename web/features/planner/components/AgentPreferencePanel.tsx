@@ -7,6 +7,7 @@ import CourseNamePicker, { type PickerCourse } from '../../courses/components/Co
 import type { RequirementCategoryVM } from '../../../lib/requirements'
 import { DEGREE_YEAR_LABELS, DEGREE_YEARS, type DegreeYear } from '../../../lib/planner/semester-window'
 import { useLocale } from '../../locale/LocaleProvider'
+import { categoryTitle } from '../../courses/components/course-category'
 
 
 /** Values match api/ai/gateway_assessment.ts GATEWAY_ASSESSMENT_TYPES. */
@@ -125,7 +126,7 @@ export default function AgentPreferencePanel({
                   <li>
                     {t(
                       `פטור ${gatewayCategory.title}: הזינו בשדה "${gatewayCategory.title} שהשלמתי" את מספר הקורסים שהפטור מכסה (פטור מלא = ${gatewayCategory.minCourses}) — הם ייספרו לדרישת הקטגוריה ולמכסת השעות.`,
-                      `${gatewayCategory.title} exemption: enter how many courses the exemption covers in the "${gatewayCategory.title} completed" field (a full exemption = ${gatewayCategory.minCourses}) — they count toward the category requirement and the hours quota.`,
+                      `${categoryTitle(gatewayCategory.id, gatewayCategory.title, 'en')} exemption: enter how many courses the exemption covers in the "${categoryTitle(gatewayCategory.id, gatewayCategory.title, 'en')} completed" field (a full exemption = ${gatewayCategory.minCourses}) — they count toward the category requirement and the hours quota.`,
                     )}
                   </li>
                 )}
@@ -152,8 +153,8 @@ export default function AgentPreferencePanel({
             </label>
             {hasGateway && gatewayCategory && (
               <label className={row}>
-                {t(`${gatewayCategory.title} שהשלמתי (מתוך ${gatewayCategory.minCourses})`, `${gatewayCategory.title} completed (of ${gatewayCategory.minCourses})`)}
-                <input name="completed-gateway-courses" aria-label={t(`${gatewayCategory.title} שהשלמתי`, `${gatewayCategory.title} completed`)}
+                {t(`${gatewayCategory.title} שהשלמתי (מתוך ${gatewayCategory.minCourses})`, `${categoryTitle(gatewayCategory.id, gatewayCategory.title, 'en')} completed (of ${gatewayCategory.minCourses})`)}
+                <input name="completed-gateway-courses" aria-label={t(`${gatewayCategory.title} שהשלמתי`, `${categoryTitle(gatewayCategory.id, gatewayCategory.title, 'en')} completed`)}
                   type="number" inputMode="numeric" min={0} max={gatewayCategory.minCourses} step={1} placeholder="0"
                   value={completedCategoryCounts[gatewayCategory.id] ?? ''}
                   onChange={(e) => {

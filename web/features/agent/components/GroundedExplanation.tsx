@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 /**
  * K9C — the evidence-backed explanation for the selected proposal.
  *
@@ -47,6 +49,7 @@ export default function GroundedExplanation({
    */
   objectiveKind?: 'delivery' | 'topic'
 }) {
+  const { t } = useLocale()
   const [open, setOpen] = useState(false)
   const regionId = useId()
 
@@ -55,7 +58,7 @@ export default function GroundedExplanation({
   if (!explanationHe) return null
 
   return (
-    <section className="text-sm" aria-label="הסבר על ההעדפה שהשפיעה על הבחירה">
+    <section className="text-sm" aria-label={t('הסבר על ההעדפה שהשפיעה על הבחירה', 'Explanation of the preference that influenced the choice')}>
       <p className="text-[var(--text)]">{explanationHe}</p>
 
       {(sources.length > 0 || coverage) && (
@@ -67,39 +70,39 @@ export default function GroundedExplanation({
             aria-controls={regionId}
             className="mt-1 rounded-md px-2 py-1 text-[var(--purple-strong)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
           >
-            {open ? 'הסתר מקורות' : 'הצג מקורות'}
+            {open ? t('הסתר מקורות', 'Hide sources') : t('הצג מקורות', 'Show sources')}
           </button>
 
           {open && (
-            <div id={regionId} role="region" aria-label="מקורות רשמיים" className="mt-2 flex flex-col gap-2">
+            <div id={regionId} role="region" aria-label={t('מקורות רשמיים', 'Official sources')} className="mt-2 flex flex-col gap-2">
               {sources.map((s) => {
                 const host = officialSourceHost(s.sourceRef)
                 return (
                   <p key={`${s.courseId}-${s.sourceRef}`} className="text-xs text-[var(--text-muted)]">
-                    {`קורס ${s.courseId} — סילבוס רשמי, שנת ${s.academicYear}: `}
+                    {t(`קורס ${s.courseId} — סילבוס רשמי, שנת ${s.academicYear}: `, `Course ${s.courseId} — official syllabus, ${s.academicYear}: `)}
                     {host ? (
                       <a
                         href={s.sourceRef}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`פתיחת הסילבוס הרשמי של קורס ${s.courseId} בלשונית חדשה`}
+                        aria-label={t(`פתיחת הסילבוס הרשמי של קורס ${s.courseId} בלשונית חדשה`, `Open the official syllabus for course ${s.courseId} in a new tab`)}
                         className="rounded-sm text-[var(--purple-strong)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
                       >
-                        פתיחת הסילבוס הרשמי (<span dir="ltr">{host}</span>)
+                        {t('פתיחת הסילבוס הרשמי', 'Open the official syllabus')} (<span dir="ltr">{host}</span>)
                       </a>
                     ) : (
-                      <span>מקור רשמי שנשמר במערכת</span>
+                      <span>{t('מקור רשמי שנשמר במערכת', 'Official source saved in the system')}</span>
                     )}
                   </p>
                 )
               })}
               {coverage && (
                 <p className="text-xs text-[var(--text-muted)]">
-                  {`נמצאה עדות רשמית עבור ${coverage.coveredCourseCount} מתוך ${coverage.requestedCourseCount} קורסים אפשריים.`}
+                  {t(`נמצאה עדות רשמית עבור ${coverage.coveredCourseCount} מתוך ${coverage.requestedCourseCount} קורסים אפשריים.`, `Official evidence found for ${coverage.coveredCourseCount} of ${coverage.requestedCourseCount} possible courses.`)}
                   {coverage.unknownCourseIds.length > 0 &&
                     (objectiveKind === 'topic'
-                      ? ` עבור חלק מהקורסים לא פורסם תוכן רשמי שניתן להשוות — היעדר אזכור בתוכן הרשמי אינו מעיד שהנושא אינו נלמד בקורס.`
-                      : ` עבור חלק מהקורסים אופן ההוראה אינו מצוין במקור הרשמי — היעדר מידע אינו מעיד שאין בהם מעבדה.`)}
+                      ? t(` עבור חלק מהקורסים לא פורסם תוכן רשמי שניתן להשוות — היעדר אזכור בתוכן הרשמי אינו מעיד שהנושא אינו נלמד בקורס.`, ` For some courses no comparable official content was published — absence from the official content doesn't mean the topic isn't taught in the course.`)
+                      : t(` עבור חלק מהקורסים אופן ההוראה אינו מצוין במקור הרשמי — היעדר מידע אינו מעיד שאין בהם מעבדה.`, ` For some courses the teaching mode isn't stated in the official source — missing information doesn't mean they have no lab.`))}
                 </p>
               )}
             </div>

@@ -131,10 +131,16 @@ def test_init_refuses_missing_program_listing_candidates(sandbox, capsys):
 
 
 def test_init_matches_chug_when_the_index_has_no_betsefer(sandbox):
+    # Reserve a synthetic ID: the real Materials program is now registered as
+    # a hidden draft. The mocked TAU source identity is unchanged.
+    before = json.loads(sandbox["registry"].read_text(encoding="utf-8"))
     assert degree.main(["init", "--title-he", "תוכנית חד-חוגית במדע והנדסה של חומרים", "--level", "ראשון",
                         "--school", "0581", "--shana", "2026", "--name-en", "Materials", "--base",
-                        "materials_engineering"]) == 0
-    assert registry.get_program("materials_engineering_2027").source_ids == {"tcid": "7843"}
+                        "materials_engineering_copy"]) == 0
+    entry = registry.get_program("materials_engineering_copy_2027")
+    assert entry.source_ids == {"tcid": "7843"} and entry.status == "draft"
+    after = json.loads(sandbox["registry"].read_text(encoding="utf-8"))
+    assert after["programs"][:-1] == before["programs"]
 
 
 def test_init_refuses_a_year_the_index_does_not_list(sandbox, capsys):

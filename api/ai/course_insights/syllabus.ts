@@ -13,7 +13,7 @@ import {
 import type { CourseInsightConfig } from './config';
 import type { HttpFetcher } from './http';
 import { TtlCache } from './http';
-import type { BoardSyllabus, CourseSyllabus, LiveSyllabus } from './types';
+import type { AssessmentScope, BoardSyllabus, CourseSyllabus, LiveSyllabus } from './types';
 
 export type { BoardSyllabus, CourseSyllabus, LiveSyllabus } from './types';
 
@@ -31,12 +31,34 @@ function substantive(summary: string | null): string | null {
   return withoutNumbers.length > 40 ? summary : null;
 }
 
+/** Only expose explicit scope when it agrees with the exact official source URL.
+ * Old course-level assessment strings remain unscoped; do not invent a term/group. */
+function verifiedAssessmentScope(raw: any, url: string | null): AssessmentScope | null {
+  const scope = raw?.syllabus_assessment_scope
+  if (!scope || !url || !text(raw?.syllabus_assessment_he) ||
+      !Number.isInteger(scope.academic_year) || scope.academic_year < 2000 ||
+      !['A', 'B'].includes(scope.semester) || typeof scope.group !== 'string' || !/^\d{2}$/.test(scope.group) ||
+      typeof raw?.course_id !== 'string' || !/^\d{4}-\d{4}$/.test(raw.course_id)) return null
+  try {
+    const source = new URL(url)
+    if (source.origin !== 'https://ims.tau.ac.il' ||
+        source.pathname.toLowerCase() !== '/tal/syllabus/syllabus_l.aspx' ||
+        source.searchParams.get('course') !== raw.course_id.replace('-', '') + scope.group ||
+        source.searchParams.get('year') !== String(scope.academic_year) ||
+        raw.syllabus_source_url !== url) return null
+  } catch { return null }
+  return { academic_year: scope.academic_year, semester: scope.semester, group: scope.group }
+}
+
 export function boardSyllabusOf(raw: any): BoardSyllabus {
+  const url = text(raw?.syllabus_url) ?? text(raw?.syllabus_source_url)
+  const scope = verifiedAssessmentScope(raw, url)
   return {
-    url: text(raw?.syllabus_url) ?? text(raw?.syllabus_source_url),
+    url,
     summary_he: substantive(text(raw?.syllabus_summary_he)),
     topics_he: [...new Set([...texts(raw?.syllabus_topics_he), ...texts(raw?.syllabus_ai_topics)])],
     assessment_he: text(raw?.syllabus_assessment_he),
+    ...(scope ? { assessment_scope: scope } : {}),
     structure_he: text(raw?.syllabus_structure_he),
     prerequisites_he: texts(raw?.syllabus_prerequisites_he),
     complexity_notes_he: texts(raw?.syllabus_ai_complexity_notes),
