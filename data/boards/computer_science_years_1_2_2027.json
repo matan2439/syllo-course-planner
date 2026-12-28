@@ -75,7 +75,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110101&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110101&year=2026",
+          "name_en": "Calculus 1a"
         },
         {
           "course_id": "0366-1111",
@@ -148,7 +149,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111101&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111101&year=2026",
+          "name_en": "Linear Algebra 1a"
         },
         {
           "course_id": "0368-1105",
@@ -221,7 +223,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס שם דגש על חשיפה למגוון תחומים במדעי המחשב, ועל כן אינו קורס  תכנות \"טהור\". יחד עם זאת, המטלות בו יכללו כתיבת תכניות מחשב בהיקף משמעותי. | מטלות: כ- 6 תרגילי בית, בערך אחת לשבועיים, המטלה הראשונה תינתן כבר בשבוע הראשון. מטלות אלו דורשות השקעה ניכרת.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368110501&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368110501&year=2026",
+          "name_en": "Extended Introduction to Computer Science"
         },
         {
           "course_id": "0368-1118",
@@ -294,7 +297,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111801&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111801&year=2026",
+          "name_en": "Discrete Mathematics 1"
         }
       ],
       "total_weekly_hours": 23,
@@ -376,7 +380,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110201&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366110201&year=2026",
+          "name_en": "Calculus 2a"
         },
         {
           "course_id": "0366-1112",
@@ -449,7 +454,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111201&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366111201&year=2026",
+          "name_en": "Linear Algebra 2a"
         },
         {
           "course_id": "0368-1119",
@@ -522,7 +528,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111901&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368111901&year=2026",
+          "name_en": "Discrete Mathematics 2"
         },
         {
           "course_id": "0368-2157",
@@ -595,7 +602,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס נלמד בגישת למידה פעילה. תרגילי הבית והבחינה באנגלית.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215701&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215701&year=2026",
+          "name_en": "Introduction to Software Engineering"
         },
         {
           "course_id": "0368-2158",
@@ -668,7 +676,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מבני הנתונים ואלגוריתמים: מערכים ורשימות מקושרות, עצי חיפוש ועצי חיפוש מאוזנים (למשל AVL, עצי B), טבלאות hash, ערמות בינאריות, ערימות בינומיות וערימות פיבונאצ'י, מיון ערימה, מיון מהיר, חסם תחתון לבעית המיון ומיונים שאינם מיוני השוואות, בעית הבחירה ואלגוריתם חציון החציונים, מבנה נתונים לניהול קבוצות זרות (Union-Find). בהתאם לזמן, עצי סיומות. | מטלות הקורס כוללות תרגילים עיוניים ותרגילים מעשיים.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215801&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215801&year=2026",
+          "name_en": "Data Structures"
         }
       ],
       "total_weekly_hours": 24,
@@ -750,7 +759,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366201001&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366201001&year=2026",
+          "name_en": "Introduction to Probability Theory"
         },
         {
           "course_id": "0368-2159",
@@ -823,7 +833,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215901&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368215901&year=2026",
+          "name_en": "Computer Structure"
         },
         {
           "course_id": "0368-2160",
@@ -896,7 +907,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216001&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216001&year=2026",
+          "name_en": "Algorithms"
         },
         {
           "course_id": "0368-2161",
@@ -969,7 +981,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "Final Exam Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216101&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216101&year=2026",
+          "name_en": "Software Project"
         },
         {
           "course_id": "0368-2200",
@@ -1042,7 +1055,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בחינת ביניים ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368220001&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368220001&year=2026",
+          "name_en": "Computational Models"
         }
       ],
       "total_weekly_hours": 19,
@@ -1123,7 +1137,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | משתנים מקריים רציפים: פונקציית צפיפות, פונקציית התפלגות מצטברת, תוחלת ושונות, אחוזונים וחציון, מומנטים, משפחות של משתנים רציפים (אחיד, נורמלי, גאמה, כי בריבוע). | מבוא לבדיקת השערות: יסודות, מבחנים סטטיסטיים מוכרים (מבחן Z, מבחן T), הלמה של ניימן פירסון, מבחנים בעלי עוצמה מקסימלית ומבחנים בעלי עוצמה מקסימלית במידה שווה. מבחני כי-בריבוע ומבחנים לשני מדגמים.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0365230101&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0365230101&year=2026",
+          "name_en": "Statistics for Computer Science"
         },
         {
           "course_id": "0368-2162",
@@ -1196,7 +1211,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216201&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368216201&year=2026",
+          "name_en": "Operating Systems"
         },
         {
           "course_id": "0368-2170",
@@ -1269,7 +1285,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368217001&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368217001&year=2026",
+          "name_en": "Logic for Computer Science"
         },
         {
           "course_id": "0368-3235",
@@ -1342,7 +1359,8 @@
           "weekly_hours_source": "tau_program_2026",
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368323501&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368323501&year=2026",
+          "name_en": "Introduction to Machine Learning"
         }
       ],
       "total_weekly_hours": 16,
@@ -1620,7 +1638,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368303001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computer Communication Networks"
       },
       {
         "course_id": "0368-3049",
@@ -1683,7 +1702,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368304901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Modern Cryptography"
       },
       {
         "course_id": "0368-3065",
@@ -1746,7 +1766,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368306501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Information Security"
       },
       {
         "course_id": "0368-3075",
@@ -1809,7 +1830,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368307501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Reinforcement Learning"
       },
       {
         "course_id": "0368-3077",
@@ -1871,7 +1893,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368307701&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Natural Language Processing"
       },
       {
         "course_id": "0368-3080",
@@ -1934,7 +1957,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368308001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Foundations of Deep Learning"
       },
       {
         "course_id": "0368-3102",
@@ -1997,7 +2021,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368310201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computational Genomics"
       },
       {
         "course_id": "0368-3168",
@@ -2060,7 +2085,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368316801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computational Complexity"
       },
       {
         "course_id": "0368-3173",
@@ -2113,7 +2139,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03683173&kv=01&sem=20262",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683173&kv=02&sem=20262",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368317302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3173-02.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3173-02.html",
+        "name_en": "Computational Geometry"
       },
       {
         "course_id": "0368-3175",
@@ -2176,7 +2203,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368317501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Topics in Software Engineering"
       },
       {
         "course_id": "0368-3236",
@@ -2239,7 +2267,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368323601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Fundamentals of Computer Graphics, Vision and Image Processing"
       },
       {
         "course_id": "0368-3241",
@@ -2302,7 +2331,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368324101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Programming Language Foundations"
       },
       {
         "course_id": "0368-3273",
@@ -2368,7 +2398,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368327301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Optimization for Computer Science"
       },
       {
         "course_id": "0365-2103",
@@ -2431,7 +2462,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0365210301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Statistical Theory"
       },
       {
         "course_id": "0366-2103",
@@ -2497,7 +2529,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Ordinary Differential Equations 1"
       },
       {
         "course_id": "0366-2105",
@@ -2563,7 +2596,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Numerical Analysis"
       },
       {
         "course_id": "0366-2106",
@@ -2626,7 +2660,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Functions of a Real Variable"
       },
       {
         "course_id": "0366-2115",
@@ -2689,7 +2724,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366211504&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Topology"
       },
       {
         "course_id": "0366-2123",
@@ -2745,7 +2781,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03662123&kv=04&sem=20261",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662123&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366212306",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2123-06.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2123-06.html",
+        "name_en": "Theory of Functions of a Complex Variable 1"
       },
       {
         "course_id": "0366-2132",
@@ -2801,7 +2838,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03662132&kv=03&sem=20261",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662132&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366213206",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2132-06.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2132-06.html",
+        "name_en": "Group Theory"
       },
       {
         "course_id": "0366-2133",
@@ -2865,7 +2903,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Fields and Galois Theory"
       },
       {
         "course_id": "0366-2140",
@@ -2928,7 +2967,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366214001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Number Theory"
       },
       {
         "course_id": "0366-2141",
@@ -2994,7 +3034,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366214101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Calculus 3"
       },
       {
         "course_id": "0366-3021",
@@ -3057,7 +3098,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366302101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Hilbert Spaces and Operator Theory"
       },
       {
         "course_id": "0609-1004",
@@ -3118,7 +3160,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100401&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Information and Communication Technologies"
       },
       {
         "course_id": "0609-1005",
@@ -3184,7 +3227,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "A history of humanity: the first three thousand years"
       },
       {
         "course_id": "0609-1006",
@@ -3250,7 +3294,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100601&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Dead Sea Scrolls: Old and New"
       },
       {
         "course_id": "0609-1007",
@@ -3332,7 +3377,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Investigating Literature: Fictional Mysteries, Mysteries of Fiction, and the Det"
       },
       {
         "course_id": "0609-1008",
@@ -3398,7 +3444,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100801&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Mindfulness and Buddhism: Practice and Theory Then and Now"
       },
       {
         "course_id": "0609-1009",
@@ -3465,7 +3512,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100901&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "A Matter of Life and Death:"
       },
       {
         "course_id": "0609-1010",
@@ -3532,7 +3580,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Democratic Society, Culture, and"
       },
       {
         "course_id": "0609-1011",
@@ -3593,7 +3642,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "To Be a Palestinian: Literature, History and the Question of Identity"
       },
       {
         "course_id": "0609-1012",
@@ -3630,7 +3680,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Love and Courtship in the Shakespearean Imagination"
       },
       {
         "course_id": "0609-1013-01",
@@ -3668,7 +3719,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "What Is Judaism? An Introduction to Jewish Thought Through the Ages"
       },
       {
         "course_id": "0609-1015",
@@ -3729,7 +3781,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Linguistics: Building a Theory"
       },
       {
         "course_id": "0609-1017",
@@ -3824,7 +3877,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Archaeology: Theory, Method and Practice"
       },
       {
         "course_id": "0609-1019",
@@ -3891,7 +3945,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101901&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Metamorphoses: Transformations and Mutations in World Literature"
       },
       {
         "course_id": "0609-1020",
@@ -3951,7 +4006,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Racism: History, Theory and Resistance"
       },
       {
         "course_id": "0609-1022",
@@ -3988,7 +4044,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Pets: History and Culture"
       },
       {
         "course_id": "0609-1023",
@@ -4025,7 +4082,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The History of Current Affairs: Palestine/The Land of Israel 1918-1948"
       },
       {
         "course_id": "0609-1211",
@@ -4086,7 +4144,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Beastly and Artistic: Animals in Literature and Film for Children and Youth"
       },
       {
         "course_id": "0609-1212",
@@ -4153,7 +4212,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Crash course: what is democracy"
       },
       {
         "course_id": "0609-1221",
@@ -4190,7 +4250,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609122101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Popular Culture and Media in Contemporary China"
       },
       {
         "course_id": "0612-2143",
@@ -4227,7 +4288,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0612214301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Social Justice in the Hebrew Bible and the Ancient Near East"
       },
       {
         "course_id": "0612-6050",
@@ -4264,7 +4326,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0612605001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Foundations of Biblical Narrative"
       },
       {
         "course_id": "0612-6052",
@@ -4301,7 +4364,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0612605201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Close Reading of Genesis: The Abraham and Jacob Narratives"
       },
       {
         "course_id": "0631-1130",
@@ -4368,7 +4432,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631113001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Islam"
       },
       {
         "course_id": "0631-2483",
@@ -4405,7 +4470,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631248301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Current Socio-Cultural Issues in the Arab World"
       },
       {
         "course_id": "0631-4188",
@@ -4442,7 +4508,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631418801&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Peace in Islam"
       },
       {
         "course_id": "0659-5155",
@@ -4479,7 +4546,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0659515501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Basic Questions in the History of the"
       },
       {
         "course_id": "0659-6126",
@@ -4516,7 +4584,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0659612601&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Intellectual History I"
       },
       {
         "course_id": "0669-6175",
@@ -4577,7 +4646,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669617501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Human-Animal Studies"
       },
       {
         "course_id": "0669-6187",
@@ -4614,7 +4684,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669618701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Humanized animals, beast-humans, and human-animal relations in Japan"
       },
       {
         "course_id": "0669-6207",
@@ -4651,7 +4722,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669620701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The media in search of a relationship"
       },
       {
         "course_id": "0671-1031",
@@ -4718,7 +4790,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671103101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "An Introduction to the History and Archaeology of Hittite Anatolia"
       },
       {
         "course_id": "0671-1045",
@@ -4785,7 +4858,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671104501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Ancient Egyptian Culture"
       },
       {
         "course_id": "0671-1054",
@@ -4822,7 +4896,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671105401&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to the Neolithic, Chalcolithic, Early Bronze, and Intermediate Bron"
       },
       {
         "course_id": "0671-1091",
@@ -4889,7 +4964,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671109101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Visual Langauge in Southwest Asia: 3,500 ? 500 Bce"
       },
       {
         "course_id": "0671-1127",
@@ -4926,7 +5002,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671112701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Archaeology of Syria and Trans-Jordan in the First Millennium Bce"
       },
       {
         "course_id": "0671-2063",
@@ -4966,7 +5043,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671206301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Principles of Zooarchaeology"
       },
       {
         "course_id": "0671-2126",
@@ -4995,7 +5073,8 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671212601&year=2026"
         ],
-        "syllabus_ai_analysis_status": "pending"
+        "syllabus_ai_analysis_status": "pending",
+        "name_en": "Archaeology of Greece During the Dark Ages and the Archaic Era"
       },
       {
         "course_id": "0671-2521",
@@ -5032,7 +5111,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671252101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Dating Methods in Archaeology"
       },
       {
         "course_id": "0671-2537",
@@ -5072,7 +5152,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671253701&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Animals and Society in Historic Periods"
       },
       {
         "course_id": "0671-2558",
@@ -5109,7 +5190,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671255801&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Learning and teaching during the stone age"
       },
       {
         "course_id": "0671-2648",
@@ -5146,7 +5228,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264801&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Archaeological Science"
       },
       {
         "course_id": "0671-2649",
@@ -5207,7 +5290,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264901&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The worlds of the Roman army"
       },
       {
         "course_id": "0671-2673",
@@ -5247,7 +5331,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671267301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Foreigners in Ancient Egypt: Immigrants, Conquerers, and Conquered"
       },
       {
         "course_id": "0671-2674",
@@ -5284,7 +5369,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671267401&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The Kingdoms of Israel and Judah: Between Monarchy and Exile"
       },
       {
         "course_id": "0672-1109",
@@ -5351,7 +5437,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0672110901&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Greek Mythology"
       },
       {
         "course_id": "0677-1061",
@@ -5388,7 +5475,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677106101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Jews and Christians in the Middle Ages"
       },
       {
         "course_id": "0677-1514",
@@ -5455,7 +5543,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677151401&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The Eichmann Trial: Historical, Legal, Political, and Diplomatic Background"
       },
       {
         "course_id": "0677-1515",
@@ -5492,7 +5581,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677151501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "The Eichmann Trial As a Foundational Event in the Formation of Holocaust Awarene"
       },
       {
         "course_id": "1880-0710",
@@ -5586,7 +5676,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880071001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Learning How to Learn Special Study Programs/Core Curriculum"
       },
       {
         "course_id": "1880-0901",
@@ -5680,7 +5771,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880090101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Climate Change and Sustainability: a Multi-Disciplinary View Special Study Programs/Core Curriculum"
       },
       {
         "course_id": "1884-0101",
@@ -5721,7 +5813,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Entrepreneurship and"
       },
       {
         "course_id": "1884-0102",
@@ -5762,11 +5855,12 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Entrepreneurship Tools and Methods Special Study Programs/Entrepreneurship"
       }
     ],
     "window_of_program_id": "computer_science_2027",
-    "board_data_version": "8fa719c9c05d6f0e",
+    "board_data_version": "22e45afc90026469",
     "degree_rules": [
       {
         "rule_id": "year-two-gate",

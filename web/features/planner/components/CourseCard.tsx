@@ -5,6 +5,7 @@ import { writeBoardDrag, type PlannerDragPayload } from '../../../lib/planner/dr
 import { categoryAccentClass, categoryAccentStyle } from '../../courses/components/course-category'
 import { MARKER_LABEL } from '../constants'
 import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 import { isGatewayPlaceholderId } from '../../../../shared/planner/gateway-placeholder'
 
 const TYPE_LABELS: Record<string, string> = {
@@ -39,10 +40,10 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
   mutationPending?: boolean
   onDragStateChange?: (drag: PlannerDragPayload | null) => void
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const displayName = isGatewayPlaceholderId(course.id)
     ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`)
-    : course.name
+    : courseDisplayName(course, locale)
   const [dragging, setDragging] = useState(false)
   // Missing offering data must still reach server validation, which owns
   // prerequisite, offering and load legality. A known empty list means the
@@ -67,7 +68,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
       draggable={movable}
       role={onSelect ? 'button' : undefined}
       tabIndex={onSelect ? 0 : undefined}
-      aria-label={onSelect ? t(`פרטים על ${course.name}`, `Details for ${course.name}`) : undefined}
+      aria-label={onSelect ? t(`פרטים על ${courseDisplayName(course, locale)}`, `Details for ${courseDisplayName(course, locale)}`) : undefined}
       className={[movable ? 'planner-drag-source' : '', onSelect ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)] rounded-xl' : ''].filter(Boolean).join(' ') || undefined}
       data-dragging={dragging ? 'true' : undefined}
       data-category={course.categoryId ?? undefined}
@@ -153,7 +154,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
             data-drag-handle
             draggable={movable}
             title={t('גררו את הקורס לסמסטר אחר', 'Drag this course to another semester')}
-            aria-label={t(`גרור את ${course.name} לסמסטר אחר`, `Drag ${course.name} to another semester`)}
+            aria-label={t(`גרור את ${courseDisplayName(course, locale)} לסמסטר אחר`, `Drag ${courseDisplayName(course, locale)} to another semester`)}
             className="planner-drag-handle text-[11px] text-[var(--text-muted)]"
           >
             {t('⠿ גרור להעברה', '⠿ Drag to move')}
@@ -164,7 +165,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
         <button
           type="button"
           disabled={mutationPending}
-          aria-label={t(`הסר ${course.name} מהלוח`, `Remove ${course.name} from board`)}
+          aria-label={t(`הסר ${courseDisplayName(course, locale)} מהלוח`, `Remove ${courseDisplayName(course, locale)} from board`)}
           onClick={() => onRemove(course.id)}
           className="mt-2 min-h-9 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
         >
@@ -174,7 +175,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
       {onMove && availableMoveDestinations && availableMoveDestinations.length > 0 && (
         <details className="mt-2 text-xs">
           <summary className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
-            {t(`אפשרויות העברה עבור ${course.name}`, `Move options for ${course.name}`)}
+            {t(`אפשרויות העברה עבור ${courseDisplayName(course, locale)}`, `Move options for ${courseDisplayName(course, locale)}`)}
           </summary>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {availableMoveDestinations.map((destination) => (
@@ -182,7 +183,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
                 key={destination.semesterId}
                 type="button"
                 disabled={mutationPending}
-                aria-label={t(`העבר ${course.name} אל ${destination.label}`, `Move ${course.name} to ${destination.label}`)}
+                aria-label={t(`העבר ${courseDisplayName(course, locale)} אל ${destination.label}`, `Move ${courseDisplayName(course, locale)} to ${destination.label}`)}
                 onClick={() => onMove(course.id, destination.semesterId)}
                 className="rounded-full border border-[var(--border)] px-2.5 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
               >

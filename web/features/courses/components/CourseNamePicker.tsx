@@ -19,6 +19,7 @@ import { createPortal } from 'react-dom'
 import { useDismissOnOutside } from '../../shell/use-dismiss-on-outside'
 import { rankCourseMatches } from '../../../../shared/search/course-name-match'
 import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName, courseNameEn } from '../../../lib/course-names'
 
 export interface PickerCourse {
   id: string
@@ -89,7 +90,7 @@ export default function CourseNamePicker({
   selectedIds: string[]
   onChange: (ids: string[]) => void
 }) {
-  const { t, dir } = useLocale()
+  const { t, dir, locale } = useLocale()
   const [q, setQ] = useState('')
   const [dismissed, setDismissed] = useState(false)
   const [listPosition, setListPosition] = useState<PickerListPosition | null>(null)
@@ -100,7 +101,7 @@ export default function CourseNamePicker({
   const matches = useMemo(() => {
     if (!q.trim()) return []
     const pool = courses.filter((c) => !selectedIds.includes(c.id))
-    return rankCourseMatches(q, pool, (c) => c.nameHe ?? '', (c) => c.id).slice(0, 8)
+    return rankCourseMatches(q, pool, (c) => `${c.nameHe ?? ''} ${courseNameEn(c.id) ?? ''}`, (c) => c.id).slice(0, 8)
   }, [q, courses, selectedIds])
 
   const open = !dismissed && matches.length > 0
@@ -144,7 +145,7 @@ export default function CourseNamePicker({
     }
   }, [open])
 
-  const nameOf = (id: string) => courses.find((c) => c.id === id)?.nameHe ?? id
+  const nameOf = (id: string) => { const c = courses.find((x) => x.id === id); return c ? courseDisplayName({ id, name: c.nameHe ?? id }, locale) : id }
   const add = (id: string) => { onChange([...new Set([...selectedIds, id])]); setQ('') }
   const remove = (id: string) => onChange(selectedIds.filter((x) => x !== id))
 
@@ -186,7 +187,7 @@ export default function CourseNamePicker({
                   onClick={() => add(m.item.id)}
                   className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm hover:bg-[var(--surface-hover,rgba(0,0,0,0.05))]"
                 >
-                  <span className="truncate text-[var(--text)]">{m.item.nameHe ?? m.item.id}</span>
+                  <span className="truncate text-[var(--text)]">{courseDisplayName({ id: m.item.id, name: m.item.nameHe ?? m.item.id }, locale)}</span>
                   <span dir="ltr" className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">{m.item.id}</span>
                 </button>
               </li>

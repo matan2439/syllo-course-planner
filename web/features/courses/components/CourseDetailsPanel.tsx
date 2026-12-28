@@ -13,6 +13,7 @@ import { CLOSE_PANELS_EVENT } from '../../billing/ai_access'
 import { semesterTitleHe } from '../../../lib/planner/board-vm'
 import RepositoryCourseEvidence from './RepositoryCourseEvidence'
 import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 
 const SEMESTER_LABELS: Record<string, string> = {
   A: 'סמ׳ א׳',
@@ -45,7 +46,7 @@ export default function CourseDetailsPanel({
   /** Test seam for the insights request. */
   insightsFetch?: CourseInsightsFetch
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const closeRef = useRef<HTMLButtonElement>(null)
   const insights = useCourseInsights(course?.id ?? null, programId, insightsFetch)
 
@@ -111,7 +112,7 @@ export default function CourseDetailsPanel({
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
           <div className="min-w-0">
-            <h2 className="text-base font-bold leading-snug">{course.name}</h2>
+            <h2 className="text-base font-bold leading-snug">{courseDisplayName(course, locale)}</h2>
             <span
               dir="ltr"
               className="mt-0.5 block font-mono text-[11px] tracking-tight text-[var(--text-muted)]"

@@ -75,7 +75,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Compilation"
         }
       ],
       "total_weekly_hours": 4,
@@ -414,7 +415,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368303001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computer Communication Networks"
       },
       {
         "course_id": "0368-3049",
@@ -476,7 +478,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368304901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Modern Cryptography"
       },
       {
         "course_id": "0368-3065",
@@ -538,7 +541,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368306501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Information Security"
       },
       {
         "course_id": "0368-3075",
@@ -600,7 +604,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368307501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Reinforcement Learning"
       },
       {
         "course_id": "0368-3077",
@@ -660,7 +665,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368307701&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Natural Language Processing"
       },
       {
         "course_id": "0368-3080",
@@ -722,7 +728,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368308001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Foundations of Deep Learning"
       },
       {
         "course_id": "0368-3102",
@@ -784,7 +791,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368310201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computational Genomics"
       },
       {
         "course_id": "0368-3168",
@@ -846,7 +854,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368316801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computational Complexity"
       },
       {
         "course_id": "0368-3173",
@@ -898,7 +907,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03683173&kv=01&sem=20262",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683173&kv=02&sem=20262",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368317302",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3173-02.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3173-02.html",
+        "name_en": "Computational Geometry"
       },
       {
         "course_id": "0368-3175",
@@ -960,7 +970,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368317501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Topics in Software Engineering"
       },
       {
         "course_id": "0368-3236",
@@ -1022,7 +1033,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368323601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Fundamentals of Computer Graphics, Vision and Image Processing"
       },
       {
         "course_id": "0368-3241",
@@ -1084,7 +1096,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368324101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Programming Language Foundations"
       },
       {
         "course_id": "0368-3273",
@@ -1148,7 +1161,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368327301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Optimization for Computer Science"
       },
       {
         "course_id": "0366-3036",
@@ -1210,7 +1224,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366303601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Basic Combinatorics"
       },
       {
         "course_id": "0366-3267",
@@ -1269,7 +1284,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366326701&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Graph Theory"
       },
       {
         "course_id": "0368-3058",
@@ -1330,7 +1346,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368305801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Programing"
       },
       {
         "course_id": "0368-3076",
@@ -1392,7 +1409,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368307601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Algorithms and Applications in Social Networks"
       },
       {
         "course_id": "0368-3087",
@@ -1454,7 +1472,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368308701&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Computer Architecture and AI Syste"
       },
       {
         "course_id": "0368-3090",
@@ -1496,7 +1515,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "effective_allowed_semesters": null,
-        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683090&year=2026"
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683090&year=2026",
+        "name_en": "Machine Learning with Graphs"
       },
       {
         "course_id": "0368-3091",
@@ -1557,7 +1577,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368309101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Audio Processing Using Deep Learning"
       },
       {
         "course_id": "0368-3092",
@@ -1614,7 +1635,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368309201&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Foundations of Business"
       },
       {
         "course_id": "0368-3094",
@@ -1676,7 +1698,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368309401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Iot"
       },
       {
         "course_id": "0368-3095",
@@ -1738,7 +1761,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368309501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Securing Llm Applications and Agentic Systems"
       },
       {
         "course_id": "0368-3096",
@@ -1800,7 +1824,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368309601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Artificial Intelligence: From Models to Systems"
       },
       {
         "course_id": "0368-3123",
@@ -1857,7 +1882,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368312301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Ethical and Social Aspects of Computer Science"
       },
       {
         "course_id": "0368-3245",
@@ -1938,7 +1964,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368324501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computer Science Learning in the Community"
       },
       {
         "course_id": "0368-3274",
@@ -2004,7 +2031,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368327401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Mathematics of computation according to linear algebra"
       },
       {
         "course_id": "0368-3276",
@@ -2066,7 +2094,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368327601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Big Data Systems"
       },
       {
         "course_id": "0368-3319",
@@ -2128,7 +2157,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368331901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Data Science"
       },
       {
         "course_id": "0368-3417",
@@ -2180,7 +2210,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03683417&kv=01&sem=20262",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683417&kv=01&sem=20262",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368341701",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3417-01.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3417-01.html",
+        "name_en": "Analytic Combinatorics"
       },
       {
         "course_id": "0368-4075",
@@ -2241,7 +2272,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368407501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Trustworthy Machine Learning"
       },
       {
         "course_id": "0368-4178",
@@ -2302,7 +2334,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368417801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Automatic Verification of Systems"
       },
       {
         "course_id": "0368-4179",
@@ -2364,7 +2397,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368417901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Automata Logic and Games"
       },
       {
         "course_id": "0368-4183",
@@ -2425,7 +2459,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368418301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Multicore Architecture and Software Systems"
       },
       {
         "course_id": "0368-4236",
@@ -2486,7 +2521,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368423601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Approximation Algorithms for Big Data"
       },
       {
         "course_id": "0368-4238",
@@ -2544,7 +2580,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368423801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Advanced Topics in Machine Learning for Computational Biology"
       },
       {
         "course_id": "0368-4246",
@@ -2606,7 +2643,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368424601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Combinatorial Methods in Algorithms and Theory of Computer Science"
       },
       {
         "course_id": "0368-4263",
@@ -2668,7 +2706,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368426301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Neural Graphics"
       },
       {
         "course_id": "0368-4264",
@@ -2725,7 +2764,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368426401&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Interpretability of Large Language Models"
       },
       {
         "course_id": "0368-4266",
@@ -2786,7 +2826,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368426601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Algorithms"
       },
       {
         "course_id": "0368-4288",
@@ -2848,7 +2889,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368428801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Topics in Natural Language Processing"
       },
       {
         "course_id": "0368-4474",
@@ -2910,7 +2952,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368447401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Information Security - Theory Vs. Reality"
       },
       {
         "course_id": "0368-4479",
@@ -2971,7 +3014,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368447901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Program Analysis and Verification"
       },
       {
         "course_id": "0365-2103",
@@ -3033,7 +3077,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0365210301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Statistical Theory"
       },
       {
         "course_id": "0366-2103",
@@ -3097,7 +3142,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Ordinary Differential Equations 1"
       },
       {
         "course_id": "0366-2105",
@@ -3161,7 +3207,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Numerical Analysis"
       },
       {
         "course_id": "0366-2106",
@@ -3223,7 +3270,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366210601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Functions of a Real Variable"
       },
       {
         "course_id": "0366-2115",
@@ -3285,7 +3333,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366211504&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Topology"
       },
       {
         "course_id": "0366-2123",
@@ -3339,7 +3388,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03662123&kv=04&sem=20261",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662123&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366212306",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2123-06.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2123-06.html",
+        "name_en": "Theory of Functions of a Complex Variable 1"
       },
       {
         "course_id": "0366-2132",
@@ -3393,7 +3443,8 @@
         "exam_url": "https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=03662132&kv=03&sem=20261",
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662132&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366213206",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2132-06.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2132-06.html",
+        "name_en": "Group Theory"
       },
       {
         "course_id": "0366-2133",
@@ -3456,7 +3507,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Fields and Galois Theory"
       },
       {
         "course_id": "0366-2140",
@@ -3517,7 +3569,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366214001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Number Theory"
       },
       {
         "course_id": "0366-2141",
@@ -3581,7 +3634,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366214101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Calculus 3"
       },
       {
         "course_id": "0366-3021",
@@ -3643,7 +3697,8 @@
         ],
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366302101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Hilbert Spaces and Operator Theory"
       },
       {
         "course_id": "0368-3535",
@@ -3700,7 +3755,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368353501&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop in Robotics"
       },
       {
         "course_id": "0368-3538",
@@ -3758,7 +3814,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368353801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Deep Learning"
       },
       {
         "course_id": "0368-3544",
@@ -3816,7 +3873,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368354401&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Usable Security and Privacy"
       },
       {
         "course_id": "0368-3548",
@@ -3874,7 +3932,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368354801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop in Machine Learning and Data Analysis"
       },
       {
         "course_id": "0368-3557",
@@ -3933,7 +3992,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368355701&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On E-Commerce Applications"
       },
       {
         "course_id": "0368-3563",
@@ -3990,7 +4050,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368356301&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Applying Large Language Models to"
       },
       {
         "course_id": "0368-3565",
@@ -4047,7 +4108,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368356501&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Recommender Systems"
       },
       {
         "course_id": "0368-3566",
@@ -4104,7 +4166,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368356601&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Intrusion Detection Using ML Techniques"
       },
       {
         "course_id": "0368-3568",
@@ -4146,7 +4209,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "effective_allowed_semesters": null,
-        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683568&year=2026"
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683568&year=2026",
+        "name_en": "Workshop in Natural Language Processing"
       },
       {
         "course_id": "0368-3569",
@@ -4199,7 +4263,8 @@
         "official_data_year": 2026,
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683569&kv=03&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368356903",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3569-03.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3569-03.html",
+        "name_en": "Workshop On First Steps in Academic Research for Excellent Students"
       },
       {
         "course_id": "0368-3570",
@@ -4257,7 +4322,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368357001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop in AI Research"
       },
       {
         "course_id": "0368-3571",
@@ -4315,7 +4381,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368357101&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Workshop On Building Llms"
       },
       {
         "course_id": "0368-3088",
@@ -4372,7 +4439,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368308801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Programming Languages"
       },
       {
         "course_id": "0368-3339",
@@ -4430,7 +4498,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368333901&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Selected Topics in Automata and Logic"
       },
       {
         "course_id": "0368-3354",
@@ -4488,7 +4557,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368335401&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Algorithmic Game Theory Seminar"
       },
       {
         "course_id": "0368-3383",
@@ -4545,7 +4615,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368338301&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar Algorithms"
       },
       {
         "course_id": "0368-3407",
@@ -4595,7 +4666,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368340701",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3407-01.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3407-01.html",
+        "name_en": "Advanced Graph Algorithms Seminar"
       },
       {
         "course_id": "0368-3410",
@@ -4646,7 +4718,8 @@
         "official_data_year": 2026,
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683410&kv=01&sem=20262",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368341001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3410-01.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-3410-01.html",
+        "name_en": "Seminar in Stringology"
       },
       {
         "course_id": "0368-3414",
@@ -4704,7 +4777,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368341401&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar on Foundations of Provable AI Security"
       },
       {
         "course_id": "0368-3415",
@@ -4762,7 +4836,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368341501&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Algorithms for Storage Systems"
       },
       {
         "course_id": "0368-3422",
@@ -4820,7 +4895,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368342201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Data Privacy"
       },
       {
         "course_id": "0368-3423",
@@ -4878,7 +4954,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368342301&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Machine Learning Security"
       },
       {
         "course_id": "0368-3426",
@@ -4936,7 +5013,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368342601&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Broadening Horizons in Computer Science Seminar"
       },
       {
         "course_id": "0368-3427",
@@ -4994,7 +5072,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368342701&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Algorithmic Verification"
       },
       {
         "course_id": "0368-3428",
@@ -5052,7 +5131,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368342801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar On Concurrent Data Structures"
       },
       {
         "course_id": "0368-3429",
@@ -5094,7 +5174,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "effective_allowed_semesters": null,
-        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683429&year=2026"
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03683429&year=2026",
+        "name_en": "Seminar in the Economics of Generative AI"
       },
       {
         "course_id": "0368-3713",
@@ -5152,7 +5233,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368371301&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Seminar in Neural Networks Based Graphics"
       },
       {
         "course_id": "0368-4097",
@@ -5202,7 +5284,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368409701",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-4097-01.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-4097-01.html",
+        "name_en": "Advanced Seminar in Designing and Analyzing Graph Algorithms"
       },
       {
         "course_id": "0368-4152",
@@ -5263,7 +5346,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368415201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Seminar on Cryptographic Proofs"
       },
       {
         "course_id": "0368-4189",
@@ -5324,7 +5408,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368418901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Topics in Theory of Computer Science"
       },
       {
         "course_id": "0368-4210",
@@ -5374,7 +5459,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0368421001",
-        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-4210-01.html"
+        "mailing_list_url": "http://listserv.tau.ac.il/archives/0368-4210-01.html",
+        "name_en": "Seminar in Algorithms"
       },
       {
         "course_id": "0368-4233",
@@ -5431,7 +5517,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368423301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Economics and Computation"
       },
       {
         "course_id": "0368-4240",
@@ -5492,7 +5579,8 @@
         ],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368424001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Seminar in Natural Language Processing"
       },
       {
         "course_id": "0368-4247",
@@ -5549,7 +5637,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368424701&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Seminar in Algorithms for Big Data"
       },
       {
         "course_id": "0368-4275",
@@ -5606,7 +5695,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368427501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Seminar in Multi Agent Reinforcement Learning"
       },
       {
         "course_id": "0368-4290",
@@ -5663,7 +5753,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368429001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Efficient Reasoning in Ai Systems Seminar"
       },
       {
         "course_id": "0368-4291",
@@ -5720,7 +5811,8 @@
         "syllabus_prerequisites_he": [],
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368429101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Understanding Voynich Manuscript Using Machine Learning Seminar"
       }
     ],
     "degree_rules": [
@@ -5953,7 +6045,7 @@
         "note": "TAU faculty regulations (read 2026-12-27 as pdf:* evidence): registration for a course is conditional on its prerequisites and on year-progression requirements; a student whose prerequisite grade is not yet published may register conditionally only with teaching-committee approval, and the committee decides how studies continue when prerequisite duties are unfulfilled. Prerequisite records themselves are ingested for all 162 universe courses; the planner models neither grades nor committee approvals, so this policy is recorded and shown as not yet enforced, like the live degrees' prerequisite policies."
       }
     ],
-    "board_data_version": "4f90bf08027b60a8"
+    "board_data_version": "f6ae91e78f5bdc55"
   },
   "summary": {
     "total_courses": 1,

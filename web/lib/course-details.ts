@@ -9,6 +9,7 @@
  * Pure presentation mapping: no selection, eligibility, scoring or board logic.
  */
 import type { PrerequisiteStatusVM, RepositoryAssessment, RepositoryGradeSummary } from './repository'
+import { courseNameEn } from './course-names'
 
 export type { PrerequisiteStatusVM }
 
@@ -17,6 +18,7 @@ export type CoursePrereq = { id: string; name: string | null }
 export type CourseDetailsVM = {
   id: string
   name: string
+  nameEn?: string | null
   weeklyHours: number | null
   credits: number | null
   category: string | null
@@ -44,6 +46,8 @@ export type RawCourseDetails = {
   course_id?: string | null
   id?: string | null
   name_he?: string | null
+  name_en?: string | null
+  nameEn?: string | null
   name?: string | null
   weekly_hours?: number | null
   weeklyHours?: number | null
@@ -84,6 +88,7 @@ export function buildCourseDetails(raw: RawCourseDetails): CourseDetailsVM {
     id,
     // Real data ships name_he: null rows — never let a null/empty name render.
     name: raw.name_he ?? raw.name ?? `קורס ${id}`,
+    nameEn: raw.name_en ?? raw.nameEn ?? courseNameEn(id),
     weeklyHours: raw.weekly_hours ?? raw.weeklyHours ?? null,
     credits: raw.credits ?? null,
     category: raw.program_category_name_he ?? raw.category ?? null,
