@@ -45,3 +45,39 @@ def test_8128_current_visible_membership_facts_and_amounts_fail_closed():
     assert r.reported_degree_semester_hours==185 and r.degree_weighted_credit_quota is None
     assert r.status=='needs_review' and s.known_gaps
     assert not validate_program_plan({'semesters':[]},spec_to_program(s),[])['valid']
+
+def test_review_mapping_preserves_unresolved_rules_and_exact_overlaps():
+    from app.degrees.evidence import EvidenceItem
+    from app.degrees.checks.coverage import coverage_gaps
+    spec=load_spec(D/'spec.json')
+    audit=load('source-coverage-review.json')
+    evidence={i['id']:i for i in load('evidence.json')}
+    gaps,stale=coverage_gaps([EvidenceItem.model_validate(i) for i in evidence.values()],spec)
+    assert not stale
+    assert {i.id for i,why in gaps}=={row['source_id'] for row in audit['unmapped']}
+    assert len(spec.coverage)==288 and len(gaps)==185
+    assert all(why=='unaccounted' for _,why in gaps)
+    membership={}
+    for cat in spec.categories:
+        for cid in cat.course_ids:
+            membership.setdefault(cid,[]).append(cat.category_id)
+    assert {r['course_id']:r['categories'] for r in audit['overlapping_memberships']}=={c:v for c,v in membership.items() if len(v)>1}
+    assert len(audit['overlapping_memberships'])==27
+    assert all(r['allocation'] is None for r in audit['overlapping_memberships'])
+    for row in audit['core_claims']:
+        i=evidence[row['source_id']]
+        assert i['raw_text']==row['raw_text'] and i['course_id']==row['course_id']
+        assert row['allocation'] is None
+        assert row['visible_named_categories']==[c for c in row['named_categories'] if c in membership.get(row['course_id'],[])]
+    assert len(audit['core_claims'])==46
+    assert len({r['course_id'] for r in audit['core_claims']})==29
+    assert {r['course_id'] for r in audit['core_claims'] if not r['visible_named_categories']}=={'0555-4551'}
+    assert all(r['named_categories']==['track_44'] for r in audit['core_claims'] if r['course_id']=='0512-4264')
+    assert all(r['named_categories']==['track_23','track_26'] for r in audit['core_claims'] if r['course_id']=='0512-4601')
+    facts=program_view(load('draft_facts.json'),'8128')
+    assert len(audit['positive_timetable'])==130
+    for r in audit['positive_timetable']:
+        assert evidence[r['source_id']]['data']['offered_semesters']==r['terms']==facts[r['course_id']]['timetable']
+        assert r['source_id'] not in spec.coverage
+    assert spec.double_counting=='forbidden' and not spec.allowed_double_counted
+    assert spec.degree_amount_review.status=='needs_review'
