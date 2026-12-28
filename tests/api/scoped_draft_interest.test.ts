@@ -92,12 +92,14 @@ test('actual preview whole-degree board courses resolve against the exact offici
   expect(evaluation.missingCourseIds).not.toContain('0571-4160');
 });
 
-test('global live canonical schemas and existing evaluation do not inherit the scoped ontology', () => {
+test('approved canonical IE ontology stays independent of title-only review preview', () => {
   const freeform = { focusAreas: [{ area: 'strength_analysis', weight: 1 }] };
   const me = 'mechanical_engineering_2027';
   const board = { semesters: [{ courses: [{ course_id: '0542-4010' }] }] };
   const before = buildGeneratePlanInterestEvaluation(plan(['0542-4010']), freeform, me);
   const fit = buildCourseFitByIdFromTopicProfiles(board, ['solid_mechanics'], me);
+  const ieProfile = { focusAreas: [{ area: 'operations_logistics', weight: 1 }] };
+  const ieBefore = buildGeneratePlanInterestEvaluation(plan(['0571-4153']), ieProfile, ie);
   allowPreview();
   for (const id of [me, 'electrical_engineering_2027', 'computer_science_2027', 'other:industrial_engineering_2027', 'industrial_engineering_2028']) {
     expect(scopedDraftInterestChoices(id)).toBeNull();
@@ -105,7 +107,8 @@ test('global live canonical schemas and existing evaluation do not inherit the s
   }
   expect(buildGeneratePlanInterestEvaluation(plan(['0542-4010']), freeform, me)).toEqual(before);
   expect(buildCourseFitByIdFromTopicProfiles(board, ['solid_mechanics'], me)).toEqual(fit);
-  expect(buildGeneratePlanInterestEvaluation(plan(['0571-4160']), freeform, ie).unmatchedCourseIds).toEqual(['0571-4160']);
-  expect(ACADEMIC_FOCUS_AREAS).not.toContain('operations_logistics');
-  expect(capabilitiesFor(ie)).toEqual(['manufacturing', 'probability_statistics', 'ml_ai']);
+  expect(buildGeneratePlanInterestEvaluation(plan(['0571-4153']), ieProfile, ie)).toEqual(ieBefore);
+  expect(ieBefore.alignment.matchedCourseIds).toContain('0571-4153');
+  expect(ACADEMIC_FOCUS_AREAS).toContain('operations_logistics');
+  expect(capabilitiesFor(ie)).toEqual(['operations_logistics', 'management', 'information_systems_data', 'manufacturing', 'probability_statistics', 'ml_ai']);
 });

@@ -2822,6 +2822,21 @@
       ],
       "enforced_by": "none",
       "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
+    },
+    {
+      "rule_id": "english-two-courses",
+      "kind": "language_requirement",
+      "course_ids": [],
+      "params": {
+        "language": "en",
+        "min_courses": 2,
+        "applies_to": "students who began higher education from תשפ\"ב"
+      },
+      "source_ids": [
+        "docs/industrial-engineering-tau-source-audit.md"
+      ],
+      "enforced_by": "none",
+      "note": "University-wide TAU requirement (official TAU page, read 2026-12-28, quoted in docs/industrial-engineering-tau-source-audit.md): from תשפ\"ב, bachelor's students in all university departments must take two academic courses taught in English, each at least 2 ש\"ס, and cannot finish the degree without passing them. The IE program text (tcid 8913) and the faculty regulations PDF are silent on English, so this is not copied from EE's program text; the source is the university-wide rule. Which IE courses count toward the two is not verified (only four course notes in the evidence say a course is given in English), and there is no per-course language data, so nothing enforces it yet."
     }
   ],
   "known_gaps": [
@@ -2837,25 +2852,10 @@
       ]
     },
     {
-      "gap_id": "english-requirement-not-in-evidence",
-      "description": "The faculty regulations (Terms_BA.pdf, same PDF as EE) were read for the evidence coverage mapping: catalog_year_policy=start_year and the seven faculty-wide course_rules are recorded from it (enforced_by none). No English-language requirement is stated anywhere in the collected IE evidence (the program text that states it for EE/CS does not state it here, and the regulations PDF does not mention English), so no language_requirement rule is recorded; verify against the faculty/university English requirement before publish instead of copying EE's rule.",
-      "source_ids": [
-        "tau:8913:2026:body:terms:8026588cd798",
-        "docs/industrial-engineering-tau-source-audit.md"
-      ]
-    },
-    {
       "gap_id": "assessment-not-mapped",
       "description": "Prerequisites/corequisites are mapped 2026-12-27 from the official IMS registrar pages (data/prerequisites/tau.json, scripts/ingest_prerequisites.py): all 152 universe courses have a record (mandatory 38/38 verified or verified_none; clusters 20 verified, 1 verified_none, 5 not_in_catalog exactly the not-offered-in-תשפ\"ז five; שאר רוח 88 like ME/EE), no needs_review, and the registrar lists 0571-4126 as a corequisite of 0571-4152, confirming the concurrent-pair rule in data. Assessment mapped 2026-12-28 from the official IMS syllabus pages (Syllabus_L, year 2026, group 01, through the existing syllabus parser, like CS 19/19): 33/38 mandatory courses carry syllabus_assessment_he in the facts snapshot and on both boards. The five without a datum (0571-2122, 0571-3134, 0571-3802, 0571-4117, 0571-4152) have no published תשפ\"ז syllabus yet (IMS page: טרם פורסם הסילבוס, checked 2026-12-28 for groups 01-03); they stay explicitly unknown and pinned exact-set in tests/test_ie_live_gate_readiness.py, never inferred and never substituted with a previous year. Equivalences/substitutes beyond the registrar expressions are not recorded as course_rules.",
       "source_ids": [
         "data/prerequisites/tau.json",
-        "docs/industrial-engineering-tau-source-audit.md"
-      ]
-    },
-    {
-      "gap_id": "capabilities-partial-ontology-gap",
-      "description": "Registry capabilities are partial and honest: only existing focus areas that genuinely fit part of the program (manufacturing, probability_statistics, ml_ai). There are no IE focus areas (operations/logistics, management, information systems/data) in ACADEMIC_FOCUS_AREAS and no topic-profile catalog is seeded, so IE courses resolve unmatched until Matan approves adding IE areas to the ontology in a separate generic PR.",
-      "source_ids": [
         "docs/industrial-engineering-tau-source-audit.md"
       ]
     }

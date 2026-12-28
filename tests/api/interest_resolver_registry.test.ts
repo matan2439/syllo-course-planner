@@ -18,6 +18,18 @@ import {
   buildGeneratePlanInterestEvaluation,
 } from '../../api/ai/generate_plan_interest_evaluation';
 import { loadMechanicalEngineering2027Catalog } from '../../api/ai/course_catalog';
+import {
+  getMechanicalEngineering2027TopicProfiles,
+  getElectricalEngineering2027TopicProfiles,
+  getScopedProgramTopicProfiles,
+} from '../../api/ai/course_topic_profiles_static';
+import { groundedTopicsForFocusAreas } from '../../api/ai/focus_topic_objective';
+import { TOPIC_IDS } from '../../api/ai/course_topics';
+import {
+  TOPIC_INTEREST_LABELS_HE,
+  TOPIC_INTEREST_LABELS_EN,
+} from '../../api/ai/preference_elicitation';
+import { inferFocusAreasFromText } from '../../api/ai/course_topic_profile_inference';
 
 const ME_CAPABILITIES = [
   'mechanical_design', 'strength_analysis', 'finite_elements', 'heat_transfer',
@@ -135,16 +147,110 @@ describe('topic-profile resolver selection by registry base', () => {
     expect(fit?.get('0512-4200')).toBeGreaterThan(0);
   });
 
-  test('CS and unknown explicit ids get an empty catalog, not the ME fallback', () => {
-    for (const id of ['computer_science_2027', 'synthetic_degree_2099']) {
-      expect(buildCourseFitByIdFromTopicProfiles(meBoard, ['solid_mechanics'], id))
-        .toBeUndefined();
-      const evaluation = buildGeneratePlanInterestEvaluation(
-        [{ semester_id: 'year_1_semester_a', course_ids: ['0542-4010'] }],
-        { focusAreas: [{ area: 'algorithms', weight: 1 }] },
-        id,
-      );
-      expect(evaluation.unmatchedCourseIds).toEqual(['0542-4010']);
+  test('unknown explicit id gets an empty catalog, not the ME fallback', () => {
+    expect(buildCourseFitByIdFromTopicProfiles(meBoard, ['solid_mechanics'], 'synthetic_degree_2099'))
+      .toBeUndefined();
+    const evaluation = buildGeneratePlanInterestEvaluation(
+      [{ semester_id: 'year_1_semester_a', course_ids: ['0542-4010'] }],
+      { focusAreas: [{ area: 'algorithms', weight: 1 }] },
+      'synthetic_degree_2099',
+    );
+    expect(evaluation.unmatchedCourseIds).toEqual(['0542-4010']);
+  });
+
+  test('CS id resolves against the CS catalog (algorithms course scores)', () => {
+    const csBoard = {
+      semesters: [{ semester_id: 'year_3_semester_a', courses: [{ course_id: '0368-4210' }] }],
+    };
+    const fit = buildCourseFitByIdFromTopicProfiles(csBoard, ['algorithms'], 'computer_science_2027');
+    expect(fit?.get('0368-4210')).toBeGreaterThan(0);
+    // No cross-program fallback: an ME topic finds nothing in the CS catalog.
+    expect(buildCourseFitByIdFromTopicProfiles(meBoard, ['solid_mechanics'], 'computer_science_2027'))
+      .toBeUndefined();
+  });
+
+  test('IE id resolves against the IE catalog (logistics course scores)', () => {
+    const ieBoard = {
+      semesters: [{ semester_id: 'year_3_semester_a', courses: [{ course_id: '0571-4153' }] }],
+    };
+    const fit = buildCourseFitByIdFromTopicProfiles(
+      ieBoard, ['operations_logistics'], 'industrial_engineering_2027',
+    );
+    expect(fit?.get('0571-4153')).toBeGreaterThan(0);
+    const evaluation = buildGeneratePlanInterestEvaluation(
+      [{ semester_id: 'year_3_semester_a', course_ids: ['0571-4153', '0571-4175'] }],
+      {
+        focusAreas: [
+          { area: 'operations_logistics', weight: 1 },
+          { area: 'management', weight: 1 },
+        ],
+      },
+      'industrial_engineering_2027',
+    );
+    expect(evaluation.alignment.matchedCourseIds.sort()).toEqual(['0571-4153', '0571-4175']);
+  });
+});
+
+describe('interest areas audit — every degree, every capability (2026-12-28)', () => {
+  const profilesFor = (id: string) =>
+    id.startsWith('mechanical')
+      ? getMechanicalEngineering2027TopicProfiles()
+      : id.startsWith('electrical')
+        ? getElectricalEngineering2027TopicProfiles()
+        : getScopedProgramTopicProfiles(id);
+
+  test('IE capabilities are the dedicated areas above the three official clusters', () => {
+    expect(capabilitiesFor('industrial_engineering_2027')).toEqual([
+      'operations_logistics', 'management', 'information_systems_data',
+      'manufacturing', 'probability_statistics', 'ml_ai',
+    ]);
+  });
+
+  test('every capability of ME/EE/CS/IE maps to at least one catalog course', () => {
+    for (const id of [
+      'mechanical_engineering_2027', 'electrical_engineering_2027',
+      'computer_science_2027', 'industrial_engineering_2027',
+    ]) {
+      const counts = new Map<string, number>();
+      for (const profile of Object.values(profilesFor(id))) {
+        for (const topic of profile.topics) {
+          counts.set(topic.area, (counts.get(topic.area) ?? 0) + 1);
+        }
+      }
+      for (const capability of capabilitiesFor(id)) {
+        expect({ id, capability, courses: counts.get(capability) ?? 0 })
+          .toEqual({ id, capability, courses: expect.any(Number) });
+        expect(counts.get(capability) ?? 0).toBeGreaterThan(0);
+      }
     }
+  });
+
+  test('CS/IE profiles stay inside their declared vocabulary', () => {
+    for (const id of ['computer_science_2027', 'industrial_engineering_2027']) {
+      const caps = new Set(capabilitiesFor(id));
+      for (const profile of Object.values(getScopedProgramTopicProfiles(id))) {
+        for (const topic of profile.topics) expect(caps.has(topic.area)).toBe(true);
+      }
+    }
+  });
+
+  test('every capability reaches the AI assistant as a grounded topic with labels', () => {
+    for (const program of PROGRAM_REGISTRY) {
+      for (const capability of program.capabilities) {
+        const topics = groundedTopicsForFocusAreas([{ area: capability as never }]);
+        expect(topics.length).toBeGreaterThan(0);
+      }
+    }
+    for (const topicId of TOPIC_IDS) {
+      expect(TOPIC_INTEREST_LABELS_HE[topicId]).toBeTruthy();
+      expect(TOPIC_INTEREST_LABELS_EN[topicId]).toBeTruthy();
+    }
+  });
+
+  test('user free text resolves CS/IE areas', () => {
+    expect(inferFocusAreasFromText('להתמקד בלוגיסטיקה ושרשרת אספקה')).toContain('operations_logistics');
+    expect(inferFocusAreasFromText('מערכות מידע ונתוני עתק')).toContain('information_systems_data');
+    expect(inferFocusAreasFromText('אלגוריתמים וסיבוכיות')).toContain('algorithms');
+    expect(inferFocusAreasFromText('אלגוריתמים וסיבוכיות')).toContain('theory_of_computation');
   });
 });

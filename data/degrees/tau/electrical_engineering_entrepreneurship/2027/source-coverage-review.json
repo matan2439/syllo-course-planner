@@ -1,0 +1,2790 @@
+{
+  "scope": {
+    "program_id": "electrical_engineering_entrepreneurship_2027",
+    "tcid": "8128",
+    "source_year": 2026
+  },
+  "status": "review_only",
+  "note": "Literal handbook memberships are non-counting descriptive views; no eligibility or allocation certified. Source notes may attach to multiple listing sections; core attribution uses named track rather than containing listing. Mixed prerequisite/language/exclusion clauses remain unresolved.",
+  "core_claims": [
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4100:idkunkurs:6a055eada8b5",
+      "course_id": "0512-4100",
+      "named_categories": [
+        "track_18"
+      ],
+      "visible_named_categories": [
+        "track_18"
+      ],
+      "raw_text": "קורס ליבה במסלול תקשורת",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4161:hearakurs:6a055eada8b5",
+      "course_id": "0512-4161",
+      "named_categories": [
+        "track_18"
+      ],
+      "visible_named_categories": [
+        "track_18"
+      ],
+      "raw_text": "קורס ליבה במסלול תקשורת",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4264:hearakurs:3db092bb8e16",
+      "course_id": "0512-4264",
+      "named_categories": [
+        "track_44"
+      ],
+      "visible_named_categories": [
+        "track_44"
+      ],
+      "raw_text": "קורס ליבה במסלול למידת מכונה ובינה מלאוכתית&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4602:hearakurs:b0a1414e0864",
+      "course_id": "0512-4602",
+      "named_categories": [
+        "track_23"
+      ],
+      "visible_named_categories": [
+        "track_23"
+      ],
+      "raw_text": "קורס ליבה במסלול אופטיקה ופוטוניקה<br />הקורס יינתן באנגלית בסמסטר ב<br />&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4200:hearakurs:691254672f82",
+      "course_id": "0512-4200",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות<br />הקורס יינתן באנגלית בסמסטר א",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4261:hearakurs:d6e51e3491ec",
+      "course_id": "0512-4261",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4262:hearakurs:d6e51e3491ec",
+      "course_id": "0512-4262",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4264:hearakurs:3db092bb8e16",
+      "course_id": "0512-4264",
+      "named_categories": [
+        "track_44"
+      ],
+      "visible_named_categories": [
+        "track_44"
+      ],
+      "raw_text": "קורס ליבה במסלול למידת מכונה ובינה מלאוכתית&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-1820:hearakurs:90e13af501e1",
+      "course_id": "0512-1820",
+      "named_categories": [
+        "track_20"
+      ],
+      "visible_named_categories": [
+        "track_20"
+      ],
+      "raw_text": "קורס ליבה במסלול מחשבים<br />הקורס יינתן באנגלית בסמסטר א",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4262:hearakurs:d6e51e3491ec",
+      "course_id": "0512-4262",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4264:hearakurs:3db092bb8e16",
+      "course_id": "0512-4264",
+      "named_categories": [
+        "track_44"
+      ],
+      "visible_named_categories": [
+        "track_44"
+      ],
+      "raw_text": "קורס ליבה במסלול למידת מכונה ובינה מלאוכתית&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4400:hearakurs:e1a2dc85d93d",
+      "course_id": "0512-4400",
+      "named_categories": [
+        "track_20"
+      ],
+      "visible_named_categories": [
+        "track_20"
+      ],
+      "raw_text": "קורס ליבה במסלול מחשבים<br />הקורס חופף לקורס &quot;מבנה המחשב ומערכות הפעלה&quot; 05124495 - לא ניתן ללמוד את שניהם<br />הקורס יינתן באנגלית בסמסטר א",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4402:hearakurs:ec6606edd512",
+      "course_id": "0512-4402",
+      "named_categories": [
+        "track_20"
+      ],
+      "visible_named_categories": [
+        "track_20"
+      ],
+      "raw_text": "קורס ליבה במסלול מחשבים<br />&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4703:hearakurs:7c112c4fe348",
+      "course_id": "0512-4703",
+      "named_categories": [
+        "track_43"
+      ],
+      "visible_named_categories": [
+        "track_43"
+      ],
+      "raw_text": "קורס ליבה במסלול מעגלים משולבים VLSI",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4264:hearakurs:3db092bb8e16",
+      "course_id": "0512-4264",
+      "named_categories": [
+        "track_44"
+      ],
+      "visible_named_categories": [
+        "track_44"
+      ],
+      "raw_text": "קורס ליבה במסלול למידת מכונה ובינה מלאוכתית&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4360:hearakurs:8801b1f56509",
+      "course_id": "0512-4360",
+      "named_categories": [
+        "track_21"
+      ],
+      "visible_named_categories": [
+        "track_21"
+      ],
+      "raw_text": "קורס ליבה במסלול בקרה ומערכות אוטונומיות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4362:hearakurs:d8ba271fff9b",
+      "course_id": "0512-4362",
+      "named_categories": [
+        "track_21"
+      ],
+      "visible_named_categories": [
+        "track_21"
+      ],
+      "raw_text": "קורס ליבה במסלול בקרה ומערכות אוטנומיות&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-3571:hearakurs:6d1ec413fe1f",
+      "course_id": "0512-3571",
+      "named_categories": [
+        "track_22"
+      ],
+      "visible_named_categories": [
+        "track_22"
+      ],
+      "raw_text": "קורס ליבה במסלול אנרגיה ומקורות מתחדשים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4362:hearakurs:d8ba271fff9b",
+      "course_id": "0512-4362",
+      "named_categories": [
+        "track_21"
+      ],
+      "visible_named_categories": [
+        "track_21"
+      ],
+      "raw_text": "קורס ליבה במסלול בקרה ומערכות אוטנומיות&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4502:hearakurs:6d1ec413fe1f",
+      "course_id": "0512-4502",
+      "named_categories": [
+        "track_22"
+      ],
+      "visible_named_categories": [
+        "track_22"
+      ],
+      "raw_text": "קורס ליבה במסלול אנרגיה ומקורות מתחדשים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4503:hearakurs:6d1ec413fe1f",
+      "course_id": "0512-4503",
+      "named_categories": [
+        "track_22"
+      ],
+      "visible_named_categories": [
+        "track_22"
+      ],
+      "raw_text": "קורס ליבה במסלול אנרגיה ומקורות מתחדשים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4505:hearakurs:6d1ec413fe1f",
+      "course_id": "0512-4505",
+      "named_categories": [
+        "track_22"
+      ],
+      "visible_named_categories": [
+        "track_22"
+      ],
+      "raw_text": "קורס ליבה במסלול אנרגיה ומקורות מתחדשים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:kurs:0512-4601:hearakurs:07ed077765e4",
+      "course_id": "0512-4601",
+      "named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "visible_named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "raw_text": "קורס ליבה מסלול אופטיקה ופוטוניקה<br />קורס ליבה במסלול ביו אלקטורניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:kurs:0512-4602:hearakurs:b0a1414e0864",
+      "course_id": "0512-4602",
+      "named_categories": [
+        "track_23"
+      ],
+      "visible_named_categories": [
+        "track_23"
+      ],
+      "raw_text": "קורס ליבה במסלול אופטיקה ופוטוניקה<br />הקורס יינתן באנגלית בסמסטר ב<br />&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:kurs:0512-4660:hearakurs:aad28dac733f",
+      "course_id": "0512-4660",
+      "named_categories": [
+        "track_23"
+      ],
+      "visible_named_categories": [
+        "track_23"
+      ],
+      "raw_text": "קורס ליבה במסלול אופטיקה ופוטוניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:kurs:0512-4704:hearakurs:8eb63fdf5fa5",
+      "course_id": "0512-4704",
+      "named_categories": [
+        "track_24"
+      ],
+      "visible_named_categories": [
+        "track_24"
+      ],
+      "raw_text": "קורס ליבה במסלול התקנים וננו אלקטרוניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0510-6701:hearakurs:307b5d64cd18",
+      "course_id": "0510-6701",
+      "named_categories": [
+        "track_27"
+      ],
+      "visible_named_categories": [
+        "track_27"
+      ],
+      "raw_text": "קורס ליבה במסלול חומרים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4601:hearakurs:07ed077765e4",
+      "course_id": "0512-4601",
+      "named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "visible_named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "raw_text": "קורס ליבה מסלול אופטיקה ופוטוניקה<br />קורס ליבה במסלול ביו אלקטורניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4704:hearakurs:8eb63fdf5fa5",
+      "course_id": "0512-4704",
+      "named_categories": [
+        "track_24"
+      ],
+      "visible_named_categories": [
+        "track_24"
+      ],
+      "raw_text": "קורס ליבה במסלול התקנים וננו אלקטרוניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4705:hearakurs:4e53c82aef40",
+      "course_id": "0512-4705",
+      "named_categories": [
+        "track_24"
+      ],
+      "visible_named_categories": [
+        "track_24"
+      ],
+      "raw_text": "קורס ליבה במסלול התקניים וננו אלקטרוניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:25:kurs:0512-4800:hearakurs:30290894f4f1",
+      "course_id": "0512-4800",
+      "named_categories": [
+        "track_25"
+      ],
+      "visible_named_categories": [
+        "track_25"
+      ],
+      "raw_text": "קורס ליבה במסלול אלקטרומגנטיות וקרינה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0512-4262:hearakurs:d6e51e3491ec",
+      "course_id": "0512-4262",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0512-4601:hearakurs:07ed077765e4",
+      "course_id": "0512-4601",
+      "named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "visible_named_categories": [
+        "track_23",
+        "track_26"
+      ],
+      "raw_text": "קורס ליבה מסלול אופטיקה ופוטוניקה<br />קורס ליבה במסלול ביו אלקטורניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0555-3240:hearakurs:8df369907fc1",
+      "course_id": "0555-3240",
+      "named_categories": [
+        "track_26"
+      ],
+      "visible_named_categories": [
+        "track_26"
+      ],
+      "raw_text": "קורס ליבה במסלול ביו אלקטרוניקה<br />&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0555-4551:hearakurs:ad6329e6dcde",
+      "course_id": "0555-4551",
+      "named_categories": [
+        "track_26"
+      ],
+      "visible_named_categories": [],
+      "raw_text": "קורס ליבה במסלול ביואלקטרוניקה",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:27:kurs:0510-6701:hearakurs:307b5d64cd18",
+      "course_id": "0510-6701",
+      "named_categories": [
+        "track_27"
+      ],
+      "visible_named_categories": [
+        "track_27"
+      ],
+      "raw_text": "קורס ליבה במסלול חומרים",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:27:kurs:0581-1111:hearakurs:b9345617d971",
+      "course_id": "0581-1111",
+      "named_categories": [
+        "track_27"
+      ],
+      "visible_named_categories": [
+        "track_27"
+      ],
+      "raw_text": "קורס ליבה במסלול חומרים.<br />דירשת הקדם של הקורס כימיה בסיסית היא המלצה .",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:27:kurs:0581-3121:hearakurs:6c28169925bf",
+      "course_id": "0581-3121",
+      "named_categories": [
+        "track_27"
+      ],
+      "visible_named_categories": [
+        "track_27"
+      ],
+      "raw_text": "1) קורס ליבה במסלול חומרים<br />2) דרישות קדם לקורס: פיזיקה קוונטית ומצב מוצק 05122830 + תמסורת גלים 05123526",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:40:kurs:0321-3819:hearakurs:4cd5dba1f3dc",
+      "course_id": "0321-3819",
+      "named_categories": [
+        "track_40"
+      ],
+      "visible_named_categories": [
+        "track_40"
+      ],
+      "raw_text": "קורס ליבה במסלול מדע וטכנולוגיה קוונטית",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:40:kurs:0512-4125:hearakurs:4cd5dba1f3dc",
+      "course_id": "0512-4125",
+      "named_categories": [
+        "track_40"
+      ],
+      "visible_named_categories": [
+        "track_40"
+      ],
+      "raw_text": "קורס ליבה במסלול מדע וטכנולוגיה קוונטית",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:41:kurs:0512-4125:hearakurs:4cd5dba1f3dc",
+      "course_id": "0512-4125",
+      "named_categories": [
+        "track_40"
+      ],
+      "visible_named_categories": [
+        "track_40"
+      ],
+      "raw_text": "קורס ליבה במסלול מדע וטכנולוגיה קוונטית",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:43:kurs:0512-4400:hearakurs:e1a2dc85d93d",
+      "course_id": "0512-4400",
+      "named_categories": [
+        "track_20"
+      ],
+      "visible_named_categories": [
+        "track_20"
+      ],
+      "raw_text": "קורס ליבה במסלול מחשבים<br />הקורס חופף לקורס &quot;מבנה המחשב ומערכות הפעלה&quot; 05124495 - לא ניתן ללמוד את שניהם<br />הקורס יינתן באנגלית בסמסטר א",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:43:kurs:0512-4703:hearakurs:7c112c4fe348",
+      "course_id": "0512-4703",
+      "named_categories": [
+        "track_43"
+      ],
+      "visible_named_categories": [
+        "track_43"
+      ],
+      "raw_text": "קורס ליבה במסלול מעגלים משולבים VLSI",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:kurs:0512-4262:hearakurs:d6e51e3491ec",
+      "course_id": "0512-4262",
+      "named_categories": [
+        "track_19"
+      ],
+      "visible_named_categories": [
+        "track_19"
+      ],
+      "raw_text": "קורס ליבה במסלול עיבוד אותות",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:kurs:0512-4264:hearakurs:3db092bb8e16",
+      "course_id": "0512-4264",
+      "named_categories": [
+        "track_44"
+      ],
+      "visible_named_categories": [
+        "track_44"
+      ],
+      "raw_text": "קורס ליבה במסלול למידת מכונה ובינה מלאוכתית&nbsp;",
+      "allocation": null
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:kurs:0512-4360:hearakurs:8801b1f56509",
+      "course_id": "0512-4360",
+      "named_categories": [
+        "track_21"
+      ],
+      "visible_named_categories": [
+        "track_21"
+      ],
+      "raw_text": "קורס ליבה במסלול בקרה ומערכות אוטונומיות",
+      "allocation": null
+    }
+  ],
+  "overlapping_memberships": [
+    {
+      "course_id": "0510-6202",
+      "categories": [
+        "track_19",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:19:kurs:0510-6202",
+        "tau:8128:2026:rama:44:kurs:0510-6202"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0510-6701",
+      "categories": [
+        "track_24",
+        "track_27"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:24:kurs:0510-6701",
+        "tau:8128:2026:rama:27:kurs:0510-6701"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0510-7255",
+      "categories": [
+        "track_19",
+        "track_20",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:19:kurs:0510-7255",
+        "tau:8128:2026:rama:20:kurs:0510-7255",
+        "tau:8128:2026:rama:44:kurs:0510-7255"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4009",
+      "categories": [
+        "track_18",
+        "track_20"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4009",
+        "tau:8128:2026:rama:20:kurs:0512-4009"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4125",
+      "categories": [
+        "track_40",
+        "track_41"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:40:kurs:0512-4125",
+        "tau:8128:2026:rama:41:kurs:0512-4125"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4162",
+      "categories": [
+        "track_18",
+        "track_19"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4162",
+        "tau:8128:2026:rama:19:kurs:0512-4162"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4163",
+      "categories": [
+        "track_18",
+        "track_20"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4163",
+        "tau:8128:2026:rama:20:kurs:0512-4163"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4164",
+      "categories": [
+        "track_18",
+        "track_43"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4164",
+        "tau:8128:2026:rama:43:kurs:0512-4164"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4262",
+      "categories": [
+        "track_19",
+        "track_20",
+        "track_26",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:19:kurs:0512-4262",
+        "tau:8128:2026:rama:20:kurs:0512-4262",
+        "tau:8128:2026:rama:26:kurs:0512-4262",
+        "tau:8128:2026:rama:44:kurs:0512-4262"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4263",
+      "categories": [
+        "track_19",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:19:kurs:0512-4263",
+        "tau:8128:2026:rama:44:kurs:0512-4263"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4264",
+      "categories": [
+        "track_18",
+        "track_19",
+        "track_20",
+        "track_21",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4264",
+        "tau:8128:2026:rama:19:kurs:0512-4264",
+        "tau:8128:2026:rama:20:kurs:0512-4264",
+        "tau:8128:2026:rama:21:kurs:0512-4264",
+        "tau:8128:2026:rama:44:kurs:0512-4264"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4291",
+      "categories": [
+        "lab_32",
+        "lab_46"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:32:kurs:0512-4291",
+        "tau:8128:2026:rama:46:kurs:0512-4291"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4360",
+      "categories": [
+        "track_21",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:21:kurs:0512-4360",
+        "tau:8128:2026:rama:44:kurs:0512-4360"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4362",
+      "categories": [
+        "track_21",
+        "track_22"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:21:kurs:0512-4362",
+        "tau:8128:2026:rama:22:kurs:0512-4362"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4400",
+      "categories": [
+        "track_20",
+        "track_43"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:20:kurs:0512-4400",
+        "tau:8128:2026:rama:43:kurs:0512-4400"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4462",
+      "categories": [
+        "track_18",
+        "track_20"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4462",
+        "tau:8128:2026:rama:20:kurs:0512-4462"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4601",
+      "categories": [
+        "track_23",
+        "track_24",
+        "track_26"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:23:kurs:0512-4601",
+        "tau:8128:2026:rama:24:kurs:0512-4601",
+        "tau:8128:2026:rama:26:kurs:0512-4601"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4602",
+      "categories": [
+        "track_18",
+        "track_23"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4602",
+        "tau:8128:2026:rama:23:kurs:0512-4602"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4603",
+      "categories": [
+        "track_19",
+        "track_23"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:19:kurs:0512-4603",
+        "tau:8128:2026:rama:23:kurs:0512-4603"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4652",
+      "categories": [
+        "track_18",
+        "track_43"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4652",
+        "tau:8128:2026:rama:43:kurs:0512-4652"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4700",
+      "categories": [
+        "track_24",
+        "track_27"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:24:kurs:0512-4700",
+        "tau:8128:2026:rama:27:kurs:0512-4700"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4703",
+      "categories": [
+        "track_20",
+        "track_43"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:20:kurs:0512-4703",
+        "tau:8128:2026:rama:43:kurs:0512-4703"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4704",
+      "categories": [
+        "track_23",
+        "track_24"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:23:kurs:0512-4704",
+        "tau:8128:2026:rama:24:kurs:0512-4704"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4802",
+      "categories": [
+        "track_24",
+        "track_25"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:24:kurs:0512-4802",
+        "tau:8128:2026:rama:25:kurs:0512-4802"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4804",
+      "categories": [
+        "track_25",
+        "track_40"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:25:kurs:0512-4804",
+        "tau:8128:2026:rama:40:kurs:0512-4804"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0512-4862",
+      "categories": [
+        "track_23",
+        "track_25"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:23:kurs:0512-4862",
+        "tau:8128:2026:rama:25:kurs:0512-4862"
+      ],
+      "allocation": null
+    },
+    {
+      "course_id": "0542-4621",
+      "categories": [
+        "track_21",
+        "track_44"
+      ],
+      "source_ids": [
+        "tau:8128:2026:rama:21:kurs:0542-4621",
+        "tau:8128:2026:rama:44:kurs:0542-4621"
+      ],
+      "allocation": null
+    }
+  ],
+  "positive_timetable": [
+    {
+      "source_id": "tau:8128:2026:timetable:0321-3818",
+      "course_id": "0321-3818",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0321-3819",
+      "course_id": "0321-3819",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0368-3065",
+      "course_id": "0368-3065",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1117",
+      "course_id": "0509-1117",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1118",
+      "course_id": "0509-1118",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1724",
+      "course_id": "0509-1724",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1745",
+      "course_id": "0509-1745",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1746",
+      "course_id": "0509-1746",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1747",
+      "course_id": "0509-1747",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1815",
+      "course_id": "0509-1815",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1820",
+      "course_id": "0509-1820",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1829",
+      "course_id": "0509-1829",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1834",
+      "course_id": "0509-1834",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2801",
+      "course_id": "0509-2801",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2843",
+      "course_id": "0509-2843",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2844",
+      "course_id": "0509-2844",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2846",
+      "course_id": "0509-2846",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-4010",
+      "course_id": "0509-4010",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5010",
+      "course_id": "0509-5010",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5211",
+      "course_id": "0509-5211",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5212",
+      "course_id": "0509-5212",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-5004",
+      "course_id": "0510-5004",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-5210",
+      "course_id": "0510-5210",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6101",
+      "course_id": "0510-6101",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6102",
+      "course_id": "0510-6102",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6202",
+      "course_id": "0510-6202",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6401",
+      "course_id": "0510-6401",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6610",
+      "course_id": "0510-6610",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6701",
+      "course_id": "0510-6701",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-7255",
+      "course_id": "0510-7255",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-1820",
+      "course_id": "0512-1820",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2508",
+      "course_id": "0512-2508",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2510",
+      "course_id": "0512-2510",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2525",
+      "course_id": "0512-2525",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2532",
+      "course_id": "0512-2532",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2830",
+      "course_id": "0512-2830",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2832",
+      "course_id": "0512-2832",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2835",
+      "course_id": "0512-2835",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3000",
+      "course_id": "0512-3000",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3010",
+      "course_id": "0512-3010",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3513",
+      "course_id": "0512-3513",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3514",
+      "course_id": "0512-3514",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3526",
+      "course_id": "0512-3526",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3542",
+      "course_id": "0512-3542",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3543",
+      "course_id": "0512-3543",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3561",
+      "course_id": "0512-3561",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3571",
+      "course_id": "0512-3571",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3572",
+      "course_id": "0512-3572",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3581",
+      "course_id": "0512-3581",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3582",
+      "course_id": "0512-3582",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4000",
+      "course_id": "0512-4000",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4001",
+      "course_id": "0512-4001",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4009",
+      "course_id": "0512-4009",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4100",
+      "course_id": "0512-4100",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4125",
+      "course_id": "0512-4125",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4126",
+      "course_id": "0512-4126",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4138",
+      "course_id": "0512-4138",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4161",
+      "course_id": "0512-4161",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4162",
+      "course_id": "0512-4162",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4163",
+      "course_id": "0512-4163",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4164",
+      "course_id": "0512-4164",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4165",
+      "course_id": "0512-4165",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4200",
+      "course_id": "0512-4200",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4261",
+      "course_id": "0512-4261",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4263",
+      "course_id": "0512-4263",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4264",
+      "course_id": "0512-4264",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4265",
+      "course_id": "0512-4265",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4266",
+      "course_id": "0512-4266",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4290",
+      "course_id": "0512-4290",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4291",
+      "course_id": "0512-4291",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4295",
+      "course_id": "0512-4295",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4296",
+      "course_id": "0512-4296",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4300",
+      "course_id": "0512-4300",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4360",
+      "course_id": "0512-4360",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4362",
+      "course_id": "0512-4362",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4365",
+      "course_id": "0512-4365",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4390",
+      "course_id": "0512-4390",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4400",
+      "course_id": "0512-4400",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4402",
+      "course_id": "0512-4402",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4461",
+      "course_id": "0512-4461",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4462",
+      "course_id": "0512-4462",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4490",
+      "course_id": "0512-4490",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4491",
+      "course_id": "0512-4491",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4492",
+      "course_id": "0512-4492",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4494",
+      "course_id": "0512-4494",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4502",
+      "course_id": "0512-4502",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4503",
+      "course_id": "0512-4503",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4504",
+      "course_id": "0512-4504",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4505",
+      "course_id": "0512-4505",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4506",
+      "course_id": "0512-4506",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4510",
+      "course_id": "0512-4510",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4590",
+      "course_id": "0512-4590",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4601",
+      "course_id": "0512-4601",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4602",
+      "course_id": "0512-4602",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4603",
+      "course_id": "0512-4603",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4605",
+      "course_id": "0512-4605",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4652",
+      "course_id": "0512-4652",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4660",
+      "course_id": "0512-4660",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4670",
+      "course_id": "0512-4670",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4690",
+      "course_id": "0512-4690",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4700",
+      "course_id": "0512-4700",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4702",
+      "course_id": "0512-4702",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4703",
+      "course_id": "0512-4703",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4704",
+      "course_id": "0512-4704",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4705",
+      "course_id": "0512-4705",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4706",
+      "course_id": "0512-4706",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4707",
+      "course_id": "0512-4707",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4711",
+      "course_id": "0512-4711",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4790",
+      "course_id": "0512-4790",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4791",
+      "course_id": "0512-4791",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4800",
+      "course_id": "0512-4800",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4802",
+      "course_id": "0512-4802",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4804",
+      "course_id": "0512-4804",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4820",
+      "course_id": "0512-4820",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4861",
+      "course_id": "0512-4861",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4862",
+      "course_id": "0512-4862",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4890",
+      "course_id": "0512-4890",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0542-4621",
+      "course_id": "0542-4621",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-2106",
+      "course_id": "0555-2106",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-3240",
+      "course_id": "0555-3240",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4282",
+      "course_id": "0555-4282",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4520",
+      "course_id": "0555-4520",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4550",
+      "course_id": "0555-4550",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4560",
+      "course_id": "0555-4560",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4570",
+      "course_id": "0555-4570",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-1111",
+      "course_id": "0581-1111",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-3121",
+      "course_id": "0581-3121",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-3122",
+      "course_id": "0581-3122",
+      "terms": [
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:1884-0101",
+      "course_id": "1884-0101",
+      "terms": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:1884-0102",
+      "course_id": "1884-0102",
+      "terms": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "unmapped": [
+    {
+      "source_id": "tau:8128:2026:rama:12:hesber:cb223449c71c",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:hesber:19d08f8eeed8",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4162:hearakurs:7cf7a94ba233",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4163:hearakurs:cb81de264e62",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:18~e6c0283047a3:kurs:0512-4264:idkunkurs:a81260ef19bb",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:hesber:7e7404da2c64",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4162:hearakurs:7cf7a94ba233",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4264:idkunkurs:a81260ef19bb",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:19:kurs:0512-4603:hearakurs:bb096a9840a1",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:hesber:6278a64e0cdf",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0368-3065:hearakurs:7c1da6000129",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-1820:idkunkurs:07ad8f8baeb6",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4163:hearakurs:cb81de264e62",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4264:idkunkurs:a81260ef19bb",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4402:idkunkurs:7a918577edd7",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:20:kurs:0512-4493:hearakurs:7be87d9c068c",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:hesber:072782f02679",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4264:idkunkurs:a81260ef19bb",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4300:hearakurs:903c962a3c1f",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:21:kurs:0512-4362:hearakurs:0a6ce337b044",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:hesber:5c512c46be42",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-3572:hearakurs:968521b4da9e",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4362:hearakurs:0a6ce337b044",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:22:kurs:0512-4631:idkunkurs:d956684e7d75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:hesber:4d58348cbd96",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:23:kurs:0512-4603:hearakurs:bb096a9840a1",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:hesber:77efbc197bc3",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4631:idkunkurs:d956684e7d75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4702:hearakurs:b7ae362c2d10",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4710:idkunkurs:2bdf00d7af4a",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:24:kurs:0512-4803:idkunkurs:d956684e7d75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:25:hesber:5e1dec177f70",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:25:kurs:0512-4803:idkunkurs:d956684e7d75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:25:kurs:0512-4861:hearakurs:558d7dc9476d",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:hesber:a37516343d26",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0512-4138:hearakurs:d587647cdd27",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0555-4520:idkunkurs:ff32f55f3153",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0555-4551:idkunkurs:689953838af0",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:26:kurs:0555-4551:idkunkurs:d956684e7d75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:27:hesber:acba350711fa",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:31:kurs:0512-4190:idkunkurs:f02bb7fb5495",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:34:kurs:0512-4390:hearakurs:7a72583caef0",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:40:hesber:b56a2dbb6c9b",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:40:kurs:0321-3818:hearakurs:a92605f63616",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:40:kurs:0321-3819:hearakurs:a92605f63616",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:41:kurs:0509-4010:hearakurs:ede4eaeafe57",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:41:kurs:0512-3000:hearakurs:9039898829ed",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:43:hesber:8c97454c83a7",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:43:kurs:0512-4710:idkunkurs:2bdf00d7af4a",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:43:kurs:0512-4711:idkunkurs:bbdbf8ba0598",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:hesber:60320d623f52",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:kurs:0510-6404:hearakurs:d0494bf23e75",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:44:kurs:0512-4264:idkunkurs:a81260ef19bb",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:rama:49:kurs:0512-4126:idkunkurs:477ed1cf3f89",
+      "kind": "rule_text",
+      "reason": "Unresolved semantics; leave coverage open."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0321-3818",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0321-3819",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0368-3065",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1117",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1118",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1724",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1745",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1746",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1747",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1815",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1820",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1829",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-1834",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2801",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2843",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2844",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-2846",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-4010",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5010",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5211",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0509-5212",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-5004",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-5210",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6101",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6102",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6202",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6401",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6610",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-6701",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0510-7255",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-1820",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2508",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2510",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2525",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2532",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2830",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2832",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-2835",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3000",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3010",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3513",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3514",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3526",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3542",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3543",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3561",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3571",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3572",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3581",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-3582",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4000",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4001",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4009",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4100",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4125",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4126",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4138",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4161",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4162",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4163",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4164",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4165",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4200",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4261",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4263",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4264",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4265",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4266",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4290",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4291",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4295",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4296",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4300",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4360",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4362",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4365",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4390",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4400",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4402",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4461",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4462",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4490",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4491",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4492",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4494",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4502",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4503",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4504",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4505",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4506",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4510",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4590",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4601",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4602",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4603",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4605",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4652",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4660",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4670",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4690",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4700",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4702",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4703",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4704",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4705",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4706",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4707",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4711",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4790",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4791",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4800",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4802",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4804",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4820",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4861",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4862",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0512-4890",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0542-4621",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-2106",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-3240",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4282",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4520",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4550",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4560",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0555-4570",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-1111",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-3121",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:0581-3122",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:1884-0101",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    },
+    {
+      "source_id": "tau:8128:2026:timetable:1884-0102",
+      "kind": "course_fact",
+      "reason": "Positive variant timetable evidence recorded in draft_facts; not a spec rule or proof of eligibility. No spec coverage claimed."
+    }
+  ]
+}

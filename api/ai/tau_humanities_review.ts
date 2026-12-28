@@ -148,7 +148,7 @@ export function mountCurrentIeHumanitiesForReview(programId: string, board: any)
   const category = categories.find((c: any) => c.category_id === GATEWAY_CATEGORY_ID);
   if (!category || !Array.isArray(category.course_ids)) throw new Error('Missing gateway category');
   const oldIds = new Set(category.course_ids);
-  if (meta.board_data_version !== '6475cc95fbbc1471' || oldIds.size !== historicallyListed.size
+  if (meta.board_data_version !== '22cc097f64c20d4c' || oldIds.size !== historicallyListed.size
       || [...historicallyListed].some(id => !oldIds.has(id))) {
     throw new Error('Exact audited IE fixture revision required');
   }

@@ -23,10 +23,11 @@ Assessment mapped 2026-12-28 from the official IMS syllabus pages:
 five have no published תשפ"ז syllabus yet (pinned below). Still
 missing before live: those five assessments, the four
 mandatory courses timetabled opposite the program structure, the
-152-vs-144 mandatory-hours source inconsistency, eight unenforced rules
-(six of them faculty-wide rules ME also leaves unenforced), the English
-requirement verification, and Matan's decision on IE interest areas in the
-ontology. ``docs/industrial-engineering-tau-source-audit.md`` records the
+152-vs-144 mandatory-hours source inconsistency, nine unenforced rules
+(six of them faculty-wide rules ME also leaves unenforced, plus the
+university-wide English requirement verified 2026-12-28). IE interest
+areas (operations/logistics, management, information systems/data) were
+approved by Matan 2026-12-28 and are in the ontology + registry. ``docs/industrial-engineering-tau-source-audit.md`` records the
 source audit.
 
 When IE goes live, the registry-driven live gates take over: move any
@@ -74,11 +75,14 @@ KNOWN_CATEGORIES = {
 }
 
 # Seven faculty-wide rules from Terms_BA.pdf (the identical PDF EE maps) plus
-# two program rules. duration-8-semesters is enforced_by="board" like ME/EE
-# (the boards cover exactly 8 semesters); the other eight stay "none" --
+# two program rules and the university-wide English requirement.
+# duration-8-semesters is enforced_by="board" like ME/EE
+# (the boards cover exactly 8 semesters); the other nine stay "none" --
 # six faculty-wide ones ME also leaves unenforced, the concurrent pair
-# (same-semester evaluator exists; individual cohort allocation still unknown), and the
-# nano-satellites faculty elective (no course code to enforce against).
+# (same-semester evaluator exists; individual cohort allocation still unknown), the
+# nano-satellites faculty elective (no course code to enforce against), and
+# english-two-courses (verified 2026-12-28 from the official university-wide
+# TAU rule; no per-course language data to enforce against).
 KNOWN_UNENFORCED_RULES = {
     "load-min-75pct-approval",
     "duration-extension",
@@ -88,13 +92,12 @@ KNOWN_UNENFORCED_RULES = {
     "prereq-conditional-reserve-or-eligible-student",
     "concurrent-0571-4126-0571-4152",
     "year-faculty-elective-nano-satellites",
+    "english-two-courses",
 }
 
 KNOWN_GAPS = {
     "mandatory-hours-source-inconsistency",
-    "english-requirement-not-in-evidence",
     "assessment-not-mapped",
-    "capabilities-partial-ontology-gap",
 }
 
 # Four year-2 mandatory courses are timetabled in the opposite semester to
@@ -194,7 +197,7 @@ def test_unenforced_rules_and_known_gaps_are_exactly_pinned():
     spec = _spec()
     assert {r.rule_id for r in spec.course_rules if r.enforced_by == "none"} \
         == KNOWN_UNENFORCED_RULES
-    assert len(spec.course_rules) == 9
+    assert len(spec.course_rules) == 10
     assert {r.rule_id: r.enforced_by for r in spec.course_rules}[
         "duration-8-semesters"] == "board"
     result = check_rules_enforced(spec)

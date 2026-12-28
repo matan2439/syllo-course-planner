@@ -79,3 +79,5 @@ year through those contracts, constrain model/tool schemas to its vocabulary,
 treat course cluster membership only as official grouping, handle changed
 preferences, and re-evaluate actual IE scheduling and cohort intake. No
 catalog, degree status, assessment, or source discrepancy is waived.
+
+Reconciliation note (main 3072370d): the independently approved canonical IE ontology and numeric resolver now come from main. This older review-only title-evidence adapter remains a disconnected, explicitly allowlisted nonnumeric diagnostic; it neither overrides approved focus areas nor activates a degree. Distinguish title evidence from verified syllabi.

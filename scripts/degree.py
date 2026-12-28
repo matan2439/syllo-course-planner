@@ -423,6 +423,28 @@ def _strip_timestamps(node, keep_timestamps: bool):
     return node
 
 
+def _inject_course_names_en(board: dict) -> None:
+    """name_en next to name_he from data/official/course_names_en.json (official IMS
+    English names, meaning-based translations otherwise), so a rebuild keeps them."""
+    path = DATA / "official" / "course_names_en.json"
+    if not path.exists():
+        return
+    names = json.loads(path.read_text(encoding="utf-8"))
+
+    def walk(node):
+        if isinstance(node, dict):
+            cid = node.get("course_id")
+            if cid and cid in names and "name_he" in node:
+                node["name_en"] = names[cid]["name_en"]
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(board)
+
+
 def write_board(path: Path, board: dict, previous: str | None, keep_timestamps: bool) -> None:
     """Write ``board`` so that unchanged content stays byte-identical to the previous file.
 
@@ -430,6 +452,7 @@ def write_board(path: Path, board: dict, previous: str | None, keep_timestamps: 
     ``metadata.board_data_version`` is the hash of exactly the content written.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
+    _inject_course_names_en(board)
     if previous is not None:
         board = conform(board, json.loads(previous), keep_timestamps=keep_timestamps)
     elif keep_timestamps:
