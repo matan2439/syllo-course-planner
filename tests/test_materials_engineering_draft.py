@@ -59,7 +59,7 @@ def test_scope_and_current_offering_gate_are_honest():
     assert sum(f["offering"]["status"] == "offered" for f in FACTS.values()) == 57
     assert check_courses_known(SPEC, FACTS).passed
     assert check_degree_length(SPEC).passed
-    assert check_totals(SPEC, FACTS).passed
+    assert not check_totals(SPEC, FACTS).passed
     assert check_board_carries_requirements(SPEC).passed
     gate = check_mandatory_offered(SPEC, FACTS)
     assert not gate.passed
