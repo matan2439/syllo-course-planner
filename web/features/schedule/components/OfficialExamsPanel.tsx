@@ -6,6 +6,7 @@ import { examWarnings, DEFAULT_EXAM_GAP_DAYS } from '../../../../shared/planner/
 import { getProgramEntry } from '../../../../shared/programs'
 import { programIdOfBoard } from '../../../../shared/planner/window_board'
 import { fetchOfficialExamDates } from '../../../lib/planner/official-exams-client'
+import { formatOfficialStartGap, officialExamStartGapMinutes, officialExamStartMinute } from '../../../lib/planner/official-exam-gaps'
 import { useLocale } from '../../locale/LocaleProvider'
 
 type Course = { courseId: string; name: string }
@@ -41,7 +42,8 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
   const examId = (e: OfficialExam) => [e.courseId,e.kind,e.date,e.start ?? '',e.groupIds.join(',')].join(':')
   const exams = (data?.courses.flatMap(c=>c.exams)??[]).filter(e=>round==='all'||e.kind===round)
     .sort((a,b)=>(a.date+(a.start??'')).localeCompare(b.date+(b.start??'')))
-  const warningRows = exams.map(e=>({ id:examId(e),courseId:e.courseId,semesterId,date:e.date }))
+  const warningRows = exams.map(e=>({ id:examId(e),courseId:e.courseId,semesterId,date:e.date,exam:e,startMinute:officialExamStartMinute(e) }))
+  const byExamId = new Map(warningRows.map(row=>[row.id,row]))
   const warnings = examWarnings(warningRows,semesterId,minGapDays)
   const flagged = new Set(warnings.flatMap(w=>[w.firstId,w.secondId]))
   const missing = data?.courses.filter(c=>c.status!=='published')??[]
@@ -50,6 +52,11 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
   const activeMonth = month && months.includes(month)?month:months[0]
   const dateLabel = (date:string)=>new Date(date+'T00:00:00Z').toLocaleDateString(locale==='he'?'he-IL':'en-GB',{weekday:'short',day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})
   const roundLabel = (kind: OfficialExam['kind'])=>kind==='a'?t('מועד א׳','Sitting A'):kind==='b'?t('מועד ב׳','Sitting B'):t('מועד אחר','Other sitting')
+  const warningCourseLabel = (exam: OfficialExam) => {
+    const courseName = name(exam.courseId)
+    if (exams.filter(e=>e.courseId===exam.courseId).length<=1) return courseName
+    return `${courseName} (${roundLabel(exam.kind)}, ${t('קבוצות','Groups')} ${exam.groupIds.join(', ')}, ${dateLabel(exam.date)} ${exam.start??t('שעה לא ידועה','Time unknown')})`
+  }
   if (!supported || !courses.length) return null
   return <section className="my-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3" aria-label={t('לוח בחינות רשמי','Official exam calendar')}>
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -69,7 +76,18 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
         <div><span className="font-semibold">{name(e.courseId)}</span> · <bdi>{e.courseId}</bdi><p>{roundLabel(e.kind)} · {t('קבוצות','Groups')} {e.groupIds.join(', ')}</p></div>
         <div><bdi className="font-semibold">{dateLabel(e.date)} {e.start??t('שעה לא ידועה','Time unknown')}</bdi> · <a href={e.sourceUrls[0]} target="_blank" rel="noreferrer noopener" className="underline">{t('מקור','Source')}</a></div>
       </li>)}</ul>}
-      {warnings.map(w=><p key={w.firstId+w.secondId} role="status" className="mt-1 text-xs text-amber-700 dark:text-amber-300">⚠ {name(warningRows.find(e=>e.id===w.firstId)!.courseId)} / {name(warningRows.find(e=>e.id===w.secondId)!.courseId)}: {w.kind==='same_day'?t('באותו יום','Same day'):t(`מרווח של ${w.days} ימים`,`${w.days} days apart`)}</p>)}
+      {warnings.map(w=>{
+        const first = byExamId.get(w.firstId)!
+        const second = byExamId.get(w.secondId)!
+        const studyGap = w.kind==='same_day' ? t('באותו יום','Same day')
+          : w.days===1 ? t('יום אחד בין התאריכים','1 day between dates')
+          : t(`${w.days} ימים בין התאריכים`,`${w.days} days between dates`)
+        const exactGap = formatOfficialStartGap(officialExamStartGapMinutes(first.startMinute,second.startMinute),locale)
+        return <p key={w.firstId+'|'+w.secondId} role="status" className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+          <span aria-hidden="true">⚠ </span><bdi>{warningCourseLabel(first.exam)}</bdi> / <bdi>{warningCourseLabel(second.exam)}</bdi>: {studyGap}
+          <span className="block text-[var(--text-muted)]">{exactGap}</span>
+        </p>
+      })}
       {months.length>0 && <div className="mt-3">
         <div className="flex flex-wrap gap-1">{months.map(m=><button key={m} type="button" className="rounded-md border px-2 py-1 text-xs" aria-pressed={m===activeMonth} onClick={()=>setMonth(m)}>{new Date(m+'-01T00:00:00Z').toLocaleDateString(locale==='he'?'he-IL':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</button>)}</div>
         {activeMonth && <div className="mt-2 grid grid-cols-7 gap-px rounded-md border bg-[var(--border)]" role="grid" aria-label={t('תצוגת בחינות חודשית','Monthly exam calendar')}>
