@@ -113,6 +113,11 @@ export async function fetchOfficialExams(ids: string[], term: Term, fetchImpl: t
 }
 
 export function createOfficialExamsHandler(fetchImpl: typeof fetch = fetch) {
+  // A small warm-instance cache and coalescing prevent repeat requests from
+  // multiplying upstream traffic. This is not a global WAF/rate limit.
+  const cache = new Map<string, {expires: number; data: OfficialExamResponse}>();
+  const inFlight = new Map<string, Promise<OfficialExamResponse>>();
+  const cacheable = (r: OfficialExamResponse) => r.courses.every(c => c.status !== 'unavailable' && c.status !== 'partial');
   return async (req: VercelRequest, res: VercelResponse) => {
     if (req.method !== 'GET') { res.status(405).json({error: 'METHOD_NOT_ALLOWED'}); return; }
     const { program, year, semester, courses } = req.query;
@@ -127,9 +132,34 @@ export function createOfficialExamsHandler(fetchImpl: typeof fetch = fetch) {
     if (!ids.length || ids.length > MAX_COURSES || ids.some(id => !/^\d{4}-\d{4}$/.test(id))) {
       res.status(400).json({error: 'INVALID_COURSES'}); return;
     }
-    const result = await fetchOfficialExams(ids, { year: +year, semester: semester === '1' ? 1 : 2 }, fetchImpl);
-    res.setHeader('Cache-Control', result.courses.some(c => c.status === 'unavailable' || c.status === 'partial') ? 'no-store' : 'public, s-maxage=900');
-    res.status(200).json(result);
+    const key = [year, semester, ids.join(',')].join('|');
+    const saved = cache.get(key);
+    if (saved && saved.expires > Date.now()) {
+      // CDN age must not extend the source freshness window.
+      res.setHeader('Cache-Control', `public, s-maxage=${Math.max(0, Math.floor((saved.expires - Date.now()) / 1000))}`);
+      res.status(200).json(saved.data); return;
+    }
+    cache.delete(key);
+    let pending = inFlight.get(key);
+    if (!pending) {
+      if (inFlight.size >= 4) {
+        res.setHeader('Cache-Control', 'no-store'); res.setHeader('Retry-After', '15');
+        res.status(429).json({error: 'TRY_LATER'}); return;
+      }
+      pending = fetchOfficialExams(ids, { year: +year, semester: semester === '1' ? 1 : 2 }, fetchImpl);
+      inFlight.set(key, pending);
+    }
+    try {
+      const result = await pending;
+      if (cacheable(result)) {
+        if (cache.size >= 128 && !cache.has(key)) cache.delete(cache.keys().next().value!);
+        cache.set(key, {expires: Date.parse(result.checkedAt) + 900_000, data: result});
+      }
+      res.setHeader('Cache-Control', cacheable(result) ? 'public, s-maxage=900' : 'no-store');
+      res.status(200).json(result);
+    } finally {
+      if (inFlight.get(key) === pending) inFlight.delete(key);
+    }
   };
 }
 export default createOfficialExamsHandler();

@@ -33,3 +33,10 @@ Read-only source smoke, 28 Dec 2026: 0542-4220 group 01, 2026/27 A
 ([source](https://ims.tau.ac.il/tal/kr/Bhina_L.aspx?kurs=05424123&kv=01&sem=20262)).
 Both were fetched by the new adapter, not hardcoded into application data.
 Dates may change; the official university system is authoritative.
+
+Warm-instance guard: identical in-flight batches share one request, up to
+four distinct batches may run at once; another receives 429/Retry-After.
+Complete results are cached in a bounded 128-entry map until the original
+15-minute freshness deadline (CDN gets only the remaining lifetime).
+These are local protections, not a guarantee of global rate limits across
+Vercel instances.

@@ -49,3 +49,31 @@ test('unverified request is rejected before fetching and valid response is bound
   expect(res.json).toHaveBeenLastCalledWith(expect.objectContaining({year:2026,semester:1}));
   expect(f).toHaveBeenCalledTimes(3);
 });
+
+test('coalesces identical concurrent lookups and serves complete warm cache without extra official requests',async()=>{
+  const f=jest.fn(fakeFetch);
+  const handler=createOfficialExamsHandler(f as any);
+  const req={method:'GET',query:{program:'mechanical_engineering_2027',year:'2026',semester:'1',courses:id}} as any;
+  const res=()=>({status:jest.fn().mockReturnThis(),json:jest.fn(),setHeader:jest.fn()}) as any;
+  const a=res(),b=res();
+  await Promise.all([handler(req,a),handler(req,b)]);
+  expect(f).toHaveBeenCalledTimes(3);
+  expect(a.json.mock.calls[0][0]).toEqual(b.json.mock.calls[0][0]);
+  await handler(req,res());
+  expect(f).toHaveBeenCalledTimes(3);
+});
+
+test('a warm instance refuses new distinct batches while four are pending',async()=>{
+  let release!:()=>void;
+  const gate=new Promise<void>(r=>release=r);
+  const f=jest.fn(async()=>{await gate;return new Response('',{status:503})});
+  const handler=createOfficialExamsHandler(f as any);
+  const req=(courseId:string)=>({method:'GET',query:{program:'mechanical_engineering_2027',year:'2026',semester:'1',courses:courseId}}) as any;
+  const res=()=>({status:jest.fn().mockReturnThis(),json:jest.fn(),setHeader:jest.fn()}) as any;
+  const running=['0542-0001','0542-0002','0542-0003','0542-0004'].map(x=>handler(req(x),res()));
+  const extra=res();
+  await handler(req('0542-0005'),extra);
+  expect(extra.status).toHaveBeenCalledWith(429);
+  expect(f).toHaveBeenCalledTimes(4);
+  release();await Promise.all(running);
+});
