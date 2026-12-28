@@ -226,7 +226,8 @@ def parse_program_body(body: list[dict]) -> dict:
                 for kurs in sub_rama.get("kurs", []):
                     if (kurs.get("mevutal") or "0") == "1":
                         continue
-                    if (kurs.get("hidekurs") or "").strip():
+                    # TAU renders flag "0" as visible; only literal "1" is hidden.
+                    if kurs.get("hidekurs") == "1":
                         continue
 
                     raw_id = kurs.get("kursshow") or kurs.get("kursid") or ""
@@ -275,7 +276,7 @@ def parse_program_body(body: list[dict]) -> dict:
                 for kurs in sub_rama.get("kurs", []):
                     if (kurs.get("mevutal") or "0") == "1":
                         continue
-                    if (kurs.get("hidekurs") or "").strip():
+                    if kurs.get("hidekurs") == "1":
                         continue
                     rec = _parse_kurs(kurs)
                     rec["category_id"] = category_id
@@ -289,7 +290,7 @@ def parse_program_body(body: list[dict]) -> dict:
                 for kurs in sub_rama.get("kurs", []):
                     if (kurs.get("mevutal") or "0") == "1":
                         continue
-                    if (kurs.get("hidekurs") or "").strip():
+                    if kurs.get("hidekurs") == "1":
                         continue
                     rec = _parse_kurs(kurs)
                     rec["specialization_track_he"] = sub_teurrama
