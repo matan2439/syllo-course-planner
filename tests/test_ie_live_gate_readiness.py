@@ -18,7 +18,10 @@ serves the engineering faculty; 6 ש"ס at 2 ש"ס per course, the same
 universe courses from the official IMS registrar pages, and both window
 boards built through ``degree.py build --offline`` as generic data. The
 nested 15-inside-24 minimum no longer double-counts in ``check_totals``.
-Still missing before live: assessment data (0/38 mandatory), the four
+Assessment mapped 2026-12-28 from the official IMS syllabus pages:
+33/38 mandatory carry syllabus_assessment_he (facts + both boards);
+five have no published תשפ"ז syllabus yet (pinned below). Still
+missing before live: those five assessments, the four
 mandatory courses timetabled opposite the program structure, the
 152-vs-144 mandatory-hours source inconsistency, eight unenforced rules
 (six of them faculty-wide rules ME also leaves unenforced), the English
@@ -102,6 +105,20 @@ KNOWN_GAPS = {
 # on exactly these four until the source disagreement is resolved.
 KNOWN_OPPOSITE_SEMESTER_MANDATORY = {
     "0571-2804", "0571-3802", "0571-2119", "0571-3137",
+}
+
+# Mandatory courses with no assessment datum (5 of 38). The other 33 closed
+# 2026-12-28 from their official TAU 2026 syllabus pages (IMS Syllabus_L,
+# group 01 -- the syllabus_url in the facts snapshot), read through the
+# existing syllabus parser into facts ims.syllabus_assessment_he and carried
+# to both boards, like CS 19/19 (#264). The five below remain because TAU has
+# not published their תשפ"ז syllabus yet (IMS page: "טרם פורסם הסילבוס",
+# checked 2026-12-28 for groups 01-03). What closes each: TAU publishing
+# that syllabus page, then the same pipeline. Do not infer an assessment
+# from the course name/type, and do not substitute a previous year's
+# syllabus as this year's datum.
+KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
+    "0571-2122", "0571-3134", "0571-3802", "0571-4117", "0571-4152",
 }
 
 
@@ -289,7 +306,8 @@ def test_boards_carry_the_spec_as_generic_data():
     --offline from spec + facts + evidence names, like CS: early years
     1-2 (23 mandatory), main years 3-4 (15 mandatory), repository =
     26 cluster courses + 88 שאר רוח, categories/minimums carried exact.
-    Assessment is the pinned gap: 0/38 mandatory carry a datum."""
+    Assessment: 33/38 mandatory carry syllabus_assessment_he; the five
+    unpublished-syllabus courses are pinned exact-set below."""
     spec = _spec()
     assert check_board_carries_requirements(spec).passed
     main, early = _board("board"), _board("early_years")
@@ -325,3 +343,37 @@ def test_boards_carry_the_spec_as_generic_data():
     assert not early_result.passed
     assert {p.split(":")[1].strip() for p in early_result.problems} == \
         KNOWN_OPPOSITE_SEMESTER_MANDATORY
+
+
+def test_mandatory_courses_carry_official_syllabus_assessment():
+    """33/38 mandatory courses carry syllabus_assessment_he read from their
+    official IMS syllabus pages (year 2026, group 01), stored in the facts
+    snapshot and carried to both boards; board and facts agree exactly.
+    The five without a published תשפ"ז syllabus stay explicitly unknown
+    (pinned exact-set above) -- nothing is inferred from a course name or
+    type, and category/שאר רוח assessment stays unknown."""
+    spec = _spec()
+    mandatory = {m.course_id for m in spec.mandatory_courses}
+    assert len(mandatory) == 38
+    facts = load_program_facts(2026, "8913")
+    placed = {}
+    for key in ("board", "early_years"):
+        for sem in _board(key)["semesters"]:
+            for course in sem["courses"]:
+                placed[course["course_id"]] = course
+    assert set(placed) == mandatory
+    with_assessment = {
+        cid for cid, course in placed.items()
+        if (course.get("syllabus_assessment_he") or "").strip()
+        or course.get("assessment_type")
+    }
+    assert mandatory - with_assessment == KNOWN_MANDATORY_WITHOUT_ASSESSMENT
+    assert len(with_assessment) == 33
+    for cid in with_assessment:
+        ims = facts[cid]["ims"]
+        assert ims.get("syllabus_assessment_he") == \
+            placed[cid]["syllabus_assessment_he"], cid
+        assert placed[cid].get("syllabus_url") == ims.get("syllabus_url"), cid
+    for cid in KNOWN_MANDATORY_WITHOUT_ASSESSMENT:
+        assert not (facts[cid]["ims"].get("syllabus_assessment_he")), cid
+        assert not placed[cid].get("syllabus_assessment_he"), cid
