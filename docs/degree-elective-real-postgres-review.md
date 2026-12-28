@@ -1,0 +1,42 @@
+# Independent-backend PostgreSQL rehearsal (review only)
+
+The stacked #305 PGlite proof provided real SQL constraints/rollback but
+used one connection. This follow-up reuses the exact same synthetic
+`reviewAdmit` and real repository CAS transition under separate PostgreSQL
+sessions. It is not a runtime adapter or registered database migration.
+
+Local scratch PostgreSQL 16.16 binary and initdb were verified, but the
+cloud sandbox did not permit creation of a private Unix-domain socket:
+`Operation not permitted`. The server shut down. No local alternate bind
+or permission bypass was attempted.
+
+The narrowly triggered workflow uses an official disposable `postgres:16`
+GitHub Actions service, fixed synthetic database/user, no secrets,
+customer database URL or production migrations. The test is disabled by
+default and additionally refuses a non-local/non-synthetic target; each
+run creates its own random isolated schema. Exactly three separate
+backend sessions are used: two writers and one observer. The test-only
+barrier after the first claim insertion holds the canonical scope lock
+and allows the observer to verify `pg_blocking_pids(waiter)` contains the
+first backend's PID before releasing the transaction.
+
+The independent-session tests demand:
+- A commit winning one canonical claim and one version, while the actual
+  waiting contender receives `already_claimed`; exact replay unchanged.
+- A synthetic failure after claim insertion while the other backend is
+  actually waiting. The waiting backend then wins, with one claim and
+  no orphan board/version from the rolled-back transaction.
+- No mutation on stale board version/status revision, unknown/unverified
+  status or unverified placement; existing historical duplicate saved
+  boards remain byte/JSON-equal and no claim is invented.
+- Another owner and institution can commit while the first canonical
+  scope is locked, proving the scope is not a global admission lock.
+
+The existing ME compulsory alternative and annual-span cases remain
+outside the voluntary single-elective scope. The existing #305 tests
+continue to cover their preservation, not to change them.
+
+Local focused verification: **43 tests passed, 5 real-PostgreSQL tests
+skipped** because the cloud local socket was unavailable. This is not an
+actual independent-session pass; workflow result must be verified before
+claiming that. No production data, status, runtime mounting or deployment.
