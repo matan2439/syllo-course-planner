@@ -373,86 +373,9 @@
           "official_data_year": 2026,
           "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
           "name_en": "Introduction to Deep Learning"
-        },
-        {
-          "course_id": "0571-4152",
-          "name_he": "מעבדה בייצור משולב מחשב (Cim)",
-          "weekly_hours": 3,
-          "difficulty_score": null,
-          "difficulty_level": null,
-          "workload_score": null,
-          "conceptual_complexity_score": null,
-          "prerequisite_depth_score": null,
-          "assessment_intensity_score": null,
-          "difficulty_confidence": null,
-          "course_type": "mandatory",
-          "prerequisites": [],
-          "prerequisite_details": [],
-          "instructor_uncertainty": {
-            "current_lecturers": [],
-            "historical_lecturers": [],
-            "instructor_uncertainty_score": 0.4,
-            "instructor_notes": null,
-            "instructor_changed_warning": false,
-            "warnings": [
-              "מרצה הסמסטר לא ידוע"
-            ]
-          },
-          "grade_signal": null,
-          "locked_by_user": true,
-          "allowed_semesters": [
-            "year_3_semester_a",
-            "year_3_semester_b"
-          ],
-          "recommended_semester": null,
-          "locked_by_default": true,
-          "placement_rule": "choose_one_allowed_semester",
-          "is_mandatory": true,
-          "placement_policy": "flexible",
-          "program_allowed_semesters": [
-            "year_3_semester_a",
-            "year_3_semester_b"
-          ],
-          "offered_semesters": [
-            "A",
-            "B"
-          ],
-          "effective_allowed_semesters": [
-            "year_3_semester_a",
-            "year_3_semester_b"
-          ],
-          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
-          "offering_source_confidence": "high",
-          "needs_verification": false,
-          "source_note": "",
-          "source": "program",
-          "data_quality": {
-            "has_weekly_hours": true,
-            "has_semester_data": true,
-            "has_difficulty_score": false,
-            "placement_confidence": "high"
-          },
-          "warnings": [],
-          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714152&year=2026",
-          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026",
-          "syllabus_links": [
-            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026"
-          ],
-          "source_urls": [],
-          "program_category_id": null,
-          "program_category_name_he": null,
-          "needs_category_review": false,
-          "validation_status": "ok",
-          "validation_errors": [],
-          "offered_in_year": true,
-          "credits": 2,
-          "weekly_hours_source": "tau_program_2026",
-          "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026,
-          "name_en": "Computer Integrated Manufacturing Lab."
         }
       ],
-      "total_weekly_hours": 19.0,
+      "total_weekly_hours": 16.0,
       "average_difficulty": null,
       "warnings": []
     },
@@ -832,9 +755,86 @@
           "official_data_year": 2026,
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "name_en": "Computerized Production Systems"
+        },
+        {
+          "course_id": "0571-4152",
+          "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "choose_one_allowed_semester",
+          "is_mandatory": true,
+          "placement_policy": "flexible",
+          "program_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714152&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "credits": 2,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Computer Integrated Manufacturing Lab."
         }
       ],
-      "total_weekly_hours": 17.0,
+      "total_weekly_hours": 20.0,
       "average_difficulty": null,
       "warnings": []
     },
@@ -6449,7 +6449,172 @@
         "name_en": "The Experience of the Self in the Digital World"
       }
     ],
-    "board_data_version": "95a39079d3beb594"
+    "degree_rules": [
+      {
+        "rule_id": "load-min-75pct-approval",
+        "kind": "load_limit",
+        "course_ids": [],
+        "params": {
+          "default_load": "full program",
+          "min_load_fraction_without_approval": 0.75,
+          "approval": "track head or the track's representative on the student-affairs committee"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:c98cf96bbac2",
+          "pdf:b6a7c762f8db:9e804bec0268",
+          "pdf:b6a7c762f8db:d2ab4ad7ad22"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): the normal format is a full program and the student may set their own pace, but studying less than 75% of a full load needs a request to the track head. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "duration-8-semesters",
+        "kind": "study_duration",
+        "course_ids": [],
+        "params": {
+          "semesters": 8,
+          "years": 4,
+          "nine_semester_programs": [
+            "הנדסה מכנית וביו טכנולוגיה ימית",
+            "הנדסה מכנית ומדעי כדור הארץ בהדגש לימודי סביבה",
+            "מדע והנדסה של חומרים וכימיה"
+          ]
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:4c0e7bbf7f85"
+        ],
+        "enforced_by": "board",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): the bachelor's degree lasts eight semesters (four years); the nine-semester (4.5-year) exception names the double programs ME+Marine Biotechnology, ME+Earth Sciences (environment) and Materials+Chemistry, not this single-major program (whose program tree lists years א-ד). The IE boards cover exactly years 1-2 + 3-4 (8 semesters), like ME/EE, so the board enforces the bound."
+      },
+      {
+        "rule_id": "duration-extension",
+        "kind": "study_duration",
+        "course_ids": [],
+        "params": {
+          "extension_years": 1,
+          "approval": "teaching committee",
+          "further_extension": "exceptional cases",
+          "eligible_student_extension_semesters": 2
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:2c55f8e62f65",
+          "pdf:b6a7c762f8db:fa9621ee17ed",
+          "pdf:b6a7c762f8db:25501ba6d27c"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1, p13): a student may extend the degree by one more year with the teaching committee's approval (further extension in exceptional cases); a pregnancy/parenthood-eligible student may extend by up to 2 semesters without extension fees. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "prereq-before-or-concurrent",
+        "kind": "prerequisite_policy",
+        "course_ids": [],
+        "params": {
+          "prerequisite_may_be_concurrent": true,
+          "satisfied_by": "attending the prerequisite course and being eligible for its exam"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:7634a7906a00",
+          "pdf:b6a7c762f8db:edbdff08434b"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): a prerequisite (קורס קדם) is taken before or in parallel with the course; meeting it means attending the prerequisite and being eligible for its exam (not passing it). The board records carry prerequisite data but no planner check applies this before-or-parallel semantics."
+      },
+      {
+        "rule_id": "year-progression",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "rule": "no course of a later program year before completing every course of the current year and meeting the prerequisites"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:8f2f27662fd8"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "graduate-courses-max-2-per-semester",
+        "kind": "load_limit",
+        "course_ids": [],
+        "params": {
+          "course_level": "graduate (תואר שני)",
+          "max_per_semester": 2,
+          "requires": [
+            "high grade average set by the teaching committee",
+            "track head approval"
+          ]
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:5ae1d62a780a",
+          "pdf:b6a7c762f8db:c87be0e77dbf",
+          "pdf:b6a7c762f8db:b733c0860f49",
+          "pdf:b6a7c762f8db:e603457c9e68"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p2): an undergraduate may take graduate courses only with a high average and the track head's approval, and never more than two graduate courses per semester. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "prereq-conditional-reserve-or-eligible-student",
+        "kind": "prerequisite_policy",
+        "course_ids": [],
+        "params": {
+          "applies_to": [
+            "active reserve duty",
+            "pregnancy/parenthood-eligible student"
+          ],
+          "rule": "may take the advanced course (course and exam) conditionally until the prerequisite course obligations are completed"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:f665b874be18",
+          "pdf:b6a7c762f8db:fd326875a551"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses."
+      },
+      {
+        "rule_id": "concurrent-0571-4126-0571-4152",
+        "kind": "same_semester",
+        "course_ids": [
+          "0571-4126",
+          "0571-4152"
+        ],
+        "params": {
+          "semesters": [
+            5,
+            6
+          ],
+          "cohort_split": "half the class in semester 5, half in semester 6"
+        },
+        "source_ids": [
+          "tau:8913:2026:rama:10:kurs:0571-4126:hearakurs:8c6e1d71ffda",
+          "tau:8913:2026:rama:10:kurs:0571-4152:hearakurs:5a76801c4041",
+          "tau:8913:2026:rama:11:kurs:0571-4126:hearakurs:8c6e1d71ffda",
+          "tau:8913:2026:rama:11:kurs:0571-4152:hearakurs:5a76801c4041"
+        ],
+        "enforced_by": "none",
+        "note": "Official program tree (year 3, both semesters): 0571-4126 and 0571-4152 must be studied together; half the cohort is assigned semester 5 and half semester 6. The same_semester evaluator rejects split or out-of-window placements, and the draft board builder co-locates them in a shared permitted semester. The individual cohort assignment is unknown; cohort_split remains unmodeled and the rule remains enforced_by=none until all of its conditions can be certified."
+      },
+      {
+        "rule_id": "year-faculty-elective-nano-satellites",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "years": [
+            4
+          ],
+          "credits": 3,
+          "admission_interview": true,
+          "counts_against": "elective cluster quota",
+          "course_name_as_printed": "ננו לווינים"
+        },
+        "source_ids": [
+          "tau:8913:2026:rama:25:hesber:07c06e65a526"
+        ],
+        "enforced_by": "none",
+        "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
+      }
+    ],
+    "board_data_version": "6475cc95fbbc1471"
   },
   "summary": {
     "total_courses": 15,

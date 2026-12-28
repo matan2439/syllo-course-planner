@@ -169,6 +169,11 @@ def window_rules(late_rules: list[dict], window_years: list[int],
         kind = rule.get("kind")
         if kind in ("mutually_exclusive", "year_restriction", "offering_window"):
             kept.append(rule)
+        elif kind == "same_semester":
+            group = set(rule.get("course_ids") or [])
+            permitted = set((rule.get("params") or {}).get("semesters") or [])
+            if len(group) >= 2 and group <= placeable_course_ids and permitted & window_ordinals:
+                kept.append(rule)
         elif kind == "cohort_restriction":
             params = rule.get("params") or {}
             explicit = set(params.get("semesters") or [])

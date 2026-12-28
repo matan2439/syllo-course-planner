@@ -1,0 +1,2808 @@
+{
+  "semesters": [
+    {
+      "semester_id": "year_3_semester_a",
+      "display_name": "Year 3 — Semester A",
+      "courses": [
+        {
+          "course_id": "0571-2901",
+          "name_he": "כתיבה טכנית",
+          "weekly_hours": 1,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712901&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571290101&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571290101&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מטרת הקורס היא להקנות מושגים הקשורים לכתיבה של עבודות ומחקרים אקדמיים, תוך רכישת מיומנות בכתיבת עבודה אקדמית. גולת הכותרת של למידה לקראת תואר ראשון הינה הגשת עבודת מחקר מבוססת, המסכמת ומציגה את המיומנויות התיאורטיות והמתודולוגיות שרכשו התלמידים במהלך לימודיהם. במהלך הקורס יכירו הסטודנטים את כללי הכתיבה וארגונו של החומר המדעי: החל במקורות ראשוניים ומשניים עד לכתיבת סינתזה מדעית עיונית, וכן להקנות מושגים בעולם המחקר, ורכישת מיומנות בכתיבת עבודה אקדמית. הקורס יעמוד על השפה האקדמית וכליה כשפה בינלאומית. בקורס נעמוד על ייחודה של הכתיבה האקדמית: מטרותיה ודרכי ארגונה וכתיבתה. שיטות כתיבה, אסטרטגיות כתיבה, ארגון החומר והבאתו לכדי חיבור אחיד. במהלך הקורס יתמודדו התלמידים עם קריאת מקורות בעברית ובאנגלית, הפעלת קריאה ביקורתית ותרגול כתיבה.",
+          "credits": 1,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Technical Writing Discrete events"
+        },
+        {
+          "course_id": "0571-3110",
+          "name_he": "סימולציה",
+          "weekly_hours": 3.5,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713110&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571311001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571311001&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Simulation"
+        },
+        {
+          "course_id": "0571-3123",
+          "name_he": "ניתוח מערכות מלאי",
+          "weekly_hours": 4.5,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713123&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312301&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 4,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Analysis of Production Systems"
+        },
+        {
+          "course_id": "0571-3136",
+          "name_he": "הבטים קוגניטיביים בהנדסת גורמי אנוש",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713136&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313601&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313601&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Cognitive Aspects in Human Factor Engineering"
+        },
+        {
+          "course_id": "0571-4182",
+          "name_he": "מבוא ללמידה עמוקה",
+          "weekly_hours": 4,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714182&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418201&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+          "credits": 4,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Introduction to Deep Learning"
+        }
+      ],
+      "total_weekly_hours": 16.0,
+      "average_difficulty": null,
+      "warnings": []
+    },
+    {
+      "semester_id": "year_3_semester_b",
+      "display_name": "Year 3 — Semester B",
+      "courses": [
+        {
+          "course_id": "0571-2122",
+          "name_he": "התנהגות ארגונית",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712122&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212201&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Organizational Behavior"
+        },
+        {
+          "course_id": "0571-3124",
+          "name_he": "ניתוח מערכות ייצור",
+          "weekly_hours": 4.5,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713124&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571312401&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 4,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Analysis of Production System"
+        },
+        {
+          "course_id": "0571-3135",
+          "name_he": "ניהול פרוייקטים",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713135&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313501&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Project"
+        },
+        {
+          "course_id": "0571-4173",
+          "name_he": "תורת המשחקים ויישומיה",
+          "weekly_hours": 4.5,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714173&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417301&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 4,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Game Theory and Its Applications"
+        },
+        {
+          "course_id": "0571-4126",
+          "name_he": "מערכות ייצור ממוחשבות",
+          "weekly_hours": 2,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "choose_one_allowed_semester",
+          "is_mandatory": true,
+          "placement_policy": "flexible",
+          "program_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714126&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571412601&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571412601&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 2,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Computerized Production Systems"
+        },
+        {
+          "course_id": "0571-4152",
+          "name_he": "מעבדה בייצור משולב מחשב (Cim)",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "choose_one_allowed_semester",
+          "is_mandatory": true,
+          "placement_policy": "flexible",
+          "program_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offered_semesters": [
+            "A",
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_3_semester_a",
+            "year_3_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714152&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415201&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "credits": 2,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Computer Integrated Manufacturing Lab."
+        }
+      ],
+      "total_weekly_hours": 20.0,
+      "average_difficulty": null,
+      "warnings": []
+    },
+    {
+      "semester_id": "year_4_semester_a",
+      "display_name": "Year 4 — Semester A",
+      "courses": [
+        {
+          "course_id": "0571-3134",
+          "name_he": "ניטור סטטיסטי וזיהוי אנומליות",
+          "weekly_hours": 4,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713134&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313401&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "credits": 4,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Statistical Monitoring and Anomaly Detection"
+        },
+        {
+          "course_id": "0571-4107",
+          "name_he": "פרוייקט 1",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714107&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571410701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571410701&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Project (1)"
+        },
+        {
+          "course_id": "0571-4117",
+          "name_he": "תכן מפעלים",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offered_semesters": [
+            "A"
+          ],
+          "effective_allowed_semesters": [
+            "year_4_semester_a"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714117&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411701&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Facilities Design"
+        }
+      ],
+      "total_weekly_hours": 10,
+      "average_difficulty": null,
+      "warnings": []
+    },
+    {
+      "semester_id": "year_4_semester_b",
+      "display_name": "Year 4 — Semester B",
+      "courses": [
+        {
+          "course_id": "0571-4116",
+          "name_he": "פרוייקט 2",
+          "weekly_hours": 3,
+          "difficulty_score": null,
+          "difficulty_level": null,
+          "workload_score": null,
+          "conceptual_complexity_score": null,
+          "prerequisite_depth_score": null,
+          "assessment_intensity_score": null,
+          "difficulty_confidence": null,
+          "course_type": "mandatory",
+          "prerequisites": [],
+          "prerequisite_details": [],
+          "instructor_uncertainty": {
+            "current_lecturers": [],
+            "historical_lecturers": [],
+            "instructor_uncertainty_score": 0.4,
+            "instructor_notes": null,
+            "instructor_changed_warning": false,
+            "warnings": [
+              "מרצה הסמסטר לא ידוע"
+            ]
+          },
+          "grade_signal": null,
+          "locked_by_user": true,
+          "allowed_semesters": [
+            "year_4_semester_b"
+          ],
+          "recommended_semester": null,
+          "locked_by_default": true,
+          "placement_rule": "fixed_semester",
+          "is_mandatory": true,
+          "placement_policy": "fixed",
+          "program_allowed_semesters": [
+            "year_4_semester_b"
+          ],
+          "offered_semesters": [
+            "B"
+          ],
+          "effective_allowed_semesters": [
+            "year_4_semester_b"
+          ],
+          "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+          "offering_source_confidence": "high",
+          "needs_verification": false,
+          "source_note": "",
+          "source": "program",
+          "data_quality": {
+            "has_weekly_hours": true,
+            "has_semester_data": true,
+            "has_difficulty_score": false,
+            "placement_confidence": "high"
+          },
+          "warnings": [],
+          "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714116&year=2026",
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411601&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571411601&year=2026"
+          ],
+          "source_urls": [],
+          "program_category_id": null,
+          "program_category_name_he": null,
+          "needs_category_review": false,
+          "validation_status": "ok",
+          "validation_errors": [],
+          "offered_in_year": true,
+          "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "credits": 3,
+          "weekly_hours_source": "tau_program_2026",
+          "syllabus_ai_analysis_status": "pending",
+          "official_data_year": 2026,
+          "name_en": "Project (2)"
+        }
+      ],
+      "total_weekly_hours": 3,
+      "average_difficulty": null,
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "metadata": {
+    "total_courses": 15,
+    "start_year": 3,
+    "completed_course_ids": [],
+    "board_validation": {
+      "valid": true,
+      "invalid_count": 0,
+      "error_count": 0
+    },
+    "program_requirements_validation": {
+      "valid": false,
+      "total_required_hours": 182,
+      "planned_hours": 49.0,
+      "unknown_hours_courses": 0,
+      "remaining_hours": 133.0,
+      "core_courses_total_min": null,
+      "core_courses_selected": null,
+      "core_courses_satisfied": null,
+      "category_results": [
+        {
+          "category_id": "operations_systems",
+          "name_he": "מקבץ תפעול מערכות",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "selected_courses": [],
+          "selected_count": 0,
+          "satisfied": true,
+          "missing_count": 0
+        },
+        {
+          "category_id": "management",
+          "name_he": "מקבץ ניהול",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "selected_courses": [],
+          "selected_count": 0,
+          "satisfied": true,
+          "missing_count": 0
+        },
+        {
+          "category_id": "information_systems",
+          "name_he": "מקבץ מערכות מידע",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "selected_courses": [],
+          "selected_count": 0,
+          "satisfied": true,
+          "missing_count": 0
+        },
+        {
+          "category_id": "elective_clusters",
+          "name_he": "מקבצי בחירה — סה\"כ",
+          "min_courses": 0,
+          "min_credits": 24.0,
+          "selected_credits": 0,
+          "missing_credits": 24.0,
+          "needs_review": false,
+          "is_core": false,
+          "selected_courses": [],
+          "selected_count": 0,
+          "satisfied": false,
+          "missing_count": 0
+        },
+        {
+          "category_id": "elective_clusters_core",
+          "name_he": "מקבצי בחירה — קורסי ליבה",
+          "min_courses": 0,
+          "min_credits": 15.0,
+          "selected_credits": 0,
+          "missing_credits": 15.0,
+          "needs_review": false,
+          "is_core": false,
+          "selected_courses": [],
+          "selected_count": 0,
+          "satisfied": false,
+          "missing_count": 0
+        }
+      ],
+      "missing_mandatory_courses": [],
+      "missing_required_categories": [
+        "elective_clusters",
+        "elective_clusters_core"
+      ],
+      "warnings": [
+        "קטגוריה לא הושלמה: מקבצי בחירה — סה\"כ (0/24 ש\"ס)",
+        "קטגוריה לא הושלמה: מקבצי בחירה — קורסי ליבה (0/15 ש\"ס)"
+      ],
+      "explanation": "דרישות לא מסופקות: 2 קטגוריות לא הושלמו"
+    },
+    "program_requirements_categories": {
+      "total_required_hours": 182,
+      "program_name_he": "תוכנית חד-חוגית בהנדסת תעשייה וניהול",
+      "core_courses_total_min": null,
+      "mandatory_course_ids": [],
+      "other_category_label": "לא משויך לתוכנית הנבחרת",
+      "categories": [
+        {
+          "group": "clusters",
+          "category_id": "operations_systems",
+          "name_he": "מקבץ תפעול מערכות",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "course_ids": [
+            "0542-4125",
+            "0542-4422",
+            "0571-4153",
+            "0571-4159",
+            "0571-4164",
+            "0571-4174",
+            "0571-4185",
+            "0571-4193"
+          ]
+        },
+        {
+          "group": "clusters",
+          "category_id": "management",
+          "name_he": "מקבץ ניהול",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "course_ids": [
+            "0571-4138",
+            "0571-4175",
+            "0571-4179",
+            "0571-4191",
+            "0571-4804",
+            "0571-4805",
+            "0571-4808",
+            "0571-4811",
+            "0571-4812"
+          ]
+        },
+        {
+          "group": "clusters",
+          "category_id": "information_systems",
+          "name_he": "מקבץ מערכות מידע",
+          "min_courses": 0,
+          "needs_review": false,
+          "is_core": false,
+          "course_ids": [
+            "0571-4160",
+            "0571-4166",
+            "0571-4172",
+            "0571-4184",
+            "0571-4187",
+            "0571-4188",
+            "0571-4190",
+            "0571-4245",
+            "0571-4813"
+          ]
+        },
+        {
+          "category_id": "elective_clusters",
+          "name_he": "מקבצי בחירה — סה\"כ",
+          "min_courses": 0,
+          "min_credits": 24,
+          "needs_review": false,
+          "is_core": false,
+          "course_ids": [
+            "0542-4125",
+            "0542-4422",
+            "0571-4153",
+            "0571-4159",
+            "0571-4164",
+            "0571-4174",
+            "0571-4185",
+            "0571-4193",
+            "0571-4138",
+            "0571-4175",
+            "0571-4179",
+            "0571-4191",
+            "0571-4804",
+            "0571-4805",
+            "0571-4808",
+            "0571-4811",
+            "0571-4812",
+            "0571-4160",
+            "0571-4166",
+            "0571-4172",
+            "0571-4184",
+            "0571-4187",
+            "0571-4188",
+            "0571-4190",
+            "0571-4245",
+            "0571-4813"
+          ]
+        },
+        {
+          "category_id": "elective_clusters_core",
+          "name_he": "מקבצי בחירה — קורסי ליבה",
+          "min_courses": 0,
+          "min_credits": 15,
+          "needs_review": false,
+          "is_core": false,
+          "course_ids": [
+            "0571-4153",
+            "0571-4164",
+            "0571-4185",
+            "0571-4193",
+            "0571-4138",
+            "0571-4811",
+            "0571-4160",
+            "0571-4166",
+            "0571-4172",
+            "0571-4190"
+          ]
+        }
+      ]
+    },
+    "program_repository_courses": [
+      {
+        "course_id": "0542-4125",
+        "name_he": "מבוא להנדסת סביבה",
+        "weekly_hours": 4,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05424125&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542412501&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542412501&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05424125",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.88,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.78,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 4,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Introduction to Environmental Engineering"
+      },
+      {
+        "course_id": "0542-4422",
+        "name_he": "תכן הנדסי: מבוא ושיטות",
+        "weekly_hours": 4,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05424422&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542442201&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542442201&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05424422",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.94,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.55,
+        "workload_score": 2.78,
+        "conceptual_complexity_score": 2.15,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 4,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Engineering Design: Foundation and Methods"
+      },
+      {
+        "course_id": "0571-4153",
+        "name_he": "ניתוח מערכות לוגיסטיות",
+        "weekly_hours": 3,
+        "offered_semesters": [],
+        "offered_in_year": false,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714153&year=2026",
+        "syllabus_url": null,
+        "syllabus_links": [],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "not_available",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714153",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": null,
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714153&year=2026",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Logistics Systems Analysis"
+      },
+      {
+        "course_id": "0571-4159",
+        "name_he": "מערכות שירות",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714159&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415901&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571415901&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714159",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Service Systems"
+      },
+      {
+        "course_id": "0571-4164",
+        "name_he": "מודלים כמותיים של ביצועי אנוש",
+        "weekly_hours": 3,
+        "offered_semesters": [],
+        "offered_in_year": false,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714164&year=2026",
+        "syllabus_url": null,
+        "syllabus_links": [],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "not_available",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714164",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.85,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.55,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.3,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": null,
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714164&year=2026",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Quantitative Models of Human Performance"
+      },
+      {
+        "course_id": "0571-4174",
+        "name_he": "תיכון וחשיבה המצאתית",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714174&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417401&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417401&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714174",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Design Methods and Inventive Thinking for Engineers"
+      },
+      {
+        "course_id": "0571-4185",
+        "name_he": "כלים ויישומים לניתוח סדרות עתיות",
+        "weekly_hours": 4,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714185&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418501&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418501&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714185",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.88,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.78,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Time Series Analysis ? Methods and Applications"
+      },
+      {
+        "course_id": "0571-4193",
+        "name_he": "לוגיסטיקה הומניטרית",
+        "weekly_hours": 3,
+        "offered_semesters": [],
+        "offered_in_year": false,
+        "category_id": "operations_systems",
+        "program_category_name_he": "מקבץ תפעול מערכות",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714193&year=2026",
+        "syllabus_url": null,
+        "syllabus_links": [],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "not_available",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714193",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": null,
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714193&year=2026",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Humanitarian Logistics"
+      },
+      {
+        "course_id": "0571-4138",
+        "name_he": "ניתוח החלטות",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714138&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571413801&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571413801&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714138",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Decision Analysis"
+      },
+      {
+        "course_id": "0571-4175",
+        "name_he": "ניהול משאבי אנוש",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714175&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417501&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417501&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714175",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Human Resources"
+      },
+      {
+        "course_id": "0571-4179",
+        "name_he": "אתיקת נתונים",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714179&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417901&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417901&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714179",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Data Ethics"
+      },
+      {
+        "course_id": "0571-4191",
+        "name_he": "ניתוח מכרזים ושווקים",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714191&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419101&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419101&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714191",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Auctions & Markets Analysis"
+      },
+      {
+        "course_id": "0571-4804",
+        "name_he": "מימון חברות",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714804&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480401&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480401&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714804",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Corporate Finance"
+      },
+      {
+        "course_id": "0571-4805",
+        "name_he": "מבוא לשיווק",
+        "weekly_hours": 3,
+        "offered_semesters": [],
+        "offered_in_year": false,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714805&year=2026",
+        "syllabus_url": null,
+        "syllabus_links": [],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "not_available",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714805",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": null,
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714805&year=2026",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Introduction to Marketing"
+      },
+      {
+        "course_id": "0571-4808",
+        "name_he": "דיני עסקים",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714808&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480801&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571480801&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714808",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Business"
+      },
+      {
+        "course_id": "0571-4811",
+        "name_he": "הנדסת התנהגות",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714811&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481101&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481101&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714811",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Behavior Engineering"
+      },
+      {
+        "course_id": "0571-4812",
+        "name_he": "הנדסה שיווקית ומחקר שוק כמותי",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "management",
+        "program_category_name_he": "מקבץ ניהול",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714812&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481201&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481201&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714812",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Marketing Engineering and Quantitative Market Research"
+      },
+      {
+        "course_id": "0571-4160",
+        "name_he": "איחזור מידע ומערכות המלצה",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714160&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416001&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416001&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714160",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Information Retrieval and Recommender Systems"
+      },
+      {
+        "course_id": "0571-4166",
+        "name_he": "תכן והערכה של ממשק אדם-מחשב",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714166&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416601&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416601&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714166",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.8,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.55,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.15,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Human-Computer Interface Design and Evaluation"
+      },
+      {
+        "course_id": "0571-4172",
+        "name_he": "הנדסת נתוני עתק",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714172&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417201&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571417201&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714172",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Big Data Engineering"
+      },
+      {
+        "course_id": "0571-4184",
+        "name_he": "יישומי למידה עמוקה",
+        "weekly_hours": 4,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714184&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418401&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418401&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714184",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.88,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.78,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 4,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Deep Learning Applications"
+      },
+      {
+        "course_id": "0571-4187",
+        "name_he": "הנדסת נתונים מרחביים",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714187&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418701&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418701&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714187",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Spatial Data Engineering"
+      },
+      {
+        "course_id": "0571-4188",
+        "name_he": "ויזואליזציה",
+        "weekly_hours": 2,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714188&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418801&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571418801&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714188",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.62,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 1.89,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Information Visualization"
+      },
+      {
+        "course_id": "0571-4190",
+        "name_he": "מבוא לסטטיסטיקה במימדים גבוהים",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "A"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714190&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419001&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571419001&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714190",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.8,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.55,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.15,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_a",
+          "year_4_semester_a"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Introduction to High Dimensional Statistics,"
+      },
+      {
+        "course_id": "0571-4245",
+        "name_he": "רשתות מורכבות",
+        "weekly_hours": 3,
+        "offered_semesters": [],
+        "offered_in_year": false,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714245&year=2026",
+        "syllabus_url": null,
+        "syllabus_links": [],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "not_available",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714245",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 3,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": null,
+        "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714245&year=2026",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Complex Networks"
+      },
+      {
+        "course_id": "0571-4813",
+        "name_he": "בינה מלאכותית יישומית למערכות הנדסיות",
+        "weekly_hours": 3,
+        "offered_semesters": [
+          "B"
+        ],
+        "offered_in_year": true,
+        "category_id": "information_systems",
+        "program_category_name_he": "מקבץ מערכות מידע",
+        "source": "program_json",
+        "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714813&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481301&year=2026",
+        "syllabus_links": [
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571481301&year=2026"
+        ],
+        "detail_source_type": "tau_program_expanded_row",
+        "official_details_available": true,
+        "assessment_type": null,
+        "assessment_text_raw": null,
+        "assessment_analysis_status": "not_available",
+        "assessment_ai_notes": null,
+        "syllabus_text_available": false,
+        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_topics": [],
+        "syllabus_ai_complexity_notes": null,
+        "tau_factor_lookup_id": "05714813",
+        "tau_factor_status": "not_started",
+        "tau_factor_avg_grade": null,
+        "tau_factor_sample_size": null,
+        "tau_factor_source_url": null,
+        "grade_signal": null,
+        "difficulty_score": 1.75,
+        "difficulty_level": "easy",
+        "difficulty_confidence": 0.5,
+        "workload_score": 2.33,
+        "conceptual_complexity_score": 2.0,
+        "prerequisite_depth_score": 1.0,
+        "assessment_intensity_score": 1.0,
+        "credits": 2,
+        "weekly_hours_source": "tau_program_2026",
+        "effective_allowed_semesters": [
+          "year_3_semester_b",
+          "year_4_semester_b"
+        ],
+        "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
+        "offering_source_confidence": "high",
+        "official_data_year": 2026,
+        "name_en": "Applied Artificial Intelligence for Engineering Systems"
+      }
+    ],
+    "degree_rules": [
+      {
+        "rule_id": "load-min-75pct-approval",
+        "kind": "load_limit",
+        "course_ids": [],
+        "params": {
+          "default_load": "full program",
+          "min_load_fraction_without_approval": 0.75,
+          "approval": "track head or the track's representative on the student-affairs committee"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:c98cf96bbac2",
+          "pdf:b6a7c762f8db:9e804bec0268",
+          "pdf:b6a7c762f8db:d2ab4ad7ad22"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): the normal format is a full program and the student may set their own pace, but studying less than 75% of a full load needs a request to the track head. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "duration-8-semesters",
+        "kind": "study_duration",
+        "course_ids": [],
+        "params": {
+          "semesters": 8,
+          "years": 4,
+          "nine_semester_programs": [
+            "הנדסה מכנית וביו טכנולוגיה ימית",
+            "הנדסה מכנית ומדעי כדור הארץ בהדגש לימודי סביבה",
+            "מדע והנדסה של חומרים וכימיה"
+          ]
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:4c0e7bbf7f85"
+        ],
+        "enforced_by": "board",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): the bachelor's degree lasts eight semesters (four years); the nine-semester (4.5-year) exception names the double programs ME+Marine Biotechnology, ME+Earth Sciences (environment) and Materials+Chemistry, not this single-major program (whose program tree lists years א-ד). The IE boards cover exactly years 1-2 + 3-4 (8 semesters), like ME/EE, so the board enforces the bound."
+      },
+      {
+        "rule_id": "duration-extension",
+        "kind": "study_duration",
+        "course_ids": [],
+        "params": {
+          "extension_years": 1,
+          "approval": "teaching committee",
+          "further_extension": "exceptional cases",
+          "eligible_student_extension_semesters": 2
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:2c55f8e62f65",
+          "pdf:b6a7c762f8db:fa9621ee17ed",
+          "pdf:b6a7c762f8db:25501ba6d27c"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1, p13): a student may extend the degree by one more year with the teaching committee's approval (further extension in exceptional cases); a pregnancy/parenthood-eligible student may extend by up to 2 semesters without extension fees. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "prereq-before-or-concurrent",
+        "kind": "prerequisite_policy",
+        "course_ids": [],
+        "params": {
+          "prerequisite_may_be_concurrent": true,
+          "satisfied_by": "attending the prerequisite course and being eligible for its exam"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:7634a7906a00",
+          "pdf:b6a7c762f8db:edbdff08434b"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p1): a prerequisite (קורס קדם) is taken before or in parallel with the course; meeting it means attending the prerequisite and being eligible for its exam (not passing it). The board records carry prerequisite data but no planner check applies this before-or-parallel semantics."
+      },
+      {
+        "rule_id": "year-progression",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "rule": "no course of a later program year before completing every course of the current year and meeting the prerequisites"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:8f2f27662fd8"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "graduate-courses-max-2-per-semester",
+        "kind": "load_limit",
+        "course_ids": [],
+        "params": {
+          "course_level": "graduate (תואר שני)",
+          "max_per_semester": 2,
+          "requires": [
+            "high grade average set by the teaching committee",
+            "track head approval"
+          ]
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:5ae1d62a780a",
+          "pdf:b6a7c762f8db:c87be0e77dbf",
+          "pdf:b6a7c762f8db:b733c0860f49",
+          "pdf:b6a7c762f8db:e603457c9e68"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p2): an undergraduate may take graduate courses only with a high average and the track head's approval, and never more than two graduate courses per semester. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "prereq-conditional-reserve-or-eligible-student",
+        "kind": "prerequisite_policy",
+        "course_ids": [],
+        "params": {
+          "applies_to": [
+            "active reserve duty",
+            "pregnancy/parenthood-eligible student"
+          ],
+          "rule": "may take the advanced course (course and exam) conditionally until the prerequisite course obligations are completed"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:f665b874be18",
+          "pdf:b6a7c762f8db:fd326875a551"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses."
+      },
+      {
+        "rule_id": "concurrent-0571-4126-0571-4152",
+        "kind": "same_semester",
+        "course_ids": [
+          "0571-4126",
+          "0571-4152"
+        ],
+        "params": {
+          "semesters": [
+            5,
+            6
+          ],
+          "cohort_split": "half the class in semester 5, half in semester 6"
+        },
+        "source_ids": [
+          "tau:8913:2026:rama:10:kurs:0571-4126:hearakurs:8c6e1d71ffda",
+          "tau:8913:2026:rama:10:kurs:0571-4152:hearakurs:5a76801c4041",
+          "tau:8913:2026:rama:11:kurs:0571-4126:hearakurs:8c6e1d71ffda",
+          "tau:8913:2026:rama:11:kurs:0571-4152:hearakurs:5a76801c4041"
+        ],
+        "enforced_by": "none",
+        "note": "Official program tree (year 3, both semesters): 0571-4126 and 0571-4152 must be studied together; half the cohort is assigned semester 5 and half semester 6. The same_semester evaluator rejects split or out-of-window placements, and the draft board builder co-locates them in a shared permitted semester. The individual cohort assignment is unknown; cohort_split remains unmodeled and the rule remains enforced_by=none until all of its conditions can be certified."
+      },
+      {
+        "rule_id": "year-faculty-elective-nano-satellites",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "years": [
+            4
+          ],
+          "credits": 3,
+          "admission_interview": true,
+          "counts_against": "elective cluster quota",
+          "course_name_as_printed": "ננו לווינים"
+        },
+        "source_ids": [
+          "tau:8913:2026:rama:25:hesber:07c06e65a526"
+        ],
+        "enforced_by": "none",
+        "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
+      }
+    ],
+    "board_data_version": "a68c9fa0c12a21eb"
+  },
+  "summary": {
+    "total_courses": 15,
+    "courses_with_missing_hours": 0,
+    "courses_with_unknown_semester": 0,
+    "low_confidence_placements": 0
+  }
+}
