@@ -464,3 +464,20 @@ describe('UnifiedCourseRepository', () => {
     expect(screen.getByRole('combobox', { name: 'מיון בתוך קטגוריה' })).toHaveValue('name')
   })
 })
+
+
+test('discovery-only courses cannot be added or dragged, even when their offered term matches the active board', () => {
+  const add = jest.fn(), switchWindow = jest.fn()
+  render(<UnifiedCourseRepository repo={repo} selectedCourseIds={[]} activeCourseIds={new Set(['0542-4135'])}
+    companionProgramId="mechanical_engineering_2027" companionYearsLabel="ג׳ ואילך" onSwitchToCompanion={switchWindow}
+    semesterDestinations={semesterDestinations} onRequestAdd={add} />)
+  const otherCard = screen.getByText('בקרה מודרנית').closest('[data-drag-card]') as HTMLElement
+  expect(otherCard).toHaveAttribute('draggable', 'false')
+  expect(within(otherCard).queryByText('הוסף לסמסטר…')).not.toBeInTheDocument()
+  const switchButton = within(otherCard).getByRole('button', { name: 'עברו לשנים המתאימות לקורס בקרה מודרנית' })
+  fireEvent.click(switchButton)
+  expect(switchWindow).toHaveBeenCalledTimes(1)
+  expect(add).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'הוסף את תכן תרמי מתקדם אל שנה ג׳ — סמסטר א׳' }))
+  expect(add).toHaveBeenCalledWith('0542-4135', 'year_3_semester_a')
+})
