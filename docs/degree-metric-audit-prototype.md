@@ -89,3 +89,34 @@ Reproduce offline:
 ```sh
 python -m pytest tests/test_degree_metric_audit.py tests/test_degree_checks_consistency.py tests/test_degree_spec.py -q
 ```
+
+
+## Stacked narrow integration (offline gate only)
+
+An optional `DegreeSpec.total_metric` now takes a resolved scope, metric,
+`comparison: "exact"`, and named source evidence. The existing numeric field
+is retained as the exact target only on this explicit path. The legacy
+path (no declaration) is unchanged, including the emitted board/program
+and all existing degree data. The CLI passes the institution/program/year/
+TCID scope from the registry used to read the official facts. The explicit
+gate refuses flat facts without matching caller-supplied provenance and
+never accepts the untyped extra-credits fallback.
+
+An explicit green totals check is permitted only for a forced complete
+selection: mandatory courses and fixed-count entire category pools with no
+credit bounds. Variable pools, group/general/course rules, any unresolved
+source conflicts, duplicate course IDs, missing metrics and unscoped
+category minima/caps cannot use this narrow audit. In particular, none of the
+existing engineering degree specs should be opted in yet. The explicit gate
+does not resolve ambiguous ranges, infer a category metric from a degree
+metric or certify plan feasibility. A separate feasibility layer is needed
+for the elective/group/general/category cases, and a separate typed rule
+contract for normative intervals (not descriptive source ranges).
+
+To prevent silent runtime loss, explicit specs fail the
+`board_carries_requirements` check and cannot be emitted via
+`spec_to_program`. The legacy `courses_known` check remains unchanged and
+may independently fail if it lacks the legacy weighted amount. Do not
+migrate or release explicit specs until metric propagation into course
+facts, boards, validation, planner, progress and user interface is complete
+and each applicable source/cohort rule has been reconciled.
