@@ -1,7 +1,7 @@
 /**
  * GET /api/ai/schedule-groups
  *
- * Two modes, both proxying bid-it's public, unauthenticated endpoints
+ * The two default modes proxy bid-it's public, unauthenticated endpoints
  * server-side (avoids browser CORS and keeps the third-party dependency out
  * of client code):
  *
@@ -11,11 +11,15 @@
  *   ?search=<text>&semester=<1|2>
  *     → course id/name matches from bid-it's full TAU catalog.
  *
+ * mode=official-exams uses a separate TAU official source adapter, sharing this
+ * serverless entrypoint to remain within the existing deployment function limit.
+ *
  * bid-it is NOT an official TAU academic authority — every response carries
  * `source: 'bidit'` and `fetchedAt` so the UI can label it as such. See
  * docs/superpowers/specs/2026-09-10-weekly-timetable-design.md.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import officialExamsHandler from './official-exams';
 import type {
   ScheduleGroup,
   ScheduleGroupsResponse,
@@ -157,6 +161,7 @@ export default async function handler(
   res: VercelResponse,
 ): Promise<void> {
   try {
+    if (req.query?.mode === 'official-exams') { await officialExamsHandler(req, res); return; }
     await _handle(req, res);
   } catch (err) {
     if (!res.headersSent) {

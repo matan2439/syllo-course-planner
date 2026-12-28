@@ -32,7 +32,7 @@ export interface ExamWarning { firstId: string; secondId: string; kind: 'same_da
 /** Default minimum days between two exams before a short-gap warning (the student can change it). */
 export const DEFAULT_EXAM_GAP_DAYS = 3;
 /** A/B sittings of the same course are alternatives, not an exam-load conflict. `semesterId` null = all semesters. */
-export function examWarnings(exams: readonly ManualExam[], semesterId: string | null, minGapDays = DEFAULT_EXAM_GAP_DAYS): ExamWarning[] {
+export function examWarnings<T extends Pick<ManualExam, "id" | "courseId" | "semesterId" | "date">>(exams: readonly T[], semesterId: string | null, minGapDays = DEFAULT_EXAM_GAP_DAYS): ExamWarning[] {
   const scoped = semesterId === null ? [...exams] : exams.filter((exam) => exam.semesterId === semesterId);
   const warnings: ExamWarning[] = [];
   for (let i = 0; i < scoped.length; i++) for (let j = i + 1; j < scoped.length; j++) {

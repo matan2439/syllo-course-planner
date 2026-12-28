@@ -23,6 +23,7 @@ test('edits initial points and actual outcome, keeping final score separate', ()
   render(<Harness />)
   const course = screen.getByRole('group', { name: '1. Fluid mechanics' })
   fireEvent.change(within(course).getByLabelText('Initial points'), { target: { value: '40' } })
+  fireEvent.click(within(course).getByText('Edit group and result'))
   fireEvent.change(within(course).getByLabelText('Student-reported result'), { target: { value: 'rejected' } })
   fireEvent.change(within(course).getByLabelText('Reported final points (optional)'), { target: { value: '65' } })
   expect(onChange.mock.calls.at(-1)?.[0].entries[0]).toMatchObject({ points: 40, outcome: 'rejected', effectivePoints: 65 })
@@ -43,6 +44,7 @@ test('allocation is a reviewable proposal and explicit apply preserves recorded 
 
 test('what-if rejects selected entries without changing the actual draft or final scores', () => {
   render(<Harness />)
+  fireEvent.click(screen.getByText('What-if transfers: what if I am rejected?'))
   fireEvent.click(screen.getByLabelText('Assume rejection: Fluid mechanics'))
   fireEvent.click(screen.getByRole('button', { name: 'Run what-if transfers' }))
   expect(screen.getByTestId('bidding-simulation')).toHaveTextContent('Control: 30')
@@ -51,6 +53,7 @@ test('what-if rejects selected entries without changing the actual draft or fina
 
 test('creates packets with course/group members, reorders and deletes entries', () => {
   render(<Harness />)
+  fireEvent.click(screen.getByText('Add a course or packet manually'))
   fireEvent.click(screen.getByRole('button', { name: 'Add packet' }))
   const packet = screen.getByRole('group', { name: '3. Packet 3' })
   fireEvent.change(within(packet).getByLabelText('Packet course'), { target: { value: '1234' } })
@@ -66,6 +69,7 @@ test('creates packets with course/group members, reorders and deletes entries', 
 test('sharing requires explicit consent, surfaces service errors, and withdraw is available independently', async () => {
   onShare.mockRejectedValueOnce(new Error('Sign in to share.'))
   render(<Harness />)
+  fireEvent.click(screen.getByText('Report and share results with consent'))
   const share = screen.getByRole('button', { name: 'Share completed results' })
   expect(share).toBeDisabled()
   fireEvent.click(screen.getByLabelText(/I consent to contribute/))
@@ -78,6 +82,7 @@ test('sharing requires explicit consent, surfaces service errors, and withdraw i
 
 test('loads contextual history on demand and displays sparse evidence honestly', async () => {
   render(<Harness />)
+  fireEvent.click(screen.getByText('Historical data (optional)'))
   fireEvent.click(screen.getByRole('button', { name: 'Load historical summaries' }))
   await waitFor(() => expect(loadHistory).toHaveBeenCalledWith(expect.objectContaining({ academicYear: 2027, semester: 1, round: 1 })))
   expect(await screen.findByText(/No sufficiently aggregated earlier results/)).toBeInTheDocument()
@@ -86,6 +91,7 @@ test('loads contextual history on demand and displays sparse evidence honestly',
 test('invalid allocation cannot be exported or shared', () => {
   render(<Harness initial={{ ...base(), budget: 1 }} />)
   expect(screen.getByRole('button', { name: 'Copy manual-entry draft' })).toBeDisabled()
+  fireEvent.click(screen.getByText('Report and share results with consent'))
   fireEvent.click(screen.getByLabelText(/I consent to contribute/))
   expect(screen.getByRole('button', { name: 'Share completed results' })).toBeDisabled()
 })
@@ -95,6 +101,7 @@ test('a late history response cannot populate another program or registration ro
   const delayed = jest.fn(() => new Promise<BiddingHistory>((done) => { resolve = done }))
   const props = { courseOptions, draft: base(), onChange, loadHistory: delayed, onShare }
   const view = render(<BiddingPanel {...props} programId="engineering" />)
+  fireEvent.click(screen.getByText('Historical data (optional)'))
   fireEvent.click(screen.getByRole('button', { name: 'Load historical summaries' }))
   view.rerender(<BiddingPanel {...props} programId="science" />)
   resolve(history)
