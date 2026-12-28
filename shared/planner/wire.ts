@@ -380,6 +380,12 @@ export const manualBoardEditRequestSchema = z.discriminatedUnion('operation', [
   manualBoardEditBaseSchema.extend({
     operation: z.literal('move_course'),
     semester_id: z.string().min(1),
+    // Explicit self-reported cohort assignment for the hidden IE pair only.
+    cohort_confirmation: z.object({
+      rule_id: z.string().min(1),
+      assigned_semester_id: z.string().min(1),
+      source: z.literal('student_reported_faculty_assignment'),
+    }).strict().optional(),
   }).strict(),
   // A semester column past the board's own (e.g. year_5_semester_a); removal only while empty.
   manualBoardEditBaseSchema.omit({ course_id: true }).extend({
