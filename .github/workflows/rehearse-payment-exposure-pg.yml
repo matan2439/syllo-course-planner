@@ -1,0 +1,31 @@
+name: Offline payment exposure concurrency
+on:
+  pull_request:
+    branches: [fix/paddle-revenue-evidence-draft]
+    paths:
+      - 'scripts/rehearsals/payment-exposure-pg.ts'
+      - '.github/workflows/rehearse-payment-exposure-pg.yml'
+      - 'api/billing/**'
+      - 'scripts/migrations/revenue_evidence/**'
+permissions:
+  contents: read
+jobs:
+  independent-postgres-backends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Type-check standalone rehearsal
+        run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/payment-exposure-pg.ts
+      - name: Fresh private PostgreSQL cluster (no hosted database, no credentials)
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg="$(find /usr/lib/postgresql -type f -path '*/bin/postgres' | sort -V | tail -n1)"
+          test -x "$pg"
+          node --import tsx scripts/rehearsals/payment-exposure-pg.ts "$(dirname "$pg")"

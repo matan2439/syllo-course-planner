@@ -50,3 +50,30 @@ work but cannot unspend money. Actual cash/remittance proof, approved global
 and per-account exposure, fees/tax/chargeback risk, legacy provider usage
 reconciliation, legal/data retention and database roles remain mandatory.
 No earnings or break-even guarantee is implied.
+
+## Opt-in independent-session PostgreSQL rehearsal
+
+The standalone `scripts/rehearsals/payment-exposure-pg.ts` creates and tears
+down its own disposable PostgreSQL cluster, on a freshly allocated private Unix
+socket directory with no TCP listener. It accepts only a local PostgreSQL
+binary directory (Linux, PostgreSQL 16/17), never a DSN. No application / PG
+environment credentials, actual customer data, or model / Paddle requests are
+used. The strings `production` and USD amounts in fixtures exercise the
+financial branch only; even the observation fetch is injected and synthetic.
+A narrow pull-request CI job targets this unmerged draft branch only.
+
+Run locally after `npm ci` and installing PostgreSQL binaries:
+```
+node --import tsx scripts/rehearsals/payment-exposure-pg.ts /usr/lib/postgresql/16/bin
+```
+The script verifies distinct backend PIDs and uses `pg_blocking_pids()` to prove
+the concurrent sessions actually waited, instead of relying on request timing.
+It covers competing operations, concurrent idempotency, fresh evidence after
+a lock-only writer commits, the actual adjustment processor in both lock
+orders, real failed journal insertion, and a simulated lost acknowledgement
+after the database COMMIT. A failed or unobserved scenario is not a pass.
+
+Local environment initialized PostgreSQL 17.12 but disallowed private socket
+creation, so independent-session execution must be confirmed by CI or a
+permitted local environment. This is not a production test, nor a proof of
+future refunds, provider spending or final cash availability.
