@@ -17,6 +17,8 @@ import { committedBoardView } from './committed_board_view';
 import { resolveRequestOwner } from './auth_session';
 import { loadBoardWithAddedSemesters, saveAddedSemesters } from './student_semesters';
 import { addedSemesterIds } from './planner_model';
+import { isEditableDegreePreview } from '../../shared/programs';
+import { isIeCohortMember } from '../../shared/planner/ie-cohort-pair';
 
 type FailureCode = ManualAddFailureCode | ManualRemoveFailureCode | ManualSemesterFailureCode
   | 'INVALID_REQUEST' | 'METHOD_NOT_ALLOWED' | 'ACADEMIC_CONTEXT_NOT_FOUND'
@@ -67,8 +69,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     if (req.method !== 'POST') { reject(res, 'METHOD_NOT_ALLOWED'); return; }
     const parsed = manualBoardEditRequestSchema.safeParse(req.body);
     if (!parsed.success) { reject(res, 'INVALID_REQUEST'); return; }
-    await ensurePlannerStorageReady();
     const request = parsed.data;
+    // A replay must not expose the hidden cohort edit in production.
+    if (request.operation === 'move_course' && isIeCohortMember(request.program_id, request.course_id) && !isEditableDegreePreview(request.program_id)) {
+      reject(res, 'PROGRAM_NOT_FOUND'); return;
+    }
+    await ensurePlannerStorageReady();
     const owner = await resolveRequestOwner(req as any, res);
     const repo = getBoardRepository();
     const currentBoard = await loadBoardWithAddedSemesters(repo, owner.ownerId, request.program_id);
@@ -78,7 +84,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const candidateId = request.operation === 'add_course'
       ? `add:${request.course_id}:${request.semester_id}:${request.academic_status_digest}`
       : request.operation === 'move_course'
-        ? `move:${request.course_id}:${request.semester_id}:${request.academic_status_digest}`
+        ? `move:${request.course_id}:${request.semester_id}:${request.academic_status_digest}${request.cohort_confirmation ? ':' + JSON.stringify(request.cohort_confirmation) : ''}`
         : request.operation === 'remove_course'
           ? `remove:${request.course_id}:${request.academic_status_digest}`
           : `${request.operation}:${request.semester_id}:${request.academic_status_digest}`;

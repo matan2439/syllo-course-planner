@@ -192,6 +192,48 @@
         "probability_statistics",
         "ml_ai"
       ]
+    },
+    {
+      "id": "biomedical_engineering_2027",
+      "institution": "tau",
+      "base": "biomedical_engineering",
+      "year": 2027,
+      "sourceYear": 2026,
+      "nameHe": "תוכנית חד-חוגית בהנדסה ביו-רפואית",
+      "nameEn": "Biomedical Engineering",
+      "track": null,
+      "familyId": "biomedical_engineering",
+      "familyDescriptionHe": "תוכנית חד-חוגית בהנדסה ביו-רפואית",
+      "descriptionHe": "תוכנית חד-חוגית בהנדסה ביו-רפואית",
+      "yearLabelHe": "2027 (תשפ\"ז)",
+      "boardJsonFile": "biomedical_engineering_semester_board_2027.json",
+      "sourceIds": {
+        "tcid": "7623"
+      },
+      "status": "draft",
+      "isFamilyDefault": true,
+      "capabilities": []
+    },
+    {
+      "id": "materials_engineering_2027",
+      "institution": "tau",
+      "base": "materials_engineering",
+      "year": 2027,
+      "sourceYear": 2026,
+      "nameHe": "תוכנית חד-חוגית במדע והנדסה של חומרים",
+      "nameEn": "Materials Science and Engineering",
+      "track": null,
+      "familyId": "materials_engineering",
+      "familyDescriptionHe": "תוכנית חד-חוגית במדע והנדסה של חומרים",
+      "descriptionHe": "תוכנית חד-חוגית במדע והנדסה של חומרים",
+      "yearLabelHe": "2027 (תשפ\"ז)",
+      "boardJsonFile": "materials_engineering_semester_board_2027.json",
+      "sourceIds": {
+        "tcid": "7843"
+      },
+      "status": "draft",
+      "isFamilyDefault": true,
+      "capabilities": []
     }
   ]
 }

@@ -83,6 +83,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from app.analysis.board_audit import compute_board_hash  # noqa: E402
 from app.degrees.curation import apply_curation, curation_path, load_curation  # noqa: E402
 from app.degrees.facts import load_program_facts  # noqa: E402
+from app.degrees.metric_audit import CatalogScope  # noqa: E402
 from app.degrees.offering_windows import apply_offering_windows  # noqa: E402
 from app.degrees.registry import ProgramEntry, get_program  # noqa: E402
 from app.degrees.spec import DegreeSpec, load_spec, spec_path, spec_to_program  # noqa: E402
@@ -466,6 +467,11 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     if live and refresh:  # build from freshly fetched official facts (writes the facts snapshot, not the boards)
         rcd.refresh(entry, None, offline=False, live=True, facts_file=facts_file)
     if not facts_file.exists():
+        # The Materials source draft is intentionally isolated. Never build it
+        # from the shared facts file when its chosen review snapshot is absent.
+        from app.degrees.checks.materials_projects import MATERIALS_PROGRAM
+        if entry.id == MATERIALS_PROGRAM and Path(out_dir).resolve() != DATA.resolve():
+            raise DegreeCliError(f"{entry.id}: isolated facts missing at {_show(facts_file)}; no shared facts fallback")
         facts_file = rcd.facts_path(entry.source_year)
     curation = load_curation(curation_path(spec_file))
     tcid, shana = entry.source_ids["tcid"], entry.source_year
@@ -584,13 +590,13 @@ class CheckRun:
     passed: bool
 
 
-def run_check(entry: ProgramEntry, live: bool, offline: bool) -> tuple[bool, str]:
+def run_check(entry: ProgramEntry, live: bool, offline: bool, out_dir: Path | None = None) -> tuple[bool, str]:
     """All Task 5/6 checks. Offline: freshness is SKIPPED and the run never passes."""
-    run = run_checks(entry, live=live, offline=offline)
+    run = run_checks(entry, live=live, offline=offline, out_dir=out_dir)
     return run.passed, run.report
 
 
-def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
+def run_checks(entry: ProgramEntry, live: bool, offline: bool, out_dir: Path | None = None) -> CheckRun:
     """run_check with the per-check results exposed (publish refuses on any FAIL or SKIPPED)."""
     from app.degrees.checks import (
         check_board_carries_requirements, check_courses_known, check_coverage, check_degree_length,
@@ -600,8 +606,17 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
 
     started = datetime.now(timezone.utc)
     spec = load_spec(spec_path(entry))
-    facts = load_program_facts(entry.source_year, entry.source_ids["tcid"])
-    paths = board_paths(entry)
+    isolated = out_dir is not None and Path(out_dir).resolve() != DATA.resolve()
+    if isolated and (live or not offline or entry.status != "draft" or entry.public_planner):
+        raise DegreeCliError("isolated checks are offline-only for nonpublic drafts")
+    if isolated:
+        path = build_facts_path(entry, Path(out_dir))
+        if not path.is_file():
+            raise DegreeCliError(f"{entry.id}: isolated facts missing at {_show(path)}; no shared facts fallback")
+        facts = load_program_facts(entry.source_year, entry.source_ids["tcid"], path)
+    else:
+        facts = load_program_facts(entry.source_year, entry.source_ids["tcid"])
+    paths = board_paths(entry, Path(out_dir) if isolated else None)
     board_file = paths["board"]
     if not board_file.exists():
         raise DegreeCliError(f"{entry.id}: no built board at {_show(board_file)} — build first: "
@@ -611,7 +626,9 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
     if any(rule.kind == "offering_window" and rule.enforced_by == "board" for rule in spec.course_rules):
         if paths["early_years"].exists():
             rule_boards["early_years"] = json.loads(paths["early_years"].read_text(encoding="utf-8"))
-    items = collect(entry, live=live, offline=offline)
+    # Explicit isolated draft checks use only the committed evidence capture,
+    # never a fetch or mutate step. Freshness is skipped below, so cannot publish.
+    items = _load_evidence(entry) if isolated else collect(entry, live=live, offline=offline)
 
     results = [check_coverage(items, spec)]
     if not offline:
@@ -621,12 +638,20 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
         check_double_counting(spec),
         check_mandatory_offered(spec, facts),
         check_degree_length(spec),
-        check_totals(spec, facts),
+        check_totals(spec, facts, catalog_scope=CatalogScope(
+            institution=entry.institution, program_id=entry.id,
+            source_year=entry.source_year, tcid=str(entry.source_ids["tcid"]),
+        )) if spec.total_metric is not None else check_totals(spec, facts),
         check_board_carries_requirements(spec),
         check_plannable(board),
         check_rules_enforced(spec, rule_boards, facts),
         check_known_gaps(spec),
     ]
+    from app.degrees.checks.materials_projects import MATERIALS_PROGRAM, check_materials_current_projects
+    if entry.id == MATERIALS_PROGRAM:
+        project_boards = {key: json.loads(path.read_text(encoding="utf-8"))
+                          for key, path in paths.items() if path.is_file()}
+        results.append(check_materials_current_projects(entry, spec, items, facts, project_boards))
     lines = [f"# Degree check — {entry.id}", "",
              f"Mode: {'offline (cached sources)' if offline else 'live'}; evidence items: {len(items)}", ""]
     for r in results:
@@ -641,8 +666,9 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
     passed = all(r.passed for r in results) and not skipped
     lines.append(f"Result: {'PASS' if passed else 'FAIL'}")
     report = "\n".join(lines) + "\n"
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORT_DIR / f"degree_check_{entry.id}.md").write_text(report, encoding="utf-8")
+    report_dir = Path(out_dir) / "reports" if isolated else REPORT_DIR
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / f"degree_check_{entry.id}.md").write_text(report, encoding="utf-8")
     return CheckRun(results=results, skipped=skipped, items=list(items), report=report, passed=passed)
 
 
@@ -1072,7 +1098,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--live", action="store_true",
                       help="re-fetch every official source (build: also rewrites the facts snapshot first)")
     mode.add_argument("--offline", action="store_true", help="cached sources only; never touch the network")
-    ap.add_argument("--out-dir", type=Path, default=DATA, help="build: data directory to write boards into")
+    ap.add_argument("--out-dir", type=Path, default=DATA, help="build: data directory for boards; check: isolated nonpublic draft offline snapshot only")
     ap.add_argument("--apply", action="store_true",
                     help="refresh: then rebuild the committed boards with `build` into data/")
     ap.add_argument("--syllabi", action="store_true",
@@ -1144,7 +1170,7 @@ def _run_command(args, entry: ProgramEntry) -> int:
             print("check needs --live (verifies freshness) or --offline (freshness skipped, never passes)",
                   file=sys.stderr)
             return 2
-        passed, report = run_check(entry, live=args.live, offline=args.offline)
+        passed, report = run_check(entry, live=args.live, offline=args.offline, out_dir=args.out_dir)
         print(report)
         return 0 if passed else 1
     if args.command == "refresh":

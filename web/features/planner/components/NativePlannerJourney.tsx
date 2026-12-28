@@ -301,6 +301,7 @@ export default function NativePlannerJourney({
   const {
     manualEditPhase, manualEditError, commitManualAdd, commitManualRemove, commitManualMove, commitSemesterChange,
     prerequisiteWarning, confirmPrerequisiteWarning, cancelPrerequisiteWarning,
+    cohortMoveIntent, confirmCohortMove, cancelCohortMove,
   } = useManualBoardEdits({
     programId, current, setCurrent, boardVersion, setBoardVersion, manualAddIntent,
     loadedAcademicContext, proposal, buildRequest, convProfileRef, establishPlanningContextFn, editBoardFn,
@@ -313,7 +314,7 @@ export default function NativePlannerJourney({
     // warning is worse than none here.
     completedCourseIds: completedCourseIdsOf(academicStatus),
     currentlyTakingCourseIds: currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus),
-    onManualAddCancelled,
+    onManualAddCancelled, degreeRules,
   })
   // Surface board prompts to a workspace that may be covering the board
   // (phone catalog stay-open add): fire once per new warning/error. The
@@ -426,6 +427,19 @@ export default function NativePlannerJourney({
           >
             {manualEditError}
           </p>
+        )}
+        {cohortMoveIntent && (
+          <section role="alertdialog" aria-label={t('אישור שיוך מחזור', 'Confirm assigned cohort')} className="flex min-w-0 flex-col gap-3 rounded-xl border border-amber-400/60 bg-amber-50 p-4 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            <h2 className="text-sm font-bold">{t('העברת שני הקורסים יחד', 'Move both courses together')}</h2>
+            <p className="text-sm">{cohortMoveIntent.semesterId === 'year_3_semester_a'
+              ? t('הפקולטה קבעה שחצי מהמחזור ילמד בסמסטר 5 וחצי בסמסטר 6. האם הוקצית אישית לסמסטר 5?', 'The faculty assigns half the cohort to semester 5 and half to semester 6. Were you personally assigned semester 5?')
+              : t('הפקולטה קבעה שחצי מהמחזור ילמד בסמסטר 5 וחצי בסמסטר 6. האם הוקצית אישית לסמסטר 6?', 'The faculty assigns half the cohort to semester 5 and half to semester 6. Were you personally assigned semester 6?')}</p>
+            <p className="text-sm">{t('אם תאשר, מערכות ייצור ממוחשבות ומעבדת CIM יועברו יחד. הדיווח שלך אינו אישור רשמי מהפקולטה.', 'If confirmed, Computerized Manufacturing Systems and the CIM lab move together. Your report is not official faculty verification.')}</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={confirmCohortMove} disabled={manualEditPhase === 'saving'} className="rounded-full border border-amber-600/60 px-4 py-2 text-sm font-semibold">{t('כן, זה הסמסטר שהוקצה לי', 'Yes, this is my assigned semester')}</button>
+              <button type="button" onClick={cancelCohortMove} className="rounded-full border border-[var(--border)] px-4 py-2 text-sm">{t('לא יודע / ביטול', 'Not sure / Cancel')}</button>
+            </div>
+          </section>
         )}
         {prerequisiteWarning && (
           <PrerequisiteWarningPrompt
