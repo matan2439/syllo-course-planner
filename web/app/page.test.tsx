@@ -15,6 +15,7 @@ test('home is a focused entry point with the product and legal information avail
   for (const [name, href] of [
     ['על המוצר', '/product'], ['מחירים', '/pricing'], ['תנאי שימוש', '/terms'],
     ['פרטיות', '/privacy'], ['החזרים', '/refund-policy'], ['יצירת קשר', '/contact'],
+    ['הרשמה מוקדמת', '/waitlist'],
   ]) expect(within(footer).getByRole('link', { name })).toHaveAttribute('href', href)
   expect(within(footer).getByText(/ללא זיקה רשמית/)).toBeInTheDocument()
 })

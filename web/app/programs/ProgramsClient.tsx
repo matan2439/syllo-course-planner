@@ -158,6 +158,18 @@ export default function ProgramsClient({
           />
         ))}
       </div>
+      <p className="mt-6 text-sm leading-relaxed text-[var(--text-muted)]">
+        {t(
+          'האוניברסיטה או התואר שלכם לא כאן? ',
+          'Your university or degree is not here? ',
+        )}
+        <Link
+          href="/waitlist"
+          className="font-medium text-[var(--purple)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+        >
+          {t('הרשמה מוקדמת — נעדכן כשהתואר ייפתח', 'Join the waitlist — we will update you when it opens')}
+        </Link>
+      </p>
     </ProductShell>
   )
 }
