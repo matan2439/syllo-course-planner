@@ -40,7 +40,8 @@ jest.mock('./NativePlannerJourney', () => ({
 
 jest.mock('../../courses/components/UnifiedCourseRepository', () => ({
   __esModule: true,
-  default: ({ repo, onRequestAdd, onDragStateChange }: any) => <div data-testid="course-repository" data-total={repo?.totalCourses}>מאגר פעיל
+  default: ({ repo, activeCourseIds, onSwitchToCompanion, onRequestAdd, onDragStateChange }: any) => <div data-testid="course-repository" data-total={repo?.totalCourses} data-active-ids={[...(activeCourseIds ?? [])].join(',')}>מאגר פעיל
+    {onSwitchToCompanion && <button type="button" onClick={onSwitchToCompanion}>מעבר לחלון השני</button>}
     <button type="button" draggable onDragStart={() => onDragStateChange?.({ kind: 'repository', courseId: 'C1', allowedSemesterIds: ['year_3_semester_a'] })} onDragEnd={() => onDragStateChange?.(null)}>גרירה לדוגמה</button>
     <button type="button" onClick={() => onRequestAdd('C1')}>בקש הוספה</button>
     <button type="button" onClick={() => onRequestAdd('C1', 'year_3_semester_a')}>בקש הוספה לסמסטר</button>
@@ -594,54 +595,94 @@ describe('UnifiedPlannerWorkspace — lazy course catalog', () => {
       semesterDestinations: [{ id: 'year_3_semester_a', label: 'שנה ג׳ — סמסטר א׳' }],
     },
   }
-  const catalog = (totalCourses: number) => ({ ok: true, status: 200, json: async () => ({ categories: [], totalCourses }) })
+  const course = (id: string, semester: string) => ({ id, name: id, weeklyHours: 3, offered: ['A'], allowedSemesterIds: [semester], difficulty: null, syllabusUrl: null })
+  const common = 'gateway'
+  const earlyRepo: RepositoryVM = { totalCourses: 2, categories: [{ id: 'shaar_ruach', title: 'שער הרוח', courses: [course(common, 'year_1_semester_a')] }, { id: 'early', title: 'בחירה מוקדמת', courses: [course('E1', 'year_1_semester_a')] }] }
+  const lateRepo: RepositoryVM = { totalCourses: 2, categories: [{ id: 'professional', title: 'התמחות', courses: [course('C1', 'year_3_semester_a')] }, { id: 'shaar_ruach', title: 'שער הרוח', courses: [course(common, 'year_3_semester_a')] }] }
+  const catalog = (repo: RepositoryVM) => ({ ok: true, status: 200, json: async () => repo })
   const originalFetch = global.fetch
   afterEach(() => { global.fetch = originalFetch })
 
-  test('loads only the visible window’s catalog, on first open, and caches it per board', async () => {
+  test('loads both windows lazily for whole-degree discovery without making late courses early-placeable', async () => {
     const fetchMock = jest.fn(async (url: string) => {
       if (!url.startsWith('/api/repository/')) throw new Error('unmocked')
-      return catalog(url.includes('years_1_2') ? 91 : 147)
+      return catalog(url.includes('years_1_2') ? earlyRepo : lateRepo)
     })
     const catalogCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('/api/repository/'))
     global.fetch = fetchMock as never
     renderWorkspace({ repo: undefined, windowBoards })
-
-    // Nothing catalog-shaped is fetched or rendered for the closed panel.
     expect(catalogCalls()).toHaveLength(0)
     expect(screen.queryByTestId('course-repository')).toBeNull()
 
     openCourses()
     expect(screen.getByRole('status')).toHaveTextContent('טוען את מאגר הקורסים')
-    expect(await screen.findByTestId('course-repository')).toHaveAttribute('data-total', '91')
-    expect(catalogCalls()).toEqual([['/api/repository/mechanical_engineering_years_1_2_2027']])
+    expect(await screen.findByText('כל קורסי הבחירה בתואר.', { exact: false })).toBeInTheDocument()
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-active-ids', 'gateway,E1')
+    expect(catalogCalls()).toEqual([['/api/repository/mechanical_engineering_years_1_2_2027'], ['/api/repository/mechanical_engineering_2027']])
+    // Even a direct callback cannot send a late-only course to the early board.
+    fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
+    expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-manual-course', '')
+    expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-program', 'mechanical_engineering_years_1_2_2027')
 
-    // Switching year windows loads that window's catalog; switching back is cached.
+    fireEvent.click(screen.getByRole('button', { name: 'מעבר לחלון השני' }))
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-active-ids', 'C1,gateway')
+    expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-program', 'mechanical_engineering_2027')
+    fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
+    expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-manual-course', 'C1')
+    expect(screen.getByTestId('agent-journey')).toHaveAttribute('data-manual-semesters', 'year_3_semester_a')
     const years = screen.getByRole('combobox', { name: 'שנים מוצגות' })
-    fireEvent.change(years, { target: { value: 'late' } })
-    expect(await screen.findByTestId('course-repository')).toHaveAttribute('data-total', '147')
-    expect(catalogCalls()).toContainEqual(['/api/repository/mechanical_engineering_2027'])
+    fireEvent.change(years, { target: { value: 'all' } })
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
     fireEvent.change(years, { target: { value: 'early' } })
-    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '91')
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
     expect(catalogCalls()).toHaveLength(2)
   })
 
-  test('a failed catalog load leaves the board usable and offers a retry', async () => {
-    let catalogAttempts = 0
-    const fetchMock = jest.fn(async (url: string) => {
+  test('a failed companion catalog is visibly partial and can be retried, without losing the active board', async () => {
+    let lateAttempts = 0
+    global.fetch = jest.fn(async (url: string) => {
       if (!url.startsWith('/api/repository/')) throw new Error('unmocked')
-      if (++catalogAttempts === 1) throw new Error('offline')
-      return catalog(91)
-    })
-    global.fetch = fetchMock as never
+      if (url.includes('years_1_2')) return catalog(earlyRepo)
+      if (++lateAttempts === 1) throw new Error('offline')
+      return catalog(lateRepo)
+    }) as never
     renderWorkspace({ repo: undefined, windowBoards })
+    openCourses()
+    expect(await screen.findByRole('alert')).toHaveTextContent('מאגר השנים הנוספות לא נטען')
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '2')
+    expect(screen.getByTestId('agent-journey')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'נסו שוב' }))
+    expect(await screen.findByText('כל קורסי הבחירה בתואר.', { exact: false })).toBeInTheDocument()
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
+    expect(lateAttempts).toBe(2)
+  })
 
+  test('a failed active catalog leaves the board usable and offers a retry', async () => {
+    let earlyAttempts = 0
+    global.fetch = jest.fn(async (url: string) => {
+      if (!url.startsWith('/api/repository/')) throw new Error('unmocked')
+      if (!url.includes('years_1_2')) return catalog(lateRepo)
+      if (++earlyAttempts === 1) throw new Error('offline')
+      return catalog(earlyRepo)
+    }) as never
+    renderWorkspace({ repo: undefined, windowBoards })
     openCourses()
     expect(await screen.findByRole('alert')).toHaveTextContent('לא הצלחנו לטעון את מאגר הקורסים')
     expect(screen.getByTestId('agent-journey')).toBeInTheDocument()
-
     fireEvent.click(screen.getByRole('button', { name: 'נסו שוב' }))
-    expect(await screen.findByTestId('course-repository')).toHaveAttribute('data-total', '91')
-    expect(catalogAttempts).toBe(2)
+    expect(await screen.findByText('כל קורסי הבחירה בתואר.', { exact: false })).toBeInTheDocument()
+    expect(screen.getByTestId('course-repository')).toHaveAttribute('data-total', '3')
+    expect(earlyAttempts).toBe(2)
+  })
+
+  test('does not load an unrelated companion board', async () => {
+    const fetchMock = jest.fn(async (url: string) => { if (!url.startsWith('/api/repository/')) throw new Error('unmocked'); return catalog(earlyRepo) })
+    global.fetch = fetchMock as never
+    renderWorkspace({ repo: undefined, windowBoards: { ...windowBoards, late: { ...windowBoards.late, boardId: 'electrical_engineering_2027' } } })
+    openCourses()
+    expect(await screen.findByTestId('course-repository')).toHaveAttribute('data-total', '2')
+    expect(fetchMock.mock.calls.filter(([url]) => url.startsWith('/api/repository/'))).toEqual([['/api/repository/mechanical_engineering_years_1_2_2027']])
   })
 })

@@ -19,6 +19,8 @@ import type { PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { LAST_PROGRAM_KEY } from '../../shell/last-program'
 import { scheduleSlotsForBoard, semesterWindowForDegreeYear, semesterWindowSlots, withAddedSemesters, type SemesterWindow } from '../../../lib/planner/semester-window'
 import { fetchRepository } from '../../../lib/planner/repository-client'
+import { allowedRepositoryDestinations, mergeDegreeRepositories } from '../../../lib/planner/degree-repository'
+import { programIdOfBoard } from '../../../../shared/planner/window_board'
 import { useCurrentDegreeYear } from '../hooks/use-current-degree-year'
 import { useCompletedStudies } from '../hooks/use-completed-studies'
 import { useAuth } from '../../auth/AuthProvider'
@@ -119,18 +121,38 @@ export default function UnifiedPlannerWorkspace({
   const [repoLoadFailed, setRepoLoadFailed] = useState<Record<string, boolean>>({})
   const repoRequests = useRef<Set<string>>(new Set())
   const boardRepo = suppliedRepo ?? (boardId === programId ? repo : undefined) ?? fetchedRepos[boardId]
+  // The repository is for discovery across the whole degree, not just the
+  // currently editable window. Keep the board's actual catalog separately for
+  // add/prerequisite validation, and never join another program's board.
+  const otherWindow = hasBothWindows ? windowBoards[companionWindow] : undefined
+  const otherCatalogId = otherWindow && otherWindow.boardId !== boardId &&
+    programIdOfBoard(otherWindow.boardId) === programIdOfBoard(boardId) &&
+    programIdOfBoard(boardId) === programId ? otherWindow.boardId : undefined
+  const otherRepo = otherCatalogId
+    ? otherWindow?.repo ?? (otherCatalogId === programId ? repo : undefined) ?? fetchedRepos[otherCatalogId]
+    : undefined
+  const displayRepo = useMemo(() => boardRepo && otherRepo ? mergeDegreeRepositories(boardRepo, otherRepo) : boardRepo, [boardRepo, otherRepo])
+  const activeCatalogIds = useMemo(() => boardRepo
+    ? new Set(boardRepo.categories.flatMap(category => category.courses.map(course => course.id)))
+    : undefined, [boardRepo])
   const loadRepo = useCallback((id: string) => {
     if (repoRequests.current.has(id)) return
     repoRequests.current.add(id)
     fetchRepository(id).then(
-      (loaded) => setFetchedRepos((old) => ({ ...old, [id]: loaded })),
+      (loaded) => {
+        setFetchedRepos((old) => ({ ...old, [id]: loaded }))
+        setRepoLoadFailed((old) => ({ ...old, [id]: false }))
+      },
       () => setRepoLoadFailed((old) => ({ ...old, [id]: true })),
     ).finally(() => repoRequests.current.delete(id))
   }, [])
-  const prefetchRepo = () => { if (!boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId) }
-  const retryRepo = () => {
-    setRepoLoadFailed((old) => ({ ...old, [boardId]: false }))
-    loadRepo(boardId)
+  const prefetchRepo = () => {
+    if (!boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId)
+    if (otherCatalogId && !otherRepo && !repoLoadFailed[otherCatalogId]) loadRepo(otherCatalogId)
+  }
+  const retryRepo = (id: string) => {
+    setRepoLoadFailed((old) => ({ ...old, [id]: false }))
+    loadRepo(id)
   }
   // Every semester the degree's published boards hold, so the year picker spans the whole degree.
   const degreeSemesterIds = useMemo(
@@ -149,8 +171,10 @@ export default function UnifiedPlannerWorkspace({
   const [coursesOpened, setCoursesOpened] = useState(initialPanel === 'courses')
   useEffect(() => { if (railTab === 'courses') setCoursesOpened(true) }, [railTab])
   useEffect(() => {
-    if (railTab === 'courses' && !boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId)
-  }, [railTab, boardId, boardRepo, repoLoadFailed, loadRepo])
+    if (railTab !== 'courses') return
+    if (!boardRepo && !repoLoadFailed[boardId]) loadRepo(boardId)
+    if (otherCatalogId && !otherRepo && !repoLoadFailed[otherCatalogId]) loadRepo(otherCatalogId)
+  }, [railTab, boardId, boardRepo, otherCatalogId, otherRepo, repoLoadFailed, loadRepo])
   // Anchored under the header avatar; null = closed. Kept mounted so the journey's portal survives.
   const [profileAnchor, setProfileAnchor] = useState<{ top: number; end: number } | null>(null)
   const profileRef = useRef<HTMLDivElement | null>(null)
@@ -293,10 +317,9 @@ export default function UnifiedPlannerWorkspace({
 
   const requestAdd = (courseId: string, semesterId?: string) => {
     const course = boardRepo?.categories.flatMap((category) => category.courses).find((item) => item.id === courseId)
-    const offered = new Set((course?.offered ?? []).map((value) => value.toLowerCase()))
-    const semesterIds = semesterDestinations
-      .map(({ id }) => id)
-      .filter((semesterId) => offered.size === 0 || offered.has(semesterId) || offered.has(semesterId.endsWith('_a') ? 'a' : 'b'))
+    if (!course) return // discovery in another window is not permission to place here.
+    const semesterIds = allowedRepositoryDestinations(course, semesterDestinations).map(({ id }) => id)
+    if (!semesterIds.length || (semesterId && !semesterIds.includes(semesterId))) return
     setManualAddIntent({ courseId, semesterIds: semesterId ? [semesterId] : semesterIds })
     const phone = window.matchMedia?.('(max-width: 1023px)').matches
     if (semesterId && phone) {
@@ -686,16 +709,31 @@ export default function UnifiedPlannerWorkspace({
             {coursesOpened && !boardRepo && (repoLoadFailed[boardId] ? (
               <div role="alert" className="flex flex-col items-start gap-2 p-4 text-sm">
                 <p>{t('לא הצלחנו לטעון את מאגר הקורסים.', 'Could not load the course catalog.')}</p>
-                <button type="button" onClick={retryRepo} className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+                <button type="button" onClick={() => retryRepo(boardId)} className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
                   {t('נסו שוב', 'Try again')}
                 </button>
               </div>
             ) : (
               <p role="status" className="p-4 text-sm text-[var(--text-muted)]">{t('טוען את מאגר הקורסים…', 'Loading the course catalog…')}</p>
             ))}
-            {coursesOpened && boardRepo && <UnifiedCourseRepository
+            {coursesOpened && boardRepo && otherCatalogId && (
+              <div className="px-1 pb-2 text-xs text-[var(--text-muted)]">
+                {!otherRepo ? (repoLoadFailed[otherCatalogId] ? (
+                  <div role="alert">
+                    {t('מאגר השנים הנוספות לא נטען. מוצגים רק קורסי הלוח הנוכחי.', 'The other years could not load. Showing only the current board catalog.')}
+                    <button type="button" onClick={() => retryRepo(otherCatalogId)} className="ms-2 underline">{t('נסו שוב', 'Try again')}</button>
+                  </div>
+                ) : <p role="status">{t('טוען גם את קורסי השנים הנוספות…', 'Loading courses from the other years…')}</p>) :
+                  <p>{t('כל קורסי הבחירה בתואר. הוספה ללוח אפשרית רק בשנים המתאימות.', 'All degree electives. Courses can only be added to an appropriate year window.')}</p>}
+              </div>
+            )}
+            {coursesOpened && displayRepo && <UnifiedCourseRepository
               key={scopeKey}
-              repo={boardRepo}
+              repo={displayRepo}
+              activeCourseIds={activeCatalogIds}
+              companionProgramId={otherCatalogId}
+              onSwitchToCompanion={otherCatalogId ? () => { chooseYearsView(companionWindow); setMainTab('board') } : undefined}
+              companionYearsLabel={companionWindow === 'early' ? t('א׳–ב׳', 'Years 1–2') : t('ג׳ ואילך', 'Years 3+')}
               savedSearches={searchLibrary?.scope === scopeKey ? searchLibrary.value.searches : []}
               savedSearchesReady={!authLoading && searchLibrary?.scope === scopeKey && searchLibrary.value.ready}
               onSavedSearchesChange={searchLibrary?.scope === scopeKey ? searchLibrary.value.change : undefined}

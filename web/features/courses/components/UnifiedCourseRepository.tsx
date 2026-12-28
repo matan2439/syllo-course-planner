@@ -15,27 +15,20 @@ import RepositoryDiscoveryControls, { assessmentLabel, RepositoryAppliedFilters,
 import RepositoryCourseEvidence from './RepositoryCourseEvidence'
 import RepositorySavedSearches from './RepositorySavedSearches'
 import { savedCourseSearchSchema, type SavedCourseSearch } from '../../../../shared/planner/catalog-searches'
+import { allowedRepositoryDestinations } from '../../../lib/planner/degree-repository'
+import { CourseNotesContext } from './CourseNotesSection'
 
 /** `added`: a semester the student added past the board's own columns. */
 export type SemesterDestination = { id: string; label: string; added?: boolean }
-
-function allowedDestinations(course: RepoCourseVM, destinations: readonly SemesterDestination[]) {
-  if (course.allowedSemesterIds) {
-    // An added semester is offered whenever its term (א/ב) is — the server applies the same rule.
-    const terms = new Set(course.allowedSemesterIds.map((id) => id.slice(-2)))
-    return destinations.filter(({ id, added }) => course.allowedSemesterIds!.includes(id) || (added && terms.has(id.slice(-2))))
-  }
-  const offered = new Set(course.offered.map((value) => value.toLowerCase()))
-  return destinations.filter(({ id }) => (
-    offered.has(id.toLowerCase())
-    || offered.has(id.toLowerCase().endsWith('_a') ? 'a' : 'b')
-  ))
-}
 
 export default function UnifiedCourseRepository({
   repo,
   programId,
   selectedCourseIds,
+  activeCourseIds,
+  companionProgramId,
+  onSwitchToCompanion,
+  companionYearsLabel,
   semesterDestinations = [],
   onRequestAdd,
   onRequestDetails,
@@ -48,6 +41,11 @@ export default function UnifiedCourseRepository({
   /** Required to ask the per-course AI chat; omit only where no AI context exists yet. */
   programId?: string
   selectedCourseIds: readonly string[]
+  /** Discovery may include courses from the other year window. */
+  activeCourseIds?: ReadonlySet<string>
+  companionProgramId?: string
+  onSwitchToCompanion?: () => void
+  companionYearsLabel?: string
   semesterDestinations?: readonly SemesterDestination[]
   onRequestAdd: (courseId: string, semesterId?: string) => void
   onRequestDetails?: (course: CourseDetailsVM) => void
@@ -84,6 +82,7 @@ export default function UnifiedCourseRepository({
   }
   const [details, setDetails] = useState<CourseDetailsVM | null>(null)
   const [draggingCourseId, setDraggingCourseId] = useState<string | null>(null)
+  const inActiveWindow = (id: string) => !activeCourseIds || activeCourseIds.has(id)
   const selected = useMemo(() => new Set(selectedCourseIds), [selectedCourseIds])
   const filtered = useMemo(() => filterRepository(repo, query, { ...filters, favoriteIds: favorites }), [query, repo, filters, favorites])
   // Someone points at a course (lib/highlight.ts) that the current search or filters hide: clear them,
@@ -200,8 +199,9 @@ export default function UnifiedCourseRepository({
           </h3>
           <div className="repository-course-grid grid grid-cols-1 gap-3 [@container_course-repository_(min-width:55rem)]:grid-cols-2">
             {category.courses.map((course) => {
-              const onBoard = selected.has(course.id)
-              const destinations = allowedDestinations(course, semesterDestinations)
+              const active = inActiveWindow(course.id)
+              const onBoard = active && selected.has(course.id)
+              const destinations = active ? allowedRepositoryDestinations(course, semesterDestinations) : []
               const draggable = !onBoard && destinations.length > 0
               const allowedSemesterIds = destinations.map(({ id }) => id)
               return (
@@ -267,7 +267,13 @@ export default function UnifiedCourseRepository({
                     >
                       {t('פרטים', 'Details')}
                     </button>
-                    {onBoard ? (
+                    {!active ? (
+                      <button type="button" onClick={onSwitchToCompanion} disabled={!onSwitchToCompanion}
+                        aria-label={t(`עברו לשנים המתאימות לקורס ${course.name}`, `Switch to the appropriate years for ${course.name}`)}
+                        className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+                        {t(`מעבר לשנים ${companionYearsLabel ?? ''}`, `Switch to ${companionYearsLabel ?? 'other years'}`)}
+                      </button>
+                    ) : onBoard ? (
                       <button
                         type="button"
                         disabled
@@ -312,7 +318,9 @@ export default function UnifiedCourseRepository({
       </div>
       </div>
 
-      {!onRequestDetails && <CourseDetailsPanel course={details} onClose={() => setDetails(null)} programId={programId} />}
+      {!onRequestDetails && (details && !inActiveWindow(details.id)
+        ? <CourseNotesContext.Provider value={null}><CourseDetailsPanel course={details} onClose={() => setDetails(null)} programId={companionProgramId} /></CourseNotesContext.Provider>
+        : <CourseDetailsPanel course={details} onClose={() => setDetails(null)} programId={programId} />)}
     </section>
   )
 }
