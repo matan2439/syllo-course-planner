@@ -4,8 +4,8 @@ import { buildCourseProfiles } from '../../api/ai/course_profile';
 import { boardSyllabusOf, SyllabusReader } from '../../api/ai/course_insights/syllabus';
 
 const cases = [
-  ['mechanical_engineering', { '0542-1510': 'A', '0542-1810': 'B', '0542-1820': 'B' }],
-  ['electrical_engineering', { '0509-1118': 'A', '0509-1724': 'A', '0509-2801': 'A', '0509-2843': 'A', '0509-1820': 'A' }],
+  ['mechanical_engineering', { '0542-1510': 'A', '0542-1810': 'B', '0542-1820': 'B', '0509-1624': 'A', '0509-1646': 'A', '0542-1821': 'A', '0509-1645': 'B', '0509-1647': 'B', '0509-2844': 'A' }],
+  ['electrical_engineering', { '0509-1118': 'A', '0509-1724': 'A', '0509-2801': 'A', '0509-2843': 'A', '0509-1820': 'A', '0509-1117': 'A', '0509-1746': 'A', '0509-1745': 'B', '0509-2844': 'A' }],
 ] as const;
 
 test.each(cases)('actual %s early board reaches course insights and preserves scope', async (program, records) => {
