@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleGrid, { type GridBlock } from './WeeklyScheduleGrid'
 import ScheduleOptions from './ScheduleOptions'
+import OfficialExamsPanel from './OfficialExamsPanel'
 import { busyTimesForSemester, groupBusyConflicts } from '../../../../shared/planner/student-schedule-tools'
 import { fetchScheduleGroups, fetchCourseSearch } from '../../../lib/planner/schedule-client'
 import {
@@ -412,6 +413,8 @@ export default function WeeklyScheduleDrawer({
       <div className="weekly-schedule-layout">
         <section className="weekly-schedule-grid-panel" aria-label={t('לוח שעות', 'Timetable grid')}>
           <WeeklyScheduleGrid blocks={blocks} />
+          <OfficialExamsPanel programId={programId} term={term} semesterId={activeSemesterId}
+            courses={candidateCourseIds.map(courseId => ({ courseId, name: courseName(courseId) }))} minGapDays={state.examGapDays}/>
           {fetchError && <p role="alert" className="weekly-schedule-alert">{t(...fetchError)}</p>}
           {conflictMessage && <p role="alert" className="weekly-schedule-alert">{t(...conflictMessage)}</p>}
           {biddingRows.length > 0 && (
