@@ -51,15 +51,10 @@ KNOWN_NO_COMMITTED_DATA = {
 # Other EE legacy curation remains archived pending term/group review.
 KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
     "electrical_engineering_2027": {
-        "0509-1747", "0509-1829", "0509-1834", "0509-2846", "0512-2508",
-        "0512-2510", "0512-2525", "0512-2532", "0512-2830", "0512-2832",
-        "0512-2835", "0512-3513", "0512-3561",
+        "0509-1834", "0509-2846", "0512-2508", "0512-2525", "0512-2835",
+        "0512-3513",
     },
-    "mechanical_engineering_2027": {
-        "0509-1829", "0509-1834", "0509-2805", "0509-2843", "0509-2846",
-        "0512-1205", "0542-1800", "0542-2110", "0542-2200", "0542-2600",
-        "0542-3804", "0581-1132",
-    },
+    "mechanical_engineering_2027": {"0509-1834", "0509-2846", "0542-1800"},
 }
 
 # Mandatory courses whose official weekly hours are genuinely zero, not missing:

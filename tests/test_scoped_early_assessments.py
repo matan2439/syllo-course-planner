@@ -19,12 +19,44 @@ from app.degrees.registry import get_program
 from app.degrees.spec import load_spec, spec_path
 
 CASES = [
-    ("mechanical_engineering_2027", {"0542-1510": "A", "0542-1810": "B", "0542-1820": "B",
-                                     "0509-1624": "A", "0509-1646": "A", "0542-1821": "A",
-                                     "0509-1645": "B", "0509-1647": "B", "0509-2844": "A"}),
-    ("electrical_engineering_2027", {"0509-1118": "A", "0509-1724": "A", "0509-2801": "A",
-                                    "0509-2843": "A", "0509-1820": "A", "0509-1117": "A",
-                                    "0509-1746": "A", "0509-1745": "B", "0509-2844": "A"}),
+    ("mechanical_engineering_2027", {
+        "0542-1510": ("A", "01", "בחינה סופית"),
+        "0542-1810": ("B", "01", "בחינה סופית"),
+        "0542-1820": ("B", "01", "בחינה סופית"),
+        "0509-1624": ("A", "01", "בחינה סופית ובוחן"),
+        "0509-1646": ("A", "01", "בחינה סופית ובוחן"),
+        "0542-1821": ("A", "01", "בחינה סופית"),
+        "0509-1645": ("B", "01", "בחינה סופית ובוחן"),
+        "0509-1647": ("B", "01", "בחינה סופית ובוחן"),
+        "0509-2844": ("A", "01", "בחינה סופית"),
+        "0509-1829": ("A", "01", "בחינה סופית"),
+        "0509-2805": ("A", "01", "בחינה סופית"),
+        "0509-2843": ("B", "12", "בחינה סופית"),
+        "0512-1205": ("B", "01", "בחינה סופית"),
+        "0542-2110": ("A", "01", "בחינה סופית"),
+        "0542-2200": ("A", "01", "בחינה סופית"),
+        "0542-2600": ("B", "02", "בחינה סופית"),
+        "0542-3804": ("B", "01", "בחינה סופית"),
+        "0581-1132": ("B", "01", "דוח מעבדה"),
+    }),
+    ("electrical_engineering_2027", {
+        "0509-1118": ("A", "01", "בחינה סופית ובוחן"),
+        "0509-1724": ("A", "01", "בחינה סופית ובוחן"),
+        "0509-2801": ("A", "01", "בחינה סופית"),
+        "0509-2843": ("A", "01", "בחינה סופית"),
+        "0509-1820": ("A", "01", "בחינה סופית"),
+        "0509-1117": ("A", "01", "בחינה סופית"),
+        "0509-1746": ("A", "01", "בחינה סופית ובוחן"),
+        "0509-1745": ("B", "01", "בחינה סופית ובוחן"),
+        "0509-2844": ("A", "01", "בחינה סופית"),
+        "0509-1747": ("B", "04", "בחינה סופית ובוחן"),
+        "0509-1829": ("B", "10", "בחינה סופית"),
+        "0512-2510": ("B", "01", "בחינה סופית"),
+        "0512-2532": ("B", "01", "בחינה סופית"),
+        "0512-2830": ("A", "01", "בחינה סופית"),
+        "0512-2832": ("A", "01", "בחינה סופית"),
+        "0512-3561": ("B", "06", "בחינה סופית"),
+    }),
 ]
 FIELDS = ("syllabus_assessment_he", "syllabus_assessment_scope", "syllabus_source_url",
           "syllabus_url", "syllabus_links")
@@ -61,31 +93,30 @@ def test_scope_survives_actual_early_build(tmp_path, program_id, verified):
     if native:  # EE seeded rebuild is exact; do not force unrelated legacy ME drift into this patch.
         assert path.read_bytes() == committed["early_years"].read_bytes()
     old, new = placed(json.loads(previous)), placed(json.loads(path.read_text(encoding="utf-8")))
-    for cid, term in verified.items():
+    for cid, (term, group, assignment) in verified.items():
         old_sem, old_course = old[cid]
         new_sem, rebuilt = new[cid]
         assert old_sem == new_sem and old_sem.endswith("_" + term.lower())
         assert all(old_course[key] == rebuilt[key] for key in FIELDS)
-        assert rebuilt["syllabus_assessment_scope"] == {"academic_year": 2026, "semester": term, "group": "01"}
+        assert rebuilt["syllabus_assessment_scope"] == {"academic_year": 2026, "semester": term, "group": group}
         assert rebuilt["syllabus_source_url"] == (
             "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course="
-            + cid.replace("-", "") + "01&year=2026")
+            + cid.replace("-", "") + group + "&year=2026")
         assert rebuilt["syllabus_source_url"] == rebuilt["syllabus_url"]
         assert rebuilt["syllabus_links"] == [rebuilt["syllabus_url"]]
-        assert "קבוצה 01 בלבד" in rebuilt["syllabus_assessment_he"]
+        assert f"קבוצה {group} בלבד: {assignment}." in rebuilt["syllabus_assessment_he"]
         assert "משקל הציון ושאר הקבוצות לא אומתו" in rebuilt["syllabus_assessment_he"]
         assert rebuilt.get("assessment_type") is None  # no new global classification
+    # No previous group-01 semester-A source is used to answer semester B.
     if native:
-        # Group 01 is published in A, but this early board places the course in B.
-        # Do not restore the old unqualified overlay or infer B from A.
-        assert old["0512-3561"][0].endswith("_b")
-        assert not new["0512-3561"][1].get("syllabus_assessment_he")
-        assert not new["0512-3561"][1].get("syllabus_assessment_scope")
-        # Published A source cannot stand in for an early-board B placement.
-        for cid in ("0509-1747", "0509-1829"):
+        for cid, group in (("0512-3561", "06"), ("0509-1747", "04"), ("0509-1829", "10")):
             assert old[cid][0].endswith("_b")
-            assert not new[cid][1].get("syllabus_assessment_he")
-            assert not new[cid][1].get("syllabus_assessment_scope")
+            assert new[cid][1]["syllabus_assessment_scope"]["group"] == group
+    unresolved = ("0509-1834", "0509-2846", "0512-2508", "0512-2525", "0512-2835") if native else (
+        "0509-1834", "0509-2846", "0542-1800")
+    for cid in unresolved:
+        assert not new[cid][1].get("syllabus_assessment_he")
+        assert not new[cid][1].get("syllabus_assessment_scope")
 
 
 def test_old_ee_enrichment_is_preserved_for_scope_review_not_silently_applied():

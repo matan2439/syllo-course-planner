@@ -941,8 +941,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05811132&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -951,7 +953,14 @@
           "validation_errors": [],
           "credits": 0.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: דוח מעבדה. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "B",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026"
         }
       ],
       "total_weekly_hours": 26.0,
@@ -1016,8 +1025,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091829&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1026,7 +1037,14 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "A",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026"
         },
         {
           "course_id": "0509-2805",
@@ -1082,8 +1100,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092805&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1092,7 +1112,14 @@
           "validation_errors": [],
           "credits": 4.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "A",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026"
         },
         {
           "course_id": "0509-2844",
@@ -1223,8 +1250,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422110&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1233,7 +1262,14 @@
           "validation_errors": [],
           "credits": 4.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "A",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026"
         },
         {
           "course_id": "0542-2200",
@@ -1292,8 +1328,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422200&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1302,7 +1340,14 @@
           "validation_errors": [],
           "credits": 5.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "A",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026"
         }
       ],
       "total_weekly_hours": 22.0,
@@ -1367,8 +1412,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05423804&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1377,7 +1424,14 @@
           "validation_errors": [],
           "credits": 4.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "B",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026"
         },
         {
           "course_id": "0509-2843",
@@ -1433,8 +1487,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1443,7 +1499,14 @@
           "validation_errors": [],
           "credits": 3.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 12 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "B",
+            "group": "12"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026"
         },
         {
           "course_id": "0509-2846",
@@ -1565,8 +1628,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05121205&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1575,7 +1640,14 @@
           "validation_errors": [],
           "credits": 4.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "B",
+            "group": "01"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026"
         },
         {
           "course_id": "0542-2500",
@@ -1703,8 +1775,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1713,7 +1787,14 @@
           "validation_errors": [],
           "credits": 5.0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 02 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+          "syllabus_assessment_scope": {
+            "academic_year": 2026,
+            "semester": "B",
+            "group": "02"
+          },
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026"
         }
       ],
       "total_weekly_hours": 25.0,
@@ -6424,7 +6505,7 @@
       }
     ],
     "window_of_program_id": "mechanical_engineering_2027",
-    "board_data_version": "799c0d82720ca3a3"
+    "board_data_version": "7b19ba454dfc56b7"
   },
   "summary": {
     "total_courses": 24,
