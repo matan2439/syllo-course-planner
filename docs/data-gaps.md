@@ -198,3 +198,29 @@ late EE artifacts replace the committed boards. The committed patch changes
 only the five assessment/source fields on eight placed rows and their board
 hashes. It does not change official hours, eligibility, requirements, course
 placement, grade weights, general requirements or release flags.
+
+## 2026-12-28: second bounded scoped assessment batch
+
+A single read of each of 12 distinct current official group-01 IMS pages
+verified the following 10 board placements, from nine distinct syllabi.
+The assessment is the public assignment list, not a complete grade formula.
+
+| Program | Course group 01; 2026/27 semester | Listed assignment types |
+| --- | --- | --- |
+| ME | 0509-1624 A | Final exam + quiz |
+| ME | 0509-1646 A | Final exam + quiz |
+| ME | 0542-1821 A | Final exam |
+| ME | 0509-1645 B | Final exam + quiz |
+| ME | 0509-1647 B | Final exam + quiz |
+| ME, EE | 0509-2844 A | Final exam |
+| EE | 0509-1117 A | Final exam |
+| EE | 0509-1746 A | Final exam + quiz |
+| EE | 0509-1745 B | Final exam + quiz |
+
+12 ME and 13 EE mandatory records remain unknown. 0509-1747-01 and
+0509-1829-01 public pages specify semester A, not the EE board's B, so
+EE retains unknown assessment. 0509-2846-01 had no public course/term/
+assignment data; no alternatives or earlier years were inferred. The ME
+0509-1829 A page did match the placement, but is left for a later batch
+to honor the 10-row cap. The archived legacy EE curation is unchanged;
+only verified board fields and guarded active entries are added.
