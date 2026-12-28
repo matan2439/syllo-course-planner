@@ -62,3 +62,44 @@ export function categoryAccentColor(categoryId: string | null | undefined): stri
   const accent = categoryId ? CATEGORY_ACCENT_VAR[categoryId] : undefined
   return accent ? `var(${accent})` : 'var(--text-muted)'
 }
+
+/** English display names for requirement categories (board data carries Hebrew only). */
+const CATEGORY_TITLE_EN: Readonly<Record<string, string>> = {
+  mandatory: 'Required',
+  advanced_labs: 'Advanced labs',
+  bioelectronics: 'Bioelectronics track',
+  communications: 'Communications track',
+  computer_systems: 'Computer systems track',
+  control_autonomous: 'Control and autonomous systems track',
+  cs_core: 'Computer science core courses',
+  cs_elective: 'Computer science elective courses',
+  cs_seminar: 'Computer science seminar',
+  cs_workshop: 'Computer science workshop',
+  devices_nanoelectronics: 'Devices and nanoelectronics track',
+  elective_clusters: 'Elective clusters — total',
+  elective_clusters_core: 'Elective clusters — core courses',
+  electromagnetics_radiation: 'Electromagnetics and radiation track',
+  electronic_materials: 'Electronic materials track',
+  energy_renewables: 'Energy and renewables track',
+  fluids: 'Core courses — fluids',
+  hardware_exposure_elective: 'Elective — hardware exposure lab',
+  information_systems: 'Information systems cluster',
+  management: 'Management cluster',
+  math_elective: 'Mathematics elective courses',
+  ml_ai: 'Machine learning and AI track',
+  multidisciplinary: 'Multidisciplinary track',
+  operations_systems: 'Operations systems cluster',
+  optics_photonics: 'Optics and photonics track',
+  other_specialization: 'Specialization / additional elective courses',
+  quantum: 'Quantum science and technology track',
+  [GATEWAY_CATEGORY_ID]: 'Shaar Ruach courses',
+  signal_processing: 'Signal processing track',
+  solids: 'Core courses — solids',
+  systems: 'Core courses — systems',
+  vlsi: 'VLSI integrated circuits track',
+}
+
+/** Category title in the active locale; unknown ids keep the shipped Hebrew label. */
+export function categoryTitle(categoryId: string, hebrewTitle: string, locale: 'he' | 'en'): string {
+  return locale === 'en' ? CATEGORY_TITLE_EN[categoryId] ?? hebrewTitle : hebrewTitle
+}

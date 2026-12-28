@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 /**
  * Slice 13 — the native preference conversation. A thin driver over the REAL
  * typed conversation state machine (api/ai/conversation_state) +
@@ -16,6 +18,7 @@ import { useMemo, useState, useEffect, useRef } from 'react'
 import {
   DeterministicPreferenceElicitation,
   DEFAULT_QUESTION_CATALOG,
+  TOPIC_INTEREST_LABELS_EN,
   TOPIC_INTEREST_LABELS_HE,
   type ElicitationContext,
 } from '../../../../api/ai/preference_elicitation'
@@ -30,11 +33,11 @@ import {
 } from '../../../../api/ai/conversation_state'
 import type { Preference, PreferenceProfile } from '../../../../api/ai/preference_model'
 
-function labelForPreference(p: Preference, dynamicLabels: Record<string, string> = {}): string {
+function labelForPreference(p: Preference, dynamicLabels: Record<string, string> = {}, locale: 'he' | 'en' = 'he'): string {
   if (p.originalWording) return p.originalWording
   const q = DEFAULT_QUESTION_CATALOG.find((c) => c.id === p.id)
   const opt = q?.options?.find((o) => o.value === p.value)
-  if (opt?.label_he) return opt.label_he
+  if (opt?.label_he) return locale === 'en' ? opt.label_en ?? opt.label_he : opt.label_he
   // C5 — the priority question's options are built per request from the server's
   // impact contract, so the catalog holds no static list to look the captured
   // answer up in. Without this the summary would render the INTERNAL objective
@@ -44,12 +47,12 @@ function labelForPreference(p: Preference, dynamicLabels: Record<string, string>
   // W2 — the topic question's options are built per request, so the catalog
   // carries no static list to look a captured answer up in. Without this the
   // summary would render the INTERNAL topic id, which must never be a label.
-  const topic = TOPIC_INTEREST_LABELS_HE[String(p.normalized)]
+  const topic = (locale === 'en' ? TOPIC_INTEREST_LABELS_EN : TOPIC_INTEREST_LABELS_HE)[String(p.normalized)]
   if (topic) return topic
   // An INDIFFERENT answer stores no option value at all, so nothing above can
   // match and the raw token ('indifferent') would surface. Name the SUBJECT
   // instead — the row already carries its own "(לא משנה)" marker.
-  if (q?.subject_he) return q.subject_he
+  if (q?.subject_he) return locale === 'en' ? q.subject_en ?? q.subject_he : q.subject_he
   return String(p.normalized)
 }
 
@@ -129,7 +132,8 @@ export default function PreferenceConversation({
    */
   const dynamicLabels = useRef<Record<string, string>>({})
   for (const o of pr?.options ?? []) dynamicLabels.current[o.value] = o.labelHe
-  const labelOf = (p: Preference) => labelForPreference(p, dynamicLabels.current)
+  const { t: tr, locale, dir } = useLocale()
+  const labelOf = (p: Preference) => labelForPreference(p, dynamicLabels.current, locale)
 
   const q = state.currentQuestion
   const captured = state.profile.preferences
@@ -140,41 +144,41 @@ export default function PreferenceConversation({
   const build = () => { onBuild(state.profile) }
 
   return (
-    <div className="flex flex-col gap-4 text-sm" dir="rtl">
+    <div className="flex flex-col gap-4 text-sm" dir={dir}>
       {/* live status for screen readers */}
       <p role="status" aria-live="polite" className="sr-only">
-        {state.status === 'ready_to_plan' ? 'יש מספיק מידע כדי לבנות תוכנית' : ''}
+        {state.status === 'ready_to_plan' ? tr('יש מספיק מידע כדי לבנות תוכנית', 'Enough information to build a plan') : ''}
       </p>
 
       {showInitialQuestion && state.status === 'question_pending' && q && (
-        <fieldset role="group" aria-label={`שאלה: ${q.question_he}`} className="rounded-xl border border-[var(--border)] p-4">
-          <legend className="px-1 font-medium text-[var(--text)]">{q.question_he}</legend>
-          {q.rationale_he && <p className="mb-2 text-xs text-[var(--text-muted)]">{q.rationale_he}</p>}
+        <fieldset role="group" aria-label={tr(`שאלה: ${q.question_he}`, `Question: ${q.question_en ?? q.question_he}`)} className="rounded-xl border border-[var(--border)] p-4">
+          <legend className="px-1 font-medium text-[var(--text)]">{locale === 'en' ? q.question_en ?? q.question_he : q.question_he}</legend>
+          {q.rationale_he && <p className="mb-2 text-xs text-[var(--text-muted)]">{locale === 'en' ? q.rationale_en ?? q.rationale_he : q.rationale_he}</p>}
           <div className="flex flex-wrap gap-2">
             {q.options?.map((o) => (
               <button key={o.value} type="button"
                 onClick={() => setState((s) => answerQuestion(s, { kind: 'choice', value: o.value }, elicit, ctx))}
                 className="rounded-full border border-[var(--border)] px-4 py-1.5 hover:bg-[var(--surface-hover,rgba(0,0,0,0.05))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
-                {o.label_he}
+                {locale === 'en' ? o.label_en ?? o.label_he : o.label_he}
               </button>
             ))}
             {q.allowIndifferent && (
               <button type="button"
                 onClick={() => setState((s) => answerQuestion(s, { kind: 'indifferent' }, elicit, ctx))}
                 className="rounded-full border border-dashed border-[var(--border)] px-4 py-1.5 text-[var(--text-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
-                לא משנה לי
+                {tr('לא משנה לי', "Doesn't matter to me")}
               </button>
             )}
           </div>
           {q.allowFreeText && (
             <div className="mt-3 flex gap-2">
-              <input name="preference-free-answer" aria-label="תשובה חופשית" value={draft} onChange={(e) => setDraft(e.target.value)}
-                placeholder="אפשר גם לכתוב בחופשיות…"
+              <input name="preference-free-answer" aria-label={tr('תשובה חופשית', 'Free-text answer')} value={draft} onChange={(e) => setDraft(e.target.value)}
+                placeholder={tr('אפשר גם לכתוב בחופשיות…', 'Or write freely…')}
                 className="flex-1 rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[var(--text)]" />
               <button type="button" disabled={!draft.trim()}
                 onClick={() => { setState((s) => answerQuestion(s, { kind: 'free_text', text: draft.trim() }, elicit, ctx)); setDraft('') }}
                 className="rounded-lg bg-[var(--purple-strong)] px-3 py-1.5 text-white disabled:opacity-50">
-                שליחת תשובה
+                {tr('שליחת תשובה', 'Send answer')}
               </button>
             </div>
           )}
@@ -182,23 +186,23 @@ export default function PreferenceConversation({
       )}
 
       {state.status === 'confirmation_required' && state.pendingInterpretation && (
-        <div role="group" aria-label="אישור פירוש" className="rounded-xl border border-amber-400/60 p-4">
+        <div role="group" aria-label={tr('אישור פירוש', 'Confirm interpretation')} className="rounded-xl border border-amber-400/60 p-4">
           <p className="text-[var(--text)]">
-            כתבת: “{state.pendingInterpretation.originalWording}”. האם הבנתי נכון שזו העדפה שכדאי להתחשב בה?
+            {tr(`כתבת: “${state.pendingInterpretation.originalWording}”. האם הבנתי נכון שזו העדפה שכדאי להתחשב בה?`, `You wrote: “${state.pendingInterpretation.originalWording}”. Did I understand correctly that this is a preference to take into account?`)}
           </p>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">זהו פירוש שלי — הוא ישפיע על התכנון רק אחרי שתאשר/י.</p>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">{tr('זהו פירוש שלי — הוא ישפיע על התכנון רק אחרי שתאשר/י.', 'This is my interpretation — it will affect planning only after you confirm.')}</p>
           <div className="mt-2 flex gap-2">
             <button type="button" onClick={() => setState((s) => confirmPending(s, elicit, ctx))}
-              className="rounded-full bg-emerald-600 px-4 py-1.5 text-white">כן, זו הכוונה</button>
+              className="rounded-full bg-emerald-600 px-4 py-1.5 text-white">{tr('כן, זו הכוונה', "Yes, that's what I meant")}</button>
             <button type="button" onClick={() => setState((s) => rejectPending(s, elicit, ctx))}
-              className="rounded-full border border-[var(--border)] px-4 py-1.5">לא, נסח מחדש</button>
+              className="rounded-full border border-[var(--border)] px-4 py-1.5">{tr('לא, נסח מחדש', 'No, rephrase')}</button>
           </div>
         </div>
       )}
 
       {state.status === 'preference_conflict' && (
         <div role="alert" className="rounded-xl border border-red-400/60 p-4 text-[var(--text)]">
-          <p className="font-medium">יש העדפות שנראות סותרות — אפשר להסיר אחת מהן כדי להמשיך:</p>
+          <p className="font-medium">{tr('יש העדפות שנראות סותרות — אפשר להסיר אחת מהן כדי להמשיך:', 'Some preferences seem to conflict — remove one to continue:')}</p>
           <ul className="mt-1 text-xs text-[var(--text-muted)]">
             {state.conflicts.map((c) => <li key={c.affects}>{c.detail_he}</li>)}
           </ul>
@@ -206,25 +210,25 @@ export default function PreferenceConversation({
       )}
 
       {showBuild && state.status === 'ready_to_plan' && (
-        <p className="text-[var(--text-muted)]">יש מספיק מידע כדי לבנות תוכנית טובה. אפשר לבנות עכשיו או להוסיף העדפות.</p>
+        <p className="text-[var(--text-muted)]">{tr('יש מספיק מידע כדי לבנות תוכנית טובה. אפשר לבנות עכשיו או להוסיף העדפות.', "There's enough information to build a good plan. Build now or add preferences.")}</p>
       )}
 
       {/* "מה הבנתי ממך" summary — captured preferences, editable */}
       {captured.length > 0 && (
-        <section role="region" aria-label="מה הבנתי ממך" className="rounded-xl border border-[var(--border)] p-4">
-          <h3 className="mb-2 font-medium text-[var(--text)]">מה הבנתי ממך</h3>
+        <section role="region" aria-label={tr('מה הבנתי ממך', 'What I understood from you')} className="rounded-xl border border-[var(--border)] p-4">
+          <h3 className="mb-2 font-medium text-[var(--text)]">{tr('מה הבנתי ממך', 'What I understood from you')}</h3>
           <ul className="flex flex-col gap-1.5">
             {captured.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-2">
                 <span className="text-[var(--text)]">
                   {labelOf(p)}
-                  {p.classification === 'uncertain' && <span className="mr-1 text-xs text-amber-600"> (טעון אישור)</span>}
-                  {p.classification === 'indifferent' && <span className="mr-1 text-xs text-[var(--text-muted)]"> (לא משנה)</span>}
-                  {p.source === 'confirmed_interpretation' && <span className="mr-1 text-xs text-[var(--text-muted)]"> (פירוש שאושר)</span>}
+                  {p.classification === 'uncertain' && <span className="mr-1 text-xs text-amber-600"> {tr('(טעון אישור)', '(needs confirmation)')}</span>}
+                  {p.classification === 'indifferent' && <span className="mr-1 text-xs text-[var(--text-muted)]"> {tr('(לא משנה)', "(doesn't matter)")}</span>}
+                  {p.source === 'confirmed_interpretation' && <span className="mr-1 text-xs text-[var(--text-muted)]"> {tr('(פירוש שאושר)', '(confirmed interpretation)')}</span>}
                 </span>
-                <button type="button" aria-label={`הסר ${labelOf(p)}`}
+                <button type="button" aria-label={tr(`הסר ${labelOf(p)}`, `Remove ${labelOf(p)}`)}
                   onClick={() => setState((s) => removeCapturedPreference(s, p.id, elicit, ctx))}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">הסר</button>
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">{tr('הסר', 'Remove')}</button>
               </li>
             ))}
           </ul>
@@ -235,7 +239,7 @@ export default function PreferenceConversation({
         <div>
           <button type="button" onClick={build} disabled={buildDisabled}
             className="rounded-full bg-[#7c3aed] px-6 py-2 text-sm font-semibold text-white disabled:opacity-60">
-            {buildLabel}
+            {buildLabel === 'בנה תוכנית' ? tr('בנה תוכנית', 'Build plan') : buildLabel}
           </button>
         </div>
       )}

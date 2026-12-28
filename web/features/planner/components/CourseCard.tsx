@@ -5,6 +5,7 @@ import { writeBoardDrag, type PlannerDragPayload } from '../../../lib/planner/dr
 import { categoryAccentClass, categoryAccentStyle } from '../../courses/components/course-category'
 import { MARKER_LABEL } from '../constants'
 import { useLocale } from '../../locale/LocaleProvider'
+import { isGatewayPlaceholderId } from '../../../../shared/planner/gateway-placeholder'
 
 const TYPE_LABELS: Record<string, string> = {
   mandatory: 'חובה',
@@ -39,6 +40,9 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
   onDragStateChange?: (drag: PlannerDragPayload | null) => void
 }) {
   const { t } = useLocale()
+  const displayName = isGatewayPlaceholderId(course.id)
+    ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`)
+    : course.name
   const [dragging, setDragging] = useState(false)
   // Missing offering data must still reach server validation, which owns
   // prerequisite, offering and load legality. A known empty list means the
@@ -98,7 +102,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
     >
     <Card style={categoryAccentStyle(course.categoryId)} className={`group px-3.5 py-3 transition-[transform,box-shadow,border-color] duration-150 ease-out hover:-translate-y-px hover:border-purple-500/30 hover:shadow-[var(--shadow-premium)] ${onSelect ? 'cursor-pointer' : ''} ${categoryAccentClass(course.categoryId)}`}>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-sm font-semibold leading-snug">{course.name}</h3>
+        <h3 className="text-sm font-semibold leading-snug">{displayName}</h3>
         {course.hasWarnings && (
           <span
             aria-label={t('קיימת אזהרה לקורס זה', 'This course has a warning')}
