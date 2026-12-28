@@ -169,17 +169,17 @@ test('carries credits and verified prerequisites (with OR label) into the reposi
   const byId = Object.fromEntries(repo.categories.flatMap((c) => c.courses).map((c) => [c.id, c]))
   expect(byId['0542-4123']).toMatchObject({ credits: 4, prerequisiteStatus: 'verified' })
   expect(byId['0542-4123'].prerequisites).toEqual([
-    { id: '0542-2500', name: 'מכניקת הזורמים (1)' },
-    { id: '0542-3620', name: 'מעבר חום' },
-    { id: '0542-2600', name: 'תרמודינמיקה (1)' },
+    { id: '0542-2500', name: 'מכניקת הזורמים (1)', nameEn: 'Fluid Mechanics (1)' },
+    { id: '0542-3620', name: 'מעבר חום', nameEn: 'Heat Transfer' },
+    { id: '0542-2600', name: 'תרמודינמיקה (1)', nameEn: 'Thermodynamics (1)' },
   ])
   expect(byId['0542-4123'].prerequisitesLabel).toBe('מכניקת הזורמים (1) וגם (מעבר חום או תרמודינמיקה (1))')
   // The AND/OR structure survives into the VM so eligibility checks keep the OR.
   expect(byId['0542-4123'].prerequisiteExpression).toEqual({ all: [
-    { course: { id: '0542-2500', name: 'מכניקת הזורמים (1)' } },
+    { course: { id: '0542-2500', name: 'מכניקת הזורמים (1)', nameEn: 'Fluid Mechanics (1)' } },
     { any: [
-      { course: { id: '0542-3620', name: 'מעבר חום' } },
-      { course: { id: '0542-2600', name: 'תרמודינמיקה (1)' } },
+      { course: { id: '0542-3620', name: 'מעבר חום', nameEn: 'Heat Transfer' } },
+      { course: { id: '0542-2600', name: 'תרמודינמיקה (1)', nameEn: 'Thermodynamics (1)' } },
     ] },
   ] })
   expect(byId['0542-4120']).toMatchObject({ credits: 3.5, prerequisiteStatus: 'verified_none', prerequisites: [] })

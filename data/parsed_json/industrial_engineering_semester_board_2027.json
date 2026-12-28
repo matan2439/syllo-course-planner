@@ -75,7 +75,8 @@
           "credits": 1,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Technical Writing Discrete events"
         },
         {
           "course_id": "0571-3110",
@@ -148,7 +149,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Simulation"
         },
         {
           "course_id": "0571-3123",
@@ -221,7 +223,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Analysis of Production Systems"
         },
         {
           "course_id": "0571-3136",
@@ -294,7 +297,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Cognitive Aspects in Human Factor Engineering"
         },
         {
           "course_id": "0571-4182",
@@ -367,7 +371,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Introduction to Deep Learning"
         }
       ],
       "total_weekly_hours": 16.0,
@@ -448,7 +453,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Organizational Behavior"
         },
         {
           "course_id": "0571-3124",
@@ -521,7 +527,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Analysis of Production System"
         },
         {
           "course_id": "0571-3135",
@@ -594,7 +601,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Project"
         },
         {
           "course_id": "0571-4173",
@@ -667,7 +675,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Game Theory and Its Applications"
         },
         {
           "course_id": "0571-4126",
@@ -744,7 +753,8 @@
           "credits": 2,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Computerized Production Systems"
         },
         {
           "course_id": "0571-4152",
@@ -820,7 +830,8 @@
           "credits": 2,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Computer Integrated Manufacturing Lab."
         }
       ],
       "total_weekly_hours": 20.0,
@@ -901,7 +912,8 @@
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Statistical Monitoring and Anomaly Detection"
         },
         {
           "course_id": "0571-4107",
@@ -974,7 +986,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Project (1)"
         },
         {
           "course_id": "0571-4117",
@@ -1046,7 +1059,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Facilities Design"
         }
       ],
       "total_weekly_hours": 10,
@@ -1128,7 +1142,8 @@
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
           "syllabus_ai_analysis_status": "pending",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Project (2)"
         }
       ],
       "total_weekly_hours": 3,
@@ -1398,7 +1413,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Environmental Engineering"
       },
       {
         "course_id": "0542-4422",
@@ -1447,7 +1463,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Engineering Design: Foundation and Methods"
       },
       {
         "course_id": "0571-4153",
@@ -1489,7 +1506,8 @@
         "effective_allowed_semesters": null,
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714153&year=2026",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Logistics Systems Analysis"
       },
       {
         "course_id": "0571-4159",
@@ -1538,7 +1556,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Service Systems"
       },
       {
         "course_id": "0571-4164",
@@ -1580,7 +1599,8 @@
         "effective_allowed_semesters": null,
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714164&year=2026",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Quantitative Models of Human Performance"
       },
       {
         "course_id": "0571-4174",
@@ -1629,7 +1649,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Design Methods and Inventive Thinking for Engineers"
       },
       {
         "course_id": "0571-4185",
@@ -1678,7 +1699,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Time Series Analysis ? Methods and Applications"
       },
       {
         "course_id": "0571-4193",
@@ -1720,7 +1742,8 @@
         "effective_allowed_semesters": null,
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714193&year=2026",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Humanitarian Logistics"
       },
       {
         "course_id": "0571-4138",
@@ -1769,7 +1792,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Decision Analysis"
       },
       {
         "course_id": "0571-4175",
@@ -1818,7 +1842,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Human Resources"
       },
       {
         "course_id": "0571-4179",
@@ -1867,7 +1892,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Data Ethics"
       },
       {
         "course_id": "0571-4191",
@@ -1916,7 +1942,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Auctions & Markets Analysis"
       },
       {
         "course_id": "0571-4804",
@@ -1965,7 +1992,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Corporate Finance"
       },
       {
         "course_id": "0571-4805",
@@ -2007,7 +2035,8 @@
         "effective_allowed_semesters": null,
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714805&year=2026",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Marketing"
       },
       {
         "course_id": "0571-4808",
@@ -2056,7 +2085,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Business"
       },
       {
         "course_id": "0571-4811",
@@ -2105,7 +2135,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Behavior Engineering"
       },
       {
         "course_id": "0571-4812",
@@ -2154,7 +2185,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Marketing Engineering and Quantitative Market Research"
       },
       {
         "course_id": "0571-4160",
@@ -2203,7 +2235,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Information Retrieval and Recommender Systems"
       },
       {
         "course_id": "0571-4166",
@@ -2252,7 +2285,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Human-Computer Interface Design and Evaluation"
       },
       {
         "course_id": "0571-4172",
@@ -2301,7 +2335,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Big Data Engineering"
       },
       {
         "course_id": "0571-4184",
@@ -2350,7 +2385,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Deep Learning Applications"
       },
       {
         "course_id": "0571-4187",
@@ -2399,7 +2435,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Spatial Data Engineering"
       },
       {
         "course_id": "0571-4188",
@@ -2448,7 +2485,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Information Visualization"
       },
       {
         "course_id": "0571-4190",
@@ -2497,7 +2535,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to High Dimensional Statistics,"
       },
       {
         "course_id": "0571-4245",
@@ -2539,7 +2578,8 @@
         "effective_allowed_semesters": null,
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714245&year=2026",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Complex Networks"
       },
       {
         "course_id": "0571-4813",
@@ -2588,7 +2628,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8913",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Applied Artificial Intelligence for Engineering Systems"
       }
     ],
     "degree_rules": [

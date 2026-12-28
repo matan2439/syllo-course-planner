@@ -34,6 +34,7 @@ import {
 import CourseNamePicker, { type PickerCourse } from './CourseNamePicker'
 import { Badge } from '../../../components/ui'
 import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 import { semesterLabel } from '../../locale/semester-label'
 
 export type CompletionAnswer = 'completed' | 'not_completed' | 'unknown'
@@ -168,7 +169,7 @@ export default function CompletedCoursesPanel({
                   <input type="checkbox" className={checkbox}
                     checked={value.statuses[c.courseId] === 'completed'}
                     onChange={(e) => setMany([c.courseId], e.target.checked)} />
-                  <span className="min-w-0 flex-1">{c.nameHe}</span>
+                  <span className="min-w-0 flex-1">{courseDisplayName({ id: c.courseId, name: c.nameHe }, locale)}</span>
                   <span className="shrink-0 text-[var(--text-muted)]">{c.weeklyHours} {t('ש״ש', 'weekly hours')}</span>
                 </label>
               ))}

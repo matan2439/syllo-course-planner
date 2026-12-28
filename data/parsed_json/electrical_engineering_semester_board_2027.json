@@ -81,7 +81,8 @@
           "offered_in_year": true,
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Analog Electronic Circuits"
         },
         {
           "course_id": "0512-3526",
@@ -171,7 +172,8 @@
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512352601&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.816377+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Wave Transmission and Distributed Systems"
         },
         {
           "course_id": "0512-3543",
@@ -261,7 +263,8 @@
           "syllabus_structure_he": "2.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354301&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.821536+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Introduction to Control Theory"
         }
       ],
       "total_weekly_hours": 11,
@@ -360,7 +363,8 @@
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512351401&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.826265+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Digital Electronic Circuits"
         },
         {
           "course_id": "0512-3581",
@@ -449,7 +453,8 @@
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358101&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.835963+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Electronics - Laboratory A"
         }
       ],
       "total_weekly_hours": 8,
@@ -547,7 +552,8 @@
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358201&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.840885+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Electronics - Laboratory B"
         },
         {
           "course_id": "0512-4001",
@@ -646,7 +652,8 @@
           "syllabus_structure_he": null,
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400101&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.846354+00:00",
-          "syllabus_confidence": 0.6
+          "syllabus_confidence": 0.6,
+          "name_en": "Design Project a"
         }
       ],
       "total_weekly_hours": 4,
@@ -757,7 +764,8 @@
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400001&year=2026",
           "syllabus_last_fetched_at": "2026-12-28T09:15:02.851903+00:00",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "name_en": "Project b"
         }
       ],
       "total_weekly_hours": 4,
@@ -1345,7 +1353,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.856578+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Information Theory(1)"
       },
       {
         "course_id": "0510-6102",
@@ -1409,7 +1418,8 @@
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.861162+00:00",
         "syllabus_confidence": 0.6,
-        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106102&kv=01&sem=20262"
+        "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=05106102&kv=01&sem=20262",
+        "name_en": "Principles of Coding and Detection in Communication"
       },
       {
         "course_id": "0512-4009",
@@ -1473,7 +1483,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400901&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.865861+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Network Algorithms"
       },
       {
         "course_id": "0512-4100",
@@ -1551,7 +1562,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512410001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.870581+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Communication Systems"
       },
       {
         "course_id": "0512-4161",
@@ -1612,7 +1624,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.875256+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Digital Communications"
       },
       {
         "course_id": "0512-4162",
@@ -1676,7 +1689,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.881530+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Digital Transmission of Signals"
       },
       {
         "course_id": "0512-4163",
@@ -1736,7 +1750,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416301&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.886089+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Introduction to Error Correction Codes"
       },
       {
         "course_id": "0512-4164",
@@ -1789,7 +1804,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Communication Circuits"
       },
       {
         "course_id": "0512-4264",
@@ -1853,7 +1869,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426401&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.893757+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Statistical Machine Learning"
       },
       {
         "course_id": "0512-4462",
@@ -1925,7 +1942,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.898221+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Computer Communications"
       },
       {
         "course_id": "0512-4602",
@@ -1978,7 +1996,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Optical Communications"
       },
       {
         "course_id": "0512-4652",
@@ -2042,7 +2061,8 @@
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.906384+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "High Frequency Integrated Circuits"
       },
       {
         "course_id": "0510-6202",
@@ -2095,7 +2115,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Estimation Theory"
       },
       {
         "course_id": "0510-7255",
@@ -2155,7 +2176,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510725502&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.914832+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Deep Learning"
       },
       {
         "course_id": "0512-4200",
@@ -2236,7 +2258,8 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "syllabus_summary_he": "The Z transform, review and extensions. Pole Zero and region convergence(ROC) analysis, relation to stability and causality. Inverse Z transform. Transform analysis of linear time invariant (LTI) systems. Minimum phase systems. Discrete time processing of continuous time signals, review and extensions. Sampling rate conversions. Polyphase decompositions. Design of digital filters. Design of finite impulse response (FIR) filters, windows and frequency sampling. Linear phase filters. Optimal (minimax) design of FIR filters. Design of infinite impulse response (IIR) filters from analog filters. Discrete Fourier series (DFS). Discrete Fourier transform (DFT). Circular convolution and linear convolution using the DFT. The fast Fourier transform (FFT) for fast calculation of the DFT. Applications for linear convolution with Overlap & Add and Overlap & Save.",
-        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025"
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025",
+        "name_en": "Introduction to Digital Signal Processing"
       },
       {
         "course_id": "0512-4261",
@@ -2300,7 +2323,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.923628+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Statistical Signal Processing"
       },
       {
         "course_id": "0512-4263",
@@ -2364,7 +2388,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426301&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.928427+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Video Processing"
       },
       {
         "course_id": "0512-4295",
@@ -2428,7 +2453,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.933866+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Musical Signal Processing"
       },
       {
         "course_id": "0512-4296",
@@ -2492,7 +2518,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429601&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.938318+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Musical Sound Synthesis and Physical Modelling"
       },
       {
         "course_id": "0512-4603",
@@ -2577,7 +2604,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460301&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.942795+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Imaging Systems and Optical Signal Processing"
       },
       {
         "course_id": "0555-4570",
@@ -2638,7 +2666,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555457001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.947587+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "An Introduction to Magnetic Resonance Imaging (Mri)"
       },
       {
         "course_id": "0368-3065",
@@ -2702,7 +2731,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368306501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.952732+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Information Security"
       },
       {
         "course_id": "0510-6401",
@@ -2766,7 +2796,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.957525+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Design and Analysis of Algorithms"
       },
       {
         "course_id": "0512-1820",
@@ -2822,7 +2853,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Programming 2 - C"
       },
       {
         "course_id": "0512-4400",
@@ -2886,7 +2918,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.968683+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Computer Organization"
       },
       {
         "course_id": "0512-4402",
@@ -2947,7 +2980,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440205&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.973366+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Operating Systems"
       },
       {
         "course_id": "0512-4461",
@@ -3012,7 +3046,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.978047+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computers Architecture"
       },
       {
         "course_id": "0512-4703",
@@ -3076,7 +3111,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470301&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.982408+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Introduction to Vlsi Design"
       },
       {
         "course_id": "0512-4300",
@@ -3129,7 +3165,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Digital Control"
       },
       {
         "course_id": "0512-4360",
@@ -3190,7 +3227,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.990306+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Introduction to Modern Linear Control Theory"
       },
       {
         "course_id": "0512-4362",
@@ -3263,7 +3301,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Practical Feedback Systems"
       },
       {
         "course_id": "0512-4365",
@@ -3327,7 +3366,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:02.997004+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Model Predictive Control"
       },
       {
         "course_id": "0542-4621",
@@ -3408,7 +3448,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542462101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.000453+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Robotics"
       },
       {
         "course_id": "0512-3571",
@@ -3464,7 +3505,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Energy Conversion"
       },
       {
         "course_id": "0512-3572",
@@ -3519,7 +3561,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Energy Conversion Laboratory"
       },
       {
         "course_id": "0512-4502",
@@ -3583,7 +3626,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512450201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.012786+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Electric Motor Drives"
       },
       {
         "course_id": "0512-4503",
@@ -3636,7 +3680,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "High Frequency Switched Mode Converters"
       },
       {
         "course_id": "0512-4504",
@@ -3689,7 +3734,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Power Systems Operation At Abnormal Conditions"
       },
       {
         "course_id": "0512-4505",
@@ -3742,7 +3788,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Techno-Economical Problems in Power Systems"
       },
       {
         "course_id": "0512-4506",
@@ -3795,7 +3842,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Power Electronics"
       },
       {
         "course_id": "0512-4510",
@@ -3859,7 +3907,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.030458+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Principles of Smart Grids with Renewable Energy Systems"
       },
       {
         "course_id": "0510-6610",
@@ -3923,7 +3972,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510661001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.034723+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Photonic Devices: Principles and Applications"
       },
       {
         "course_id": "0512-4601",
@@ -3976,7 +4026,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Lasers"
       },
       {
         "course_id": "0512-4605",
@@ -4117,7 +4168,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.043630+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Light-Matter Interaction"
       },
       {
         "course_id": "0512-4660",
@@ -4216,7 +4268,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512466001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.048573+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Classical Optics"
       },
       {
         "course_id": "0512-4670",
@@ -4269,7 +4322,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Selected Topics in Advanced Optics"
       },
       {
         "course_id": "0512-4704",
@@ -4416,7 +4470,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470401&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.059276+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to opto-electronic devices"
       },
       {
         "course_id": "0512-4862",
@@ -4479,7 +4534,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.064212+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Propagation and Scattering of Waves"
       },
       {
         "course_id": "0510-6701",
@@ -4532,7 +4588,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Advanced Semiconductor Physics"
       },
       {
         "course_id": "0512-4165",
@@ -4592,7 +4649,8 @@
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.071918+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Bi-Polar Devices in Low- and High-Power Circuits"
       },
       {
         "course_id": "0512-4700",
@@ -4674,7 +4732,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.075198+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Microelectronics"
       },
       {
         "course_id": "0512-4702",
@@ -4751,7 +4810,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.078582+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Wearable and Micro? System Technologies"
       },
       {
         "course_id": "0512-4705",
@@ -4804,7 +4864,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Advanced Electronic Devices"
       },
       {
         "course_id": "0512-4802",
@@ -4868,7 +4929,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.087194+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Microwave Devices - 1"
       },
       {
         "course_id": "0512-4800",
@@ -4929,7 +4991,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.091816+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Microwave Engineering"
       },
       {
         "course_id": "0512-4804",
@@ -4993,7 +5056,8 @@
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480401&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.098721+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Quantum Microwave Engineering"
       },
       {
         "course_id": "0512-4861",
@@ -5057,7 +5121,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.103237+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Antennas and Radiation"
       },
       {
         "course_id": "0512-4138",
@@ -5118,7 +5183,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512413801&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.107730+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Bioelectronics and brain-machine interfaces"
       },
       {
         "course_id": "0555-2106",
@@ -5182,7 +5248,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555210601&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.112190+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Human Physiological Systems"
       },
       {
         "course_id": "0555-3240",
@@ -5246,7 +5313,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555324001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.117041+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Wave Propagation in Biological Tissue"
       },
       {
         "course_id": "0555-4520",
@@ -5310,7 +5378,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.121433+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Medical Image Processing"
       },
       {
         "course_id": "0555-4550",
@@ -5380,7 +5449,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Introduction to Cellular Biophysics"
       },
       {
         "course_id": "0555-4560",
@@ -5444,7 +5514,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555456001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.128475+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Electrical Signals and Conduction in Cells"
       },
       {
         "course_id": "0509-1815",
@@ -5504,7 +5575,8 @@
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.133046+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Basic Chemistry for Engineering"
       },
       {
         "course_id": "0581-1111",
@@ -5568,7 +5640,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.141385+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Materials Science and Materials Science and Engineering"
       },
       {
         "course_id": "0581-3121",
@@ -5629,7 +5702,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.152024+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Physics of Materials"
       },
       {
         "course_id": "0581-3122",
@@ -5690,7 +5764,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.159580+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Introduction to Computational Materials Science"
       },
       {
         "course_id": "0321-3818",
@@ -5754,7 +5829,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381801&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.164511+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Fundamentals of Quantum Technology"
       },
       {
         "course_id": "0321-3819",
@@ -5818,7 +5894,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381901&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.169454+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Introduction to Quantum Information and Quantum Algorithms"
       },
       {
         "course_id": "0510-5004",
@@ -5882,7 +5959,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.173851+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Quantum Electronics"
       },
       {
         "course_id": "0512-4125",
@@ -5943,7 +6021,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.178197+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Introduction to Quantum Technologies"
       },
       {
         "course_id": "0509-4010",
@@ -6009,7 +6088,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Nano-satellites - In between science education and the space revolution"
       },
       {
         "course_id": "0512-3000",
@@ -6063,7 +6143,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "A Special Project"
       },
       {
         "course_id": "0512-3010",
@@ -6122,7 +6203,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512301001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.187781+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Multidisciplinary Intensive Project Course"
       },
       {
         "course_id": "0512-4820",
@@ -6182,7 +6264,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.192087+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Space-systems Engineering"
       },
       {
         "course_id": "0512-4706",
@@ -6246,7 +6329,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470601&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.204141+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Integrated Analog Circuit Design"
       },
       {
         "course_id": "0512-4707",
@@ -6310,7 +6394,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470701&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.209288+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Digital Vlsi Design Course"
       },
       {
         "course_id": "0512-4711",
@@ -6374,7 +6459,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512471101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.213929+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Design, Verification and Logical Synthesis for VLSI Circuits"
       },
       {
         "course_id": "0510-5210",
@@ -6427,7 +6513,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Optimization"
       },
       {
         "course_id": "0510-6404",
@@ -6491,7 +6578,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640401&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.221275+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Computational Learning Theory"
       },
       {
         "course_id": "0512-4265",
@@ -6555,7 +6643,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426501&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.225784+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Reinforcement Learning"
       },
       {
         "course_id": "0512-4266",
@@ -6619,7 +6708,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426601&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.230460+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Llm Security and Safety"
       },
       {
         "course_id": "0512-4290",
@@ -6695,7 +6785,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.235103+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Laboratory for Digital Signal Processing"
       },
       {
         "course_id": "0512-4291",
@@ -6754,7 +6845,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.239417+00:00",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "name_en": "Advanced Laboratory in Image Processing"
       },
       {
         "course_id": "0512-4490",
@@ -6817,7 +6909,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.245863+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Computer Architecture Laboratory"
       },
       {
         "course_id": "0512-4491",
@@ -6880,7 +6973,8 @@
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.250389+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Computer Communication Laboratory"
       },
       {
         "course_id": "0512-4492",
@@ -6943,7 +7037,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.255243+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Advanced Computer Structure Lab"
       },
       {
         "course_id": "0512-4494",
@@ -6995,7 +7090,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Advance Lab in Real Time Programming"
       },
       {
         "course_id": "0512-3542",
@@ -7058,7 +7154,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.263225+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Advanced Control Lab"
       },
       {
         "course_id": "0512-4390",
@@ -7121,7 +7218,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512439001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.268074+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Advanced Autonomous Systems Lab"
       },
       {
         "course_id": "0512-4590",
@@ -7176,7 +7274,8 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "name_en": "Advanced Laboratory for Energy Conversion"
       },
       {
         "course_id": "0512-4690",
@@ -7291,7 +7390,8 @@
         "syllabus_structure_he": "4.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512469001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.277390+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Laboratory in Electro-Optics"
       },
       {
         "course_id": "0512-4790",
@@ -7357,7 +7457,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.282660+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Laboratory in Semiconductors Devices"
       },
       {
         "course_id": "0512-4890",
@@ -7445,7 +7546,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512489001&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.289150+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Laboratory for Microwaves"
       },
       {
         "course_id": "0555-4282",
@@ -7504,7 +7606,8 @@
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555428201&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.294006+00:00",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "name_en": "Advanced Laboratory in Biomedical Engineering"
       },
       {
         "course_id": "0512-4791",
@@ -7567,7 +7670,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479101&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.298455+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advanced Lab for Integrated Circuit Design"
       },
       {
         "course_id": "0512-4126",
@@ -7630,7 +7734,8 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412601&year=2026",
         "syllabus_last_fetched_at": "2026-12-28T09:15:03.303236+00:00",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "name_en": "Advancing Computation Lab Ee"
       },
       {
         "course_id": "0512-4013",
@@ -7680,7 +7785,8 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "offering_window_semesters": []
+        "offering_window_semesters": [],
+        "name_en": "makers' lab"
       }
     ],
     "degree_rules": [

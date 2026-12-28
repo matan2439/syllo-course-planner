@@ -1,5 +1,7 @@
 import { offeringStatus, type RepoCourseVM } from '../../../lib/repository'
 import { Badge, Card } from '../../../components/ui'
+import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 
 const DIFFICULTY_LABELS: Record<string, string> = {
   easy: 'קל',
@@ -22,6 +24,7 @@ export default function RepositoryCourseCard({
    *  there are no nested interactive elements. */
   onSelect?: () => void
 }) {
+  const { locale } = useLocale()
   return (
     <Card className="px-3.5 py-3 transition-[transform,box-shadow,border-color] duration-150 ease-out hover:-translate-y-px hover:border-purple-500/30 hover:shadow-[var(--shadow-premium)]">
       <button
@@ -29,7 +32,7 @@ export default function RepositoryCourseCard({
         onClick={onSelect}
         className="block w-full text-right focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
       >
-        <h3 className="text-sm font-semibold leading-snug">{course.name}</h3>
+        <h3 className="text-sm font-semibold leading-snug">{courseDisplayName(course, locale)}</h3>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {course.weeklyHours != null && <Badge>{course.weeklyHours} ש״ש</Badge>}
