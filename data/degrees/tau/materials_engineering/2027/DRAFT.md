@@ -1,0 +1,46 @@
+# TAU Materials Science and Engineering, 2026/27 — source review only
+
+Single-major undergraduate degree, not the chemistry double degree. Current
+official handbook: [TCID 7843](https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=7843)
+and [timetable](https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7843),
+fetched 2026-12-28 via the university's GraphQL service. Evidence includes
+IMS current-year search records and faculty Terms_BA regulations. The older
+faculty directory link is not used as a current-year program source.
+
+The existing generic degree-init pipeline captured 618 evidence IDs; all are
+accounted for in the spec, including source conflicts and unresolved rules.
+The spec maps 40 fixed compulsory courses, 21 professional electives (11
+departmental), two alternative advanced labs (choose exactly one), and
+research-before-project within the professional pool. Program requirement is
+178–179 weekly hours (versus a separate weighted-credit figure). Neither
+unknown sources nor old cancellation records are treated as active offerings.
+
+`draft_facts.json` is an isolated standard-format snapshot: 63 course IDs, 57
+offered / 6 not offered, only TCID 7843 program views. It is NOT loaded by the
+production registry or shared official facts path. It was generated using
+the generic current-year refresh into a temporary output directory. The
+generic offline build generated both year windows and the engineering-only
+board from that output directory; no generated board is committed.
+
+Actual offline checks on isolated facts/boards:
+- PASS: coverage, courses_known, double_counting, degree_length, totals,
+  board_carries_requirements, plannable.
+- FAIL: mandatory_offered (new mandatory 0581-4122 and 0581-4123 absent from
+  both current program timetable and current IMS; do not substitute the
+  cancelled 0581-4117/4118), rules_enforced (14), known_gaps (6).
+- SKIPPED: live freshness, end-to-end production parity.
+- 0581-4231 and 0581-4321 are explicitly not taught in current year and
+  returned not_offered. Both advanced lab alternatives have actual semester
+  A offerings; exact fourth-year-only placement not yet enforced.
+- Humanities requires three two-hour courses, but current TCID 7739's
+  handbook pool differs from the committed pool. Keep the pool unpopulated
+  pending scope-correct reconciliation; no shared catalog edits.
+- Corrosion replacement is not identified. The source says the unavailable
+  compulsory course is replaced by further elective hours; elective cap
+  treatment and weighted/weekly accounting still need clarification.
+
+Regression suite (registry, degree schema and checks, onboarding, live
+data gates and Materials draft): 168 passed. No paid inference, hosted DB,
+production deployment or migration. This draft must not appear as a live
+planner before the rule/source blockers are resolved and a full source /
+UI / weekly schedule / exam / bidding / AI parity check passes.
