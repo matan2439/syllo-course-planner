@@ -218,7 +218,9 @@ def build_course_category_map(
     for cat in cats:
         cat_id    = cat.get("category_id", "")
         name_he   = cat.get("name_he", "")
-        needs_rev = bool(cat.get("needs_review", False))
+        membership_view = (program_requirements.get("ui", {}).get("non_counting_membership_views") is True
+                           and bool(cat.get("group")))
+        needs_rev = bool(cat.get("needs_review", False)) or membership_view
 
         for cid in cat.get("course_ids", []):
             cat_map[normalize_course_id(cid)] = {
@@ -323,7 +325,12 @@ def get_program_categories_for_frontend(
                 **({"max_credits": cat["max_credits"]}
                    if isinstance(cat.get("max_credits"), (int, float)) and not isinstance(cat["max_credits"], bool)
                    and cat["max_credits"] >= 0 else {}),
-                "needs_review": bool(cat.get("needs_review", False)),
+                "needs_review": bool(cat.get("needs_review", False)) or (
+                    program_requirements.get("ui", {}).get("non_counting_membership_views") is True
+                    and bool(cat.get("group"))),
+                **({"membership_view_only": True}
+                   if program_requirements.get("ui", {}).get("non_counting_membership_views") is True
+                   and cat.get("group") else {}),
                 "is_core":      cat.get("category_id") in core_cat_ids,
                 "course_ids":   resolve_category_course_ids(cat),
             }
@@ -484,7 +491,9 @@ def validate_program_plan(
         raw_max_credits = cat.get("max_credits")
         max_credits = (float(raw_max_credits) if isinstance(raw_max_credits, (int, float))
                        and not isinstance(raw_max_credits, bool) and raw_max_credits >= 0 else None)
-        needs_rev = bool(cat.get("needs_review", False))
+        membership_view = (program_requirements.get("ui", {}).get("non_counting_membership_views") is True
+                           and bool(cat.get("group")))
+        needs_rev = bool(cat.get("needs_review", False)) or membership_view
         pool      = set(resolve_category_course_ids(cat))
 
         selected = [cid for cid in all_course_ids if cid in pool]
@@ -522,7 +531,8 @@ def validate_program_plan(
             "is_core":         cat_id in core_cat_ids,
             "selected_courses": selected,
             "selected_count":  count,
-            "satisfied":       satisfied,
+            "satisfied":       satisfied and not membership_view,
+            **({"membership_view_only": True} if membership_view else {}),
             "missing_count":   max(0, min_c - count),
         })
 

@@ -40,6 +40,7 @@ export type RecomputedRequirements = {
     max_credits?: number;
     excess_credits?: number;
     needs_review: boolean;
+    membership_view_only?: boolean;
     is_core: boolean;
     selected_courses: string[];
     selected_count: number;
@@ -61,6 +62,7 @@ interface CategoryBlock {
   max_courses?: number;
   max_credits?: number;
   needs_review?: boolean;
+  membership_view_only?: boolean;
   is_core: boolean;
   course_ids: string[];
 }
@@ -214,6 +216,7 @@ export function recomputeRequirements(
     ...identifiedCompleted.map((c) => normalizeCourseIdLikePython(String(c))),
   ]);
   const effectiveUnnamed = (cat: CategoryBlock): number => {
+    if (cat.membership_view_only) return 0;
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const namedInPool = [...namedCompleted].filter((id) => pool.has(id)).length;
     return Math.max(0, (unidentifiedCompletedByCategory[cat.category_id] ?? 0) - namedInPool);
@@ -235,7 +238,7 @@ export function recomputeRequirements(
     const maxCourses = typeof cat.max_courses === 'number' && Number.isInteger(cat.max_courses) && cat.max_courses >= 0
       ? cat.max_courses : null;
     const maxCredits = typeof cat.max_credits === 'number' && cat.max_credits >= 0 ? cat.max_credits : null;
-    const needsReview = Boolean(cat.needs_review);
+    const needsReview = Boolean(cat.needs_review || cat.membership_view_only);
     const pool = new Set(cat.course_ids.map((c) => normalizeCourseIdLikePython(String(c))));
     const selected = [...allCourseIds].filter((id) => pool.has(id)).sort();
     const count = selected.length + effectiveUnnamed(cat);
@@ -272,7 +275,8 @@ export function recomputeRequirements(
       is_core: cat.is_core,
       selected_courses: selected,
       selected_count: count,
-      satisfied,
+      satisfied: satisfied && !cat.membership_view_only,
+      ...(cat.membership_view_only ? { membership_view_only: true } : {}),
       missing_count: Math.max(0, minCourses - count),
     });
   }

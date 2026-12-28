@@ -589,7 +589,8 @@
   },
   "double_counting": "forbidden",
   "ui": {
-    "validate_course_rules": true
+    "validate_course_rules": true,
+    "non_counting_membership_views": true
   },
   "legacy": {},
   "degree_amount_review": {

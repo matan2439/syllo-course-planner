@@ -210,7 +210,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   const academicProgress: AcademicProgress = computeAcademicProgress({
     completedCourseIds: [...reportedCompletedCourseIds],
     catalogHours: new Map([...profiles].map(([id, p]) => [id, p.hours ?? null])),
-    requirements: ((catMeta?.categories ?? []) as any[]).map(c => ({
+    requirements: ((catMeta?.categories ?? []) as any[]).filter(c => !c.membership_view_only).map(c => ({
       categoryId: c.category_id,
       name: c.name_he ?? c.category_id,
       minCourses: Number(c.min_courses) || 0,
@@ -256,8 +256,8 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   const statedCap = (v: unknown): number | undefined =>
     typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined;
   const categories: CategoryReq[] = ((catMeta?.categories ?? []) as any[])
-    .filter(c => Number(c.min_courses) > 0 || Number(c.min_credits) > 0
-      || statedCap(c.max_courses) !== undefined || statedCap(c.max_credits) !== undefined)
+    .filter(c => !c.membership_view_only && (Number(c.min_courses) > 0 || Number(c.min_credits) > 0
+      || statedCap(c.max_courses) !== undefined || statedCap(c.max_credits) !== undefined))
     .map(c => {
       const candidateIds = (c.course_ids ?? []) as string[];
       const maxCourses = statedCap(c.max_courses);

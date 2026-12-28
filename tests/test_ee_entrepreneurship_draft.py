@@ -81,3 +81,20 @@ def test_review_mapping_preserves_unresolved_rules_and_exact_overlaps():
         assert r['source_id'] not in spec.coverage
     assert spec.double_counting=='forbidden' and not spec.allowed_double_counted
     assert spec.degree_amount_review.status=='needs_review'
+
+def test_variant_actual_emitter_membership_snapshot_from_isolated_build(tmp_path):
+    import subprocess, sys, shutil
+    official=tmp_path/'official'; official.mkdir()
+    shutil.copyfile(D/'draft_facts.json',official/'tau_course_facts_2026.json')
+    subprocess.run([sys.executable,'scripts/degree.py','build','--program',ID,'--offline','--out-dir',str(tmp_path)],cwd=ROOT,check=True,capture_output=True)
+    board=json.loads((tmp_path/'boards'/f'{ID}.json').read_text())
+    fixture=json.loads((ROOT/'tests/fixtures/ee_entrepreneurship_membership_review.json').read_text())
+    m=board['metadata']; f=fixture['metadata']
+    for key in ('program_requirements_categories','program_requirements_validation','degree_rules'):
+        assert m[key]==f[key]
+    assert len(m['program_repository_courses'])==len({r['course_id'] for r in m['program_repository_courses']})==102
+    assert all({k:row[k] for k in expected}==expected for row,expected in zip(m['program_repository_courses'],f['program_repository_courses']))
+    assert len([c for c in m['program_requirements_categories']['categories'] if c.get('membership_view_only')])==25
+    assert all(not c['satisfied'] and c['needs_review'] for c in m['program_requirements_validation']['category_results'] if c.get('membership_view_only'))
+    assert m['program_requirements_validation']['valid'] is False
+    assert not (ROOT/'data/boards'/f'{ID}.json').exists()

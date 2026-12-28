@@ -13,3 +13,7 @@ cp data/degrees/tau/electrical_engineering_entrepreneurship/2027/draft_facts.jso
 python scripts/degree.py build --program electrical_engineering_entrepreneurship_2027 --offline --out-dir /tmp/ee-8128-check
 python scripts/degree.py check --program electrical_engineering_entrepreneurship_2027 --offline --out-dir /tmp/ee-8128-check
 ```
+
+## Non-counting membership review
+
+The isolated generated board now marks all 25 track/lab category views as `membership_view_only`, never allocated/satisfied. Its 102 elective and lab catalog identities include 27 courses in multiple source views; grouped minima count the unique union (87 track and 15 lab IDs, mutually disjoint and disjoint from mandatory). Named course identities may appear under multiple headings without new attendance or credit; anonymous counts for these views must never produce credit. The exact two-lab distinct-category matcher remains active independently; 0512-4291 legitimately occurs in both lab_32 and lab_46, but a repeated identity cannot fill two slots. Four core courses in four different tracks remains needs_review: source notes map candidate memberships, but core allocation, 0555-4551 nonvisible hold and individual capstone adaptation (3 courses/12 hours) are not verified. The 34-hour minor overlaps the degree; never add it to 185. No weighted degree quota or inferred selection. Hidden gate remains closed and parent EE is unchanged.

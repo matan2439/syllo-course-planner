@@ -197,6 +197,7 @@ export default function UnifiedCourseRepository({
         <section key={category.id} aria-label={categoryTitle(category.id, category.title, locale)} className="flex flex-col gap-3">
           <h3 className="flex items-center gap-2 pt-1 text-sm font-semibold">
             <span>{categoryTitle(category.id, category.title, locale)}</span><span className="text-[11px] font-normal tabular-nums text-[var(--text-muted)]">{category.courses.length}</span>
+            {category.membershipViewOnly && <span className="text-[11px] font-normal text-[var(--text-muted)]">{t('שיוך לתצוגה בלבד, לא הקצאה למכסה', 'Membership view only, not quota allocation')}</span>}
           </h3>
           <div className="repository-course-grid grid grid-cols-1 gap-3 [@container_course-repository_(min-width:55rem)]:grid-cols-2">
             {category.courses.map((course) => {
