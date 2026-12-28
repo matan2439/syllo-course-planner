@@ -138,7 +138,11 @@ test('real generate-plan model ignores forged requests and uses actual stored re
 });
 
 test('actual authoritative reload fingerprints chosen tracks; stale or biomechanics/cleared choice never validates', async () => {
-  const validate = () => validateAuthoritativeCandidate({ ownerId: OWNER, programId: PROGRAM, profileVersion: 1, semesters });
+  // Combined hidden humanities authority requires the same explicit board CAS
+  // version as the real Apply controller. Null means no committed board yet;
+  // omission is not a valid authority claim.
+  const input = { ownerId: OWNER, programId: PROGRAM, profileVersion: 1, semesters };
+  const validate = () => validateAuthoritativeCandidate({ ...input, expectedBoardVersion: null });
   const before = await validate();
   expect(before.valid).toBe(false);
   await call('POST', write(pair));
@@ -147,6 +151,10 @@ test('actual authoritative reload fingerprints chosen tracks; stale or biomechan
   const good = await validate();
   expect(good.valid).toBe(true);
   expect(good.constraintFingerprint).toBe(fingerprint(model));
+  expect(await validateAuthoritativeCandidate(input)).toEqual({ valid: false, constraintFingerprint: 'cf_humanities_review' });
+  expect(await validateAuthoritativeCandidate({ ...input, expectedBoardVersion: 'bv_stale' })).toEqual({
+    valid: false, constraintFingerprint: 'cf_humanities_review',
+  });
   await call('POST', write(bioPair, 1));
   const revised = await validate();
   expect(revised.valid).toBe(false);
