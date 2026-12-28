@@ -83,6 +83,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from app.analysis.board_audit import compute_board_hash  # noqa: E402
 from app.degrees.curation import apply_curation, curation_path, load_curation  # noqa: E402
 from app.degrees.facts import load_program_facts  # noqa: E402
+from app.degrees.metric_audit import CatalogScope  # noqa: E402
 from app.degrees.offering_windows import apply_offering_windows  # noqa: E402
 from app.degrees.registry import ProgramEntry, get_program  # noqa: E402
 from app.degrees.spec import DegreeSpec, load_spec, spec_path, spec_to_program  # noqa: E402
@@ -621,7 +622,10 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
         check_double_counting(spec),
         check_mandatory_offered(spec, facts),
         check_degree_length(spec),
-        check_totals(spec, facts),
+        check_totals(spec, facts, catalog_scope=CatalogScope(
+            institution=entry.institution, program_id=entry.id,
+            source_year=entry.source_year, tcid=str(entry.source_ids["tcid"]),
+        )) if spec.total_metric is not None else check_totals(spec, facts),
         check_board_carries_requirements(spec),
         check_plannable(board),
         check_rules_enforced(spec, rule_boards, facts),
