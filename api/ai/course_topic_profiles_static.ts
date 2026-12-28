@@ -24,7 +24,15 @@
  * or any UI. No LLM, no Supabase.
  */
 
-import { loadMechanicalEngineering2027Catalog, loadElectricalEngineering2027Catalog } from './course_catalog';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import {
+  loadMechanicalEngineering2027Catalog,
+  loadElectricalEngineering2027Catalog,
+  extractCatalogCourses,
+} from './course_catalog';
+import { getProgramEntry } from '../../shared/programs';
+import type { AcademicFocusArea } from './academic_interest_profile';
 import { inferCourseTopicProfile } from './course_topic_profile_inference';
 import { createStaticCourseTopicProfileResolver } from './course_topic_profile_resolver';
 import type { CourseTopicProfileResolver } from './course_topic_profile_resolver';
@@ -64,6 +72,48 @@ export function getElectricalEngineering2027TopicProfiles(): Record<string, Cour
 
 export function createElectricalEngineering2027Resolver(): CourseTopicProfileResolver {
   return createStaticCourseTopicProfileResolver(getElectricalEngineering2027TopicProfiles());
+}
+
+/**
+ * CS/IE catalogs, scoped to each program's registry capabilities. The board
+ * file is read directly (not via loadLocalBoardJson) because IE is still a
+ * draft and drafts are never SERVED — but topic inference over the committed
+ * board is internal data preparation, not serving: it lets the AI assistant's
+ * interest evaluation work for IE the day it opens, and in editable previews
+ * meanwhile, without exposing the draft planner. Scoping keeps each degree's
+ * tags inside its own declared vocabulary (see inferCourseTopicProfile).
+ */
+const scopedCache = new Map<string, Record<string, CourseTopicProfile>>();
+
+export function getScopedProgramTopicProfiles(programId: string): Record<string, CourseTopicProfile> {
+  const cached = scopedCache.get(programId);
+  if (cached) return cached;
+  const entry = getProgramEntry(programId);
+  const map: Record<string, CourseTopicProfile> = {};
+  if (entry) {
+    try {
+      const board = JSON.parse(
+        readFileSync(join(__dirname, '..', '..', 'data', 'boards', `${programId}.json`), 'utf8'),
+      );
+      const scopeAreas = new Set(entry.capabilities as AcademicFocusArea[]);
+      for (const course of extractCatalogCourses(board)) {
+        map[course.courseId] = inferCourseTopicProfile(course, { scopeAreas });
+      }
+    } catch {
+      // No committed board: an empty catalog, honestly unmatched — never
+      // another program's catalog.
+    }
+  }
+  scopedCache.set(programId, map);
+  return map;
+}
+
+export function createComputerScience2027Resolver(): CourseTopicProfileResolver {
+  return createStaticCourseTopicProfileResolver(getScopedProgramTopicProfiles('computer_science_2027'));
+}
+
+export function createIndustrialEngineering2027Resolver(): CourseTopicProfileResolver {
+  return createStaticCourseTopicProfileResolver(getScopedProgramTopicProfiles('industrial_engineering_2027'));
 }
 
 export interface CourseTopicProfileSourceSummary {

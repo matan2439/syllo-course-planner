@@ -188,6 +188,9 @@
       "status": "draft",
       "isFamilyDefault": true,
       "capabilities": [
+        "operations_logistics",
+        "management",
+        "information_systems_data",
         "manufacturing",
         "probability_statistics",
         "ml_ai"
