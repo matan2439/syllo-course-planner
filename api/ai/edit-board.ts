@@ -18,6 +18,7 @@ import { resolveRequestOwner } from './auth_session';
 import { loadBoardWithAddedSemesters, saveAddedSemesters } from './student_semesters';
 import { addedSemesterIds } from './planner_model';
 import { isEditableDegreePreview } from '../../shared/programs';
+import { HUMANITIES_REVIEW_MESSAGE, reviewDraftHumanitiesChange } from './tau_humanities_review';
 import { isIeCohortMember } from '../../shared/planner/ie-cohort-pair';
 
 type FailureCode = ManualAddFailureCode | ManualRemoveFailureCode | ManualSemesterFailureCode
@@ -116,6 +117,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
             ? prepareManualCourseRemove({ boardJson, context, currentBoard, request })
             : prepareManualSemesterChange({ boardJson, context, currentBoard, request });
     if (!prepared.ok) { reject(res, prepared.code, undefined, 'details' in prepared ? prepared.details : undefined); return; }
+    const humanitiesReview = reviewDraftHumanitiesChange({
+      programId: request.program_id, boardJson, saved: currentBoard?.semesters ?? [],
+      proposed: prepared.semesters,
+    });
+    if (!humanitiesReview.allowed) { reject(res, 'PLAN_INVALID', undefined, [HUMANITIES_REVIEW_MESSAGE]); return; }
     if (request.operation === 'add_semester' || request.operation === 'remove_semester') {
       // The account preference is the authority for added columns; the board commit only shows them.
       try {

@@ -1,0 +1,43 @@
+name: Hidden BME explicit track choice preview review
+
+on:
+  push:
+    branches: [draft/bme-track-choice-preview-review]
+    paths:
+      - '.github/workflows/bme-track-choice-preview-review.yml'
+      - 'shared/planner/**'
+      - 'api/ai/**'
+      - 'web/features/planner/**'
+      - 'tests/api/**'
+
+permissions:
+  contents: read
+jobs:
+  choice-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Isolated explicit choice, actual reload and legacy route regressions
+        run: >-
+          node --experimental-vm-modules node_modules/jest/bin/jest.js
+          --runInBand --runTestsByPath tests/api/bme_track_choice_preview.test.ts
+          tests/api/bme_selected_track_allocation.test.ts tests/api/student_workspace_endpoint.test.ts
+          tests/api/student_workspace_store.test.ts tests/api/authoritative_candidate_validation.test.ts
+          tests/api/apply_plan_postgres_dispatch.test.ts tests/api/conversation_endpoint.test.ts
+      - run: npm run typecheck
+      - run: cd web && npm ci --ignore-scripts --no-audit --no-fund
+      - name: Hidden picker and unchanged planner UI regressions
+        run: >-
+          cd web &&
+          node node_modules/jest/bin/jest.js --runInBand --runTestsByPath
+          features/planner/components/BmeTrackChoicePanel.test.tsx
+          features/planner/components/DegreeRulesPanel.test.tsx
+          features/planner/components/NativePlannerJourney.manual.test.tsx
+          features/planner/components/NativePlannerJourney.serverapply.test.tsx
+      - run: cd web && npm run typecheck

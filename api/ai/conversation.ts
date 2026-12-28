@@ -9,6 +9,8 @@ import type { Model } from '@openai/agents';
 import { openMeteredOperation, sendMeterRefusal } from './metering';
 import type { OperationUsage } from './credits';
 import { PlanningSession } from './agent/session';
+import { loadBmeTrackChoice } from './bme_track_choice';
+import { isBmeDegreePreview } from '../../shared/planner/bme-track-choice';
 import {
   agentModelName,
   runPlannerAgent,
@@ -384,6 +386,8 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         ...(sessionStart.state ? { restoredSession: sessionStart.state, droppedDraftChanges: sessionStart.dropped } : {}),
         programId: parsed.data.program_id,
         programBoard,
+        ...(isBmeDegreePreview(parsed.data.program_id)
+          ? { bmeTrackChoice: await loadBmeTrackChoice(owner.ownerId, parsed.data.program_id) } : {}),
         currentDegreeYear: parsed.data.current_degree_year ?? null,
         // The model must see the student's completed courses even when the stored
         // plan context keeps them only in personal status.

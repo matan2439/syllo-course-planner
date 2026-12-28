@@ -30,6 +30,8 @@ import {
 import { checkProposalAccess, type ProposalRecord } from './proposal_store';
 import type { CommittedBoard } from './board_repository';
 import { validateAuthoritativeCandidate } from './authoritative_candidate_validation';
+import { isBmeHiddenDraft } from '../../shared/planner/bme-track-choice';
+import { reviewDraftHumanitiesChange, hasDraftHumanitiesReview } from './tau_humanities_review';
 import { loadLocalBoardJson } from './board_loader';
 import { addedSemesterIds } from './planner_model';
 import { loadBoardWithAddedSemesters } from './student_semesters';
@@ -262,6 +264,13 @@ async function handle(req: VercelRequest, res: VercelResponse): Promise<void> {
   const parsed = applyPlanRequestSchema.safeParse(req.body);
   if (!parsed.success) { reject(res, 'INVALID_REQUEST'); return; }
   const request = parsed.data;
+  // The preview document lives in a separate versioned store; no atomic
+  // canonical degree claim/choice-version commit exists yet. Do not let an
+  // Apply race a choice update (including replay) in the hidden BME preview.
+  if (isBmeHiddenDraft(request.program_id)) {
+    res.status(422).json({ ok: false, code: 'CANDIDATE_NOT_APPLYABLE', message_he: 'זוהי תצוגת בדיקה בלבד. החלת תוכנית דורשת אימות ושמירת הבחירה במסלולים באותה פעולה.' });
+    return;
+  }
   const planContext = await storedPlanContext(owner.ownerId, request.program_id);
   const boardView = (board: CommittedBoard) => committedBoardView(board, planContext);
 
@@ -295,6 +304,7 @@ async function handle(req: VercelRequest, res: VercelResponse): Promise<void> {
         ownerId: owner.ownerId,
         programId: request.program_id,
         profileVersion: request.expected_profile_version,
+        ...(hasDraftHumanitiesReview(request.program_id) ? { expectedBoardVersion: request.expected_board_version ?? null } : {}),
         semesters,
       }),
     });
@@ -337,6 +347,13 @@ async function handle(req: VercelRequest, res: VercelResponse): Promise<void> {
     });
     return;
   }
+
+  if (hasDraftHumanitiesReview(request.program_id) && !reviewDraftHumanitiesChange({
+    programId: request.program_id,
+    boardJson: loadLocalBoardJson(request.program_id),
+    saved: currentBoard?.semesters ?? [],
+    proposed: verdict.candidate.semesters,
+  }).allowed) { reject(res, 'CANDIDATE_NOT_APPLYABLE'); return; }
 
   const commit = await repo.commit({
     ownerId: owner.ownerId,

@@ -162,6 +162,14 @@ export function constraintFingerprint(input: {
     completed: [...input.completedCourseIds].sort(),
     policy: input.distributionPolicy ?? 'neutral',
     profileVersion: input.profileVersion,
+    // Only the hidden track-aware model carries a canonical document version.
+    // A change or a failed reload invalidates the old proposal; legacy hashes
+    // are byte-identical because no such rule exists on those boards.
+    ...(m.degreeRules?.some(rule => rule.kind === 'selected_track_allocation') ? {
+      degreeTrackChoice: { catalogKey: m.degreeTrackCatalogKey ?? null,
+        revision: m.degreeTrackChoiceRevision ?? null,
+        trackIds: m.selectedDegreeTrackIds === undefined ? null : [...m.selectedDegreeTrackIds].sort() },
+    } : {}),
     // Unnamed completions (e.g. how many שער רוח courses) change hard category requirements, so a
     // proposal built on another count must not apply. Added only when present: fingerprints of plans
     // without them are unchanged.
