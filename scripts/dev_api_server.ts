@@ -22,7 +22,6 @@ import studentWorkspaceHandler from '../api/ai/student-workspace'
 import conversationHandler from '../api/ai/conversation'
 import coursePlannerHandler from '../api/ai/course-planner'
 import scheduleGroupsHandler from '../api/ai/schedule-groups'
-import officialExamsHandler from '../api/ai/official-exams'
 import courseInsightsHandler from '../api/ai/course-insights'
 import billingHandler from '../api/billing'
 import { loadLocalBoardJson } from '../api/ai/board_loader'
@@ -42,7 +41,6 @@ const ROUTES: Record<string, Handler> = {
   '/api/ai/conversation': conversationHandler as Handler,
   '/api/ai/course-planner': coursePlannerHandler as Handler,
   '/api/ai/schedule-groups': scheduleGroupsHandler as Handler,
-  '/api/ai/official-exams': officialExamsHandler as Handler,
   '/api/ai/course-insights': courseInsightsHandler as Handler,
 }
 

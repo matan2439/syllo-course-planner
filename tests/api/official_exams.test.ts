@@ -77,3 +77,25 @@ test('a warm instance refuses new distinct batches while four are pending',async
   expect(f).toHaveBeenCalledTimes(4);
   release();await Promise.all(running);
 });
+
+test('official exam mode is served through the existing public schedule function, never bid-it', async () => {
+  const original = global.fetch;
+  const f = jest.fn(fakeFetch);
+  global.fetch = f as any;
+  try {
+    const { default: sharedHandler } = await import('../../api/ai/schedule-groups');
+    const res: any = { status: jest.fn().mockReturnThis(), json: jest.fn(), setHeader: jest.fn() };
+    await sharedHandler({ method: 'GET', query: { mode: 'official-exams', program: 'mechanical_engineering_2027', year: '2026', semester: '1', courses: id } } as any, res);
+    expect(res.status).toHaveBeenLastCalledWith(200);
+    expect(res.json).toHaveBeenLastCalledWith(expect.objectContaining({ institution: 'tau', year: 2026, semester: 1 }));
+    expect(f).toHaveBeenCalledTimes(3);
+    for(const [url] of f.mock.calls) expect(url).toMatch(/^https:\/\/ims\.tau\.ac\.il\//);
+  } finally { global.fetch = original; }
+});
+
+test('production function count is unchanged; official exams shares the existing entrypoint', () => {
+  const config = require('../../vercel.json');
+  expect(config.builds.filter((b: any) => b.src === 'api/ai/schedule-groups.ts')).toHaveLength(1);
+  expect(config.builds.some((b: any) => b.src === 'api/ai/official-exams.ts')).toBe(false);
+  expect(config.rewrites.some((r: any) => r.source === '/api/ai/official-exams')).toBe(false);
+});

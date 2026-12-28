@@ -6,8 +6,8 @@ export async function fetchOfficialExamDates(programId: string, term: SemesterTe
   for (let i=0; i<courseIds.length; i+=12) chunks.push(courseIds.slice(i,i+12));
   const results: OfficialExamResponse[] = [];
   for (const chunk of chunks) {
-    const params = new URLSearchParams({ program: programId, year: String(term.year), semester: String(term.semester), courses: chunk.join(',') });
-    const response = await fetchImpl('/api/ai/official-exams?' + params);
+    const params = new URLSearchParams({ mode: 'official-exams', program: programId, year: String(term.year), semester: String(term.semester), courses: chunk.join(',') });
+    const response = await fetchImpl('/api/ai/schedule-groups?' + params);
     if (!response.ok) throw new Error('EXAMS_UNAVAILABLE');
     const data = officialExamResponseSchema.parse(await response.json());
     // Do not accept a stale/mismatched course, year or semester response.

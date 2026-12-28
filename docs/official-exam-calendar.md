@@ -40,3 +40,9 @@ Complete results are cached in a bounded 128-entry map until the original
 15-minute freshness deadline (CDN gets only the remaining lifetime).
 These are local protections, not a guarantee of global rate limits across
 Vercel instances.
+
+Deployment: the existing schedule-groups function routes
+`/api/ai/schedule-groups?mode=official-exams&program=...&year=...&semester=...&courses=...`
+to the official date adapter. Bid-it group/search modes are unchanged.
+This avoids adding another Serverless Function: the Vercel Hobby project
+already reaches its 12-function deployment limit. No plan upgrade needed.

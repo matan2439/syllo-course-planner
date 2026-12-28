@@ -162,4 +162,4 @@ export function createOfficialExamsHandler(fetchImpl: typeof fetch = fetch) {
     }
   };
 }
-export default createOfficialExamsHandler();
+export default createOfficialExamsHandler((...args) => fetch(...args));
