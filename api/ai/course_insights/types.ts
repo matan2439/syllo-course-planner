@@ -50,11 +50,19 @@ export interface CourseGradeSummary {
   terms: TermStats[];
 }
 
+/** Explicit verified public syllabus assessment scope, never inferred from a course number. */
+export interface AssessmentScope {
+  academic_year: number;
+  semester: 'A' | 'B';
+  group: string;
+}
+
 export interface BoardSyllabus {
   url: string | null;
   summary_he: string | null;
   topics_he: string[];
   assessment_he: string | null;
+  assessment_scope?: AssessmentScope;
   structure_he: string | null;
   prerequisites_he: string[];
   complexity_notes_he: string[];

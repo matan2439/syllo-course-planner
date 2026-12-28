@@ -1,148 +1,24 @@
 [
   {
     "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_summary_he",
-    "value": "מטרתו של הקורס היא לשרת את קורסי הפיזיקה 1 ו-2 שמצריכים הכרה בסיסית של טכניקות מתמטיות טרם לימודן המפורט בקורסי המתמטיקה השונים. הקורס ינתן בסמסטר א' בהיקף של 2 שעות הרצאה שבועיות + 2 שעות תרגול שבועיות. החומר ילמד עם הנמקות אינטואיטיביות בלבד וללא הוכחות פורמליות ויתבסס על תרגול עצמי רב (תרגילי בית)",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_prerequisites_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_structure_he",
-    "value": "2.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_confidence",
-    "value": 0.6,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1117",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
     "course_id": "0509-1118",
     "field": "syllabus_assessment_he",
-    "value": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית ובוחן. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026 explicitly names course 0509-1118-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
     "board": "early_years",
     "course_id": "0509-1118",
-    "field": "syllabus_summary_he",
-    "value": "הקורס עוסק בעיקר במכניקה קלאסית, כלומר תנועה של גופים ומה שגורם לה, וככזה גם מהווה מבוא לפיזיקה באופן כללי, למהות של תורה פיזיקלית, ולאופן שבו הפיזיקה מנסה להבין את העולם סביבנו. בקורס נלמד על יחידות פיזיקאליות, סקלרים ווקטורים, קינמטיקה ב-1,2 ו-3 מימדים, כוחות וחוקי ניוטון, תנע קווי ומערכות עם מסה משתנה, עבודה ואנרגיה, מערכות ייחוס לא אינרציאליות, תנע זוויתי, מומנטי כוח, מערכות של גופים, דינאמיקה של גוף קשיח, ותנועה הרמונית פשוטה.",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_prerequisites_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_structure_he",
-    "value": "4.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026 explicitly names course 0509-1118-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -151,34 +27,7 @@
     "field": "syllabus_source_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_confidence",
-    "value": 0.6,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1118",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026 explicitly names course 0509-1118-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -186,9 +35,9 @@
     "course_id": "0509-1118",
     "field": "syllabus_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026",
-    "built": null,
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026 explicitly names course 0509-1118-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
+    "built": null
   },
   {
     "board": "early_years",
@@ -197,53 +46,30 @@
     "value": [
       "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026"
     ],
-    "built": [],
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026 explicitly names course 0509-1118-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
+    "built": []
   },
   {
     "board": "early_years",
     "course_id": "0509-1724",
     "field": "syllabus_assessment_he",
-    "value": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית ובוחן. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026 explicitly names course 0509-1724-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
     "board": "early_years",
     "course_id": "0509-1724",
-    "field": "syllabus_summary_he",
-    "value": "7 שעות (5 שעות הרצאה + 2 שעות תרגול). תוכן הקורס:",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_prerequisites_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_structure_he",
-    "value": "5.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026 explicitly names course 0509-1724-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -252,34 +78,7 @@
     "field": "syllabus_source_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_confidence",
-    "value": 0.6,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1724",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026 explicitly names course 0509-1724-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -287,9 +86,9 @@
     "course_id": "0509-1724",
     "field": "syllabus_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026",
-    "built": null,
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026 explicitly names course 0509-1724-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
+    "built": null
   },
   {
     "board": "early_years",
@@ -298,570 +97,30 @@
     "value": [
       "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026"
     ],
-    "built": [],
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_summary_he",
-    "value": "משקל: 3.5 דרישות קדם: שיטות דיפרנציאליות ואינטגרליות; אלגברה לינארית.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "שיטות דיפרנציאליות ואינטגרליות",
-      "אלגברה לינארית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1745",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 9. טורים אינסופיים כגבולות של סכומים חלקיים, טורים מתבדרים, קריטריוני התכנסות ומבחן המנה, מבחן השורש , משפט Leibniz, התכנסות בהחלט ובתנאי, החלפת סדר אברים.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_summary_he",
-    "value": "היקף: 4 שעות הרצאה + 2 שעות תרגול תוכן הקורס:",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_prerequisites_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_structure_he",
-    "value": "4.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_confidence",
-    "value": 0.6,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1746",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174601&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 1. סדרות וטורי פונקציות: התכנסות נקודתית ובמידה שווה, תכונות, מבחן M של ויירשטראס, רציפות, גזירות ואינטגרציה של הגבול.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_summary_he",
-    "value": "תוכן הקורס: 1. סדרות וטורי פונקציות: התכנסות נקודתית ובמידה שווה, תכונות, מבחן M של ויירשטראס, רציפות, גזירות ואינטגרציה של הגבול.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "אלגברה לינארית (05091824) או אלגברה ליניארית לחשמל ואל (05091724) + חדו''א 1ב (05091846) או חדו''א 1ב' להנדסת חשמל (05091746) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_structure_he",
-    "value": "4.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1747",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509174701&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_summary_he",
-    "value": "שימו לב: החל מהשנה, קורס מועבר במתכונת היברידית. מטרת הקורס היא הקניית מיומנות תכנות בסיסית, פיתוח חשיבה אלגוריתמית, והתנסות עם פתרון בעיות נפוצות באמצעות כתיבת קוד תכנה. הקורס עוסק, בין השאר, בנושאים הבאים: תנאים; לולאות; מבני נתונים בסיסיים (לדוג', רשימה ומילון); פעולות קריאה וכתיבה מקובץ; רקורסיה; תכנות מונחה עצמים; כלים לחישוב מדעי; עיבוד תמונה; ניתוח נתונים.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_prerequisites_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_structure_he",
-    "value": "2.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_confidence",
-    "value": 0.6,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1820",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_summary_he",
-    "value": "חשמל: אלקטרוסטטיקה וחוק קולון, השדה החשמלי וחוק גאוס; פוטנציאל חשמלי ואנרגיה חשמלית; חוק גאוס הדיפרנציאלי, משוואות פואסון ולפלס; קבלים וחומרים דיאלקטריים; מעגלי זרם ישר; השדה המגנטי (מטענים וזרמים בשדות מגנטיים); חוקי ביו-סאוואר ואמפר; חוק ההשראה של פרדיי; התכונות המגנטיות של החומר; השראות; משוואות מקסוול אינטגרליות ודיפרנציאליות; גלים אלקטרומגנטיים.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "פיזיקה (1) (05091826) או מכניקה של חלקיקים (05421810) או מכניקה קלאסית להנדסת חשמל (05091118) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_structure_he",
-    "value": "4.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-1829",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026 explicitly names course 0509-1724-01 and semester A of תשפ״ז; public assignments list final exam and quiz; no grade weights or other group/term claims.",
+    "built": []
   },
   {
     "board": "early_years",
     "course_id": "0509-2801",
     "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026 explicitly names course 0509-2801-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
     "board": "early_years",
     "course_id": "0509-2801",
-    "field": "syllabus_summary_he",
-    "value": "תוכן מקוצר: היסטוריה של ההסתברות (הגישות הקלאסית והשכיחותית), קומבינטוריקה. מרחב מדגם ומאורעות, פונקצית הסתברות. הסתברות מותנית ומשפט בייס. משתנים אקראיים, פילוג ופילוג מותנה במאורע. תוחלת, שונות, אי שוויונות מרקוב וצ'בישב, מומנטים, פונקציה אופיינית. פלוגים: בינומי, בינומי שלילי, גאומטרי, היפרגאומטרי, פואסוני, מעריכי, גאוסי. פונקציה של משתנה אקראי. שני משתנים אקראיים: התפלגות משותפת ושולית, פונקציות של שני משתנים אקראיים. מומנטים משותפים, פונקציה אופיינית משותפת, פילוג מותנה, תוחלת מותנית, משפט התוחלת. צפיפות מינימום ומקסימום עבור מ\"מ בלתי תלויים ושווי התפלגות. וקטור אקראי. סדרה אקראית. פונקצי",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "חשבון דיפ' ואינ (05091843) או חדו''א 2ב' לחשמל (05091747) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026 explicitly names course 0509-2801-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -870,34 +129,7 @@
     "field": "syllabus_source_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2801",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026 explicitly names course 0509-2801-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -905,9 +137,9 @@
     "course_id": "0509-2801",
     "field": "syllabus_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026",
-    "built": null,
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026 explicitly names course 0509-2801-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
   },
   {
     "board": "early_years",
@@ -916,56 +148,30 @@
     "value": [
       "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026"
     ],
-    "built": [],
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026 explicitly names course 0509-2801-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
   },
   {
     "board": "early_years",
     "course_id": "0509-2843",
     "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026 explicitly names course 0509-2843-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
     "board": "early_years",
     "course_id": "0509-2843",
-    "field": "syllabus_summary_he",
-    "value": "תוכן הקורס: 1. מרחבי מכפלה פנימית ומרחבים נורמיים, התכנסות בנורמה, שלמות.",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "חשבון דיפ' ואינ (05091843) או חדו''א 2ב' לחשמל (05091747) או חדו''א 2ב' למכנית (05091647) או חדו''א 2ב' לביו-רפואית (05091547) או חדו''א 2ב' לתעשייה וניהול (05091447) + מד''ר (05091845) או מד''ר לחשמל ואלקטרוניקה (05091745) או מד''ר למכנית (05091645) או מד''ר לביו-רפואית (05091545) או מד''ר לתעשייה וניהול (05091445) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_structure_he",
-    "value": "2.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026 explicitly names course 0509-2843-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -974,34 +180,7 @@
     "field": "syllabus_source_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2843",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026 explicitly names course 0509-2843-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
   },
   {
@@ -1009,9 +188,9 @@
     "course_id": "0509-2843",
     "field": "syllabus_url",
     "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026",
-    "built": null,
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026 explicitly names course 0509-2843-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
   },
   {
     "board": "early_years",
@@ -1020,924 +199,30 @@
     "value": [
       "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026"
     ],
-    "built": [],
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026 explicitly names course 0509-2843-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
   },
   {
     "board": "early_years",
-    "course_id": "0509-2844",
+    "course_id": "0509-1820",
     "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | קריטריון Cauchy-Hadamard  להתכנסות של טורי חזקות, גזירה ואינטגרציה של טורי חזקות. אפסים של פונקציות אנליטיות. מבחן M של Weierstrass להתכנסות במידה שווה של טורי פונקציות. החלפת סדר של סכום ואינטגרל. גבול במידה שווה של סדרת פונקציה אנליטית.",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_summary_he",
-    "value": "משקל:                 2.5 דרישות קדם:        חשבון דיפרנציאלי ואינטגרלי; אלגברה לינארית;",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "חשבון דיפרנציאלי ואינטגרלי",
-      "אלגברה לינארית",
-      "שיטות דיפרנציאליות ואינטגרליות"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_structure_he",
-    "value": "2.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0509-2844",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_summary_he",
-    "value": "נושאי הקורס לפי שבועות 1 חזרה - פסי אנרגיה, נושאי מטען, מלמ אינטרינזי ואקסטרינזי",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "פיזיקה קוואנטית ומצב מוצק (05122830) או מבוא להתקנים (05122506) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2508",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512250801&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מטלות: | בחינה סופית, בוחן אמצע.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_summary_he",
-    "value": "מבני נתונים ואלגוריתמים Data Structures and Algorithms",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "תכנות פייתון (0509.1820)  ומערכות לוגיות ספרתיות (0512.3561)",
-      "מטלות:",
-      "בחינה סופית",
-      "בוחן אמצע",
-      "הקדמה: חיפוש איבר ברשימה ממוינת",
-      "חיפוש בינארי.  הגדרת סדר הגודל של פונקציה",
-      "ניתוח נכונות וזמן ריצה של אלגוריתמים",
-      "בעיית המיון (Sorting): מיון הכנסה (Insertion Sort).  מיון מיזוג (Merge Sort). מיון \"מהיר\" ((Quick Sort . חסם תחתון למיון במודל ההשוואות ומושג עץ ההכרעה (Decision Tree). מיון בזמן ליניארי",
-      "טיפוסי נתונים מופשטים (Abstract Data Types) ומבני נתונים: מחסנית ותור. תור קדימויות וממוש ע\"י ערימה (Heap). עצי חיפוש בינאריים ועצי 2-3. ניהול קבוצות זרות",
-      "טכניקות אלגוריתמיות: פרדיגמת \"הפרד ומשול\"  (Divide and Conquer).   אלגוריתמים חמדניים (Greedy Algorithms). תכנון דינאמי  .(Dynamic Programming). תכנון לינארי",
-      "אלגוריתמים על גרפים: ייצוג גרפים. חיפוש על גרפים. מציאת עץ פורש מינימאלי",
-      "זרימה ברשתות",
-      "כתלות בזמן יתכנו נושאים נוספים כגון תכנון לינארי",
-      "ואלגוריתם select",
-      "ספרי לימוד:",
-      "Introduction to Algorithms (2nd edition)",
-      "Corman",
-      "Leiserson",
-      "Rivest",
-      "Stein",
-      "או",
-      "Introduction to Algorithms (1st edition)",
-      "Corman",
-      "Leiserson",
-      "Rivest",
-      "יש תרגום לעברית:  מבוא לאלגוריתמים",
-      "בהוצאת האוניברסיטה הפתוחה",
-      "Data Structures and Algorithms",
-      "Aho",
-      "Hopcroft",
-      "Ullman"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2510",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512251001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_summary_he",
-    "value": "מטרות הקורס: 1. למידת התשתית הפיסיקלית לניתוח שדות אלקטרומגנטיים במערכות שונות, במצבים סטטיים ומבוא למצבים דינמיים.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "אנליזה הרמונית (05092843) + פיזיקה (2) (05091829) או פיזיקה קלאסית 2 (03211119) + שיטות בפיזיקה עיונית 1 (03212130) קורסים מקבילים משוואות דיפרנציאליות חלקי (05092846) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2525",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512252501&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_summary_he",
-    "value": "דרישות קדם: מבוא להסתברות וסטטיסטיקה, מבוא לניתוח אותות חלק א': משתנים אקראיים ופעולות עליהם",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "מבוא להסתברות וסטטיסטיקה",
-      "מבוא לניתוח אותות",
-      "חלק א': משתנים אקראיים ופעולות עליהם",
-      "1. הסתברות ומשתנים אקראיים (כשבועיים)",
-      "* חזרה על מושגי יסוד: מוטיבציה הנדסית",
-      "מרחב הסתברות",
-      "אקסיומות",
-      "* חזרה על מושגי יסוד עבור משתנה אקראי יחיד",
-      "* פונקציה אופיינית",
-      "מומנטים",
-      "* פונקציות של משתנים אקראיים",
-      "2. ווקטורים אקראיים (כשבועיים)",
-      "* שני משתנים אקראיים: פילוג משותף",
-      "מותנה ושולי",
-      "* וקטור של משתנים אקראיים",
-      "* וקטור גאוסי",
-      "3. שערוך (כשבועיים)",
-      "* שיערוך אופטימלי",
-      "קריטריוני שגיאה",
-      "* שערוך במובן של שגיאה ריבועית ממוצעת מינימלית (MMSE)",
-      "* שיערוך לינארי אופטימלי (LMMSE)",
-      "חלק ב': תהליכים אקראיים ופעולות עליהם",
-      "4. מבוא",
-      "הגדרות ותכונות (כשבוע)",
-      "* איך נוצר תהליך אקראי? (פרמטר אקראי",
-      "תהליך i.i.d",
-      "הגדרה רקורסיבית)",
-      "* פילוג משותף",
-      "פונקציית האוטוקורלציה",
-      "* סטאציונריות במובן הצר ( SSS) והרחב (WSS)",
-      "5. תהליכים בסיסיים בזמן בדיד ובזמן רציף (כשבוע)",
-      "* תהליך אוטו-רגרסיבי (תנאים לסטאציונריות",
-      "מרקוביות)",
-      "* צעד אקראי",
-      "רעש לבן בזמן בדיד",
-      "* תהליך אקראי גאוסי",
-      "* תהליך Wiener / תנועת Brown",
-      "6. ספקטרום הספק (כשבוע)",
-      "* הגדרות",
-      "פריודוגראמה",
-      "רעש לבן בזמן רציף",
-      "7. מעבר תהליכים WSS במערכות לינאריות (כשבועיים)",
-      "* סטאציונאריות משותפת של תהליכים אקראיים",
-      "* מעבר תהליך אקראי דרך מערכת לינארית",
-      "* שיערוך לינארי אופטימלי במובן MSE (מסנן וינר)",
-      "* מערכות מרובות כניסות ויציאות",
-      "* עיבוד מקבילי של פסי תדר",
-      "8. תהליכים אקראיים מתקדמים (כשבוע)",
-      "* תהליך אקראי Poisson",
-      "9. שרשראות מרקוב (כשבוע)",
-      "* מטריצת מעבר",
-      "פילוג סטציונארי",
-      "* אפיון שרשראות לפי גרף המצבים",
-      "10. ארגודיות (כשבוע)",
-      "* חוק המספרים הגדולים",
-      "* ארגודיות בתוחלת ובקורלציה"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2532",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512253201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_summary_he",
-    "value": "1. מבוא לקוונטים - אפקט פוטו-אלקטרי, פיתוח משוואת שרדינגר משיקולים בסיסיים. סקירה קצרה של שימושי אינפורמציה קוונטית. וקטורים ואופרטורים עבור המקרה של קיוביט. הנחות היסוד של תורת הקוונטים. 2. פתרון משוואת שרדינגר התלויה בזמן ומשוואת שרדינגר הסטציונרית. פתרונות סטציונריים ואופרטור הפרופגטור. אופרטוריים הרמיטיים ואוניטרים. ייצוג קיוביט על כדור בלוך. מטריצות פאולי.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "פיזיקה (2) (05091829) קורסים מקבילים מבוא להסתברות וסטטיסטיקה (05092801) + מעבדה בפיזיקה (05091834) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2830",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283001&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_summary_he",
-    "value": "הקורס \"מעגלים ומערכות לינאריות\"  מציג בפני הסטודנטים כלים הנדסיים יסודיים, אשר ילוו את תלמידי המגמות להנדסת חשמל ולהנדסת מחשבים בהמשך דרכם. הקורס נותן כלים בשני תחומים כללים עיקריים בהנדסה: 1) כלים לפתרון מעגלים חשמליים המהווה בסיס לכל תחומי החמרה בהנדסת חשמל 2) כלים לניתוח מערכות לינאריות הנותן בסיס לניתוח של מערכות בצורה כללית והסתכלות על מערכת ותכונותיה בכדי לאפיין ולתכנן מערכות על פי דרישות הנדסיות. חלק זה נותן כלים לתחומי הבקרה, אותות ומערכות.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "מד''ר לחשמל ואלקטרוניקה (05091745) או מד''ר (05091845) + פיזיקה (2) (05091829) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_structure_he",
-    "value": "4.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026 explicitly names course 0509-1820-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס."
   },
   {
     "board": "early_years",
-    "course_id": "0512-2832",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026"
-    ],
-    "built": [],
+    "course_id": "0509-1820",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
     "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512283201&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_assessment_he",
-    "value": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_summary_he",
-    "value": "הקורס עוסק בתכנון של מעגליים לוגיים ספרתיים ומטרתו להבין כיצד בונים מחשב פשוט משערים (כגון: שערי OR, AND, NOT) ודלגלגים (שהם רכיבי זכרון בסיסיים). הקורס מורכב מארבעה פרקים:",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_topics_he",
-    "value": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_prerequisites_he",
-    "value": [
-      "אלגברה לינארית (05091824) או אלגברה ליניארית לחשמל ואל (05091724) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
-      "מופיעות בדף הידיעון של התוכנית"
-    ],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_structure_he",
-    "value": "3.0 שעות הרצאה",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_source_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_confidence",
-    "value": 0.8,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_text_available",
-    "value": true,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026 explicitly names course 0509-1820-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_ai_analysis_status",
-    "value": "done",
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them.",
-    "built_missing": true
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_url",
-    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026",
-    "built": null,
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
-  },
-  {
-    "board": "early_years",
-    "course_id": "0512-3561",
-    "field": "syllabus_links",
-    "value": [
-      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026"
-    ],
-    "built": [],
-    "retire": null,
-    "reason": "syllabus summary fetched 2026-12-27 from the official TAU 2026 syllabus page (https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512356101&year=2026, also ims.syllabus_url in data/official/tau_course_facts_2026.json) through app/pipeline/fetch_syllabus_summaries.py; the Years 1-2 builder carries no syllabus fields, so the fetched fields are carried as curation until the builder derives them."
   }
 ]

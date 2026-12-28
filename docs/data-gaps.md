@@ -154,3 +154,47 @@ gaps, each pinned as an exact set:
 Not a gap: 0512-4001 (פרוייקט שלב א') has 0 weekly hours / 0 credits in the
 official facts snapshot (`data/official/tau_course_facts_2026.json`, program
 7622), pinned as `KNOWN_ZERO_HOUR_MANDATORY` like ME's 0542-1800.
+
+## 2026-12-28: verified, group-scoped early assessment slice (ME + EE)
+
+The public official IMS syllabus pages were read again on 28 Dec 2026 and
+matched on course number, group 01, academic year 2026/27 and the committed
+early-board semester. Only assignment types explicitly listed by the source
+are carried. Neither grading weights nor other groups/terms are verified.
+
+| Program | Scope | Listed assignment types |
+| --- | --- | --- |
+| ME | 0542-1510-01 A | Final exam |
+| ME | 0542-1810-01 B | Final exam |
+| ME | 0542-1820-01 B | Final exam |
+| EE | 0509-1118-01 A | Final exam + quiz |
+| EE | 0509-1724-01 A | Final exam + quiz |
+| EE | 0509-2801-01 A | Final exam |
+| EE | 0509-2843-01 A | Final exam |
+| EE | 0509-1820-01 A | Final exam |
+
+Each official source URL is stored in its board row and matching guarded
+curation entry. The source text states additional assignments may apply.
+18 ME and 17 EE mandatory records still lack verified assessment evidence.
+The old EE curation (198 fields, 18 course IDs) is preserved byte-for-byte
+in `data/degrees/tau/electrical_engineering/2027/curation_pending_scope_review.json`
+for review. It had not reached the actual committed early board. The current
+EE builder failed on 0509-1820 because the fact it asserted was missing had
+already converged; the replacement active curation deliberately carries only
+the five verified EE rows' scoped facts, with 0509-1820 scoped against its
+actual built value. 0512-3561-01's current page is semester A, but the board
+places it in B; its assessment remains unknown. Archive entries may be
+restored only after their exact source and term are verified, not by copying
+all previous summary fields.
+
+An isolated seeded offline EE rebuild reproduces the amended early board
+byte-for-byte. The main and parsed EE boards have only a pre-existing board
+hash difference in this rehearsal and are not replaced. An isolated ME
+early-window pipeline reproduces the three scoped records but has unrelated
+legacy drift (45 structural paths with the gitignored local inputs absent);
+the complete ME offline baseline build also fails on an unrelated stale
+prerequisites_url curation for 0512-1204. Neither rebuilt ME nor rebuilt
+late EE artifacts replace the committed boards. The committed patch changes
+only the five assessment/source fields on eight placed rows and their board
+hashes. It does not change official hours, eligibility, requirements, course
+placement, grade weights, general requirements or release flags.
