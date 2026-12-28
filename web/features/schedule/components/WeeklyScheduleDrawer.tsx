@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { hasTauAcademicSources } from '../../../../shared/programs'
 import type { SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleGrid, { type GridBlock } from './WeeklyScheduleGrid'
 import ScheduleOptions from './ScheduleOptions'
+import OfficialExamsPanel from './OfficialExamsPanel'
 import { busyTimesForSemester, groupBusyConflicts } from '../../../../shared/planner/student-schedule-tools'
 import { fetchScheduleGroups, fetchCourseSearch } from '../../../lib/planner/schedule-client'
 import {
@@ -26,6 +28,7 @@ import type {
 import { useLocale, type Locale } from '../../locale/LocaleProvider'
 import { semesterLabel } from '../../locale/semester-label'
 import { weekDayLabel, teachingLabel } from '../../locale/schedule-labels'
+import type { BiddingTimetable } from '../../bidding/timetable-import'
 
 interface SemesterCourses {
   semesterId: string
@@ -51,7 +54,21 @@ function groupDescription(group: ScheduleGroup, locale: Locale): string {
     : `${group.kind} · קבוצה ${groupLabel(group)} · ללא שעות`
 }
 
-export default function WeeklyScheduleDrawer({
+/** The current timetable and exam sources are TAU-only. A scope switch
+ * unmounts old results, selections and pending requests before showing any
+ * data for the newly selected program. Unsupported programs never fetch. */
+export default function WeeklyScheduleDrawer(props: Parameters<typeof TauScheduleDrawer>[0]) {
+  const { t } = useLocale()
+  const supported = hasTauAcademicSources(props.programId)
+  const onBiddingTimetableChange = props.onBiddingTimetableChange
+  useEffect(() => {
+    if (!supported) onBiddingTimetableChange?.(null)
+  }, [supported, onBiddingTimetableChange])
+  if (!supported) return <p role="status">{t('אין מקור לנתוני שעות ובחינות בתוכנית זו.', 'No timetable or exam source is available for this program.')}</p>
+  return <TauScheduleDrawer key={props.programId} {...props}/>
+}
+
+function TauScheduleDrawer({
   programId,
   semesterDestinations,
   semesterCourses,
@@ -61,6 +78,7 @@ export default function WeeklyScheduleDrawer({
   storageScope,
   initialState,
   onStateChange,
+  onBiddingTimetableChange,
 }: {
   programId: string
   semesterDestinations: readonly SemesterDestination[]
@@ -72,6 +90,7 @@ export default function WeeklyScheduleDrawer({
   storageScope?: string
   initialState?: WeeklyScheduleState
   onStateChange?: (state: WeeklyScheduleState) => void
+  onBiddingTimetableChange?: (value: BiddingTimetable | null) => void
 }) {
   const { locale, dir, t } = useLocale()
   const defaultMapping = useMemo(
@@ -86,7 +105,7 @@ export default function WeeklyScheduleDrawer({
   const activeSemesterId = resolveSelectedSemester(
     semesterDestinations.map((d) => d.id), pickedSemesterId, currentDegreeYear,
   )
-  const [scheduleData, setScheduleData] = useState<ScheduleGroupsResponse | null>(null)
+  const [scheduleResult, setScheduleResult] = useState<{ key: string; data: ScheduleGroupsResponse } | null>(null)
   const [extraCourseIds, setExtraCourseIds] = useState<string[]>([])
   const [searchText, setSearchText] = useState('')
   const [searchResults, setSearchResults] = useState<CourseSearchResponse['results']>([])
@@ -120,6 +139,24 @@ export default function WeeklyScheduleDrawer({
     [candidateCourseIds],
   )
 
+  // Never publish selected groups from a response belonging to the previous term/course list.
+  const requestKey = `${activeSemesterId}:${term.year}:${term.semester}:${candidateCourseIdsKey}`
+  const scheduleData = scheduleResult?.key === requestKey ? scheduleResult.data : null
+  const biddingTimetable = useMemo<BiddingTimetable | null>(() => {
+    if (!scheduleData || scheduleData.semester !== term.semester) return null
+    const selected = scheduleData.courses.filter(course => boardCourseIds.includes(course.courseId) && course.found).flatMap(course => {
+      const ids = new Set([...automaticGroupIds(course.groups), ...(state.selections[selectionKey(course.courseId, term)] ?? [])])
+      return course.groups.filter(group => ids.has(group.groupId) && group.slots.length).map(group => ({
+        courseId: course.courseId, name: course.nameHe ?? course.courseId, groupId: group.groupId,
+        group: groupLabel(group), kind: group.teachingMode || group.kind, slots: group.slots, sourceYear: course.cYear,
+      }))
+    })
+    return { semesterId: activeSemesterId, term: { year: term.year, semester: term.semester }, source: scheduleData.source,
+      fetchedAt: scheduleData.fetchedAt, rows: selected,
+      hasClashes: selected.some((group, index) => selected.slice(index + 1).some(other => groupsOverlap(group, other))) }
+  }, [scheduleData, activeSemesterId, term.year, term.semester, boardCourseIds, state.selections])
+  useEffect(() => { onBiddingTimetableChange?.(biddingTimetable) }, [biddingTimetable, onBiddingTimetableChange])
+
   useEffect(() => {
     setExtraCourseIds([])
     setBestMessage(null)
@@ -131,15 +168,15 @@ export default function WeeklyScheduleDrawer({
     let live = true
     if (candidateCourseIds.length === 0) {
       setFetchError(null)
-      setScheduleData({ semester: term.semester, courses: [], source: 'bidit', fetchedAt: new Date().toISOString() })
+      setScheduleResult({ key: requestKey, data: { semester: term.semester, courses: [], source: 'bidit', fetchedAt: new Date().toISOString() } })
       return
     }
-    fetchScheduleGroupsFn(candidateCourseIds, term.semester).then(
-      (data) => { if (live) { setFetchError(null); setScheduleData(data) } },
+    fetchScheduleGroupsFn(candidateCourseIds, term.semester, undefined, programId).then(
+      (data) => { if (live) { setFetchError(null); setScheduleResult({ key: requestKey, data }) } },
       () => {
         if (live) {
           setFetchError(['טעינת נתוני השעות נכשלה. נסו לרענן או לנסות שוב מאוחר יותר.', 'Could not load meeting times. Refresh or try again later.'])
-          setScheduleData(null)
+          setScheduleResult(null)
         }
       },
     )
@@ -147,7 +184,7 @@ export default function WeeklyScheduleDrawer({
     // candidateCourseIds is intentionally omitted — candidateCourseIdsKey
     // captures its content, and the array itself is read via closure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [candidateCourseIdsKey, term.semester, fetchScheduleGroupsFn])
+  }, [requestKey, fetchScheduleGroupsFn])
 
   const persistedGroupIds = (courseId: string): string[] =>
     state.selections[selectionKey(courseId, term)] ?? []
@@ -348,7 +385,7 @@ export default function WeeklyScheduleDrawer({
   const runSearch = async () => {
     if (!searchText.trim()) { setSearchResults([]); setSearchError(null); return }
     try {
-      const result = await fetchCourseSearchFn(searchText.trim(), term.semester)
+      const result = await fetchCourseSearchFn(searchText.trim(), term.semester, undefined, programId)
       setSearchError(null)
       setSearchResults(result.results)
     } catch {
@@ -412,6 +449,8 @@ export default function WeeklyScheduleDrawer({
       <div className="weekly-schedule-layout">
         <section className="weekly-schedule-grid-panel" aria-label={t('לוח שעות', 'Timetable grid')}>
           <WeeklyScheduleGrid blocks={blocks} />
+          <OfficialExamsPanel programId={programId} term={term} semesterId={activeSemesterId}
+            courses={candidateCourseIds.map(courseId => ({ courseId, name: courseName(courseId) }))} minGapDays={state.examGapDays}/>
           {fetchError && <p role="alert" className="weekly-schedule-alert">{t(...fetchError)}</p>}
           {conflictMessage && <p role="alert" className="weekly-schedule-alert">{t(...conflictMessage)}</p>}
           {biddingRows.length > 0 && (

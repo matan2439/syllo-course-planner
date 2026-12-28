@@ -7,7 +7,7 @@ the twelve rules the generic evaluator fully interprets (classification
 remaining rules — unmodeled conditions, malformed shapes, kinds without an
 evaluator — must stay ``enforced_by: none`` until their blocker is resolved;
 claiming evaluator enforcement for them would be over-enforcement on paper.
-EE stays draft; nothing here promotes it.
+EE is live since 2026-12-28 (owner waiver on the unenforced rules below).
 """
 import json
 from pathlib import Path
@@ -80,11 +80,11 @@ def board_rules(board):
     return {r["rule_id"]: r for r in board["metadata"]["degree_rules"]}
 
 
-def test_ee_stays_draft():
+def test_ee_is_live():
     programs = json.loads((DATA / "config/programs.json").read_text(encoding="utf-8"))
     entries = programs if isinstance(programs, list) else programs["programs"]
     ee = next(p for p in entries if p["id"] == "electrical_engineering_2027")
-    assert ee["status"] == "draft"
+    assert ee["status"] == "live"
 
 
 def test_main_board_carries_every_spec_rule_verbatim():

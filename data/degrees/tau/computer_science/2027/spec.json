@@ -849,7 +849,7 @@
       "not_planning_rule": "Faculty regulations fragment: clause number / heading / page header under \"מועדי הבחינות\"; the operative sentences are mapped separately."
     },
     "pdf:deeedf161d02:321401388df6": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[registration-overlap-approval]"
     },
     "pdf:deeedf161d02:327d6a124178": {
       "not_planning_rule": "Faculty regulations (ועדות ההוראה): Teaching-committee composition and remit; no constraint on course selection or placement in this spec."
@@ -1259,8 +1259,8 @@
     "pdf:deeedf161d02:5a164681685b": {
       "mapped_to": [
         "course_rules[year-two-gate]",
-        "known_gaps[prerequisites-and-assessment-unverified]",
-        "known_gaps[registration-admission-constraints-unmodeled]"
+        "course_rules[prereq-registration-policy]",
+        "course_rules[registration-overlap-approval]"
       ]
     },
     "pdf:deeedf161d02:5a25e3b15c45": {
@@ -1297,7 +1297,7 @@
       "not_planning_rule": "Faculty regulations (התיישנות לימודים במקרה של בקשה לחידוש): Staleness of prior studies on renewal; no constraint on course selection or placement in this spec."
     },
     "pdf:deeedf161d02:5dbbef7fd452": {
-      "mapped_to": "known_gaps[prerequisites-and-assessment-unverified]"
+      "mapped_to": "course_rules[prereq-registration-policy]"
     },
     "pdf:deeedf161d02:5df2efa4c0dd": {
       "not_planning_rule": "Faculty regulations (הפסק ה וחידוש של ה לימודים): Discontinuation and renewal of studies procedure; no constraint on course selection or placement in this spec."
@@ -1324,7 +1324,7 @@
       "not_planning_rule": "Faculty regulations (נוהל הבחינה): Exam-day procedure; no constraint on course selection or placement in this spec."
     },
     "pdf:deeedf161d02:61cea24d4b9e": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[registration-overlap-approval]"
     },
     "pdf:deeedf161d02:62d5a002a1c5": {
       "not_planning_rule": "Faculty regulations (\"בוגר אוניברסיטה\" בהצטיינות / הצטיינות יתרה): administrative/contact information; no constraint on course selection or placement in this spec."
@@ -1357,7 +1357,7 @@
       "not_planning_rule": "Faculty regulations (משך הלימודים): Study-duration, part-time and extension procedure; no constraint on course selection or placement in this spec."
     },
     "pdf:deeedf161d02:67e99ef4f93e": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[registration-overlap-approval]"
     },
     "pdf:deeedf161d02:68b02e363f2b": {
       "not_planning_rule": "Faculty regulations (\"בוגר אוניברסיטה\" בהצטיינות / הצטיינות יתרה): administrative/contact information; no constraint on course selection or placement in this spec."
@@ -1783,7 +1783,7 @@
       "not_planning_rule": "Faculty regulations (רישום לקורסים): Course-registration procedure (bidding, verification, repeats); no constraint on course selection or placement in this spec."
     },
     "pdf:deeedf161d02:91cdca1d1ab0": {
-      "mapped_to": "known_gaps[prerequisites-and-assessment-unverified]"
+      "mapped_to": "course_rules[prereq-registration-policy]"
     },
     "pdf:deeedf161d02:923897de4c0b": {
       "not_planning_rule": "Faculty regulations (הפסק ה וחידוש של ה לימודים): Discontinuation and renewal of studies procedure; no constraint on course selection or placement in this spec."
@@ -1923,7 +1923,7 @@
     "pdf:deeedf161d02:a1308c2da99f": {
       "mapped_to": [
         "course_rules[year-two-gate]",
-        "known_gaps[prerequisites-and-assessment-unverified]"
+        "course_rules[prereq-registration-policy]"
       ]
     },
     "pdf:deeedf161d02:a17a85c646de": {
@@ -2608,7 +2608,7 @@
       "not_planning_rule": "Faculty regulations (הפסק ה וחידוש של ה לימודים): Discontinuation and renewal of studies procedure; no constraint on course selection or placement in this spec."
     },
     "pdf:deeedf161d02:d8ae9056d2ac": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[registration-overlap-approval]"
     },
     "pdf:deeedf161d02:d8f4f7ada440": {
       "not_planning_rule": "Faculty regulations (חובות כלל-א וניברסיטאיות): University-wide duties (English/Hebrew proficiency exemption procedure); no constraint on course selection or placement in this spec."
@@ -3256,7 +3256,7 @@
       "mapped_to": "categories[cs_elective].course_ids[0368-3245]"
     },
     "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:4a871045f95b": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[admission-0368-3245-interview]"
     },
     "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:d88fa2ef3cfc": {
       "mapped_to": "course_rules[merhivei-daat-max-one]"
@@ -3280,7 +3280,7 @@
       "mapped_to": "categories[cs_elective].course_ids[0368-4178]"
     },
     "tau:7583:2026:rama:13:kurs:0368-4178:hearakurs:5f9e002d243e": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": "course_rules[registration-0368-4178-lecturer-approval]"
     },
     "tau:7583:2026:rama:13:kurs:0368-4179": {
       "mapped_to": "categories[cs_elective].course_ids[0368-4179]"
@@ -3418,7 +3418,10 @@
       "mapped_to": "categories[cs_workshop].course_ids[0368-3569]"
     },
     "tau:7583:2026:rama:15:kurs:0368-3569:hearakurs:203d9e341040": {
-      "mapped_to": "known_gaps[registration-admission-constraints-unmodeled]"
+      "mapped_to": [
+        "course_rules[cohort-0368-3569-research-track]",
+        "course_rules[annual-0368-3569]"
+      ]
     },
     "tau:7583:2026:rama:15:kurs:0368-3570": {
       "mapped_to": "categories[cs_workshop].course_ids[0368-3570]"
@@ -4946,27 +4949,104 @@
       ],
       "enforced_by": "evaluator",
       "note": "TAU (rama 13 course update): 0368-3095 cannot be taken by a student who took 0368-3079 (אבטחת מוצרים ושירותים דיגיטליים). Enforced by the generic evaluator (mutually_exclusive), carried to the board via ui.validate_course_rules (2026-12-27)."
-    }
-  ],
-  "known_gaps": [
-    {
-      "gap_id": "prerequisites-and-assessment-unverified",
-      "description": "Prerequisites are ingested for all 162 universe courses (2026-12-27) and assessment for all 19 mandatory courses is now read from the official IMS syllabus pages (year 2026, 2026-12-27: syllabus_assessment_he in the facts snapshot, carried to both boards; 3 with a midterm, 0368-2161 final exam + project, 0368-3133 60% final / 40% project, the rest final exam with possible additional assignments as the IMS page states). Still unverified: assessment for category/general courses and weighted-hours exceptions. Official facts for tcid 7583 exist (credits 160/162, offering 157/162).",
-      "source_ids": [
-        "docs/cs-tau-source-audit.md",
-        "data/raw_html/tau_program_7583_2026.json",
-        "data/prerequisites/tau.json",
-        "data/official/tau_course_facts_2026.json"
-      ]
     },
     {
-      "gap_id": "registration-admission-constraints-unmodeled",
-      "description": "Registration/admission constraints stated in the official sources are not modeled: timetable overlap over one hour and any exam overlap need teaching-committee approval (faculty regulations, course-registration chapter); 0368-3245 admission is by course-team interview, 0368-4178 registration is by lecturer approval on a space-available basis (not bidding), and the research-track workshop 0368-3569 is annual (workshop semester A, labs semester B), for high achievers, not open to bidding registration. The board offers all three as ordinary category courses.",
+      "rule_id": "admission-0368-3245-interview",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0368-3245"
+      ],
+      "params": {
+        "registration": "admission_interview"
+      },
       "source_ids": [
-        "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:4a871045f95b",
-        "tau:7583:2026:rama:13:kurs:0368-4178:hearakurs:5f9e002d243e",
+        "tau:7583:2026:rama:13:kurs:0368-3245:hearakurs:4a871045f95b"
+      ],
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 13 course note): admission to 0368-3245 is by a course-team admission interview. Enforced by the generic evaluator as a cohort_restriction registration condition: unselected passes, selected stays needs_review naming the interview evidence the planner cannot verify."
+    },
+    {
+      "rule_id": "registration-0368-4178-lecturer-approval",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0368-4178"
+      ],
+      "params": {
+        "registration": "lecturer_approval_space_available"
+      },
+      "source_ids": [
+        "tau:7583:2026:rama:13:kurs:0368-4178:hearakurs:5f9e002d243e"
+      ],
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 13 course note): registration for 0368-4178 is not through bidding; it is by the course lecturer's approval, on a space-available basis. Enforced by the generic evaluator as a cohort_restriction registration condition: unselected passes, selected stays needs_review naming the approval evidence the planner cannot verify."
+    },
+    {
+      "rule_id": "cohort-0368-3569-research-track",
+      "kind": "cohort_restriction",
+      "course_ids": [
+        "0368-3569"
+      ],
+      "params": {
+        "cohort": "research_track_high_achievers",
+        "registration": "not_bidding"
+      },
+      "source_ids": [
         "tau:7583:2026:rama:15:kurs:0368-3569:hearakurs:203d9e341040"
-      ]
+      ],
+      "enforced_by": "evaluator",
+      "note": "TAU (rama 15 course note): 0368-3569 is the undergraduate research-track workshop, for students with high academic achievements, and is not open to bidding registration. Enforced by the generic evaluator as a cohort_restriction: unselected passes, selected stays needs_review naming the cohort/registration evidence the planner cannot verify. Its annual structure is annual-0368-3569."
+    },
+    {
+      "rule_id": "annual-0368-3569",
+      "kind": "annual",
+      "course_ids": [
+        "0368-3569"
+      ],
+      "params": {
+        "semesters": [
+          5,
+          6
+        ]
+      },
+      "source_ids": [
+        "tau:7583:2026:rama:15:kurs:0368-3569:hearakurs:203d9e341040"
+      ],
+      "enforced_by": "none",
+      "note": "TAU (rama 15 course note): 0368-3569 is built as an annual framework: the workshop is taught in semester A, the labs in semester B (study semesters 5-6). The board carries it as one repository entry offered A+B and a placement is a single-semester entry, so neither the board nor the evaluator's annual span check can honestly enforce the two-semester span today; recorded, shown as not yet enforced."
+    },
+    {
+      "rule_id": "registration-overlap-approval",
+      "kind": "load_limit",
+      "course_ids": [],
+      "params": {
+        "max_timetable_overlap_hours_without_approval": 1,
+        "exam_overlap_requires_approval": true
+      },
+      "source_ids": [
+        "pdf:deeedf161d02:321401388df6",
+        "pdf:deeedf161d02:61cea24d4b9e",
+        "pdf:deeedf161d02:67e99ef4f93e",
+        "pdf:deeedf161d02:d8ae9056d2ac"
+      ],
+      "enforced_by": "none",
+      "note": "TAU faculty regulations (course-registration chapter, read 2026-12-27 as pdf:* evidence): registration must avoid more than one hour of total timetable overlap and any exam overlap; overlap beyond that needs prior teaching-committee approval, and an unapproved overlapping registration is cancelled. The planner context carries no lesson/exam times for a plan, so this stays needs_review, shown as not yet enforced."
+    },
+    {
+      "rule_id": "prereq-registration-policy",
+      "kind": "prerequisite_policy",
+      "course_ids": [],
+      "params": {
+        "rule": "registration is conditional on meeting prerequisites and year-progression requirements; conditional registration for an advanced course before the prerequisite grade is published needs teaching-committee approval; if prerequisite duties are not fulfilled, including failure, the teaching committee decides how studies continue"
+      },
+      "source_ids": [
+        "pdf:deeedf161d02:5a164681685b",
+        "pdf:deeedf161d02:5dbbef7fd452",
+        "pdf:deeedf161d02:91cdca1d1ab0",
+        "pdf:deeedf161d02:a1308c2da99f"
+      ],
+      "enforced_by": "none",
+      "note": "TAU faculty regulations (read 2026-12-27 as pdf:* evidence): registration for a course is conditional on its prerequisites and on year-progression requirements; a student whose prerequisite grade is not yet published may register conditionally only with teaching-committee approval, and the committee decides how studies continue when prerequisite duties are unfulfilled. Prerequisite records themselves are ingested for all 162 universe courses; the planner models neither grades nor committee approvals, so this policy is recorded and shown as not yet enforced, like the live degrees' prerequisite policies."
     }
-  ]
+  ],
+  "known_gaps": []
 }

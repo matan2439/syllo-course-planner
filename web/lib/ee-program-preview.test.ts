@@ -18,7 +18,7 @@ test('public EE is available in production without activating preview access', (
       const { isEditableDegreePreview, livePrograms } = require('../../shared/programs') as typeof import('../../shared/programs')
       expect(resolveProgram('electrical_engineering_2027')?.id).toBe('electrical_engineering_2027')
       expect(isEditableDegreePreview('electrical_engineering_2027')).toBe(false)
-      expect(livePrograms().some(p => p.id === 'electrical_engineering_2027')).toBe(false)
+      expect(livePrograms().some(p => p.id === 'electrical_engineering_2027')).toBe(true)
     })
   } finally {
     if (originalVercelEnv === undefined) delete process.env.VERCEL_ENV

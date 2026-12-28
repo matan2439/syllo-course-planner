@@ -15,6 +15,7 @@ describe('/programs', () => {
       // No "שינוי" university link while a single university is supported.
       '/planner', // mechanical 2027 (default program, no query)
       '/planner?program=electrical_engineering_2027',
+      '/planner?program=computer_science_2027', // live since 2026-12-28
     ])
     // No dead-end links to programs whose board does not ship.
     expect(links.some((href) => href?.includes('2025'))).toBe(false)
@@ -56,12 +57,12 @@ describe('/programs', () => {
     expect(screen.getAllByText(/לא זמינה כרגע/).length).toBeGreaterThanOrEqual(2)
   })
 
-  it('marks the draft electrical program and does not repeat its name as description', async () => {
+  it('shows the live electrical program without a draft badge or disclaimer', async () => {
     render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
 
-    expect(screen.getByText('בפיתוח · בקרוב')).toBeInTheDocument()
+    expect(screen.queryByText('בפיתוח · בקרוב')).not.toBeInTheDocument()
     expect(screen.getAllByText('תוכנית חד-חוגית בהנדסת חשמל')).toHaveLength(1)
-    expect(screen.getByText(/חלק מכללי התואר עדיין אינם נבדקים/)).toBeInTheDocument()
+    expect(screen.queryByText(/חלק מכללי התואר עדיין אינם נבדקים/)).not.toBeInTheDocument()
   })
 
   it('does not create a separate explorer as a substitute for a degree planner', async () => {
@@ -71,11 +72,18 @@ describe('/programs', () => {
       render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
       const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
       expect(links.some((href) => href?.includes('explorer'))).toBe(false)
-      // Electrical opens the real planner, marked as a draft above.
+      // Electrical opens the real planner as a live program.
       expect(links).toContain('/planner?program=electrical_engineering_2027')
     } finally {
       if (previous === undefined) delete process.env.ENABLE_EE_EXPLORER
       else process.env.ENABLE_EE_EXPLORER = previous
     }
   })
+})
+
+it('never shows another institution under an invalid university selection', async () => {
+  render(await ProgramsPage({ searchParams: Promise.resolve({ university: 'unknown-college' }) }))
+  expect(screen.getByText('מוסד הלימודים שנבחר אינו זמין.')).toBeInTheDocument()
+  expect(screen.queryByText('הנדסה מכנית')).not.toBeInTheDocument()
+  expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/universities'])
 })

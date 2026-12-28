@@ -189,3 +189,45 @@ describe('fetchGroupsFromBidit / fetchSearchFromBidit (DI)', () => {
     await expect(fetchSearchFromBidit(1, fakeFetch as unknown as typeof fetch)).rejects.toThrow();
   });
 });
+
+test('both namespaced schools with the same course numbers have no TAU timetable or exam source', async () => {
+  const previous = global.fetch;
+  const f = jest.fn();
+  global.fetch = f as unknown as typeof fetch;
+  try {
+    for (const program of ['alpha:engineering_2027', 'beta:engineering_2027', 'alpha:engineering_years_1_2_2027', 'unknown_2027']) {
+      for (const query of [
+        { program, semester: '1', courses: '0542-4220' },
+        { program, semester: '1', search: '0542-4220' },
+        { mode: 'official-exams', program, year: '2026', semester: '1', courses: '0542-4220' },
+      ]) {
+        const res = mockRes();
+        await handler({ method: 'GET', query } as unknown as VercelRequest, res);
+        expect(res._status).toBe(404);
+        expect(res._json).toEqual(query.mode === 'official-exams' ? { error: 'NO_OFFICIAL_SOURCE' }
+          : { error: 'Schedule source not available for this program.', code: 'NO_SCHEDULE_SOURCE' });
+      }
+    }
+    // An explicitly malformed program parameter may not degrade to the old unscoped TAU mode.
+    const malformed = mockRes();
+    await handler({ method: 'GET', query: { program: ['mechanical_engineering_2027','alpha:engineering_2027'], semester: '1', courses: '0542-4220' } } as unknown as VercelRequest, malformed);
+    expect(malformed._status).toBe(404);
+    expect(f).not.toHaveBeenCalled();
+  } finally { global.fetch = previous; }
+});
+
+test('known TAU program and window continue to use the same bid-it provider', async () => {
+  const previous = global.fetch;
+  const f = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ coursesInfo: [null] }) });
+  global.fetch = f as unknown as typeof fetch;
+  try {
+    for (const program of ['mechanical_engineering_2027', 'electrical_engineering_years_1_2_2027', 'computer_science_2027']) {
+      const res = mockRes();
+      await handler({ method: 'GET', query: { program, semester: '1', courses: '0542-4220' } } as unknown as VercelRequest, res);
+      expect(res._status).toBe(200);
+      expect(res._json).toMatchObject({ source: 'bidit', semester: 1 });
+    }
+    expect(f).toHaveBeenCalledTimes(3);
+    for (const [url] of f.mock.calls) expect(url).toContain('university=TAU');
+  } finally { global.fetch = previous; }
+});

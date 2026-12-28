@@ -761,6 +761,9 @@
     "tau:7622:2026:rama:26:kurs:0555-4520": {
       "mapped_to": "categories[bioelectronics].course_ids[0555-4520]"
     },
+    "tau:7622:2026:rama:26:kurs:0555-4520:idkunkurs:ff32f55f3153": {
+      "not_planning_rule": "Recommendation only (מומלץ ללמוד מספר קורסים בעיבוד אותות לפני לקיחת הקורס, added to the official program 15/12/2026): advisory preparation for 0555-4520, not a prerequisite or placement constraint."
+    },
     "tau:7622:2026:rama:26:kurs:0555-4550": {
       "mapped_to": "categories[bioelectronics].course_ids[0555-4550]"
     },
@@ -3910,7 +3913,7 @@
         "tau:7622:2026:body:hesbernosaf:aa55c5c97c7b"
       ],
       "enforced_by": "none",
-      "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text). Not enforceable as data yet: no official source checked carries a language-of-instruction field per course -- the board/facts have none, and the IMS syllabus page (checked 2026-12-27, e.g. 0509-1117) lists lecturer/format/hours/content/assignments but no teaching language. The evaluator therefore reports needs_review; what closes it is an official per-course language datum (or a TAU list of English-taught courses) ingested into the facts snapshot."
+      "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field."
     },
     {
       "rule_id": "excl-0512-4264-0368-3235",

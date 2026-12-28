@@ -2,11 +2,12 @@ import Link from 'next/link'
 import {
   listProgramFamilies,
   programQuery,
+  resolveProgram,
   type ProgramFamilyVM,
 } from '../../lib/programs'
 import ProductShell from '../../features/shell/components/ProductShell'
 import { Badge, Card } from '../../components/ui'
-import { getUniversity, UNIVERSITIES } from '../../lib/universities'
+import { resolveUniversity, UNIVERSITIES } from '../../lib/universities'
 
 export const metadata = { title: 'בחירת תוכנית — Syllo' }
 
@@ -122,9 +123,19 @@ export default async function ProgramsPage({
   searchParams: Promise<{ program?: string; university?: string }>
 }) {
   const { program: programParam, university: universityParam } = await searchParams
-  // ponytail: every program is TAU's today; filter families by university when a second one lands.
-  const university = getUniversity(universityParam)
-  const families = listProgramFamilies()
+  const selectedProgram = programParam ? resolveProgram(programParam) : null
+  // A stale namespaced program link may refer to a program that is no longer
+  // visible. Keep the explicit institution boundary instead of silently showing TAU.
+  const programInstitution = selectedProgram?.institution
+    ?? (programParam?.includes(':') ? programParam.split(':', 1)[0] : undefined)
+  const university = resolveUniversity(universityParam ?? programInstitution)
+  if (!university) return (
+    <ProductShell title="בחירת תוכנית" width="narrow">
+      <p role="status">מוסד הלימודים שנבחר אינו זמין.</p>
+      <Link href="/universities">בחירת מוסד לימודים</Link>
+    </ProductShell>
+  )
+  const families = listProgramFamilies(university.id)
   // "תוכנית נוכחית" only when the visitor actually arrived with a program;
   // a fresh visitor has no current program, and an unknown id must not
   // silently badge the default program.
@@ -146,13 +157,14 @@ export default async function ProgramsPage({
     >
       <div className="mb-4 flex items-center gap-2 text-sm">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static brand tile */}
-        <img src={university.logo} alt="" width={28} height={28} className="h-7 w-7" />
+        {university.logo && <img src={university.logo} alt="" width={28} height={28} className="h-7 w-7" />}
         <span className="font-semibold">{university.nameHe}</span>
         {UNIVERSITIES.length > 1 && (
           <Link href="/universities" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]">שינוי</Link>
         )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {families.length === 0 && <p role="status">עדיין אין תוכניות זמינות במוסד הזה.</p>}
         {families.map((f, i) => (
           <ProgramFamilyCard
             key={f.id}

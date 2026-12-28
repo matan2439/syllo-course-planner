@@ -376,8 +376,14 @@ export function evaluateDegreeRules(
         const scope = params.scope;
         const maxPerSemester = params.max_per_semester;
         const minFraction = params.min_load_fraction_without_approval;
+        const maxOverlap = params.max_timetable_overlap_hours_without_approval;
+        const examOverlap = params.exam_overlap_requires_approval;
         if (ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
-            (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined) ||
+            (maxCourses === undefined && maxPerSemester === undefined && minFraction === undefined &&
+             maxOverlap === undefined && examOverlap === undefined) ||
+            (maxOverlap !== undefined &&
+             !(typeof maxOverlap === 'number' && Number.isFinite(maxOverlap) && maxOverlap >= 0)) ||
+            (examOverlap !== undefined && examOverlap !== true) ||
             (maxCourses !== undefined && !nonnegativeInteger(maxCourses)) ||
             (maxPerSemester !== undefined && !nonnegativeInteger(maxPerSemester)) ||
             (minFraction !== undefined &&
@@ -423,6 +429,17 @@ export function evaluateDegreeRules(
         }
         if (minFraction !== undefined) {
           return review('היקף לימודים מינימלי תלוי בעומס מלא ובאישורים, שאינם ממומשים בהערכה.');
+        }
+        if (maxOverlap !== undefined || examOverlap !== undefined) {
+          // Registration-overlap bound: no lesson/exam times in the context,
+          // so overlap can neither pass nor fail honestly.
+          const bounds: string[] = [];
+          if (maxOverlap !== undefined) {
+            bounds.push(`חפיפת מערכת מעל ${String(maxOverlap)} שעות טעונה אישור מראש`);
+          }
+          if (examOverlap !== undefined) bounds.push('חפיפת בחינות טעונה אישור');
+          return review(`כלל הרישום קובע: ${bounds.join('; ')}; ` +
+            'בהערכה אין שעות שיעורים או בחינות, ולכן לא ניתן לאמת חפיפה.');
         }
         if (missingEvidence) {
           return review(ids.size

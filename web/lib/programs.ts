@@ -1,4 +1,6 @@
-import { PROGRAM_REGISTRY, isServableProgramId, type ProgramEntry } from '../../shared/programs'
+import { PROGRAM_REGISTRY, isRegistryProgramVisible, isServableProgramId, type ProgramEntry } from '../../shared/programs'
+import { DEFAULT_INSTITUTION_ID, getInstitution } from '../../shared/institutions'
+import shippedBoards from './shipped-program-boards.json'
 
 /**
  * UI view of the degree registry (data/config/programs.json). Drafts are
@@ -9,6 +11,7 @@ import { PROGRAM_REGISTRY, isServableProgramId, type ProgramEntry } from '../../
 export type ProgramVM = {
   id: string
   name: string
+  institution: string
   track: string | null
   year: string
   description: string
@@ -18,20 +21,13 @@ export type ProgramVM = {
   available: boolean
 }
 
-/**
- * Programs whose planner board actually ships (data/boards/<id>.json).
- * Registry status alone does not mean openable: mechanical 2025 and the
- * biomedical track are `live` but have no board, so linking to their
- * planner is a dead end. Keep in sync with data/boards/ —
- * programs.test.ts verifies this set against the filesystem.
- */
-const SHIPPED_BOARD_PROGRAM_IDS = new Set([
-  'mechanical_engineering_2027',
-  'electrical_engineering_2027',
-])
+// Generated from registry + actual board files before build/dev/test. A live
+// registry entry without a shipped board remains unavailable, and a shipped
+// draft still needs the same public or preview gate as its planner.
+const SHIPPED_BOARD_PROGRAM_IDS = new Set<string>(shippedBoards)
 
 export function isProgramAvailable(id: string | undefined): boolean {
-  return id !== undefined && SHIPPED_BOARD_PROGRAM_IDS.has(id)
+  return id !== undefined && SHIPPED_BOARD_PROGRAM_IDS.has(id) && isServableProgramId(id)
 }
 
 export type ProgramFamilyVM = {
@@ -47,6 +43,7 @@ function toVM(e: ProgramEntry): ProgramVM {
   return {
     id: e.id,
     name: e.nameHe,
+    institution: e.institution,
     track: e.track,
     year: e.yearLabelHe,
     description: e.descriptionHe,
@@ -56,33 +53,37 @@ function toVM(e: ProgramEntry): ProgramVM {
   }
 }
 
-const VISIBLE = PROGRAM_REGISTRY.filter((e) => isServableProgramId(e.id))
+const VISIBLE = PROGRAM_REGISTRY.filter((e) => getInstitution(e.institution)?.active && isRegistryProgramVisible(e.id))
 
 const PROGRAMS: Record<string, ProgramVM> = Object.fromEntries(VISIBLE.map((e) => [e.id, toVM(e)]))
 
-const FAMILIES: ProgramFamilyVM[] = (() => {
+/** A family is local to its institution. Identical names/slugs never group across schools. */
+export function buildProgramFamilies(entries: readonly ProgramEntry[], institutionId: string, toProgram: (entry: ProgramEntry) => ProgramVM = toVM): ProgramFamilyVM[] {
   const byFamily = new Map<string, ProgramEntry[]>()
-  for (const e of VISIBLE) byFamily.set(e.familyId, [...(byFamily.get(e.familyId) ?? []), e])
+  for (const e of entries) {
+    if (e.institution !== institutionId) continue
+    byFamily.set(e.familyId, [...(byFamily.get(e.familyId) ?? []), e])
+  }
   const out: ProgramFamilyVM[] = []
   for (const [familyId, members] of byFamily) {
-    const def = members.find((m) => m.isFamilyDefault)
+    const def = members.find(m => m.isFamilyDefault)
     if (!def) continue
     out.push({
       id: familyId,
       name: def.nameHe,
       track: def.track,
       description: def.familyDescriptionHe,
-      defaultProgram: PROGRAMS[def.id],
-      archivePrograms: members.filter((m) => m !== def).map((m) => PROGRAMS[m.id]),
+      defaultProgram: toProgram(def),
+      archivePrograms: members.filter(m => m !== def).map(toProgram),
     })
   }
   return out
-})()
+}
 
 export const DEFAULT_PROGRAM_ID = 'mechanical_engineering_2027'
 
-export function listProgramFamilies(): ProgramFamilyVM[] {
-  return FAMILIES.map((f) => ({ ...f, archivePrograms: [...f.archivePrograms] }))
+export function listProgramFamilies(institutionId = DEFAULT_INSTITUTION_ID): ProgramFamilyVM[] {
+  return buildProgramFamilies(VISIBLE, institutionId)
 }
 
 /** Central resolution point: unknown/missing ids fall back to the default. */
@@ -103,5 +104,5 @@ export function resolveProgram(id: string | undefined): ProgramVM | null {
 /** Query-string suffix that preserves a non-default selection across pages. */
 export function programQuery(id: string | undefined): string {
   if (!id || id === DEFAULT_PROGRAM_ID || !PROGRAMS[id]) return ''
-  return `?program=${id}`
+  return `?program=${encodeURIComponent(id)}`
 }

@@ -31,3 +31,22 @@ official-source ingestion, enrollment, repository, AI or workspace workflow.
 Next: institution-scoped facts/offerings/prerequisites, separate source
 adapters and exact cross-institution FK/migration rehearsal; then complete
 request/session/schema and repository scope end to end before publication.
+
+
+### Picker and academic source boundaries
+
+The institution picker may list a configured, active institution's published
+registry entry as **unavailable**; registry visibility is distinct from a
+servable board or an enabled academic source. This preserves the configured
+picker without exposing foreign board artifacts.
+
+The existing timetable and official exam adapters are TAU-only. New scoped
+timetable requests carry their program ID; the previous unscoped public
+TAU timetable request shape remains backwards compatible. Explicit foreign,
+unknown or malformed IDs fail before querying an upstream provider. The
+UI refuses unsupported programs, displays an unavailable-source status and
+unmounts previous timetable data on program change. The exam panel and client
+likewise reject unsupported scope before querying or accepting TAU dates.
+Synthetic alpha/beta regression cases use the same numbered courses, cover
+both provider modes and switch schools with a pending TAU response. This
+does not implement term mapping or actual providers for another institution.

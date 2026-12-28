@@ -13,6 +13,7 @@ import { legacyBoardIdentity } from '../../shared/planner/program-identity'
 export async function readBoardForProgram(
   program: ProgramVM
 ): Promise<RawBoard | null> {
+  if (!legacyBoardIdentity(program.id)) return null
   try {
     const file = path.resolve(
       process.cwd(),

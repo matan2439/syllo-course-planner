@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import WeeklyScheduleDrawer from './WeeklyScheduleDrawer'
 import { semesterWindowSlots } from '../../../lib/planner/semester-window'
 import type { ScheduleGroupsResponse, CourseSearchResponse } from '../../../../shared/planner/schedule'
@@ -69,7 +69,7 @@ test('busy times block a new alternative but preserve fixed selected meetings wi
 test('fetches and lists groups for the active tab’s board-synced courses automatically', async () => {
   const { fetchScheduleGroupsFn } = renderDrawer()
   await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenCalledWith(
-    expect.arrayContaining(['0542-2400', '0512-4266']), 1,
+    expect.arrayContaining(['0542-2400', '0512-4266']), 1, undefined, 'mechanical_engineering_2027',
   ))
   expect((await screen.findAllByText('תכן מכני (1)')).length).toBeGreaterThan(0)
   expect((await screen.findAllByText('אבטחה ובטיחות')).length).toBeGreaterThan(0)
@@ -112,7 +112,7 @@ test('switching to a tab with no board-synced courses clears the list without a 
   const { fetchScheduleGroupsFn } = renderDrawer()
   await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenCalledTimes(1))
   expect(fetchScheduleGroupsFn).toHaveBeenLastCalledWith(
-    expect.arrayContaining(['0542-2400', '0512-4266']), 1,
+    expect.arrayContaining(['0542-2400', '0512-4266']), 1, undefined, 'mechanical_engineering_2027',
   )
   expect((await screen.findAllByText('תכן מכני (1)')).length).toBeGreaterThan(0)
 
@@ -240,7 +240,7 @@ test('a Year 4 tab selects that semester and renders its courses', async () => {
     fireEvent.click(screen.getByRole('tab', { name: 'שנה ד׳ — סמסטר א׳' }))
     expect(screen.getByRole('tab', { name: 'שנה ד׳ — סמסטר א׳' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tab', { name: 'שנה ג׳ — סמסטר א׳' })).toHaveAttribute('aria-selected', 'false')
-    await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenLastCalledWith(['0542-2400'], 1))
+    await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenLastCalledWith(['0542-2400'], 1, undefined, 'mechanical_engineering_2027'))
     expect(await screen.findByRole('gridcell', { name: /תכן מכני \(1\)/ })).toBeInTheDocument()
   } finally {
     jest.useRealTimers()
@@ -258,7 +258,7 @@ test('the early-degree window shows Year 1/2 tabs and a Year 2 tab renders its c
   ])
   expect(screen.getByRole('tab', { name: 'שנה א׳ — סמסטר א׳' })).toHaveAttribute('aria-selected', 'true')
   fireEvent.click(screen.getByRole('tab', { name: 'שנה ב׳ — סמסטר א׳' }))
-  await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenLastCalledWith(['0542-2400'], expect.any(Number)))
+  await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenLastCalledWith(['0542-2400'], expect.any(Number), undefined, 'mechanical_engineering_2027'))
   expect(await screen.findByRole('gridcell', { name: /תכן מכני \(1\)/ })).toBeInTheDocument()
 })
 
@@ -303,4 +303,24 @@ test('picks the most convenient groups, honors free days, and lists them for bid
   fireEvent.click(screen.getByRole('button', { name: 'חישוב מחדש בלי הבחירות שלי' }))
   expect(await screen.findByText(/לא ניתן לפנות את הימים שבחרתם בגלל: אבטחה ובטיחות/)).toBeInTheDocument()
   expect(JSON.parse(window.localStorage.getItem('tau_weekly_schedule:mechanical_engineering_2027')!).freeDays).toEqual(['א'])
+})
+
+test('switching school with the same course list while TAU timetable request is pending cannot reuse it', async () => {
+  let complete!: (value: ScheduleGroupsResponse) => void
+  const fetchScheduleGroupsFn = jest.fn().mockImplementationOnce(() => new Promise<ScheduleGroupsResponse>(resolve => { complete = resolve }))
+  const fetchCourseSearchFn = jest.fn()
+  const onBiddingTimetableChange = jest.fn()
+  const props = { semesterDestinations: DESTINATIONS, semesterCourses: SEMESTER_COURSES, fetchScheduleGroupsFn, fetchCourseSearchFn, onBiddingTimetableChange }
+  const {rerender} = render(<WeeklyScheduleDrawer programId="mechanical_engineering_2027" {...props}/>)
+  await waitFor(() => expect(fetchScheduleGroupsFn).toHaveBeenCalledTimes(1))
+  rerender(<WeeklyScheduleDrawer programId="alpha:engineering_2027" {...props}/>)
+  expect(screen.getByText('אין מקור לנתוני שעות ובחינות בתוכנית זו.')).toBeInTheDocument()
+  expect(onBiddingTimetableChange).toHaveBeenLastCalledWith(null)
+  await act(async() => { complete(groupsResponse()) })
+  expect(screen.queryByRole('grid')).not.toBeInTheDocument()
+  rerender(<WeeklyScheduleDrawer programId="beta:engineering_2027" {...props}/>)
+  expect(screen.getByText('אין מקור לנתוני שעות ובחינות בתוכנית זו.')).toBeInTheDocument()
+  expect(screen.queryByText('תכן מכני (1)')).not.toBeInTheDocument()
+  expect(fetchScheduleGroupsFn).toHaveBeenCalledTimes(1)
+  expect(fetchCourseSearchFn).not.toHaveBeenCalled()
 })

@@ -1,20 +1,18 @@
 /**
- * Property tests for the planner against the DRAFT electrical_engineering_2027
+ * Property tests for the planner against the electrical_engineering_2027
  * board (data/boards/electrical_engineering_2027.json), the EE counterpart of
  * generate_plan_property_hard_constraints.test.ts (live mechanical 2027).
- * Preparation for a future live gate only: this file does NOT open the
- * program — a pin below asserts the registry status stays 'draft', and no
- * blocked EE decision is invented here.
+ * EE went live 2026-12-28 with the owner's waiver on unenforced rules
+ * (data/degrees/tau/electrical_engineering/2027/RELEASE.md) — a pin below
+ * asserts the registry status stays 'live'.
  *
  * Only ENFORCED rules are asserted. In the EE spec
- * (data/degrees/tau/electrical_engineering/2027/spec.json) the nine rules
- * the generic evaluator fully interprets carry enforced_by:'evaluator'
- * (owner decision 2026-12-27) and two carry 'board' (window-0512-4013,
- * duration-8-semesters) — pinned exactly below. The remaining ten rules
- * (unmodeled conditions, malformed shapes, kinds without an evaluator)
- * stay enforced_by:'none' and are deliberately NOT asserted as enforced.
- * Years A–B board / semester_board source gaps are likewise untouched
- * (see tests/test_ee_live_gate_readiness.py pins).
+ * (data/degrees/tau/electrical_engineering/2027/spec.json) twelve rules
+ * carry enforced_by:'evaluator' (owner decisions 2026-12-27) and two carry
+ * 'board' (window-0512-4013, duration-8-semesters) — pinned exactly below.
+ * The remaining seven rules stay enforced_by:'none' under the waiver and are
+ * deliberately NOT asserted as enforced; they are shown to users as not yet
+ * enforced, exactly as in the live mechanical degree.
  *
  * Property under test: for every synthetic student profile in a deterministic
  * (fixed-seed) matrix — varying degree stage (completed board-mandatory set),
@@ -68,7 +66,7 @@ const SPEC = JSON.parse(readFileSync(
   join(ROOT, 'data', 'degrees', 'tau', 'electrical_engineering', '2027', 'spec.json'), 'utf8',
 ));
 
-// ---- catalog ground truth, straight from the draft board -------------------
+// ---- catalog ground truth, straight from the board -------------------
 interface CatalogEntry {
   nameHe: string;
   prerequisites: string[];
@@ -368,7 +366,7 @@ afterAll(() => {
   delete process.env.AI_DEV_BYPASS_QUOTA;
 });
 
-describe('planner property: no silent hard-constraint violation (EE draft)', () => {
+describe('planner property: no silent hard-constraint violation (EE)', () => {
   test.each(profiles.map((p) => [p.name, p] as const))(
     'profile %s',
     async (_name, profile) => {
@@ -427,10 +425,10 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
     }
   });
 
-  test('EE stays draft and enforced rules are exactly the evaluated+board set (pins)', () => {
+  test('EE is live and enforced rules are exactly the evaluated+board set (pins)', () => {
     // Tripwire: opening EE to live must be a deliberate change that updates
     // this pin (and the live-gate pins), never a side effect.
-    expect(getProgramEntry('electrical_engineering_2027')?.status).toBe('draft');
+    expect(getProgramEntry('electrical_engineering_2027')?.status).toBe('live');
     const enforced = SPEC.course_rules
       .filter((r: any) => r.enforced_by !== 'none')
       .map((r: any) => `${r.rule_id}:${r.enforced_by}`)

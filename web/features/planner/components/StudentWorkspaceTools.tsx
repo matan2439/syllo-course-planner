@@ -6,6 +6,7 @@ import { semesterTitleHe } from '../../../lib/planner/board-vm';
 import { programWorkspaceSchema, type CompletedStudies, type ProgramWorkspace, type SavedPlan, type SavedWeeklySchedule } from '../../../../shared/planner/student-workspace';
 import { useLocale } from '../../locale/LocaleProvider';
 import BiddingPanel from '../../bidding/BiddingPanel';
+import type { BiddingTimetable } from '../../bidding/timetable-import';
 import SavedPlansPanel from './SavedPlansPanel';
 import { captureSavedPlan, type BoardSnapshot } from '../lib/saved-plans';
 import { loadStudentWorkspace, saveStudentWorkspace, restoreStudentPlan, fetchBiddingHistory, shareBiddingResults, publishCommunityNote, withdrawCommunityNote, WorkspaceError } from '../lib/student-workspace-client';
@@ -45,7 +46,7 @@ const weeklyLanded = (target: SavedWeeklySchedule, live: SavedWeeklySchedule) =>
 /** Saved profile facts for the journey's "my studies" fields; `save` autosaves (debounced). */
 export interface CompletedStudiesStore { value: CompletedStudies | null; ready: boolean; save: (value: CompletedStudies) => void }
 
-export default function StudentWorkspaceTools({ programId, snapshot, weeklySchedule, onRestored, onWeeklyHydrated, prepareRestore, onSearchLibrary, onNotesLibrary, onStudiesStore, biddingTarget }: {
+export default function StudentWorkspaceTools({ programId, snapshot, weeklySchedule, onRestored, onWeeklyHydrated, prepareRestore, onSearchLibrary, onNotesLibrary, onStudiesStore, biddingTarget, biddingTimetable, onOpenTimetable }: {
   programId: string; snapshot: BoardSnapshot | null; weeklySchedule: SavedWeeklySchedule;
   onRestored: (weekly: SavedWeeklySchedule) => void;
   onWeeklyHydrated?: (weekly: SavedWeeklySchedule) => void;
@@ -55,6 +56,8 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
   onStudiesStore?: (store: CompletedStudiesStore | null) => void;
   /** The workspace's bidding tab: the planner renders there (it owns the bidding data here). */
   biddingTarget?: HTMLElement | null;
+  biddingTimetable?: BiddingTimetable | null;
+  onOpenTimetable?: () => void;
 }) {
   const { t, dir } = useLocale();
   const [data, setData] = useState<ProgramWorkspace>(() => programWorkspaceSchema.parse({}));
@@ -287,7 +290,7 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
           courseName={(id) => snapshot?.courseNames[id] ?? id} semesterLabel={semesterTitleHe} />
       </section>
       <fieldset disabled={!ready || busy} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-        <BiddingPanel programId={programId} courseOptions={Object.entries(snapshot?.courseNames ?? {}).map(([id, name]) => ({ id, name }))}
+        <BiddingPanel timetable={biddingTimetable} onOpenTimetable={onOpenTimetable} programId={programId} courseOptions={Object.entries(snapshot?.courseNames ?? {}).map(([id, name]) => ({ id, name }))}
           roundSnapshots={data.biddingRounds ?? []} onRoundSnapshot={(round) => saveRound(round)}
           onRoundTransition={({ snapshot: round, nextDraft }: BiddingRoundTransition) => saveRound(round, nextDraft)}
           draft={data.bidding} onChange={(bidding) => mutate({ ...ref.current.data, bidding,
