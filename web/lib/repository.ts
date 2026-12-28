@@ -4,10 +4,12 @@
  * mapping — no selection, eligibility, or requirement logic.
  */
 import type { RawBoard } from './board'
+import { courseNameEn } from './course-names'
 
 type RawRepoCourse = {
   course_id: string
   name_he: string | null
+  name_en?: string | null
   weekly_hours: number | null
   category_id: string | null
   program_category_name_he: string | null
@@ -46,7 +48,7 @@ export type RepositoryGradeSummary = {
   sources: Array<{ label: string; url: string | null; snapshotAt?: string | null }>
 }
 
-export type RepositoryPrerequisite = { id: string; name: string | null }
+export type RepositoryPrerequisite = { id: string; name: string | null; nameEn?: string | null }
 /**
  * What the official prerequisite catalog (data/prerequisites/tau.json) proves:
  * 'verified' — prerequisites are listed; 'verified_none' — the registrar holds
@@ -73,6 +75,7 @@ export type RepositoryPrerequisiteDetails = {
 export type RepoCourseVM = {
   id: string
   name: string
+  nameEn?: string | null
   weeklyHours: number | null
   credits?: number | null
   prerequisites?: RepositoryPrerequisite[]
@@ -172,7 +175,7 @@ function flattenExpression(expr: PrerequisiteExpression | null | undefined, name
   if ('course' in expr) {
     if (expr.course && !seen.has(expr.course)) {
       seen.add(expr.course)
-      out.push({ id: expr.course, name: names[expr.course] ?? null })
+      out.push({ id: expr.course, name: names[expr.course] ?? null, nameEn: courseNameEn(expr.course) })
     }
     return
   }
@@ -180,7 +183,7 @@ function flattenExpression(expr: PrerequisiteExpression | null | undefined, name
 }
 
 function expressionVM(expr: PrerequisiteExpression, names: Record<string, string>): PrerequisiteExpressionVM {
-  if ('course' in expr) return { course: { id: expr.course, name: names[expr.course] ?? null } }
+  if ('course' in expr) return { course: { id: expr.course, name: names[expr.course] ?? null, nameEn: courseNameEn(expr.course) } }
   const op = 'all' in expr ? 'all' : 'any'
   const children = (op === 'all' ? (expr as { all: PrerequisiteExpression[] }).all : (expr as { any: PrerequisiteExpression[] }).any)
     .map((child) => expressionVM(child, names))
@@ -283,6 +286,7 @@ export function adaptRepository(
       id: c.course_id,
       // Real data has rows with name_he: null — never let null reach the UI
       name: c.name_he ?? `קורס ${c.course_id}`,
+      nameEn: c.name_en ?? courseNameEn(c.course_id),
       weeklyHours: c.weekly_hours,
       credits: typeof c.credits === 'number' && Number.isFinite(c.credits) ? c.credits : null,
       prerequisites: prereq.prerequisites,

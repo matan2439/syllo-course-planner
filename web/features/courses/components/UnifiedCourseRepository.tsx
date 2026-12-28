@@ -10,6 +10,7 @@ import { Badge, Card, EmptyState } from '../../../components/ui'
 import { writeRepositoryDrag, type PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { categoryAccentClass, categoryAccentStyle, categoryTitle } from './course-category'
 import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 import { useAuth } from '../../auth/AuthProvider'
 import RepositoryDiscoveryControls, { assessmentLabel, RepositoryAppliedFilters, RepositorySortControl } from './RepositoryDiscoveryControls'
 import RepositoryCourseEvidence from './RepositoryCourseEvidence'
@@ -168,7 +169,7 @@ export default function UnifiedCourseRepository({
           className="text-xs text-[var(--text-muted)]"
         >
           {draggingCourse
-            ? t(`גוררים את ${draggingCourse.name} — שחררו בעמודת סמסטר מתאימה`, `Dragging ${draggingCourse.name} — drop in an available semester`)
+            ? t(`גוררים את ${courseDisplayName(draggingCourse, locale)} — שחררו בעמודת סמסטר מתאימה`, `Dragging ${courseDisplayName(draggingCourse, locale)} — drop in an available semester`)
             : status}
         </p>
         <RepositorySortControl filters={filters} onChange={setFilters} />
@@ -182,7 +183,7 @@ export default function UnifiedCourseRepository({
         <table aria-label={t('השוואת קורסים', 'Course comparison')} className="w-full text-start text-xs">
           <caption className="mb-2 text-start font-semibold">{t('השוואת קורסים (עד ארבעה)', 'Compare courses (up to four)')}</caption>
           <thead><tr>{[t('קורס', 'Course'), t('קטגוריה', 'Category'), t('שעות', 'Hours'), t('סמסטר', 'Semester'), t('הערכה', 'Assessment'), t('ממוצע', 'Average')].map((label) => <th key={label} scope="col" className="p-2 text-start">{label}</th>)}<th scope="col"><span className="sr-only">{t('הסרה', 'Remove')}</span></th></tr></thead>
-          <tbody>{compared.map((course) => <tr key={course.id} className="border-t border-[var(--border)]"><th scope="row" className="p-2 text-start font-medium">{course.name}<span className="block font-mono text-[10px]" dir="ltr">{course.id}</span></th><td className="p-2">{course.category}</td><td className="p-2">{course.weeklyHours ?? t('לא ידוע', 'Unknown')}</td><td className="p-2">{course.offered.length ? course.offered.map(semesterLabel).join(', ') : noSemesterLabel(course)}</td><td className="p-2">{assessmentLabel(course.assessment?.kind ?? 'unknown', t)}</td><td className="p-2"><RepositoryCourseEvidence course={course} /></td><td className="p-2"><button type="button" aria-label={t(`הסרת ${course.name} מההשוואה`, `Remove ${course.name} from comparison`)} onClick={() => setComparison({ scope, ids: compareIds.filter((id) => id !== course.id) })} className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">×</button></td></tr>)}</tbody>
+          <tbody>{compared.map((course) => <tr key={course.id} className="border-t border-[var(--border)]"><th scope="row" className="p-2 text-start font-medium">{courseDisplayName(course, locale)}<span className="block font-mono text-[10px]" dir="ltr">{course.id}</span></th><td className="p-2">{course.category}</td><td className="p-2">{course.weeklyHours ?? t('לא ידוע', 'Unknown')}</td><td className="p-2">{course.offered.length ? course.offered.map(semesterLabel).join(', ') : noSemesterLabel(course)}</td><td className="p-2">{assessmentLabel(course.assessment?.kind ?? 'unknown', t)}</td><td className="p-2"><RepositoryCourseEvidence course={course} /></td><td className="p-2"><button type="button" aria-label={t(`הסרת ${courseDisplayName(course, locale)} מההשוואה`, `Remove ${courseDisplayName(course, locale)} from comparison`)} onClick={() => setComparison({ scope, ids: compareIds.filter((id) => id !== course.id) })} className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">×</button></td></tr>)}</tbody>
         </table>
       </div></details>}
 
@@ -230,8 +231,8 @@ export default function UnifiedCourseRepository({
                 <Card style={categoryAccentStyle(category.id)} className={`flex flex-col gap-3 px-3.5 py-3 ${categoryAccentClass(category.id)}`}>
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-semibold leading-6">{course.isPlaceholder ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`) : course.name}</h4>
-                    <button type="button" disabled={authLoading} aria-pressed={favorites.includes(course.id)} aria-label={favorites.includes(course.id) ? t(`הסרת ${course.name} מהמועדפים`, `Remove ${course.name} from favorites`) : t(`שמירת ${course.name} במועדפים`, `Save ${course.name} to favorites`)} onClick={() => toggleFavorite(course.id)} className="shrink-0 rounded-md px-1.5 py-0.5 text-lg leading-6 text-[var(--text-muted)] aria-pressed:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{favorites.includes(course.id) ? '★' : '☆'}</button>
+                    <h4 className="text-sm font-semibold leading-6">{course.isPlaceholder ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`) : courseDisplayName(course, locale)}</h4>
+                    <button type="button" disabled={authLoading} aria-pressed={favorites.includes(course.id)} aria-label={favorites.includes(course.id) ? t(`הסרת ${courseDisplayName(course, locale)} מהמועדפים`, `Remove ${courseDisplayName(course, locale)} from favorites`) : t(`שמירת ${courseDisplayName(course, locale)} במועדפים`, `Save ${courseDisplayName(course, locale)} to favorites`)} onClick={() => toggleFavorite(course.id)} className="shrink-0 rounded-md px-1.5 py-0.5 text-lg leading-6 text-[var(--text-muted)] aria-pressed:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{favorites.includes(course.id) ? '★' : '☆'}</button>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {course.weeklyHours != null && <Badge>{course.weeklyHours} {t('ש״ש', 'weekly hrs')}</Badge>}
@@ -253,7 +254,7 @@ export default function UnifiedCourseRepository({
                         data-drag-handle
                         draggable={draggable}
                         title={t('גררו מכאן ללוח', 'Drag from here to the board')}
-                        aria-label={t(`גרור את ${course.name} ללוח הסמסטרים`, `Drag ${course.name} to the semester board`)}
+                        aria-label={t(`גרור את ${courseDisplayName(course, locale)} ללוח הסמסטרים`, `Drag ${courseDisplayName(course, locale)} to the semester board`)}
                         className="planner-drag-handle self-center text-[11px] text-[var(--text-muted)]"
                       >
                         ⠿ {t('גרור ללוח', 'Drag to board')}
@@ -261,7 +262,7 @@ export default function UnifiedCourseRepository({
                     )}
                     <button
                       type="button"
-                      aria-label={t(`פרטים על ${course.name}`, `Details about ${course.name}`)}
+                      aria-label={t(`פרטים על ${courseDisplayName(course, locale)}`, `Details about ${courseDisplayName(course, locale)}`)}
                       onClick={() => showDetails(course, categoryTitle(category.id, category.title, locale))}
                       className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                     >
@@ -269,7 +270,7 @@ export default function UnifiedCourseRepository({
                     </button>
                     {!active ? (
                       <button type="button" onClick={onSwitchToCompanion} disabled={!onSwitchToCompanion}
-                        aria-label={t(`עברו לשנים המתאימות לקורס ${course.name}`, `Switch to the appropriate years for ${course.name}`)}
+                        aria-label={t(`עברו לשנים המתאימות לקורס ${courseDisplayName(course, locale)}`, `Switch to the appropriate years for ${courseDisplayName(course, locale)}`)}
                         className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
                         {t(`מעבר לשנים ${companionYearsLabel ?? ''}`, `Switch to ${companionYearsLabel ?? 'other years'}`)}
                       </button>
@@ -277,7 +278,7 @@ export default function UnifiedCourseRepository({
                       <button
                         type="button"
                         disabled
-                        aria-label={t(`${course.name} כבר נמצא בלוח`, `${course.name} is already on the board`)}
+                        aria-label={t(`${courseDisplayName(course, locale)} כבר נמצא בלוח`, `${courseDisplayName(course, locale)} is already on the board`)}
                         className="rounded-full bg-[var(--purple-strong)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {t('כבר בלוח', 'On board')}
@@ -292,7 +293,7 @@ export default function UnifiedCourseRepository({
                             <button
                               key={destination.id}
                               type="button"
-                              aria-label={t(`הוסף את ${course.name} אל ${destination.label}`, `Add ${course.name} to ${destination.label}`)}
+                              aria-label={t(`הוסף את ${courseDisplayName(course, locale)} אל ${destination.label}`, `Add ${courseDisplayName(course, locale)} to ${destination.label}`)}
                               onClick={() => onRequestAdd(course.id, destination.id)}
                               className="rounded-lg border border-[var(--border)] px-2 py-1.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                             >
@@ -306,7 +307,7 @@ export default function UnifiedCourseRepository({
                         {noSemesterLabel(course)}
                       </span>
                     )}
-                    <label className="ms-auto flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]"><input type="checkbox" className="accent-[var(--purple-strong)]" aria-label={t(`השוואת ${course.name}`, `Compare ${course.name}`)} checked={compareIds.includes(course.id)} disabled={!compareIds.includes(course.id) && compareIds.length >= 4} onChange={() => setComparison({ scope, ids: compareIds.includes(course.id) ? compareIds.filter((id) => id !== course.id) : [...compareIds, course.id] })} />{t('השוואה', 'Compare')}</label>
+                    <label className="ms-auto flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]"><input type="checkbox" className="accent-[var(--purple-strong)]" aria-label={t(`השוואת ${courseDisplayName(course, locale)}`, `Compare ${courseDisplayName(course, locale)}`)} checked={compareIds.includes(course.id)} disabled={!compareIds.includes(course.id) && compareIds.length >= 4} onChange={() => setComparison({ scope, ids: compareIds.includes(course.id) ? compareIds.filter((id) => id !== course.id) : [...compareIds, course.id] })} />{t('השוואה', 'Compare')}</label>
                   </div>
                 </Card>
                 </div>
