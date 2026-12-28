@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { RawBoard } from './board'
 import type { ProgramVM } from './programs'
+import { legacyBoardIdentity } from '../../shared/planner/program-identity'
 
 /**
  * Server-side reader for a program's board JSON (same static files the
@@ -43,7 +44,8 @@ const boardCache = new Map<string, Promise<RawBoard | null>>()
 export async function readBoardForProgramId(
   programId: string
 ): Promise<RawBoard | null> {
-  if (!/^[A-Za-z0-9_-]+$/.test(programId)) return null
+  const identity = legacyBoardIdentity(programId)
+  if (!identity) return null
   let cached = boardCache.get(programId)
   if (!cached) {
     cached = (async () => {
@@ -53,7 +55,7 @@ export async function readBoardForProgramId(
           '..',
           'data',
           'boards',
-          `${programId}.json`
+          ...identity.segments
         )
         return JSON.parse(await readFile(file, 'utf8')) as RawBoard
       } catch {

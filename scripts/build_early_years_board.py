@@ -37,6 +37,7 @@ from app.analysis.board_audit import compute_board_hash  # noqa: E402
 from app.analysis.program_requirements import validate_program_plan  # noqa: E402
 from app.analysis.semester_board import build_semester_board  # noqa: E402
 from app.scraping.tau_program_scraper import fetch_program_data  # noqa: E402
+from app.degrees.identity import board_artifact_path, early_board_id, board_identity  # noqa: E402
 from app.degrees.registry import get_program  # noqa: E402
 from app.degrees.offering_windows import apply_offering_windows  # noqa: E402
 
@@ -188,8 +189,7 @@ def remap_repository_course(course: dict, semester_ids: list[str]) -> dict:
 
 
 def early_board_path(program_id: str, start_year: int = 1, boards_dir: Path = BOARDS_DIR) -> Path:
-    base, year = re.fullmatch(r"(.+)_(\d{4})", program_id).groups()
-    return boards_dir / f"{base}_years_{start_year}_{start_year + 1}_{year}.json"
+    return board_artifact_path(boards_dir, early_board_id(program_id, start_year))
 
 
 def official_years_from_evidence(items: list[dict]) -> dict[str, set[int]]:
@@ -224,8 +224,11 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
     caller (e.g. from a degree spec); the official program page is then not read.
     ``fallback_mandatory``: used instead when the page yields no window mandatory courses (no
     single-year "שנה א" sections) or, offline, was never cached."""
-    base, year = re.fullmatch(r"(.+)_(\d{4})", program_id).groups()
-    late = json.loads((boards_dir / f"{program_id}.json").read_text(encoding="utf-8"))
+    identity = board_identity(program_id)
+    if identity.institution_id is not None:
+        raise ValueError("The early-year builder currently requires the TAU facts adapter")
+    base, year = identity.database_program_key, identity.academic_year
+    late = json.loads(board_artifact_path(boards_dir, program_id).read_text(encoding="utf-8"))
     late_meta = late["metadata"]
     late_block = late_meta["program_requirements_categories"]
 
@@ -346,6 +349,8 @@ def main() -> int:
     cli.add_argument("--shana", type=int, default=None, help="default: the program's registry sourceYear")
     args = cli.parse_args()
     entry = get_program(args.program)
+    if entry.institution != "tau" or board_identity(entry.id).institution_id is not None:
+        raise SystemExit("The early-year builder currently requires the TAU facts adapter")
     tcid = args.tcid or entry.source_ids["tcid"]
     shana = args.shana or entry.source_year
     from app.analysis.semester_board import official_offerings

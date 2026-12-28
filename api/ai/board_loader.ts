@@ -7,8 +7,8 @@
  * The caller must treat null as a hard error (503 NO_UNIVERSE), not a fallback.
  */
 
-import { readFileSync } from 'fs';
 import { join } from 'path';
+import { readBoardArtifact } from './board_artifact';
 import { isServableProgramId } from '../../shared/programs';
 import { withGatewayPlaceholders } from '../../shared/planner/gateway-placeholder';
 
@@ -16,11 +16,7 @@ const BOARDS_DIR = join(__dirname, '..', '..', 'data', 'boards');
 
 export function loadLocalBoardJson(programId: string): any | null {
   if (!isServableProgramId(programId)) return null; // drafts are never served
-  const filePath = join(BOARDS_DIR, `${programId}.json`);
-  try {
-    // Virtual שער רוח placeholder slots ride along with the catalog (never in the data file).
-    return withGatewayPlaceholders(JSON.parse(readFileSync(filePath, 'utf8')));
-  } catch {
-    return null;
-  }
+  const board = readBoardArtifact(programId, BOARDS_DIR);
+  // Virtual שער רוח placeholder slots ride along with the catalog (never in the data file).
+  return board ? withGatewayPlaceholders(board) : null;
 }

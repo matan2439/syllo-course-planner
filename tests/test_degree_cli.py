@@ -139,4 +139,4 @@ def test_live_build_into_out_dir_writes_facts_there(monkeypatch, tmp_path):
 @pytest.mark.parametrize("command", ["evidence", "build", "check", "refresh"])
 def test_prefixed_program_ids_are_refused_until_paths_have_a_slug(command, capsys):
     assert degree.main([command, "--program", "tau:mechanical_engineering_2027", "--offline"]) == 2
-    assert "prefixed ids need a filesystem slug" in capsys.readouterr().err
+    assert "namespaced pipelines are offline-only" in capsys.readouterr().err

@@ -1,0 +1,11 @@
+{
+  "valid": [
+    {"id":"mechanical_engineering_2027","programId":"mechanical_engineering_2027","institutionId":null,"databaseProgramKey":"mechanical_engineering","academicYear":2027,"segments":["mechanical_engineering_2027.json"]},
+    {"id":"mechanical_engineering_years_1_2_2027","programId":"mechanical_engineering_2027","institutionId":null,"databaseProgramKey":"mechanical_engineering_years_1_2","academicYear":2027,"segments":["mechanical_engineering_years_1_2_2027.json"]},
+    {"id":"alpha:engineering_2027","programId":"alpha:engineering_2027","institutionId":"alpha","databaseProgramKey":"alpha:engineering","academicYear":2027,"segments":["by-institution","i-alpha","engineering_2027.json"]},
+    {"id":"beta:engineering_2027","programId":"beta:engineering_2027","institutionId":"beta","databaseProgramKey":"beta:engineering","academicYear":2027,"segments":["by-institution","i-beta","engineering_2027.json"]},
+    {"id":"alpha:engineering_years_1_2_2027","programId":"alpha:engineering_2027","institutionId":"alpha","databaseProgramKey":"alpha:engineering_years_1_2","academicYear":2027,"segments":["by-institution","i-alpha","engineering_years_1_2_2027.json"]},
+    {"id":"con:engineering_2027","programId":"con:engineering_2027","institutionId":"con","databaseProgramKey":"con:engineering","academicYear":2027,"segments":["by-institution","i-con","engineering_2027.json"]}
+  ],
+  "invalid": ["", "engineering", "engineering_27", "engineering_20270", "../engineering_2027", "alpha:../engineering_2027", "alpha:engineering/2027", "alpha:engineering\\2027", "alpha:Beta_2027", "alpha:beta:engineering_2027", "alpha%3Aengineering_2027", "engineering_2027\n"]
+}

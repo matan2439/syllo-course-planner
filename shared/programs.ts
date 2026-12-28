@@ -2,6 +2,7 @@ import { z } from 'zod';
 import registry from '../data/config/programs.json';
 import { CATALOG_YEAR_POLICIES } from './institutions';
 import { programIdOfBoard } from './planner/window_board';
+import { legacyBoardIdentity } from './planner/program-identity';
 
 /**
  * The single degree registry. data/config/programs.json is read by this module (TypeScript)
@@ -92,6 +93,8 @@ export function isPublicDraftPlanner(id: string): boolean {
  * (committed test boards) stay servable; live/archived are served.
  */
 export function isServableProgramId(id: string): boolean {
+  // Namespaced artifacts are offline-only until catalog and workspace isolation are complete.
+  if (!legacyBoardIdentity(id)) return false;
   return getProgramEntry(programIdOfBoard(id))?.status !== 'draft'
     || isPublicDraftPlanner(id) || isEditableDegreePreview(id);
 }
