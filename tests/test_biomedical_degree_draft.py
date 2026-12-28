@@ -36,7 +36,52 @@ def test_bme_track_catalog_and_incomplete_rules_cannot_look_ready():
     assert len(all_electives.course_ids) == len(set(all_electives.course_ids)) == 47
     assert spec.general_requirement["credits_required"] == 6
     assert spec.general_requirement["needs_review"] and not spec.general_requirement["course_ids"]
-    assert len(spec.known_gaps) == 8
+    assert len(spec.known_gaps) == 11
     assert {"track-selection", "syllabus-prerequisites"} <= {g.gap_id for g in spec.known_gaps}
     assert check_coverage(items, spec).passed
     assert not any(c.min_courses for key, c in categories.items() if key != "bme_electives")
+
+
+def test_exact_compound_track_requirements_remain_blocked_not_approximated():
+    from app.degrees.checks.consistency import check_rules_enforced, check_double_counting
+    _, spec, items = _draft()
+    rule = next(r for r in spec.course_rules if r.rule_id == "bme-two-track-core-selection")
+    assert rule.params["selected_category_count"] == 2
+    assert rule.params["min_courses_per_selected_category"] == 4
+    assert rule.params["required_core_members"] == {
+        "imaging_and_sensing": ["0555-3170", "0555-4510", "0555-4575"],
+        "materials_and_tissue": ["0555-3160", "0555-4750", "0555-4760"],
+        "biomechanics": ["0555-2407", "0555-3140", "0555-4711"],
+    }
+    assert rule.params["additional_electives"] == 2
+    assert rule.params["biomechanics_min_semester_hours"] == 17.5
+    assert rule.enforced_by == "none"
+    assert not check_rules_enforced(spec).passed
+    assert not check_double_counting(spec).passed
+    assert {"hour-credit-metric", "overlapping-track-counting", "early-elective-repository"} <= {
+        g.gap_id for g in spec.known_gaps}
+    # Source uses distinct weighted credit and semester hour measures.
+    ids = {m.course_id for m in spec.mandatory_courses}
+    weights = {i.course_id: float(i.data["mishkal"]) for i in items
+               if i.kind == "course_listing" and i.course_id in ids}
+    assert sum(weights.values()) == 137.5
+
+
+def test_exact_group_syllabus_evidence_never_borrows_other_terms_or_guesses_weights():
+    _, spec, items = _draft()
+    by_id = {i.id: i for i in items}
+    syllabi = [i for i in items if ":syllabus:" in i.id]
+    assert len(syllabi) == 11
+    assert len([i for i in syllabi if i.data["published"]]) == 7
+    for item in syllabi:
+        data = item.data
+        assert data["source_year"] == 2026
+        key = f'tau:ims:2026:{item.course_id}:group:{data["group"]}:{data["semester"]}'
+        assert by_id[key].data["syllabus_url"] == item.source_url
+        assert data["assessment_weights"] is None
+        if not data["published"]:
+            assert data["prerequisite_course_ids"] is None and data["assignment_label"] is None
+    # Same course: A syllabus is published, B is explicitly not published.
+    assert by_id["tau:ims:2026:0555-3190:syllabus:01:A"].data["prerequisite_course_ids"] == ["0555-2106"]
+    assert by_id["tau:ims:2026:0555-3190:syllabus:03:B"].data["prerequisite_course_ids"] is None
+    assert check_coverage(items, spec).passed
