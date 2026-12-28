@@ -47,6 +47,7 @@ export const DEGREE_RULE_KINDS = [
   'cohort_restriction',
   'offering_window',
   'annual',
+  'same_semester',
   'general_requirement_exemption',
   'distinct_categories',
   'mutually_exclusive',
@@ -68,6 +69,7 @@ export const EVALUATED_DEGREE_RULE_KINDS = [
   'year_restriction',
   'offering_window',
   'annual',
+  'same_semester',
   'study_duration',
   'load_limit',
   'cohort_restriction',
@@ -88,6 +90,7 @@ export const EARLY_WINDOW_DEGREE_RULE_KINDS = [
   'year_restriction',
   'offering_window',
   'cohort_restriction',
+  'same_semester',
 ] as const;
 
 /** Evaluated kinds whose failure describes degree completeness (a selection
@@ -148,6 +151,8 @@ export const SUPPORTED_RULE_PARAMS: Readonly<Record<EvaluatedDegreeRuleKind, rea
   offering_window: ['semesters', 'max_courses'],
   // Annual span: the consecutive study semesters the course occupies.
   annual: ['semesters'],
+  // Courses are taken together in one permitted study-semester. Cohort assignment is not modeled.
+  same_semester: ['semesters'],
   // Hard cap (max_semesters, fails) vs nominal duration (semesters/years,
   // exceeding it is advisory — an approved extension may cover it).
   // Extension/approval params stay unmodeled and block pass.
@@ -460,6 +465,13 @@ export function validateDegreeRule(rule: unknown): DegreeRuleValidation {
       }
       if (params.max_courses !== undefined && !isNonnegativeInteger(params.max_courses)) {
         return malformed('offering_window max_courses must be a nonnegative integer');
+      }
+      return classified();
+    }
+    case 'same_semester': {
+      if (ids.size < 2 || ids.size !== courseIds.length || ![...ids].every(isCourseId) ||
+          !isIntegerList(params.semesters) || new Set(params.semesters).size !== params.semesters.length) {
+        return malformed('same_semester needs distinct paired course_ids and a non-empty unique semesters list');
       }
       return classified();
     }

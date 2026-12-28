@@ -283,6 +283,33 @@ export function evaluateDegreeRules(
             : ['semesters', 'max_courses'],
         );
       }
+      case 'same_semester': {
+        // A simultaneous-course rule is stronger than an ordinary corequisite,
+        // which can also be satisfied in an earlier term. Check actual planned
+        // placements, never infer historical dates or the student's assigned cohort.
+        const semesters = params.semesters;
+        if (ids.size < 2 || ids.size !== rule.course_ids.length || ![...ids].every(courseId) ||
+            !integerList(semesters) || new Set(semesters).size !== semesters.length) {
+          return review('כלל לימוד במקביל אינו מגדיר קורסים נפרדים וסמסטרים מותרים תקינים.');
+        }
+        if (!active.length) return finish('לא נבחרו קורסים מקבוצת הלימוד במקביל.', ['semesters']);
+        const known = new Set<number>();
+        let incomplete = active.length !== ids.size;
+        for (const id of active) {
+          const evidence = placementSemesters.get(id);
+          if (!evidence?.length || evidence.some(value => value === undefined)) incomplete = true;
+          for (const ordinal of evidence ?? []) {
+            if (ordinal === undefined) continue;
+            if (!semesters.includes(ordinal)) {
+              return result('fail', `הקורס ${id} משובץ בסמסטר ${ordinal}, מחוץ לסמסטרים המותרים ללימוד יחד.`);
+            }
+            known.add(ordinal);
+          }
+        }
+        if (known.size > 1) return result('fail', `יש לשבץ את הקורסים ${[...ids].join(', ')} יחד באותו סמסטר.`);
+        if (incomplete) return review('אין שיבוץ מזוהה לכל הקורסים בקבוצת הלימוד במקביל; אין להסיק שסמסטרי הלימוד זהים.');
+        return finish('כל הקורסים משובצים יחד באותו סמסטר מותר; אין בכך אישור לשיוך למחזור.', ['semesters']);
+      }
       case 'annual': {
         // An annual course occupies every semester of its span together
         // (params.semesters, e.g. ME 0542-3792 in study semesters 5 and 6).

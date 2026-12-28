@@ -19,7 +19,7 @@ from app.degrees.spec import DegreeSpec
 # needs_review branch only and can never pass/fail without
 # language-of-instruction data, so it still counts as without an evaluator.
 EVALUATED_RULE_KINDS = {"mutually_exclusive", "equivalent_to", "distinct_categories",
-                        "year_restriction", "offering_window", "annual",
+                        "year_restriction", "offering_window", "annual", "same_semester",
                         "study_duration", "load_limit", "cohort_restriction"}
 
 

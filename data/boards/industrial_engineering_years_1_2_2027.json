@@ -5644,7 +5644,41 @@
       }
     ],
     "window_of_program_id": "industrial_engineering_2027",
-    "board_data_version": "b235c29a099a6899"
+    "board_data_version": "b235c29a099a6899",
+    "degree_rules": [
+      {
+        "rule_id": "year-progression",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "rule": "no course of a later program year before completing every course of the current year and meeting the prerequisites"
+        },
+        "source_ids": [
+          "pdf:b6a7c762f8db:8f2f27662fd8"
+        ],
+        "enforced_by": "none",
+        "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards do not model this, so nothing enforces it yet."
+      },
+      {
+        "rule_id": "year-faculty-elective-nano-satellites",
+        "kind": "year_restriction",
+        "course_ids": [],
+        "params": {
+          "years": [
+            4
+          ],
+          "credits": 3,
+          "admission_interview": true,
+          "counts_against": "elective cluster quota",
+          "course_name_as_printed": "ננו לווינים"
+        },
+        "source_ids": [
+          "tau:8913:2026:rama:25:hesber:07c06e65a526"
+        ],
+        "enforced_by": "none",
+        "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
+      }
+    ]
   },
   "summary": {
     "total_courses": 23,

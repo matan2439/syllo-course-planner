@@ -79,7 +79,7 @@ CoverageEntry = Union[MappedTo, NotPlanningRule]
 
 RuleKind = Literal[
     "equivalent_to", "prerequisite_substitute", "year_restriction", "cohort_restriction",
-    "offering_window", "annual", "general_requirement_exemption",
+    "offering_window", "annual", "same_semester", "general_requirement_exemption",
     # "N courses from K different categories" (e.g. TAU EE: 4 core courses from 4 tracks).
     # params: min_courses, min_distinct_categories, category_members {category_id: [course ids]}.
     "distinct_categories",
