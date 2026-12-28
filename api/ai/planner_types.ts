@@ -45,6 +45,9 @@ export interface ConstraintModel {
   degreeRuleExclusionCourseIds?: Set<string>;
   /** Explicit, chosen degree track IDs; absent while not asked. */
   selectedDegreeTrackIds?: readonly string[];
+  /** Revision of the server-loaded canonical preview document, not a client value. */
+  degreeTrackChoiceRevision?: number;
+  degreeTrackCatalogKey?: string;
   /** CourseProfile for every course in the eligible universe. */
   profiles: Map<string, CourseProfile>;
   /** Canonical semester ids for this plan, in chronological order. */

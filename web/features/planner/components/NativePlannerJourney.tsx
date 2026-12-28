@@ -1,5 +1,8 @@
 'use client'
 import DegreeRulesPanel, { currentCourseIdsFromStatus } from './DegreeRulesPanel'
+import BmeTrackChoicePanel from './BmeTrackChoicePanel'
+import { useBmeTrackChoice } from '../hooks/use-bme-track-choice'
+import { isBmeDegreePreview } from '../../../../shared/planner/bme-track-choice'
 import type { DegreeRule } from '../../../../shared/planner/degree-rules'
 
 /**
@@ -182,6 +185,8 @@ export default function NativePlannerJourney({
     gatewayAssessments, setGatewayAssessments,
     preferenceVersion, updatePreferenceVersion,
   } = usePlannerInputs()
+  const trackChoice = useBmeTrackChoice(programId, degreeRules.some(r => r.kind === 'selected_track_allocation'), updatePreferenceVersion)
+  const bmeReview = isBmeDegreePreview(programId)
   // Seed the profile fields from the saved document once, then save every later edit.
   const studiesSeeded = useRef<'no' | 'this-render' | 'yes'>('no')
   useEffect(() => {
@@ -486,9 +491,12 @@ export default function NativePlannerJourney({
           programId={programId}
           getStudentContext={courseChatContext}
         />
+        {trackChoice && <BmeTrackChoicePanel choice={trackChoice} />}
+        {bmeReview && <p className="text-sm" role="note">{t('תצוגת בדיקה: החלת תוכנית עדיין חסומה עד לאימות אטומי של הבחירה במסלולים.', 'Review preview: applying a plan is blocked until track selection can be verified atomically.')}</p>}
         <DegreeRulesPanel rules={degreeRules} requirements={degreeRequirements ?? (current ? adaptRequirementsFromModel(current) : null)} semesters={current?.semesters.map(s => ({ semesterId: s.semesterId, courseIds: s.courses.map(c => c.courseId) })) ?? []}
           completedCourseIds={academicStatus.confirmed ? completedCourseIdsOf(academicStatus) : []}
-          currentCourseIds={currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus)} />
+          currentCourseIds={currentCourseIdsFromStatus(loadedAcademicContext?.personalStatus)}
+          selectedDegreeTrackIds={trackChoice?.snapshot?.data?.track_ids} />
         {manualEditPhase === 'saving' && <p role="status" aria-live="polite" className="text-sm text-[var(--text-muted)]">{t('שומר ומאמת…', 'Saving and validating…')}</p>}
       </div>
 
@@ -572,7 +580,7 @@ export default function NativePlannerJourney({
             removed={removed}
             stale={stale}
             staleReason={staleReason}
-            canApply={canApply && applyPhase === 'idle'}
+            canApply={canApply && applyPhase === 'idle' && !bmeReview}
             applying={applyPhase === 'applying'}
             applyError={applyError}
             onApply={apply}

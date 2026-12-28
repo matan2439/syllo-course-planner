@@ -32,6 +32,8 @@ import { MAX_DEGREE_YEAR } from '../../shared/planner/window_board';
 export interface BuildModelOptions {
   /** Explicit selected track IDs, not preferred tracks or inferred membership. */
   selectedDegreeTrackIds?: readonly string[];
+  degreeTrackChoiceRevision?: number;
+  degreeTrackCatalogKey?: string;
   /** course_ids the user has completed (merged with board metadata.completed_course_ids). */
   completedCourseIds?: string[];
   /** Per category id: completed courses the student counted but did not identify (e.g. שער רוח). */
@@ -320,7 +322,10 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
     ...(Array.isArray(boardJson?.metadata?.degree_rules)
       && boardJson.metadata.degree_rules.some((rule: { kind?: string }) => rule?.kind === 'selected_track_allocation')
       && opts.selectedDegreeTrackIds !== undefined
-      ? { selectedDegreeTrackIds: [...opts.selectedDegreeTrackIds] } : {}),
+      ? { selectedDegreeTrackIds: [...opts.selectedDegreeTrackIds],
+          ...(opts.degreeTrackChoiceRevision !== undefined ? { degreeTrackChoiceRevision: opts.degreeTrackChoiceRevision } : {}),
+          ...(opts.degreeTrackCatalogKey !== undefined ? { degreeTrackCatalogKey: opts.degreeTrackCatalogKey } : {}),
+        } : {}),
     degreeRuleExclusionCourseIds: boardJson?.metadata?.degree_rules ? new Set([
       ...reportedCompletedCourseIds, ...reportedCurrentlyPlannedCourseIds,
     ]) : undefined,

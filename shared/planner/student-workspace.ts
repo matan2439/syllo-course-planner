@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { BME_TRACK_PROGRAM_ID, bmeTrackChoiceSchema } from './bme-track-choice';
 import { biddingDraftSchema, createEmptyBiddingDraft } from './bidding';
 import { biddingRoundSnapshotSchema } from './bidding-rounds';
 import { savedCourseSearchSchema } from './catalog-searches';
@@ -53,6 +54,8 @@ export const workspaceWriteSchema = z.discriminatedUnion('scope', [
   z.object({ scope: z.literal('program'), program_id: programIdSchema, expected_revision: z.number().int().nonnegative(), data: programWorkspaceSchema }).strict(),
   // One per degree program, shared by every year window's board (each window has its own program document).
   z.object({ scope: z.literal('studies'), program_id: programIdSchema, expected_revision: z.number().int().nonnegative(), data: completedStudiesSchema }).strict(),
+  // Hidden BME review: separate canonical, versioned choice document.
+  z.object({ scope: z.literal('degree_tracks'), program_id: z.literal(BME_TRACK_PROGRAM_ID), expected_revision: z.number().int().nonnegative(), data: bmeTrackChoiceSchema }).strict(),
 ]);
 export const restorePlanSchema = z.object({
   action: z.literal('restore'), program_id: programIdSchema, plan_id: identifier,

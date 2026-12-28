@@ -5,6 +5,7 @@
  * planner constraints, not prompt text.
  */
 import type { ConversationEvent } from '../../../shared/planner/conversation-wire';
+import type { BmeTrackChoiceSnapshot } from '../../../shared/planner/bme-track-choice';
 import { buildCourseFitById, buildModel } from '../generate-plan';
 import { buildCourseFitByIdFromTopicProfiles } from '../generate_plan_interest_evaluation';
 import { groundedTopicsForFocusAreas } from '../focus_topic_objective';
@@ -75,6 +76,8 @@ export interface PlanningSessionInput {
   droppedDraftChanges?: DraftChange[];
   programId: string;
   programBoard: unknown;
+  /** Trusted revisioned choice loaded by the conversation handler, never inferred by tools. */
+  bmeTrackChoice?: BmeTrackChoiceSnapshot | null;
   /** The student's year in the degree (1–4) from their profile; null when they have not said. */
   currentDegreeYear?: number | null;
   /** Stored plan_context (personal status, progress). */
@@ -616,7 +619,8 @@ export class PlanningSession {
       // New AI proposal: verified prerequisites block, syllabus/grade
       // evidence ranks legal alternatives (see prerequisite_enforcement.ts
       // and course_evidence_scoring.ts).
-      { aiProposal: true, focusAreas: focus },
+      { aiProposal: true, focusAreas: focus, ...(this.input.bmeTrackChoice !== undefined
+        ? { bmeTrackChoice: this.input.bmeTrackChoice } : {}) },
     );
     // The baseline for inherited violations is the committed board itself:
     // a verified-prerequisite violation already on it is an official-data
