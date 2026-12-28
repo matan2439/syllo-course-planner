@@ -23,7 +23,7 @@ describe('explicit academic focus → evidence-backed topic objective', () => {
       { area: 'finite_elements' },
       { area: 'biomechanics' },
       { area: 'general' },
-    ])).toEqual(['finite_element_analysis', 'materials']);
+    ])).toEqual(['biomechanics', 'finite_element_analysis', 'materials']);
   });
 
   test('is duplicate- and order-invariant', () => {
@@ -38,7 +38,7 @@ describe('explicit academic focus → evidence-backed topic objective', () => {
   });
 
   test('unsupported broad areas stay inert instead of being guessed', () => {
-    expect(mergeExplicitFocusObjective(undefined, [{ area: 'general' }, { area: 'biomechanics' }], 0))
+    expect(mergeExplicitFocusObjective(undefined, [{ area: 'general' }], 0))
       .toBeUndefined();
   });
 

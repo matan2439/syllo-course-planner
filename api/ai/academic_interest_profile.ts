@@ -61,6 +61,12 @@ export const ACADEMIC_FOCUS_AREAS = [
   'compilers',
   'mathematics',
   'probability_statistics',
+  // Industrial Engineering focus areas, above its three official clusters
+  // (operations systems, management, information systems). Appended last so
+  // the canonical order of every existing area is unchanged.
+  'operations_logistics',
+  'management',
+  'information_systems_data',
 ] as const;
 export type AcademicFocusArea = (typeof ACADEMIC_FOCUS_AREAS)[number];
 

@@ -105,6 +105,45 @@ const TOPIC_NAME_RULES: ReadonlyArray<KeywordRule<AcademicFocusArea>> = [
   { keywords: ['מבנה המחשב', 'מערכות הפעלה', 'ארכיטקטור', 'computer architecture', 'operating system'], value: 'computer_systems', weight: STRONG },
 ];
 
+/**
+ * CS/IE extension rules. These are applied ONLY when the caller scopes
+ * inference to a program's registry capabilities (see inferCourseTopicProfile
+ * opts.scopeAreas): the ME/EE catalogs are built unscoped and must stay
+ * byte-identical, so a CS/IE keyword (e.g. 'מתמטיקה' in an ME maths course)
+ * never re-tags a live degree's courses. User free text is the exception —
+ * inferFocusAreasFromText consults both rule sets, because a student naming
+ * 'לוגיסטיקה' means operations_logistics whatever program they plan.
+ * Keywords are grounded in the official CS/IE course names and cluster
+ * categories on the committed boards, kept narrow like the base rules.
+ */
+const EXTENSION_TOPIC_NAME_RULES: ReadonlyArray<KeywordRule<AcademicFocusArea>> = [
+  // ── Computer Science ──
+  { keywords: ['אלגוריתמ', 'algorithm'], value: 'algorithms', weight: STRONG },
+  { keywords: ['מבני נתונים', 'data structure'], value: 'data_structures', weight: STRONG },
+  { keywords: ['סיבוכיות', 'אוטומט', 'חישוביות', 'complexity', 'automata', 'computability'], value: 'theory_of_computation', weight: STRONG },
+  { keywords: ['הנדסת תוכנה', 'software engineering', 'אימות תוכנה'], value: 'software_engineering', weight: STRONG },
+  { keywords: ['קומפילצ', 'מהדר', 'compiler', 'שפות תכנות', 'programming language'], value: 'compilers', weight: STRONG },
+  { keywords: ['מתמטיקה', 'קומבינטוריקה', 'אלגברה', 'גיאומטריה', 'טופולוגיה', 'תורת המספרים', 'combinatorics', 'topology', 'number theory'], value: 'mathematics', weight: STRONG },
+  { keywords: ['הסתברות', 'סטטיסטי', 'probability', 'statistical', 'statistics'], value: 'probability_statistics', weight: STRONG },
+  // ── Industrial Engineering ──
+  // 'לוגיסטי'/'מלאי'/'שרשרת אספקה' are operations-specific; bare 'מערכות'
+  // (systems) is deliberately excluded — it appears in every degree.
+  { keywords: ['לוגיסטי', 'מלאי', 'שרשרת אספקה', 'מערכות שירות', 'מערכות ייצור', 'logistics', 'inventory', 'supply chain', 'operations research', 'חקר ביצועים'], value: 'operations_logistics', weight: STRONG },
+  { keywords: ['ניהול', 'התנהגות ארגונית', 'שיווק', 'מימון', 'management', 'marketing', 'organizational behavior'], value: 'management', weight: STRONG },
+  { keywords: ['מערכות מידע', 'הנדסת נתונים', 'נתוני עתק', 'איחזור מידע', 'information system', 'data engineering', 'big data', 'ביג דאטה', 'ביג דאטא'], value: 'information_systems_data', weight: STRONG },
+];
+
+/** CS/IE category ids, applied only under the same scoping as the extension name rules. */
+const EXTENSION_CATEGORY_TOPIC_RULES: Readonly<Record<string, AcademicFocusArea>> = {
+  // IE official clusters — each is one dedicated focus area by construction
+  operations_systems: 'operations_logistics',
+  management: 'management',
+  information_systems: 'information_systems_data',
+  // CS maths electives are homogeneous; cs_core/cs_elective/workshop/seminar
+  // are heterogeneous and never force an area (the name must carry it).
+  math_elective: 'mathematics',
+};
+
 /** Clean, homogeneous category ids that justify a (medium-weight) topic area on their own. */
 const CATEGORY_TOPIC_RULES: Readonly<Record<string, AcademicFocusArea>> = {
   // ME categories
@@ -151,15 +190,19 @@ function matches(haystack: string, keywords: string[]): boolean {
 export function inferFocusAreasFromText(text: string): AcademicFocusArea[] {
   const haystack = (text ?? '').toLowerCase();
   const areas = new Set<AcademicFocusArea>();
-  for (const rule of TOPIC_NAME_RULES) {
+  for (const rule of [...TOPIC_NAME_RULES, ...EXTENSION_TOPIC_NAME_RULES]) {
     if (matches(haystack, rule.keywords)) areas.add(rule.value);
   }
   return [...areas];
 }
 
-export function inferCourseTopicProfile(course: CatalogCourse): CourseTopicProfile {
+export function inferCourseTopicProfile(
+  course: CatalogCourse,
+  opts?: { scopeAreas?: ReadonlySet<AcademicFocusArea> },
+): CourseTopicProfile {
   const name = (course.nameHe ?? '').toLowerCase();
   const category = course.categoryId ?? '';
+  const scope = opts?.scopeAreas;
 
   const topics: Array<{ area: AcademicFocusArea; weight: number }> = [];
   for (const rule of TOPIC_NAME_RULES) {
@@ -167,6 +210,21 @@ export function inferCourseTopicProfile(course: CatalogCourse): CourseTopicProfi
   }
   const categoryTopic = CATEGORY_TOPIC_RULES[category];
   if (categoryTopic) topics.push({ area: categoryTopic, weight: MEDIUM });
+  if (scope) {
+    for (const rule of EXTENSION_TOPIC_NAME_RULES) {
+      if (scope.has(rule.value) && matches(name, rule.keywords)) {
+        topics.push({ area: rule.value, weight: rule.weight });
+      }
+    }
+    const extensionCategoryTopic = EXTENSION_CATEGORY_TOPIC_RULES[category];
+    if (extensionCategoryTopic && scope.has(extensionCategoryTopic)) {
+      topics.push({ area: extensionCategoryTopic, weight: MEDIUM });
+    }
+  }
+  // Scoped inference is honest to the program's own vocabulary: a CS course
+  // whose name trips an ME keyword ('ביו' in computational biology) does not
+  // acquire a biomechanics tag the degree never declared.
+  const scopedTopics = scope ? topics.filter((t) => scope.has(t.area)) : topics;
 
   const styles: Array<{ style: CourseStyle; weight: number }> = [];
   for (const rule of STYLE_NAME_RULES) {
@@ -179,7 +237,7 @@ export function inferCourseTopicProfile(course: CatalogCourse): CourseTopicProfi
     styles.push({ style: 'practical', weight: WEAK });
   }
 
-  const hasTopic = topics.length > 0;
+  const hasTopic = scopedTopics.length > 0;
   const notes = hasTopic ? [INFERRED_NOTE] : [NEEDS_REVIEW_NOTE];
   const source = hasTopic ? 'inferred' : 'default';
 
@@ -187,7 +245,7 @@ export function inferCourseTopicProfile(course: CatalogCourse): CourseTopicProfi
   // canonically orders — so duplicate lab_based entries collapse to one, etc.
   return normalizeCourseTopicProfile({
     courseId: course.courseId,
-    topics,
+    topics: scopedTopics,
     styles,
     notes,
     source,

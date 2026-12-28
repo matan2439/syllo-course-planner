@@ -64,6 +64,21 @@ export const TOPIC_IDS = [
   'quantum_information',
   'power_systems',
   'embedded_systems',
+  // Computer Science topics (ml_ai/computer_systems reuse machine_learning /
+  // embedded_systems above)
+  'algorithms',
+  'data_structures',
+  'theory_of_computation',
+  'software_engineering',
+  'compilers',
+  'mathematics',
+  'probability_statistics',
+  // Industrial Engineering topics, above its three official clusters
+  'operations_logistics',
+  'management',
+  'information_systems_data',
+  // Mechanical biomechanics (the one ME capability with no topic until now)
+  'biomechanics',
 ] as const;
 export type TopicId = (typeof TOPIC_IDS)[number];
 
@@ -336,6 +351,78 @@ const VOCABULARY: VocabularyEntry[] = [
       'operating system', 'real-time system', 'memory hierarchy', 'pipeline',
       'instruction set', 'cache memory', 'hardware-software interface',
     ],
+    confidence: 0.9,
+  },
+  // ── Computer Science / Industrial Engineering vocabulary ──────────────────
+  // Same standard as the EE extension: phrases grounded in the official
+  // program course names and cluster categories on the committed CS/IE
+  // boards, boundary-enforced, never mapped from a title. Bare generic words
+  // ('מערכות', 'נתונים', 'ניהול' alone in an unrelated clause) stay out where
+  // they would over-claim; compounds carry the meaning.
+  {
+    topicId: 'algorithms',
+    phrases: ['אלגוריתמים', 'תכנון אלגוריתמים', 'ניתוח אלגוריתמים', 'אלגוריתמי קירוב',
+      'algorithms', 'algorithm design', 'approximation algorithms'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'data_structures',
+    phrases: ['מבני נתונים', 'data structures', 'concurrent data structures'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'theory_of_computation',
+    phrases: ['סיבוכיות', 'אוטומטים', 'חישוביות', 'תורת החישוביות', 'complexity theory',
+      'automata theory', 'computability'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'software_engineering',
+    phrases: ['הנדסת תוכנה', 'אימות תוכנה', 'software engineering', 'software verification'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'compilers',
+    phrases: ['קומפילציה', 'מהדרים', 'שפות תכנות', 'compilation', 'compiler', 'programming languages'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'mathematics',
+    phrases: ['קומבינטוריקה', 'תורת המספרים', 'טופולוגיה', 'גיאומטריה חישובית',
+      'combinatorics', 'number theory', 'topology', 'computational geometry'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'probability_statistics',
+    phrases: ['הסתברות', 'סטטיסטיקה', 'ניתוח סטטיסטי', 'probability', 'statistics',
+      'statistical analysis'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'operations_logistics',
+    phrases: ['לוגיסטיקה', 'מערכות לוגיסטיות', 'ניהול מלאי', 'מערכות מלאי', 'שרשרת אספקה',
+      'מערכות שירות', 'חקר ביצועים', 'logistics', 'inventory management', 'supply chain',
+      'operations research', 'queueing'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'management',
+    phrases: ['ניהול משאבי אנוש', 'ניהול פרוייקטים', 'ניהול פרויקטים', 'התנהגות ארגונית',
+      'ניתוח החלטות', 'שיווק', 'מימון חברות', 'human resources management',
+      'project management', 'organizational behavior', 'decision analysis', 'marketing'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'information_systems_data',
+    phrases: ['מערכות מידע', 'הנדסת נתונים', 'נתוני עתק', 'איחזור מידע', 'מערכות המלצה',
+      'information systems', 'data engineering', 'big data', 'information retrieval',
+      'recommender systems'],
+    confidence: 0.9,
+  },
+  {
+    topicId: 'biomechanics',
+    phrases: ['ביומכניקה', 'הנדסת רקמות', 'תאים ורקמות', 'ביו-רפואי', 'ביופיזיקה',
+      'biomechanics', 'tissue engineering', 'biomedical engineering'],
     confidence: 0.9,
   },
 ];

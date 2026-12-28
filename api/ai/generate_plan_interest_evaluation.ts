@@ -9,20 +9,20 @@
  * unmodified evaluateAcademicInterestFit. No LLM, no Supabase, no plan mutation,
  * no ranking involvement.
  *
- * Topic-profile catalogs exist for the ME and EE bases only. Selection is by
- * the registry entry's `base`, not by program-id string matching: a known
- * program with no seeded catalog (e.g. Computer Science) and an unknown
- * explicit program id resolve against an empty catalog — every course
- * unmatched (honest, no crash, no fabrication), never silently scored with
- * another program's catalog. A missing program id keeps the historical ME
- * default, because existing callers that omit it plan ME boards.
+ * Topic-profile catalogs exist for the ME, EE, CS and IE bases. Selection is
+ * by the registry entry's `base`, not by program-id string matching: a known
+ * program with no seeded catalog and an unknown explicit program id resolve
+ * against an empty catalog — every course unmatched (honest, no crash, no
+ * fabrication), never silently scored with another program's catalog. A
+ * missing program id keeps the historical ME default, because existing
+ * callers that omit it plan ME boards.
  */
 
 import { normalizeAcademicInterestProfile } from './academic_interest_profile';
 import type { RawAcademicInterestProfile } from './academic_interest_profile';
 import { evaluateAcademicInterestFit } from './academic_interest_evaluation';
 import type { AcademicInterestEvaluationResult } from './academic_interest_evaluation';
-import { createMechanicalEngineering2027Resolver, createElectricalEngineering2027Resolver } from './course_topic_profiles_static';
+import { createMechanicalEngineering2027Resolver, createElectricalEngineering2027Resolver, createComputerScience2027Resolver, createIndustrialEngineering2027Resolver } from './course_topic_profiles_static';
 import { createStaticCourseTopicProfileResolver } from './course_topic_profile_resolver';
 import { getProgramEntry } from '../../shared/programs';
 import type { TopicId } from './course_topics';
@@ -47,15 +47,18 @@ export function extractPlannedCourseIds(semesters: ProposalSemester[]): string[]
 /**
  * Select the topic-profile resolver for the program being planned, by registry
  * base. ME bases (incl. the biomedical track) and a missing program id use the
- * ME catalog — byte-identical to the historical behavior; EE uses the EE
- * catalog; any other known base or unknown explicit id gets an empty catalog
- * instead of another program's.
+ * ME catalog — byte-identical to the historical behavior; EE/CS/IE use their
+ * own catalogs (CS/IE scoped to their registry capabilities); any other known
+ * base or unknown explicit id gets an empty catalog instead of another
+ * program's.
  */
 function resolverForProgram(programId?: string | null) {
   if (!programId) return createMechanicalEngineering2027Resolver();
   const base = getProgramEntry(programId)?.base;
   if (base?.startsWith('mechanical_engineering')) return createMechanicalEngineering2027Resolver();
   if (base === 'electrical_engineering') return createElectricalEngineering2027Resolver();
+  if (base === 'computer_science') return createComputerScience2027Resolver();
+  if (base === 'industrial_engineering') return createIndustrialEngineering2027Resolver();
   return createStaticCourseTopicProfileResolver({});
 }
 

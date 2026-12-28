@@ -99,13 +99,20 @@ describe('T3 — controlled mappings over official wording', () => {
     // because an official document says it.
     // EE topic IDs added 2026-11: grounded in EE 2027 program official course categories
     // and course names (not arbitrary user phrases). Same standard as ME topics.
+    // CS/IE topic IDs added 2026-12-28 (Matan approved IE interest areas):
+    // grounded in the official CS/IE course names and IE cluster categories
+    // on the committed boards, same standard as EE. 'biomechanics' closes the
+    // one ME capability that had no topic.
     expect([...TOPIC_IDS].sort()).toEqual([
-      'analog_digital_circuits', 'biomedical_electronics', 'communications_networking',
-      'control', 'electromagnetics', 'embedded_systems', 'energy_systems',
-      'engineering_design', 'finite_element_analysis', 'machine_learning', 'manufacturing',
-      'materials', 'optics_photonics', 'power_systems', 'programming_electronics',
-      'quantum_information', 'robotics', 'signal_processing', 'solid_mechanics',
-      'thermofluids', 'vlsi_chip_design',
+      'algorithms', 'analog_digital_circuits', 'biomechanics', 'biomedical_electronics',
+      'communications_networking', 'compilers', 'control', 'data_structures',
+      'electromagnetics', 'embedded_systems', 'energy_systems', 'engineering_design',
+      'finite_element_analysis', 'information_systems_data', 'machine_learning',
+      'management', 'manufacturing', 'materials', 'mathematics', 'operations_logistics',
+      'optics_photonics', 'power_systems', 'probability_statistics',
+      'programming_electronics', 'quantum_information', 'robotics', 'signal_processing',
+      'software_engineering', 'solid_mechanics', 'theory_of_computation', 'thermofluids',
+      'vlsi_chip_design',
     ]);
   });
 });
