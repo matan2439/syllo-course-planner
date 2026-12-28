@@ -217,11 +217,107 @@ def official_years_from_evidence(items: list[dict]) -> dict[str, set[int]]:
     return years
 
 
+def review_mixed_year_elective_discovery(
+    program_id: str, tcid: str, shana: int, late_block: dict,
+    repository: list[dict], evidence: list[dict], window_years: list[int],
+) -> list[dict]:
+    """Detached draft discovery only. No category or runtime placement is added.
+
+    Split *discovery* at course level where the existing all-or-nothing window
+    category filter cannot carry a mixed-year category. A course must be
+    source-listed in this and another window, present exactly once in the
+    canonical degree pool, and absent from the ordinary window categories.
+    Timetable and IMS group facts define catalog possibilities, not student
+    eligibility. An atomic degree-wide claim does not exist in the current
+    per-window repository; every returned row therefore remains unplaceable.
+    """
+    prefix = f"tau:{tcid}:{shana}:"
+    scoped = [
+        item for item in evidence if str(item.get("id", "")).startswith(prefix)
+        and not item.get("cancelled")
+        and str((item.get("data") or {}).get("hidekurs")) != "1"
+    ]
+    years = official_years_from_evidence(scoped)
+    window = set(window_years)
+    categories = late_block.get("categories", [])
+    kept = window_categories(late_block, years, window_years)
+    kept_ids = {cat["category_id"] for cat in kept}
+    kept_courses = {cid for cat in kept for cid in cat.get("course_ids", [])}
+    eligible_memberships: dict[str, set[str]] = {}
+    for cat in categories:
+        if cat["category_id"] in kept_ids:
+            continue
+        for cid in cat.get("course_ids", []):
+            course_years = years.get(cid, set())
+            if cid not in kept_courses and course_years & window and course_years - window:
+                eligible_memberships.setdefault(cid, set()).add(cat["category_id"])
+
+    rows = []
+    for cid, memberships in sorted(eligible_memberships.items()):
+        canonical = [c for c in repository if c.get("course_id") == cid]
+        if len(canonical) != 1 or canonical[0].get("category_id") not in memberships:
+            continue
+        listing_ids = sorted(item["id"] for item in scoped
+                             if item.get("course_id") == cid and item.get("kind") == "course_listing")
+        timetable = next((item for item in scoped
+                          if item.get("id") == f"{prefix}timetable:{cid}"), None)
+        timetable_semesters = set((timetable or {}).get("data", {}).get("semesters") or [])
+        group_prefix = f"tau:ims:{shana}:{cid}:group:"
+        groups = []
+        for group in evidence:
+            data = group.get("data") or {}
+            term, number = data.get("semester"), data.get("group")
+            if (group.get("id") != f"{group_prefix}{number}:{term}"
+                    or group.get("course_id") != cid or data.get("source_year") != shana
+                    or data.get("offering_status") != "listed" or term not in timetable_semesters
+                    or term not in {"A", "B"}):
+                continue
+            syll_id = f"tau:ims:{shana}:{cid}:syllabus:{number}:{term}"
+            syllabus = next((i for i in evidence if i.get("id") == syll_id
+                             and i.get("course_id") == cid
+                             and i.get("source_url") == data.get("syllabus_url")
+                             and (i.get("data") or {}).get("source_year") == shana
+                             and i["data"].get("group") == number
+                             and i["data"].get("semester") == term), None)
+            syllabus_data = (syllabus or {}).get("data") or {}
+            # A missing/unpublished prerequisite list is unknown, never empty.
+            prerequisites = (syllabus_data.get("prerequisite_course_ids")
+                             if syllabus_data.get("published") is True else None)
+            groups.append({
+                "semester": term, "group": number, "listing_evidence_id": group["id"],
+                "syllabus_evidence_id": syllabus["id"] if syllabus else None,
+                "prerequisite_course_ids": prerequisites,
+            })
+        groups.sort(key=lambda g: (g["semester"], str(g["group"])))
+        verified_terms = {g["semester"] for g in groups}
+        catalog_slots = [f"year_{year}_semester_{term.lower()}"
+                         for year in sorted(years[cid] & window) for term in ("A", "B")
+                         if term in verified_terms]
+        rows.append({
+            "canonical_degree_course": {"program_id": program_id, "course_id": cid},
+            "name_he": canonical[0].get("name_he"),
+            "source_year": shana, "source_years_of_study": sorted(years[cid]),
+            "category_memberships_reference_only": sorted(memberships),
+            "listing_evidence_ids": listing_ids,
+            "timetable_evidence_id": timetable["id"] if timetable else None,
+            "group_prerequisite_evidence": groups,
+            "verified_catalog_semester_ids": catalog_slots,
+            "placeable_semester_ids": [],
+            "counts_in_window": False,
+            "placement_status": "needs_review",
+            "placement_blockers": ["degree_wide_atomic_claim_missing",
+                                   "student_prerequisite_eligibility_unverified",
+                                   "degree_level_quota_and_track_assignment_unverified"],
+        })
+    return rows
+
+
 def build(program_id: str, start_year: int, tcid: str, shana: int,
           boards_dir: Path = BOARDS_DIR, out_dir: Path | None = None, offline: bool = False,
           offerings: dict | None = None, mandatory: list[dict] | None = None,
           fallback_mandatory: list[dict] | None = None,
-          official_years: dict[str, set[int]] | None = None) -> Path:
+          official_years: dict[str, set[int]] | None = None,
+          review_evidence: list[dict] | None = None) -> Path:
     """Read ``<boards_dir>/<program_id>.json``; write the window board into ``out_dir``
     (default: ``boards_dir``). ``offline`` never touches the network; ``offerings`` is the
     program's official offerings (``semester_board.official_offerings``; None = none known).
@@ -229,6 +325,11 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
     caller (e.g. from a degree spec); the official program page is then not read.
     ``fallback_mandatory``: used instead when the page yields no window mandatory courses (no
     single-year "שנה א" sections) or, offline, was never cached."""
+    if review_evidence is not None:
+        entry = get_program(program_id)
+        if (entry.status != "draft" or entry.source_year != shana or entry.source_ids.get("tcid") != tcid
+                or out_dir is None or out_dir.resolve().is_relative_to((ROOT / "data").resolve())):
+            raise ValueError("mixed-year elective discovery is draft-only and requires isolated output")
     base, year = re.fullmatch(r"(.+)_(\d{4})", program_id).groups()
     late = json.loads((boards_dir / f"{program_id}.json").read_text(encoding="utf-8"))
     late_meta = late["metadata"]
@@ -293,6 +394,10 @@ def build(program_id: str, start_year: int, tcid: str, shana: int,
     semester_ids = [s["semester_id"] for s in board["semesters"]]
     board["metadata"]["program_repository_courses"] = [remap_repository_course(c, semester_ids) for c in repository]
     board["metadata"]["window_of_program_id"] = program_id
+    if review_evidence is not None:
+        board["metadata"]["review_mixed_year_elective_discovery"] = review_mixed_year_elective_discovery(
+            program_id, tcid, shana, late_block,
+            late_meta.get("program_repository_courses", []), review_evidence, window_years)
     if late_meta.get("degree_rules"):
         placeable = {c["course_id"] for c in repository} | {s["course_id"] for s in specs}
         board["metadata"]["degree_rules"] = window_rules(
