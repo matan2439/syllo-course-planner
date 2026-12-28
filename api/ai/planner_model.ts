@@ -28,6 +28,7 @@ import { HARD_LOAD_CAP, DEFAULT_MAX_HOURS_PER_SEMESTER, SOFT_LOAD_MAX, ABSOLUTE_
 import { type ConstraintModel, type CategoryReq, type PlanState, type DistributionPolicy, emptyState } from './planner_types';
 import { computeAcademicProgress, type AcademicProgress } from './academic_progress';
 import { MAX_DEGREE_YEAR } from '../../shared/planner/window_board';
+import { readBoardDegreeAmountReview } from '../../shared/planner/degree_amount_review';
 
 export interface BuildModelOptions {
   /** Explicit selected track IDs, not preferred tracks or inferred membership. */
@@ -194,6 +195,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
   // Program requirements — degree hours + category requirements, from metadata.
   const catMeta = boardJson?.metadata?.program_requirements_categories;
   const degreeRequiredHours = Number(catMeta?.total_required_hours) || DEGREE_REQUIRED_HOURS;
+  const degreeAmountReview = readBoardDegreeAmountReview(boardJson?.metadata, boardJson?.metadata?.window_of_program_id ?? opts.programId);
 
   /**
    * ONE authoritative recognition of what the student already completed,
@@ -337,6 +339,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
     categories,
     academicProgress,
     degreeRequiredHours,
+    ...(degreeAmountReview ? { degreeAmountReview } : {}),
     priorHours,
     maxHoursPerSemester: opts.maxHoursPerSemester ?? DEFAULT_MAX_HOURS_PER_SEMESTER,
     hardCap: opts.hardCap ?? HARD_LOAD_CAP,

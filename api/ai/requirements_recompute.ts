@@ -12,9 +12,12 @@
  * check needs - e.g. a board generated before `is_core` / `mandatory_course_ids` were emitted.
  */
 
+import { type DegreeAmountReview, readBoardDegreeAmountReview, DEGREE_AMOUNT_REVIEW_WARNING } from '../../shared/planner/degree_amount_review';
+
 // A type alias (not an interface) so it is assignable to the wire schema's passthrough shape.
 export type RecomputedRequirements = {
   valid: boolean;
+  degree_amount_review?: DegreeAmountReview;
   total_required_hours: number;
   planned_hours: number;
   unknown_hours_courses: number;
@@ -123,6 +126,7 @@ export function recomputeRequirements(
   const block = meta?.program_requirements_categories;
   // Only boards that ship a base snapshot show a badge at all; without one there is nothing to refresh.
   if (!meta?.program_requirements_validation || !block) return null;
+  const review = readBoardDegreeAmountReview(meta, meta.window_of_program_id);
   const totalHours = block.total_required_hours;
   const coreTotalMin = block.core_courses_total_min;
   const groupMinimums = block.group_minimums as Record<string, number> | undefined;
@@ -327,7 +331,7 @@ export function recomputeRequirements(
     }
   }
 
-  const valid = missingMandatory.length === 0 && missingRequiredCategories.length === 0;
+  const valid = !review && missingMandatory.length === 0 && missingRequiredCategories.length === 0;
   let explanation: string;
   if (valid) {
     explanation = 'כל דרישות הקטגוריות מסופקות.';
@@ -340,8 +344,14 @@ export function recomputeRequirements(
     explanation = `דרישות לא מסופקות: ${parts.join('; ')}`;
   }
 
+  if (review) {
+    warnings.push(DEGREE_AMOUNT_REVIEW_WARNING);
+    explanation = DEGREE_AMOUNT_REVIEW_WARNING;
+  }
+
   return {
     valid,
+    ...(review ? { degree_amount_review: review } : {}),
     total_required_hours: totalHours,
     planned_hours: round1(plannedHours),
     unknown_hours_courses: unknownHoursCount,

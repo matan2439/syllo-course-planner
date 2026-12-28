@@ -204,6 +204,8 @@ def check_totals(
     exceeding the containing minimum adds to required, never the whole minimum again.
     reachable = mandatory + every category course + the general requirement's capped amount.
     """
+    if spec.degree_amount_review is not None:
+        return _result("totals", ["official degree amount reconciliation needs review; no certified total"])
     if spec.total_metric is not None:
         return _check_explicit_totals(spec, facts, catalog_scope)
     extra = extra_credits or {}

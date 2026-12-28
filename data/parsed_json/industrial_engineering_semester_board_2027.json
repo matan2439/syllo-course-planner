@@ -1225,9 +1225,73 @@
       ],
       "warnings": [
         "קטגוריה לא הושלמה: מקבצי בחירה — סה\"כ (0/24 ש\"ס)",
-        "קטגוריה לא הושלמה: מקבצי בחירה — קורסי ליבה (0/15 ש\"ס)"
+        "קטגוריה לא הושלמה: מקבצי בחירה — קורסי ליבה (0/15 ש\"ס)",
+        "מכסת התואר וחשבון השעות טעונים בירור מול המקור הרשמי; אין אישור להשלמת התואר."
       ],
-      "explanation": "דרישות לא מסופקות: 2 קטגוריות לא הושלמו"
+      "explanation": "מכסת התואר וחשבון השעות טעונים בירור מול המקור הרשמי; אין אישור להשלמת התואר.",
+      "degree_amount_review": {
+        "status": "needs_review",
+        "scope": {
+          "institution": "tau",
+          "program_id": "industrial_engineering_2027",
+          "source_year": 2026,
+          "tcid": "8913"
+        },
+        "reported_degree_semester_hours": 182.0,
+        "reported_mandatory_semester_hours": 152.0,
+        "listed_mandatory_semester_hours": 154.0,
+        "listed_mandatory_weighted_credits": 144.0,
+        "degree_weighted_credit_quota": null,
+        "degree_source_ids": [
+          "tau:8913:2026:body:hesbernosaf:e063fc3661c8"
+        ],
+        "mandatory_source_ids": [
+          "tau:8913:2026:rama:1",
+          "tau:8913:2026:rama:2",
+          "tau:8913:2026:rama:3",
+          "tau:8913:2026:rama:4",
+          "tau:8913:2026:rama:10:kurs:0571-2901",
+          "tau:8913:2026:rama:10:kurs:0571-3110",
+          "tau:8913:2026:rama:10:kurs:0571-3123",
+          "tau:8913:2026:rama:10:kurs:0571-3136",
+          "tau:8913:2026:rama:10:kurs:0571-4126",
+          "tau:8913:2026:rama:10:kurs:0571-4152",
+          "tau:8913:2026:rama:10:kurs:0571-4182",
+          "tau:8913:2026:rama:11:kurs:0571-2122",
+          "tau:8913:2026:rama:11:kurs:0571-3124",
+          "tau:8913:2026:rama:11:kurs:0571-3135",
+          "tau:8913:2026:rama:11:kurs:0571-4126",
+          "tau:8913:2026:rama:11:kurs:0571-4152",
+          "tau:8913:2026:rama:11:kurs:0571-4173",
+          "tau:8913:2026:rama:12:kurs:0571-3134",
+          "tau:8913:2026:rama:12:kurs:0571-4107",
+          "tau:8913:2026:rama:12:kurs:0571-4117",
+          "tau:8913:2026:rama:13:kurs:0571-4116",
+          "tau:8913:2026:rama:6:kurs:0509-1424",
+          "tau:8913:2026:rama:6:kurs:0509-1446",
+          "tau:8913:2026:rama:6:kurs:0509-1820",
+          "tau:8913:2026:rama:6:kurs:0571-1804",
+          "tau:8913:2026:rama:6:kurs:0571-2847",
+          "tau:8913:2026:rama:7:kurs:0509-1445",
+          "tau:8913:2026:rama:7:kurs:0509-1447",
+          "tau:8913:2026:rama:7:kurs:0509-1827",
+          "tau:8913:2026:rama:7:kurs:0571-1817",
+          "tau:8913:2026:rama:7:kurs:0571-1818",
+          "tau:8913:2026:rama:7:kurs:0571-2803",
+          "tau:8913:2026:rama:8:kurs:0571-1819",
+          "tau:8913:2026:rama:8:kurs:0571-2120",
+          "tau:8913:2026:rama:8:kurs:0571-2123",
+          "tau:8913:2026:rama:8:kurs:0571-2804",
+          "tau:8913:2026:rama:8:kurs:0571-3133",
+          "tau:8913:2026:rama:8:kurs:0571-3802",
+          "tau:8913:2026:rama:9:kurs:0571-2102",
+          "tau:8913:2026:rama:9:kurs:0571-2119",
+          "tau:8913:2026:rama:9:kurs:0571-2124",
+          "tau:8913:2026:rama:9:kurs:0571-3137",
+          "tau:8913:2026:rama:9:kurs:0571-3803",
+          "tau:8913:2026:rama:9:kurs:0571-4163"
+        ]
+      }
     },
     "program_requirements_categories": {
       "total_required_hours": 182,
@@ -1348,7 +1412,70 @@
             "0571-4190"
           ]
         }
-      ]
+      ],
+      "degree_amount_review": {
+        "status": "needs_review",
+        "scope": {
+          "institution": "tau",
+          "program_id": "industrial_engineering_2027",
+          "source_year": 2026,
+          "tcid": "8913"
+        },
+        "reported_degree_semester_hours": 182.0,
+        "reported_mandatory_semester_hours": 152.0,
+        "listed_mandatory_semester_hours": 154.0,
+        "listed_mandatory_weighted_credits": 144.0,
+        "degree_weighted_credit_quota": null,
+        "degree_source_ids": [
+          "tau:8913:2026:body:hesbernosaf:e063fc3661c8"
+        ],
+        "mandatory_source_ids": [
+          "tau:8913:2026:rama:1",
+          "tau:8913:2026:rama:2",
+          "tau:8913:2026:rama:3",
+          "tau:8913:2026:rama:4",
+          "tau:8913:2026:rama:10:kurs:0571-2901",
+          "tau:8913:2026:rama:10:kurs:0571-3110",
+          "tau:8913:2026:rama:10:kurs:0571-3123",
+          "tau:8913:2026:rama:10:kurs:0571-3136",
+          "tau:8913:2026:rama:10:kurs:0571-4126",
+          "tau:8913:2026:rama:10:kurs:0571-4152",
+          "tau:8913:2026:rama:10:kurs:0571-4182",
+          "tau:8913:2026:rama:11:kurs:0571-2122",
+          "tau:8913:2026:rama:11:kurs:0571-3124",
+          "tau:8913:2026:rama:11:kurs:0571-3135",
+          "tau:8913:2026:rama:11:kurs:0571-4126",
+          "tau:8913:2026:rama:11:kurs:0571-4152",
+          "tau:8913:2026:rama:11:kurs:0571-4173",
+          "tau:8913:2026:rama:12:kurs:0571-3134",
+          "tau:8913:2026:rama:12:kurs:0571-4107",
+          "tau:8913:2026:rama:12:kurs:0571-4117",
+          "tau:8913:2026:rama:13:kurs:0571-4116",
+          "tau:8913:2026:rama:6:kurs:0509-1424",
+          "tau:8913:2026:rama:6:kurs:0509-1446",
+          "tau:8913:2026:rama:6:kurs:0509-1820",
+          "tau:8913:2026:rama:6:kurs:0571-1804",
+          "tau:8913:2026:rama:6:kurs:0571-2847",
+          "tau:8913:2026:rama:7:kurs:0509-1445",
+          "tau:8913:2026:rama:7:kurs:0509-1447",
+          "tau:8913:2026:rama:7:kurs:0509-1827",
+          "tau:8913:2026:rama:7:kurs:0571-1817",
+          "tau:8913:2026:rama:7:kurs:0571-1818",
+          "tau:8913:2026:rama:7:kurs:0571-2803",
+          "tau:8913:2026:rama:8:kurs:0571-1819",
+          "tau:8913:2026:rama:8:kurs:0571-2120",
+          "tau:8913:2026:rama:8:kurs:0571-2123",
+          "tau:8913:2026:rama:8:kurs:0571-2804",
+          "tau:8913:2026:rama:8:kurs:0571-3133",
+          "tau:8913:2026:rama:8:kurs:0571-3802",
+          "tau:8913:2026:rama:9:kurs:0571-2102",
+          "tau:8913:2026:rama:9:kurs:0571-2119",
+          "tau:8913:2026:rama:9:kurs:0571-2124",
+          "tau:8913:2026:rama:9:kurs:0571-3137",
+          "tau:8913:2026:rama:9:kurs:0571-3803",
+          "tau:8913:2026:rama:9:kurs:0571-4163"
+        ]
+      }
     },
     "program_repository_courses": [
       {

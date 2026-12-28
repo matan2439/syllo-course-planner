@@ -18,6 +18,7 @@ import {
   type DegreeRuleClassification,
 } from '../../shared/planner/degree-rule-schema';
 import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
+import { DEGREE_AMOUNT_REVIEW_WARNING, type DegreeAmountReview } from '../../shared/planner/degree_amount_review';
 
 /** One evaluated degree rule, annotated from the declarative schema
  * (shared/planner/degree-rule-schema.ts): the recorded `kind` and how the
@@ -164,6 +165,7 @@ export function validatePlanState(
     if (severity === 'error') res.errors.push(message);
     else res.warnings.push(message);
   }
+  if (model.degreeAmountReview) res.warnings.push(DEGREE_AMOUNT_REVIEW_WARNING);
   return { valid: res.errors.length === 0, errors: res.errors, warnings: res.warnings };
 }
 
@@ -185,6 +187,7 @@ export interface CandidateReport {
   constraintsChecked: string[];
   degreeHours: number;
   degreeMet: boolean;
+  degreeAmountReview?: DegreeAmountReview;
   missingMandatory: string[];
   unsatisfiedCategories: string[];
   /** Subset of unsatisfiedCategories above a stated max_courses/max_credits cap. */
@@ -336,7 +339,8 @@ export function validateCandidate(
   const errors = [...legality.errors];
   const unresolvedDegreeRules = degreeRuleResults(state, model).filter(rule => rule.status !== 'pass');
   errors.push(...unresolvedDegreeRules.map(rule => `${rule.rule_id}: ${rule.explanation}`));
-  if (!degreeMet) {
+  if (model.degreeAmountReview) errors.push(DEGREE_AMOUNT_REVIEW_WARNING);
+  else if (!degreeMet) {
     errors.push(`התוכנית אינה משלימה את שעות התואר: ${degreeHours}/${model.degreeRequiredHours} ש"ש.`);
   }
   for (const id of missingMandatory) errors.push(`קורס חובה חסר: ${model.profiles.get(id)?.name_he ?? id}.`);
@@ -358,7 +362,7 @@ export function validateCandidate(
   }
 
   const legal = legality.valid;
-  const complete = degreeMet && missingMandatory.length === 0 && unsatisfiedCategories.length === 0 && unresolvedDegreeRules.length === 0;
+  const complete = !model.degreeAmountReview && degreeMet && missingMandatory.length === 0 && unsatisfiedCategories.length === 0 && unresolvedDegreeRules.length === 0;
   const valid = legal && complete && disallowedPlaced.length === 0 && missingMustInclude.length === 0;
   const enforcement = model.enforceVerifiedPrerequisites
     ? classifyVerifiedPrerequisitesCached(state, model)
@@ -368,7 +372,9 @@ export function validateCandidate(
     valid, legal, complete,
     errors, warnings: legality.warnings,
     constraintsChecked: ['degree_hours', 'mandatory', 'category', 'prerequisites', 'verified_prerequisites', 'semester_load', 'offering', 'disallowed', 'must_include', 'duplicates'],
-    degreeHours, degreeMet, missingMandatory, unsatisfiedCategories, exceededCategories, disallowedPlaced, overCapSemesters, missingMustInclude,
+    degreeHours, degreeMet: !model.degreeAmountReview && degreeMet,
+    ...(model.degreeAmountReview ? { degreeAmountReview: model.degreeAmountReview } : {}),
+    missingMandatory, unsatisfiedCategories, exceededCategories, disallowedPlaced, overCapSemesters, missingMustInclude,
     prerequisiteBlockingHe: enforcement.blocking.map(v => v.messageHe),
     prerequisiteOfficialDataExceptionsHe: enforcement.officialDataExceptions.map(v => v.messageHe),
   };

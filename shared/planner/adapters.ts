@@ -2,6 +2,7 @@
  * ADAPTERS — wire payload → canonical model. Lossless; half-hour conversion is
  * exact (throws on unsupported precision, never rounds). Runtime-neutral.
  */
+import { readBoardDegreeAmountReview, type DegreeAmountReview } from './degree_amount_review';
 import { boardResponseSchema, generatePlanResponseSchema } from './wire';
 import type { RawRequirementsValidation } from './wire';
 import { toHalfHours, catalogRevision, normalizeCourseId } from './model';
@@ -110,9 +111,12 @@ export function requirementsToModel(
   v: RawRequirementsValidation,
   /** category_id → is_core from the board block, for snapshots shipped before category_results carried it. */
   coreByCategoryId?: Readonly<Record<string, boolean>>,
+  sourceReview?: DegreeAmountReview,
 ): BoardRequirementsModel {
+  const review = sourceReview ?? v.degree_amount_review;
   return {
-    valid: v.valid,
+    valid: v.valid && !review,
+    ...(review ? { degreeAmountReview: review } : {}),
     totalRequiredHours: v.total_required_hours,
     plannedHours: v.planned_hours,
     remainingHours: v.remaining_hours,
@@ -188,6 +192,7 @@ export function boardResponseToModel(raw: unknown): BoardModel {
           Object.fromEntries((parsed.metadata.program_requirements_categories?.categories ?? [])
             .filter((c) => typeof c.is_core === 'boolean')
             .map((c) => [c.category_id, c.is_core as boolean])),
+          readBoardDegreeAmountReview(parsed.metadata),
         ) }
       : {}),
   };

@@ -233,6 +233,25 @@ class ExplicitTotalMetric(ExplicitAmountMetric):
     constraints_complete: bool = Field(default=False, strict=True)
 
 
+class DegreeAmountReview(_Strict):
+    """Source-backed descriptive amounts only. Never a validated degree quota."""
+    status: Literal["needs_review"]
+    scope: CatalogScope
+    reported_degree_semester_hours: float = Field(ge=0, allow_inf_nan=False)
+    reported_mandatory_semester_hours: float = Field(ge=0, allow_inf_nan=False)
+    listed_mandatory_semester_hours: float = Field(ge=0, allow_inf_nan=False)
+    listed_mandatory_weighted_credits: float = Field(ge=0, allow_inf_nan=False)
+    degree_weighted_credit_quota: None = None
+    degree_source_ids: list[str] = Field(min_length=1)
+    mandatory_source_ids: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _source_present(self):
+        if any(not source.strip() for source in self.degree_source_ids + self.mandatory_source_ids):
+            raise ValueError("each review source must be named")
+        return self
+
+
 class DegreeSpec(_Strict):
     """A degree's requirements in the one generic format.
 
@@ -255,6 +274,7 @@ class DegreeSpec(_Strict):
     # The numeric legacy field is unchanged; an explicit contract is opt-in.
     # This slice does not model normative intervals or ambiguous source ranges.
     total_metric: ExplicitTotalMetric | None = None
+    degree_amount_review: DegreeAmountReview | None = None
     degree_years: int = Field(default=4, ge=3, le=6)
     catalog_year_policy: Optional[CatalogYearPolicy] = None
     mandatory_courses: list[MandatoryCourse]
@@ -295,6 +315,16 @@ class DegreeSpec(_Strict):
 
     @model_validator(mode="after")
     def _total_metric_scope(self):
+        if self.degree_amount_review is not None:
+            review = self.degree_amount_review
+            if (review.scope.institution, review.scope.program_id, review.scope.source_year) != (
+                self.institution, self.program_id, self.source_year
+            ):
+                raise ValueError("degree amount review scope disagrees with spec")
+            if review.reported_degree_semester_hours != self.total_required_credits:
+                raise ValueError("reported degree hours disagree with exact source summary")
+            if self.total_metric is not None:
+                raise ValueError("unresolved amount review cannot coexist with a resolved total metric")
         if self.total_metric is not None:
             from math import isfinite
             scope = self.total_metric.scope
@@ -385,8 +415,9 @@ def write_spec(spec: DegreeSpec, path: Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = spec.model_dump(mode="json")
-    if data.get("total_metric") is None:
-        data.pop("total_metric", None)
+    for key in ("total_metric", "degree_amount_review"):
+        if data.get(key) is None:
+            data.pop(key, None)
     # Unstated caps stay absent from the file (like the legacy emission), so
     # rewriting a shipped spec does not add null max_* noise to every category.
     for cat in data.get("categories", []):
@@ -473,6 +504,8 @@ def spec_to_program(spec: DegreeSpec) -> dict:
     program: dict = dict(legacy.get("program", {}))
     program["program_id"] = spec.program_id
     program["total_required_hours"] = _number(spec.total_required_credits)
+    if spec.degree_amount_review is not None:
+        program["degree_amount_review"] = spec.degree_amount_review.model_dump(mode="json")
     program["requirements"] = requirements
     program["ui"] = spec.ui
     if spec.ui.get("validate_course_rules"):

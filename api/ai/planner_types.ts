@@ -9,6 +9,7 @@ import type { CourseProfile } from './course_profile';
 import type { AcademicProgress } from './academic_progress';
 import type { CourseEvidenceFit } from './course_evidence_scoring';
 import type { DegreeRule } from '../../shared/planner/degree-rules';
+import type { DegreeAmountReview } from '../../shared/planner/degree_amount_review';
 
 /** An elective/requirement category the plan must satisfy. */
 export interface CategoryReq {
@@ -93,6 +94,8 @@ export interface ConstraintModel {
   academicProgress?: AcademicProgress;
   /** Total degree hours required (e.g. 185). */
   degreeRequiredHours: number;
+  /** Source-backed descriptive amounts, not authority to certify an unresolved quota. */
+  degreeAmountReview?: DegreeAmountReview;
   /** Completed/earned hours already accrued before the mutable board. */
   priorHours: number;
   /**

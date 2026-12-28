@@ -1,5 +1,6 @@
 'use client'
 
+import { describeDegreeAmountReview } from '../../../../shared/planner/degree_amount_review'
 import { useLocale } from '../../locale/LocaleProvider'
 import { categoryTitle } from '../../courses/components/course-category'
 
@@ -75,7 +76,9 @@ export default function DegreeRulesPanel({ rules, requirements, semesters, compl
   return <details className="my-3 rounded-lg border border-[var(--border)] p-3" dir={dir}>
     <summary className="cursor-pointer font-semibold">{t('כללי התואר', 'Degree rules')}</summary>
     {requirements && <ul className="my-2 list-inside list-disc space-y-1 text-sm">
-      <li>{t(`סה״כ נדרש לתואר: ${requirements.totalRequiredHours} ש״ס`, `Total required for the degree: ${requirements.totalRequiredHours} weekly hours`)}</li>
+      <li>{requirements.degreeAmountReview
+        ? describeDegreeAmountReview(requirements.degreeAmountReview)
+        : t(`סה״כ נדרש לתואר: ${requirements.totalRequiredHours} ש״ס`, `Total required for the degree: ${requirements.totalRequiredHours} weekly hours`)}</li>
       {requirements.core.min > 0 && <li>{t(`לפחות ${requirements.core.min} קורסי ליבה`, `At least ${requirements.core.min} core courses`)}</li>}
       {requirements.categories.filter(c => c.minCourses > 0).map(c => <li key={c.id}>{categoryTitle(c.id, c.title, locale)}: {t(`לפחות ${c.minCourses} קורסים`, `at least ${c.minCourses} courses`)}</li>)}
     </ul>}

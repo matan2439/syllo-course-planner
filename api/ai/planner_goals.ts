@@ -1151,7 +1151,7 @@ export function assessCompleteness(state: PlanState, model: ConstraintModel): Co
   const placed = new Set(placedCourseIds(state));
 
   const dh = degreeHours(state, model);
-  const degreeMet = dh >= model.degreeRequiredHours;
+  const degreeMet = !model.degreeAmountReview && dh >= model.degreeRequiredHours;
 
   const missingMandatory = model.requiredMandatoryCourseIds.filter(
     id => !isFullyPlaced(state, model, placed, id) && !model.completedCourseIds.has(id),

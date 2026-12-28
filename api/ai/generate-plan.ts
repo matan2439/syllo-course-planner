@@ -28,6 +28,7 @@
  *   existing planning path below unchanged.
  */
 
+import { describeDegreeAmountReview, DEGREE_AMOUNT_REVIEW_WARNING } from '../../shared/planner/degree_amount_review';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
 import { parseProgramVersionId, queryBoardJson } from '../board';
@@ -725,6 +726,7 @@ function degreeHoursGate(
   model: ConstraintModel,
   pinnedHome: Record<string, string>,
 ): string[] {
+  if (model.degreeAmountReview) return [DEGREE_AMOUNT_REVIEW_WARNING];
   // Codex review finding (PR #62, round 4): unlike every other gate above
   // (which only ever READ the reconstructed state — assessCompleteness,
   // validatePlanState), canRecoverViaUnwantedElective/canRecoverMoreHours
@@ -1422,7 +1424,8 @@ export function toProposal(
   const degreeMetForGenericWarning = genericCompletionCreditedHours >= model.degreeRequiredHours;
 
   const warnings_he: string[] = [];
-  if (!degreeMetForGenericWarning) {
+  if (model.degreeAmountReview) warnings_he.push(describeDegreeAmountReview(model.degreeAmountReview));
+  else if (!degreeMetForGenericWarning) {
     warnings_he.push(`התוכנית משלימה ${genericCompletionCreditedHours}/${model.degreeRequiredHours} ש"ש.`);
   }
   for (const id of report.missingMandatory) warnings_he.push(`חסר קורס חובה: ${model.profiles.get(id)?.name_he ?? id}.`);
@@ -1544,7 +1547,9 @@ export function toProposal(
     report.missingMandatory.length === 0 &&
     report.unsatisfiedCategories.length === 0 &&
     report.disallowedPlaced.length === 0;
-  const correctedRationale_he = rationaleOnlyIncompleteForHours && degreeMetCredited
+  const correctedRationale_he = model.degreeAmountReview
+    ? describeDegreeAmountReview(model.degreeAmountReview)
+    : rationaleOnlyIncompleteForHours && degreeMetCredited
     ? `התוכנית תקפה: ${creditedDegreeHours}/${model.degreeRequiredHours} ש"ש (כולל קורסים בתהליך/מחוץ ללוח שכבר נספרים לזכות התואר), כל קורסי החובה והקטגוריות שנבדקו שובצו.`
     : rationale_he;
 

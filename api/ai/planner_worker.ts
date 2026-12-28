@@ -36,6 +36,7 @@ import {
 } from './planner_actions';
 import { validatePlanState, validateCandidate, buildValidationContext } from './planner_validate';
 import type { PlanValidationContext } from './plan_validation';
+import { describeDegreeAmountReview } from '../../shared/planner/degree_amount_review';
 import { projectFeasibility, estimateFinalScore } from './planner_lookahead';
 import { PlannerTracer, type PlannerAction, type PlannerPhase } from './planner_trace';
 import {
@@ -254,6 +255,7 @@ export class PlannerWorker {
     const g = this.goalStatus();
     const overHard = Object.values(g.semesterLoads).some(h => h > this.model.hardCap);
     return (
+      !this.model.degreeAmountReview &&
       g.degreeHours >= this.model.degreeRequiredHours &&
       g.mandatoryPlaced === this.model.requiredMandatoryCourseIds.length &&
       g.allCategoriesSatisfied &&
@@ -807,7 +809,8 @@ export class PlannerWorker {
     const nameOf = (id: string) => this.courseName(id) ?? id;
 
     const requirements_he: string[] = [];
-    requirements_he.push(
+    if (this.model.degreeAmountReview) requirements_he.push(describeDegreeAmountReview(this.model.degreeAmountReview));
+    else requirements_he.push(
       `שעות תואר: ${g.degreeHours}/${this.model.degreeRequiredHours}` +
         (report.degreeMet ? ' ✓' : ` (חסרות ${Math.max(0, this.model.degreeRequiredHours - g.degreeHours)})`),
     );
@@ -844,7 +847,9 @@ export class PlannerWorker {
     const stops = trace.filter(a => a.action === 'STOP');
     const stop_he = stops.length ? stops[stops.length - 1].reason : 'התהליך הסתיים.';
 
-    const summary_he = report.valid
+    const summary_he = this.model.degreeAmountReview
+      ? describeDegreeAmountReview(this.model.degreeAmountReview)
+      : report.valid
       ? `התוכנית תקפה ומלאה: ${g.degreeHours}/${this.model.degreeRequiredHours} ש"ש, כל קורסי החובה והקטגוריות שובצו, ללא חריגות עומס.`
       : `התוכנית אינה מלאה עדיין: ${report.errors[0] ?? 'נותרו דרישות פתוחות.'}`;
 

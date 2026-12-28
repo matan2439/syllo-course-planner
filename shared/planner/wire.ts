@@ -11,6 +11,7 @@
  */
 import { z } from 'zod';
 import { CONTRACT_VERSION } from './model';
+import { degreeAmountReviewSchema } from './degree_amount_review';
 
 // ── GET /api/board/:programId (board_json, returned as-is) ───────────────────
 const boardCourseSchema = z
@@ -81,6 +82,7 @@ const boardRequirementCategoryResultSchema = z
 export const boardRequirementsValidationSchema = z
   .object({
     valid: z.boolean(),
+    degree_amount_review: degreeAmountReviewSchema.optional(),
     total_required_hours: z.number(),
     planned_hours: z.number(),
     remaining_hours: z.number(),
