@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { COURSE_NOTE_KINDS, notesForCourse, type CommunityCourseNote, type CourseNote } from '../../../../shared/planner/course-notes'
 import { fetchCommunityNotes, reportCommunityNote } from '../../planner/lib/student-workspace-client'
@@ -104,6 +105,12 @@ export default function CourseNotesSection({ courseId }: { courseId: string }) {
                 {user ? t('לשתף באופן אנונימי עם סטודנטים אחרים', 'Share anonymously with other students')
                   : t('התחברו כדי לשתף עם סטודנטים אחרים', 'Sign in to share with other students')}
               </label>
+              {draft.shared && user && (
+                <p className="text-[var(--text-muted)]">
+                  {t('יש לשתף רק חוויה אמיתית או מידע שמותר לכם לפרסם, ללא לשון הרע, פרטים אישיים מיותרים או חומר מוגן. שם המחבר אינו מוצג לקוראים, אך ההערה מקושרת לחשבון.', 'Share only genuine experiences or information you may publish. Do not post defamatory content, unnecessary personal details or protected materials. Your name is hidden from readers, but the note is linked to your account.')}
+                  {' '}<Link href="/terms" className="underline">{t('תנאי שימוש', 'Terms of use')}</Link>.
+                </p>
+              )}
               <div className="flex gap-2">
                 <button type="submit" className={BUTTON} disabled={!draft.body.trim()}>{t('שמירה', 'Save')}</button>
                 <button type="button" className={BUTTON} onClick={() => setDraft(null)}>{t('ביטול', 'Cancel')}</button>
