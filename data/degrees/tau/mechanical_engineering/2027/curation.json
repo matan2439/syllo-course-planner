@@ -9826,5 +9826,464 @@
     "retire": null,
     "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284401&year=2026 explicitly names course 0509-2844-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
     "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1829",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026 explicitly names course 0509-1829-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1829",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026 explicitly names course 0509-1829-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1829",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026 explicitly names course 0509-1829-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1829",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026 explicitly names course 0509-1829-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-1829",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182901&year=2026 explicitly names course 0509-1829-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2805",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026 explicitly names course 0509-2805-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2805",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026 explicitly names course 0509-2805-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2805",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026 explicitly names course 0509-2805-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2805",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026 explicitly names course 0509-2805-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2805",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280501&year=2026 explicitly names course 0509-2805-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2843",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 12 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026 explicitly names course 0509-2843-12 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2843",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "B",
+      "group": "12"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026 explicitly names course 0509-2843-12 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2843",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026 explicitly names course 0509-2843-12 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2843",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026 explicitly names course 0509-2843-12 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0509-2843",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284312&year=2026 explicitly names course 0509-2843-12 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05092843&year=2026.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0512-1205",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026 explicitly names course 0512-1205-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0512-1205",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "B",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026 explicitly names course 0512-1205-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0512-1205",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026 explicitly names course 0512-1205-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0512-1205",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026 explicitly names course 0512-1205-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0512-1205",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512120501&year=2026 explicitly names course 0512-1205-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2110",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026 explicitly names course 0542-2110-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2110",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026 explicitly names course 0542-2110-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2110",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026 explicitly names course 0542-2110-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2110",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026 explicitly names course 0542-2110-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2110",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542211001&year=2026 explicitly names course 0542-2110-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2200",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר א׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026 explicitly names course 0542-2200-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2200",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "A",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026 explicitly names course 0542-2200-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2200",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026 explicitly names course 0542-2200-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2200",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026 explicitly names course 0542-2200-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2200",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542220001&year=2026 explicitly names course 0542-2200-01 and semester A of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2600",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 02 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026 explicitly names course 0542-2600-02 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2600",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "B",
+      "group": "02"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026 explicitly names course 0542-2600-02 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2600",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026 explicitly names course 0542-2600-02 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2600",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026 explicitly names course 0542-2600-02 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-2600",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542260002&year=2026 explicitly names course 0542-2600-02 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims. Exact alternate lecture group linked by official current-year schedule listing https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05422600&year=2026.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-3804",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: בחינה סופית. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026 explicitly names course 0542-3804-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-3804",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "B",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026 explicitly names course 0542-3804-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-3804",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026 explicitly names course 0542-3804-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-3804",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026 explicitly names course 0542-3804-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0542-3804",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542380401&year=2026 explicitly names course 0542-3804-01 and semester B of תשפ״ז; public assignments list final exam; no grade weights or other group/term claims.",
+    "built": []
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1132",
+    "field": "syllabus_assessment_he",
+    "value": "IMS הרשמי, תשפ״ז (2026/27), סמסטר ב׳, קבוצה 01 בלבד: דוח מעבדה. ייתכנו מטלות נוספות; משקל הציון ושאר הקבוצות לא אומתו.",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026 explicitly names course 0581-1132-01 and semester B of תשפ״ז; public assignments list lab report; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1132",
+    "field": "syllabus_assessment_scope",
+    "value": {
+      "academic_year": 2026,
+      "semester": "B",
+      "group": "01"
+    },
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026 explicitly names course 0581-1132-01 and semester B of תשפ״ז; public assignments list lab report; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1132",
+    "field": "syllabus_source_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026 explicitly names course 0581-1132-01 and semester B of תשפ״ז; public assignments list lab report; no grade weights or other group/term claims.",
+    "built_missing": true
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1132",
+    "field": "syllabus_url",
+    "value": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026",
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026 explicitly names course 0581-1132-01 and semester B of תשפ״ז; public assignments list lab report; no grade weights or other group/term claims.",
+    "built": null
+  },
+  {
+    "board": "early_years",
+    "course_id": "0581-1132",
+    "field": "syllabus_links",
+    "value": [
+      "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026"
+    ],
+    "retire": null,
+    "reason": "2026-12-28: verified official IMS page https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581113201&year=2026 explicitly names course 0581-1132-01 and semester B of תשפ״ז; public assignments list lab report; no grade weights or other group/term claims.",
+    "built": []
   }
 ]
