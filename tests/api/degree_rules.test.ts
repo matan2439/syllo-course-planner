@@ -433,11 +433,37 @@ describe('generic degree rules', () => {
     expect(byId(csSpec as never, {
       placements: [at('0368-3095', 5)], completedCourseIds: ['0368-3079'],
     })['excl-0368-3095-0368-3079']).toBe('fail');
-    // The three rules that stay unenforced never fabricate a pass.
+    // The waived rules never fabricate a pass. (annual-0368-3569 is the
+    // exception that proves the shape: unselected it passes like any annual
+    // rule, but a single-semester board placement cannot certify its span,
+    // so it stays enforced_by=none under the waiver.)
     const cs = byId(csSpec as never);
     for (const id of ['core-substitutes-elective-one-way', 'english-two-courses',
-      'year-two-gate']) {
+      'year-two-gate', 'registration-overlap-approval',
+      'prereq-registration-policy']) {
       expect(cs[id]).toBe('needs_review');
+    }
+    expect(cs['annual-0368-3569']).toBe('pass');
+    // A single-semester placement (the only shape the board carries) fails
+    // the annual span check outright -- exactly why it is not claimed as
+    // evaluator-enforced.
+    expect(byId(csSpec as never, {
+      placements: [at('0368-3569', 5)],
+    })['annual-0368-3569']).toBe('fail');
+    // Registration/admission cohort rules: unselected passes, selected
+    // needs review naming the unverifiable registration evidence.
+    for (const id of ['admission-0368-3245-interview',
+      'registration-0368-4178-lecturer-approval',
+      'cohort-0368-3569-research-track']) {
+      expect(cs[id]).toBe('pass');
+    }
+    const csSelected = byId(csSpec as never, {
+      placements: [at('0368-3245', 5), at('0368-4178', 5), at('0368-3569', 5)],
+    });
+    for (const id of ['admission-0368-3245-interview',
+      'registration-0368-4178-lecturer-approval',
+      'cohort-0368-3569-research-track']) {
+      expect(csSelected[id]).toBe('needs_review');
     }
   });
 

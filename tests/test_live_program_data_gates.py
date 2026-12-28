@@ -57,6 +57,17 @@ KNOWN_NO_COMMITTED_DATA = {
 # each. Shrink as early-years enrichment lands; do not add courses here to silence a
 # regression on the main board.
 KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
+    # EE went live 2026-12-28 (owner waiver on unenforced rules, RELEASE.md):
+    # the Years 1-2 board carries no assessment fields (same root cause as ME)
+    # plus 0512-3513/0512-3561 on the main board; 7 of 29 mandatory carry
+    # syllabus_assessment_he. Pins moved here from test_ee_live_gate_readiness.py.
+    "electrical_engineering_2027": {
+        "0509-1117", "0509-1118", "0509-1724", "0509-1745", "0509-1746",
+        "0509-1747", "0509-1820", "0509-1829", "0509-1834", "0509-2801",
+        "0509-2843", "0509-2844", "0509-2846", "0512-2508", "0512-2510",
+        "0512-2525", "0512-2532", "0512-2830", "0512-2832", "0512-2835",
+        "0512-3513", "0512-3561",
+    },
     "mechanical_engineering_2027": {
         "0509-1624", "0509-1645", "0509-1646", "0509-1647",
         "0509-1829", "0509-1834", "0509-2805", "0509-2843", "0509-2844",
@@ -71,6 +82,9 @@ KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
 # (official facts snapshot, program view). Any other zero/None is a data gap.
 KNOWN_ZERO_HOUR_MANDATORY = {
     "mechanical_engineering_2027": {"0542-1800"},
+    # 0512-4001 (פרוייקט שלב א') is listed by TAU with 0 credits / 0 weekly
+    # hours; the 6-credit project load sits in 0512-4000 (פרוייקט שלב ב').
+    "electrical_engineering_2027": {"0512-4001"},
 }
 
 # Courses placed on both window boards. 0542-2500 may be taken in semester 4 or 5
@@ -92,6 +106,23 @@ KNOWN_CROSS_WINDOW_PLACEMENT = {
 # section 4, "No mapping needed"), so the prerequisite is satisfiable as listed.
 # Pinned so a new retired reference is a visible finding, not a silent one.
 KNOWN_RETIRED_EXTERNAL_PREREQS = {
+    # CS went live 2026-12-28 (owner waiver on unenforced rules, RELEASE.md
+    # beside its spec). 0365-1102 and 0510-7401 sit in "any" groups with
+    # current alternatives, so those requirements are satisfiable as listed;
+    # 0671-1001 is the sole prerequisite of the שאר רוח course 0671-2063,
+    # which stays blocked until an equivalence or waiver is recorded.
+    # Pins moved here from test_cs_live_gate_readiness.py.
+    "computer_science_2027": {"0365-1102", "0510-7401", "0671-1001"},
+    # EE retired references (moved from test_ee_live_gate_readiness.py):
+    # 0509-1824/0509-1843/0509-1845/0512-3632 have approved equivalences;
+    # 0509-1846/0512-2507/0512-2509/0512-2526/0512-2531/0671-1035 need none
+    # (a current alternative sits in the same "any" group); 0512-4262 and
+    # 0555-2250 are genuinely unresolved in equivalences.json.
+    "electrical_engineering_2027": {
+        "0509-1824", "0509-1843", "0509-1845", "0509-1846", "0512-2507",
+        "0512-2509", "0512-2526", "0512-2531", "0512-3632", "0512-4262",
+        "0555-2250", "0671-1035",
+    },
     "mechanical_engineering_2027": {
         "0509-1510", "0509-1824", "0509-1843", "0509-1845", "0509-1846",
         "0512-2507", "0542-1830", "0671-1035",
@@ -272,11 +303,19 @@ def test_no_duplicate_course_codes(program):
         f"{program.id}: courses placed on both window boards: {sorted(overlap)}"
     )
 
-    # Categories partition the repository: no code in two categories (or twice in
-    # one), none listed but absent from the repository, none uncategorized.
+    # Categories partition the repository, except a course the spec explicitly
+    # lists in allowed_double_counted (EE multi-track courses and CS
+    # math-elective courses sit in several categories by design): the
+    # duplicated set must be exactly that
+    # documented list, none listed but absent from the repository, none
+    # uncategorized.
+    spec = load_spec(spec_path(program))
     category_ids = [cid for cat in _categories(boards["board"]) for cid in cat["course_ids"]]
-    dups = sorted(cid for cid, n in Counter(category_ids).items() if n > 1)
-    assert not dups, f"{program.id}: course codes in several categories: {dups}"
+    dups = {cid for cid, n in Counter(category_ids).items() if n > 1}
+    assert dups == set(spec.allowed_double_counted), (
+        f"{program.id}: courses in several categories {sorted(dups)} != spec "
+        f"allowed_double_counted {sorted(spec.allowed_double_counted)}"
+    )
     repo_ids = {c["course_id"] for c in _repository(boards["board"])}
     assert set(category_ids) == repo_ids, (
         f"{program.id}: category/repository mismatch: "
@@ -285,7 +324,6 @@ def test_no_duplicate_course_codes(program):
     )
 
     # The spec's mandatory list is exactly what the two boards place.
-    spec = load_spec(spec_path(program))
     placed_ids = {c["course_id"] for rows in placed.values() for _sem, c in rows}
     assert {m.course_id for m in spec.mandatory_courses} == placed_ids, (
         f"{program.id}: spec mandatory vs placed mismatch: "

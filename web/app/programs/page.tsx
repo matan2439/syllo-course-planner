@@ -124,7 +124,11 @@ export default async function ProgramsPage({
 }) {
   const { program: programParam, university: universityParam } = await searchParams
   const selectedProgram = programParam ? resolveProgram(programParam) : null
-  const university = resolveUniversity(universityParam ?? selectedProgram?.institution)
+  // A stale namespaced program link may refer to a program that is no longer
+  // visible. Keep the explicit institution boundary instead of silently showing TAU.
+  const programInstitution = selectedProgram?.institution
+    ?? (programParam?.includes(':') ? programParam.split(':', 1)[0] : undefined)
+  const university = resolveUniversity(universityParam ?? programInstitution)
   if (!university) return (
     <ProductShell title="בחירת תוכנית" width="narrow">
       <p role="status">מוסד הלימודים שנבחר אינו זמין.</p>

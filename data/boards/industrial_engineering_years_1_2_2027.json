@@ -60,8 +60,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091424&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509142401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509142401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -70,7 +72,9 @@
           "validation_errors": [],
           "credits": 6.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509142401&year=2026"
         },
         {
           "course_id": "0509-1446",
@@ -128,8 +132,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091446&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144601&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144601&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -138,7 +144,9 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 9. טורים אינסופיים כגבולות של סכומים חלקיים, טורים מתבדרים, קריטריוני התכנסות ומבחן המנה, מבחן השורש , משפט Leibniz, התכנסות בהחלט ובתנאי, החלפת סדר איברים.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144601&year=2026"
         },
         {
           "course_id": "0509-1820",
@@ -196,8 +204,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091820&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -206,7 +216,9 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182001&year=2026"
         },
         {
           "course_id": "0571-1804",
@@ -264,8 +276,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711804&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571180401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571180401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -274,7 +288,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571180401&year=2026"
         },
         {
           "course_id": "0571-2847",
@@ -332,8 +348,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712847&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571284701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571284701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -342,7 +360,9 @@
           "validation_errors": [],
           "credits": 4.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571284701&year=2026"
         }
       ],
       "total_weekly_hours": 26,
@@ -409,8 +429,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091445&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144501&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144501&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -419,7 +441,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144501&year=2026"
         },
         {
           "course_id": "0509-1447",
@@ -477,8 +501,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091447&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -487,7 +513,9 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | 1. סדרות וטורים של פונקציות: התכנסות של סדרות וטורי פונקציות. התכנסות במידה שווה. מבחן  של וויירשטרס, החלפת גבול (סכום)  ואינטגרל, החלפת גבול (סכום)  ונגזרת. טורי חזקות: משפט Cauchy-Hadamard, גזירות ואינטגרציה של טורי חזקות. טורי טיילור. | בן ציון קון וסמי זפרני, חשבון דיפרנציאלי ואינטגרלי 1 ו-2 , הוצאת בק, ספרי לימוד, חיפה, 1994.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509144701&year=2026"
         },
         {
           "course_id": "0509-1827",
@@ -545,8 +573,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05091827&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -555,7 +585,9 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509182701&year=2026"
         },
         {
           "course_id": "0571-1817",
@@ -613,8 +645,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711817&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -623,7 +657,9 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181701&year=2026"
         },
         {
           "course_id": "0571-1818",
@@ -681,8 +717,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711818&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181801&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181801&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -691,7 +729,9 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181801&year=2026"
         },
         {
           "course_id": "0571-2803",
@@ -750,8 +790,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712803&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -760,7 +802,9 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280301&year=2026"
         }
       ],
       "total_weekly_hours": 29.5,
@@ -827,8 +871,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05711819&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181901&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181901&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -837,7 +883,9 @@
           "validation_errors": [],
           "credits": 4.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס נועד להקנות ידע בסיסי והבנה בדיווח החשבונאי בפירמה, הן בדיווח החיצוני (דוחות כספיים) והן בדיווח הפנימי (דוחות הנהלה, תמחיר וכו'), ככלי לקבלת מידע על מצב החברה. הקורס מקנה מושגי ייסוד בחשבונאות פיננסית וניהולית, תוך התמקדות בסוגיות הקשורות לחברות תעשייתיות מתחומים שונים. | הדגש בקורס יושם על הקניית יכולת כתיבה וקריאה של הדוחות הכספיים, בדגש על הבנת הדוחות ושימוש מושכל במידע הכלול בהם. כמו כן, נדון בקורס בשיטות שונות להקצאת עלויות וכלי דיווח חשבונאיים המשרתים את פונקציות התכנון והבקרה.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571181901&year=2026"
         },
         {
           "course_id": "0571-2120",
@@ -895,8 +943,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712120&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212001&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212001&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -905,7 +955,9 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212001&year=2026"
         },
         {
           "course_id": "0571-2123",
@@ -963,8 +1015,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712123&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -973,7 +1027,9 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212301&year=2026"
         },
         {
           "course_id": "0571-2804",
@@ -1031,8 +1087,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712804&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1041,7 +1099,9 @@
           "validation_errors": [],
           "credits": 4.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571280401&year=2026"
         },
         {
           "course_id": "0571-3133",
@@ -1099,8 +1159,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713133&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1109,7 +1171,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313301&year=2026"
         },
         {
           "course_id": "0571-3802",
@@ -1244,8 +1308,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712102&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571210201&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571210201&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1254,7 +1320,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571210201&year=2026"
         },
         {
           "course_id": "0571-2119",
@@ -1312,8 +1380,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712119&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571211901&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571211901&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1322,7 +1392,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571211901&year=2026"
         },
         {
           "course_id": "0571-2124",
@@ -1380,8 +1452,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05712124&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212401&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212401&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1390,7 +1464,9 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571212401&year=2026"
         },
         {
           "course_id": "0571-3137",
@@ -1448,8 +1524,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713137&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313701&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313701&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1458,7 +1536,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מבחן סופי: 85% | המבחן יכלול דף נוסחאות שאתם רשאים להכין ויכלול עד עשרה עמודים (5 דפים דו צדדי) ו-15 עמודים לזכאים לדף נוסחאות מורחב.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571313701&year=2026"
         },
         {
           "course_id": "0571-3803",
@@ -1516,8 +1596,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05713803&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571380301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571380301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1526,7 +1608,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571380301&year=2026"
         },
         {
           "course_id": "0571-4163",
@@ -1584,8 +1668,10 @@
           },
           "warnings": [],
           "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=05714163&year=2026",
-          "syllabus_url": null,
-          "syllabus_links": [],
+          "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416301&year=2026",
+          "syllabus_links": [
+            "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416301&year=2026"
+          ],
           "source_urls": [],
           "program_category_id": "mandatory",
           "program_category_name_he": "קורסי חובה",
@@ -1594,7 +1680,9 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0571416301&year=2026"
         }
       ],
       "total_weekly_hours": 23.5,
@@ -5556,7 +5644,7 @@
       }
     ],
     "window_of_program_id": "industrial_engineering_2027",
-    "board_data_version": "42b81088f436b2a0"
+    "board_data_version": "b235c29a099a6899"
   },
   "summary": {
     "total_courses": 23,

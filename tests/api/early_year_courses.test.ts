@@ -16,8 +16,10 @@ test('public EE planner recognizes all 21 official early mandatory completions',
   expect(earlyYearCoursesFor('electrical_engineering_years_1_2_2027')).toEqual(courses);
   expect(earlyYearHoursById('electrical_engineering_2027'))
     .toEqual(Object.fromEntries(courses.map((c) => [c.courseId, c.weeklyHours])));
-  expect(earlyYearCoursesFor('electrical_engineering_2025')).toEqual([]);
-  for (const draft of PROGRAM_REGISTRY.filter((p) => p.status === 'draft' && p.id !== 'electrical_engineering_2027')) {
+  // EE is live: an older catalog year of the same family falls back to the
+  // live 2027 early-year index, exactly like mechanical.
+  expect(earlyYearCoursesFor('electrical_engineering_2025')).toEqual(courses);
+  for (const draft of PROGRAM_REGISTRY.filter((p) => p.status === 'draft')) {
     expect(earlyYearCoursesFor(draft.id)).toEqual([]);
   }
 });

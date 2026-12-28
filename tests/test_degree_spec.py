@@ -352,8 +352,8 @@ def test_category_cap_below_min_or_negative_rejected():
 # special case was removed: the generic mechanism must reproduce it exactly.
 _SPEC_TO_PROGRAM_SHA256 = {
     "mechanical_engineering_2027": "2c87b21795d9448c5d248132895c451c73a44048ce73dc0df19a356b80e3788c",
-    "electrical_engineering_2027": "1a6d5560d9f002cd6f1a659d493fc48b4249c23b1c2b68612cb729922f481368",
-    "computer_science_2027": "065cdcca5ca880df9024380f72c24b501460cc6e510ae23c52f9b57ed53db30b",  # 2026-12-27: ui.validate_course_rules on (course_rules now emitted)
+    "electrical_engineering_2027": "673516d69879fdf2235e7435e7d9fd07afc3436b36406716315b58dc821f7614",
+    "computer_science_2027": "a50e2645c7db9d2700f8912e1e45d043a4ded1a68638c3322843836e535f0bfa",  # 2026-12-28: live; registration/prereq gaps closed into recorded rules, known_gaps empty
 }
 
 

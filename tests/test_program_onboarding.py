@@ -72,7 +72,9 @@ def test_real_programs_state_is_pinned():
     assert not me["rules"].done  # 14 spec rules, most not carried to the board yet
 
     _, ee = _real("electrical_engineering_2027")
-    assert not ee["live_gate"].done and not ee["rules"].done
+    # Live since 2026-12-28 with the owner's unenforced-rules waiver, exactly
+    # like ME: live_gate done, rules item still honestly not done.
+    assert ee["live_gate"].done and not ee["rules"].done
     # annual/study_duration/load_limit now have generic evaluator branches;
     # the rules item still fails on enforced_by=none (owner decision), not
     # on a missing evaluator.
@@ -89,13 +91,15 @@ def test_real_programs_state_is_pinned():
     assert "cohort_restriction" not in me["rules"].detail
     assert "language_requirement" in ee["rules"].detail
 
-    entry = get_program("computer_science_2027")
-    cs = {i.key: i for i in onboarding_report(
-        entry, load_spec(spec_path(entry)), has_evidence=False,
-        has_board=False, has_early_board=False)}
+    _, cs = _real("computer_science_2027")
+    # Live since 2026-12-28 with the owner's unenforced-rules waiver, exactly
+    # like ME/EE: live_gate and known_gaps done, rules item honestly not done.
     assert cs["quota"].done and cs["categories"].done
-    assert not cs["evidence"].done and not cs["boards"].done
-    assert not cs["live_gate"].done
+    assert cs["evidence"].done and cs["boards"].done
+    assert cs["known_gaps"].done and cs["live_gate"].done
+    assert not cs["rules"].done
+    assert "language_requirement" in cs["rules"].detail
+    assert "prerequisite_substitute" in cs["rules"].detail
 
 
 def test_onboarding_names_capped_categories():

@@ -170,7 +170,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512352601&year=2026",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.042658+00:00"
         },
         {
           "course_id": "0512-3543",
@@ -259,7 +260,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | יציבות של מערכות לינאריות, במובן מרחב המצב ובמובן input-output. מבחן Routh ליציבות. מבנה וחשיבות של מערכות משוב, מבנה קלאסי של מערכת משוב לינארית, בדיקה אלגברית של יציבותה. אנליזת יציבות באמצעות מקום גיאומטרי של שורשים (Root Locus). דיאגרמות Bode ו Nyquist, קריטריון Nyquist. אפיון מערכות משוב בתחום הזמן ובתחום התדר, שגיאת מצב מתמיד ושגיאה חולפת, ניתוח מערכת מסדר שני. בקרים מסוג PI ו- PD,ו- anti wind-up. שולי הגבר (gain margin) ושולי פזה (phase margin). קריטריוני תכנון מערכות משוב: מקדמי שגיאה, רגישות, שיכוך הפרעות, רוחב סרט. רשתות קיזוז (פיגור קידום, קידום פיגור). ניתוח מערכות בקרה במישור המצב. קונטרולביליות ואובסרובילות,stabilizability and detectability . משוב מצב באמצעות השמת קטבים. מבוא לבקרה אופטימלית: משוואת ריקאטי האלגברית. צופה ומשוב דנמי בעזרת צופה, עקרון ההפרדה בתכנון בקר בעזרת צופה.",
           "syllabus_structure_he": "2.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354301&year=2026",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.046330+00:00"
         }
       ],
       "total_weekly_hours": 11,
@@ -357,7 +359,8 @@
           "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "3.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512351401&year=2026",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.049700+00:00"
         },
         {
           "course_id": "0512-3581",
@@ -445,7 +448,8 @@
           "syllabus_assessment_he": "בוחן ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358101&year=2026",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.054941+00:00"
         }
       ],
       "total_weekly_hours": 8,
@@ -542,7 +546,8 @@
           "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512358201&year=2026",
-          "syllabus_confidence": 0.8
+          "syllabus_confidence": 0.8,
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.059454+00:00"
         },
         {
           "course_id": "0512-4001",
@@ -640,6 +645,7 @@
           "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | משקל: 0 נקודות (הציון הסופי והנקודות בקורס ניתנות בסיום הפרויקט בשלב ב') | בחלק א' (0512.4001), המתבצע בסמסטר הראשון של שנת הלימודים האחרונה, על הסטודנט להיות עם פרויקט מאושר במנהלת הפרויקטים, לכל המאוחר בשבוע הראשון לסמסטר. בנוסף יש להגיש את תוכנית העבודה בתאריך יעד שיימסר בתחילת הסמסטר ולהתחיל בעבודה על הפרויקט. בסיום הסמסטר, על הסטודנטים להכין מצגת המסכמת את עבודתם במהלך חלק זה. חלק א' הוא תנאי קדם לחלק ב'. סטודנט שלא יקבל ציון עובר על חלק א' ייאלץ להירשם לחלק זה מחדש בסמסטר העוקב.",
           "syllabus_structure_he": null,
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400101&year=2026",
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.063582+00:00",
           "syllabus_confidence": 0.6
         }
       ],
@@ -750,6 +756,7 @@
           "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | דרישות קדם: ציון עובר בפרויקט שלב א' (0512.4001)",
           "syllabus_structure_he": "4.0 שעות הרצאה",
           "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400001&year=2026",
+          "syllabus_last_fetched_at": "2026-12-28T09:15:04.067638+00:00",
           "syllabus_confidence": 0.8
         }
       ],
@@ -1447,7 +1454,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.071247+00:00"
       },
       {
         "course_id": "0510-6102",
@@ -1510,7 +1518,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510610201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.074492+00:00"
       },
       {
         "course_id": "0512-4009",
@@ -1573,7 +1582,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.077814+00:00"
       },
       {
         "course_id": "0512-4100",
@@ -1651,7 +1661,7 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512410001&year=2026",
         "syllabus_confidence": 0.8,
-        "syllabus_last_fetched_at": "2026-11-18T00:00:00Z"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.081297+00:00"
       },
       {
         "course_id": "0512-4161",
@@ -1711,7 +1721,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416101&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.084731+00:00"
       },
       {
         "course_id": "0512-4162",
@@ -1774,7 +1785,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.088213+00:00"
       },
       {
         "course_id": "0512-4163",
@@ -1833,7 +1845,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416301&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.093171+00:00"
       },
       {
         "course_id": "0512-4164",
@@ -1949,7 +1962,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.098486+00:00"
       },
       {
         "course_id": "0512-4462",
@@ -2021,7 +2035,7 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446201&year=2026",
         "syllabus_confidence": 0.8,
-        "syllabus_last_fetched_at": "2026-11-18T00:00:00Z"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.101841+00:00"
       },
       {
         "course_id": "0512-4602",
@@ -2137,7 +2151,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512465201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.107479+00:00"
       },
       {
         "course_id": "0510-6202",
@@ -2249,7 +2264,8 @@
         "syllabus_assessment_he": "Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510725502&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.113328+00:00"
       },
       {
         "course_id": "0512-4200",
@@ -2330,8 +2346,7 @@
         "offering_source_confidence": "high",
         "official_data_year": 2026,
         "syllabus_summary_he": "The Z transform, review and extensions. Pole Zero and region convergence(ROC) analysis, relation to stability and causality. Inverse Z transform. Transform analysis of linear time invariant (LTI) systems. Minimum phase systems. Discrete time processing of continuous time signals, review and extensions. Sampling rate conversions. Polyphase decompositions. Design of digital filters. Design of finite impulse response (FIR) filters, windows and frequency sampling. Linear phase filters. Optimal (minimax) design of FIR filters. Design of infinite impulse response (IIR) filters from analog filters. Discrete Fourier series (DFS). Discrete Fourier transform (DFT). Circular convolution and linear convolution using the DFT. The fast Fourier transform (FFT) for fast calculation of the DFT. Applications for linear convolution with Overlap & Add and Overlap & Save.",
-        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025",
-        "syllabus_last_fetched_at": "2026-11-18T00:00:00Z"
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2025"
       },
       {
         "course_id": "0512-4261",
@@ -2394,7 +2409,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.119443+00:00"
       },
       {
         "course_id": "0512-4263",
@@ -2457,7 +2473,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.124479+00:00"
       },
       {
         "course_id": "0512-4295",
@@ -2520,7 +2537,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.129189+00:00"
       },
       {
         "course_id": "0512-4296",
@@ -2583,7 +2601,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.132636+00:00"
       },
       {
         "course_id": "0512-4603",
@@ -2667,7 +2686,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460301&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.136267+00:00"
       },
       {
         "course_id": "0555-4570",
@@ -2727,7 +2747,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555457001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.139652+00:00"
       },
       {
         "course_id": "0368-3065",
@@ -2790,7 +2811,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0368306501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.143299+00:00"
       },
       {
         "course_id": "0510-6401",
@@ -2853,7 +2875,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.146635+00:00"
       },
       {
         "course_id": "0512-1820",
@@ -2972,7 +2995,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.152626+00:00"
       },
       {
         "course_id": "0512-4402",
@@ -3032,7 +3056,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512440205&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.157657+00:00"
       },
       {
         "course_id": "0512-4461",
@@ -3096,7 +3121,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512446101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.160979+00:00"
       },
       {
         "course_id": "0512-4703",
@@ -3159,7 +3185,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470301&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.164395+00:00"
       },
       {
         "course_id": "0512-4300",
@@ -3272,7 +3299,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.170502+00:00"
       },
       {
         "course_id": "0512-4362",
@@ -3408,7 +3436,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.176104+00:00"
       },
       {
         "course_id": "0542-4621",
@@ -3488,7 +3517,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542462101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.179459+00:00"
       },
       {
         "course_id": "0512-3571",
@@ -3662,7 +3692,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512450201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.187434+00:00"
       },
       {
         "course_id": "0512-4503",
@@ -3937,7 +3968,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512451001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.201330+00:00"
       },
       {
         "course_id": "0510-6610",
@@ -3962,7 +3994,7 @@
         "assessment_analysis_status": "not_started",
         "assessment_ai_notes": null,
         "syllabus_text_available": true,
-        "syllabus_ai_analysis_status": "pending",
+        "syllabus_ai_analysis_status": "done",
         "syllabus_ai_topics": [],
         "syllabus_ai_complexity_notes": null,
         "tau_factor_lookup_id": "05106610",
@@ -3990,7 +4022,18 @@
         ],
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
-        "official_data_year": 2026
+        "official_data_year": 2026,
+        "syllabus_summary_he": "משקל: 3 נקודות קדם: מבוא לאופטיקה מודרנית ואלקטרואופטיקה",
+        "syllabus_topics_he": [],
+        "syllabus_prerequisites_he": [
+          "אופטיקה קלאסית (05124660) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "מופיעות בדף הידיעון של התוכנית"
+        ],
+        "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+        "syllabus_structure_he": "3.0 שעות הרצאה",
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510661001&year=2026",
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.204625+00:00",
+        "syllabus_confidence": 0.8
       },
       {
         "course_id": "0512-4601",
@@ -4097,7 +4140,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "שעות: 4 ש\"ס משקל: 3.5",
+        "syllabus_summary_he": "חלק ראשון - אותות קומפלקסים: הגדרה, תכונות ושערוך אופטימלי של משתנים, וקטורים ותהליך אקראי קומפלקסי. חלק שני - אפנון אנלוגי: ייצוג baseband של סיגנל, התמרת הילברט ופילטר הילברט, שיטות אפנון אנלוגי (DSB-SC, AM, SSB), גילוי אופטימלי (MMSE, LMMSE), ניתוח ספקטרלי וביצועי SNR. מבוא מקוצר לשיטות אפנוני זווית (PM, FM). חלק שלישי - אפנון דיגיטלי: דגימה, קוונטיזציה ורעש קוונטיזציה. אותות ציקלו-סטציונריים. קונסטלציות שידור. הפרעות בין סימבולים (ISI) - דיאגרמת עין, קריטריון נייקוויסט ופולסי נייקוויסט. מסנן מתואם.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "פיזיקה קוונטית ומצב מוצק",
@@ -4183,7 +4226,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512460501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.211037+00:00"
       },
       {
         "course_id": "0512-4660",
@@ -4237,7 +4281,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "שעות: 4 ש\"ס משקל: 3.5",
+        "syllabus_summary_he": "חלק ראשון - אותות קומפלקסים: הגדרה, תכונות ושערוך אופטימלי של משתנים, וקטורים ותהליך אקראי קומפלקסי. חלק שני - אפנון אנלוגי: ייצוג baseband של סיגנל, התמרת הילברט ופילטר הילברט, שיטות אפנון אנלוגי (DSB-SC, AM, SSB), גילוי אופטימלי (MMSE, LMMSE), ניתוח ספקטרלי וביצועי SNR. מבוא מקוצר לשיטות אפנוני זווית (PM, FM). חלק שלישי - אפנון דיגיטלי: דגימה, קוונטיזציה ורעש קוונטיזציה. אותות ציקלו-סטציונריים. קונסטלציות שידור. הפרעות בין סימבולים (ISI) - דיאגרמת עין, קריטריון נייקוויסט ופולסי נייקוויסט. מסנן מתואם.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "תמסורת גלים",
@@ -4281,7 +4325,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512466001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.214754+00:00"
       },
       {
         "course_id": "0512-4670",
@@ -4388,7 +4433,7 @@
         "offering_source_url": "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=7622",
         "offering_source_confidence": "high",
         "official_data_year": 2026,
-        "syllabus_summary_he": "שעות: 4 ש\"ס משקל: 3.5",
+        "syllabus_summary_he": "חלק ראשון - אותות קומפלקסים: הגדרה, תכונות ושערוך אופטימלי של משתנים, וקטורים ותהליך אקראי קומפלקסי. חלק שני - אפנון אנלוגי: ייצוג baseband של סיגנל, התמרת הילברט ופילטר הילברט, שיטות אפנון אנלוגי (DSB-SC, AM, SSB), גילוי אופטימלי (MMSE, LMMSE), ניתוח ספקטרלי וביצועי SNR. מבוא מקוצר לשיטות אפנוני זווית (PM, FM). חלק שלישי - אפנון דיגיטלי: דגימה, קוונטיזציה ורעש קוונטיזציה. אותות ציקלו-סטציונריים. קונסטלציות שידור. הפרעות בין סימבולים (ISI) - דיאגרמת עין, קריטריון נייקוויסט ופולסי נייקוויסט. מסנן מתואם.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
           "התקנים אלקטרוניים",
@@ -4480,7 +4525,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.221298+00:00"
       },
       {
         "course_id": "0512-4862",
@@ -4542,7 +4588,8 @@
         "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | לא יהיה מבחן פרונטלי סופי. הציון ייקבע ע\"י שיקלול ציוני הפרויקטים.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.226473+00:00"
       },
       {
         "course_id": "0510-6701",
@@ -4654,7 +4701,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512416501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.231869+00:00"
       },
       {
         "course_id": "0512-4700",
@@ -4735,7 +4783,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.235098+00:00"
       },
       {
         "course_id": "0512-4702",
@@ -4811,7 +4860,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.238353+00:00"
       },
       {
         "course_id": "0512-4705",
@@ -4927,7 +4977,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480201&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.244308+00:00"
       },
       {
         "course_id": "0512-4800",
@@ -4987,7 +5038,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.247702+00:00"
       },
       {
         "course_id": "0512-4804",
@@ -5050,7 +5102,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512480401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.251184+00:00"
       },
       {
         "course_id": "0512-4861",
@@ -5113,7 +5166,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512486101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.254503+00:00"
       },
       {
         "course_id": "0512-4138",
@@ -5173,7 +5227,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512413801&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.259674+00:00"
       },
       {
         "course_id": "0555-2106",
@@ -5236,7 +5291,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555210601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.262962+00:00"
       },
       {
         "course_id": "0555-3240",
@@ -5293,13 +5349,14 @@
         "syllabus_summary_he": "ללמוד על אינטראקציית שדות אלקטרומגנטיים וגלים עם רקמות ותנועה אקראית של פוטונים בתווך לא מסודר. ידע",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "אופטיקה ולייזרים ברפואה (05554530) + מערכות פיזיולוגיות בגוף ה (05552250) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "אופטיקה ולייזרים ברפואה (05554530) + מערכות פיזיולוגיות בגוף ה (05552250) או מבוא ללייזרים (05124601) או עיבוד אופטי (05124603) או אופטיקה קלאסית (05124660) או התפשטות ופיזור גלים (05124862) או מבוא לאינטראקציית אור-חומ (05124605) קורסים מקבילים אופטיקה ולייזרים ברפואה (05554530) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555324001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.266688+00:00"
       },
       {
         "course_id": "0555-4520",
@@ -5362,7 +5419,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555452001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.270029+00:00"
       },
       {
         "course_id": "0555-4550",
@@ -5495,7 +5553,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555456001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.275826+00:00"
       },
       {
         "course_id": "0509-1815",
@@ -5554,7 +5613,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509181501&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.279229+00:00"
       },
       {
         "course_id": "0581-1111",
@@ -5617,7 +5677,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581111101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.282552+00:00"
       },
       {
         "course_id": "0581-3121",
@@ -5677,7 +5738,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312101&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.286147+00:00"
       },
       {
         "course_id": "0581-3122",
@@ -5737,7 +5799,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0581312201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.291487+00:00"
       },
       {
         "course_id": "0321-3818",
@@ -5794,13 +5857,14 @@
         "syllabus_summary_he": "הקורס מציג את העקרונות הפיזיקליים העומדים בבסיס עיבוד מידע קוונטי וחומרה לחישוב קוונטי. נפתח את השפה הבסיסית של קיוביטים, אינטראקציית אור?חומר, דה-קוהרנטיות, שזירה ושערים קוונטיים, ונשתמש בה כדי להבין את פעולתן של פלטפורמות ניסיוניות מובילות כגון מעגלים על-מוליכים, יונים לכודים ואטומים נייטרליים.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "קוונטים 1 (03212103) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "קוונטים 1 (03212103) או פיזיקה קוואנטית ומצב מוצק (05122830) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381801&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.295382+00:00"
       },
       {
         "course_id": "0321-3819",
@@ -5857,13 +5921,14 @@
         "syllabus_summary_he": "לתלמידי שנה ג ותארים מתקדמים בפיזיקה, וכן לתלמידי כימיה, הנדסת חשמל ומדעי מחשב 3 ש\"ש הרצאה + 1 ש\"ש תרגול",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [
-          "קוונטים 1 (03212103) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
+          "קוונטים 1 (03212103) או פיזיקה קוואנטית ומצב מוצק (05122830) דרישות קדם ספציפיות בקורס בהתאם לתוכנית הלימודים הנלמדת",
           "מופיעות בדף הידיעון של התוכנית"
         ],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0321381901&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.299174+00:00"
       },
       {
         "course_id": "0510-5004",
@@ -5926,7 +5991,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510500401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.302892+00:00"
       },
       {
         "course_id": "0512-4125",
@@ -5986,7 +6052,8 @@
         "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412501&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.306266+00:00"
       },
       {
         "course_id": "0509-4010",
@@ -6164,7 +6231,8 @@
         "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | קורס \"פרויקט מיוחד\" בנוי במתכונת האקתון. הסטודנטים יתחלקו לצוות פיתוח של עד 5 סטודנטים וכל צוות יקבל משימה הנדסית יחודית. על הצוות יהיה להשלים את המשימה בפרק זמן של חמישה ימים (מיום ראשון עד יום חמישי). כל אחד מהפרויקטים ידרוש ידע ממגוון רחב של תחומים כגון: חומרה, פיסיקה, עיבוד אותות, אלגוריתמיקה ותכנות. בסיום השבוע יציג כל צוות את תוצרי הפרויקט בפני המדריכים והצוותים האחרים. הציון על הפרויקט יינתן בסוף שבוע העבודה על סמך תהליך ביצוע העבודה בצווותים, איכות הפיתרון ואיכות הצגת התוצרים.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512301001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.313946+00:00"
       },
       {
         "course_id": "0512-4820",
@@ -6223,7 +6291,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512482001&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.317297+00:00"
       },
       {
         "course_id": "0512-4706",
@@ -6286,7 +6355,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.320600+00:00"
       },
       {
         "course_id": "0512-4707",
@@ -6349,7 +6419,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מטרת הקורס לספק לסטודנטים ידע על תכנון VLSI דיגיטלי. הקורס יכלול מידע כללי על שוק הרכיבים, היסטוריה. ידע בסיסי בשפת ורילוג, סינתזה לוגית של שפה עילית. תכנון פיזי של הרכיב. תכנון היררכי של ריצפת הרכיב. מיקום אוטומטי של התאים חיווט אוטומטי. בדיקת תזמון הרכיב, דרישות ולימוד קריאת דוחות. תכנון מתקדם של רכיבי הספק נמוך (מספר ספקים או הפסקת מתחים). הכנת הרכיב לייצור. דרישות לבדיקתו של הרכיב והכנת וקטורי בדיקה. | מבחן גמר 80% | 6 STA  ניתוח תיזמון סטטי. אילוצי תכנון , ביצוע ריצה וקריאת דוחות.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470701&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.326452+00:00"
       },
       {
         "course_id": "0512-4711",
@@ -6412,7 +6483,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512471101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.329974+00:00"
       },
       {
         "course_id": "0510-5210",
@@ -6528,7 +6600,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0510640401&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.335376+00:00"
       },
       {
         "course_id": "0512-4265",
@@ -6591,7 +6664,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426501&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.338886+00:00"
       },
       {
         "course_id": "0512-4266",
@@ -6654,7 +6728,8 @@
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512426601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.342342+00:00"
       },
       {
         "course_id": "0512-4290",
@@ -6730,7 +6805,7 @@
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429001&year=2026",
         "syllabus_confidence": 0.8,
-        "syllabus_last_fetched_at": "2026-11-18T00:00:00Z"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.345833+00:00"
       },
       {
         "course_id": "0512-4291",
@@ -6788,7 +6863,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512429101&year=2026",
-        "syllabus_confidence": 0.6
+        "syllabus_confidence": 0.6,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.349044+00:00"
       },
       {
         "course_id": "0512-4490",
@@ -6850,7 +6926,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.354059+00:00"
       },
       {
         "course_id": "0512-4491",
@@ -6912,7 +6989,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | המעבדה מיועדת לחזק את הידע שרכשו התלמידים בקורס על ידי מימוש חלקים מסוויטת הפרוטוקולים TCP/IP, החל משכבה 2. המעבדה כוללת כשש מטלות, עם פגישה פרונטלית לקראת כל מטלה. עבודת המעבדה מתבצעת בזוגות, באמצעות שימוש בכלי תוכנה הניתנים להתקנה על מחשב אישי. המימוש בשפת C (או ++C).",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.359060+00:00"
       },
       {
         "course_id": "0512-4492",
@@ -6974,7 +7052,8 @@
         "syllabus_assessment_he": "Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512449201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.394673+00:00"
       },
       {
         "course_id": "0512-4494",
@@ -7088,7 +7167,8 @@
         "syllabus_assessment_he": "Lab report Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512354201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.400846+00:00"
       },
       {
         "course_id": "0512-4390",
@@ -7150,7 +7230,8 @@
         "syllabus_assessment_he": "Lab report Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512439001&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.404297+00:00"
       },
       {
         "course_id": "0512-4590",
@@ -7319,7 +7400,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | מרכיבי הציון: 30% בוחן כניסה, 30% מהלך הניסוי, 40% דו\"ח מסכם",
         "syllabus_structure_he": "4.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512469001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.410819+00:00"
       },
       {
         "course_id": "0512-4790",
@@ -7384,7 +7466,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.414521+00:00"
       },
       {
         "course_id": "0512-4890",
@@ -7471,7 +7554,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512489001&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.418387+00:00"
       },
       {
         "course_id": "0555-4282",
@@ -7529,7 +7613,8 @@
         "syllabus_assessment_he": "Project Students may be required to submit additional assignments Full requirements as stated in full syllabus",
         "syllabus_structure_he": null,
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0555428201&year=2026",
-        "syllabus_confidence": 0.4
+        "syllabus_confidence": 0.4,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.422386+00:00"
       },
       {
         "course_id": "0512-4791",
@@ -7591,7 +7676,8 @@
         "syllabus_assessment_he": "דוח מעבדה ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512479101&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.428057+00:00"
       },
       {
         "course_id": "0512-4126",
@@ -7653,7 +7739,8 @@
         "syllabus_assessment_he": "אחר ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | כל החומרים ודוחות המעבדה יהיו בשפה האנגלית.",
         "syllabus_structure_he": "3.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512412601&year=2026",
-        "syllabus_confidence": 0.8
+        "syllabus_confidence": 0.8,
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.432196+00:00"
       },
       {
         "course_id": "0512-4013",
@@ -7768,7 +7855,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.440815+00:00"
       },
       {
         "course_id": "0609-1003",
@@ -7827,7 +7915,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.446055+00:00"
       },
       {
         "course_id": "0609-1008",
@@ -7892,7 +7981,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.451363+00:00"
       },
       {
         "course_id": "0609-1007",
@@ -7973,7 +8063,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.456476+00:00"
       },
       {
         "course_id": "0609-1013",
@@ -8032,7 +8123,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.461218+00:00"
       },
       {
         "course_id": "0609-1014",
@@ -8091,7 +8183,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.465959+00:00"
       },
       {
         "course_id": "1880-0901",
@@ -8184,7 +8277,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.471059+00:00"
       },
       {
         "course_id": "1880-0710",
@@ -8277,7 +8371,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.478478+00:00"
       },
       {
         "course_id": "0609-1002",
@@ -8308,7 +8403,7 @@
         "syllabus_ai_analysis_status": "done",
         "official_data_year": 2026,
         "syllabus_text_available": true,
-        "syllabus_summary_he": "מטרתו של הקורס לסקור גישות פילוסופיות מרכזיות למדע, בעיקר בזמן ולאחר המהפכה המדעית של המאה ה17 ולאחר המהפכה במדעים הפיזיקליים במאה ה20. הקורס יכלול בין היתר את הניסיונות המוקדמים של פרנסיס בייקון ורנה דקארט לתאר את תפקידם של הניסיון והתבונה בבניית הידע המדעי, את העקרונות הפילוסופים של גישתו של אייזיק ניוטון למדע, הביקורת על היסקים מן הניסיון והספקנות של דיויד יום, המשבר הפילוסופי שליווה את קריסת הפיסיקה הקלאסית בתחילת המאה ה20, ועיקרי הגישות הפילוסופיות שפותחו בתגובה למשבר זה, כמו אלו של קארל פופר ותומאס קון.",
+        "syllabus_summary_he": "מטרתו של הקורס לסקור גישות פילוסופיות מרכזיות למדע, בעיקר בזמן ולאחר המהפכה המדעית של המאה ה17 ולאחר המהפכה במדעים הפיזיקליים במאה ה20. הקורס יכלול בין היתר את הניסיונות המוקדמים של פרנסיס בייקון ורנה דקארט לתאר את תפקידם של הניסיון והתבונה בבניית הידע המדעי, את העקרונות הפילוסופים של גישתו של אייזיק ניוטון למדע, הביקורת על היסקים מן הניסיון והספקנות של דיויד יום, המשבר הפילוסופי שליווה את קריסת הפיסיקה הקלאסית בתחילת המאה ה20, ועיקרי הגישות הפילוסופיות שפותחו בתגובה למשבר זה, כמו אלו של קארל פופר ותומאס קון. שימו לב : הקורס פרונטלי - יש פגישה כל שבוע עם נוכחות חובה, ובנוסף, ישנם עזרים מקוונים",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [],
         "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
@@ -8343,7 +8438,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.483563+00:00"
       },
       {
         "course_id": "0609-1011",
@@ -8403,7 +8499,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.488789+00:00"
       },
       {
         "course_id": "0609-1018",
@@ -8518,7 +8615,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.493626+00:00"
       },
       {
         "course_id": "0609-1201",
@@ -8641,7 +8739,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.498306+00:00"
       },
       {
         "course_id": "0612-6041",
@@ -8752,7 +8851,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.502839+00:00"
       },
       {
         "course_id": "0622-1001",
@@ -8813,7 +8913,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.507663+00:00"
       },
       {
         "course_id": "0627-1010",
@@ -8880,7 +8981,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.512363+00:00"
       },
       {
         "course_id": "0631-1130",
@@ -8947,7 +9049,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.516930+00:00"
       },
       {
         "course_id": "0631-2468",
@@ -9014,7 +9117,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.523122+00:00"
       },
       {
         "course_id": "0631-3496",
@@ -9081,7 +9185,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.527460+00:00"
       },
       {
         "course_id": "0671-1045",
@@ -9148,7 +9253,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.531685+00:00"
       },
       {
         "course_id": "0671-2215",
@@ -9297,7 +9403,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.536042+00:00"
       },
       {
         "course_id": "0677-1514",
@@ -9364,7 +9471,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.540595+00:00"
       },
       {
         "course_id": "0687-1113",
@@ -9431,7 +9539,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.547184+00:00"
       },
       {
         "course_id": "0687-1115",
@@ -9500,7 +9609,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.551558+00:00"
       },
       {
         "course_id": "0616-1311",
@@ -9561,7 +9671,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.555893+00:00"
       },
       {
         "course_id": "0672-1109",
@@ -9628,7 +9739,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.560430+00:00"
       },
       {
         "course_id": "0723-2047",
@@ -9689,7 +9801,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.564936+00:00"
       },
       {
         "course_id": "0723-2022",
@@ -9756,7 +9869,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.575202+00:00"
       },
       {
         "course_id": "0621-1194",
@@ -9845,7 +9959,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.579966+00:00"
       },
       {
         "course_id": "0669-6175",
@@ -9906,7 +10021,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.584897+00:00"
       },
       {
         "course_id": "0662-1011",
@@ -9967,7 +10083,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.590411+00:00"
       },
       {
         "course_id": "0662-1757",
@@ -10100,7 +10217,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.594817+00:00"
       },
       {
         "course_id": "0608-1177",
@@ -10167,7 +10285,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.601196+00:00"
       },
       {
         "course_id": "0608-1152",
@@ -10228,7 +10347,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.605818+00:00"
       },
       {
         "course_id": "0608-1153",
@@ -10337,7 +10457,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.610189+00:00"
       },
       {
         "course_id": "0609-1021",
@@ -10402,7 +10523,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.614841+00:00"
       },
       {
         "course_id": "0609-1004",
@@ -10463,7 +10585,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.621630+00:00"
       },
       {
         "course_id": "0609-1009",
@@ -10529,7 +10652,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.626515+00:00"
       },
       {
         "course_id": "0609-1015",
@@ -10589,7 +10713,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.631079+00:00"
       },
       {
         "course_id": "0609-1010",
@@ -10655,7 +10780,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.635678+00:00"
       },
       {
         "course_id": "0609-1019",
@@ -10721,7 +10847,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.640331+00:00"
       },
       {
         "course_id": "0609-1020",
@@ -10755,7 +10882,7 @@
         "syllabus_summary_he": "מהי גזענות? למה היא קיימת והאם היא הייתה מאז ומעולם? איך אפשר לזהות גזענות גם כשהיא מוסווית ומה ההשלכות שלה? והאם בכלל אפשר לדמיין חברה משוחררת מגזענות? בקורס \"מהי גזענות? היסטוריה, תאוריה ומאבק\" נתמודד עם השאלות האלה ועם שאלות נוספות: נלמד את תופעת הגזענות לעומקה, ממקורותיה הרעיוניים וההיסטוריים ועד לביטויים שלה במציאות העכשווית בישראל ובעולם. דרך שלושה מימדים בהם הגזענות באה לידי ביטוי: ? מבני (תרבות ומדיניות), בין אישי ואישי ? נדון במושגי יסוד ותיאוריות מרכזיות, ננתח מופעים של גזענות ונבחן דרכים שונות ויצירתיות להיאבק בגזענות ולקדם ערכים של שוויון והכלה.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [],
-        "syllabus_assessment_he": "עבודת בית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס יתקיים ברובו במתכונת א-סינכרונית (קורס מקוון),  מטלות הכתיבה בקורס ישימו דגש על חשיבה ביקורתית ורפלקטיבית.",
+        "syllabus_assessment_he": "עבודת בית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | הקורס יתקיים  במתכונת א-סינכרונית (קורס מקוון במלואו),  מטלות הכתיבה בקורס ישימו דגש על חשיבה ביקורתית ורפלקטיבית.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102001&year=2026",
         "syllabus_confidence": 0.6,
@@ -10780,7 +10907,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.645145+00:00"
       },
       {
         "course_id": "0609-1209",
@@ -10861,7 +10989,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.654503+00:00"
       },
       {
         "course_id": "0609-1212",
@@ -10927,7 +11056,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.663498+00:00"
       },
       {
         "course_id": "0618-1016",
@@ -10994,7 +11124,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.670079+00:00"
       },
       {
         "course_id": "0618-1042",
@@ -11061,7 +11192,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.677333+00:00"
       },
       {
         "course_id": "0622-1004",
@@ -11165,7 +11297,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.681806+00:00"
       },
       {
         "course_id": "0631-2503",
@@ -11254,7 +11387,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.687164+00:00"
       },
       {
         "course_id": "0671-1091",
@@ -11321,7 +11455,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.692689+00:00"
       },
       {
         "course_id": "0671-1130",
@@ -11413,7 +11548,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.697362+00:00"
       },
       {
         "course_id": "0671-2383",
@@ -11469,7 +11605,7 @@
         "syllabus_summary_he": "כיצד נראה הצבא הרומי במזרח, ומה אנו יכולים ללמוד עליו מן הממצאים הארכאולוגיים ומן המקורות ההיסטוריים? בקורס נבחן את הצבא הרומי בארץ ישראל דרך מגוון עדויות, מן החפירות הארכאולוגיות ועד הטקסטים העתיקים, ונבקש להבין כיצד פעל אחד הכוחות הצבאיים המשמעותיים ביותר בעולם העתיק. נכיר את היחידות והכוחות שהרכיבו את הצבא הרומי ואת מגוון כלי הנשק והציוד שנשאו עמם. נציץ אל חיי היומיום במחנות הקבע - אל המגורים, שגרת השירות והתרבות החומרית של החיילים - ונעבור משם אל שדה הקרב, כדי לבחון כיצד התנהל הצבא בפועל בשטח.",
         "syllabus_topics_he": [],
         "syllabus_prerequisites_he": [],
-        "syllabus_assessment_he": "עבודת בית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
+        "syllabus_assessment_he": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
         "syllabus_structure_he": "2.0 שעות הרצאה",
         "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264901&year=2026",
         "syllabus_confidence": 0.6,
@@ -11495,7 +11631,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.701712+00:00"
       },
       {
         "course_id": "0671-2668",
@@ -11600,7 +11737,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.705957+00:00"
       },
       {
         "course_id": "0672-1557",
@@ -11726,7 +11864,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.710248+00:00"
       },
       {
         "course_id": "0621-1101",
@@ -11793,7 +11932,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.714708+00:00"
       },
       {
         "course_id": "0621-1220",
@@ -11942,7 +12082,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.719143+00:00"
       },
       {
         "course_id": "0662-2653",
@@ -12053,7 +12194,8 @@
               }
             ]
           }
-        }
+        },
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.725423+00:00"
       },
       {
         "course_id": "0669-6203",
@@ -12319,7 +12461,7 @@
           "tau:7622:2026:body:hesbernosaf:aa55c5c97c7b"
         ],
         "enforced_by": "none",
-        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text). Not enforceable as data yet: no official source checked carries a language-of-instruction field per course -- the board/facts have none, and the IMS syllabus page (checked 2026-12-27, e.g. 0509-1117) lists lecturer/format/hours/content/assignments but no teaching language. The evaluator therefore reports needs_review; what closes it is an official per-course language datum (or a TAU list of English-taught courses) ingested into the facts snapshot."
+        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field."
       },
       {
         "rule_id": "excl-0512-4264-0368-3235",
@@ -12625,7 +12767,7 @@
         "note": "TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses."
       }
     ],
-    "board_data_version": "16652cb6a9910bb5"
+    "board_data_version": "7852f73502db0483"
   },
   "summary": {
     "total_courses": 8,

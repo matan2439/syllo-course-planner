@@ -21,7 +21,9 @@ export type ProgramVM = {
   available: boolean
 }
 
-/** Generated from registry + actual board files before build/dev/test. No degree allowlist. */
+// Generated from registry + actual board files before build/dev/test. A live
+// registry entry without a shipped board remains unavailable, and a shipped
+// draft still needs the same public or preview gate as its planner.
 const SHIPPED_BOARD_PROGRAM_IDS = new Set<string>(shippedBoards)
 
 export function isProgramAvailable(id: string | undefined): boolean {

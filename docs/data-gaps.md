@@ -7,7 +7,7 @@ shrunk (or the regression is fixed). This file records, per gap, what is missing
 which official source closes it. Nothing here is filled by guessing — a field is only
 written when evidence already in the repo, or an official TAU source, states it.
 
-Last reviewed: 2026-12-27 (EE section; ME sections
+Last reviewed: 2026-12-24, against `main` at `fa74be6` (EE section; ME sections
 reviewed 2026-12-21 against `f3cf434`).
 
 ## Closed 2026-12-21 (evidence already in the repo)
@@ -112,12 +112,15 @@ pin so the gates run on them. The alternative is a product decision to take them
 off `live` until that data exists. Either way it is an owner decision, not a data
 edit: no board content may be reconstructed from the database by hand.
 
-## Open: EE 2027 (draft) live-gate readiness gaps
+## EE 2027 live since 2026-12-28 — remaining pinned gaps
 
-Pins: `tests/test_ee_live_gate_readiness.py` (added 2026-12-24 against `main` at
-`fa74be6`). That file runs the live-program gates against
-`electrical_engineering_2027` while it is still `draft`, without changing its
-status, data or `enforced_by`. What already passes: quota agreement (179),
+EE went live 2026-12-28 through `degree.py publish --waive-unenforced-rules`
+(owner decision recorded in `data/degrees/tau/electrical_engineering/2027/RELEASE.md`):
+every live check passed except `rules_enforced`, whose 8 unenforced rules were
+waived exactly as live ME leaves its faculty-regulation rules unenforced. The
+semester board is now committed. Pins moved from the deleted
+`tests/test_ee_live_gate_readiness.py` into `tests/test_live_program_data_gates.py`
+(keyed by program id, like ME). What already passes: quota agreement (179),
 Years 1-2 subtotal (92), spec/board category agreement, category fillability,
 the track group minimum (12 of 82 offered pool courses), prerequisite coverage
 (215/215, no dangling or self references), offered/not-offered semester
@@ -126,26 +129,14 @@ consistency, and spec-mandatory vs placed (29 courses). Category duplicates
 list, so they are the documented multi-track encoding, not a gap. The remaining
 gaps, each pinned as an exact set:
 
-1. ~~Missing committed semester board~~ — closed 2026-12-27:
-   `data/parsed_json/electrical_engineering_semester_board_2027.json` is
-   committed, built by the normal pipeline (`scripts/degree.py build
-   --offline`). That required a generic builder fix: enrichment derived from
-   gitignored caches (syllabus summaries, links, grade signals) is now
-   preserved from the previous committed board when a cache-less build
-   produces empty/default values, instead of being stripped; a first
-   semester board seeds that preservation from the main board.
-2. **4 of 29 mandatory courses without assessment information**
-   (`KNOWN_MANDATORY_WITHOUT_ASSESSMENT`), down from 24 on 2026-12-27: 20
-   closed from their official TAU 2026 syllabus pages through the syllabus
-   pipeline (Years 1-2 carried in the new EE `curation.json`, as ME's two
-   closed courses are; 0512-4000/4001 via the builder). The remaining four —
-   0509-1834 (מעבדה בפיזיקה), 0509-2846 (משוואות דיפרנציאליות חלקיות),
-   0512-2835 (אותות ומערכות), 0512-3513 (מעגלים אלקטרוניים אנלוגיים) — have
-   no published תשפ"ז syllabus yet (IMS: "טרם פורסם הסילבוס", checked
-   2026-12-27, groups 01-03). What closes each: TAU publishing that page,
-   then the same pipeline. Do not infer an assessment from the course name
-   or type, and do not substitute a previous year's syllabus.
-3. **12 retired external prerequisite numbers**
+1. **22 of 29 mandatory courses without assessment information**
+   (`KNOWN_MANDATORY_WITHOUT_ASSESSMENT`). All 21 Years 1-2 mandatory courses
+   (same builder root cause as the 21 ME courses above) plus 0512-3513
+   (מעגלים אלקטרוניים אנלוגיים) and 0512-3561. Seven main-board mandatory
+   courses carry `syllabus_assessment_he`. What closes each: the course's
+   official TAU syllabus page through the existing syllabus pipeline, as for
+   the ME list above. Do not infer an assessment from the course name or type.
+2. **12 retired external prerequisite numbers**
    (`KNOWN_RETIRED_EXTERNAL_PREREQS`). Four have an approved equivalence
    (0509-1824, 0509-1843, 0509-1845, 0512-3632); six need none because every
    requirement listing them also lists a current alternative in the same "any"

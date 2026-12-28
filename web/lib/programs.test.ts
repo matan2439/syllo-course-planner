@@ -84,9 +84,14 @@ test('availability matches the shipped planner boards, not registry status', () 
   ).toMatchObject({ status: 'live', available: false });
   expect(isProgramAvailable('mechanical_engineering_2025')).toBe(false);
   expect(isProgramAvailable(undefined)).toBe(false);
-  // Draft but explicitly public, with a shipped board.
+  // Live and explicitly public, with a shipped board.
   expect(getProgram('electrical_engineering_2027')).toMatchObject({
-    status: 'draft',
+    status: 'live',
+    available: true,
+  });
+  // Live since 2026-12-28, with a shipped board.
+  expect(getProgram('computer_science_2027')).toMatchObject({
+    status: 'live',
     available: true,
   });
 });
@@ -118,6 +123,7 @@ test('board manifest follows registered files without adding client code or expo
     if (process.platform !== 'win32') writeFileSync(path.join(dir, 'college:future_degree_2031.json'), '{}')
     mkdirSync(path.join(dir, 'folder_2031.json'))
     expect(shippedProgramIds(rows, dir)).toEqual(['new_degree_2031'])
-    expect(isProgramAvailable('computer_science_2027')).toBe(false)
+    expect(isProgramAvailable('computer_science_2027')).toBe(true)
+    expect(isProgramAvailable('industrial_engineering_2027')).toBe(false)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
