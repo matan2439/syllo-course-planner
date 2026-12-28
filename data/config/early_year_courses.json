@@ -1,4 +1,132 @@
 {
+  "electrical_engineering_2027": [
+    {
+      "courseId": "0509-1117",
+      "nameHe": "כלים מתמטיים לפיזיקה",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-1118",
+      "nameHe": "מכניקה קלאסית להנדסת חשמל",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-1724",
+      "nameHe": "אלגברה ליניארית להנדסת חשמל ואלקטרוניקה",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 7
+    },
+    {
+      "courseId": "0509-1746",
+      "nameHe": "חשבון דיפרנציאלי ואינטגרלי 1ב'  להנדסת חשמל",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-1820",
+      "nameHe": "תכנות - (פייתון)",
+      "semesterId": "year_1_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-1745",
+      "nameHe": "משוואות דיפרנציאליות רגילות להנדסת חשמל ואלקטרוניקה",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-1747",
+      "nameHe": "חשבון דיפרנציאלי ואינטגרלי 2ב' להנדסת חשמל ואלקטרוניקה",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-1829",
+      "nameHe": "פיזיקה (2)",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0512-3561",
+      "nameHe": "מערכות לוגיות ספרתיות",
+      "semesterId": "year_1_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-1834",
+      "nameHe": "מעבדה בפיזיקה",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 2
+    },
+    {
+      "courseId": "0509-2801",
+      "nameHe": "מבוא להסתברות וסטטיסטיקה",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0509-2843",
+      "nameHe": "אנליזה הרמונית",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 3
+    },
+    {
+      "courseId": "0509-2844",
+      "nameHe": "פונקציות מרוכבות",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 3
+    },
+    {
+      "courseId": "0512-2830",
+      "nameHe": "פיזיקה קוואנטית ומצב מוצק",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0512-2832",
+      "nameHe": "מעגלים ומערכות ליניאריות",
+      "semesterId": "year_2_semester_a",
+      "weeklyHours": 6
+    },
+    {
+      "courseId": "0509-2846",
+      "nameHe": "משוואות דיפרנציאליות חלקיות",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 3
+    },
+    {
+      "courseId": "0512-2508",
+      "nameHe": "התקנים אלקטרוניים",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0512-2510",
+      "nameHe": "מבני נתונים ואלגוריתמים",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0512-2525",
+      "nameHe": "שדות אלקטרומגנטיים",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0512-2532",
+      "nameHe": "אותות אקראיים ורעש",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    },
+    {
+      "courseId": "0512-2835",
+      "nameHe": "אותות ומערכות",
+      "semesterId": "year_2_semester_b",
+      "weeklyHours": 4
+    }
+  ],
   "mechanical_engineering_2027": [
     {
       "courseId": "0542-1510",

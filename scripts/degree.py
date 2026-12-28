@@ -12,6 +12,7 @@ One CLI for every registered degree (data/config/programs.json):
     python scripts/degree.py todo     --program <id> [--reuse-from <program-id>] [--apply-suggestions]
     python scripts/degree.py onboarding --program <id>
     python scripts/degree.py publish  --program <id> [--update]
+                                      [--waive-unenforced-rules "<owner decision note>"]
 
 init      resolves the program in TAU's official program index (fails listing the candidates on
           zero or several matches), appends a status "draft" registry entry <base>_<shana+1>,
@@ -50,6 +51,11 @@ publish   the gate a new degree passes before it goes live: refuses anything not
           spec.json (date, evidence counts by kind, check summary, sources with fetch times), then
           registry status "live" and the early-year index rewritten, and prints — never runs —
           the owner's DB board sync command and "commit, open a PR, deploy".
+          --waive-unenforced-rules "<note>" records an explicit owner decision to publish with
+          recorded-but-unenforced rules (enforced_by="none", shown honestly to users, the same
+          state live mechanical_engineering_2027 is in): it waives ONLY a rules_enforced failure
+          whose every problem is an unenforced rule; any other FAIL/SKIPPED still refuses. The
+          note and the waived rule ids are written into RELEASE.md.
 
 Degree length is data: spec `degree_years` (N, 3..6) sets the boards — the early window board
 is Years 1-2, the program board Years 3..N. build/check refuse a mandatory course outside years
@@ -645,13 +651,24 @@ def run_checks(entry: ProgramEntry, live: bool, offline: bool) -> CheckRun:
 RELEASE_NAME = "RELEASE.md"
 
 
-def release_note(entry: ProgramEntry, run: CheckRun, today: str) -> str:
+def release_note(entry: ProgramEntry, run: CheckRun, today: str, waiver_note: str | None = None,
+                 waived: tuple[str, ...] = ()) -> str:
     """RELEASE.md: date, evidence item counts by kind, check summary, sources with fetch times."""
     lines = [f"# Release — {entry.id}", "", f"Date: {today}", f"Program: {entry.name_he} ({entry.name_en})",
              "Status: live", "", f"## Evidence ({len(run.items)} items)"]
     lines += [f"- {kind}: {n}" for kind, n in sorted(Counter(i.kind for i in run.items).items())]
     lines += ["", "## Checks (live)"]
-    lines += [f"- {r.name}: {'PASS' if r.passed else 'FAIL'}" for r in run.results]
+    lines += [f"- {r.name}: {'PASS' if r.passed else 'FAIL'}"
+              + (" (waived: unenforced rules only, see below)"
+                 if waived and r.name == "rules_enforced" and not r.passed else "")
+              for r in run.results]
+    if waived:
+        lines += ["", "## Waiver — unenforced rules (owner decision)", "",
+                  f"Owner decision: {waiver_note}", "",
+                  "Published with these recorded rules still unenforced (enforced_by=\"none\"); "
+                  "they are shown to users as not yet enforced, exactly as in the already-live "
+                  "mechanical degree. Shrink this list as enforcement lands:", ""]
+        lines += [f"- {problem}" for problem in waived]
     lines += ["", "## Sources"]
     latest: dict[str, datetime] = {}
     for i in run.items:
@@ -733,7 +750,7 @@ def refresh_early_index() -> Path:
     return index
 
 
-def run_publish(entry: ProgramEntry, update: bool) -> int:
+def run_publish(entry: ProgramEntry, update: bool, waive_unenforced_note: str | None = None) -> int:
     """build --live into data/ -> a full live check -> (all PASS, none SKIPPED) status "live" +
     RELEASE.md + the owner's commands, printed, never run."""
     from app.degrees import registry
@@ -767,7 +784,17 @@ def run_publish(entry: ProgramEntry, update: bool) -> int:
     print(f"[publish] {entry.id}: check --live")
     run = run_checks(entry, live=True, offline=False)
     failing = [r for r in run.results if not r.passed]
-    if failing or run.skipped or not run.passed:
+    # Owner waiver: ONLY a rules_enforced failure made solely of unenforced-rule
+    # problems (the live mechanical degree's exact state). Anything else refuses.
+    waived: tuple[str, ...] = ()
+    if (waive_unenforced_note and not run.skipped and len(failing) == 1
+            and failing[0].name == "rules_enforced" and failing[0].problems
+            and all(p.startswith("unenforced rule ") for p in failing[0].problems)):
+        waived = tuple(failing[0].problems)
+        print(f"[publish] {entry.id}: rules_enforced waived by owner decision "
+              f"({len(waived)} unenforced rules, recorded in RELEASE.md): {waive_unenforced_note}")
+        failing = []
+    if failing or run.skipped or (not run.passed and not waived):
         print(f"[publish] {entry.id}: refused — every check must PASS live:", file=sys.stderr)
         for r in failing:
             print(f"  {r.name}: FAIL ({len(r.problems)} problems)", file=sys.stderr)
@@ -782,11 +809,11 @@ def run_publish(entry: ProgramEntry, update: bool) -> int:
     release = spec_path(entry).with_name(RELEASE_NAME)
     release.parent.mkdir(parents=True, exist_ok=True)
     today = datetime.now(timezone.utc).date().isoformat()
-    release.write_bytes(release_note(entry, run, today).encode("utf-8"))  # before the status flip
+    release.write_bytes(release_note(entry, run, today, waive_unenforced_note, waived).encode("utf-8"))  # before the status flip
     registry.set_status(entry.id, "live")
     index = refresh_early_index()  # a draft's window board was kept out of the index; now it is live
     board = board_paths(entry)["board"].relative_to(ROOT).as_posix()
-    print(f"[publish] {entry.id}: every check passed; release note -> {_show(release)}; registry status -> live; "
+    print(f"[publish] {entry.id}: every check passed" + (" (rules_enforced waived, see RELEASE.md)" if waived else "") + f"; release note -> {_show(release)}; registry status -> live; "
           f"early-year index -> {_show(index)}")
     print("[publish] owner steps (not run):")
     print(f"  1. ENV_FILE=.env.local node scripts/update-board-json.mjs {entry.base} {entry.year} {board}")
@@ -1058,6 +1085,9 @@ def main(argv: list[str] | None = None) -> int:
                          "(never overwriting); runs BEFORE --apply-suggestions")
     ap.add_argument("--update", action="store_true",
                     help="publish: republish an already-live degree (needs Plan 3's impact analysis; not built yet)")
+    ap.add_argument("--waive-unenforced-rules", metavar="NOTE", default=None,
+                    help="publish: explicit owner decision note waiving ONLY a rules_enforced "
+                         "failure whose every problem is an unenforced rule (recorded in RELEASE.md)")
     init = ap.add_argument_group("init (scaffold a draft degree from the official program index)")
     init.add_argument("--institution", default="tau")
     init.add_argument("--title-he", help="the program's official Hebrew title, exactly as the index lists it")
@@ -1100,7 +1130,10 @@ def _run_command(args, entry: ProgramEntry) -> int:
             print("publish always builds and checks live (freshness must be verified) — drop --offline",
                   file=sys.stderr)
             return 2
-        return run_publish(entry, args.update)
+        if args.waive_unenforced_rules is not None and not args.waive_unenforced_rules.strip():
+            print("--waive-unenforced-rules needs the owner decision note (non-empty)", file=sys.stderr)
+            return 2
+        return run_publish(entry, args.update, args.waive_unenforced_rules)
     if args.command == "build":
         out = build(entry, args.out_dir, offline=args.offline, live=args.live)
         for key, path in out.items():

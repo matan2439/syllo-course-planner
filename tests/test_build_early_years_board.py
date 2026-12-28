@@ -21,7 +21,8 @@ def test_preview_index_is_generated_from_built_boards_without_changing_standard(
     preview = write_early_year_index(path=tmp_path / "preview.json", include_drafts=True)
     index = json.loads(preview.read_text(encoding="utf-8"))
     ee = "electrical_engineering_2027"
-    assert ee not in json.loads(standard.read_text(encoding="utf-8"))
+    # EE is live since 2026-12-28: its early courses are in the standard index.
+    assert ee in json.loads(standard.read_text(encoding="utf-8"))
     board = json.loads((ROOT / "data" / "boards" / "electrical_engineering_years_1_2_2027.json").read_text(encoding="utf-8"))
     expected = [
         {"courseId": c["course_id"], "nameHe": c["name_he"],
