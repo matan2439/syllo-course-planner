@@ -27,11 +27,12 @@ Actual offline checks on isolated facts/boards:
   board_carries_requirements, plannable.
 - FAIL: mandatory_offered (new mandatory 0581-4122 and 0581-4123 absent from
   both current program timetable and current IMS; do not substitute the
-  cancelled 0581-4117/4118), rules_enforced (14), known_gaps (6).
+  cancelled 0581-4117/4118), rules_enforced (13 after lab-window follow-up), known_gaps (6).
 - SKIPPED: live freshness, end-to-end production parity.
 - 0581-4231 and 0581-4321 are explicitly not taught in current year and
   returned not_offered. Both advanced lab alternatives have actual semester
-  A offerings; exact fourth-year-only placement not yet enforced.
+  A offerings. The generic board now projects each singular rule to fourth-year A only;
+  the deterministic planner evaluator separately rejects any other term.
 - Humanities requires three two-hour courses, but current TCID 7739's
   handbook pool differs from the committed pool. Keep the pool unpopulated
   pending scope-correct reconciliation; no shared catalog edits.
@@ -40,7 +41,12 @@ Actual offline checks on isolated facts/boards:
   treatment and weighted/weekly accounting still need clarification.
 
 Regression suite (registry, degree schema and checks, onboarding, live
-data gates and Materials draft): 168 passed. No paid inference, hosted DB,
+data gates and Materials draft): 168 passed initially. The lab-window follow-up
+passed 71 focused Python checks and 108 TypeScript tests, including actual
+planner candidate validation (either alone accepted in 4A, neither/both/wrong
+term rejected in the lab-only slice). The current energy replacement is
+0351-3311, 4 weekly hours and offered in year 3 A; the old cancelled ID is not
+imported as placeable. Historical replacement credit is still unresolved. No paid inference, hosted DB,
 production deployment or migration. This draft must not appear as a live
 planner before the rule/source blockers are resolved and a full source /
 UI / weekly schedule / exam / bidding / AI parity check passes.

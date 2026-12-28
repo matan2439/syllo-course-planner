@@ -69,3 +69,37 @@ def test_scope_and_current_offering_gate_are_honest():
         assert FACTS[cid]["offering"]["status"] == "not_offered"
     for cid in ("0581-3132", "0581-3134"):
         assert FACTS[cid]["offering"]["offered_semesters"] == ["A"]
+
+
+def test_lab_rule_projects_exact_official_window_and_alternatives():
+    from app.degrees.offering_windows import apply_offering_windows
+
+    labs = ("0581-3132", "0581-3134")
+    rules = [r.model_dump() for r in SPEC.course_rules if r.rule_id.startswith("advanced-lab-window-")]
+    assert len(rules) == 2
+    assert {tuple(r["course_ids"]) for r in rules} == {(cid,) for cid in labs}
+    assert all(r["enforced_by"] == "evaluator" and r["params"] == {"semesters": [7]}
+               for r in rules)
+    for years, expected in [((3, 4), ["year_4_semester_a"]), ((1, 2), [])]:
+        board = {"semesters": [{"semester_id": f"year_{y}_semester_{half}"}
+                                for y in years for half in ("a", "b")],
+                 "metadata": {"degree_rules": rules, "program_repository_courses": [
+                     {"course_id": cid,
+                      "offering_source_confidence": "high",
+                      "offered_in_year": FACTS[cid]["offering"]["status"] == "offered",
+                      "offered_semesters": FACTS[cid]["offering"]["offered_semesters"]}
+                     for cid in labs]}}
+        apply_offering_windows(board)
+        for row in board["metadata"]["program_repository_courses"]:
+            assert row["offering_window_semesters"] == expected
+            assert row["effective_allowed_semesters"] == expected
+
+
+def test_current_energy_replacement_is_not_historical_credit_grant():
+    current = next(m for m in SPEC.mandatory_courses if m.course_id == "0351-3311")
+    assert (current.year, current.semester) == (3, "A")
+    assert FACTS[current.course_id]["offering"]["offered_semesters"] == ["A"]
+    assert "0581-4371" not in FACTS
+    rule = next(r for r in SPEC.course_rules if r.rule_id == "energy-2026-replacement")
+    assert rule.enforced_by == "none"  # equivalent_to cannot grant replacement credit
+    assert any(g.gap_id == "elective-range-and-corrosion-replacement" for g in SPEC.known_gaps)

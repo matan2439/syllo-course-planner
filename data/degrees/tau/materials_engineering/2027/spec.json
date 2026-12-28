@@ -404,10 +404,16 @@
       "mapped_to": "mandatory_courses[0581-4132]"
     },
     "tau:7843:2026:rama:13:kurs:0581-3132": {
-      "mapped_to": "categories[advanced_lab_choice].course_ids[0581-3132]"
+      "mapped_to": [
+        "categories[advanced_lab_choice].course_ids[0581-3132]",
+        "course_rules[advanced-lab-window-0581-3132]"
+      ]
     },
     "tau:7843:2026:rama:13:kurs:0581-3134": {
-      "mapped_to": "categories[advanced_lab_choice].course_ids[0581-3134]"
+      "mapped_to": [
+        "categories[advanced_lab_choice].course_ids[0581-3134]",
+        "course_rules[advanced-lab-window-0581-3134]"
+      ]
     },
     "tau:7843:2026:rama:13:kurs:0581-3192": {
       "mapped_to": "mandatory_courses[0581-3192]"
@@ -2421,10 +2427,26 @@
       "note": "Both year-four mandatory lab listings describe one as alternative to the other, subject to places. Category min/max one captures the required choice. Enrollment depends on availability; no authorization assumed."
     },
     {
-      "rule_id": "advanced-lab-window",
+      "rule_id": "advanced-lab-window-0581-3132",
       "kind": "offering_window",
       "course_ids": [
-        "0581-3132",
+        "0581-3132"
+      ],
+      "params": {
+        "semesters": [
+          7
+        ]
+      },
+      "source_ids": [
+        "tau:7843:2026:rama:13:kurs:0581-3132"
+      ],
+      "enforced_by": "evaluator",
+      "note": "Official year 4 semester A listing, with current high-confidence semester A timetable. Evaluator rejects placements outside semester 7; generic single-course board projection further constrains legal placement. The separate mutually-exclusive rule and min/max-one category control choice. Enrollment and seats remain unverified."
+    },
+    {
+      "rule_id": "advanced-lab-window-0581-3134",
+      "kind": "offering_window",
+      "course_ids": [
         "0581-3134"
       ],
       "params": {
@@ -2433,11 +2455,10 @@
         ]
       },
       "source_ids": [
-        "tau:7843:2026:rama:13:kurs:0581-3132",
         "tau:7843:2026:rama:13:kurs:0581-3134"
       ],
-      "enforced_by": "none",
-      "note": "Both alternative laboratory listings are under year 4 semester A; offline draft repository includes both with current A offerings, but exact year-four window enforcement remains unverified."
+      "enforced_by": "evaluator",
+      "note": "Official year 4 semester A listing, with current high-confidence semester A timetable. Evaluator rejects placements outside semester 7; generic single-course board projection further constrains legal placement. The separate mutually-exclusive rule and min/max-one category control choice. Enrollment and seats remain unverified."
     },
     {
       "rule_id": "energy-2026-replacement",
