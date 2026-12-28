@@ -159,3 +159,23 @@ databases/networks/security-style area is claimed), every capability is a known
 re-listed, and topic-profile resolver selection is by registry `base` — a known
 program without a seeded catalog (CS today) or an unknown id resolves empty
 rather than falling back to the ME catalog; ME/EE selection is unchanged.
+
+### Institution and picker configuration
+
+The picker now reads active institutions from `data/config/institutions.json`.
+An optional licensed logo path is data; without it, a neutral icon is shown.
+Degree family defaults are scoped by institution, so two institutions may
+declare the same family slug independently. The selected institution filters
+the list; an invalid explicit institution does not silently show TAU.
+A build/dev/test hook generates `web/lib/shipped-program-boards.json` from
+registered board file names; it does not load or bundle board content. Run
+`node web/scripts/generate-program-board-manifest.cjs` after building boards
+and commit the small manifest alongside them. Status/preview gates still
+govern visibility.
+
+This is a picker/registry step, **not** a new institution's end-to-end release.
+Keep new institutions and degrees unpublished while institution adapters,
+course identities and foreign keys, source evidence, repository/session ID
+boundaries, and planner round-trips are tested. In particular a prefixed
+program ID is recognized by registry validation but not all runtime paths
+or Windows filesystem paths yet; no foreign program was enabled by this change.

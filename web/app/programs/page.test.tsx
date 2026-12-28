@@ -80,3 +80,10 @@ describe('/programs', () => {
     }
   })
 })
+
+it('never shows another institution under an invalid university selection', async () => {
+  render(await ProgramsPage({ searchParams: Promise.resolve({ university: 'unknown-college' }) }))
+  expect(screen.getByText('מוסד הלימודים שנבחר אינו זמין.')).toBeInTheDocument()
+  expect(screen.queryByText('הנדסה מכנית')).not.toBeInTheDocument()
+  expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/universities'])
+})

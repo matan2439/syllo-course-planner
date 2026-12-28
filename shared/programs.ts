@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import registry from '../data/config/programs.json';
-import { CATALOG_YEAR_POLICIES } from './institutions';
+import { CATALOG_YEAR_POLICIES, DEFAULT_INSTITUTION_ID } from './institutions';
 import { programIdOfBoard } from './planner/window_board';
 
 /**
@@ -34,7 +34,7 @@ export type ProgramEntry = z.infer<typeof programSchema>;
 /**
  * Parse and validate registry entries (app/degrees/registry.py validate_registry: same rules):
  * every entry is strict, an id is `[<institution>:]<base>_<year>` with year = sourceYear + 1,
- * ids are unique and every family has exactly one default entry.
+ * ids are unique and every institution-scoped family has exactly one default entry.
  */
 export function parseRegistry(programs: unknown[]): ProgramEntry[] {
   const entries = z.array(programSchema).min(1).parse(programs);
@@ -42,6 +42,7 @@ export function parseRegistry(programs: unknown[]): ProgramEntry[] {
     const cut = p.id.lastIndexOf(':');
     const prefix = cut < 0 ? '' : p.id.slice(0, cut);
     const bare = p.id.slice(cut + 1);
+    if (!prefix && p.institution !== DEFAULT_INSTITUTION_ID) throw new Error(`${p.id}: non-default institution requires an explicit id prefix`);
     if (prefix && prefix !== p.institution) throw new Error(`${p.id}: id prefix must be the institution (${p.institution})`);
     if (bare !== `${p.base}_${p.year}`) throw new Error(`${p.id}: id must be <base>_<year> (${p.base}_${p.year})`);
     if (p.year !== p.sourceYear + 1) throw new Error(`${p.id}: year (${p.year}) must be sourceYear + 1 (${p.sourceYear + 1})`);
@@ -50,7 +51,10 @@ export function parseRegistry(programs: unknown[]): ProgramEntry[] {
   const dups = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))].sort();
   if (dups.length) throw new Error(`duplicate program ids: ${dups.join(', ')}`);
   const defaults = new Map<string, number>();
-  for (const p of entries) defaults.set(p.familyId, (defaults.get(p.familyId) ?? 0) + (p.isFamilyDefault ? 1 : 0));
+  for (const p of entries) {
+    const key = `${p.institution}:${p.familyId}`;
+    defaults.set(key, (defaults.get(key) ?? 0) + (p.isFamilyDefault ? 1 : 0));
+  }
   const bad = [...defaults].filter(([, n]) => n !== 1).sort(([a], [b]) => a.localeCompare(b));
   if (bad.length) {
     throw new Error(`every family needs exactly one isFamilyDefault entry: ${bad.map(([f, n]) => `${f}=${n}`).join(', ')}`);
