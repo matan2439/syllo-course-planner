@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 import ChatText from './ChatText'
 import ProposalCard from './ProposalCard'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -81,40 +83,40 @@ const defaultSendConversation: SendConversation = (request, onProgress) => sendC
 const defaultLoadSession = (programId: string) => getPlanningSessionView({ fetchImpl: browserFetch, baseUrl: '' }, programId)
 const defaultResetSession = (programId: string) => resetPlanningSession({ fetchImpl: browserFetch, baseUrl: '' }, programId)
 
-const TOOL_LABELS: Record<string, string> = {
-  get_state: 'בדיקת מצב הלוח',
-  rank_candidates: 'דירוג חלופות',
-  get_academic_status: 'בדיקת סטטוס אקדמי',
-  get_requirements_gap: 'בדיקת פערי דרישות',
-  get_course_details: 'בדיקת פרטי קורס',
-  get_offerings: 'בדיקת היצע וסמסטרים',
-  check_prerequisites: 'בדיקת תנאי קדם',
-  validate_plan: 'אימות הטיוטה הנוכחית',
-  simulate_move: 'סימולציית העברת קורס',
-  simulate_changes: 'בדיקת שינויים בתוכנית',
-  compare_candidates: 'השוואת מועמדים',
-  explain_constraint: 'הסבר אילוץ אקדמי',
-  ask_clarification: 'שאלת המשך',
-  add_course: 'בדיקת הוספת קורס',
-  remove_course: 'בדיקת הסרת קורס',
-  move_course: 'בדיקת העברת קורס',
-  replace_course: 'בדיקת החלפת קורס',
-  finalize_plan: 'אימות התוכנית',
-  get_student_context: 'קריאת הסטטוס וההעדפות שלך',
-  search_courses: 'חיפוש קורסים בקטלוג',
-  update_preferences: 'עדכון העדפות התכנון',
-  build_plan: 'בניית טיוטה לפי כללי התואר',
-  ask_student: 'שאלת המשך',
-  submit_proposal: 'אימות והגשת ההצעה',
-  check_timetable: 'בדיקת מערכת שעות וימים פנויים',
-  highlight_element: 'סימון על המסך',
-  unlock_courses: 'שחרור קורס נעול לפי בקשתך',
-  get_course_pathway: 'בדיקת רצף הקורסים והקדמים',
-  decide_on_suggestions: 'רישום החלטתך על ההצעות',
-  update_planning_profile: 'עדכון סדרי העדיפויות שלך',
-  record_completed_courses: 'רישום הקורסים שהשלמת',
-  get_course_syllabus: 'קריאת הסילבוס',
-  get_course_grades: 'בדיקת ציונים היסטוריים',
+const TOOL_LABELS: Record<string, { he: string; en: string }> = {
+  get_state: { he: 'בדיקת מצב הלוח', en: 'Checking the board' },
+  rank_candidates: { he: 'דירוג חלופות', en: 'Ranking alternatives' },
+  get_academic_status: { he: 'בדיקת סטטוס אקדמי', en: 'Checking academic status' },
+  get_requirements_gap: { he: 'בדיקת פערי דרישות', en: 'Checking requirement gaps' },
+  get_course_details: { he: 'בדיקת פרטי קורס', en: 'Checking course details' },
+  get_offerings: { he: 'בדיקת היצע וסמסטרים', en: 'Checking offerings and semesters' },
+  check_prerequisites: { he: 'בדיקת תנאי קדם', en: 'Checking prerequisites' },
+  validate_plan: { he: 'אימות הטיוטה הנוכחית', en: 'Validating the current draft' },
+  simulate_move: { he: 'סימולציית העברת קורס', en: 'Simulating a course move' },
+  simulate_changes: { he: 'בדיקת שינויים בתוכנית', en: 'Checking plan changes' },
+  compare_candidates: { he: 'השוואת מועמדים', en: 'Comparing candidates' },
+  explain_constraint: { he: 'הסבר אילוץ אקדמי', en: 'Explaining an academic constraint' },
+  ask_clarification: { he: 'שאלת המשך', en: 'Follow-up question' },
+  add_course: { he: 'בדיקת הוספת קורס', en: 'Checking adding a course' },
+  remove_course: { he: 'בדיקת הסרת קורס', en: 'Checking removing a course' },
+  move_course: { he: 'בדיקת העברת קורס', en: 'Checking moving a course' },
+  replace_course: { he: 'בדיקת החלפת קורס', en: 'Checking replacing a course' },
+  finalize_plan: { he: 'אימות התוכנית', en: 'Validating the plan' },
+  get_student_context: { he: 'קריאת הסטטוס וההעדפות שלך', en: 'Reading your status and preferences' },
+  search_courses: { he: 'חיפוש קורסים בקטלוג', en: 'Searching the course catalog' },
+  update_preferences: { he: 'עדכון העדפות התכנון', en: 'Updating planning preferences' },
+  build_plan: { he: 'בניית טיוטה לפי כללי התואר', en: 'Building a draft per degree rules' },
+  ask_student: { he: 'שאלת המשך', en: 'Follow-up question' },
+  submit_proposal: { he: 'אימות והגשת ההצעה', en: 'Validating and submitting the proposal' },
+  check_timetable: { he: 'בדיקת מערכת שעות וימים פנויים', en: 'Checking timetable and free days' },
+  highlight_element: { he: 'סימון על המסך', en: 'Highlighting on screen' },
+  unlock_courses: { he: 'שחרור קורס נעול לפי בקשתך', en: 'Unlocking a course at your request' },
+  get_course_pathway: { he: 'בדיקת רצף הקורסים והקדמים', en: 'Checking course sequence and prerequisites' },
+  decide_on_suggestions: { he: 'רישום החלטתך על ההצעות', en: 'Recording your decision on the suggestions' },
+  update_planning_profile: { he: 'עדכון סדרי העדיפויות שלך', en: 'Updating your priorities' },
+  record_completed_courses: { he: 'רישום הקורסים שהשלמת', en: 'Recording your completed courses' },
+  get_course_syllabus: { he: 'קריאת הסילבוס', en: 'Reading the syllabus' },
+  get_course_grades: { he: 'בדיקת ציונים היסטוריים', en: 'Checking historical grades' },
 }
 
 export default function AcademicAgentConversation({
@@ -174,6 +176,7 @@ export default function AcademicAgentConversation({
   /** 409 ACADEMIC_CONTEXT_MISSING (e.g. the owner changed): the parent reloads the planning context. */
   onAcademicContextMissing?: () => void
 }) {
+  const { t, locale, dir } = useLocale()
   const aiAccess = useAiAccess()
   const { refreshCreditBalance } = useAuth()
   const [transcript, setTranscript] = useState<ConversationTurn[]>([])
@@ -295,7 +298,7 @@ export default function AcademicAgentConversation({
       }
       if (response.outcome !== 'assistant_unavailable') {
         const steps = [...new Set(response.events.flatMap((event) =>
-          event.type === 'tool_status' && event.status !== 'started' ? [TOOL_LABELS[event.tool] ?? 'בדיקה אקדמית'] : []))]
+          event.type === 'tool_status' && event.status !== 'started' ? [TOOL_LABELS[event.tool]?.[locale] ?? t('בדיקה אקדמית', 'Academic check')] : []))]
         // Elements the co-pilot pointed at: a "show me" chip each; the first one that is reachable
         // without leaving this chat (not in the catalog tab, not on a phone) is shown right away.
         const highlights = response.events.flatMap((event) => event.type === 'ui_highlight' ? [{ target: event.target, label_he: event.label_he }] : [])
@@ -318,9 +321,9 @@ export default function AcademicAgentConversation({
         setContextConflict(true)
         if (caught.code === 'ACADEMIC_CONTEXT_MISSING') onAcademicContextMissing?.()
       } else if (caught instanceof ConversationRefusedError) {
-        setError(`${caught.messageHe} הלוח הנוכחי לא השתנה.`)
+        setError(`${caught.messageHe} ${t('הלוח הנוכחי לא השתנה.', "Your current board hasn't changed.")}`)
       } else {
-        setError('שליחת ההודעה נכשלה. הלוח הנוכחי לא השתנה.')
+        setError(t('שליחת ההודעה נכשלה. הלוח הנוכחי לא השתנה.', "Sending the message failed. Your current board hasn't changed."))
       }
     } finally {
       setPending(false)
@@ -358,7 +361,7 @@ export default function AcademicAgentConversation({
     {/* flex-1 + min-h-0 (not just h-full): the proposal panel is a flex sibling
         below the chat, so the chat must share the bounded panel height with it
         instead of demanding 100% and pushing the composer out of view. */}
-    <div dir="rtl" data-testid="academic-agent-conversation" className="flex h-full min-h-0 flex-1 flex-col">
+    <div dir={dir} data-testid="academic-agent-conversation" className="flex h-full min-h-0 flex-1 flex-col">
       <Card className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex items-center gap-2">
@@ -369,30 +372,30 @@ export default function AcademicAgentConversation({
             </svg>
           </span>
           <div>
-            <h2 className="text-sm font-bold tracking-tight">עוזר התכנון</h2>
-            <p className="text-[11px] text-[var(--text-muted)]">בודק כל שינוי מול כללי התואר · רק אתם מחילים</p>
+            <h2 className="text-sm font-bold tracking-tight">{t('עוזר התכנון', 'Planning assistant')}</h2>
+            <p className="text-[11px] text-[var(--text-muted)]">{t('בודק כל שינוי מול כללי התואר · רק אתם מחילים', 'Checks every change against degree rules · only you apply')}</p>
           </div>
         </div>
         {transcript.length > 0 && (
           <button type="button" onClick={restartConversation} disabled={pending}
             className="rounded-full px-3 py-1 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--purple)]/10 hover:text-[var(--purple)] disabled:opacity-50">
-            ＋ שיחה חדשה
+            {t('＋ שיחה חדשה', '＋ New conversation')}
           </button>
         )}
       </header>
       <div
         data-testid="academic-agent-board-context"
-        aria-label="הקשר הלוח של העוזר"
+        aria-label={t('הקשר הלוח של העוזר', 'Assistant board context')}
         className="sr-only"
       >
-        <span>לוח התוכנית הנוכחי</span>
-        <span>• {boardVersion ? 'גרסה שמורה' : 'לפני שמירה אישית'}</span>
-        <span>• הצעה לא משנה את הלוח</span>
+        <span>{t('לוח התוכנית הנוכחי', 'Current plan board')}</span>
+        <span>• {boardVersion ? t('גרסה שמורה', 'Saved version') : t('לפני שמירה אישית', 'Before personal save')}</span>
+        <span>• {t('הצעה לא משנה את הלוח', "A proposal doesn't change the board")}</span>
       </div>
 
       {preferenceContent && (
         <section
-          aria-label="מידע שהעוזר צריך לדעת"
+          aria-label={t('מידע שהעוזר צריך לדעת', 'Information the assistant needs')}
           data-testid="academic-agent-context"
           className="border-b border-[var(--border)] px-4 py-2"
         >
@@ -402,13 +405,13 @@ export default function AcademicAgentConversation({
 
       <div
         role="log"
-        aria-label="תמליל שיחה עם עוזר התכנון"
+        aria-label={t('תמליל שיחה עם עוזר התכנון', 'Conversation with the planning assistant')}
         aria-live="polite"
         className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4"
       >
         {resumed && transcript.length > 0 && (
           <details data-testid="academic-agent-resumed" className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
-            <summary className="cursor-pointer select-none font-medium">ממשיכים מהשיחה הקודמת{resumed.directions.length ? ` · ${resumed.directions.join(', ')}` : ''}</summary>
+            <summary className="cursor-pointer select-none font-medium">{t('ממשיכים מהשיחה הקודמת', 'Continuing from the previous conversation')}{resumed.directions.length ? ` · ${resumed.directions.join(', ')}` : ''}</summary>
             {resumed.decisions.length > 0 && (
               <ul className="mt-1.5 flex flex-col gap-0.5 text-[var(--text-muted)]">
                 {resumed.decisions.map((decision) => <li key={decision}>• {decision}</li>)}
@@ -424,24 +427,24 @@ export default function AcademicAgentConversation({
                 <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
               </svg>
             </span>
-            <p className="text-sm font-semibold">איך אפשר לעזור בתכנון התואר?</p>
-            <p className="text-xs text-[var(--text-muted)]">אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.</p>
+            <p className="text-sm font-semibold">{t('איך אפשר לעזור בתכנון התואר?', 'How can I help plan your degree?')}</p>
+            <p className="text-xs text-[var(--text-muted)]">{t('אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.', 'You can start right away — the assistant will build a plan that meets degree rules using sensible defaults. The detailed preferences above are optional and collapsed.')}</p>
             {/* Light intake by default: one prominent skip straight to building.
                 The exact phrase is what the server instructions map to intake_skip. */}
             <button type="button" disabled={blocked} onClick={() => void submit('רק תבנה לי תוכנית')}
               className="rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
-              רק תבנה לי תוכנית
+              {t('רק תבנה לי תוכנית', 'Just build me a plan')}
             </button>
             <div className="flex flex-wrap justify-center gap-2">
               {[
-                'סיימתי את שנים א׳–ב׳. תבנה לי תוכנית',
-                'מה עוד חסר לי כדי לסיים את התואר?',
-                'אני רוצה עד 20 שעות שבועיות בכל סמסטר',
-                'אילו קורסי בחירה בבקרה ורובוטיקה יש?',
+                { he: 'סיימתי את שנים א׳–ב׳. תבנה לי תוכנית', en: "I've finished years 1–2. Build me a plan" },
+                { he: 'מה עוד חסר לי כדי לסיים את התואר?', en: 'What else do I need to finish the degree?' },
+                { he: 'אני רוצה עד 20 שעות שבועיות בכל סמסטר', en: 'I want up to 20 weekly hours per semester' },
+                { he: 'אילו קורסי בחירה בבקרה ורובוטיקה יש?', en: 'What electives are there in control and robotics?' },
               ].map((prompt) => (
-                <button key={prompt} type="button" disabled={blocked} onClick={() => void submit(prompt)}
+                <button key={prompt.he} type="button" disabled={blocked} onClick={() => void submit(prompt.he)}
                   className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] disabled:opacity-50">
-                  {prompt}
+                  {t(prompt.he, prompt.en)}
                 </button>
               ))}
             </div>
@@ -449,7 +452,7 @@ export default function AcademicAgentConversation({
         ) : transcript.map((turn, index) => turn.role === 'user' ? (
           <div key={`user-${index}`} className="flex justify-end">
             <p className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-md bg-[var(--purple)]/15 px-3.5 py-2 text-sm">
-              <span className="sr-only">אתם: </span>{turn.text}
+              <span className="sr-only">{t('אתם: ', 'You: ')}</span>{turn.text}
             </p>
           </div>
         ) : (
@@ -464,16 +467,16 @@ export default function AcademicAgentConversation({
               {(turnMeta[index]?.steps.length ?? 0) > 0 && (
                 <details className="group text-xs text-[var(--text-muted)]">
                   <summary className="cursor-pointer select-none list-none hover:text-[var(--text)]">
-                    ✓ {turnMeta[index].steps.length} בדיקות מול כללי התואר <span className="group-open:hidden">▾</span><span className="hidden group-open:inline">▴</span>
+                    {t(`✓ ${turnMeta[index].steps.length} בדיקות מול כללי התואר`, `✓ ${turnMeta[index].steps.length} checks against degree rules`)} <span className="group-open:hidden">▾</span><span className="hidden group-open:inline">▴</span>
                   </summary>
-                  <ul aria-label="שלבי כלי הסוכן" className="mt-1.5 flex flex-col gap-0.5 border-r-2 border-[var(--border)] pr-3">
+                  <ul aria-label={t('שלבי כלי הסוכן', 'Agent tool steps')} className="mt-1.5 flex flex-col gap-0.5 border-r-2 border-[var(--border)] pr-3">
                     {turnMeta[index].steps.map((step) => <li key={step}>{step}</li>)}
                   </ul>
                 </details>
               )}
-              <div><span className="sr-only">העוזר: </span><ChatText text={turn.text} /></div>
+              <div><span className="sr-only">{t('העוזר: ', 'Assistant: ')}</span><ChatText text={turn.text} /></div>
               {(turnMeta[index]?.recorded?.length ?? 0) > 0 && (
-                <ul data-testid="academic-agent-recorded" aria-label="מה נרשם מהשיחה" className="flex flex-col gap-0.5 text-xs text-[var(--text-muted)]">
+                <ul data-testid="academic-agent-recorded" aria-label={t('מה נרשם מהשיחה', 'Recorded from the conversation')} className="flex flex-col gap-0.5 text-xs text-[var(--text-muted)]">
                   {turnMeta[index].recorded!.map((line) => (
                     <li key={line}><span aria-hidden="true">✓ </span>{formatAssistantMessage(line, courseNameById)}</li>
                   ))}
@@ -485,11 +488,11 @@ export default function AcademicAgentConversation({
                 </p>
               )}
               {(turnMeta[index]?.highlights?.length ?? 0) > 0 && (
-                <div role="group" aria-label="הצגה על המסך" className="flex flex-wrap gap-1.5">
+                <div role="group" aria-label={t('הצגה על המסך', 'Show on screen')} className="flex flex-wrap gap-1.5">
                   {turnMeta[index].highlights!.map((item) => (
                     <button key={item.target} type="button" onClick={() => void highlightElement(item.target)}
                       className="max-w-full truncate rounded-full border border-[var(--purple)]/50 px-3 py-1 text-xs text-[var(--purple-strong)] transition-colors hover:bg-[var(--purple)]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
-                      <span aria-hidden="true">◎ </span>הצג במסך: {item.label_he}
+                      <span aria-hidden="true">◎ </span>{t(`הצג במסך: ${item.label_he}`, `Show on screen: ${item.label_he}`)}
                     </button>
                   ))}
                 </div>
@@ -514,8 +517,8 @@ export default function AcademicAgentConversation({
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <p className="text-xs text-[var(--text-muted)]">
-                {currentStep ? `${TOOL_LABELS[currentStep.tool] ?? 'בדיקה אקדמית'}…` : 'בודק את התוכנית…'}
-                {doneSteps > 0 && <span className="mr-1 opacity-70">({doneSteps} בדיקות הושלמו)</span>}
+                {currentStep ? `${TOOL_LABELS[currentStep.tool]?.[locale] ?? t('בדיקה אקדמית', 'Academic check')}…` : t('בודק את התוכנית…', 'Checking the plan…')}
+                {doneSteps > 0 && <span className="mr-1 opacity-70">{t(`(${doneSteps} בדיקות הושלמו)`, `(${doneSteps} checks completed)`)}</span>}
               </p>
               {live?.text && (
                 <div>
@@ -529,12 +532,12 @@ export default function AcademicAgentConversation({
 
         {readiness && (readiness.clarification_required || readiness.ready_to_plan) && readiness.clarification_required && (
           <p data-testid="academic-agent-readiness" role="status" className="rounded-lg border border-amber-500/40 bg-amber-500/5 px-3 py-2 text-xs">
-            <strong>עדיין לא ניתן לבנות חלופות</strong> — נדרש מידע אקדמי נוסף לפני בניית מערכת.
+            <strong>{t('עדיין לא ניתן לבנות חלופות', "Can't build alternatives yet")}</strong> — {t('נדרש מידע אקדמי נוסף לפני בניית מערכת.', 'more academic information is needed before building a schedule.')}
           </p>
         )}
 
         {clarificationEvents.map((event, index) => event.type === 'clarification' ? (
-          <section key={`${event.question_he}-${index}`} role="group" aria-label="שאלת המשך מהעוזר האקדמי" className="mr-8 flex flex-col gap-2">
+          <section key={`${event.question_he}-${index}`} role="group" aria-label={t('שאלת המשך מהעוזר האקדמי', 'Follow-up question from the academic assistant')} className="mr-8 flex flex-col gap-2">
             {!transcript.some((turn) => turn.role === 'assistant' && turn.text.includes(event.question_he)) && (
               <p className="text-sm">{event.question_he}</p>
             )}
@@ -598,12 +601,12 @@ export default function AcademicAgentConversation({
 
         {canOfferBuild && (
           <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200">
-            יש לסוכן מספיק מידע כדי להכין חלופות חוקיות. אפשר לבקש ממנו לבנות עכשיו.
+            {t('יש לסוכן מספיק מידע כדי להכין חלופות חוקיות. אפשר לבקש ממנו לבנות עכשיו.', 'The agent has enough information to prepare valid alternatives. You can ask it to build now.')}
           </p>
         )}
         {!conversationReady && (
           <p role="status" aria-live="polite" className="text-xs text-[var(--text-muted)]">
-            טוען את ההקשר האקדמי המאובטח לפני פתיחת השיחה…
+            {t('טוען את ההקשר האקדמי המאובטח לפני פתיחת השיחה…', 'Loading your secure academic context before opening the conversation…')}
           </p>
         )}
         {unavailable && <p role="alert" className="rounded-lg border border-amber-500/40 px-3 py-2 text-sm text-amber-700 dark:text-amber-300">{lastResponse.message_he}</p>}
@@ -613,13 +616,13 @@ export default function AcademicAgentConversation({
 
       <form onSubmit={(event) => { event.preventDefault(); void submit(draft) }} className="shrink-0 space-y-2 border-t border-[var(--border)] p-3">
         <AiAccessNotice access={aiAccess} />
-        <label htmlFor="academic-agent-message" className="sr-only">הודעה לעוזר האקדמי</label>
+        <label htmlFor="academic-agent-message" className="sr-only">{t('הודעה לעוזר האקדמי', 'Message to the academic assistant')}</label>
         <div className="flex items-end gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 focus-within:border-[var(--purple)]/60">
           <textarea
             ref={composerRef}
             id="academic-agent-message"
             name="academic-agent-message"
-            aria-label="הודעה לעוזר האקדמי"
+            aria-label={t('הודעה לעוזר האקדמי', 'Message to the academic assistant')}
             rows={1}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -630,10 +633,10 @@ export default function AcademicAgentConversation({
               }
             }}
             disabled={blocked}
-            placeholder={pending ? 'העוזר עובד…' : 'כתבו הודעה… (Shift+Enter לשורה חדשה)'}
+            placeholder={pending ? t('העוזר עובד…', 'Assistant is working…') : t('כתבו הודעה… (Shift+Enter לשורה חדשה)', 'Write a message… (Shift+Enter for a new line)')}
             className="max-h-40 min-h-[1.5rem] flex-1 resize-none bg-transparent text-sm leading-6 outline-none placeholder:text-[var(--text-muted)]"
           />
-          <button type="submit" aria-label="שלח לעוזר" disabled={blocked || !draft.trim()}
+          <button type="submit" aria-label={t('שלח לעוזר', 'Send to assistant')} disabled={blocked || !draft.trim()}
             className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--purple-strong)] text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
             <span aria-hidden="true" className="text-base leading-none">↑</span>
           </button>
@@ -643,13 +646,13 @@ export default function AcademicAgentConversation({
             {canOfferBuild && (
               <button type="button" disabled={blocked} onClick={() => void submit('בנה לי חלופות חוקיות')}
                 className="rounded-full border border-[var(--purple)]/60 px-4 py-1.5 text-xs font-semibold text-[var(--purple)] hover:bg-[var(--purple)]/10 disabled:opacity-50">
-                בנה חלופות
+                {t('בנה חלופות', 'Build alternatives')}
               </button>
             )}
             {contextConflict && (
               <button type="button" onClick={restartConversation}
                 className="rounded-full border border-red-500/40 px-4 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300">
-                התחל שיחה חדשה
+                {t('התחל שיחה חדשה', 'Start a new conversation')}
               </button>
             )}
           </div>

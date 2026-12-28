@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import type { RequirementsVM } from '../../../lib/requirements'
-import { categoryAccentColor } from '../../courses/components/course-category'
+import { categoryAccentColor, categoryTitle } from '../../courses/components/course-category'
 import { useLocale } from '../../locale/LocaleProvider'
 import { useDismissOnOutside } from '../../shell/use-dismiss-on-outside'
 import type { QuotaBreakdown, QuotaOverflowBreakdown } from '../lib/quota-overflow'
@@ -25,7 +25,7 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
   /** @deprecated Overflow-only breakdown; prefer quotaBreakdown. */
   quotaOverflow?: QuotaOverflowBreakdown | null
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
@@ -98,7 +98,7 @@ export default function ProgressBadge({ requirements, completedHours = 0, catego
               return (
                 <li key={c.id} className="flex items-center gap-2 text-xs">
                   <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: categoryAccentColor(c.id) }} />
-                  <span className="min-w-0 flex-1 leading-snug">{c.title}</span>
+                  <span className="min-w-0 flex-1 leading-snug">{categoryTitle(c.id, c.title, locale)}</span>
                   {progress && <span className="shrink-0 tabular-nums text-[var(--text-muted)]">{progress.hours} {t('ש״ש', 'weekly hours')}</span>}
                   <span className={`shrink-0 tabular-nums font-medium ${done ? 'text-emerald-500' : c.minCourses > 0 ? 'text-amber-500' : 'text-[var(--text-muted)]'}`}>
                     {done && <span className="sr-only">{t('הושלם ', 'Completed ')}</span>}

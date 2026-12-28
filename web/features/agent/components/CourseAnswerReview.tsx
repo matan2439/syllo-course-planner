@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../../locale/LocaleProvider'
+
 import { useState } from 'react'
 import { rankCourseMatches } from '../../../../shared/search/course-name-match'
 
@@ -34,6 +36,7 @@ export default function CourseAnswerReview({ review, names, scopes, disabled, on
    * become `ready` (e.g. no offered scope covers an "except X" course). */
   onSendRaw?: () => void
 }) {
+  const { t } = useLocale()
   const [scopeId, setScopeId] = useState('')
   const [queries, setQueries] = useState(review.queries)
   const [choices, setChoices] = useState<Record<number, string>>({})
@@ -49,49 +52,49 @@ export default function CourseAnswerReview({ review, names, scopes, disabled, on
 
   return (
     <fieldset disabled={disabled} className="mt-3 min-w-0 space-y-3 rounded-xl border border-[var(--purple)]/40 p-3">
-      <legend className="px-1 text-sm font-semibold">נבדוק יחד שהבנתי נכון</legend>
+      <legend className="px-1 text-sm font-semibold">{t('נבדוק יחד שהבנתי נכון', "Let's check I understood correctly")}</legend>
       <p className="text-sm break-words">{review.text}</p>
-      <p className="text-xs text-[var(--text-muted)]">זו רשימה לבדיקה בלבד. שום קורס לא יירשם כהושלם לפני האישור שלך.</p>
+      <p className="text-xs text-[var(--text-muted)]">{t('זו רשימה לבדיקה בלבד. שום קורס לא יירשם כהושלם לפני האישור שלך.', 'This list is for review only. No course will be recorded as completed before you confirm.')}</p>
       {review.except && (
-        <label className="block space-y-1 text-sm">לאיזו קבוצת קורסים התכוונת?
+        <label className="block space-y-1 text-sm">{t('לאיזו קבוצת קורסים התכוונת?', 'Which group of courses did you mean?')}
           <select className={controlClass} value={scopeId} onChange={(event) => setScopeId(event.target.value)}>
-            <option value="">בחרו קבוצה — ללא ניחוש</option>
+            <option value="">{t('בחרו קבוצה — ללא ניחוש', 'Choose a group — no guessing')}</option>
             {scopes.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.courseIds.length})</option>)}
           </select>
         </label>
       )}
       {queries.map((query, index) => (
         <div key={index} className="space-y-1">
-          <label className="block text-xs">{review.except ? 'חיפוש קורס שלא הושלם' : 'חיפוש שם הקורס'} {index + 1}
+          <label className="block text-xs">{review.except ? t('חיפוש קורס שלא הושלם', 'Search for a course not completed') : t('חיפוש שם הקורס', 'Search course name')} {index + 1}
             <input className={controlClass} value={query} onChange={(event) => {
               setQueries((items) => items.map((item, i) => i === index ? event.target.value : item))
               setChoices((items) => { const next = { ...items }; delete next[index]; return next })
             }} />
           </label>
-          {matches[index].length === 0 ? <p role="status" className="text-xs">לא נמצאה התאמה. נסו חלק אחר מהשם, או חזרו לשיחה.</p> : (
-            <label className="block text-xs">איזה קורס הוא „{query}”?
+          {matches[index].length === 0 ? <p role="status" className="text-xs">{t('לא נמצאה התאמה. נסו חלק אחר מהשם, או חזרו לשיחה.', 'No match found. Try another part of the name, or go back to the conversation.')}</p> : (
+            <label className="block text-xs">{t(`איזה קורס הוא „${query}”?`, `Which course is “${query}”?`)}
               <select className={controlClass} value={chosen[index]} onChange={(event) => setChoices((items) => ({ ...items, [index]: event.target.value }))}>
-                <option value="">בחרו את הקורס המתאים</option>
+                <option value="">{t('בחרו את הקורס המתאים', 'Choose the matching course')}</option>
                 {matches[index].map(({ item: [id, name] }) => <option key={id} value={id}>{name} ({id})</option>)}
               </select>
             </label>
           )}
         </div>
       ))}
-      {review.except && scope && resolved && !inScope && <p role="status" className="text-xs">אחד הקורסים שהוחרגו אינו בקבוצה שנבחרה. בחרו קבוצה או קורס אחר.</p>}
+      {review.except && scope && resolved && !inScope && <p role="status" className="text-xs">{t('אחד הקורסים שהוחרגו אינו בקבוצה שנבחרה. בחרו קבוצה או קורס אחר.', "One of the excluded courses isn't in the chosen group. Choose another group or course.")}</p>}
       {ready && <div className="text-sm">
-        <p className="font-semibold">לאישור שלך: {ids.length} קורסים</p>
-        <ul aria-label="הרשימה שתישלח לעוזר" className="max-h-44 overflow-y-auto space-y-1 py-2">
+        <p className="font-semibold">{t(`לאישור שלך: ${ids.length} קורסים`, `For your confirmation: ${ids.length} courses`)}</p>
+        <ul aria-label={t('הרשימה שתישלח לעוזר', 'List to be sent to the assistant')} className="max-h-44 overflow-y-auto space-y-1 py-2">
           {ids.map((id) => <li key={id}>{names[id] ?? id}</li>)}
         </ul>
       </div>}
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={!ready} onClick={() => onConfirm(ids, `${review.text}\nאישור הרשימה: ${ids.length ? ids.map((id) => names[id] ?? id).join(', ') : 'אין קורסים'}`)}
-          className="min-h-11 rounded-full bg-[var(--purple-strong)] px-4 text-sm text-white disabled:opacity-50">אישור הרשימה ושליחה לעוזר</button>
-        <button type="button" onClick={onCancel} className="min-h-11 rounded-full border border-[var(--border)] px-4 text-sm">חזרה לשיחה</button>
+          className="min-h-11 rounded-full bg-[var(--purple-strong)] px-4 text-sm text-white disabled:opacity-50">{t('אישור הרשימה ושליחה לעוזר', 'Confirm list and send to assistant')}</button>
+        <button type="button" onClick={onCancel} className="min-h-11 rounded-full border border-[var(--border)] px-4 text-sm">{t('חזרה לשיחה', 'Back to conversation')}</button>
         {onSendRaw && (
           <button type="button" onClick={onSendRaw} className="min-h-11 rounded-full border border-dashed border-[var(--border)] px-4 text-sm text-[var(--text-muted)]">
-            שליחה כטקסט חופשי בכל זאת
+            {t('שליחה כטקסט חופשי בכל זאת', 'Send as free text anyway')}
           </button>
         )}
       </div>

@@ -9,8 +9,10 @@ import { PROGRAM_REGISTRY, isServableProgramId, type ProgramEntry } from '../../
 export type ProgramVM = {
   id: string
   name: string
+  nameEn: string
   track: string | null
   year: string
+  yearEn: string
   description: string
   boardJsonFile: string
   status: ProgramEntry['status']
@@ -38,6 +40,7 @@ export function isProgramAvailable(id: string | undefined): boolean {
 export type ProgramFamilyVM = {
   id: string
   name: string
+  nameEn: string
   track: string | null
   description: string
   defaultProgram: ProgramVM
@@ -48,8 +51,10 @@ function toVM(e: ProgramEntry): ProgramVM {
   return {
     id: e.id,
     name: e.nameHe,
+    nameEn: e.nameEn,
     track: e.track,
     year: e.yearLabelHe,
+    yearEn: String(e.year),
     description: e.descriptionHe,
     boardJsonFile: e.boardJsonFile,
     status: e.status,
@@ -71,6 +76,7 @@ const FAMILIES: ProgramFamilyVM[] = (() => {
     out.push({
       id: familyId,
       name: def.nameHe,
+      nameEn: def.nameEn,
       track: def.track,
       description: def.familyDescriptionHe,
       defaultProgram: PROGRAMS[def.id],
