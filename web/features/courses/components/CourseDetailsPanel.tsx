@@ -68,6 +68,14 @@ export default function CourseDetailsPanel({
 
   if (!course || typeof document === 'undefined') return null
 
+  // The course card's filter metadata may have no assessment (especially a
+  // mandatory course on the board). Show separately only verified source-scoped
+  // assessment facts for this same card, never an unscoped/current-group claim.
+  const officialAssessment = insights.status === 'ready' && insights.data.course_id === course.id
+    ? insights.data.syllabus?.board : null
+  const scopedAssessment = officialAssessment?.assessment_scope && officialAssessment.assessment_he &&
+    officialAssessment.url && officialAssessment.url === course.syllabusUrl ? officialAssessment : null
+
   // Escape transformed/scrolling drawers and stay above their sticky controls.
   return createPortal(
     <div
@@ -190,6 +198,13 @@ export default function CourseDetailsPanel({
           <Field label={t('נתונים ששימשו לסינון במאגר', 'Evidence used by repository filters')}>
             <RepositoryCourseEvidence course={course} detailed />
           </Field>
+
+          {scopedAssessment && (
+            <Field label={t('הערכה במקור הרשמי המקושר', 'Assessment in the linked official source')}>
+              <p className="text-[var(--text-muted)]">{scopedAssessment.assessment_he}</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('אין בכך אישור להרכב הציון או לקבוצות אחרות.', 'This does not confirm grading weights or other groups.')}</p>
+            </Field>
+          )}
 
           {programId && <CourseGradesSection key={`grades-${course.id}`} insights={insights} />}
           <CourseNotesSection key={`notes-${course.id}`} courseId={course.id} />

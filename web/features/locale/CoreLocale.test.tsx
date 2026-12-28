@@ -43,3 +43,9 @@ test('loading state follows the selected language', () => {
   expect(screen.getByRole('region', { name: 'Current plan' })).toBeInTheDocument()
   expect(screen.getByRole('status')).toHaveTextContent('Loading your current plan')
 })
+
+test('English mode shows the English program name in the shell chip', () => {
+  localStorage.setItem(LOCALE_STORAGE_KEY, 'en')
+  render(<LocaleProvider><ProductShell programId="mechanical_engineering_2027"><p>Content</p></ProductShell></LocaleProvider>)
+  expect(screen.getByRole('link', { name: /Mechanical Engineering · 2027\. Change program/ })).toBeInTheDocument()
+})

@@ -44,36 +44,23 @@ KNOWN_NO_COMMITTED_DATA = {
     "mechanical_engineering_biomedical_track_2025",
 }
 
-# Mandatory courses with no assessment information on either board. Reality check:
-# assessment_type is an AI-only field and is null everywhere today (pinned as such by
-# test_pdf_program.py), so the assessment datum that exists is the syllabus text
-# (syllabus_assessment_he). The main (Years 3-4) board carries it for every mandatory
-# course; the Years 1-2 board builder carries no syllabus/assessment fields for its
-# mandatory courses, so they are missing it unless evidence already in the repo fills
-# them: 0509-1815 and 0581-1111 were closed that way on 2026-12-21 (same-course
-# records in the electrical-engineering boards, sourced from the official TAU 2026
-# syllabus pages; curation overlay keeps them across rebuilds). The remaining 21 have
-# no assessment evidence anywhere in the repo -- see docs/data-gaps.md for what closes
-# each. Shrink as early-years enrichment lands; do not add courses here to silence a
-# regression on the main board.
+# Mandatory courses still without assessment information on either board.
+# Eight public syllabus pages reverified for exact group 01, year 2026/27 and
+# matching placed term on 2026-12-28: three ME and five EE. No grading weights,
+# other-group applicability, or unmatched term assertions were inferred.
+# Other EE legacy curation remains archived pending term/group review.
 KNOWN_MANDATORY_WITHOUT_ASSESSMENT = {
-    # EE went live 2026-12-28 (owner waiver on unenforced rules, RELEASE.md):
-    # the Years 1-2 board carries no assessment fields (same root cause as ME)
-    # plus 0512-3513/0512-3561 on the main board; 7 of 29 mandatory carry
-    # syllabus_assessment_he. Pins moved here from test_ee_live_gate_readiness.py.
     "electrical_engineering_2027": {
-        "0509-1117", "0509-1118", "0509-1724", "0509-1745", "0509-1746",
-        "0509-1747", "0509-1820", "0509-1829", "0509-1834", "0509-2801",
-        "0509-2843", "0509-2844", "0509-2846", "0512-2508", "0512-2510",
+        "0509-1117", "0509-1745", "0509-1746", "0509-1747", "0509-1829",
+        "0509-1834", "0509-2844", "0509-2846", "0512-2508", "0512-2510",
         "0512-2525", "0512-2532", "0512-2830", "0512-2832", "0512-2835",
         "0512-3513", "0512-3561",
     },
     "mechanical_engineering_2027": {
         "0509-1624", "0509-1645", "0509-1646", "0509-1647",
         "0509-1829", "0509-1834", "0509-2805", "0509-2843", "0509-2844",
-        "0509-2846", "0512-1205", "0542-1510", "0542-1800", "0542-1810",
-        "0542-1820", "0542-1821", "0542-2110", "0542-2200", "0542-2600",
-        "0542-3804", "0581-1132",
+        "0509-2846", "0512-1205", "0542-1800", "0542-1821",
+        "0542-2110", "0542-2200", "0542-2600", "0542-3804", "0581-1132",
     },
 }
 
