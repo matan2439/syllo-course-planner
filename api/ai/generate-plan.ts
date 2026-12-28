@@ -33,6 +33,8 @@ import { z } from 'zod';
 import { parseProgramVersionId, queryBoardJson } from '../board';
 import { completedCategoryCountsFromContext } from './requirements_recompute';
 import { buildConstraintModel, planContextToState } from './planner_model';
+import { BME_TRACK_CATALOG_KEY, bmeTrackChoiceSnapshotSchema, isBmeDegreePreview, type BmeTrackChoiceSnapshot } from '../../shared/planner/bme-track-choice';
+import { loadBmeTrackChoice } from './bme_track_choice';
 import { loadLocalBoardJson } from './board_loader';
 import { isServableProgramId } from '../../shared/programs';
 import { PlannerWorker } from './planner_worker';
@@ -299,6 +301,8 @@ function withGatewayAssessmentExclusions(board: any, ctx: any, prefs: Preference
 }
 
 export interface BuildModelAiOptions {
+  /** Server-loaded, revisioned hidden preview choice. Never taken from request preferences. */
+  bmeTrackChoice?: BmeTrackChoiceSnapshot | null;
   /**
    * This model produces/validates a NEW AI proposal: verified official
    * prerequisites block (with official-data exceptions disclosed), snapshot
@@ -320,7 +324,14 @@ export function buildModel(board: any, ctx: any, prefs: Preferences, program_id?
     (ctx?.personal_status?.currently_taking ?? [])
       .map((c: any) => c?.course_id)
       .filter((id: unknown): id is string => typeof id === 'string');
+  const trackChoice = program_id && isBmeDegreePreview(program_id)
+    ? bmeTrackChoiceSnapshotSchema.safeParse(aiOptions?.bmeTrackChoice) : null;
   const model = buildConstraintModel(board, {
+    ...(trackChoice?.success ? {
+      selectedDegreeTrackIds: trackChoice.data.data?.track_ids ?? [],
+      degreeTrackChoiceRevision: trackChoice.data.revision,
+      degreeTrackCatalogKey: BME_TRACK_CATALOG_KEY,
+    } : {}),
     completedCourseIds: (ctx?.personal_status?.completed ?? []).map((c: any) => c.course_id),
     completedCountByCategory: completedCategoryCountsFromContext(ctx),
     currentlyPlannedCourseIds: effectiveCurrentlyTakingIds,
@@ -1793,7 +1804,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     ...(interpretedIntent?.focusAreas ?? []),
     ...normalizedAcademicInterestProfile.focusAreas.map(f => ({ area: f.area, weight: f.weight })),
   ];
-  const aiModelOptions = { aiProposal: true, focusAreas: evidenceFocusAreas };
+  const aiModelOptions = { aiProposal: true, focusAreas: evidenceFocusAreas,
+    ...(isBmeDegreePreview(program_id) ? { bmeTrackChoice: await loadBmeTrackChoice(owner.ownerId, program_id) } : {}),
+  };
   const model = buildModel(board, effectivePlanContext, effectivePreferences, program_id, currentlyPlannedCourseIds, courseFitById, distributionPolicy, undefined, aiModelOptions);
   const initialState = planContextToState(effectivePlanContext, model);
   const pinnedHome = buildPinnedHome(model, initialState);
