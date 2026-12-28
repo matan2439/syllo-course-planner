@@ -224,3 +224,49 @@ assignment data; no alternatives or earlier years were inferred. The ME
 0509-1829 A page did match the placement, but is left for a later batch
 to honor the 10-row cap. The archived legacy EE curation is unchanged;
 only verified board fields and guarded active entries are added.
+
+## 2026-12-28: consolidated remaining ME/EE assessment audit
+
+The final bounded pass used 18 public group-01 syllabus pages, 10 current
+official course listings, and 11 explicitly linked alternative group
+syllabi. A listing alone is not assessment evidence. Alternate sources
+below matched the listed group, course number, 2026/27 and board semester
+in the public syllabus itself; no other group's assessment is inferred.
+Only public assignment labels are carried, not grading formulas.
+
+| Program | Course and exact group / semester | Listed assignment |
+| --- | --- | --- |
+| ME | 0509-1829-01 A | Final exam |
+| ME | 0509-2805-01 A | Final exam |
+| ME | 0509-2843-12 B | Final exam |
+| ME | 0512-1205-01 B | Final exam |
+| ME | 0542-2110-01 A | Final exam |
+| ME | 0542-2200-01 A | Final exam |
+| ME | 0542-2600-02 B | Final exam |
+| ME | 0542-3804-01 B | Final exam |
+| ME | 0581-1132-01 B | Lab report |
+| EE | 0509-1747-04 B | Final exam + quiz |
+| EE | 0509-1829-10 B | Final exam |
+| EE | 0512-2510-01 B | Final exam |
+| EE | 0512-2532-01 B | Final exam |
+| EE | 0512-2830-01 A | Final exam |
+| EE | 0512-2832-01 A | Final exam |
+| EE | 0512-3561-06 B | Final exam |
+
+Three ME and six EE mandatory records remain unknown, requiring published
+current-term assessment evidence, never old-semester inference:
+
+| Program | Course | Observed blocker |
+| --- | --- | --- |
+| ME, EE | 0509-1834 | Group 01 and listed alternate lab groups 02 A / 07 B had no public course/term/assignment data. |
+| ME, EE | 0509-2846 | Group 01 and linked group 04 B had no public course/term/assignment data. |
+| ME | 0542-1800 | Public group 01 had no specific assignment list. Zero official hours is independently documented, not an assessment inference. |
+| EE | 0512-2508 | Group 01 A does not match B placement; linked group 03 B had no public course/term/assignment data. |
+| EE | 0512-2525 | Group 01 A does not match B placement; linked group 04 B had no public course/term/assignment data. |
+| EE | 0512-2835 | Group 01 and linked group 04 B had no public course/term/assignment data. |
+| EE | 0512-3513 | Group 01 had no public course/term/assignment data; the bounded pass stopped without inferring an alternative. |
+
+Earlier group-01 semester-A mismatches were resolved only with independently
+verified exact semester-B alternative lecture groups, not by transferring
+group-01 values. The archived EE curation is unchanged. Board placements,
+requirements, hours, filters and release flags are unchanged.
