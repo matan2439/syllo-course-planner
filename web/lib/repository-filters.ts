@@ -42,7 +42,7 @@ export function filterRepository(repo: RepositoryVM, rawQuery: string, filters: 
   const favorites = new Set(filters.favoriteIds)
   return repo.categories.filter((category) => !filters.categoryIds?.length || filters.categoryIds.includes(category.id)).map((category) => {
     const titleHit = query && scoreCourseMatch(query, category.title) > 0
-    const searched = !query || titleHit ? category.courses : rankCourseMatches(query, category.courses, (course) => course.name, (course) => course.id).map((match) => match.item)
+    const searched = !query || titleHit ? category.courses : rankCourseMatches(query, category.courses, (course) => course.nameEn ? `${course.name} ${course.nameEn}` : course.name, (course) => course.id).map((match) => match.item)
     const courses = searched.filter((course) => {
       if (filters.favoritesOnly && !favorites.has(course.id)) return false
       if (filters.assessments?.length && !filters.assessments.includes(course.assessment?.kind ?? 'unknown')) return false

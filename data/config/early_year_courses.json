@@ -4,109 +4,127 @@
       "courseId": "0366-1101",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 1א",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 7
+      "weeklyHours": 7,
+      "nameEn": "Calculus 1a"
     },
     {
       "courseId": "0366-1111",
       "nameHe": "אלגברה לינארית 1א",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 7
+      "weeklyHours": 7,
+      "nameEn": "Linear Algebra 1a"
     },
     {
       "courseId": "0368-1105",
       "nameHe": "מבוא מורחב למדעי המחשב",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Extended Introduction to Computer Science"
     },
     {
       "courseId": "0368-1118",
       "nameHe": "מתמטיקה בדידה 1",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 3
+      "weeklyHours": 3,
+      "nameEn": "Discrete Mathematics 1"
     },
     {
       "courseId": "0366-1102",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 2א",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 7
+      "weeklyHours": 7,
+      "nameEn": "Calculus 2a"
     },
     {
       "courseId": "0366-1112",
       "nameHe": "אלגברה לינארית 2א",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Linear Algebra 2a"
     },
     {
       "courseId": "0368-1119",
       "nameHe": "מתמטיקה בדידה 2",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 3
+      "weeklyHours": 3,
+      "nameEn": "Discrete Mathematics 2"
     },
     {
       "courseId": "0368-2157",
       "nameHe": "מבוא להנדסת תוכנה",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Introduction to Software Engineering"
     },
     {
       "courseId": "0368-2158",
       "nameHe": "מבני נתונים",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Data Structures"
     },
     {
       "courseId": "0366-2010",
       "nameHe": "מבוא להסתברות",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 5
+      "weeklyHours": 5,
+      "nameEn": "Introduction to Probability Theory"
     },
     {
       "courseId": "0368-2159",
       "nameHe": "מבנה מחשבים",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Computer Structure"
     },
     {
       "courseId": "0368-2160",
       "nameHe": "אלגוריתמים",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Algorithms"
     },
     {
       "courseId": "0368-2161",
       "nameHe": "Software Project",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 2
+      "weeklyHours": 2,
+      "nameEn": "Software Project"
     },
     {
       "courseId": "0368-2200",
       "nameHe": "מודלים חישוביים",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Computational Models"
     },
     {
       "courseId": "0365-2301",
       "nameHe": "סטטיסטיקה למדעי המחשב",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Statistics for Computer Science"
     },
     {
       "courseId": "0368-2162",
       "nameHe": "מערכות הפעלה",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Operating Systems"
     },
     {
       "courseId": "0368-2170",
       "nameHe": "לוגיקה למדעי המחשב",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Logic for Computer Science"
     },
     {
       "courseId": "0368-3235",
       "nameHe": "מבוא ללמידה חישובית",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Introduction to Machine Learning"
     }
   ],
   "electrical_engineering_2027": [
@@ -114,127 +132,148 @@
       "courseId": "0509-1117",
       "nameHe": "כלים מתמטיים לפיזיקה",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Mathematical Supplement for Physics"
     },
     {
       "courseId": "0509-1118",
       "nameHe": "מכניקה קלאסית להנדסת חשמל",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Classical Mechanics for Electrical Engineering1"
     },
     {
       "courseId": "0509-1724",
       "nameHe": "אלגברה ליניארית להנדסת חשמל ואלקטרוניקה",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 7
+      "weeklyHours": 7,
+      "nameEn": "Linear Algebra for Electrical Engineering"
     },
     {
       "courseId": "0509-1746",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 1ב'  להנדסת חשמל",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Calculus 1b for Electrical Engineering"
     },
     {
       "courseId": "0509-1820",
       "nameHe": "תכנות - (פייתון)",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Programming - Python"
     },
     {
       "courseId": "0509-1745",
       "nameHe": "משוואות דיפרנציאליות רגילות להנדסת חשמל ואלקטרוניקה",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Ordinary Differential Equations for Electrical Engineering"
     },
     {
       "courseId": "0509-1747",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 2ב' להנדסת חשמל ואלקטרוניקה",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Calculus 2b for Electrical Engineering"
     },
     {
       "courseId": "0509-1829",
       "nameHe": "פיזיקה (2)",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Physics (2)"
     },
     {
       "courseId": "0512-3561",
       "nameHe": "מערכות לוגיות ספרתיות",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Digital Logic Systems"
     },
     {
       "courseId": "0509-1834",
       "nameHe": "מעבדה בפיזיקה",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 2
+      "weeklyHours": 2,
+      "nameEn": "Physics - Lab"
     },
     {
       "courseId": "0509-2801",
       "nameHe": "מבוא להסתברות וסטטיסטיקה",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Intr. to Probability and Statistics"
     },
     {
       "courseId": "0509-2843",
       "nameHe": "אנליזה הרמונית",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 3
+      "weeklyHours": 3,
+      "nameEn": "Harmonic Analysis"
     },
     {
       "courseId": "0509-2844",
       "nameHe": "פונקציות מרוכבות",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 3
+      "weeklyHours": 3,
+      "nameEn": "Complex Functions"
     },
     {
       "courseId": "0512-2830",
       "nameHe": "פיזיקה קוואנטית ומצב מוצק",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Quantum and Solid State Physics"
     },
     {
       "courseId": "0512-2832",
       "nameHe": "מעגלים ומערכות ליניאריות",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 6
+      "weeklyHours": 6,
+      "nameEn": "Linear Circuits and Systems"
     },
     {
       "courseId": "0509-2846",
       "nameHe": "משוואות דיפרנציאליות חלקיות",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 3
+      "weeklyHours": 3,
+      "nameEn": "Partial Differential Equations"
     },
     {
       "courseId": "0512-2508",
       "nameHe": "התקנים אלקטרוניים",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Electronic Devices"
     },
     {
       "courseId": "0512-2510",
       "nameHe": "מבני נתונים ואלגוריתמים",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Data Structures and Algorithms"
     },
     {
       "courseId": "0512-2525",
       "nameHe": "שדות אלקטרומגנטיים",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Electromagnetic Fields"
     },
     {
       "courseId": "0512-2532",
       "nameHe": "אותות אקראיים ורעש",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Random Signals and Noise"
     },
     {
       "courseId": "0512-2835",
       "nameHe": "אותות ומערכות",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4
+      "weeklyHours": 4,
+      "nameEn": "Signals and Systems"
     }
   ],
   "mechanical_engineering_2027": [
@@ -242,145 +281,169 @@
       "courseId": "0542-1510",
       "nameHe": "גרפיקה הנדסית",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Engineering Graphics"
     },
     {
       "courseId": "0509-1624",
       "nameHe": "אלגברה ליניארית להנדסה מכנית",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 7.0
+      "weeklyHours": 7.0,
+      "nameEn": "Linear Algebra for Mechanical Engineering"
     },
     {
       "courseId": "0509-1646",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 1ב' להנדסה מכנית ומדע והנדסה של חומרים",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 6.0
+      "weeklyHours": 6.0,
+      "nameEn": "Calculus 1b for Mechanical Engineering & Materials"
     },
     {
       "courseId": "0509-1815",
       "nameHe": "כימיה בסיסית להנדסה",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 3.0
+      "weeklyHours": 3.0,
+      "nameEn": "Basic Chemistry for Engineering"
     },
     {
       "courseId": "0542-1821",
       "nameHe": "תכנות בסיסי להנדסה מכנית",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Basic programming for mechanical engineering"
     },
     {
       "courseId": "0542-1800",
       "nameHe": "מבוא להנדסה מכנית",
       "semesterId": "year_1_semester_a",
-      "weeklyHours": 0
+      "weeklyHours": 0,
+      "nameEn": "Introduction to Mechanical Engineering"
     },
     {
       "courseId": "0509-1645",
       "nameHe": "משוואות דיפרנציאליות רגילות להנדסה מכנית",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Ordinary Differential Equations for Mechanical Engineering"
     },
     {
       "courseId": "0509-1647",
       "nameHe": "חשבון דיפרנציאלי ואינטגרלי 2ב' למכנית",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 6.0
+      "weeklyHours": 6.0,
+      "nameEn": "Calculus 2b for Mechanical Engineering"
     },
     {
       "courseId": "0509-1834",
       "nameHe": "מעבדה בפיזיקה",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 2.0
+      "weeklyHours": 2.0,
+      "nameEn": "Physics - Lab"
     },
     {
       "courseId": "0542-1810",
       "nameHe": "מכניקה של חלקיקים",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Mechanics of Particles"
     },
     {
       "courseId": "0542-1820",
       "nameHe": "סטטיקה של גוף קשיח",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Statics of Rigid Bodies"
     },
     {
       "courseId": "0581-1111",
       "nameHe": "מבוא למדע והנדסה של חומרים",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Introduction to Materials Science and Materials Science and Engineering"
     },
     {
       "courseId": "0581-1132",
       "nameHe": "מבוא למדע והנדסה של חומרים - מעבדה",
       "semesterId": "year_1_semester_b",
-      "weeklyHours": 1.0
+      "weeklyHours": 1.0,
+      "nameEn": "Introduction to Materials Science and Engineering-Laboratory"
     },
     {
       "courseId": "0509-1829",
       "nameHe": "פיזיקה (2)",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 6.0
+      "weeklyHours": 6.0,
+      "nameEn": "Physics (2)"
     },
     {
       "courseId": "0509-2805",
       "nameHe": "מבוא להסתברות וסטטיסטיקה להנדסה מכנית וחומרים",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Introduction to Probability and Statistics for Mechanicl & Materials"
     },
     {
       "courseId": "0509-2844",
       "nameHe": "פונקציות מרוכבות",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 3.0
+      "weeklyHours": 3.0,
+      "nameEn": "Complex Functions"
     },
     {
       "courseId": "0542-2110",
       "nameHe": "דינמיקה של גוף קשיח",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Dynamics of Rigid Bodies"
     },
     {
       "courseId": "0542-2200",
       "nameHe": "מכניקת המוצקים (1)",
       "semesterId": "year_2_semester_a",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Mechanics of Solids (1)"
     },
     {
       "courseId": "0542-3804",
       "nameHe": "אנליזה נומרית להנדסה מכנית",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Numerical Analysis for Mechanical Engineering"
     },
     {
       "courseId": "0509-2843",
       "nameHe": "אנליזה הרמונית",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 3.0
+      "weeklyHours": 3.0,
+      "nameEn": "Harmonic Analysis"
     },
     {
       "courseId": "0509-2846",
       "nameHe": "משוואות דיפרנציאליות חלקיות",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 3.0
+      "weeklyHours": 3.0,
+      "nameEn": "Partial Differential Equations"
     },
     {
       "courseId": "0512-1205",
       "nameHe": "מבוא למעגלים מערכות ואותות חשמליים",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 4.0
+      "weeklyHours": 4.0,
+      "nameEn": "Introduction to Electrical Circuits, Systems and Signals"
     },
     {
       "courseId": "0542-2500",
       "nameHe": "מכניקת הזורמים (1)",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Fluid Mechanics (1)"
     },
     {
       "courseId": "0542-2600",
       "nameHe": "תרמודינמיקה (1)",
       "semesterId": "year_2_semester_b",
-      "weeklyHours": 5.0
+      "weeklyHours": 5.0,
+      "nameEn": "Thermodynamics (1)"
     }
   ]
 }

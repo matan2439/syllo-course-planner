@@ -71,7 +71,8 @@
           "validation_errors": [],
           "credits": 3.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Mathematical Supplement for Physics"
         },
         {
           "course_id": "0509-1118",
@@ -149,7 +150,8 @@
             "semester": "A",
             "group": "01"
           },
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509111801&year=2026",
+          "name_en": "Classical Mechanics for Electrical Engineering1"
         },
         {
           "course_id": "0509-1724",
@@ -227,7 +229,8 @@
             "semester": "A",
             "group": "01"
           },
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509172401&year=2026",
+          "name_en": "Linear Algebra for Electrical Engineering"
         },
         {
           "course_id": "0509-1746",
@@ -296,7 +299,8 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Calculus 1b for Electrical Engineering"
         },
         {
           "course_id": "0509-1820",
@@ -374,7 +378,8 @@
             "academic_year": 2026,
             "semester": "A",
             "group": "01"
-          }
+          },
+          "name_en": "Programming - Python"
         }
       ],
       "total_weekly_hours": 27,
@@ -452,7 +457,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Ordinary Differential Equations for Electrical Engineering"
         },
         {
           "course_id": "0509-1747",
@@ -521,7 +527,8 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Calculus 2b for Electrical Engineering"
         },
         {
           "course_id": "0509-1829",
@@ -590,7 +597,8 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Physics (2)"
         },
         {
           "course_id": "0512-3561",
@@ -659,7 +667,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Digital Logic Systems"
         }
       ],
       "total_weekly_hours": 20,
@@ -737,7 +746,8 @@
           "validation_errors": [],
           "credits": 2,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Physics - Lab"
         },
         {
           "course_id": "0509-2801",
@@ -815,7 +825,8 @@
             "semester": "A",
             "group": "01"
           },
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509280101&year=2026",
+          "name_en": "Intr. to Probability and Statistics"
         },
         {
           "course_id": "0509-2843",
@@ -893,7 +904,8 @@
             "semester": "A",
             "group": "01"
           },
-          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026"
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509284301&year=2026",
+          "name_en": "Harmonic Analysis"
         },
         {
           "course_id": "0509-2844",
@@ -962,7 +974,8 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Complex Functions"
         },
         {
           "course_id": "0512-2830",
@@ -1031,7 +1044,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Quantum and Solid State Physics"
         },
         {
           "course_id": "0512-2832",
@@ -1100,7 +1114,8 @@
           "validation_errors": [],
           "credits": 5.5,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Linear Circuits and Systems"
         }
       ],
       "total_weekly_hours": 22,
@@ -1178,7 +1193,8 @@
           "validation_errors": [],
           "credits": 3,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Partial Differential Equations"
         },
         {
           "course_id": "0512-2508",
@@ -1282,7 +1298,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Electronic Devices"
         },
         {
           "course_id": "0512-2510",
@@ -1351,7 +1368,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Data Structures and Algorithms"
         },
         {
           "course_id": "0512-2525",
@@ -1420,7 +1438,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Electromagnetic Fields"
         },
         {
           "course_id": "0512-2532",
@@ -1489,7 +1508,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Random Signals and Noise"
         },
         {
           "course_id": "0512-2835",
@@ -1558,7 +1578,8 @@
           "validation_errors": [],
           "credits": 4,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "name_en": "Signals and Systems"
         }
       ],
       "total_weekly_hours": 23,
@@ -1807,7 +1828,8 @@
         "offering_window_semesters": [
           "year_1_semester_b",
           "year_2_semester_a"
-        ]
+        ],
+        "name_en": "makers' lab"
       },
       {
         "course_id": "0609-1005",
@@ -1873,7 +1895,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.440815+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.440815+00:00",
+        "name_en": "A history of humanity: the first three thousand years"
       },
       {
         "course_id": "0609-1003",
@@ -1933,7 +1956,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.446055+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.446055+00:00",
+        "name_en": "What is culture? Between West and East"
       },
       {
         "course_id": "0609-1008",
@@ -1999,7 +2023,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.451363+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.451363+00:00",
+        "name_en": "Mindfulness and Buddhism: Practice and Theory Then and Now"
       },
       {
         "course_id": "0609-1007",
@@ -2081,7 +2106,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.456476+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.456476+00:00",
+        "name_en": "Investigating Literature: Fictional Mysteries, Mysteries of Fiction, and the Det"
       },
       {
         "course_id": "0609-1013",
@@ -2141,7 +2167,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.461218+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.461218+00:00",
+        "name_en": "What is Judaism?"
       },
       {
         "course_id": "0609-1014",
@@ -2201,7 +2228,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.465959+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.465959+00:00",
+        "name_en": "Home and Family in Literature"
       },
       {
         "course_id": "1880-0901",
@@ -2295,7 +2323,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.471059+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.471059+00:00",
+        "name_en": "Climate Change and Sustainability: a Multi-Disciplinary View Special Study Programs/Core Curriculum"
       },
       {
         "course_id": "1880-0710",
@@ -2389,7 +2418,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.478478+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.478478+00:00",
+        "name_en": "Learning How to Learn Special Study Programs/Core Curriculum"
       },
       {
         "course_id": "0609-1002",
@@ -2456,7 +2486,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.483563+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.483563+00:00",
+        "name_en": "Introduction to the Philosophy of Science"
       },
       {
         "course_id": "0609-1011",
@@ -2517,7 +2548,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.488789+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.488789+00:00",
+        "name_en": "To Be a Palestinian: Literature, History and the Question of Identity"
       },
       {
         "course_id": "0609-1018",
@@ -2543,7 +2575,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091018&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Attention and Learning"
       },
       {
         "course_id": "0609-1017",
@@ -2638,7 +2671,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.493626+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.493626+00:00",
+        "name_en": "Introduction to Archaeology: Theory, Method and Practice"
       },
       {
         "course_id": "0609-1201",
@@ -2664,7 +2698,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091201&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Mythologies in Contemporary Culture"
       },
       {
         "course_id": "0609-1225",
@@ -2690,7 +2725,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091225&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Color and Pigment: Symbolism and Meaning"
       },
       {
         "course_id": "0609-1226",
@@ -2716,7 +2752,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091226&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Soul and Love: Selected Topics in Jewish Thought"
       },
       {
         "course_id": "0609-1303",
@@ -2777,7 +2814,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.498306+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.498306+00:00",
+        "name_en": "God in Search of Meaning: Studying Religion and the Idea of God in the Modern Wo"
       },
       {
         "course_id": "0612-6041",
@@ -2804,7 +2842,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Rhetoric and Message in the Bible"
       },
       {
         "course_id": "0612-6044",
@@ -2831,7 +2870,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Love, Anxiety, and Emotion in the Bible"
       },
       {
         "course_id": "0618-1059",
@@ -2899,7 +2939,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.502839+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.502839+00:00",
+        "name_en": "Introduction to Aesthetics and Philosophy of Art"
       },
       {
         "course_id": "0622-1001",
@@ -2961,7 +3002,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.507663+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.507663+00:00",
+        "name_en": "Introduction to the History of the Modern Middle East"
       },
       {
         "course_id": "0627-1010",
@@ -3029,7 +3071,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.512363+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.512363+00:00",
+        "name_en": "Intro to Linguistics: Panoramic view"
       },
       {
         "course_id": "0631-1130",
@@ -3097,7 +3140,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.516930+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.516930+00:00",
+        "name_en": "Introduction to Islam"
       },
       {
         "course_id": "0631-2468",
@@ -3165,7 +3209,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.523122+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.523122+00:00",
+        "name_en": "Introduction to Islamic Philosophy"
       },
       {
         "course_id": "0631-3496",
@@ -3233,7 +3278,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.527460+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.527460+00:00",
+        "name_en": "Introduction to Classical Arabic Literature"
       },
       {
         "course_id": "0671-1045",
@@ -3301,7 +3347,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.531685+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.531685+00:00",
+        "name_en": "Introduction to Ancient Egyptian Culture"
       },
       {
         "course_id": "0671-2215",
@@ -3328,7 +3375,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Alphabet and Inscriptions of the Southern Levant"
       },
       {
         "course_id": "0671-2331",
@@ -3355,7 +3403,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Archaeobotany: Plant Remains in the Archaeological Record"
       },
       {
         "course_id": "0671-2669",
@@ -3382,7 +3431,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Archaeology of Prehistoric Senses"
       },
       {
         "course_id": "0671-2670",
@@ -3409,7 +3459,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Origins of Israel: History and Archaeology"
       },
       {
         "course_id": "0672-1102",
@@ -3471,7 +3522,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.536042+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.536042+00:00",
+        "name_en": "The Invention of Literature: Introduction to Ancient Greek Literature"
       },
       {
         "course_id": "0677-1514",
@@ -3539,7 +3591,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.540595+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.540595+00:00",
+        "name_en": "The Eichmann Trial: Historical, Legal, Political, and Diplomatic Background"
       },
       {
         "course_id": "0687-1113",
@@ -3607,7 +3660,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.547184+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.547184+00:00",
+        "name_en": "Introduction to Japan and its Culture-part 1"
       },
       {
         "course_id": "0687-1115",
@@ -3677,7 +3731,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.551558+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.551558+00:00",
+        "name_en": "Introduction to Indian Civilization-part 1"
       },
       {
         "course_id": "0616-1311",
@@ -3739,7 +3794,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.555893+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.555893+00:00",
+        "name_en": "Introduction to Jewish Mysticism"
       },
       {
         "course_id": "0672-1109",
@@ -3807,7 +3863,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.560430+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.560430+00:00",
+        "name_en": "Introduction to Greek Mythology"
       },
       {
         "course_id": "0723-2047",
@@ -3869,7 +3926,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.564936+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.564936+00:00",
+        "name_en": "Excellence and Change in Education"
       },
       {
         "course_id": "0723-2022",
@@ -3937,7 +3995,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.575202+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.575202+00:00",
+        "name_en": "The Development of Identity"
       },
       {
         "course_id": "0621-1194",
@@ -3964,7 +4023,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Latin America in the Twentieth Century"
       },
       {
         "course_id": "0621-1219",
@@ -4032,7 +4092,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.579966+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.579966+00:00",
+        "name_en": "Introduction to Pre-Modern Europe"
       },
       {
         "course_id": "0669-6175",
@@ -4094,7 +4155,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.584897+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.584897+00:00",
+        "name_en": "Introduction to Human-Animal Studies"
       },
       {
         "course_id": "0662-1011",
@@ -4156,7 +4218,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.590411+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.590411+00:00",
+        "name_en": "Introduction to the"
       },
       {
         "course_id": "0662-1757",
@@ -4183,7 +4246,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Critical Thinking: Theory and Practice"
       },
       {
         "course_id": "0662-2642",
@@ -4210,7 +4274,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Justice in the Modern and Digital Age"
       },
       {
         "course_id": "0662-2649",
@@ -4237,7 +4302,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Language of Fear: Horror in Literature, Culture, and Mythology"
       },
       {
         "course_id": "0608-1110",
@@ -4305,7 +4371,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.594817+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.594817+00:00",
+        "name_en": "Introduction to Feminist Philosophy: Women's Thoughts"
       },
       {
         "course_id": "0608-1177",
@@ -4373,7 +4440,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.601196+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.601196+00:00",
+        "name_en": "Money Makes the World Go Around - Gender Inequality Under Capitalism"
       },
       {
         "course_id": "0608-1152",
@@ -4435,7 +4503,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.605818+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.605818+00:00",
+        "name_en": "Thelma & Louise in Academia: When Criminology Meets Gender"
       },
       {
         "course_id": "0608-1153",
@@ -4462,7 +4531,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "A Romantic Backdrop? Gender in Detective Fiction"
       },
       {
         "course_id": "0669-6198",
@@ -4489,7 +4559,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Hebrew Children's Literature I"
       },
       {
         "course_id": "0609-1006",
@@ -4555,7 +4626,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.610189+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.610189+00:00",
+        "name_en": "Dead Sea Scrolls: Old and New"
       },
       {
         "course_id": "0609-1021",
@@ -4621,7 +4693,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.614841+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.614841+00:00",
+        "name_en": "Chinese Philo"
       },
       {
         "course_id": "0609-1004",
@@ -4683,7 +4756,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.621630+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.621630+00:00",
+        "name_en": "Information and Communication Technologies"
       },
       {
         "course_id": "0609-1009",
@@ -4750,7 +4824,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.626515+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.626515+00:00",
+        "name_en": "A Matter of Life and Death:"
       },
       {
         "course_id": "0609-1015",
@@ -4811,7 +4886,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.631079+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.631079+00:00",
+        "name_en": "Introduction to Linguistics: Building a Theory"
       },
       {
         "course_id": "0609-1010",
@@ -4878,7 +4954,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.635678+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.635678+00:00",
+        "name_en": "Democratic Society, Culture, and"
       },
       {
         "course_id": "0609-1019",
@@ -4945,7 +5022,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.640331+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.640331+00:00",
+        "name_en": "Metamorphoses: Transformations and Mutations in World Literature"
       },
       {
         "course_id": "0609-1020",
@@ -5005,7 +5083,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.645145+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.645145+00:00",
+        "name_en": "Racism: History, Theory and Resistance"
       },
       {
         "course_id": "0609-1209",
@@ -5031,7 +5110,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06091209&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Sciences of the Past: Decoding Human Culture and Events with the Exact Sciences"
       },
       {
         "course_id": "0609-1211",
@@ -5092,7 +5172,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.654503+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.654503+00:00",
+        "name_en": "Beastly and Artistic: Animals in Literature and Film for Children and Youth"
       },
       {
         "course_id": "0609-1212",
@@ -5159,7 +5240,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.663498+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.663498+00:00",
+        "name_en": "Crash course: what is democracy"
       },
       {
         "course_id": "0618-1016",
@@ -5227,7 +5309,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.670079+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.670079+00:00",
+        "name_en": "Introduction to the Philosophy of Religion I"
       },
       {
         "course_id": "0618-1042",
@@ -5295,7 +5378,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.677333+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.677333+00:00",
+        "name_en": "Introduction to Indian Philosophy"
       },
       {
         "course_id": "0622-1004",
@@ -5322,7 +5406,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Introduction to the History of the Ottoman Empire"
       },
       {
         "course_id": "0622-2001",
@@ -5405,7 +5490,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.681806+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.681806+00:00",
+        "name_en": "Introduction to Social & Cutural History of the Middle East"
       },
       {
         "course_id": "0631-2503",
@@ -5432,7 +5518,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Social Networks in the Muslim World"
       },
       {
         "course_id": "0671-1031",
@@ -5500,7 +5587,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.687164+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.687164+00:00",
+        "name_en": "An Introduction to the History and Archaeology of Hittite Anatolia"
       },
       {
         "course_id": "0671-1091",
@@ -5568,7 +5656,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.692689+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.692689+00:00",
+        "name_en": "Visual Langauge in Southwest Asia: 3,500 ? 500 Bce"
       },
       {
         "course_id": "0671-1130",
@@ -5595,7 +5684,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Introduction to the Byzantine Period"
       },
       {
         "course_id": "0671-1238",
@@ -5666,7 +5756,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.697362+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.697362+00:00",
+        "name_en": "Text and Context"
       },
       {
         "course_id": "0671-2383",
@@ -5692,7 +5783,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=06712383&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Age of Empires in the Ancient Near East: The Neo-Assyrian and Neo-Babylonian Empires (First Millennium BCE)"
       },
       {
         "course_id": "0671-2649",
@@ -5754,7 +5846,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.701712+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.701712+00:00",
+        "name_en": "The worlds of the Roman army"
       },
       {
         "course_id": "0671-2668",
@@ -5781,7 +5874,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Tel Azekah and the Judean Shephelah: 3,500 Years of History"
       },
       {
         "course_id": "0671-4389",
@@ -5808,7 +5902,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Biblical Animals"
       },
       {
         "course_id": "0672-1202",
@@ -5870,7 +5965,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.705957+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.705957+00:00",
+        "name_en": "The Invention of Literature: Introduction to Latin Literature"
       },
       {
         "course_id": "0672-1557",
@@ -5897,7 +5993,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Art of Speech and Persuasion in Greece and Rome"
       },
       {
         "course_id": "0677-1283",
@@ -5924,7 +6021,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Introduction to the New Testament"
       },
       {
         "course_id": "1673-4026",
@@ -5950,7 +6048,8 @@
         "offering_source_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=16734026&year=2026",
         "does_not_count_as_engineering_elective": true,
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Urbanism, Ritual and Society: Case Studies from the Middle Bronze Age"
       },
       {
         "course_id": "0723-2052",
@@ -6012,7 +6111,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.710248+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.710248+00:00",
+        "name_en": "Between Civic Participation and Privatization: Third Sector Organizations"
       },
       {
         "course_id": "0621-1101",
@@ -6080,7 +6180,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.714708+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.714708+00:00",
+        "name_en": "From Rome to Byzantium: the Greek World From Diocletian to the Settlement of the"
       },
       {
         "course_id": "0621-1220",
@@ -6107,7 +6208,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "World History, 1300–1800"
       },
       {
         "course_id": "0662-1180",
@@ -6134,7 +6236,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Identity in the Modern World"
       },
       {
         "course_id": "0662-2253",
@@ -6161,7 +6264,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Cyberculture as Youth Culture"
       },
       {
         "course_id": "0662-2615",
@@ -6188,7 +6292,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "From Robin Hood to the Generous Thief: Protest, Change, and Social Justice in Children's Literature"
       },
       {
         "course_id": "0662-2620",
@@ -6250,7 +6355,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.719143+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.719143+00:00",
+        "name_en": "Image construction of public figures in the media"
       },
       {
         "course_id": "0662-2653",
@@ -6277,7 +6383,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Global Listening: Jazz in a Digital, Global World"
       },
       {
         "course_id": "0662-2656",
@@ -6304,7 +6411,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "Born Again: Mystery Cults in Antiquity"
       },
       {
         "course_id": "0608-1010",
@@ -6372,7 +6480,8 @@
             ]
           }
         },
-        "syllabus_last_fetched_at": "2026-12-28T09:15:04.725423+00:00"
+        "syllabus_last_fetched_at": "2026-12-28T09:15:04.725423+00:00",
+        "name_en": "Introduction to Queer Theory"
       },
       {
         "course_id": "0669-6203",
@@ -6399,7 +6508,8 @@
         "does_not_count_as_engineering_elective": true,
         "assessment_analysis_status": "not_started",
         "official_data_year": 2026,
-        "weekly_hours_source": "program_requirement"
+        "weekly_hours_source": "program_requirement",
+        "name_en": "The Experience of the Self in the Digital World"
       }
     ],
     "window_of_program_id": "electrical_engineering_2027",

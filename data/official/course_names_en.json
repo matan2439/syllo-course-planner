@@ -1,0 +1,1946 @@
+{
+ "0321-3818": {
+  "name_en": "Fundamentals of Quantum Technology",
+  "source": "official_ims"
+ },
+ "0321-3819": {
+  "name_en": "Introduction to Quantum Information and Quantum Algorithms",
+  "source": "official_ims"
+ },
+ "0365-2103": {
+  "name_en": "Statistical Theory",
+  "source": "official_ims"
+ },
+ "0365-2301": {
+  "name_en": "Statistics for Computer Science",
+  "source": "official_ims"
+ },
+ "0366-1101": {
+  "name_en": "Calculus 1a",
+  "source": "official_ims"
+ },
+ "0366-1102": {
+  "name_en": "Calculus 2a",
+  "source": "official_ims"
+ },
+ "0366-1111": {
+  "name_en": "Linear Algebra 1a",
+  "source": "official_ims"
+ },
+ "0366-1112": {
+  "name_en": "Linear Algebra 2a",
+  "source": "official_ims"
+ },
+ "0366-2010": {
+  "name_en": "Introduction to Probability Theory",
+  "source": "official_ims"
+ },
+ "0366-2103": {
+  "name_en": "Ordinary Differential Equations 1",
+  "source": "official_ims"
+ },
+ "0366-2105": {
+  "name_en": "Numerical Analysis",
+  "source": "official_ims"
+ },
+ "0366-2106": {
+  "name_en": "Functions of a Real Variable",
+  "source": "official_ims"
+ },
+ "0366-2115": {
+  "name_en": "Topology",
+  "source": "official_ims"
+ },
+ "0366-2123": {
+  "name_en": "Theory of Functions of a Complex Variable 1",
+  "source": "official_ims"
+ },
+ "0366-2132": {
+  "name_en": "Group Theory",
+  "source": "official_ims"
+ },
+ "0366-2133": {
+  "name_en": "Fields and Galois Theory",
+  "source": "official_ims"
+ },
+ "0366-2140": {
+  "name_en": "Number Theory",
+  "source": "official_ims"
+ },
+ "0366-2141": {
+  "name_en": "Calculus 3",
+  "source": "official_ims"
+ },
+ "0366-3021": {
+  "name_en": "Introduction to Hilbert Spaces and Operator Theory",
+  "source": "official_ims"
+ },
+ "0366-3036": {
+  "name_en": "Basic Combinatorics",
+  "source": "official_ims"
+ },
+ "0366-3267": {
+  "name_en": "Graph Theory",
+  "source": "official_ims"
+ },
+ "0368-1105": {
+  "name_en": "Extended Introduction to Computer Science",
+  "source": "official_ims"
+ },
+ "0368-1118": {
+  "name_en": "Discrete Mathematics 1",
+  "source": "official_ims"
+ },
+ "0368-1119": {
+  "name_en": "Discrete Mathematics 2",
+  "source": "official_ims"
+ },
+ "0368-2157": {
+  "name_en": "Introduction to Software Engineering",
+  "source": "official_ims"
+ },
+ "0368-2158": {
+  "name_en": "Data Structures",
+  "source": "official_ims"
+ },
+ "0368-2159": {
+  "name_en": "Computer Structure",
+  "source": "official_ims"
+ },
+ "0368-2160": {
+  "name_en": "Algorithms",
+  "source": "official_ims"
+ },
+ "0368-2161": {
+  "name_en": "Software Project",
+  "source": "official_ims"
+ },
+ "0368-2162": {
+  "name_en": "Operating Systems",
+  "source": "official_ims"
+ },
+ "0368-2170": {
+  "name_en": "Logic for Computer Science",
+  "source": "official_ims"
+ },
+ "0368-2200": {
+  "name_en": "Computational Models",
+  "source": "official_ims"
+ },
+ "0368-3030": {
+  "name_en": "Computer Communication Networks",
+  "source": "official_ims"
+ },
+ "0368-3049": {
+  "name_en": "Introduction to Modern Cryptography",
+  "source": "official_ims"
+ },
+ "0368-3058": {
+  "name_en": "Advanced Topics in Programing",
+  "source": "official_ims"
+ },
+ "0368-3065": {
+  "name_en": "Introduction to Information Security",
+  "source": "official_ims"
+ },
+ "0368-3075": {
+  "name_en": "Reinforcement Learning",
+  "source": "official_ims"
+ },
+ "0368-3076": {
+  "name_en": "Algorithms and Applications in Social Networks",
+  "source": "official_ims"
+ },
+ "0368-3077": {
+  "name_en": "Natural Language Processing",
+  "source": "official_ims"
+ },
+ "0368-3080": {
+  "name_en": "Foundations of Deep Learning",
+  "source": "official_ims"
+ },
+ "0368-3087": {
+  "name_en": "Advanced Topics in Computer Architecture and AI Syste",
+  "source": "official_ims"
+ },
+ "0368-3088": {
+  "name_en": "Seminar in Programming Languages",
+  "source": "official_ims"
+ },
+ "0368-3090": {
+  "name_en": "Machine Learning with Graphs",
+  "source": "translated"
+ },
+ "0368-3091": {
+  "name_en": "Advanced Topics in Audio Processing Using Deep Learning",
+  "source": "official_ims"
+ },
+ "0368-3092": {
+  "name_en": "Foundations of Business",
+  "source": "official_ims"
+ },
+ "0368-3094": {
+  "name_en": "Introduction to Iot",
+  "source": "official_ims"
+ },
+ "0368-3095": {
+  "name_en": "Securing Llm Applications and Agentic Systems",
+  "source": "official_ims"
+ },
+ "0368-3096": {
+  "name_en": "Artificial Intelligence: From Models to Systems",
+  "source": "official_ims"
+ },
+ "0368-3102": {
+  "name_en": "Computational Genomics",
+  "source": "official_ims"
+ },
+ "0368-3123": {
+  "name_en": "Ethical and Social Aspects of Computer Science",
+  "source": "official_ims"
+ },
+ "0368-3133": {
+  "name_en": "Compilation",
+  "source": "official_ims"
+ },
+ "0368-3168": {
+  "name_en": "Computational Complexity",
+  "source": "official_ims"
+ },
+ "0368-3173": {
+  "name_en": "Computational Geometry",
+  "source": "official_ims"
+ },
+ "0368-3175": {
+  "name_en": "Topics in Software Engineering",
+  "source": "official_ims"
+ },
+ "0368-3235": {
+  "name_en": "Introduction to Machine Learning",
+  "source": "official_ims"
+ },
+ "0368-3236": {
+  "name_en": "Fundamentals of Computer Graphics, Vision and Image Processing",
+  "source": "official_ims"
+ },
+ "0368-3241": {
+  "name_en": "Programming Language Foundations",
+  "source": "official_ims"
+ },
+ "0368-3245": {
+  "name_en": "Computer Science Learning in the Community",
+  "source": "official_ims"
+ },
+ "0368-3273": {
+  "name_en": "Introduction to Optimization for Computer Science",
+  "source": "official_ims"
+ },
+ "0368-3274": {
+  "name_en": "Mathematics of computation according to linear algebra",
+  "source": "official_ims"
+ },
+ "0368-3276": {
+  "name_en": "Big Data Systems",
+  "source": "official_ims"
+ },
+ "0368-3319": {
+  "name_en": "Introduction to Data Science",
+  "source": "official_ims"
+ },
+ "0368-3339": {
+  "name_en": "Selected Topics in Automata and Logic",
+  "source": "official_ims"
+ },
+ "0368-3354": {
+  "name_en": "Algorithmic Game Theory Seminar",
+  "source": "official_ims"
+ },
+ "0368-3383": {
+  "name_en": "Seminar Algorithms",
+  "source": "official_ims"
+ },
+ "0368-3407": {
+  "name_en": "Advanced Graph Algorithms Seminar",
+  "source": "official_ims"
+ },
+ "0368-3410": {
+  "name_en": "Seminar in Stringology",
+  "source": "official_ims"
+ },
+ "0368-3414": {
+  "name_en": "Seminar on Foundations of Provable AI Security",
+  "source": "official_ims"
+ },
+ "0368-3415": {
+  "name_en": "Seminar in Algorithms for Storage Systems",
+  "source": "official_ims"
+ },
+ "0368-3417": {
+  "name_en": "Analytic Combinatorics",
+  "source": "official_ims"
+ },
+ "0368-3422": {
+  "name_en": "Seminar in Data Privacy",
+  "source": "official_ims"
+ },
+ "0368-3423": {
+  "name_en": "Seminar in Machine Learning Security",
+  "source": "official_ims"
+ },
+ "0368-3426": {
+  "name_en": "Broadening Horizons in Computer Science Seminar",
+  "source": "official_ims"
+ },
+ "0368-3427": {
+  "name_en": "Seminar in Algorithmic Verification",
+  "source": "official_ims"
+ },
+ "0368-3428": {
+  "name_en": "Seminar On Concurrent Data Structures",
+  "source": "official_ims"
+ },
+ "0368-3429": {
+  "name_en": "Seminar in the Economics of Generative AI",
+  "source": "translated"
+ },
+ "0368-3535": {
+  "name_en": "Workshop in Robotics",
+  "source": "official_ims"
+ },
+ "0368-3538": {
+  "name_en": "Workshop On Deep Learning",
+  "source": "official_ims"
+ },
+ "0368-3544": {
+  "name_en": "Workshop On Usable Security and Privacy",
+  "source": "official_ims"
+ },
+ "0368-3548": {
+  "name_en": "Workshop in Machine Learning and Data Analysis",
+  "source": "official_ims"
+ },
+ "0368-3557": {
+  "name_en": "Workshop On E-Commerce Applications",
+  "source": "official_ims"
+ },
+ "0368-3563": {
+  "name_en": "Workshop On Applying Large Language Models to",
+  "source": "official_ims"
+ },
+ "0368-3565": {
+  "name_en": "Workshop On Recommender Systems",
+  "source": "official_ims"
+ },
+ "0368-3566": {
+  "name_en": "Workshop On Intrusion Detection Using ML Techniques",
+  "source": "official_ims"
+ },
+ "0368-3568": {
+  "name_en": "Workshop in Natural Language Processing",
+  "source": "translated"
+ },
+ "0368-3569": {
+  "name_en": "Workshop On First Steps in Academic Research for Excellent Students",
+  "source": "official_ims"
+ },
+ "0368-3570": {
+  "name_en": "Workshop in AI Research",
+  "source": "official_ims"
+ },
+ "0368-3571": {
+  "name_en": "Workshop On Building Llms",
+  "source": "official_ims"
+ },
+ "0368-3713": {
+  "name_en": "Seminar in Neural Networks Based Graphics",
+  "source": "official_ims"
+ },
+ "0368-4075": {
+  "name_en": "Trustworthy Machine Learning",
+  "source": "official_ims"
+ },
+ "0368-4097": {
+  "name_en": "Advanced Seminar in Designing and Analyzing Graph Algorithms",
+  "source": "official_ims"
+ },
+ "0368-4152": {
+  "name_en": "Seminar on Cryptographic Proofs",
+  "source": "official_ims"
+ },
+ "0368-4178": {
+  "name_en": "Automatic Verification of Systems",
+  "source": "official_ims"
+ },
+ "0368-4179": {
+  "name_en": "Automata Logic and Games",
+  "source": "official_ims"
+ },
+ "0368-4183": {
+  "name_en": "Advanced Topics in Multicore Architecture and Software Systems",
+  "source": "official_ims"
+ },
+ "0368-4189": {
+  "name_en": "Topics in Theory of Computer Science",
+  "source": "official_ims"
+ },
+ "0368-4210": {
+  "name_en": "Seminar in Algorithms",
+  "source": "official_ims"
+ },
+ "0368-4233": {
+  "name_en": "Economics and Computation",
+  "source": "official_ims"
+ },
+ "0368-4236": {
+  "name_en": "Approximation Algorithms for Big Data",
+  "source": "official_ims"
+ },
+ "0368-4238": {
+  "name_en": "Advanced Topics in Machine Learning for Computational Biology",
+  "source": "official_ims"
+ },
+ "0368-4240": {
+  "name_en": "Advanced Seminar in Natural Language Processing",
+  "source": "official_ims"
+ },
+ "0368-4246": {
+  "name_en": "Combinatorial Methods in Algorithms and Theory of Computer Science",
+  "source": "official_ims"
+ },
+ "0368-4247": {
+  "name_en": "Seminar in Algorithms for Big Data",
+  "source": "official_ims"
+ },
+ "0368-4263": {
+  "name_en": "Neural Graphics",
+  "source": "official_ims"
+ },
+ "0368-4264": {
+  "name_en": "Interpretability of Large Language Models",
+  "source": "official_ims"
+ },
+ "0368-4266": {
+  "name_en": "Advanced Topics in Algorithms",
+  "source": "official_ims"
+ },
+ "0368-4275": {
+  "name_en": "Seminar in Multi Agent Reinforcement Learning",
+  "source": "official_ims"
+ },
+ "0368-4288": {
+  "name_en": "Advanced Topics in Natural Language Processing",
+  "source": "official_ims"
+ },
+ "0368-4290": {
+  "name_en": "Efficient Reasoning in Ai Systems Seminar",
+  "source": "official_ims"
+ },
+ "0368-4291": {
+  "name_en": "Understanding Voynich Manuscript Using Machine Learning Seminar",
+  "source": "official_ims"
+ },
+ "0368-4474": {
+  "name_en": "Information Security - Theory Vs. Reality",
+  "source": "official_ims"
+ },
+ "0368-4479": {
+  "name_en": "Program Analysis and Verification",
+  "source": "official_ims"
+ },
+ "0509-1117": {
+  "name_en": "Mathematical Supplement for Physics",
+  "source": "official_ims"
+ },
+ "0509-1118": {
+  "name_en": "Classical Mechanics for Electrical Engineering1",
+  "source": "official_ims"
+ },
+ "0509-1424": {
+  "name_en": "Linear Algebra for Industrial Engineering",
+  "source": "official_ims"
+ },
+ "0509-1445": {
+  "name_en": "Ordinary Differential Equations for Industrial Engineering",
+  "source": "official_ims"
+ },
+ "0509-1446": {
+  "name_en": "Calculus 1b for Industrial Engineering",
+  "source": "official_ims"
+ },
+ "0509-1447": {
+  "name_en": "Calculus 2b for Industrial Engineering",
+  "source": "official_ims"
+ },
+ "0509-1624": {
+  "name_en": "Linear Algebra for Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1645": {
+  "name_en": "Ordinary Differential Equations for Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1646": {
+  "name_en": "Calculus 1b for Mechanical Engineering & Materials",
+  "source": "official_ims"
+ },
+ "0509-1647": {
+  "name_en": "Calculus 2b for Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1724": {
+  "name_en": "Linear Algebra for Electrical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1745": {
+  "name_en": "Ordinary Differential Equations for Electrical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1746": {
+  "name_en": "Calculus 1b for Electrical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1747": {
+  "name_en": "Calculus 2b for Electrical Engineering",
+  "source": "official_ims"
+ },
+ "0509-1815": {
+  "name_en": "Basic Chemistry for Engineering",
+  "source": "official_ims"
+ },
+ "0509-1820": {
+  "name_en": "Programming - Python",
+  "source": "official_ims"
+ },
+ "0509-1827": {
+  "name_en": "Physics for Industrial Engineering and",
+  "source": "official_ims"
+ },
+ "0509-1829": {
+  "name_en": "Physics (2)",
+  "source": "official_ims"
+ },
+ "0509-1834": {
+  "name_en": "Physics - Lab",
+  "source": "official_ims"
+ },
+ "0509-2801": {
+  "name_en": "Intr. to Probability and Statistics",
+  "source": "official_ims"
+ },
+ "0509-2805": {
+  "name_en": "Introduction to Probability and Statistics for Mechanicl & Materials",
+  "source": "official_ims"
+ },
+ "0509-2843": {
+  "name_en": "Harmonic Analysis",
+  "source": "official_ims"
+ },
+ "0509-2844": {
+  "name_en": "Complex Functions",
+  "source": "official_ims"
+ },
+ "0509-2846": {
+  "name_en": "Partial Differential Equations",
+  "source": "official_ims"
+ },
+ "0509-4010": {
+  "name_en": "Nano-satellites - In between science education and the space revolution",
+  "source": "official_ims"
+ },
+ "0510-5004": {
+  "name_en": "Quantum Electronics",
+  "source": "official_ims"
+ },
+ "0510-5210": {
+  "name_en": "Optimization",
+  "source": "official_ims"
+ },
+ "0510-6101": {
+  "name_en": "Information Theory(1)",
+  "source": "official_ims"
+ },
+ "0510-6102": {
+  "name_en": "Principles of Coding and Detection in Communication",
+  "source": "official_ims"
+ },
+ "0510-6202": {
+  "name_en": "Estimation Theory",
+  "source": "official_ims"
+ },
+ "0510-6401": {
+  "name_en": "Design and Analysis of Algorithms",
+  "source": "official_ims"
+ },
+ "0510-6404": {
+  "name_en": "Computational Learning Theory",
+  "source": "official_ims"
+ },
+ "0510-6610": {
+  "name_en": "Photonic Devices: Principles and Applications",
+  "source": "official_ims"
+ },
+ "0510-6701": {
+  "name_en": "Advanced Semiconductor Physics",
+  "source": "official_ims"
+ },
+ "0510-7255": {
+  "name_en": "Deep Learning",
+  "source": "official_ims"
+ },
+ "0512-1202": {
+  "name_en": "Basic Electronics",
+  "source": "official_ims"
+ },
+ "0512-1203": {
+  "name_en": "Introduction to Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-1204": {
+  "name_en": "Energy Conversion and Electrical Drive Date Range - Weekly",
+  "source": "official_ims"
+ },
+ "0512-1205": {
+  "name_en": "Introduction to Electrical Circuits, Systems and Signals",
+  "source": "official_ims"
+ },
+ "0512-1820": {
+  "name_en": "Programming 2 - C",
+  "source": "official_ims"
+ },
+ "0512-2508": {
+  "name_en": "Electronic Devices",
+  "source": "official_ims"
+ },
+ "0512-2510": {
+  "name_en": "Data Structures and Algorithms",
+  "source": "official_ims"
+ },
+ "0512-2525": {
+  "name_en": "Electromagnetic Fields",
+  "source": "official_ims"
+ },
+ "0512-2532": {
+  "name_en": "Random Signals and Noise",
+  "source": "official_ims"
+ },
+ "0512-2830": {
+  "name_en": "Quantum and Solid State Physics",
+  "source": "official_ims"
+ },
+ "0512-2832": {
+  "name_en": "Linear Circuits and Systems",
+  "source": "official_ims"
+ },
+ "0512-2835": {
+  "name_en": "Signals and Systems",
+  "source": "official_ims"
+ },
+ "0512-3000": {
+  "name_en": "A Special Project",
+  "source": "official_ims"
+ },
+ "0512-3010": {
+  "name_en": "Multidisciplinary Intensive Project Course Date Range - Continuous",
+  "source": "official_ims"
+ },
+ "0512-3513": {
+  "name_en": "Analog Electronic Circuits",
+  "source": "official_ims"
+ },
+ "0512-3514": {
+  "name_en": "Digital Electronic Circuits",
+  "source": "official_ims"
+ },
+ "0512-3526": {
+  "name_en": "Wave Transmission and Distributed Systems",
+  "source": "official_ims"
+ },
+ "0512-3542": {
+  "name_en": "Advanced Control Lab",
+  "source": "official_ims"
+ },
+ "0512-3543": {
+  "name_en": "Introduction to Control Theory",
+  "source": "official_ims"
+ },
+ "0512-3561": {
+  "name_en": "Digital Logic Systems",
+  "source": "official_ims"
+ },
+ "0512-3571": {
+  "name_en": "Energy Conversion",
+  "source": "official_ims"
+ },
+ "0512-3572": {
+  "name_en": "Energy Conversion Laboratory",
+  "source": "official_ims"
+ },
+ "0512-3581": {
+  "name_en": "Electronics - Laboratory A",
+  "source": "official_ims"
+ },
+ "0512-3582": {
+  "name_en": "Electronics - Laboratory B",
+  "source": "official_ims"
+ },
+ "0512-4000": {
+  "name_en": "Project b",
+  "source": "official_ims"
+ },
+ "0512-4001": {
+  "name_en": "Design Project a",
+  "source": "official_ims"
+ },
+ "0512-4009": {
+  "name_en": "Network Algorithms",
+  "source": "official_ims"
+ },
+ "0512-4013": {
+  "name_en": "makers' lab",
+  "source": "official_ims"
+ },
+ "0512-4100": {
+  "name_en": "Communication Systems",
+  "source": "official_ims"
+ },
+ "0512-4125": {
+  "name_en": "Introduction to Quantum Technologies",
+  "source": "official_ims"
+ },
+ "0512-4126": {
+  "name_en": "Advancing Computation Lab Ee",
+  "source": "official_ims"
+ },
+ "0512-4138": {
+  "name_en": "Bioelectronics and brain-machine interfaces",
+  "source": "official_ims"
+ },
+ "0512-4161": {
+  "name_en": "Digital Communications",
+  "source": "official_ims"
+ },
+ "0512-4162": {
+  "name_en": "Digital Transmission of Signals",
+  "source": "official_ims"
+ },
+ "0512-4163": {
+  "name_en": "Introduction to Error Correction Codes",
+  "source": "official_ims"
+ },
+ "0512-4164": {
+  "name_en": "Communication Circuits",
+  "source": "official_ims"
+ },
+ "0512-4165": {
+  "name_en": "Bi-Polar Devices in Low- and High-Power Circuits",
+  "source": "official_ims"
+ },
+ "0512-4200": {
+  "name_en": "Introduction to Digital Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-4261": {
+  "name_en": "Introduction to Statistical Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-4263": {
+  "name_en": "Video Processing",
+  "source": "official_ims"
+ },
+ "0512-4264": {
+  "name_en": "Introduction to Statistical Machine Learning",
+  "source": "official_ims"
+ },
+ "0512-4265": {
+  "name_en": "Reinforcement Learning",
+  "source": "official_ims"
+ },
+ "0512-4266": {
+  "name_en": "Llm Security and Safety",
+  "source": "official_ims"
+ },
+ "0512-4290": {
+  "name_en": "Advanced Laboratory for Digital Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-4291": {
+  "name_en": "Advanced Laboratory in Image Processing",
+  "source": "official_ims"
+ },
+ "0512-4295": {
+  "name_en": "Musical Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-4296": {
+  "name_en": "Musical Sound Synthesis and Physical Modelling",
+  "source": "official_ims"
+ },
+ "0512-4300": {
+  "name_en": "Introduction to Digital Control",
+  "source": "official_ims"
+ },
+ "0512-4360": {
+  "name_en": "Introduction to Modern Linear Control Theory",
+  "source": "official_ims"
+ },
+ "0512-4362": {
+  "name_en": "Practical Feedback Systems",
+  "source": "official_ims"
+ },
+ "0512-4365": {
+  "name_en": "Introduction to Model Predictive Control",
+  "source": "official_ims"
+ },
+ "0512-4390": {
+  "name_en": "Advanced Autonomous Systems Lab",
+  "source": "official_ims"
+ },
+ "0512-4400": {
+  "name_en": "Computer Organization",
+  "source": "official_ims"
+ },
+ "0512-4402": {
+  "name_en": "Operating Systems",
+  "source": "official_ims"
+ },
+ "0512-4461": {
+  "name_en": "Computers Architecture",
+  "source": "official_ims"
+ },
+ "0512-4462": {
+  "name_en": "Introduction to Computer Communications",
+  "source": "official_ims"
+ },
+ "0512-4490": {
+  "name_en": "Advanced Computer Architecture Laboratory",
+  "source": "official_ims"
+ },
+ "0512-4491": {
+  "name_en": "Advanced Computer Communication Laboratory",
+  "source": "official_ims"
+ },
+ "0512-4492": {
+  "name_en": "Advanced Computer Structure Lab",
+  "source": "official_ims"
+ },
+ "0512-4494": {
+  "name_en": "Advance Lab in Real Time Programming",
+  "source": "official_ims"
+ },
+ "0512-4502": {
+  "name_en": "Electric Motor Drives",
+  "source": "official_ims"
+ },
+ "0512-4503": {
+  "name_en": "High Frequency Switched Mode Converters",
+  "source": "official_ims"
+ },
+ "0512-4504": {
+  "name_en": "Power Systems Operation At Abnormal Conditions",
+  "source": "official_ims"
+ },
+ "0512-4505": {
+  "name_en": "Techno-Economical Problems in Power Systems",
+  "source": "official_ims"
+ },
+ "0512-4506": {
+  "name_en": "Power Electronics",
+  "source": "official_ims"
+ },
+ "0512-4510": {
+  "name_en": "Principles of Smart Grids with Renewable Energy Systems",
+  "source": "official_ims"
+ },
+ "0512-4590": {
+  "name_en": "Advanced Laboratory for Energy Conversion",
+  "source": "official_ims"
+ },
+ "0512-4601": {
+  "name_en": "Introduction to Lasers",
+  "source": "official_ims"
+ },
+ "0512-4602": {
+  "name_en": "Introduction to Optical Communications",
+  "source": "official_ims"
+ },
+ "0512-4603": {
+  "name_en": "Imaging Systems and Optical Signal Processing",
+  "source": "official_ims"
+ },
+ "0512-4605": {
+  "name_en": "Introduction to Light-Matter Interaction",
+  "source": "official_ims"
+ },
+ "0512-4652": {
+  "name_en": "High Frequency Integrated Circuits",
+  "source": "official_ims"
+ },
+ "0512-4660": {
+  "name_en": "Classical Optics",
+  "source": "official_ims"
+ },
+ "0512-4670": {
+  "name_en": "Selected Topics in Advanced Optics",
+  "source": "official_ims"
+ },
+ "0512-4690": {
+  "name_en": "Advanced Laboratory in Electro-Optics",
+  "source": "official_ims"
+ },
+ "0512-4700": {
+  "name_en": "Microelectronics",
+  "source": "official_ims"
+ },
+ "0512-4702": {
+  "name_en": "Wearable and Micro? System Technologies",
+  "source": "official_ims"
+ },
+ "0512-4703": {
+  "name_en": "Introduction to Vlsi Design",
+  "source": "official_ims"
+ },
+ "0512-4704": {
+  "name_en": "Introduction to opto-electronic devices",
+  "source": "official_ims"
+ },
+ "0512-4705": {
+  "name_en": "Advanced Electronic Devices",
+  "source": "official_ims"
+ },
+ "0512-4706": {
+  "name_en": "Integrated Analog Circuit Design",
+  "source": "official_ims"
+ },
+ "0512-4707": {
+  "name_en": "Digital Vlsi Design Course",
+  "source": "official_ims"
+ },
+ "0512-4711": {
+  "name_en": "Design, Verification and Logical Synthesis for VLSI Circuits",
+  "source": "official_ims"
+ },
+ "0512-4790": {
+  "name_en": "Advanced Laboratory in Semiconductors Devices",
+  "source": "official_ims"
+ },
+ "0512-4791": {
+  "name_en": "Advanced Lab for Integrated Circuit Design",
+  "source": "official_ims"
+ },
+ "0512-4800": {
+  "name_en": "Microwave Engineering",
+  "source": "official_ims"
+ },
+ "0512-4802": {
+  "name_en": "Microwave Devices - 1",
+  "source": "official_ims"
+ },
+ "0512-4804": {
+  "name_en": "Quantum Microwave Engineering",
+  "source": "official_ims"
+ },
+ "0512-4820": {
+  "name_en": "Space-systems Engineering",
+  "source": "official_ims"
+ },
+ "0512-4861": {
+  "name_en": "Antennas and Radiation",
+  "source": "official_ims"
+ },
+ "0512-4862": {
+  "name_en": "Propagation and Scattering of Waves",
+  "source": "official_ims"
+ },
+ "0512-4890": {
+  "name_en": "Advanced Laboratory for Microwaves",
+  "source": "official_ims"
+ },
+ "0542-1510": {
+  "name_en": "Engineering Graphics",
+  "source": "official_ims"
+ },
+ "0542-1800": {
+  "name_en": "Introduction to Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0542-1810": {
+  "name_en": "Mechanics of Particles",
+  "source": "official_ims"
+ },
+ "0542-1820": {
+  "name_en": "Statics of Rigid Bodies",
+  "source": "official_ims"
+ },
+ "0542-1821": {
+  "name_en": "Basic programming for mechanical engineering",
+  "source": "official_ims"
+ },
+ "0542-2110": {
+  "name_en": "Dynamics of Rigid Bodies",
+  "source": "official_ims"
+ },
+ "0542-2200": {
+  "name_en": "Mechanics of Solids (1)",
+  "source": "official_ims"
+ },
+ "0542-2400": {
+  "name_en": "Mechanical Design (1)",
+  "source": "official_ims"
+ },
+ "0542-2500": {
+  "name_en": "Fluid Mechanics (1)",
+  "source": "official_ims"
+ },
+ "0542-2600": {
+  "name_en": "Thermodynamics (1)",
+  "source": "official_ims"
+ },
+ "0542-3112": {
+  "name_en": "Applied project in Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0542-3243": {
+  "name_en": "Introduction to Control",
+  "source": "official_ims"
+ },
+ "0542-3620": {
+  "name_en": "Heat Transfer",
+  "source": "official_ims"
+ },
+ "0542-3780": {
+  "name_en": "Manufacturing Processes (1)",
+  "source": "official_ims"
+ },
+ "0542-3791": {
+  "name_en": "Manufacturing Processes - Laboratory Discrete events",
+  "source": "official_ims"
+ },
+ "0542-3792": {
+  "name_en": "Engineering Testing and Measurements - Lab.",
+  "source": "official_ims"
+ },
+ "0542-3804": {
+  "name_en": "Numerical Analysis for Mechanical Engineering",
+  "source": "official_ims"
+ },
+ "0542-4010": {
+  "name_en": "Design Project (1)",
+  "source": "official_ims"
+ },
+ "0542-4011": {
+  "name_en": "Academic research project A",
+  "source": "official_ims"
+ },
+ "0542-4012": {
+  "name_en": "Academic research project B",
+  "source": "official_ims"
+ },
+ "0542-4020": {
+  "name_en": "Design Project (2)",
+  "source": "official_ims"
+ },
+ "0542-4091": {
+  "name_en": "Solid Mechanics Laboratory",
+  "source": "official_ims"
+ },
+ "0542-4092": {
+  "name_en": "Fluids and Heat Transfer Laboratory",
+  "source": "official_ims"
+ },
+ "0542-4093": {
+  "name_en": "Energy Systems Laboratory",
+  "source": "translated"
+ },
+ "0542-4094": {
+  "name_en": "Advanced Fluid and Energy System Laboratory",
+  "source": "official_ims"
+ },
+ "0542-4120": {
+  "name_en": "Thermodynamics (2)",
+  "source": "official_ims"
+ },
+ "0542-4123": {
+  "name_en": "Heat and Mass Transfer Processes",
+  "source": "official_ims"
+ },
+ "0542-4124": {
+  "name_en": "Biomanufacturing and Bioprocessing",
+  "source": "official_ims"
+ },
+ "0542-4125": {
+  "name_en": "Introduction to Environmental Engineering",
+  "source": "official_ims"
+ },
+ "0542-4131": {
+  "name_en": "Internal Combustion Engines",
+  "source": "official_ims"
+ },
+ "0542-4132": {
+  "name_en": "Renewable Energy",
+  "source": "official_ims"
+ },
+ "0542-4135": {
+  "name_en": "Advanced Thermal Design Using Engineering Software Tools",
+  "source": "official_ims"
+ },
+ "0542-4179": {
+  "name_en": "Power Production Facilities& Energy Utilization",
+  "source": "official_ims"
+ },
+ "0542-4191": {
+  "name_en": "Introduction to Mechanics of Metal Forming",
+  "source": "official_ims"
+ },
+ "0542-4220": {
+  "name_en": "Theory of Vibrations",
+  "source": "official_ims"
+ },
+ "0542-4221": {
+  "name_en": "Introduction to Theory of Elasticity",
+  "source": "official_ims"
+ },
+ "0542-4223": {
+  "name_en": "Introduction to Finite Elements",
+  "source": "official_ims"
+ },
+ "0542-4224": {
+  "name_en": "Mechanics of Solids (2)",
+  "source": "official_ims"
+ },
+ "0542-4226": {
+  "name_en": "Finite Element Applications in Industry",
+  "source": "translated"
+ },
+ "0542-4275": {
+  "name_en": "Wind Turbine Aerodynamics",
+  "source": "translated"
+ },
+ "0542-4320": {
+  "name_en": "Fluid Mechanics (2)",
+  "source": "official_ims"
+ },
+ "0542-4321": {
+  "name_en": "Engineering Hydraulics",
+  "source": "official_ims"
+ },
+ "0542-4322": {
+  "name_en": "Thermal Design of Electronics Equipment",
+  "source": "official_ims"
+ },
+ "0542-4351": {
+  "name_en": "Marine Engineering",
+  "source": "official_ims"
+ },
+ "0542-4352": {
+  "name_en": "Gas Dynamics",
+  "source": "official_ims"
+ },
+ "0542-4391": {
+  "name_en": "A Laboratory in Numerical Simulation of Flow & Heat Transfer",
+  "source": "official_ims"
+ },
+ "0542-4420": {
+  "name_en": "Theory of Machines",
+  "source": "official_ims"
+ },
+ "0542-4422": {
+  "name_en": "Engineering Design: Foundation and Methods",
+  "source": "official_ims"
+ },
+ "0542-4425": {
+  "name_en": "3D printing and design of plastic parts",
+  "source": "official_ims"
+ },
+ "0542-4455": {
+  "name_en": "Computational Intelligence",
+  "source": "official_ims"
+ },
+ "0542-4524": {
+  "name_en": "Introduction to Space Engineering",
+  "source": "official_ims"
+ },
+ "0542-4527": {
+  "name_en": "Orbital mechanics of satellites",
+  "source": "official_ims"
+ },
+ "0542-4559": {
+  "name_en": "Mechatronics Laboratory",
+  "source": "official_ims"
+ },
+ "0542-4621": {
+  "name_en": "Introduction to Robotics",
+  "source": "official_ims"
+ },
+ "0542-4622": {
+  "name_en": "Systems Dynamics and Control",
+  "source": "official_ims"
+ },
+ "0542-4624": {
+  "name_en": "Laboratory in Robotics and Control of Systems",
+  "source": "official_ims"
+ },
+ "0542-4722": {
+  "name_en": "Introduction to Microsystems Engineering (MEMS)",
+  "source": "official_ims"
+ },
+ "0555-2106": {
+  "name_en": "Human Physiological Systems",
+  "source": "official_ims"
+ },
+ "0555-3160": {
+  "name_en": "Cellular and Tissue Engineering",
+  "source": "official_ims"
+ },
+ "0555-3240": {
+  "name_en": "Wave Propagation in Biological Tissue",
+  "source": "official_ims"
+ },
+ "0555-4000": {
+  "name_en": "Practical Ethics for Undergraduate Students in Engineering and Science",
+  "source": "translated"
+ },
+ "0555-4282": {
+  "name_en": "Advanced Laboratory in Biomedical Engineering",
+  "source": "official_ims"
+ },
+ "0555-4432": {
+  "name_en": "Biomedical Systems Design",
+  "source": "translated"
+ },
+ "0555-4520": {
+  "name_en": "Medical Image Processing",
+  "source": "official_ims"
+ },
+ "0555-4550": {
+  "name_en": "Introduction to Cellular Biophysics",
+  "source": "official_ims"
+ },
+ "0555-4555": {
+  "name_en": "Nanomaterials: physical phenomena and biomedical applications",
+  "source": "official_ims"
+ },
+ "0555-4560": {
+  "name_en": "Electrical Signals and Conduction in Cells",
+  "source": "official_ims"
+ },
+ "0555-4562": {
+  "name_en": "Introduction to ultrasound: Imaging and therapy",
+  "source": "official_ims"
+ },
+ "0555-4570": {
+  "name_en": "An Introduction to Magnetic Resonance Imaging (Mri)",
+  "source": "official_ims"
+ },
+ "0555-4630": {
+  "name_en": "Polymeric Biomaterials",
+  "source": "official_ims"
+ },
+ "0571-1804": {
+  "name_en": "Economics for Industial Engineers",
+  "source": "official_ims"
+ },
+ "0571-1817": {
+  "name_en": "Introduction to Industrial Engineering and",
+  "source": "official_ims"
+ },
+ "0571-1818": {
+  "name_en": "Data Structures",
+  "source": "official_ims"
+ },
+ "0571-1819": {
+  "name_en": "Managerial Accounting and Costing",
+  "source": "official_ims"
+ },
+ "0571-2102": {
+  "name_en": "Methods Engineering",
+  "source": "official_ims"
+ },
+ "0571-2119": {
+  "name_en": "Introduction to Finance and Engineering Economy",
+  "source": "official_ims"
+ },
+ "0571-2120": {
+  "name_en": "Design of Data Base Systems",
+  "source": "official_ims"
+ },
+ "0571-2122": {
+  "name_en": "Organizational Behavior",
+  "source": "official_ims"
+ },
+ "0571-2123": {
+  "name_en": "Information Systems Engineering",
+  "source": "official_ims"
+ },
+ "0571-2124": {
+  "name_en": "Analysis and",
+  "source": "official_ims"
+ },
+ "0571-2803": {
+  "name_en": "Introduction to Probability",
+  "source": "official_ims"
+ },
+ "0571-2804": {
+  "name_en": "Statistics",
+  "source": "official_ims"
+ },
+ "0571-2847": {
+  "name_en": "Introduction to Discrete Mathematics",
+  "source": "official_ims"
+ },
+ "0571-2901": {
+  "name_en": "Technical Writing Discrete events",
+  "source": "official_ims"
+ },
+ "0571-3110": {
+  "name_en": "Simulation",
+  "source": "official_ims"
+ },
+ "0571-3123": {
+  "name_en": "Analysis of Production Systems",
+  "source": "official_ims"
+ },
+ "0571-3124": {
+  "name_en": "Analysis of Production System",
+  "source": "official_ims"
+ },
+ "0571-3133": {
+  "name_en": "Optimization and Meta-Heuristics",
+  "source": "official_ims"
+ },
+ "0571-3134": {
+  "name_en": "Statistical Monitoring and Anomaly Detection",
+  "source": "official_ims"
+ },
+ "0571-3135": {
+  "name_en": "Project",
+  "source": "official_ims"
+ },
+ "0571-3136": {
+  "name_en": "Cognitive Aspects in Human Factor Engineering",
+  "source": "official_ims"
+ },
+ "0571-3137": {
+  "name_en": "Statistical Analysis of Data",
+  "source": "official_ims"
+ },
+ "0571-3802": {
+  "name_en": "Deterministic Methods of Oper. Research",
+  "source": "official_ims"
+ },
+ "0571-3803": {
+  "name_en": "Stochastic Models in Operations Research",
+  "source": "official_ims"
+ },
+ "0571-4107": {
+  "name_en": "Project (1)",
+  "source": "official_ims"
+ },
+ "0571-4116": {
+  "name_en": "Project (2)",
+  "source": "official_ims"
+ },
+ "0571-4117": {
+  "name_en": "Facilities Design",
+  "source": "official_ims"
+ },
+ "0571-4126": {
+  "name_en": "Computerized Production Systems",
+  "source": "official_ims"
+ },
+ "0571-4138": {
+  "name_en": "Decision Analysis",
+  "source": "official_ims"
+ },
+ "0571-4152": {
+  "name_en": "Computer Integrated Manufacturing Lab.",
+  "source": "official_ims"
+ },
+ "0571-4153": {
+  "name_en": "Logistics Systems Analysis",
+  "source": "translated"
+ },
+ "0571-4159": {
+  "name_en": "Service Systems",
+  "source": "official_ims"
+ },
+ "0571-4160": {
+  "name_en": "Information Retrieval and Recommender Systems",
+  "source": "official_ims"
+ },
+ "0571-4163": {
+  "name_en": "Introduction to Machine Learning",
+  "source": "official_ims"
+ },
+ "0571-4164": {
+  "name_en": "Quantitative Models of Human Performance",
+  "source": "translated"
+ },
+ "0571-4166": {
+  "name_en": "Human-Computer Interface Design and Evaluation",
+  "source": "official_ims"
+ },
+ "0571-4172": {
+  "name_en": "Big Data Engineering",
+  "source": "official_ims"
+ },
+ "0571-4173": {
+  "name_en": "Game Theory and Its Applications",
+  "source": "official_ims"
+ },
+ "0571-4174": {
+  "name_en": "Design Methods and Inventive Thinking for Engineers",
+  "source": "official_ims"
+ },
+ "0571-4175": {
+  "name_en": "Human Resources",
+  "source": "official_ims"
+ },
+ "0571-4179": {
+  "name_en": "Data Ethics",
+  "source": "official_ims"
+ },
+ "0571-4182": {
+  "name_en": "Introduction to Deep Learning",
+  "source": "official_ims"
+ },
+ "0571-4184": {
+  "name_en": "Deep Learning Applications",
+  "source": "official_ims"
+ },
+ "0571-4185": {
+  "name_en": "Time Series Analysis ? Methods and Applications",
+  "source": "official_ims"
+ },
+ "0571-4187": {
+  "name_en": "Spatial Data Engineering",
+  "source": "official_ims"
+ },
+ "0571-4188": {
+  "name_en": "Information Visualization",
+  "source": "official_ims"
+ },
+ "0571-4190": {
+  "name_en": "Introduction to High Dimensional Statistics,",
+  "source": "official_ims"
+ },
+ "0571-4191": {
+  "name_en": "Auctions & Markets Analysis",
+  "source": "official_ims"
+ },
+ "0571-4193": {
+  "name_en": "Humanitarian Logistics",
+  "source": "translated"
+ },
+ "0571-4245": {
+  "name_en": "Complex Networks",
+  "source": "translated"
+ },
+ "0571-4804": {
+  "name_en": "Corporate Finance",
+  "source": "official_ims"
+ },
+ "0571-4805": {
+  "name_en": "Introduction to Marketing",
+  "source": "translated"
+ },
+ "0571-4808": {
+  "name_en": "Business",
+  "source": "official_ims"
+ },
+ "0571-4811": {
+  "name_en": "Behavior Engineering",
+  "source": "official_ims"
+ },
+ "0571-4812": {
+  "name_en": "Marketing Engineering and Quantitative Market Research",
+  "source": "official_ims"
+ },
+ "0571-4813": {
+  "name_en": "Applied Artificial Intelligence for Engineering Systems",
+  "source": "official_ims"
+ },
+ "0581-1111": {
+  "name_en": "Introduction to Materials Science and Materials Science and Engineering",
+  "source": "official_ims"
+ },
+ "0581-1132": {
+  "name_en": "Introduction to Materials Science and Engineering-Laboratory",
+  "source": "official_ims"
+ },
+ "0581-3121": {
+  "name_en": "Physics of Materials",
+  "source": "official_ims"
+ },
+ "0581-3122": {
+  "name_en": "Introduction to Computational Materials Science",
+  "source": "official_ims"
+ },
+ "0581-4131": {
+  "name_en": "Engineering Materials Laboratory",
+  "source": "official_ims"
+ },
+ "0608-1010": {
+  "name_en": "Introduction to Queer Theory",
+  "source": "official_ims"
+ },
+ "0608-1110": {
+  "name_en": "Introduction to Feminist Philosophy: Women's Thoughts",
+  "source": "official_ims"
+ },
+ "0608-1152": {
+  "name_en": "Thelma & Louise in Academia: When Criminology Meets Gender",
+  "source": "official_ims"
+ },
+ "0608-1153": {
+  "name_en": "A Romantic Backdrop? Gender in Detective Fiction",
+  "source": "translated"
+ },
+ "0608-1177": {
+  "name_en": "Money Makes the World Go Around - Gender Inequality Under Capitalism",
+  "source": "official_ims"
+ },
+ "0609-1002": {
+  "name_en": "Introduction to the Philosophy of Science",
+  "source": "official_ims"
+ },
+ "0609-1003": {
+  "name_en": "What is culture? Between West and East",
+  "source": "official_ims"
+ },
+ "0609-1004": {
+  "name_en": "Information and Communication Technologies",
+  "source": "official_ims"
+ },
+ "0609-1005": {
+  "name_en": "A history of humanity: the first three thousand years",
+  "source": "official_ims"
+ },
+ "0609-1006": {
+  "name_en": "Dead Sea Scrolls: Old and New",
+  "source": "official_ims"
+ },
+ "0609-1007": {
+  "name_en": "Investigating Literature: Fictional Mysteries, Mysteries of Fiction, and the Det",
+  "source": "official_ims"
+ },
+ "0609-1008": {
+  "name_en": "Mindfulness and Buddhism: Practice and Theory Then and Now",
+  "source": "official_ims"
+ },
+ "0609-1009": {
+  "name_en": "A Matter of Life and Death:",
+  "source": "official_ims"
+ },
+ "0609-1010": {
+  "name_en": "Democratic Society, Culture, and",
+  "source": "official_ims"
+ },
+ "0609-1011": {
+  "name_en": "To Be a Palestinian: Literature, History and the Question of Identity",
+  "source": "official_ims"
+ },
+ "0609-1012": {
+  "name_en": "Love and Courtship in the Shakespearean Imagination",
+  "source": "official_ims"
+ },
+ "0609-1013": {
+  "name_en": "What is Judaism?",
+  "source": "official_ims"
+ },
+ "0609-1013-01": {
+  "name_en": "What Is Judaism? An Introduction to Jewish Thought Through the Ages",
+  "source": "translated"
+ },
+ "0609-1014": {
+  "name_en": "Home and Family in Literature",
+  "source": "official_ims"
+ },
+ "0609-1015": {
+  "name_en": "Introduction to Linguistics: Building a Theory",
+  "source": "official_ims"
+ },
+ "0609-1017": {
+  "name_en": "Introduction to Archaeology: Theory, Method and Practice",
+  "source": "official_ims"
+ },
+ "0609-1018": {
+  "name_en": "Attention and Learning",
+  "source": "translated"
+ },
+ "0609-1019": {
+  "name_en": "Metamorphoses: Transformations and Mutations in World Literature",
+  "source": "official_ims"
+ },
+ "0609-1020": {
+  "name_en": "Racism: History, Theory and Resistance",
+  "source": "official_ims"
+ },
+ "0609-1021": {
+  "name_en": "Chinese Philo",
+  "source": "official_ims"
+ },
+ "0609-1022": {
+  "name_en": "Pets: History and Culture",
+  "source": "official_ims"
+ },
+ "0609-1023": {
+  "name_en": "The History of Current Affairs: Palestine/The Land of Israel 1918-1948",
+  "source": "official_ims"
+ },
+ "0609-1201": {
+  "name_en": "Mythologies in Contemporary Culture",
+  "source": "translated"
+ },
+ "0609-1209": {
+  "name_en": "Sciences of the Past: Decoding Human Culture and Events with the Exact Sciences",
+  "source": "translated"
+ },
+ "0609-1211": {
+  "name_en": "Beastly and Artistic: Animals in Literature and Film for Children and Youth",
+  "source": "official_ims"
+ },
+ "0609-1212": {
+  "name_en": "Crash course: what is democracy",
+  "source": "official_ims"
+ },
+ "0609-1221": {
+  "name_en": "Popular Culture and Media in Contemporary China",
+  "source": "official_ims"
+ },
+ "0609-1225": {
+  "name_en": "Color and Pigment: Symbolism and Meaning",
+  "source": "translated"
+ },
+ "0609-1226": {
+  "name_en": "Soul and Love: Selected Topics in Jewish Thought",
+  "source": "translated"
+ },
+ "0609-1303": {
+  "name_en": "God in Search of Meaning: Studying Religion and the Idea of God in the Modern Wo",
+  "source": "official_ims"
+ },
+ "0612-2143": {
+  "name_en": "Social Justice in the Hebrew Bible and the Ancient Near East",
+  "source": "official_ims"
+ },
+ "0612-6041": {
+  "name_en": "Rhetoric and Message in the Bible",
+  "source": "translated"
+ },
+ "0612-6044": {
+  "name_en": "Love, Anxiety, and Emotion in the Bible",
+  "source": "translated"
+ },
+ "0612-6050": {
+  "name_en": "Foundations of Biblical Narrative",
+  "source": "official_ims"
+ },
+ "0612-6052": {
+  "name_en": "Close Reading of Genesis: The Abraham and Jacob Narratives",
+  "source": "official_ims"
+ },
+ "0616-1311": {
+  "name_en": "Introduction to Jewish Mysticism",
+  "source": "official_ims"
+ },
+ "0618-1016": {
+  "name_en": "Introduction to the Philosophy of Religion I",
+  "source": "official_ims"
+ },
+ "0618-1042": {
+  "name_en": "Introduction to Indian Philosophy",
+  "source": "official_ims"
+ },
+ "0618-1059": {
+  "name_en": "Introduction to Aesthetics and Philosophy of Art",
+  "source": "official_ims"
+ },
+ "0621-1101": {
+  "name_en": "From Rome to Byzantium: the Greek World From Diocletian to the Settlement of the",
+  "source": "official_ims"
+ },
+ "0621-1194": {
+  "name_en": "Latin America in the Twentieth Century",
+  "source": "translated"
+ },
+ "0621-1219": {
+  "name_en": "Introduction to Pre-Modern Europe",
+  "source": "official_ims"
+ },
+ "0621-1220": {
+  "name_en": "World History, 1300–1800",
+  "source": "translated"
+ },
+ "0622-1001": {
+  "name_en": "Introduction to the History of the Modern Middle East",
+  "source": "official_ims"
+ },
+ "0622-1004": {
+  "name_en": "Introduction to the History of the Ottoman Empire",
+  "source": "translated"
+ },
+ "0622-2001": {
+  "name_en": "Introduction to Social & Cutural History of the Middle East",
+  "source": "official_ims"
+ },
+ "0627-1010": {
+  "name_en": "Intro to Linguistics: Panoramic view",
+  "source": "official_ims"
+ },
+ "0631-1130": {
+  "name_en": "Introduction to Islam",
+  "source": "official_ims"
+ },
+ "0631-2468": {
+  "name_en": "Introduction to Islamic Philosophy",
+  "source": "official_ims"
+ },
+ "0631-2483": {
+  "name_en": "Current Socio-Cultural Issues in the Arab World",
+  "source": "official_ims"
+ },
+ "0631-2503": {
+  "name_en": "Social Networks in the Muslim World",
+  "source": "translated"
+ },
+ "0631-3496": {
+  "name_en": "Introduction to Classical Arabic Literature",
+  "source": "official_ims"
+ },
+ "0631-4188": {
+  "name_en": "Peace in Islam",
+  "source": "official_ims"
+ },
+ "0659-5155": {
+  "name_en": "Basic Questions in the History of the",
+  "source": "official_ims"
+ },
+ "0659-6126": {
+  "name_en": "Intellectual History I",
+  "source": "official_ims"
+ },
+ "0662-1011": {
+  "name_en": "Introduction to the",
+  "source": "official_ims"
+ },
+ "0662-1180": {
+  "name_en": "Identity in the Modern World",
+  "source": "translated"
+ },
+ "0662-1757": {
+  "name_en": "Critical Thinking: Theory and Practice",
+  "source": "translated"
+ },
+ "0662-2253": {
+  "name_en": "Cyberculture as Youth Culture",
+  "source": "translated"
+ },
+ "0662-2615": {
+  "name_en": "From Robin Hood to the Generous Thief: Protest, Change, and Social Justice in Children's Literature",
+  "source": "translated"
+ },
+ "0662-2620": {
+  "name_en": "Image construction of public figures in the media",
+  "source": "official_ims"
+ },
+ "0662-2642": {
+  "name_en": "Justice in the Modern and Digital Age",
+  "source": "translated"
+ },
+ "0662-2649": {
+  "name_en": "The Language of Fear: Horror in Literature, Culture, and Mythology",
+  "source": "translated"
+ },
+ "0662-2653": {
+  "name_en": "Global Listening: Jazz in a Digital, Global World",
+  "source": "translated"
+ },
+ "0662-2656": {
+  "name_en": "Born Again: Mystery Cults in Antiquity",
+  "source": "translated"
+ },
+ "0669-6175": {
+  "name_en": "Introduction to Human-Animal Studies",
+  "source": "official_ims"
+ },
+ "0669-6187": {
+  "name_en": "Humanized animals, beast-humans, and human-animal relations in Japan",
+  "source": "official_ims"
+ },
+ "0669-6198": {
+  "name_en": "Hebrew Children's Literature I",
+  "source": "translated"
+ },
+ "0669-6203": {
+  "name_en": "The Experience of the Self in the Digital World",
+  "source": "translated"
+ },
+ "0669-6207": {
+  "name_en": "The media in search of a relationship",
+  "source": "official_ims"
+ },
+ "0671-1031": {
+  "name_en": "An Introduction to the History and Archaeology of Hittite Anatolia",
+  "source": "official_ims"
+ },
+ "0671-1045": {
+  "name_en": "Introduction to Ancient Egyptian Culture",
+  "source": "official_ims"
+ },
+ "0671-1054": {
+  "name_en": "Introduction to the Neolithic, Chalcolithic, Early Bronze, and Intermediate Bron",
+  "source": "official_ims"
+ },
+ "0671-1091": {
+  "name_en": "Visual Langauge in Southwest Asia: 3,500 ? 500 Bce",
+  "source": "official_ims"
+ },
+ "0671-1127": {
+  "name_en": "Archaeology of Syria and Trans-Jordan in the First Millennium Bce",
+  "source": "official_ims"
+ },
+ "0671-1130": {
+  "name_en": "Introduction to the Byzantine Period",
+  "source": "translated"
+ },
+ "0671-1238": {
+  "name_en": "Text and Context",
+  "source": "official_ims"
+ },
+ "0671-2063": {
+  "name_en": "Principles of Zooarchaeology",
+  "source": "official_ims"
+ },
+ "0671-2126": {
+  "name_en": "Archaeology of Greece During the Dark Ages and the Archaic Era",
+  "source": "official_ims"
+ },
+ "0671-2215": {
+  "name_en": "The Alphabet and Inscriptions of the Southern Levant",
+  "source": "translated"
+ },
+ "0671-2331": {
+  "name_en": "Archaeobotany: Plant Remains in the Archaeological Record",
+  "source": "translated"
+ },
+ "0671-2383": {
+  "name_en": "The Age of Empires in the Ancient Near East: The Neo-Assyrian and Neo-Babylonian Empires (First Millennium BCE)",
+  "source": "translated"
+ },
+ "0671-2521": {
+  "name_en": "Dating Methods in Archaeology",
+  "source": "official_ims"
+ },
+ "0671-2537": {
+  "name_en": "Animals and Society in Historic Periods",
+  "source": "official_ims"
+ },
+ "0671-2558": {
+  "name_en": "Learning and teaching during the stone age",
+  "source": "official_ims"
+ },
+ "0671-2648": {
+  "name_en": "Introduction to Archaeological Science",
+  "source": "official_ims"
+ },
+ "0671-2649": {
+  "name_en": "The worlds of the Roman army",
+  "source": "official_ims"
+ },
+ "0671-2668": {
+  "name_en": "Tel Azekah and the Judean Shephelah: 3,500 Years of History",
+  "source": "translated"
+ },
+ "0671-2669": {
+  "name_en": "The Archaeology of Prehistoric Senses",
+  "source": "translated"
+ },
+ "0671-2670": {
+  "name_en": "The Origins of Israel: History and Archaeology",
+  "source": "translated"
+ },
+ "0671-2673": {
+  "name_en": "Foreigners in Ancient Egypt: Immigrants, Conquerers, and Conquered",
+  "source": "official_ims"
+ },
+ "0671-2674": {
+  "name_en": "The Kingdoms of Israel and Judah: Between Monarchy and Exile",
+  "source": "official_ims"
+ },
+ "0671-4389": {
+  "name_en": "Biblical Animals",
+  "source": "translated"
+ },
+ "0672-1102": {
+  "name_en": "The Invention of Literature: Introduction to Ancient Greek Literature",
+  "source": "official_ims"
+ },
+ "0672-1109": {
+  "name_en": "Introduction to Greek Mythology",
+  "source": "official_ims"
+ },
+ "0672-1202": {
+  "name_en": "The Invention of Literature: Introduction to Latin Literature",
+  "source": "official_ims"
+ },
+ "0672-1557": {
+  "name_en": "The Art of Speech and Persuasion in Greece and Rome",
+  "source": "translated"
+ },
+ "0677-1061": {
+  "name_en": "Jews and Christians in the Middle Ages",
+  "source": "official_ims"
+ },
+ "0677-1283": {
+  "name_en": "Introduction to the New Testament",
+  "source": "translated"
+ },
+ "0677-1514": {
+  "name_en": "The Eichmann Trial: Historical, Legal, Political, and Diplomatic Background",
+  "source": "official_ims"
+ },
+ "0677-1515": {
+  "name_en": "The Eichmann Trial As a Foundational Event in the Formation of Holocaust Awarene",
+  "source": "official_ims"
+ },
+ "0687-1113": {
+  "name_en": "Introduction to Japan and its Culture-part 1",
+  "source": "official_ims"
+ },
+ "0687-1115": {
+  "name_en": "Introduction to Indian Civilization-part 1",
+  "source": "official_ims"
+ },
+ "0723-2022": {
+  "name_en": "The Development of Identity",
+  "source": "official_ims"
+ },
+ "0723-2047": {
+  "name_en": "Excellence and Change in Education",
+  "source": "translated"
+ },
+ "0723-2052": {
+  "name_en": "Between Civic Participation and Privatization: Third Sector Organizations",
+  "source": "official_ims"
+ },
+ "1673-4026": {
+  "name_en": "Urbanism, Ritual and Society: Case Studies from the Middle Bronze Age",
+  "source": "translated"
+ },
+ "1880-0710": {
+  "name_en": "Learning How to Learn Special Study Programs/Core Curriculum",
+  "source": "official_ims"
+ },
+ "1880-0901": {
+  "name_en": "Climate Change and Sustainability: a Multi-Disciplinary View Special Study Programs/Core Curriculum",
+  "source": "official_ims"
+ },
+ "1884-0101": {
+  "name_en": "Introduction to Entrepreneurship and",
+  "source": "official_ims"
+ },
+ "1884-0102": {
+  "name_en": "Entrepreneurship Tools and Methods Special Study Programs/Entrepreneurship",
+  "source": "official_ims"
+ }
+}

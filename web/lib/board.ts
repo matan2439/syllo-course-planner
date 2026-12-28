@@ -4,6 +4,7 @@
  * consumes. Pure presentation mapping: totals and difficulty come from the
  * data as-is; no planner logic or credit/hour calculation lives here.
  */
+import { courseNameEn } from './course-names'
 
 export const SEMESTER_ORDER = [
   'year_3_semester_a',
@@ -25,6 +26,7 @@ const SEMESTER_TITLES_HE: Record<string, string> = Object.fromEntries(
 type RawCourse = {
   course_id: string
   name_he: string
+  name_en?: string | null
   weekly_hours: number | null
   course_type: string
   difficulty_level: string | null
@@ -54,6 +56,8 @@ export const GENERAL_ELECTIVE_CATEGORY_ID = 'other_specialization'
 export type CourseVM = {
   id: string
   name: string
+  /** English name (official IMS or accepted academic equivalent); absent = fall back to Hebrew. */
+  nameEn?: string | null
   weeklyHours: number | null
   type: string
   difficulty: string | null
@@ -96,6 +100,7 @@ function adaptCourse(c: RawCourse): CourseVM {
   return {
     id: c.course_id,
     name: c.name_he,
+    nameEn: c.name_en ?? courseNameEn(c.course_id),
     weeklyHours: c.weekly_hours,
     type: c.course_type,
     difficulty: c.difficulty_level,
