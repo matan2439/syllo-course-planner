@@ -13,6 +13,7 @@ import { paddleClientConfigured } from './paddle-client'
  * lets the request through so the server decides.
  */
 export const BUY_CREDITS_EVENT = 'syllo:buy-credits'
+export const RESUME_CREDITS_EVENT = 'syllo:resume-credits'
 export const OPEN_ACCOUNT_EVENT = 'syllo:open-account'
 /** Open panels (course details, tools drawer) close so the account menu / purchase dialog is visible. */
 export const CLOSE_PANELS_EVENT = 'syllo:close-panels'
@@ -28,6 +29,11 @@ export const openBuyCredits = () => {
   // No checkout to open: do not close the drawer/panel for a dialog that will not appear.
   if (!creditsPurchaseAvailable()) return
   reveal(BUY_CREDITS_EVENT)
+}
+export const resumeBuyCredits = (transactionId: string) => {
+  if (!creditsPurchaseAvailable()) return
+  window.dispatchEvent(new Event(CLOSE_PANELS_EVENT))
+  window.dispatchEvent(new CustomEvent(RESUME_CREDITS_EVENT, {detail:transactionId}))
 }
 export const openAccount = () => reveal(OPEN_ACCOUNT_EVENT)
 

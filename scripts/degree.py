@@ -304,6 +304,64 @@ def copy_bidit_schedule(board: dict, source_year: int, source: Path = SHAAR_RUAC
     return n
 
 
+# Enrichment a build derives from gitignored local caches (syllabus pages, course
+# details, grade snapshots), not from spec + committed facts. A build on a checkout
+# without those caches produces empty/default values for these fields; overwriting
+# the committed board with them would silently strip enrichment the previous build
+# fetched from official pages. So an empty/default built value keeps the previous
+# board's value (the same keep-what-was-fetched rule refresh_syllabi applies to a
+# stale summary, and conform() applies to fetch timestamps). A real built value
+# always wins: a live fetch that produces a summary replaces the preserved one.
+ENRICHMENT_FIELDS = (
+    "syllabus_summary_he", "syllabus_topics_he", "syllabus_prerequisites_he",
+    "syllabus_assessment_he", "syllabus_structure_he", "syllabus_source_url",
+    "syllabus_confidence", "syllabus_text_available", "syllabus_ai_analysis_status",
+    "assessment_text_raw", "assessment_analysis_status",
+    "exam_url", "moodle_url", "mailing_list_url", "prerequisites_url",
+    "grade_signal", "prerequisites", "prerequisite_details", "instructor_uncertainty",
+    "tau_factor_avg_grade", "tau_factor_sample_size",
+    "tau_factor_source_url", "tau_factor_status",
+)
+_ENRICHMENT_DEFAULTS = (None, "", False, [], "pending", "failed", "not_available", "not_started")
+
+
+def _board_course_records(board: dict) -> list[dict]:
+    records = [c for sem in board.get("semesters", []) for c in sem.get("courses", [])]
+    records += board.get("metadata", {}).get("program_repository_courses") or []
+    return records
+
+
+def preserve_enrichment(board: dict, previous: dict | None) -> int:
+    """Fill empty/default enrichment fields from the previous committed board.
+
+    ``previous`` is the board file being replaced; for a program's first
+    semester_board (the engineering-only variant, never committed yet) the caller
+    passes the previous main board, whose records carry the same enrichment.
+    Returns how many fields were preserved."""
+    if not previous:
+        return 0
+    before: dict[str, dict] = {}
+    for course in _board_course_records(previous):
+        record = before.setdefault(course.get("course_id"), {})
+        for field in ENRICHMENT_FIELDS:
+            if field in course:
+                record.setdefault(field, course[field])
+    n = 0
+    for course in _board_course_records(board):
+        record = before.get(course.get("course_id")) or {}
+        for field, value in record.items():
+            # Missing entirely, or a built empty/default (cache-less build), keeps
+            # the previous field as-is; a real built value always wins.
+            built = course.get(field)
+            empty = built in _ENRICHMENT_DEFAULTS or (
+                isinstance(built, dict) and "current_lecturers" in built
+                and not built["current_lecturers"])
+            if field not in course or empty:
+                course[field] = copy.deepcopy(value)
+                n += 1
+    return n
+
+
 def _item_key(item) -> str | None:
     if isinstance(item, dict):
         for k in ("course_id", "semester_id", "category_id"):
@@ -446,10 +504,14 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
             summaries = rcd.refresh_syllabi(board, offline)
             bidit = copy_bidit_schedule(board, shana) if "general_requirements" in variant["requirements"] else 0
             n = apply_curation(board, curation, key)
+            # A first semester_board has no previous file of its own; its records are
+            # the main board's, so seed enrichment preservation from that file.
+            seed = previous[key] or (previous["board"] if key == "semester_board" else None)
+            kept = preserve_enrichment(board, json.loads(seed) if seed else None)
             apply_offering_windows(board)
             write_board(path, board, previous[key], keep_timestamps=not live)
             print(f"[build] {key}: facts patched {changed} records, {summaries} summaries, "
-                  f"{bidit} BIDIT records, {n} curation entries")
+                  f"{bidit} BIDIT records, {n} curation entries, {kept} enrichment fields kept")
 
     # The early window's mandatory courses: a spec-native degree (no legacy keys) takes them
     # from its spec. The migrated ME keeps reading the official program page, falling back to
@@ -471,7 +533,10 @@ def build(entry: ProgramEntry, out_dir: Path = DATA, offline: bool = False, live
     if early_out != paths["early_years"]:
         raise RuntimeError(f"early board written to {early_out}, expected {paths['early_years']}")
     early_board = json.loads(early_out.read_text(encoding="utf-8"))
+    rcd.apply_syllabus_assessment(early_board, facts)
     apply_curation(early_board, curation, "early_years")
+    preserve_enrichment(early_board,
+                        json.loads(previous["early_years"]) if previous["early_years"] else None)
     apply_offering_windows(early_board)
     write_board(early_out, early_board, previous["early_years"], keep_timestamps=not live)
     index = early.write_early_year_index(boards_dir=paths["early_years"].parent, path=early_index_path(out_dir))

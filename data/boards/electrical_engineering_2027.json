@@ -614,12 +614,33 @@
           "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400102",
           "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4001-02.html",
           "syllabus_text_available": true,
-          "syllabus_ai_analysis_status": "pending",
+          "syllabus_ai_analysis_status": "done",
           "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 0,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_summary_he": "מטרת הפרויקט היא לאפשר לסטודנטים להתנסות בתכן, פיתוח, מימוש ולבסוף הצגה של (לדוגמא) מערכת\\מעגל\\התקן\\אלגוריתם בתחום של הנדסת חשמל, זאת כהמשך ישיר, ויישומי, ללימודים התיאורטיים במסלולי הלימוד השונים. נושא הפרויקט יכול להיות בכל אחד (ושילוב של מספר תחומים) מתחומי ההתמחות השונים בבי\"ס להנדסת חשמל: מחשבים, תקשורת, בקרה, עיבוד אותות, התקנים אלקטרוניים, אלקטרואופטיקה, קרינה וגלים, אנרגיה ומערכות הספק, ביו-אלקטרוניקה, חומרים, חמרה, תכנה, זמן אמת וסימולציה.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "125 שעות לפחות",
+            "מטרת הפרויקט:",
+            "לתרגל תכנון",
+            "פתוח והצגה של מערכת בתחום של הנדסת חשמל. המנחים הם אנשי הסגל של הפקולטה",
+            "או מהנדסים פעילים בתעשייה . הנושאים נבחרים מתוך ניסיונם. העבודה על הפרויקט מדמה את שוק העבודה",
+            "לפי השלבים הבאים:",
+            "1. לחפש עבודה (נושא לפרויקט): על הסטודנטים להתחיל לחפש נושא לפרויקט בסוף הסמסטר הששי ללימודים",
+            "2.  להתקבל לעבודה: להגיע להסכמה עם מנחה על ביצוע הפרויקט",
+            "3. לתכנן את מהלכי העבודה הציג את תכנית העבודה",
+            "4. לבצע את העבודה תוך כדי עמידה בלוח זמנים",
+            "5. להציג את העבודה",
+            "הפרויקט מתבצע בזוגות",
+            "הפרויקט מחולק ל 2 חלקים:"
+          ],
+          "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | משקל: 0 נקודות (הציון הסופי והנקודות בקורס ניתנות בסיום הפרויקט בשלב ב') | בחלק א' (0512.4001), המתבצע בסמסטר הראשון של שנת הלימודים האחרונה, על הסטודנט להיות עם פרויקט מאושר במנהלת הפרויקטים, לכל המאוחר בשבוע הראשון לסמסטר. בנוסף יש להגיש את תוכנית העבודה בתאריך יעד שיימסר בתחילת הסמסטר ולהתחיל בעבודה על הפרויקט. בסיום הסמסטר, על הסטודנטים להכין מצגת המסכמת את עבודתם במהלך חלק זה. חלק א' הוא תנאי קדם לחלק ב'. סטודנט שלא יקבל ציון עובר על חלק א' ייאלץ להירשם לחלק זה מחדש בסמסטר העוקב.",
+          "syllabus_structure_he": null,
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400101&year=2026",
+          "syllabus_confidence": 0.6
         }
       ],
       "total_weekly_hours": 4,
@@ -703,12 +724,33 @@
           "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0512400002",
           "mailing_list_url": "http://listserv.tau.ac.il/archives/0512-4000-02.html",
           "syllabus_text_available": true,
-          "syllabus_ai_analysis_status": "pending",
+          "syllabus_ai_analysis_status": "done",
           "assessment_analysis_status": "not_started",
           "offered_in_year": true,
           "credits": 6,
           "weekly_hours_source": "tau_program_2026",
-          "official_data_year": 2026
+          "official_data_year": 2026,
+          "syllabus_summary_he": "מטרת הפרויקט היא לאפשר לסטודנטים להתנסות בתכן, פיתוח, מימוש ולבסוף הצגה של (לדוגמא) מערכת\\מעגל\\התקן\\אלגוריתם בתחום של הנדסת חשמל, זאת כהמשך ישיר, ויישומי, ללימודים התיאורטיים במסלולי הלימוד השונים. נושא הפרויקט יכול להיות בכל אחד (ושילוב של מספר תחומים) מתחומי ההתמחות השונים בבי\"ס להנדסת חשמל: מחשבים, תקשורת, בקרה, עיבוד אותות, התקנים אלקטרוניים, אלקטרואופטיקה, קרינה וגלים, אנרגיה ומערכות הספק, ביו-אלקטרוניקה, חומרים, חמרה, תכנה, זמן אמת וסימולציה.",
+          "syllabus_topics_he": [],
+          "syllabus_prerequisites_he": [
+            "ציון עובר בפרויקט שלב א' (0512.4001)",
+            "מטרת הפרויקט:",
+            "לתרגל תכנון",
+            "פתוח והצגה של מערכת בתחום של הנדסת חשמל. המנחים הם אנשי הסגל של הפקולטה",
+            "או מהנדסים פעילים בתעשייה . הנושאים נבחרים מתוך ניסיונם. העבודה על הפרויקט מדמה את שוק העבודה",
+            "לפי השלבים הבאים:",
+            "1. לחפש עבודה (נושא לפרויקט): על הסטודנטים להתחיל לחפש נושא לפרויקט בסוף הסמסטר הששי ללימודים",
+            "2. להתקבל לעבודה: להגיע להסכמה עם מנחה על ביצוע הפרויקט",
+            "3. לתכנן את מהלכי העבודה הציג את תכנית העבודה",
+            "4. לבצע את העבודה תוך כדי עמידה בלוח זמנים",
+            "5. להציג את העבודה",
+            "הפרויקט מתבצע בזוגות",
+            "הפרויקט מחולק ל 2 חלקים:"
+          ],
+          "syllabus_assessment_he": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס. | דרישות קדם: ציון עובר בפרויקט שלב א' (0512.4001)",
+          "syllabus_structure_he": "4.0 שעות הרצאה",
+          "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512400001&year=2026",
+          "syllabus_confidence": 0.8
         }
       ],
       "total_weekly_hours": 4,
@@ -754,7 +796,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "signal_processing",
@@ -764,7 +807,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "computer_systems",
@@ -774,7 +818,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "control_autonomous",
@@ -784,7 +829,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "energy_renewables",
@@ -794,7 +840,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "optics_photonics",
@@ -804,7 +851,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "devices_nanoelectronics",
@@ -814,7 +862,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "electromagnetics_radiation",
@@ -824,7 +873,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "bioelectronics",
@@ -834,7 +884,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "electronic_materials",
@@ -844,7 +895,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "quantum",
@@ -854,7 +906,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "multidisciplinary",
@@ -864,7 +917,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "vlsi",
@@ -874,7 +928,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "ml_ai",
@@ -884,7 +939,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "advanced_labs",
@@ -894,7 +950,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": false,
-          "missing_count": 2
+          "missing_count": 2,
+          "is_core": false
         },
         {
           "category_id": "hardware_exposure_elective",
@@ -904,7 +961,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": true,
-          "missing_count": 0
+          "missing_count": 0,
+          "is_core": false
         },
         {
           "category_id": "shaar_ruach",
@@ -914,7 +972,8 @@
           "selected_courses": [],
           "selected_count": 0,
           "satisfied": false,
-          "missing_count": 3
+          "missing_count": 3,
+          "is_core": false
         }
       ],
       "missing_mandatory_courses": [],
@@ -2209,7 +2268,7 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512420001&year=2026"
         ],
-        "detail_source_type": "syllabus",
+        "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
         "assessment_type": null,
         "assessment_text_raw": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
@@ -3231,7 +3290,7 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512436201&year=2026"
         ],
-        "detail_source_type": "syllabus",
+        "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
         "assessment_type": null,
         "assessment_text_raw": null,
@@ -4613,7 +4672,7 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470001&year=2026"
         ],
-        "detail_source_type": "syllabus",
+        "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
         "assessment_type": null,
         "assessment_text_raw": "בחינה סופית ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
@@ -4694,7 +4753,7 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0512470201&year=2026"
         ],
-        "detail_source_type": "syllabus",
+        "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
         "assessment_type": null,
         "assessment_text_raw": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
@@ -5945,7 +6004,7 @@
         "syllabus_links": [
           "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0509401001&year=2026"
         ],
-        "detail_source_type": "syllabus",
+        "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
         "assessment_type": null,
         "assessment_text_raw": "פרוייקט ייתכנו מטלות נוספות רשימת המטלות המלאה תופיע בסילבוס המפורט של הקורס.",
@@ -12260,7 +12319,7 @@
           "tau:7622:2026:body:hesbernosaf:aa55c5c97c7b"
         ],
         "enforced_by": "none",
-        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text); the board has no language-of-instruction field."
+        "note": "TAU (hesbernosaf, per the Council for Higher Education): every student who began higher education in Israel from תשפ\"ב studies at least two courses in English during the bachelor's degree. The coverage item itself maps to total_required_credits (same text). Not enforceable as data yet: no official source checked carries a language-of-instruction field per course -- the board/facts have none, and the IMS syllabus page (checked 2026-12-27, e.g. 0509-1117) lists lecturer/format/hours/content/assignments but no teaching language. The evaluator therefore reports needs_review; what closes it is an official per-course language datum (or a TAU list of English-taught courses) ingested into the facts snapshot."
       },
       {
         "rule_id": "excl-0512-4264-0368-3235",
@@ -12338,20 +12397,19 @@
         "note": "TAU: 0512-4861 overlaps 0512-4860 (מעגלי RF); both cannot be taken. The board has no exclusion data."
       },
       {
-        "rule_id": "excl-0512-4506-as-printed",
+        "rule_id": "excl-0512-4506-0512-4507",
         "kind": "mutually_exclusive",
         "course_ids": [
-          "0512-4506"
+          "0512-4506",
+          "0512-4507"
         ],
-        "params": {
-          "other_course_as_printed": "05124506",
-          "other_name_as_printed": "מבוא לאלקטרניקת הספק"
-        },
+        "params": {},
         "source_ids": [
-          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4"
+          "tau:7622:2026:rama:22:kurs:0512-4506:hearakurs:22ef221619a4",
+          "tau:7622:2026:rama:22:kurs:0512-4507"
         ],
-        "enforced_by": "none",
-        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) \"overlaps מבוא לאלקטרניקת הספק 05124506\" and both cannot be taken. The note names the course's own number; on the same page מבוא לאלקטרוניקת הספק is 0512-4507. Not resolved: recorded in source_conflicts, the second course is left out of course_ids. The board has no exclusion data."
+        "enforced_by": "evaluator",
+        "note": "TAU: 0512-4506 (אלקטרוניקת הספק) overlaps מבוא לאלקטרניקת הספק and both cannot be taken. The printed number in the note is the course's own (05124506, a typo); the course of that name on the same official program page is 0512-4507 (מבוא לאלקטרוניקת הספק), so the exclusion is resolved by name to 0512-4507 and enforced by the evaluator. 0512-4507 is not offered in תשפ\"ז and is not in the elective pools, so in this catalog year the rule only guards a completed-course combination."
       },
       {
         "rule_id": "cohort-spring-0512-4162",
@@ -12567,7 +12625,7 @@
         "note": "TAU engineering regulations (Terms_BA.pdf p11, p13): a student kept by reserve duty, or a pregnancy/parenthood-eligible student, from completing a prerequisite course may take the advanced course conditionally until the prerequisite is completed. Neither the spec nor the board models these statuses."
       }
     ],
-    "board_data_version": "693d8c5c3c0e5b40"
+    "board_data_version": "16652cb6a9910bb5"
   },
   "summary": {
     "total_courses": 8,

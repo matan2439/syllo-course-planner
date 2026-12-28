@@ -157,3 +157,17 @@ the legal server gate must cover new spending while not blocking history,
 status, refund or already-paid delivery. No main merge or #269 change is
 part of this draft. Do not activate until counsel, archive, retention
 and role/secret approval plus these integration checks are complete.
+
+### Checkout resume integration (draft, rollout still off)
+
+The purchase dialog opened by both the account and pricing pages shares the
+same receipt gate. The owned-link GET verifies eligibility and supplies only
+the existing package for a localized quote. The POST rechecks the payment,
+current disclosure and immediate-service consent before the active account
+receipt admission; no provider lookup or checkout opening may occur before
+admission. On a receipt-required refusal, the dialog discards both consent
+checks, re-verifies the same original link (if present), and obtains a fresh
+localized quote. It does not create a replacement transaction. Payment
+history, completed-payment status and refund requests remain independent of
+receipt admission. Real checkout, live legal registration and hosted DB
+migrations are still outside this draft.

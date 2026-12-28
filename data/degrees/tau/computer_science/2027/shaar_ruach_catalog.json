@@ -1,0 +1,798 @@
+{
+  "_source": "https://tochniot.tau.ac.il/graphql",
+  "_sources": [
+    "tau:7583:2026:rama:17 (50 courses, 2 ש\"ס each)",
+    "tau:7583:2026:rama:4:hesber:6d6bfaebf529 (1884-0101/0102 count as שאר רוח)",
+    "IMS course search + syllabus pages, year 2026 (1884-0101/0102: name, 2 semester hours, offered A+B, final exam)"
+  ],
+  "_note": "Verified שאר רוח catalog for TAU computer_science_2027 (exact sciences), built 2026-12-28 from the committed official evidence (data/degrees/tau/computer_science/2027/evidence.json: rama 17 listings + tcid 7583 timetable) and official IMS pages for the two entrepreneurship courses. This is NOT the engineering שער רוח catalog (data/general_courses_shaar_ruach.json); the board builder loads it only for this program via general_requirement.catalog_file and still filters to general_requirement.course_ids. Assessment types for the 50 rama courses are not recorded here (still an open gap, like category courses).",
+  "category": "קורסי שאר רוח",
+  "courses": [
+    {
+      "course_id": "0609-1004",
+      "name_he": "הוראה וטכנולוגיה בעידן הידע",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100401&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1004",
+        "tau:7583:2026:timetable:0609-1004"
+      ]
+    },
+    {
+      "course_id": "0609-1005",
+      "name_he": "תולדות האנושות - 3,000 השנים הראשונות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100501&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1005",
+        "tau:7583:2026:timetable:0609-1005"
+      ]
+    },
+    {
+      "course_id": "0609-1006",
+      "name_he": "ישן וחדש במגילות במדבר יהודה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100601&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1006",
+        "tau:7583:2026:timetable:0609-1006"
+      ]
+    },
+    {
+      "course_id": "0609-1007",
+      "name_he": "תעלומת הבלש: מה מסתירים מאיתנו ומה יכולים לגלות לנו בלשים ספרותיים",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100701&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1007",
+        "tau:7583:2026:timetable:0609-1007"
+      ]
+    },
+    {
+      "course_id": "0609-1008",
+      "name_he": "מיינדפולנס ובודהיזם: פרקטיקה ותיאוריה אז והיום",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100801&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1008",
+        "tau:7583:2026:timetable:0609-1008"
+      ]
+    },
+    {
+      "course_id": "0609-1009",
+      "name_he": "עניין של חיים ומוות: רפואה ובריאות בתקופה הטרום מודרנית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609100901&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1009",
+        "tau:7583:2026:timetable:0609-1009"
+      ]
+    },
+    {
+      "course_id": "0609-1010",
+      "name_he": "חברה דמוקרטית, תרבות וחינוך",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101001&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1010",
+        "tau:7583:2026:timetable:0609-1010"
+      ]
+    },
+    {
+      "course_id": "0609-1011",
+      "name_he": "להיות פלסטיני: ספרות, היסטוריה ושאלת הזהות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1011",
+        "tau:7583:2026:timetable:0609-1011"
+      ]
+    },
+    {
+      "course_id": "0609-1012",
+      "name_he": "להתאהב בשייקספיר: אהבה וחיזור בדמיון השייקספירי",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1012",
+        "tau:7583:2026:timetable:0609-1012"
+      ]
+    },
+    {
+      "course_id": "0609-1013-01",
+      "name_he": "מהי יהדות? מבוא למחשבת ישראל לדורותיה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101301&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1013-01",
+        "tau:7583:2026:timetable:0609-1013-01"
+      ]
+    },
+    {
+      "course_id": "0609-1015",
+      "name_he": "מבוא לבלשנות: בונים תיאוריה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101501&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1015",
+        "tau:7583:2026:timetable:0609-1015"
+      ]
+    },
+    {
+      "course_id": "0609-1017",
+      "name_he": "הארכאולוגיה מהי?",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101701&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1017",
+        "tau:7583:2026:timetable:0609-1017"
+      ]
+    },
+    {
+      "course_id": "0609-1019",
+      "name_he": "מטמורפוזות: גלגולים ומוטציות בספרות עולם",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609101901&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1019",
+        "tau:7583:2026:timetable:0609-1019"
+      ]
+    },
+    {
+      "course_id": "0609-1020",
+      "name_he": "מהי גזענות? היסטוריה, תאוריה ומאבק",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609102001&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1020",
+        "tau:7583:2026:timetable:0609-1020"
+      ]
+    },
+    {
+      "course_id": "0609-1022",
+      "name_he": "חיות מחמד: היסטוריה ותרבות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1022",
+        "tau:7583:2026:timetable:0609-1022"
+      ]
+    },
+    {
+      "course_id": "0609-1023",
+      "name_he": "היסטוריה של האקטואליה-פלשתינה /ארץ ישראל 1917 - 1948",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1023",
+        "tau:7583:2026:timetable:0609-1023"
+      ]
+    },
+    {
+      "course_id": "0609-1211",
+      "name_he": "החייתי והאמנותי: בעלי חיים בספרות ובקולנוע לילדים ולנוער",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1211",
+        "tau:7583:2026:timetable:0609-1211"
+      ]
+    },
+    {
+      "course_id": "0609-1212",
+      "name_he": "קורס חירום :  מהי דמוקרטיה ?",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0609121201&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1212",
+        "tau:7583:2026:timetable:0609-1212"
+      ]
+    },
+    {
+      "course_id": "0609-1221",
+      "name_he": "תרבות פופולרית ומדיה בסין העכשווית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0609-1221",
+        "tau:7583:2026:timetable:0609-1221"
+      ]
+    },
+    {
+      "course_id": "0612-2143",
+      "name_he": "צדק חברתי בתנ\"ך ובעולם העתיק",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0612-2143",
+        "tau:7583:2026:timetable:0612-2143"
+      ]
+    },
+    {
+      "course_id": "0612-6050",
+      "name_he": "יסודות הסיפור המקראי",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0612-6050",
+        "tau:7583:2026:timetable:0612-6050"
+      ]
+    },
+    {
+      "course_id": "0612-6052",
+      "name_he": "עיונים בספר בראשית: קורות אברהם ויעקב (ת\"ט)",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0612-6052",
+        "tau:7583:2026:timetable:0612-6052"
+      ]
+    },
+    {
+      "course_id": "0631-1130",
+      "name_he": "מבוא לדת האסלאם",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0631113001&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0631-1130",
+        "tau:7583:2026:timetable:0631-1130"
+      ]
+    },
+    {
+      "course_id": "0631-2483",
+      "name_he": "סוגיות אקטואליות-חברתיות בעולם הערבי",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0631-2483",
+        "tau:7583:2026:timetable:0631-2483"
+      ]
+    },
+    {
+      "course_id": "0631-4188",
+      "name_he": "השלום באסלאם",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0631-4188",
+        "tau:7583:2026:timetable:0631-4188"
+      ]
+    },
+    {
+      "course_id": "0659-5155",
+      "name_he": "שאלות יסוד בהיסטוריה של מדעי החברה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0659-5155",
+        "tau:7583:2026:timetable:0659-5155"
+      ]
+    },
+    {
+      "course_id": "0659-6126",
+      "name_he": "היסטוריה אינטלקטואלית א'",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0659-6126",
+        "tau:7583:2026:timetable:0659-6126"
+      ]
+    },
+    {
+      "course_id": "0669-6175",
+      "name_he": "מבוא ללימודי אדם-חיה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0669617501&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0669-6175",
+        "tau:7583:2026:timetable:0669-6175"
+      ]
+    },
+    {
+      "course_id": "0669-6187",
+      "name_he": "חיות אנושיות, אנשים חייתיים ויחסי אדם-חיה ביפן",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0669-6187",
+        "tau:7583:2026:timetable:0669-6187"
+      ]
+    },
+    {
+      "course_id": "0669-6207",
+      "name_he": "כשרומיאו ויוליה הכירו בחתונמי - המדיה בחיפוש זוגיות רומנטית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0669-6207",
+        "tau:7583:2026:timetable:0669-6207"
+      ]
+    },
+    {
+      "course_id": "0671-1031",
+      "name_he": "מבוא לתרבות אנטוליה: היסטוריה וארכיאולוגיה של אנטוליה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671103101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-1031",
+        "tau:7583:2026:timetable:0671-1031"
+      ]
+    },
+    {
+      "course_id": "0671-1045",
+      "name_he": "מבוא לתרבות מצרים הפרעונית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671104501&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-1045",
+        "tau:7583:2026:timetable:0671-1045"
+      ]
+    },
+    {
+      "course_id": "0671-1054",
+      "name_he": "מבוא לתקופות נאולית-כלקולית-ברונזה קדומה-ביניימית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-1054",
+        "tau:7583:2026:timetable:0671-1054"
+      ]
+    },
+    {
+      "course_id": "0671-1091",
+      "name_he": "שפה חזותית בדרום-מערב אסיה: 3,500 - 500 לפני הספירה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671109101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-1091",
+        "tau:7583:2026:timetable:0671-1091"
+      ]
+    },
+    {
+      "course_id": "0671-1127",
+      "name_he": "על הארמים: מבוא לארכיאולוגיה של סוריה בתקופת הברזל",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-1127",
+        "tau:7583:2026:timetable:0671-1127"
+      ]
+    },
+    {
+      "course_id": "0671-2063",
+      "name_he": "יסודות הארכיאוזואולוגיה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2063",
+        "tau:7583:2026:timetable:0671-2063"
+      ]
+    },
+    {
+      "course_id": "0671-2126",
+      "name_he": "ארכיאולוגיה של יוון ב\"תקופת האופל\" והתקופה הארכאית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2126",
+        "tau:7583:2026:timetable:0671-2126"
+      ]
+    },
+    {
+      "course_id": "0671-2521",
+      "name_he": "שיטות תארוך בארכיאולוגיה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2521",
+        "tau:7583:2026:timetable:0671-2521"
+      ]
+    },
+    {
+      "course_id": "0671-2537",
+      "name_he": "בעלי חיים וחברה בתקופות היסטוריות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2537",
+        "tau:7583:2026:timetable:0671-2537"
+      ]
+    },
+    {
+      "course_id": "0671-2558",
+      "name_he": "איך ילדים יודעים? תהליכי למידה בתקופת האבן",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2558",
+        "tau:7583:2026:timetable:0671-2558"
+      ]
+    },
+    {
+      "course_id": "0671-2648",
+      "name_he": "מבוא למדעי הארכיאולוגיה",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2648",
+        "tau:7583:2026:timetable:0671-2648"
+      ]
+    },
+    {
+      "course_id": "0671-2649",
+      "name_he": "עולמות הצבא הרומי",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0671264901&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2649",
+        "tau:7583:2026:timetable:0671-2649"
+      ]
+    },
+    {
+      "course_id": "0671-2673",
+      "name_he": "זרים במצרים העתיקה: מהגרים, כובשים, ונכבשים",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2673",
+        "tau:7583:2026:timetable:0671-2673"
+      ]
+    },
+    {
+      "course_id": "0671-2674",
+      "name_he": "ממלכות ישראל ויהודה: בין מלוכה לגלות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0671-2674",
+        "tau:7583:2026:timetable:0671-2674"
+      ]
+    },
+    {
+      "course_id": "0672-1109",
+      "name_he": "מבוא למיתולוגיה יוונית",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0672110901&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0672-1109",
+        "tau:7583:2026:timetable:0672-1109"
+      ]
+    },
+    {
+      "course_id": "0677-1061",
+      "name_he": "מפגשים בין תרבותיים בימי הביניים",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0677-1061",
+        "tau:7583:2026:timetable:0677-1061"
+      ]
+    },
+    {
+      "course_id": "0677-1514",
+      "name_he": "משפט אייכמן: הרקע ההיסטורי, המשפטי, הפוליטי והמדיני",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0677151401&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0677-1514",
+        "tau:7583:2026:timetable:0677-1514"
+      ]
+    },
+    {
+      "course_id": "0677-1515",
+      "name_he": "משפט אייכמן כאירוע מכונן בהתגבשות תודעת השואה בארץ",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": null,
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:0677-1515",
+        "tau:7583:2026:timetable:0677-1515"
+      ]
+    },
+    {
+      "course_id": "1880-0710",
+      "name_he": "ללמוד איך ללמוד",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880071001&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:1880-0710",
+        "tau:7583:2026:timetable:1880-0710"
+      ]
+    },
+    {
+      "course_id": "1880-0901",
+      "name_he": "משבר האקלים וקיימות: מבט רב תחומי",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1880090101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:17:kurs:1880-0901",
+        "tau:7583:2026:timetable:1880-0901"
+      ]
+    },
+    {
+      "course_id": "1884-0101",
+      "name_he": "יסודות היזמות והניהול",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010101&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:4:hesber:6d6bfaebf529",
+        "ims:2026:18840101"
+      ]
+    },
+    {
+      "course_id": "1884-0102",
+      "name_he": "כלים ושיטות ביזמות",
+      "credits": 2,
+      "weekly_hours": 2,
+      "offered_semesters": [
+        "A",
+        "B"
+      ],
+      "offered_in_year": true,
+      "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=1884010201&year=2026",
+      "source_ids": [
+        "tau:7583:2026:rama:4:hesber:6d6bfaebf529",
+        "ims:2026:18840102"
+      ]
+    }
+  ]
+}

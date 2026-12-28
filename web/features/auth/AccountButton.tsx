@@ -250,7 +250,7 @@ export default function AccountButton() {
         </div>
       )}
       {/* The purchase dialog lives outside the popover: closing the menu never kills a checkout. */}
-      {user && !auth.profile?.billing_exempt && <BuyCredits onBalanceChanged={auth.refreshCreditBalance} trigger={false} />}
+      {user && !auth.profile?.billing_exempt && <BuyCredits key={user.id} onBalanceChanged={auth.refreshCreditBalance} trigger={false} />}
     </div>
   )
 }
