@@ -36,7 +36,7 @@ describe('authoritative stored-candidate revalidation', () => {
     const preferences = preferencesWithPlannerPolicy({ disallowed_course_ids: ['X'] }, 'compact');
     mocked(getAcademicContextStore).mockReturnValue({
       load: jest.fn().mockResolvedValue({
-        ownerId: 'owner', programId: 'program', digest: 'as_1', personalStatus: {},
+        ownerId: 'owner', programId: 'test_program_2027', digest: 'as_1', personalStatus: {},
         planContext: { personal_status: { completed: [] } }, preferences, updatedAt: 1,
       }),
       put: jest.fn(),
@@ -51,12 +51,12 @@ describe('authoritative stored-candidate revalidation', () => {
     mocked(constraintFingerprint).mockReturnValue('cf_current');
 
     const result = await validateAuthoritativeCandidate({
-      ownerId: 'owner', programId: 'program', profileVersion: 7,
+      ownerId: 'owner', programId: 'test_program_2027', profileVersion: 7,
       semesters: [{ semesterId: 's1', courseIds: ['A'] }],
     });
 
     expect(buildModel).toHaveBeenCalledWith(
-      expect.anything(), expect.anything(), preferences, 'program', undefined, undefined, 'compact',
+      expect.anything(), expect.anything(), preferences, 'test_program_2027', undefined, undefined, 'compact',
       undefined, { aiProposal: true },
     );
     expect(validatePlanState).toHaveBeenCalledWith({
@@ -71,6 +71,14 @@ describe('authoritative stored-candidate revalidation', () => {
     expect(result).toEqual({ valid: true, constraintFingerprint: 'cf_current' });
   });
 
+  test('malformed or foreign IDs fail before reading a board or building a model', async () => {
+    for (const programId of ['program', 'foreign:test_program_2027']) {
+      await expect(validateAuthoritativeCandidate({ ownerId: 'owner', programId, profileVersion: 0, semesters: [] })).resolves.toEqual({valid: false, constraintFingerprint: 'cf_unavailable'});
+    }
+    expect(loadLocalBoardJson).not.toHaveBeenCalled();
+    expect(buildModel).not.toHaveBeenCalled();
+  });
+
   test.each([
     ['missing context', null, {}],
     ['missing program data', { ownerId: 'owner' }, null],
@@ -81,7 +89,7 @@ describe('authoritative stored-candidate revalidation', () => {
     mocked(loadLocalBoardJson).mockReturnValue(board);
 
     await expect(validateAuthoritativeCandidate({
-      ownerId: 'owner', programId: 'program', profileVersion: 0, semesters: [],
+      ownerId: 'owner', programId: 'test_program_2027', profileVersion: 0, semesters: [],
     })).resolves.toEqual({ valid: false, constraintFingerprint: 'cf_unavailable' });
     expect(validatePlanState).not.toHaveBeenCalled();
   });
@@ -90,7 +98,7 @@ describe('authoritative stored-candidate revalidation', () => {
     const OLD = 'קורס A משובץ בs2 אך מותר רק בs1.';
     const setUp = (candidateErrors: string[], committedErrors: string[], committed: Array<{ semesterId: string; courseIds: string[] }> | null) => {
       mocked(getAcademicContextStore).mockReturnValue({
-        load: jest.fn().mockResolvedValue({ ownerId: 'owner', programId: 'program', digest: 'as_1', personalStatus: {},
+        load: jest.fn().mockResolvedValue({ ownerId: 'owner', programId: 'test_program_2027', digest: 'as_1', personalStatus: {},
           planContext: {}, preferences: {}, updatedAt: 1 }),
         put: jest.fn(),
       });
@@ -102,7 +110,7 @@ describe('authoritative stored-candidate revalidation', () => {
         .mockReturnValueOnce({ valid: committedErrors.length === 0, errors: committedErrors } as any);
       mocked(getBoardRepository).mockReturnValue({ load: jest.fn().mockResolvedValue(committed ? { version: 'v1', semesters: committed } : null) } as any);
     };
-    const validate = () => validateAuthoritativeCandidate({ ownerId: 'owner', programId: 'program', profileVersion: 1,
+    const validate = () => validateAuthoritativeCandidate({ ownerId: 'owner', programId: 'test_program_2027', profileVersion: 1,
       semesters: [{ semesterId: 's2', courseIds: ['A', 'B'] }] });
 
     test('the same error as before is tolerated', async () => {
