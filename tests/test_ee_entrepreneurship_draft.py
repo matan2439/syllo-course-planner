@@ -98,3 +98,23 @@ def test_variant_actual_emitter_membership_snapshot_from_isolated_build(tmp_path
     assert all(not c['satisfied'] and c['needs_review'] for c in m['program_requirements_validation']['category_results'] if c.get('membership_view_only'))
     assert m['program_requirements_validation']['valid'] is False
     assert not (ROOT/'data/boards'/f'{ID}.json').exists()
+
+
+def test_four_core_review_literal_source_links_not_enclosing_rows():
+    from collections import defaultdict
+    spec=load_spec(D/'spec.json')
+    audit=load('source-coverage-review.json')
+    facts=program_view(load('draft_facts.json'),'8128')
+    rule=next(r for r in spec.course_rules if r.rule_id=='four-distinct-core-tracks-review')
+    expected=defaultdict(set)
+    for row in audit['core_claims']:
+        for track in row['visible_named_categories']:
+            expected[track].add(row['course_id'])
+        assert row['source_id'] in rule.source_ids
+    assert {k:set(v) for k,v in rule.params['category_members'].items()}==dict(expected)
+    assert len(rule.course_ids)==28 and '0555-4551' not in rule.course_ids
+    assert rule.params['review_excluded_course_ids']==[c for c in sorted(rule.course_ids) if facts[c]['offering']['status']!='offered']==['0512-4262']
+    assert '0512-4264' in expected['track_44'] and '0512-4264' not in expected['track_18']
+    assert '0512-4601' in expected['track_23'] and '0512-4601' in expected['track_26']
+    assert (rule.params['min_courses'],rule.params['min_distinct_categories'])==(4,4)
+    assert rule.enforced_by=='none' and rule.params['review_only_reason']
