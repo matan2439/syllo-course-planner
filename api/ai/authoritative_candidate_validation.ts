@@ -5,12 +5,14 @@ import { validatePlanState } from './planner_validate';
 import { getAcademicContextStore, getBoardRepository } from './apply_runtime';
 import { storedDistributionPolicy } from './planner_policy_context';
 import { programProviderFor } from './program_provider';
+import { hasDraftHumanitiesReview, reviewDraftHumanitiesChange } from './tau_humanities_review';
 import { databaseUrl } from '../db_env';
 
 export async function validateAuthoritativeCandidate(input: {
   ownerId: string;
   programId: string;
   profileVersion: number;
+  expectedBoardVersion?: string | null;
   semesters: CommittedBoard['semesters'];
 }): Promise<{ valid: boolean; constraintFingerprint: string }> {
   const context = await getAcademicContextStore().load(input.ownerId, input.programId);
@@ -20,6 +22,16 @@ export async function validateAuthoritativeCandidate(input: {
   );
   if (!context || !boardJson) {
     return { valid: false, constraintFingerprint: 'cf_unavailable' };
+  }
+
+  if (hasDraftHumanitiesReview(input.programId)) {
+    const committed = await getBoardRepository().load(input.ownerId, input.programId);
+    if (input.expectedBoardVersion === undefined || (committed?.version ?? null) !== input.expectedBoardVersion
+      || !reviewDraftHumanitiesChange({
+        programId: input.programId, boardJson, saved: committed?.semesters ?? [], proposed: input.semesters,
+      }).allowed) {
+      return { valid: false, constraintFingerprint: 'cf_humanities_review' };
+    }
   }
 
   const distributionPolicy = storedDistributionPolicy(context.preferences);
