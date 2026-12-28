@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { rehearseEarnedBacking } from '../../api/billing/earned_backing_rehearsal';
+import { applyCreditTransaction } from '../../api/ai/credits';
 import { DurableRevenueEvidenceStore } from '../../api/billing/durable_revenue_evidence';
 import { collectAdjustmentHistory } from '../../api/billing/adjustment_history';
 import { ALL_BILLING,createBillingDb,type BillingDb } from './helpers/billing_db';
@@ -31,6 +33,8 @@ beforeAll(async()=>{
   await db.pg.exec('CREATE ROLE service_role NOLOGIN BYPASSRLS;');
   const migration=fs.readFileSync(path.resolve(__dirname,'../../scripts/migrations/revenue_evidence/001_draft.sql'),'utf8');
   await db.pg.exec(migration);await db.pg.exec(migration);
+  const exposure=fs.readFileSync(path.resolve(__dirname,'../../scripts/migrations/revenue_evidence/002_exposure_rehearsal_draft.sql'),'utf8');
+  await db.pg.exec(exposure);await db.pg.exec(exposure);
   store=new DurableRevenueEvidenceStore(db.sql);
 });
 beforeEach(async()=>{
@@ -152,4 +156,115 @@ test('preferred observe path uses two actual synthetic transaction GETs and a co
   expect(await store.observe(paymentId,config,failed.fetch)).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});
   expect(await store.current(paymentId)).toEqual({state:'unknown',reason:'ADJUSTMENTS_INCOMPLETE'});
   expect(failed.mock).toHaveBeenCalledTimes(2);
+});
+
+
+// Rehearsal only: the test explicitly seeds a hypothetical payment ceiling,
+// minimum risk remainder and per-operation exposure. These are NOT prices or
+// launch settings. Existing metering reservation functions are exercised.
+async function backingFixture({observe=true,policy=true,source='purchased'}={}){
+  const {user_id:userId}=await db.one<{user_id:string}>('SELECT user_id FROM payments WHERE id=$1',[paymentId]);
+  const grant=await applyCreditTransaction(db.sql,{userId,delta:10,kind:source==='purchased'?'purchase':'promo_grant',reference:'synthetic:'+paymentId});
+  const {id:lotId}=await db.one<{id:string}>('SELECT id::text FROM credit_lots WHERE grant_transaction_id=$1',[grant.transactionId]);
+  await db.pg.query('UPDATE credit_lots SET payment_id=$2 WHERE id=$1',[lotId,paymentId]);
+  await db.pg.query('UPDATE payments SET lot_id=$2 WHERE id=$1',[paymentId,lotId]);
+  if(policy)await db.pg.query(`INSERT INTO revenue_evidence_private.exposure_rehearsal_budgets
+    (payment_id,max_total_nano_usd,max_operation_nano_usd,minimum_remainder_nano_usd) VALUES($1,500000000,300000000,8000000000)`,[paymentId]);
+  if(observe)expect(await ingest()).toMatchObject({state:'known'});
+  const op=async(label:string)=>{
+    const operationId='rehearsal:'+paymentId+':'+label;
+    const result=await db.one<{status:string}>(`SELECT status FROM reserve_ai_credits($1,$2,1,'conversation','synthetic','synthetic')`,[userId,operationId]);
+    expect(result.status).toBe('applied');
+    return {userId,operationId,worstCaseNanoUsd:'300000000'};
+  };
+  const snapshot=()=>db.one<{reserved:string;holds:string}>(`SELECT b.reserved_nano_usd::text AS reserved,
+    COALESCE((SELECT SUM(h.reserved_nano_usd) FROM revenue_evidence_private.exposure_rehearsal_holds h WHERE h.payment_id=b.payment_id),0)::text AS holds
+    FROM revenue_evidence_private.exposure_rehearsal_budgets b WHERE b.payment_id=$1`,[paymentId]);
+  return {userId,lotId,op,snapshot};
+}
+
+test('competing reserved paid operations share one payment cap; one wins, replay never wins or increments',async()=>{
+  const f=await backingFixture();
+  const a=await f.op('a'),b=await f.op('b');
+  const results=await Promise.all([rehearseEarnedBacking(db.sql,a),rehearseEarnedBacking(db.sql,b)]);
+  expect(results.filter(r=>r.state==='recorded')).toHaveLength(1);
+  expect(results).toContainEqual({state:'refused',reason:'EXPOSURE_EXHAUSTED'});
+  const winner=results[0].state==='recorded'?a:b;
+  expect(await rehearseEarnedBacking(db.sql,winner)).toEqual({state:'refused',reason:'DUPLICATE'});
+  expect(await f.snapshot()).toEqual({reserved:'300000000',holds:'300000000'});
+  // Releasing a credit operation does not imply no provider cost; hold remains.
+  await db.pg.query("UPDATE ai_operations SET state='released' WHERE operation_id=$1",[winner.operationId]);
+  const later=await f.op('later');
+  expect(await rehearseEarnedBacking(db.sql,later)).toEqual({state:'refused',reason:'EXPOSURE_EXHAUSTED'});
+  expect(await f.snapshot()).toEqual({reserved:'300000000',holds:'300000000'});
+});
+
+test('fresh payment refund invalidates backing; even new adjusted earnings below risk remainder + retained hold refuse',async()=>{
+  const f=await backingFixture();
+  const a=await f.op('before'),b=await f.op('after');
+  expect(await rehearseEarnedBacking(db.sql,a)).toEqual({state:'recorded'});
+  await db.pg.query('UPDATE payments SET refunded_amount=1000,updated_at=clock_timestamp() WHERE id=$1',[paymentId]);
+  expect(await rehearseEarnedBacking(db.sql,b)).toEqual({state:'refused',reason:'UNKNOWN_BACKING'});
+  const revision=new Date(Date.now()-1000).toISOString(),updated=tx(revision);
+  updated.details.adjusted_totals={currency_code:'ILS',grand_total:'3500'};
+  updated.details.adjusted_payout_totals={currency_code:'USD',total:'1050',tax:'120',fee:'90',retained_fee:'0',chargeback_fee:{amount:'0'},earnings:'840'};
+  expect(await ingest(updated,[adjustment(revision)])).toMatchObject({state:'known',adjustedUsdEarningsCents:'840'});
+  expect(await rehearseEarnedBacking(db.sql,{...b,worstCaseNanoUsd:'200000000'})).toEqual({state:'refused',reason:'EXPOSURE_EXHAUSTED'});
+  await db.pg.query("UPDATE payments SET dispute_state='chargeback' WHERE id=$1",[paymentId]);
+  expect(await rehearseEarnedBacking(db.sql,{...b,worstCaseNanoUsd:'1'})).toEqual({state:'refused',reason:'UNKNOWN_BACKING'});
+  expect(await f.snapshot()).toEqual({reserved:'300000000',holds:'300000000'});
+});
+
+test('missing or stale evidence, missing policy, wrong user and noncash lots cannot record exposure',async()=>{
+  const f=await backingFixture({observe:false});
+  const op=await f.op('unknown');
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'refused',reason:'UNKNOWN_BACKING'});
+  expect(await rehearseEarnedBacking(db.sql,{...op,userId:await db.newUser()})).toEqual({state:'refused',reason:'NOT_PAID_RESERVATION'});
+  expect(await ingest()).toMatchObject({state:'known'});
+  const row=await currentRow();
+  await db.pg.query(`INSERT INTO revenue_evidence_private.observations(payment_id,environment,local_fingerprint,source_updated_at,source_digest,
+    capture_started_at,status,adjustments_complete,original_earnings_usd_cents,adjusted_earnings_usd_cents)
+    VALUES($1,'production',$2,$3,$4,clock_timestamp()-interval '2 minutes','known',true,1110,1110)`,[paymentId,row.local_fingerprint,row.source_updated_at,row.source_digest]);
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'refused',reason:'UNKNOWN_BACKING'});
+  await db.pg.query("UPDATE credit_lots SET source_class='promotional' WHERE id=$1",[f.lotId]);
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'refused',reason:'NOT_PAID_RESERVATION'});
+  expect(await f.snapshot()).toEqual({reserved:'0',holds:'0'});
+});
+test('no synthetic policy means no reservation, even with complete current revenue',async()=>{
+  const f=await backingFixture({policy:false});
+  expect(await rehearseEarnedBacking(db.sql,await f.op('no-policy'))).toEqual({state:'refused',reason:'MISSING_POLICY'});
+});
+
+test('old finished operation with no accounting hold blocks new test exposure, including released requests',async()=>{
+  const f=await backingFixture();
+  const old=await f.op('unaccounted');
+  await db.pg.query("UPDATE ai_operations SET state='released' WHERE operation_id=$1",[old.operationId]);
+  expect(await rehearseEarnedBacking(db.sql,await f.op('new'))).toEqual({state:'refused',reason:'UNACCOUNTED_HISTORY'});
+  expect(await f.snapshot()).toEqual({reserved:'0',holds:'0'});
+});
+test('counter and hold are atomic; insertion failure rolls back increment; private tables are unavailable to client roles',async()=>{
+  const f=await backingFixture(),op=await f.op('atomic');
+  const failing={unsafe:db.sql.unsafe,begin:<T>(fn:(tx:import('../../api/ai/credits').CreditsSql)=>Promise<T>)=>db.sql.begin(tx=>fn({
+    unsafe:async(q,p)=>{if(q.includes('INSERT INTO revenue_evidence_private.exposure_rehearsal_holds'))throw new Error('synthetic insert failure');return tx.unsafe(q,p);}
+  }))};
+  expect(await rehearseEarnedBacking(failing,op)).toEqual({state:'refused',reason:'DATABASE_UNAVAILABLE'});
+  expect(await f.snapshot()).toEqual({reserved:'0',holds:'0'});
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'recorded'});
+  expect(await f.snapshot()).toEqual({reserved:'300000000',holds:'300000000'});
+  await expect(db.pg.query('DELETE FROM revenue_evidence_private.exposure_rehearsal_holds WHERE operation_id=$1',[op.operationId])).rejects.toThrow(/append-only/);
+  for(const role of ['anon','authenticated','service_role']){
+    await db.pg.exec('SET ROLE '+role);
+    try{await expect(db.pg.query('SELECT * FROM revenue_evidence_private.exposure_rehearsal_budgets')).rejects.toThrow(/permission denied/);}
+    finally{await db.pg.exec('RESET ROLE');}
+  }
+});
+
+test('legacy direct debit and inconsistent rehearsal counter never assume a zero historical provider cost',async()=>{
+  const f=await backingFixture(),op=await f.op('legacy');
+  await applyCreditTransaction(db.sql,{userId:f.userId,delta:-1,kind:'ai_usage',reference:'legacy:'+paymentId});
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'refused',reason:'UNACCOUNTED_HISTORY'});
+  // A fresh synthetically consistent lot but corrupt counter must also refuse.
+  await db.pg.query('UPDATE credit_lots SET credits_consumed=0 WHERE id=$1',[f.lotId]);
+  await db.pg.query('UPDATE revenue_evidence_private.exposure_rehearsal_budgets SET reserved_nano_usd=1 WHERE payment_id=$1',[paymentId]);
+  expect(await rehearseEarnedBacking(db.sql,op)).toEqual({state:'refused',reason:'UNKNOWN_BACKING'});
 });

@@ -444,6 +444,7 @@ describe('planner property: no silent hard-constraint violation (EE draft)', () 
       'excl-0512-4264-0368-3235:evaluator',
       'excl-0512-4400-0512-4495:evaluator',
       'excl-0512-4402-0368-2162:evaluator',
+      'excl-0512-4506-0512-4507:evaluator',
       'excl-0512-4861-0512-4860:evaluator',
       'labs-two-distinct-tracks:evaluator',
       'window-0512-4013:board',

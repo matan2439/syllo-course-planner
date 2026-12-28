@@ -54,7 +54,8 @@ def test_shaar_ruach_catalog_is_shipped_to_the_planner_repository_with_two_hours
 
 # --- Per-program general-requirement pool -------------------------------------
 # A program must never inherit another faculty's catalog: CS שאר רוח (exact
-# sciences, needs_review) is not the engineering שער רוח pool ME/EE use.
+# sciences) is not the engineering שער רוח pool ME/EE use; since 2026-12-28
+# CS loads its own verified catalog_file (52 courses) instead.
 
 from app.analysis.program_requirements import get_program_categories_for_frontend
 from app.analysis.semester_board import _build_program_repository_courses
@@ -73,21 +74,27 @@ def _general_pool(program):
             if c['category_id'] == 'shaar_ruach']
 
 
-def test_cs_gets_no_engineering_shaar_ruach_courses():
+def test_cs_gets_its_own_verified_shaar_ruach_catalog():
     spec, program = _spec_program('computer_science')
-    assert spec.general_requirement['needs_review'] is True
+    assert spec.general_requirement['needs_review'] is False
     assert spec.general_requirement['credits_required'] == 6
-    # Empty pool, not the 88-course engineering catalog and not even the
-    # 24 ids that happen to overlap it: the CS list is not verified yet.
-    assert _general_pool(program) == []
-    # The requirement itself still ships (min 3 courses = 6 ש"ס at 2 each,
-    # needs_review), so load-time placeholders can carry the quota.
+    assert spec.general_requirement['catalog_file'] == \
+        'data/degrees/tau/computer_science/2027/shaar_ruach_catalog.json'
+    # Exactly the program's own 52 verified courses (50 rama-17 + the two
+    # entrepreneurship courses), never the 88-course engineering catalog:
+    # 28 of these ids do not exist in that file at all.
+    pool = _general_pool(program)
+    assert {c['course_id'] for c in pool} == set(spec.general_requirement['course_ids'])
+    assert len(pool) == 52
+    assert all(c['name_he'] and c['credits'] == 2 and c['weekly_hours'] == 2
+               and c['offered_semesters'] for c in pool)
+    assert {c['program_category_name_he'] for c in pool} == {'קורסי שאר רוח'}
     cats = {c['category_id']: c
             for c in get_program_categories_for_frontend(program)['categories']}
     general = cats['shaar_ruach']
     assert general['name_he'] == 'קורסי שאר רוח'
     assert general['min_courses'] == 3
-    assert general['needs_review'] is True
+    assert general['needs_review'] is False
 
 
 def test_me_and_ee_general_pool_unchanged():
@@ -130,3 +137,29 @@ def test_unverified_or_absent_list_gets_empty_pool_not_inherited_catalog():
          'needs_review': False, 'course_ids': []},
     ):
         assert _general_pool(_program_with_general(general)) == []
+
+
+def test_catalog_file_is_generic_per_program_data(tmp_path):
+    """Any program may declare its own verified general catalog as data;
+    the builder loads that file (still filtered to course_ids) instead of
+    the engineering default. A missing file ships an empty pool, never
+    another faculty's catalog."""
+    catalog = tmp_path / 'own_catalog.json'
+    catalog.write_text(json.dumps({'_source': 'official', 'courses': [
+        {'course_id': '9999-0001', 'name_he': 'קורס כללי', 'credits': 2,
+         'offered_semesters': ['B']},
+        {'course_id': '9999-0002', 'name_he': 'לא ברשימה', 'credits': 2,
+         'offered_semesters': ['A']},
+    ]}), encoding='utf-8')
+    program = _program_with_general({
+        'category_id': 'shaar_ruach', 'name_he': 'קורסי שאר רוח',
+        'min_courses': 1, 'needs_review': False,
+        'course_ids': ['9999-0001'], 'catalog_file': str(catalog),
+    })
+    pool = _general_pool(program)
+    assert [c['course_id'] for c in pool] == ['9999-0001']
+    assert pool[0]['offering_source_url'] == 'official'
+
+    program['requirements']['general_requirements']['catalog_file'] = \
+        str(tmp_path / 'missing.json')
+    assert _general_pool(program) == []

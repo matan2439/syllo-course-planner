@@ -19,7 +19,7 @@ const obj=(v:unknown):Json|null => typeof v==='object'&&v!==null&&!Array.isArray
 const digest=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const money=(v:unknown):string|null=>typeof v==='string'&&/^(0|[1-9]\d{0,17})$/.test(v)&&v.trim()===v?v:null;
 const idIs=(v:string)=>/^[1-9]\d{0,17}$/.test(v);
-const FRESH_MS=60_000;
+export const REVENUE_EVIDENCE_FRESH_MS=60_000;
 const CLOCK_SKEW_MS=2_000;
 function epoch(v:unknown):number|null {
   const n=v instanceof Date?v.getTime():typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(v)?Date.parse(v):NaN;
@@ -125,8 +125,8 @@ export class DurableRevenueEvidenceStore {
           sourceMs:preserveSource?candidate.sourceMs:null,sourceDigest:preserveSource?candidate.sourceDigest:null};};
         if(currentFingerprint!==context.localFingerprint)reject('LOCAL_CHANGED');
         else if(!eligible(mapPayment(local)))reject('INELIGIBLE_LOCAL_PAYMENT');
-        else if(now===null||candidate.captureMs>now+CLOCK_SKEW_MS||now-candidate.captureMs>FRESH_MS
-          ||now-context.loadedAtMs>FRESH_MS)reject('STALE_CAPTURE');
+        else if(now===null||candidate.captureMs>now+CLOCK_SKEW_MS||now-candidate.captureMs>REVENUE_EVIDENCE_FRESH_MS
+          ||now-context.loadedAtMs>REVENUE_EVIDENCE_FRESH_MS)reject('STALE_CAPTURE');
         if(candidate.sourceMs!==null){
           const [prior]=await q(tx,`SELECT source_updated_at,source_digest,reason FROM revenue_evidence_private.observations
             WHERE payment_id=$1 AND source_updated_at IS NOT NULL ORDER BY source_updated_at DESC,
@@ -151,10 +151,17 @@ export class DurableRevenueEvidenceStore {
     }catch{return unknown('DATABASE_UNAVAILABLE');}
   }
   async current(paymentId:string):Promise<StoredRevenue>{
+    return readCurrentRevenue(this.sql,paymentId);
+  }
+}
+
+/** One snapshot, by itself never spend authority. A separate draft rehearsal
+ * can call this through its existing transaction after locking the payment. */
+export async function readCurrentRevenue(sql:CreditsSql,paymentId:string):Promise<StoredRevenue>{
     if(!idIs(paymentId))return unknown('NO_OBSERVATION');
     try{
       // One SQL snapshot; not a lock or permission to spend after this read.
-      const [r]=await q(this.sql,`SELECT ${paymentColumns},clock_timestamp() AS db_now,
+      const [r]=await q(sql,`SELECT ${paymentColumns},clock_timestamp() AS db_now,
         o.local_fingerprint,o.capture_started_at,o.status AS evidence_status,o.reason,o.adjustments_complete,
         o.original_earnings_usd_cents::text AS original,o.adjusted_earnings_usd_cents::text AS adjusted
         FROM public.payments p LEFT JOIN LATERAL (
@@ -165,10 +172,9 @@ export class DurableRevenueEvidenceStore {
       if(r.local_fingerprint!==fingerprint(r))return unknown('LOCAL_CHANGED');
       if(r.evidence_status!=='known')return unknown(r.reason as Reason);
       const now=sqlTime(r.db_now),capture=sqlTime(r.capture_started_at);
-      if(now===null||capture===null||capture>now+CLOCK_SKEW_MS||now-capture>FRESH_MS)return unknown('STALE_CAPTURE');
+      if(now===null||capture===null||capture>now+CLOCK_SKEW_MS||now-capture>REVENUE_EVIDENCE_FRESH_MS)return unknown('STALE_CAPTURE');
       const original=money(r.original),adjusted=money(r.adjusted);
       if(!r.adjustments_complete||original===null||adjusted===null||BigInt(adjusted)<=0n||BigInt(adjusted)>BigInt(original))return unknown('UNVERIFIED_SOURCE_REVISION');
       return {state:'known',originalUsdEarningsCents:original,adjustedUsdEarningsCents:adjusted,observedAt:new Date(capture).toISOString()};
     }catch{return unknown('DATABASE_UNAVAILABLE');}
   }
-}

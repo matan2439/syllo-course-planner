@@ -1139,7 +1139,9 @@ def _build_shaar_ruach_repository_courses(
     legal way to satisfy it, so the degree total becomes structurally
     unreachable.
 
-    The catalog file is the engineering שער רוח pool, so it is only ever
+    The default catalog file is the engineering שער רוח pool; a program
+    with its own verified catalog (general_requirement.catalog_file, e.g.
+    CS שאר רוח) loads that file instead. Either way the file is only ever
     filtered down to *allowed_course_ids* — the program's own verified
     general_requirement.course_ids. A program whose list is missing or
     still needs_review gets an empty pool (its category and min_courses
@@ -1148,8 +1150,8 @@ def _build_shaar_ruach_repository_courses(
     allowed_course_ids=None keeps the unfiltered legacy load for direct
     callers/tests; the board builder always passes a set.
 
-    Returns [] if data/general_courses_shaar_ruach.json is missing (never
-    breaks board generation).
+    Returns [] if the catalog file is missing (never breaks board
+    generation).
     """
     if not path.exists():
         return []
@@ -1358,9 +1360,13 @@ def _build_program_repository_courses(
             allowed_ids: set[str] = set()
         else:
             allowed_ids = {_general_course_key(c) for c in listed if isinstance(c, str) and c}
+        catalog_file = general.get("catalog_file")
+        catalog_path = (Path(catalog_file) if isinstance(catalog_file, str) and catalog_file
+                        else _SHAAR_RUACH_PATH)
         seen_shaar_ruach: set[str] = set()
         for sr in _build_shaar_ruach_repository_courses(
             general["category_id"], general.get("name_he") or general["category_id"],
+            path=catalog_path,
             semester_ids=semester_ids,
             allowed_course_ids=allowed_ids,
         ):

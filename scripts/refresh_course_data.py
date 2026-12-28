@@ -279,6 +279,10 @@ def expected_fields(course: dict, fact: dict, year: int) -> dict:
             exp["offered_semesters"] = off["offered_semesters"]
     if ims["status"] == "offered" and ims.get("syllabus_url"):
         exp["syllabus_url"] = ims["syllabus_url"]
+    if ims.get("syllabus_assessment_he"):
+        # Read from the official IMS syllabus page (never inferred); the
+        # syllabus_url above is its source.
+        exp["syllabus_assessment_he"] = ims["syllabus_assessment_he"]
     if not course.get("name_he") and ims.get("name_he"):
         exp["name_he"] = ims["name_he"]
     # ponytail: שער רוח weekly_hours is a program rule (2h each), not a timetable fact — never overwritten here.
@@ -390,6 +394,28 @@ def apply(board: dict, facts: dict, year: int) -> int:
     return changed
 
 
+def apply_syllabus_assessment(board: dict, facts: dict) -> int:
+    """Carry official-syllabus assessment text from facts onto board records.
+
+    The early-years builder does not run the full facts ``apply`` (its records
+    already carry offering/hours from the spec), so assessment — a course fact,
+    not a program fact — is patched on its own. A course with no assessment in
+    facts is left untouched (missing stays missing, never inferred).
+    """
+    changed = 0
+    for _, c in board_courses(board):
+        ims = (facts.get(c["course_id"]) or {}).get("ims") or {}
+        assessment = ims.get("syllabus_assessment_he")
+        if assessment and c.get("syllabus_assessment_he") != assessment:
+            c["syllabus_assessment_he"] = assessment
+            if ims.get("syllabus_url"):
+                c["syllabus_url"] = ims["syllabus_url"]
+                c["syllabus_links"] = [ims["syllabus_url"]]
+                c["syllabus_source_url"] = ims["syllabus_url"]
+            changed += 1
+    return changed
+
+
 def apply_shaar_ruach_source(facts: dict) -> None:
     """Keep the upstream שער רוח catalog in step so a board rebuild can't reintroduce stale offerings."""
     data = json.loads(SHAAR_RUACH_SOURCE.read_text(encoding="utf-8"))
@@ -487,6 +513,12 @@ def merge_fact(old: dict | None, new: dict, year: int, tcid: str) -> dict:
     ims = new["ims"]
     if ims.get("status") == "unknown" and old.get("ims"):
         ims = old["ims"]
+    elif (old.get("ims") or {}).get("syllabus_assessment_he") \
+            and not ims.get("syllabus_assessment_he") \
+            and ims.get("syllabus_url") == old["ims"].get("syllabus_url"):
+        # Assessment was read from that same official syllabus page; a fresh
+        # IMS search read does not re-read it, so it must not drop it.
+        ims = {**ims, "syllabus_assessment_he": old["ims"]["syllabus_assessment_he"]}
     keep = lambda k: new[k] if new[k] is not None or authoritative else old.get(k)  # noqa: E731
     program, timetable = keep("program"), keep("timetable")
     if ims is new["ims"] and program is new["program"] and timetable is new["timetable"]:

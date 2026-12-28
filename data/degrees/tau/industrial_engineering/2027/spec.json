@@ -349,13 +349,130 @@
   "general_requirement": {
     "category_id": "shaar_ruach",
     "name_he": "קורסי שאר רוח",
+    "min_courses": 3,
     "credits_required": 6,
-    "needs_review": true,
-    "note": "TAU IE (tcid 8913, shana 2026/תשפ\"ז, verified live via tochniot GraphQL 2026-12-27): 182 ש\"ס total = 152 mandatory + 24 from the elective clusters (at least 15 from core courses) + 6 ש\"ס humanities (שאר רוח). The verified course list and min_courses for this program are not mapped yet, so course_ids stays empty and needs_review stays true; the ME/EE catalog is not copied without verification for this program.",
-    "course_ids": []
+    "needs_review": false,
+    "note": "TAU IE (tcid 8913, shana 2026/תשפ\"ז, program tree rama 19-22): 6 ש\"ס of שאר רוח humanities, recommended from year 2 (4 ש\"ס in year 2, 2 ש\"ס in year 3), counted in the degree hours and average; music-tech cluster students are exempt (a separate variant, not this program). The official שאר רוח program page (humanities.tau.ac.il/shar_ruach/about, read 2026-12-27) states the program serves the engineering, exact-sciences and life-sciences faculties and every such student takes 6 ש\"ס, each course 2 ש\"ס — so min_courses=3 and the pool is the verified faculty catalog data/general_courses_shaar_ruach.json (humanities.tau.ac.il/shar_ruach/courses), the same 88-course catalog ME/EE carry, now verified for this engineering program rather than copied on assumption.",
+    "course_ids": [
+      "0609-1005",
+      "0609-1003",
+      "0609-1008",
+      "0609-1007",
+      "0609-1013",
+      "0609-1014",
+      "1880-0901",
+      "1880-0710",
+      "0609-1002",
+      "0609-1011",
+      "0609-1018",
+      "0609-1017",
+      "0609-1201",
+      "0609-1225",
+      "0609-1226",
+      "0609-1303",
+      "0612-6041",
+      "0612-6044",
+      "0618-1059",
+      "0622-1001",
+      "0627-1010",
+      "0631-1130",
+      "0631-2468",
+      "0631-3496",
+      "0671-1045",
+      "0671-2215",
+      "0671-2331",
+      "0671-2669",
+      "0671-2670",
+      "0672-1102",
+      "0677-1514",
+      "0687-1113",
+      "0687-1115",
+      "0616-1311",
+      "0672-1109",
+      "0723-2047",
+      "0723-2022",
+      "0621-1194",
+      "0621-1219",
+      "0669-6175",
+      "0662-1011",
+      "0662-1757",
+      "0662-2642",
+      "0662-2649",
+      "0608-1110",
+      "0608-1177",
+      "0608-1152",
+      "0608-1153",
+      "0669-6198",
+      "0609-1006",
+      "0609-1021",
+      "0609-1004",
+      "0609-1009",
+      "0609-1015",
+      "0609-1010",
+      "0609-1019",
+      "0609-1020",
+      "0609-1209",
+      "0609-1211",
+      "0609-1212",
+      "0618-1016",
+      "0618-1042",
+      "0622-1004",
+      "0622-2001",
+      "0631-2503",
+      "0671-1031",
+      "0671-1091",
+      "0671-1130",
+      "0671-1238",
+      "0671-2383",
+      "0671-2649",
+      "0671-2668",
+      "0671-4389",
+      "0672-1202",
+      "0672-1557",
+      "0677-1283",
+      "1673-4026",
+      "0723-2052",
+      "0621-1101",
+      "0621-1220",
+      "0662-1180",
+      "0662-2253",
+      "0662-2615",
+      "0662-2620",
+      "0662-2653",
+      "0662-2656",
+      "0608-1010",
+      "0669-6203"
+    ]
   },
-  "double_counting": "forbidden",
-  "allowed_double_counted": [],
+  "double_counting": "allowed_listed",
+  "allowed_double_counted": [
+    "0542-4125",
+    "0542-4422",
+    "0571-4153",
+    "0571-4159",
+    "0571-4164",
+    "0571-4174",
+    "0571-4185",
+    "0571-4193",
+    "0571-4138",
+    "0571-4175",
+    "0571-4179",
+    "0571-4191",
+    "0571-4804",
+    "0571-4805",
+    "0571-4808",
+    "0571-4811",
+    "0571-4812",
+    "0571-4160",
+    "0571-4166",
+    "0571-4172",
+    "0571-4184",
+    "0571-4187",
+    "0571-4188",
+    "0571-4190",
+    "0571-4245",
+    "0571-4813"
+  ],
   "ui": {},
   "legacy": {},
   "coverage": {
@@ -1960,62 +2077,37 @@
       ]
     },
     "tau:8913:2026:rama:19": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:19:hesber:8d6fafa09d51": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:2": {
       "mapped_to": "known_gaps[mandatory-hours-source-inconsistency]"
     },
     "tau:8913:2026:rama:20": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:20:hesber:ab45e833f555": {
       "not_planning_rule": "Music-Tech cluster students are exempt from שאר רוח; the Music-Tech variant (tcid 8808) is out of scope for this single-major program, so no exemption is modeled here."
     },
     "tau:8913:2026:rama:21": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:21:hesber:9402f02e76ad": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:22": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:22:hesber:9789c4245dff": {
-      "mapped_to": [
-        "general_requirement",
-        "known_gaps[general-requirement-catalog-unverified]"
-      ]
+      "mapped_to": "general_requirement"
     },
     "tau:8913:2026:rama:25": {
-      "mapped_to": [
-        "known_gaps[cluster-minimums-nested-totals-check]",
-        "categories[elective_clusters]"
-      ]
+      "mapped_to": "categories[elective_clusters]"
     },
     "tau:8913:2026:rama:25:hesber:07c06e65a526": {
       "mapped_to": [
-        "known_gaps[cluster-minimums-nested-totals-check]",
         "course_rules[year-faculty-elective-nano-satellites]",
         "categories[elective_clusters]"
       ]
@@ -2518,7 +2610,7 @@
         "pdf:b6a7c762f8db:d2ab4ad7ad22"
       ],
       "enforced_by": "none",
-      "note": "TAU engineering regulations (Terms_BA.pdf p1): the normal format is a full program and the student may set their own pace, but studying less than 75% of a full load needs a request to the track head. No IE boards are built yet and nothing enforces this."
+      "note": "TAU engineering regulations (Terms_BA.pdf p1): the normal format is a full program and the student may set their own pace, but studying less than 75% of a full load needs a request to the track head. The boards do not model this, so nothing enforces it yet."
     },
     {
       "rule_id": "duration-8-semesters",
@@ -2536,8 +2628,8 @@
       "source_ids": [
         "pdf:b6a7c762f8db:4c0e7bbf7f85"
       ],
-      "enforced_by": "none",
-      "note": "TAU engineering regulations (Terms_BA.pdf p1): the bachelor's degree lasts eight semesters (four years); the nine-semester (4.5-year) exception names the double programs ME+Marine Biotechnology, ME+Earth Sciences (environment) and Materials+Chemistry, not this single-major program (whose program tree lists years א-ד). No IE boards are built yet, so nothing enforces the 8-semester bound."
+      "enforced_by": "board",
+      "note": "TAU engineering regulations (Terms_BA.pdf p1): the bachelor's degree lasts eight semesters (four years); the nine-semester (4.5-year) exception names the double programs ME+Marine Biotechnology, ME+Earth Sciences (environment) and Materials+Chemistry, not this single-major program (whose program tree lists years א-ד). The IE boards cover exactly years 1-2 + 3-4 (8 semesters), like ME/EE, so the board enforces the bound."
     },
     {
       "rule_id": "duration-extension",
@@ -2555,7 +2647,7 @@
         "pdf:b6a7c762f8db:25501ba6d27c"
       ],
       "enforced_by": "none",
-      "note": "TAU engineering regulations (Terms_BA.pdf p1, p13): a student may extend the degree by one more year with the teaching committee's approval (further extension in exceptional cases); a pregnancy/parenthood-eligible student may extend by up to 2 semesters without extension fees. No IE boards are built yet and nothing enforces this."
+      "note": "TAU engineering regulations (Terms_BA.pdf p1, p13): a student may extend the degree by one more year with the teaching committee's approval (further extension in exceptional cases); a pregnancy/parenthood-eligible student may extend by up to 2 semesters without extension fees. The boards do not model this, so nothing enforces it yet."
     },
     {
       "rule_id": "prereq-before-or-concurrent",
@@ -2583,7 +2675,7 @@
         "pdf:b6a7c762f8db:8f2f27662fd8"
       ],
       "enforced_by": "none",
-      "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. No IE boards are built yet and nothing enforces this."
+      "note": "TAU engineering regulations (Terms_BA.pdf p2, registration item 6): a student cannot register for courses of an advanced year without finishing all the courses of the current year and meeting the prerequisites. The boards do not model this, so nothing enforces it yet."
     },
     {
       "rule_id": "graduate-courses-max-2-per-semester",
@@ -2604,7 +2696,7 @@
         "pdf:b6a7c762f8db:e603457c9e68"
       ],
       "enforced_by": "none",
-      "note": "TAU engineering regulations (Terms_BA.pdf p2): an undergraduate may take graduate courses only with a high average and the track head's approval, and never more than two graduate courses per semester. No IE boards are built yet and nothing enforces this."
+      "note": "TAU engineering regulations (Terms_BA.pdf p2): an undergraduate may take graduate courses only with a high average and the track head's approval, and never more than two graduate courses per semester. The boards do not model this, so nothing enforces it yet."
     },
     {
       "rule_id": "prereq-conditional-reserve-or-eligible-student",
@@ -2649,7 +2741,7 @@
         "tau:8913:2026:rama:11:kurs:0571-4152:hearakurs:5a76801c4041"
       ],
       "enforced_by": "none",
-      "note": "Program tree (שנה ג' סמסטר א'/ב'): מערכות ייצור ממוחשבות (0571-4126) and מעבדה בייצור משולב מחשב (0571-4152) must be taken in parallel with each other; half the class takes the pair in semester 5 and half in semester 6. No spec field or board encodes the co-requisite pairing yet."
+      "note": "Program tree (שנה ג' סמסטר א'/ב'): מערכות ייצור ממוחשבות (0571-4126) and מעבדה בייצור משולב מחשב (0571-4152) must be taken in parallel with each other; half the class takes the pair in semester 5 and half in semester 6. The registrar prerequisites data records 0571-4126 as a corequisite of 0571-4152 (data/prerequisites/tau.json), but the board places the either-semester pair in opposite semesters (4152 in year_3_semester_a, 4126 in year_3_semester_b) and no evaluator enforces same-semester pairing yet."
     },
     {
       "rule_id": "year-faculty-elective-nano-satellites",
@@ -2668,36 +2760,19 @@
         "tau:8913:2026:rama:25:hesber:07c06e65a526"
       ],
       "enforced_by": "none",
-      "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet."
+      "note": "Program tree (שנה ד' - קורס בחירה פקולטי): the faculty-elective course \"ננו לווינים\" (3 ש\"ס, no course code in the tree) is offered to year-4 students, participation is conditional on an admission interview, and it counts against the elective-cluster quota. The category is recorded by name only; no course id, minimum or quota offset is modeled yet (the boards carry no such course)."
     }
   ],
   "known_gaps": [
     {
       "gap_id": "mandatory-hours-source-inconsistency",
-      "description": "Mandatory list mapped: 38 unique courses by year/semester from the official tcid=8913 listings (0571-4126/0571-4152 in either semester of year 3, half cohort each). The program text states 152 ש\"ס mandatory and the year sections sum to 152 ש\"ס, but the unique listings sum to 154 weekly hours (shaotuni) / 144 weighted (mishkal, matching the year mishkal totals 51+47+33+13); the 2-hour weekly discrepancy is in the official source and is recorded, not reconciled by editing course data. Official facts were refreshed live 2026-12-27 for all 64 referenced courses (data/official/tau_course_facts_2026.json, tcid 8913: credits/weekly hours match the listings exactly, 59 offered, 5 cluster courses not offered in תשפ\"ז exactly as their listing notes state). Four year-2 mandatory courses are timetabled in the opposite semester to the program structure (0571-2804/0571-3802 structure A timetable B; 0571-2119/0571-3137 structure B timetable A), so check_mandatory_offered warns on them until boards encode the effective offering. IMS items in the committed evidence remain not_fetched (offline collection); the facts snapshot itself is live-fetched.",
+      "description": "Mandatory list mapped: 38 unique courses by year/semester from the official tcid=8913 listings (0571-4126/0571-4152 in either semester of year 3, half cohort each). The program text states 152 ש\"ס mandatory and the year sections sum to 152 ש\"ס, but the unique listings sum to 154 weekly hours (shaotuni) / 144 weighted (mishkal, matching the year mishkal totals 51+47+33+13); the 2-hour weekly discrepancy is in the official source and is recorded, not reconciled by editing course data. Official facts were refreshed live 2026-12-27 for all 64 referenced courses (data/official/tau_course_facts_2026.json, tcid 8913: credits/weekly hours match the listings exactly, 59 offered, 5 cluster courses not offered in תשפ\"ז exactly as their listing notes state). Four year-2 mandatory courses are timetabled in the opposite semester to the program structure (0571-2804/0571-3802 structure A timetable B; 0571-2119/0571-3137 structure B timetable A), so check_mandatory_offered fails on exactly those four and the early board is not plannable-clean until the source disagreement is resolved (program structure vs timetable); the boards keep the program-structure placement. IMS items in the committed evidence remain not_fetched (offline collection); the facts snapshot itself is live-fetched.",
       "source_ids": [
         "tau:8913:2026:body:hesbernosaf:e063fc3661c8",
         "tau:8913:2026:rama:1",
         "tau:8913:2026:rama:2",
         "tau:8913:2026:rama:3",
         "tau:8913:2026:rama:4"
-      ]
-    },
-    {
-      "gap_id": "cluster-minimums-nested-totals-check",
-      "description": "Cluster minimums are mapped as generic categories (elective_clusters min_credits=24 ש\"ס over all 26 cluster courses, elective_clusters_core min_credits=15 ש\"ס over the 10 core-tagged courses, per-cluster pools with group=clusters). The nested 15-inside-24 minimum is double-counted by check_totals (144 mandatory mishkal + 24 + 15 + 6 general = 189 > 182), so the totals gate fails until the generic check accounts for subset categories; the data itself is the official rule and is not weakened to pass the gate. The year-4 faculty-elective nano-satellites course (0-3 ש\"ס, counts toward the cluster quota, no course code in the tree) stays a course_rule only, with no empty category.",
-      "source_ids": [
-        "tau:8913:2026:rama:5:hesber:ea8e2ce46700",
-        "tau:8913:2026:rama:25:hesber:07c06e65a526"
-      ]
-    },
-    {
-      "gap_id": "general-requirement-catalog-unverified",
-      "description": "6 ש\"ס of שאר רוח/humanities is verified for this program (split 4 ש\"ס in year 2 + 2 ש\"ס in year 3 in the section structure), but the verified course list and min_courses are not mapped; general_requirement stays needs_review with an empty pool and the ME/EE list is not reused without verification.",
-      "source_ids": [
-        "tau:8913:2026:rama:19",
-        "tau:8913:2026:rama:21",
-        "tau:8913:2026:rama:22"
       ]
     },
     {
@@ -2709,9 +2784,10 @@
       ]
     },
     {
-      "gap_id": "prerequisites-equivalences-not-mapped",
-      "description": "Prerequisites, parallel-taking allowances, equivalences and substitutes are not mapped yet; they come with the facts refresh and the full program text, not from older catalogs.",
+      "gap_id": "assessment-not-mapped",
+      "description": "Prerequisites/corequisites are mapped 2026-12-27 from the official IMS registrar pages (data/prerequisites/tau.json, scripts/ingest_prerequisites.py): all 152 universe courses have a record (mandatory 38/38 verified or verified_none; clusters 20 verified, 1 verified_none, 5 not_in_catalog exactly the not-offered-in-תשפ\"ז five; שאר רוח 88 like ME/EE), no needs_review, and the registrar lists 0571-4126 as a corequisite of 0571-4152, confirming the concurrent-pair rule in data. Assessment mapped 2026-12-28 from the official IMS syllabus pages (Syllabus_L, year 2026, group 01, through the existing syllabus parser, like CS 19/19): 33/38 mandatory courses carry syllabus_assessment_he in the facts snapshot and on both boards. The five without a datum (0571-2122, 0571-3134, 0571-3802, 0571-4117, 0571-4152) have no published תשפ\"ז syllabus yet (IMS page: טרם פורסם הסילבוס, checked 2026-12-28 for groups 01-03); they stay explicitly unknown and pinned exact-set in tests/test_ie_live_gate_readiness.py, never inferred and never substituted with a previous year. Equivalences/substitutes beyond the registrar expressions are not recorded as course_rules.",
       "source_ids": [
+        "data/prerequisites/tau.json",
         "docs/industrial-engineering-tau-source-audit.md"
       ]
     },
@@ -2720,13 +2796,6 @@
       "description": "Registry capabilities are partial and honest: only existing focus areas that genuinely fit part of the program (manufacturing, probability_statistics, ml_ai). There are no IE focus areas (operations/logistics, management, information systems/data) in ACADEMIC_FOCUS_AREAS and no topic-profile catalog is seeded, so IE courses resolve unmatched until Matan approves adding IE areas to the ontology in a separate generic PR.",
       "source_ids": [
         "docs/industrial-engineering-tau-source-audit.md"
-      ]
-    },
-    {
-      "gap_id": "boards-not-built",
-      "description": "No boards are built in this PR (no main/early board files, no publicPlanner); boards come only from degree.py build once the spec is complete enough. The program stays draft and is not shown on the live site.",
-      "source_ids": [
-        "docs/program-onboarding.md"
       ]
     }
   ]
