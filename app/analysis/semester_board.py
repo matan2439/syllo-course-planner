@@ -100,8 +100,55 @@ def build_semester_board(
             if mc.get("weekly_hours") is not None:
                 mandatory_hours[sem_id] += mc["weekly_hours"]
 
+        paired_ids: set[str] = set()
+        flexible = {sp["course_id"]: sp for sp in flex_specs}
+        for rule in program.get("course_rules", []):
+            if rule.get("kind") != "same_semester":
+                continue
+            ids = rule.get("course_ids", [])
+            ordinals = (rule.get("params") or {}).get("semesters", [])
+            if not isinstance(ids, list) or not all(isinstance(cid, str) for cid in ids):
+                global_warnings.append("Invalid same-semester course ids.")
+                continue
+            if not set(ids) & set(flexible):
+                continue  # rule belongs to a different window or has no flexible courses
+            if (len(ids) < 2 or len(set(ids)) != len(ids) or not set(ids) <= set(flexible)
+                    or set(ids) & paired_ids or not isinstance(ordinals, list)
+                    or not ordinals or not all(type(n) is int and n > 0 for n in ordinals)):
+                global_warnings.append(f"Same-semester rule {rule.get('rule_id')}: cannot jointly place all flexible courses.")
+                continue
+            allowed = [
+                f"year_{(n+1)//2}_semester_{'a' if n % 2 else 'b'}"
+                for n in ordinals
+            ]
+            allowed = [s for s in allowed if s in mandatory_by_sem]
+            for cid in ids:
+                # Do not use the ordinary single-course disagreement fallback
+                # here: a source conflict must not make a joint term look valid.
+                effective = flexible[cid]["allowed_semesters"]
+                override = (offerings or {}).get(cid)
+                if override:
+                    suffixes = [_PART_TO_SUFFIX[p] for p in override["offered_semesters"] if p in _PART_TO_SUFFIX]
+                    effective = [s for s in effective if any(s.endswith(suffix) for suffix in suffixes)]
+                allowed = [s for s in allowed if s in effective]
+            if not allowed:
+                global_warnings.append(f"Same-semester rule {rule.get('rule_id')}: no common allowed semester.")
+                continue
+            # This is a draft default, not proof of the student's cohort assignment.
+            sem_id = min(allowed, key=lambda s: (mandatory_hours[s], len(mandatory_by_sem[s])))
+            for cid in ids:
+                mc, mc_warns = _load_mandatory_course(cid, db_path, flexible[cid], offerings, shana)
+                global_warnings.extend(mc_warns)
+                mandatory_by_sem[sem_id].append(mc)
+                mandatory_ids.add(cid)
+                if mc.get("weekly_hours") is not None:
+                    mandatory_hours[sem_id] += mc["weekly_hours"]
+            paired_ids.update(ids)
+
         for sp in flex_specs:
             cid     = sp["course_id"]
+            if cid in paired_ids:
+                continue
             # Narrow placement candidates to this year's effective offering
             # (program flexibility ∩ actual syllabus offering), if known.
             effective_sems = _offering_fields(cid, sp["allowed_semesters"], offerings)["effective_allowed_semesters"]

@@ -1208,3 +1208,27 @@ def test_official_offerings_keeps_only_offered_courses():
     }
     assert official_offerings(facts) == {"A": {"offered_semesters": ["A"], "offering_source_url": "u",
                                                "offering_source_confidence": "high"}}
+
+
+def test_same_semester_flexible_mandatory_group_shares_offering_window(no_db):
+    a, b = "year_3_semester_a", "year_3_semester_b"
+    prog = _rich_program(_mc_spec("PAIR1", [a, b]), _mc_spec("PAIR2", [a, b]))
+    prog["course_rules"] = [{"rule_id": "pair", "kind": "same_semester",
+                             "course_ids": ["PAIR1", "PAIR2"], "params": {"semesters": [5, 6]}}]
+    board = build_semester_board(_plan(), program=prog, db_path=no_db,
+                                offerings={"PAIR2": {"offered_semesters": ["B"], "offering_source_url": "https://example.invalid/timetable", "offering_source_confidence": "high"}})
+    placements = {c["course_id"]: sem["semester_id"] for sem in board["semesters"] for c in sem["courses"]}
+    assert placements == {"PAIR1": b, "PAIR2": b}
+
+
+def test_same_semester_group_without_common_offering_is_explicitly_unresolved(no_db):
+    a, b = "year_3_semester_a", "year_3_semester_b"
+    prog = _rich_program(_mc_spec("PAIR1", [a, b]), _mc_spec("PAIR2", [a, b]))
+    prog["course_rules"] = [{"rule_id": "pair", "kind": "same_semester",
+                             "course_ids": ["PAIR1", "PAIR2"], "params": {"semesters": [5, 6]}}]
+    board = build_semester_board(_plan(), program=prog, db_path=no_db,
+                                offerings={"PAIR1": {"offered_semesters": ["A"], "offering_source_url": "https://example.invalid/timetable", "offering_source_confidence": "high"},
+                                           "PAIR2": {"offered_semesters": ["B"], "offering_source_url": "https://example.invalid/timetable", "offering_source_confidence": "high"}})
+    placements = {c["course_id"]: sem["semester_id"] for sem in board["semesters"] for c in sem["courses"]}
+    assert placements == {"PAIR1": a, "PAIR2": b}
+    assert any("Same-semester rule pair: no common allowed semester" in w for w in board["warnings"])
