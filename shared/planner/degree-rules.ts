@@ -60,7 +60,7 @@ function semesterOrdinal(value: string | number): number | undefined {
  * An augmenting path can move a shared course to another category, avoiding the
  * false negatives of greedy assignment and false positives of category union.
  */
-function matchedCategoryCount(courses: readonly string[], categories: readonly Set<string>[]): number {
+function matchedCategoryAssignments(courses: readonly string[], categories: readonly Set<string>[]): Map<number, string> {
   const owner = new Map<number, string>();
   function assign(id: string, visited: Set<number>): boolean {
     for (let index = 0; index < categories.length; index++) {
@@ -75,7 +75,7 @@ function matchedCategoryCount(courses: readonly string[], categories: readonly S
     return false;
   }
   for (const id of courses) assign(id, new Set());
-  return owner.size;
+  return owner;
 }
 
 /** Evaluate the current plan plus completed/current courses, not graduation or
@@ -214,7 +214,25 @@ export function evaluateDegreeRules(
         if (!categories.length || [...ids].some(id => !categories.some(category => category.has(id)))) {
           return review('שיוך הקורסים לקטגוריות חסר.');
         }
-        const matched = matchedCategoryCount(active, categories);
+        // Explicit source-review mode is a diagnostic only. It deliberately
+        // remains unmodeled for release: neither a shortfall nor a matching
+        // over a partial source pool certifies eligibility or completion.
+        if ('review_only_reason' in params || 'review_excluded_course_ids' in params) {
+          const reason = params.review_only_reason;
+          const excluded = params.review_excluded_course_ids;
+          if (typeof reason !== 'string' || !reason.trim() || !Array.isArray(excluded)
+              || !excluded.every(id => courseId(id) && ids.has(id))) {
+            return review('חסרים נתוני מקור לבדיקת השיוך בלבד.');
+          }
+          const candidates = active.filter(id => !excluded.includes(id));
+          const assignment = matchedCategoryAssignments(candidates, categories);
+          const names = Object.keys(members);
+          const pairs = [...assignment.entries()].sort(([a], [b]) => a - b)
+            .map(([index, id]) => `${id} → ${names[index]}`).join(', ');
+          return review(`${reason} התאמת מועמדים בלבד: ${assignment.size}/${distinct} מסלולים נפרדים, ${candidates.length}/${minimum} קורסים ייחודיים עם היצע מאומת.` +
+            (pairs ? ` זוגות אפשריים (לא הקצאה): ${pairs}.` : ''));
+        }
+        const matched = matchedCategoryAssignments(active, categories).size;
         const explanation = `נבחרו ${active.length} קורסים ייחודיים מתוך ${minimum} נדרשים; ` +
           `ניתן לשייך קורסים נפרדים ל־${matched} קטגוריות מתוך ${distinct} נדרשות.`;
         if (active.length < minimum || matched < distinct) {
