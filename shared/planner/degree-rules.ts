@@ -1,3 +1,5 @@
+import { evaluateSelectedTrackAllocation, type SelectedTrackAllocation } from './selected-track-allocation';
+
 /** Pure, bounded evaluation of DegreeSpec.course_rules, usable by browser and server.
  * Only structured params are interpreted; notes and enforced_by are not evidence.
  */
@@ -17,6 +19,7 @@ export interface DegreeRuleResult {
   readonly rule_id: string;
   readonly status: DegreeRuleStatus;
   readonly explanation: string;
+  readonly trackAllocation?: SelectedTrackAllocation;
 }
 
 export interface DegreeRulePlacement {
@@ -32,6 +35,8 @@ export interface DegreeRuleContext {
   /** Exact spec ids; no fuzzy matching, aliases, or inferred equivalences. */
   readonly completedCourseIds?: Iterable<string>;
   readonly currentCourseIds?: Iterable<string>;
+  /** Explicit student choice only; preferences never imply it. */
+  readonly selectedDegreeTrackIds?: readonly string[];
 }
 
 const positiveInteger = (value: unknown): value is number =>
@@ -177,6 +182,9 @@ export function evaluateDegreeRules(
           return result('fail', `נבחרו יחד קורסים שקולים, שהם אותו קורס במספרים שונים ואין לספור אותם פעמיים: ${active.join(', ')}.`);
         }
         return finish('לא נבחרו יחד קורסים שקולים מתוך הכלל.', []);
+      }
+      case 'selected_track_allocation': {
+        return { rule_id: rule.rule_id, ...evaluateSelectedTrackAllocation(rule.course_ids, params, active, context.selectedDegreeTrackIds) };
       }
       case 'distinct_categories': {
         // The same-category alternative (EE labs: both labs in one track

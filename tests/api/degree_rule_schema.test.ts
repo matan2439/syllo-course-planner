@@ -29,8 +29,8 @@ const byClassification = (rules: DegreeRule[], classification: string) =>
 
 describe('degree rule schema', () => {
   test('kind registry mirrors the spec schema and nests evaluated/early kinds', () => {
-    expect(DEGREE_RULE_KINDS).toHaveLength(14);
-    expect(new Set(DEGREE_RULE_KINDS).size).toBe(14);
+    expect(DEGREE_RULE_KINDS).toHaveLength(15);
+    expect(new Set(DEGREE_RULE_KINDS).size).toBe(15);
     for (const kind of EVALUATED_DEGREE_RULE_KINDS) expect(isDegreeRuleKind(kind)).toBe(true);
     for (const kind of EARLY_WINDOW_DEGREE_RULE_KINDS) {
       expect(EVALUATED_DEGREE_RULE_KINDS).toContain(kind);
@@ -40,7 +40,7 @@ describe('degree rule schema', () => {
     expect(isDegreeRuleKind('future_rule')).toBe(false);
     // Every recorded kind is either evaluated (can pass/fail) or
     // explanatory (structured needs_review only), never both: 10 + 4 = 14.
-    expect(EVALUATED_DEGREE_RULE_KINDS).toHaveLength(10);
+    expect(EVALUATED_DEGREE_RULE_KINDS).toHaveLength(11);
     expect([...EXPLANATORY_DEGREE_RULE_KINDS].sort()).toEqual([
       'general_requirement_exemption', 'language_requirement',
       'prerequisite_policy', 'prerequisite_substitute',
@@ -322,7 +322,7 @@ describe('degree rule schema', () => {
     // The legacy inline rule in planner_validate, kept here as the oracle:
     // fail + not distinct_categories => error; any other non-pass => warning.
     const legacy = (kind: string | undefined, status: string) =>
-      status === 'fail' && kind !== 'distinct_categories' ? 'error'
+      status === 'fail' && kind !== 'distinct_categories' && kind !== 'selected_track_allocation' ? 'error'
         : status !== 'pass' ? 'warning' : null;
     const kinds: (string | undefined)[] = [...DEGREE_RULE_KINDS, undefined, 'future_rule'];
     for (const kind of kinds) {
@@ -333,7 +333,7 @@ describe('degree rule schema', () => {
     // Completeness stays exactly the selection-minimum kind; annual span,
     // duration and load failures are placement errors, and none of the
     // degree-wide kinds rides an early-years window board.
-    expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories']);
+    expect([...COMPLETENESS_DEGREE_RULE_KINDS]).toEqual(['distinct_categories', 'selected_track_allocation']);
     expect([...EARLY_WINDOW_DEGREE_RULE_KINDS])
       .toEqual(['mutually_exclusive', 'year_restriction', 'offering_window', 'cohort_restriction', 'same_semester']);
     for (const kind of ['annual', 'study_duration', 'load_limit', 'equivalent_to', 'cohort_restriction'] as const) {

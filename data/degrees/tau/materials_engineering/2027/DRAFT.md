@@ -50,3 +50,42 @@ imported as placeable. Historical replacement credit is still unresolved. No pai
 production deployment or migration. This draft must not appear as a live
 planner before the rule/source blockers are resolved and a full source /
 UI / weekly schedule / exam / bidding / AI parity check passes.
+
+## Current graduation-project release guard
+
+The current edition's official 7843 program explicitly lists 0581-4122
+(year 4 A) and 0581-4123 (year 4 B), each five weekly hours and five weighted
+credits. The older six-hour 0581-4117 and 0581-4118 are **cancelled in this
+program**, while their current-year global IMS records actually report
+offerings in A and B respectively. A global offering is not program
+eligibility. Neither new mandatory project has a verified current program
+timetable/IMS offering.
+
+The actual `degree.py check`/publish check runner now invokes the
+`materials_current_projects` gate for exactly this catalog. It keeps both
+new requirements visible, rejects old IDs in the spec or any built board,
+checks the distinct five-hour scoped facts and exact listing evidence, and
+requires consistent positive program timetable and current IMS data for
+both terms. Obtain confirmation from the faculty of the current assigned
+project offering or an officially documented alternative before modifying
+the spec. Do not assume a historical equivalent or issue graduation credit.
+
+To reproduce without touching the shared facts or committed boards:
+
+```sh
+review_dir="$(mktemp -d)"
+mkdir -p "$review_dir/official"
+cp data/degrees/tau/materials_engineering/2027/draft_facts.json \
+  "$review_dir/official/tau_course_facts_2026.json"
+python scripts/degree.py build --program materials_engineering_2027 --offline --out-dir "$review_dir"
+python scripts/degree.py check --program materials_engineering_2027 --offline --out-dir "$review_dir"
+```
+
+The isolated check reads only the explicit facts and generated boards,
+compares committed evidence, and writes its report under
+`$review_dir/reports`. Missing isolated facts are a hard error, never a
+fallback to facts for another program. Isolated checks are restricted to
+offline nonpublic drafts; freshness remains skipped. The two new projects
+remain unavailable, so the new gate **fails** rather than certifying
+graduation. This does not resolve the separate credit/hour, advanced-lab,
+research prerequisite, admission, humanities or other known gaps.

@@ -16,7 +16,7 @@ from app.degrees.offering_windows import offering_window_ordinals, window_semest
 from app.degrees.registry import load_institution
 from app.degrees.metric_audit import CatalogScope, ResolvedTotalRule, ScopedFacts
 from app.degrees.metric_feasibility import audit_elective_totals
-from app.degrees.spec import DegreeSpec, spec_to_program
+from app.degrees.spec import DegreeSpec, spec_to_program, SELECTED_TRACK_ALLOCATION_PARAMS, selected_track_allocation_shape
 
 WARN = "warn:"
 
@@ -321,6 +321,7 @@ def check_rules_enforced(
     supported_params = {
         "mutually_exclusive": set(),
         "equivalent_to": set(),
+        "selected_track_allocation": SELECTED_TRACK_ALLOCATION_PARAMS,
         "distinct_categories": {"min_courses", "min_distinct_categories",
                                 "category_members",
                                 "same_track_requires_third_lab",
@@ -351,6 +352,7 @@ def check_rules_enforced(
         shape_ok = {
             "mutually_exclusive": distinct and len(ids) >= 2,
             "equivalent_to": distinct and len(ids) >= 2,
+            "selected_track_allocation": selected_track_allocation_shape(ids, params),
             "distinct_categories": bool(ids) and all(
                 k in params for k in
                 ("min_courses", "min_distinct_categories", "category_members")),

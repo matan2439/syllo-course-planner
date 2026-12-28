@@ -32,11 +32,13 @@ def test_bme_track_catalog_and_incomplete_rules_cannot_look_ready():
     _, spec, items = _draft()
     categories = {c.category_id: c for c in spec.categories}
     all_electives = categories["bme_electives"]
-    assert all_electives.min_courses == 10 and all_electives.min_credits == 40
+    assert all_electives.min_courses == 10 and all_electives.min_credits is None
+    assert set(categories) == {"bme_electives"}
+    assert next(r for r in spec.course_rules if r.rule_id == "bme-two-track-core-selection").params["minimum_total_semester_hours"] == 40
     assert len(all_electives.course_ids) == len(set(all_electives.course_ids)) == 47
     assert spec.general_requirement["credits_required"] == 6
     assert spec.general_requirement["needs_review"] and not spec.general_requirement["course_ids"]
-    assert len(spec.known_gaps) == 11
+    assert len(spec.known_gaps) == 12
     assert {"track-selection", "syllabus-prerequisites"} <= {g.gap_id for g in spec.known_gaps}
     assert check_coverage(items, spec).passed
     assert not any(c.min_courses for key, c in categories.items() if key != "bme_electives")
@@ -46,19 +48,31 @@ def test_exact_compound_track_requirements_remain_blocked_not_approximated():
     from app.degrees.checks.consistency import check_rules_enforced, check_double_counting
     _, spec, items = _draft()
     rule = next(r for r in spec.course_rules if r.rule_id == "bme-two-track-core-selection")
-    assert rule.params["selected_category_count"] == 2
-    assert rule.params["min_courses_per_selected_category"] == 4
+    assert rule.kind == "selected_track_allocation"
+    assert rule.params["selected_track_count"] == 2
+    assert rule.params["courses_per_selected_track"] == 4
     assert rule.params["required_core_members"] == {
         "imaging_and_sensing": ["0555-3170", "0555-4510", "0555-4575"],
         "materials_and_tissue": ["0555-3160", "0555-4750", "0555-4760"],
         "biomechanics": ["0555-2407", "0555-3140", "0555-4711"],
     }
-    assert rule.params["additional_electives"] == 2
-    assert rule.params["biomechanics_min_semester_hours"] == 17.5
+    assert rule.params["additional_elective_count"] == 2
+    assert rule.params["minimum_track_semester_hours"] == {"biomechanics": 17.5}
+    official_hours = defaultdict(set)
+    for item in items:
+        if item.kind == "course_listing" and item.course_id in rule.course_ids and not item.cancelled:
+            official_hours[item.course_id].add(float(item.data["shaotuni"]))
+    assert all(len(v) == 1 for v in official_hours.values())
+    assert rule.params["semester_hours_by_course"] == {k: next(iter(v)) for k, v in official_hours.items()}
+    bio_core = rule.params["required_core_members"]["biomechanics"]
+    bio_options = set(rule.params["track_members"]["biomechanics"]) - set(bio_core)
+    max_four = sum(rule.params["semester_hours_by_course"][c] for c in bio_core) + max(rule.params["semester_hours_by_course"][c] for c in bio_options)
+    assert max_four == 17 < 17.5
+    assert any("17.5" in conflict.description for conflict in spec.source_conflicts)
     assert rule.enforced_by == "none"
     assert not check_rules_enforced(spec).passed
-    assert not check_double_counting(spec).passed
-    assert {"hour-credit-metric", "overlapping-track-counting", "early-elective-repository"} <= {
+    assert check_double_counting(spec).passed  # track membership is not a second countable bucket
+    assert {"hour-credit-metric", "overlapping-track-counting", "early-elective-repository", "biomechanics-source-conflict"} <= {
         g.gap_id for g in spec.known_gaps}
     # Source uses distinct weighted credit and semester hour measures.
     ids = {m.course_id for m in spec.mandatory_courses}
@@ -123,7 +137,7 @@ def test_mixed_year_category_projection_is_not_a_second_countable_requirement():
 def test_distinct_category_shortcut_accepts_source_member_courses_without_any_track_core():
     _, spec, _ = _draft()
     rule = next(r for r in spec.course_rules if r.rule_id == "bme-two-track-core-selection")
-    members = {k: set(v) for k, v in rule.params["category_members"].items()}
+    members = {k: set(v) for k, v in rule.params["track_members"].items()}
     core = {k: set(v) for k, v in rule.params["required_core_members"].items()}
     general_shared = set.intersection(*members.values()) - set.union(*core.values())
     no_track_core = set(sorted(general_shared)[:10])
@@ -135,3 +149,14 @@ def test_distinct_category_shortcut_accepts_source_member_courses_without_any_tr
     # Thus the generic distinct-category rule cannot represent the official
     # conditional core requirement, even with unique course identities.
     assert rule.enforced_by == "none"
+
+
+def test_bme_single_pool_and_actual_board_rule_emission():
+    from app.degrees.spec import spec_to_program
+    _, spec, items = _draft()
+    program = spec_to_program(spec)
+    assert [c["category_id"] for c in program["requirements"]["elective_categories"]] == ["bme_electives"]
+    rule = next(r for r in program["course_rules"] if r["rule_id"] == "bme-two-track-core-selection")
+    assert rule["kind"] == "selected_track_allocation" and rule["enforced_by"] == "none"
+    assert rule["params"]["minimum_total_semester_hours"] == 40
+    assert check_coverage(items, spec).passed

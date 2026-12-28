@@ -99,6 +99,7 @@ RuleKind = Literal[
     # "N courses from K different categories" (e.g. TAU EE: 4 core courses from 4 tracks).
     # params: min_courses, min_distinct_categories, category_members {category_id: [course ids]}.
     "distinct_categories",
+    "selected_track_allocation",
     # The source says the courses overlap and cannot both be taken.
     "mutually_exclusive",
     # A degree-wide requirement on the language of instruction (e.g. N courses in English).
@@ -112,6 +113,60 @@ RuleKind = Literal[
     # How prerequisites are interpreted degree-wide (e.g. a prerequisite may be taken in parallel).
     "prerequisite_policy",
 ]
+
+
+SELECTED_TRACK_ALLOCATION_PARAMS = {
+    "selected_track_count", "courses_per_selected_track", "track_members",
+    "required_core_members", "additional_elective_count",
+    "minimum_total_semester_hours", "minimum_track_semester_hours",
+    "semester_hours_by_course",
+}
+
+
+def selected_track_allocation_shape(course_ids: list[str], params: dict) -> bool:
+    """Mirror the shared selected-track allocator's bounded, explicit shape."""
+    def nonempty(x):
+        return isinstance(x, str) and bool(x.strip())
+
+    def natural(x):
+        return type(x) is int and x >= 0
+
+    def half_hours(x):
+        return type(x) in (int, float) and x > 0 and x < float("inf") and (x * 2) % 1 == 0
+
+    def unique_strings(x):
+        return isinstance(x, list) and all(nonempty(i) for i in x) and len(set(x)) == len(x)
+
+    if not unique_strings(course_ids) or not (1 <= len(course_ids) <= 300):
+        return False
+    ids = set(course_ids)
+    selected = params.get("selected_track_count")
+    per_track = params.get("courses_per_selected_track")
+    extra = params.get("additional_elective_count")
+    members = params.get("track_members")
+    core = params.get("required_core_members")
+    track_hours = params.get("minimum_track_semester_hours")
+    hours = params.get("semester_hours_by_course")
+    if (not natural(selected) or not 1 <= selected <= 8
+            or not natural(per_track) or not 1 <= per_track <= 12
+            or not natural(extra) or not half_hours(params.get("minimum_total_semester_hours"))
+            or not all(isinstance(x, dict) for x in (members, core, track_hours, hours))):
+        return False
+    if (len(members) < selected or not all(nonempty(k) for k in members)
+            or set(core) != set(members) or set(hours) != ids
+            or not all(half_hours(v) for v in hours.values())
+            or not set(track_hours) <= set(members)
+            or not all(half_hours(v) for v in track_hours.values())):
+        return False
+    covered = set()
+    for key, pool in members.items():
+        required = core[key]
+        if (not unique_strings(pool) or len(pool) < per_track or not set(pool) <= ids
+                or not unique_strings(required) or not 1 <= len(required) <= per_track
+                or not set(required) <= set(pool)):
+            return False
+        covered.update(pool)
+    return covered == ids and selected * per_track + extra <= len(ids)
 
 
 class CourseRule(_Strict):
@@ -264,6 +319,14 @@ class DegreeSpec(_Strict):
     def _distinct_category_rules(self):
         category_ids = {c.category_id for c in self.categories}
         for r in self.course_rules:
+            if r.kind == "selected_track_allocation":
+                if not selected_track_allocation_shape(r.course_ids, r.params):
+                    raise ValueError(f"rule {r.rule_id}: invalid selected-track allocation")
+                # Track members are non-counting views, not category buckets:
+                # their union belongs to one canonical degree elective pool.
+                if sum(set(cat.course_ids) == set(r.course_ids) for cat in self.categories) != 1:
+                    raise ValueError(f"rule {r.rule_id}: expected one canonical elective category")
+                continue
             if r.kind != "distinct_categories":
                 continue
             p = r.params
