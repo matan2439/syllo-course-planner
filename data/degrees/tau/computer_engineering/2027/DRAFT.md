@@ -1,0 +1,27 @@
+# TAU Computer Engineering 2026/27 — detached source review only
+
+**Not registered, published or certified.** This is one combined B.Sc. pathway (group 78), not separate EE and CS awards. The official 8031 and 8002 handbook and timetable responses were independently fetched on Dec 29 and matched pairwise exactly; both resolve to 051211040368. The 58-hour member display is not an additional degree quota. Canonical 8031 states 180 minimum **semester hours**, including 4 humanities hours, over four years. See the official [combined handbook](https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8031) and [timetable](https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=schedule&tcid=8031).
+
+## Source reconciliation
+
+* 258 handbook rows; 244 visible/noncancelled, 205 unique course IDs; 30 IDs have multiple visible memberships. Keep every row in evidence, not just courses the conservative draft can represent. 9 raw rows hidden (some also cancelled); 14 rows total excluded by hidden/cancelled condition.
+* 830 timetable group rows deduplicate to 732 unique (course, group, term) keys and 191 unique course IDs. No group-format/English-flag collision found and no timetable ID lies outside the visible handbook. 14 visible course IDs have no current group: unknown, not inferred unavailable. All 26 fixed courses have a current group in their recommended term.
+* 26 fixed courses: 22 in years 1–2 and 4 in year 3 semester A; 112 semester hours, 106 weighted credits. The course rows and year totals agree. Flexible later CS network/logic courses are not assigned invented year/semester. The whole-degree weighted quota is unknown.
+* 172 **conservative candidate IDs only**, not a complete catalog: 26 fixed plus 146 disjoint candidate-pool members. The remaining 33 are visible in source audit but held out of the spec: one is explicitly excluded, one annual-only workshop 0368-3569 is held because the generic offering layer only supports A/B, and 31 fall outside the printed free-selection scope; exact membership adjudication is pending. 11 candidate IDs lack a current timetable group; no group/assessment/prerequisite eligibility is inferred. The annual group remains current evidence, not a guessed A/B offering. No shared official facts or course boards are modified.
+
+## Release blockers and specific questions
+
+1. Can the required CS networking course 0368-3030 simultaneously fulfill the one-of-two communications slot, and which school quota applies? Do not count it twice or force 0512-4462 instead. Signals (3) and physical (2) have direct documented pools; overlap with free-elective views is non-counting.
+2. How are the two faculties' 8-hour CS core and 6-hour CS elective requirements allocated when logic is substituted (core or graduate course), or a 3-hour core/replacement creates a deficit? Listing does not guarantee graduate seat availability.
+3. Engineering project A+B versus one CS workshop — exact allowed terms and sequence? Project phase B (0512-4000) lists 4 semester hours and 6 weighted credits, but project subsection displays 0–4 weighted. Do not conflate hours with weighted credits or assume the older EE default.
+4. Which advanced-lab courses count for the exactly-one requirement? The combined handbook has no dedicated eligible lab list. Do not infer from a course name, lab component, mandatory physics/electronics labs or a CS workshop. Is the 0512-4xxx/free-elective rule plus 0509-2846 exhaustive, despite 31 other visible track items? Engineering selections span semesters 4–8, which spans the two board windows. No release until correct scope/placement is enforced.
+5. Verify the combined humanities pool and eligibility, exact group syllabus/assessment/exam/prerequisite facts, transition/dual-faculty rules. The official two-course, four-hour quota is retained; no inherited pool or waivers.
+
+## Detached artifacts and safe verification
+
+- `entry-review.json` is a proposed **test-only** registry row; not in the shipped registry.
+- `source-review.json`: paired source hashes, group keys, amount distinctions, holds, overlap/member evidence and authority questions. `evidence.json` is a normalized partial source snapshot (public course titles, fields and note hashes, not full regulatory/syllabus text). Coverage deliberately remains incomplete; source checks must fail closed.
+- `spec.json` is loadable by the current generic schema with partial disjoint categories; legacy `total_required_credits=180` is only used by the builder as `total_required_hours`. **Never use its generic weighted-credit totals pass as degree certification.** Missing weighted quota and all unresolved rules are recorded in known gaps. The general requirement has no verified pool.
+- `draft_facts.json` is canonical TCID 8031 only, not shared with either parent program. IMS lookup URLs are lookup links, not claims of verified groups/syllabi. No unverified offering is labeled not-offered. Test uses the actual existing generic board builder with a temporary registry and detached temporary facts/output. The early board can at most describe its own window, never certify the degree; source review remains fail-closed. Nothing is served or written to data/boards.
+
+After authority questions are resolved, reconcile against current TAU evidence, add explicit source-backed rule semantics and exact group data, then pass generic academic and actual end-to-end verification. No production migration, source waiver, AI inference or activation in this draft.

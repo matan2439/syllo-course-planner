@@ -1,0 +1,24 @@
+{
+  "id": "computer_engineering_2027",
+  "institution": "tau",
+  "base": "computer_engineering",
+  "year": 2027,
+  "sourceYear": 2026,
+  "nameHe": "תוכנית משולבת בהנדסת מחשבים",
+  "nameEn": "Computer Engineering",
+  "track": null,
+  "familyId": "computer_engineering",
+  "familyDescriptionHe": "תוכנית משולבת בהנדסת מחשבים",
+  "descriptionHe": "בדיקת מקורות מנותקת בלבד",
+  "yearLabelHe": "2027 (תשפ״ז)",
+  "boardJsonFile": "computer_engineering_semester_board_2027.json",
+  "sourceIds": {
+    "tcid": "8031",
+    "member_tcid": "8002",
+    "egedid": "78"
+  },
+  "status": "draft",
+  "publicPlanner": false,
+  "isFamilyDefault": true,
+  "capabilities": []
+}
