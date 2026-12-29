@@ -122,3 +122,20 @@ test('known history — including an explicit "none" — gets no notice', () => 
     completed: [], completed_knowledge: { status: 'known', provenance: 'guessed' },
   })).toContain('לא ידועה')
 })
+
+test('English receipts preserve facts and clearly identify original specialization text', () => {
+  const lines = recordedContextLinesHe({}, {
+    personalStatus: known(['0542-2400']),
+    preferences: { max_weekly_hours: 18, free_days: ['ו'], focus_areas: ['mechanical_design'] },
+    profile: { directions: [{ label_he: 'תכן מכני' }] },
+  }, 'en')
+  expect(lines).toEqual(expect.arrayContaining([
+    'Recorded: Completed 0542-2400',
+    'Recorded: Weekly limit of 18 hours',
+    'Recorded: Free days — Friday',
+    'Recorded: Interests — Mechanical design',
+    'Recorded: Specialization direction — Original: תכן מכני',
+  ]))
+  expect(unknownHistoryNoticeHe({ completed: [{ course_id: '0542-2400' }] }, 'en')).toContain('only partly known (1 courses recorded as completed')
+  expect(unknownHistoryNoticeHe(known([]), 'en')).toBeUndefined()
+})

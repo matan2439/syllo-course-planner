@@ -6,9 +6,9 @@ import type { ConversationResponse } from '../../../../shared/planner/conversati
 jest.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ refreshCreditBalance: jest.fn() }) }))
 beforeEach(() => localStorage.clear())
 
-test('English mode: assistant chrome is English and the build button still sends the canonical skip phrase', async () => {
+test('English mode: assistant chrome is English and build sends a supported English skip phrase + locale', async () => {
   localStorage.setItem(LOCALE_STORAGE_KEY, 'en')
-  const send = jest.fn(async (_request: { transcript: unknown }) =>
+  const send = jest.fn(async (_request: { transcript: unknown; locale?: 'he' | 'en' }) =>
     ({ outcome: 'conversation', message_he: 'Building.', events: [] } satisfies ConversationResponse))
   render(
     <LocaleProvider>
@@ -27,5 +27,6 @@ test('English mode: assistant chrome is English and the build button still sends
   expect(screen.getByTestId('academic-agent-conversation')).toHaveAttribute('dir', 'ltr')
   fireEvent.click(screen.getByRole('button', { name: 'Just build me a plan' }))
   await waitFor(() => expect(send).toHaveBeenCalledTimes(1))
-  expect(send.mock.calls[0][0].transcript).toEqual([{ role: 'user', text: 'רק תבנה לי תוכנית' }])
+  expect(send.mock.calls[0][0].locale).toBe('en')
+  expect(send.mock.calls[0][0].transcript).toEqual([{ role: 'user', text: 'Just build the plan' }])
 })

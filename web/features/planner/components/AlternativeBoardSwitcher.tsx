@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useLocale, type Locale } from '../../locale/LocaleProvider'
 import type { GeneratedPlanModel } from '../../../../shared/planner/model'
 
 type Alternative = NonNullable<GeneratedPlanModel['alternatives']>[number]
@@ -37,8 +38,13 @@ const DIFF_COLOR: Record<string, string> = {
 }
 
 /** The button's whole label: "חלופה א׳ · <short title>". The courses live in the details below. */
-export const alternativeName = (alternative: Alternative, index: number) =>
-  `חלופה ${LETTERS[index] ?? index + 1}${alternative.labelHe ? ` · ${alternative.labelHe}` : ''}`
+const original = (text: string, locale: Locale) => locale === 'en' && /[א-ת]/.test(text) ? `Original: ${text}` : text
+export const alternativeName = (alternative: Alternative, index: number, locale: Locale = 'he') =>
+  `${locale === 'en' ? `Alternative ${index + 1}` : `חלופה ${LETTERS[index] ?? index + 1}`}${alternative.labelHe ? ` · ${original(alternative.labelHe, locale)}` : ''}`
+const semesterLabel = (id: string, locale: Locale) => {
+  const match = /^year_(\d+)_semester_([ab])$/.exec(id)
+  return locale === 'en' && match ? `Year ${match[1]} — Semester ${match[2].toUpperCase()}` : SEMESTER_LABEL_HE[id] ?? id
+}
 
 /** Horizontal bar representing this alternative's peak workload relative to the set's max. */
 function WorkloadBar({ value, max }: { value: number; max: number }) {
@@ -56,12 +62,13 @@ function WorkloadBar({ value, max }: { value: number; max: number }) {
 
 /** One structured difference row. */
 function DiffRow({ diff }: { diff: Difference }) {
+  const { locale } = useLocale()
   const icon = DIFF_ICON[diff.kind] ?? '•'
   const color = DIFF_COLOR[diff.kind] ?? 'text-[var(--text-muted)]'
   return (
     <li className={`flex items-start gap-1.5 text-[.72rem] leading-snug ${color}`}>
       <span aria-hidden className="shrink-0 text-[.8rem]">{icon}</span>
-      <span>{diff.textHe}</span>
+      <span>{original(diff.textHe, locale)}</span>
     </li>
   )
 }
@@ -79,6 +86,7 @@ export default function AlternativeBoardSwitcher({
   disabled?: boolean
   courseNameById?: Readonly<Record<string, string | null | undefined>>
 }) {
+  const { locale, dir, t } = useLocale()
   const [detailsOpen, setDetailsOpen] = useState(false)
   if (alternatives.length < 2) return null
 
@@ -91,24 +99,24 @@ export default function AlternativeBoardSwitcher({
   return (
     <section
       data-testid="alternative-board-switcher"
-      aria-label="חלופות על לוח הסמסטרים"
+      aria-label={t('חלופות על לוח הסמסטרים', 'Plan alternatives')}
       className="mb-3 rounded-xl border border-[var(--purple)]/35 bg-[var(--purple)]/5 p-3"
-      dir="rtl"
+      dir={dir}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-bold">בחרו חלופה להצגה על הלוח</h3>
-        <span className="text-xs text-[var(--text-muted)]">תצוגה מקדימה בלבד — הלוח לא השתנה</span>
+        <h3 className="text-sm font-bold">{t('בחרו חלופה להצגה על הלוח', 'Choose a plan to preview')}</h3>
+        <span className="text-xs text-[var(--text-muted)]">{t('תצוגה מקדימה בלבד — הלוח לא השתנה', 'Preview only — your board is unchanged')}</span>
       </div>
 
       {/* Alternative selector — one card per option */}
       <div
         role="radiogroup"
-        aria-label="בחירת חלופה על לוח הסמסטרים"
+        aria-label={t('בחירת חלופה על לוח הסמסטרים', 'Select plan alternative')}
         className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap"
       >
         {alternatives.map((alt, index) => {
           const selected = alt.candidateId === selectedId
-          const name = alternativeName(alt, index)
+          const name = alternativeName(alt, index, locale)
           const diffs = alt.differences ?? alt.differencesHe.map((t) => ({ kind: 'other' as string, textHe: t }))
           const previewDiffs = diffs.slice(0, 2)
           return (
@@ -132,7 +140,7 @@ export default function AlternativeBoardSwitcher({
                 </span>
                 {alt.recommended && (
                   <span className="shrink-0 rounded-full bg-[var(--purple)]/15 px-1.5 py-0.5 text-[.65rem] font-medium text-[var(--purple)]">
-                    מומלץ
+                    {t('מומלץ', 'Recommended')}
                   </span>
                 )}
               </div>
@@ -140,27 +148,29 @@ export default function AlternativeBoardSwitcher({
               {/* Workload row: numeric + bar */}
               <div className="w-full">
                 <span className="text-[.7rem] text-[var(--text-muted)]">
-                  {alt.workload.peakHours} ש״ש שיא{alt.workload.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''} · {alt.workload.activePeriods} סמסטרים פעילים
+                  {alt.workload.peakHours} {t('ש״ש שיא', 'peak weekly hours')}{alt.workload.partial ? t(' (חלקי — חסרות שעות לחלק מהקורסים)', ' (partial: missing course hours)') : ''} · {alt.workload.activePeriods} {t('סמסטרים פעילים', 'active semesters')}
                 </span>
                 <WorkloadBar value={alt.workload.peakHours} max={maxPeak} />
                 {alt.axisScores && (
                   <span className="block text-[.7rem] text-[var(--text-muted)]">
                     {alt.axisScores.grade.value !== null
-                      ? `ממוצע ציונים היסטורי משוקלל: ${alt.axisScores.grade.value.toFixed(1)} (על ${alt.axisScores.grade.gradedHours} מתוך ${alt.axisScores.grade.totalHours} ש״ש עם נתון)`
-                      : 'ממוצע ציונים: אין נתון לקורסים בתוכנית'}
-                    {` · ${alt.axisScores.market.labelHe}`}
+                      ? t(`ממוצע ציונים היסטורי משוקלל: ${alt.axisScores.grade.value.toFixed(1)} (על ${alt.axisScores.grade.gradedHours} מתוך ${alt.axisScores.grade.totalHours} ש״ש עם נתון)`, `Weighted historical grade average: ${alt.axisScores.grade.value.toFixed(1)} (${alt.axisScores.grade.gradedHours} of ${alt.axisScores.grade.totalHours} weekly hours with data)`)
+                      : t('ממוצע ציונים: אין נתון לקורסים בתוכנית', 'Grade average: no course data')}
+                    {locale === 'he' ? ` · ${alt.axisScores.market.labelHe}` : alt.axisScores.market.status === 'directional_estimate'
+                      ? ` · Labor-market demand: ${{ high: 'high', medium_high: 'medium-high', medium: 'medium' }[alt.axisScores.market.level]} (${alt.axisScores.market.areas.map(area => area.replaceAll('_', ' ')).join(', ')}) (directional estimate, not exact salary/job data)`
+                      : ' · Labor-market demand: no evidenced specialization'}
                   </span>
                 )}
               </div>
 
               {/* Quick difference preview — up to 2 lines with icons */}
               {previewDiffs.length > 0 && (
-                <ul className="mt-0.5 w-full space-y-0.5" aria-label="הבדלים עיקריים">
+                <ul className="mt-0.5 w-full space-y-0.5" aria-label={t('הבדלים עיקריים', 'Key differences')}>
                   {previewDiffs.map((d, i) => (
                     <DiffRow key={i} diff={d as Difference} />
                   ))}
                   {diffs.length > 2 && (
-                    <li className="text-[.7rem] text-[var(--text-muted)]">+{diffs.length - 2} עוד…</li>
+                    <li className="text-[.7rem] text-[var(--text-muted)]">+{diffs.length - 2} {t('עוד…', 'more…')}</li>
                   )}
                 </ul>
               )}
@@ -174,8 +184,8 @@ export default function AlternativeBoardSwitcher({
         <div className="mt-3 flex gap-3 overflow-x-auto text-[.7rem] text-[var(--text-muted)]" aria-hidden>
           {alternatives.map((alt, index) => (
             <div key={alt.candidateId} className="flex shrink-0 flex-col items-center gap-0.5">
-              <span className="font-medium">{LETTERS[index] ?? index + 1}</span>
-              <span>{alt.workload.peakHours} ש״ש{alt.workload.partial ? ' (חלקי)' : ''}</span>
+              <span className="font-medium">{locale === 'en' ? index + 1 : LETTERS[index] ?? index + 1}</span>
+              <span>{alt.workload.peakHours} {t('ש״ש', 'weekly hours')}{alt.workload.partial ? t(' (חלקי)', ' (partial)') : ''}</span>
             </div>
           ))}
         </div>
@@ -188,7 +198,7 @@ export default function AlternativeBoardSwitcher({
         onToggle={(e) => setDetailsOpen(e.currentTarget.open)}
       >
         <summary className="cursor-pointer select-none text-[var(--text-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
-          {alternativeName(shown, shownIndex)} — פירוט קורסים
+          {alternativeName(shown, shownIndex, locale)} — {t('פירוט קורסים', 'Course details')}
         </summary>
 
         {/* Full structured differences */}
@@ -198,9 +208,9 @@ export default function AlternativeBoardSwitcher({
             <div
               className="mt-2 rounded-md border border-[var(--purple)]/20 bg-[var(--surface)] px-2.5 py-2"
               role="note"
-              aria-label="הבדלים מול ההצעה המומלצת"
+              aria-label={t('הבדלים מול ההצעה המומלצת', 'Differences from recommendation')}
             >
-              <p className="mb-1.5 font-semibold text-[var(--text)]">הבדלים מהחלופה המומלצת:</p>
+              <p className="mb-1.5 font-semibold text-[var(--text)]">{t('הבדלים מהחלופה המומלצת:', 'Differences from the recommendation:')}</p>
               <ul className="flex flex-col gap-1">
                 {diffs.map((d, i) => (
                   <DiffRow key={i} diff={d as Difference} />
@@ -213,7 +223,7 @@ export default function AlternativeBoardSwitcher({
         {/* Semester grid */}
         <div
           data-testid={`alternative-preview-${shown.candidateId}`}
-          aria-label={`תצוגת לוח: ${alternativeName(shown, shownIndex)}`}
+          aria-label={`${t('תצוגת לוח', 'Board preview')}: ${alternativeName(shown, shownIndex, locale)}`}
           className="mt-2 grid grid-cols-1 gap-1.5 text-[var(--text-muted)] sm:grid-cols-2"
         >
           {shown.semesters
@@ -224,11 +234,11 @@ export default function AlternativeBoardSwitcher({
                 className="min-w-0 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5"
               >
                 <span className="block text-[.68rem] font-semibold leading-tight">
-                  {SEMESTER_LABEL_HE[s.semesterId] ?? s.semesterId}
+                  {semesterLabel(s.semesterId, locale)}
                 </span>
                 <ul className="mt-1 flex flex-col gap-0.5 leading-tight">
                   {s.courseIds.map((id) => (
-                    <li key={id} className="break-words">{courseNameById[id] ?? id}</li>
+                    <li key={id} className="break-words">{locale === 'en' && /[א-ת]/.test(courseNameById[id] ?? '') ? id : courseNameById[id] ?? id}</li>
                   ))}
                 </ul>
               </div>
@@ -238,7 +248,7 @@ export default function AlternativeBoardSwitcher({
 
       {disabled && (
         <p className="mt-2 text-xs text-[var(--text-muted)]">
-          החלופות התיישנו בעקבות שינוי ידני או שינוי בהעדפות. יש לבנות מחדש.
+          {t('החלופות התיישנו בעקבות שינוי ידני או שינוי בהעדפות. יש לבנות מחדש.', 'Alternatives are outdated after a manual or preference change. Rebuild the plan.')}
         </p>
       )}
     </section>

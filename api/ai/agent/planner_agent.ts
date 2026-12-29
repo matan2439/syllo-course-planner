@@ -18,12 +18,12 @@ import {
   type AgentInputItem,
   type Model,
 } from '@openai/agents';
-import type { ConversationEvent, ConversationTurn } from '../../../shared/planner/conversation-wire';
+import type { AssistantLocale, ConversationEvent, ConversationTurn } from '../../../shared/planner/conversation-wire';
 import type { PreferenceProfile } from '../preference_model';
 import type { PlanningSession } from './session';
 import type { PlannerWorker } from '../planner_worker';
 import { buildAgentTools, READ_ONLY_AGENT_TOOLS, type AgentToolName } from './tools';
-import { COURSE_FOCUS_INSTRUCTIONS, PLANNER_AGENT_INSTRUCTIONS } from './instructions';
+import { copilotInstructions } from './instructions';
 import { PROJECTED_NOTE_HE } from '../../../shared/planner/offering-status';
 
 // GPT-6 Sol: OpenAI's model for agentic, multi-step tool workflows ($2/$10 per MTok).
@@ -71,6 +71,7 @@ export interface PlannerAgentInput {
   transcript: readonly ConversationTurn[];
   session: PlanningSession;
   preferenceProfile?: PreferenceProfile;
+  locale?: AssistantLocale;
 }
 
 export interface PlannerAgentDeps {
@@ -93,11 +94,11 @@ export type CopilotMode = 'plan' | 'course';
  * workflow); 'course' is the same engine focused on one course in the course
  * panel: the same model and tool implementations, restricted to read-only tools.
  */
-export function createCopilotAgent(mode: CopilotMode, model: string | Model): Agent<PlanningSession> {
+export function createCopilotAgent(mode: CopilotMode, model: string | Model, locale: AssistantLocale = 'he'): Agent<PlanningSession> {
   if (mode === 'course') {
     return new Agent<PlanningSession>({
       name: 'TAU course co-pilot',
-      instructions: COURSE_FOCUS_INSTRUCTIONS,
+      instructions: copilotInstructions(mode, locale),
       model,
       // Low reasoning: a panel answer is a few lookups, and the student is waiting on it.
       modelSettings: { reasoning: { effort: 'low' } },
@@ -106,7 +107,7 @@ export function createCopilotAgent(mode: CopilotMode, model: string | Model): Ag
   }
   return new Agent<PlanningSession>({
     name: 'TAU planning co-pilot',
-    instructions: PLANNER_AGENT_INSTRUCTIONS,
+    instructions: copilotInstructions(mode, locale),
     model,
     // Medium reasoning: enough to weigh degree rules against preferences without
     // blowing the 300s function budget across ~10 tool round-trips.
@@ -150,6 +151,7 @@ export function createAgentRunner(): Runner {
 
 export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAgentDeps = {}): Promise<PlannerAgentResult> {
   const { session } = input;
+  const t = (he: string, en: string) => input.locale === 'en' ? en : he;
   const runner = createAgentRunner();
   let streamed = '';
   const deadline = AbortSignal.timeout(deps.deadlineMs ?? AGENT_DEADLINE_MS);
@@ -157,7 +159,7 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
   // Out of steps or time is not an outage: keep what was said and let the student narrow it.
   // Partial text the student receives is delivered service and is charged; the bare note is free.
   const stoppedEarly = (): PlannerAgentResult => {
-    const note = 'עצרתי לפני שסיימתי — הבקשה דרשה יותר מדי בדיקות. נסו לצמצם אותה (למשל סמסטר אחד או כמה קורסים מסוימים). הלוח שלך לא השתנה.';
+    const note = t('עצרתי לפני שסיימתי — הבקשה דרשה יותר מדי בדיקות. נסו לצמצם אותה (למשל סמסטר אחד או כמה קורסים מסוימים). הלוח שלך לא השתנה.', 'I stopped before finishing because the request required too many checks. Try narrowing it to one semester or a few courses. Your board has not changed.');
     const messageHe = streamed.trim() ? `${streamed.trim()}\n\n${note}` : note;
     const events = [...session.events, { type: 'assistant_message' as const, text_he: messageHe.slice(0, 4_000) }];
     return {
@@ -167,7 +169,7 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
   };
   try {
     const result = await runner.run(
-      createCopilotAgent('plan', deps.model ?? agentModelName()),
+      createCopilotAgent('plan', deps.model ?? agentModelName(), input.locale),
       toInputItems(input.transcript, input.preferenceProfile),
       { context: session, maxTurns: MAX_TURNS, stream: true, signal: deadline },
     );
@@ -202,14 +204,14 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
     if (session.submission) {
       const { summaryHe, tradeoffsHe, unresolvedConflictsHe, projectedPlacements } = session.submission;
       const withTradeoffs = tradeoffsHe.length
-        ? `${summaryHe}\n\nמה לא הצלחתי לכבד במלואו:\n${tradeoffsHe.map((line) => `• ${line}`).join('\n')}`
+        ? `${summaryHe}\n\n${t('מה לא הצלחתי לכבד במלואו:', 'What I could not fully satisfy:')}\n${tradeoffsHe.map((line) => `• ${line}`).join('\n')}`
         : summaryHe;
       // The server, not the model, states that a partial plan is not valid.
       const withConflicts = unresolvedConflictsHe?.length
-        ? `${withTradeoffs}\n\n**התוכנית חלקית ואינה תקינה במלואה** — נשארה התנגשות שרק אתם יכולים להכריע בה:\n${unresolvedConflictsHe.map((line) => `• ${line}`).join('\n')}`
+        ? `${withTradeoffs}\n\n${t('**התוכנית חלקית ואינה תקינה במלואה** — נשארה התנגשות שרק אתם יכולים להכריע בה:', '**This plan is partial and not fully valid** — only you can resolve the remaining conflict:')}\n${unresolvedConflictsHe.map((line) => `• ${line}`).join('\n')}`
         : withTradeoffs;
       // The server, not the model, says that part of the plan rests on an estimate.
-      const messageHe = projectedPlacements?.length ? `${withConflicts}\n\n${PROJECTED_NOTE_HE}` : withConflicts;
+      const messageHe = projectedPlacements?.length ? `${withConflicts}\n\n${t(PROJECTED_NOTE_HE, 'Course availability for this year is projected only. The official timetable is not yet published and may change.')}` : withConflicts;
       events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
       return {
         outcome: 'proposal',
@@ -230,7 +232,7 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
       return stoppedEarly();
     }
     const answer = (typeof result.finalOutput === 'string' && result.finalOutput.trim()) || spoken;
-    const messageHe = answer || 'לא הצלחתי לנסח תשובה. אפשר לנסות לנסח את הבקשה אחרת?';
+    const messageHe = answer || t('לא הצלחתי לנסח תשובה. אפשר לנסות לנסח את הבקשה אחרת?', 'I could not formulate an answer. Could you rephrase the request?');
     events.push({ type: 'assistant_message', text_he: messageHe.slice(0, 4_000) });
     return { outcome: 'conversation', messageHe, events, ...(answer ? { usage: usageFromAgentRun(result.state.usage) } : {}) };
   } catch (error) {
@@ -239,7 +241,7 @@ export async function runPlannerAgent(input: PlannerAgentInput, deps: PlannerAge
       return stoppedEarly();
     }
     console.error('[ai/planner-agent] run failed:', (error as Error)?.constructor?.name, (error as Error)?.message);
-    const messageHe = 'העוזר האקדמי אינו זמין כרגע. הלוח שלך לא השתנה.';
+    const messageHe = t('העוזר האקדמי אינו זמין כרגע. הלוח שלך לא השתנה.', 'The academic assistant is unavailable right now. Your board has not changed.');
     return {
       outcome: 'assistant_unavailable',
       messageHe,

@@ -85,3 +85,14 @@ ${OFFERING_RULE}
 - Comparisons or alternatives: find real courses with search_courses (use the topic words from the syllabus) and check them the same way.
 - You cannot change the student's plan here. If they want to add, move or drop the course, tell them to ask the planning co-pilot (העוזר לתכנון) on the planner board.
 - Keep the conversation's context: follow-up questions refer to earlier answers.`;
+
+/** Presentation locale, not an academic constraint. Keep legacy Hebrew prompt identical. */
+export function copilotInstructions(mode: 'plan' | 'course', locale: 'he' | 'en' = 'he'): string {
+  const base = mode === 'course' ? COURSE_FOCUS_INSTRUCTIONS : PLANNER_AGENT_INSTRUCTIONS;
+  if (locale === 'he') return base;
+  return base
+    .replace('Always talk to the student in natural, concise Hebrew.', 'Always talk to the student in natural, concise English.')
+    .replace('Always answer in natural, concise Hebrew', 'Always answer in natural, concise English')
+    .replace('inside the Hebrew sentence', 'inside the English sentence')
+    + '\n\n## Interface language: English\n- Use English for all newly generated student-facing prose, headings, clarifying questions and option labels, summaries, tradeoffs and highlight labels. Hebrew examples above illustrate the logic only: render their intent in English. Tool field names ending in _he are legacy field names, not a language requirement for generated student-facing prose. Do not change tool IDs, course IDs, preference enum values, actual source titles, official quotes or evidence facts. Clearly label any original Hebrew quote or name as original source; do not pretend to have an official English translation. Preserve the same academic checks, grounded evidence, choices and explicit application workflow.';
+}

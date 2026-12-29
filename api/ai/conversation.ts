@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   MAX_CONVERSATION_EVENTS,
   conversationRequestSchema,
+  type AssistantLocale,
   type ConversationEvent,
   type ConversationProposal,
 } from '../../shared/planner/conversation-wire';
@@ -89,12 +90,12 @@ type ConversationEndpointDeps = {
   resolveOwner?: typeof resolveRequestOwner;
 };
 
-const unavailable = () => ({
+const unavailable = (locale: AssistantLocale = 'he') => ({
   outcome: 'assistant_unavailable' as const,
-  message_he: 'העוזר האקדמי אינו זמין כרגע.',
+  message_he: locale === 'en' ? 'The academic assistant is unavailable right now.' : 'העוזר האקדמי אינו זמין כרגע.',
   // No extra fields: the client's wire schema is strict, and an unknown key turns
   // this typed notice into a generic "send failed" error.
-  events: [{ type: 'assistant_unavailable' as const, message_he: 'העוזר האקדמי אינו זמין כרגע.' }],
+  events: [{ type: 'assistant_unavailable' as const, message_he: locale === 'en' ? 'The academic assistant is unavailable right now.' : 'העוזר האקדמי אינו זמין כרגע.' }],
 });
 
 const CLARIFICATION_QUESTIONS_HE: Record<string, string> = {
@@ -111,13 +112,13 @@ function firstCriticalQuestion<Q>(clarification: { missingInputs: Array<{ critic
   return index >= 0 ? clarification.questions[index] : clarification.questions[0];
 }
 
-function clarificationEvent(question: { id: string; question: string; options?: Array<{ label: string }> }) {
+function clarificationEvent(question: { id: string; question: string; options?: Array<{ label: string }> }, locale: AssistantLocale = 'he') {
   return {
     type: 'clarification' as const,
     question_id: question.id as 'completed_courses' | 'current_courses' | 'excluded_courses' | 'max_weekly_hours' | 'track_or_focus',
     answer_type: question.id === 'max_weekly_hours' ? 'number' as const
       : question.id === 'track_or_focus' ? 'text' as const : 'course_id_list' as const,
-    question_he: CLARIFICATION_QUESTIONS_HE[question.id] ?? question.question,
+    question_he: locale === 'en' ? question.question : CLARIFICATION_QUESTIONS_HE[question.id] ?? question.question,
     ...(question.options?.length
       ? { options_he: question.options.map((option) => option.label) }
       : {}),
@@ -222,9 +223,11 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       return;
     }
 
+    const locale = parsed.data.locale ?? 'he';
+    const t = (he: string, en: string) => locale === 'en' ? en : he;
     const modelConfig = resolveModel();
     if (!modelConfig) {
-      res.status(503).json(unavailable());
+      res.status(503).json(unavailable(locale));
       return;
     }
 
@@ -270,7 +273,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         res.status(409).json({
           ok: false,
           code: academicContext ? 'ACADEMIC_CONTEXT_CONFLICT' : 'ACADEMIC_CONTEXT_MISSING',
-          message_he: 'הסטטוס האקדמי השתנה או אינו זמין. יש לרענן אותו לפני המשך השיחה.',
+          message_he: t('הסטטוס האקדמי השתנה או אינו זמין. יש לרענן אותו לפני המשך השיחה.', 'Academic status changed or is unavailable. Refresh it before continuing.'),
         });
         return;
       }
@@ -278,7 +281,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         res.status(409).json({
           ok: false,
           code: 'PREFERENCE_CONTEXT_CONFLICT',
-          message_he: 'העדפות התכנון השתנו. יש לרענן אותן לפני המשך השיחה.',
+          message_he: t('העדפות התכנון השתנו. יש לרענן אותן לפני המשך השיחה.', 'Planning preferences changed. Refresh them before continuing.'),
         });
         return;
       }
@@ -287,7 +290,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         res.status(503).json({
           ok: false,
           code: 'NO_PROGRAM_UNIVERSE',
-          message_he: 'נתוני התוכנית הסמכותיים אינם זמינים כרגע.',
+          message_he: t('נתוני התוכנית הסמכותיים אינם זמינים כרגע.', 'Authoritative program data is currently unavailable.'),
         });
         return;
       }
@@ -323,7 +326,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           res.status(400).json({
             ok: false,
             code: 'INVALID_CLARIFICATION_ANSWER',
-            message_he: 'תשובת ההבהרה אינה תואמת לשאלה שנשאלה.',
+            message_he: t('תשובת ההבהרה אינה תואמת לשאלה שנשאלה.', 'The clarification answer does not match the question.'),
           });
           return;
         }
@@ -417,8 +420,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             planContext: session.academicStatusChanged ? session.input.planContext : context,
             profile: session.planning.profile as unknown as Record<string, unknown>,
           },
+          locale,
         );
-        const historyNotice = unknownHistoryNoticeHe(effectivePersonal);
+        const historyNotice = unknownHistoryNoticeHe(effectivePersonal, locale);
         return {
           ...(recorded.length ? { recorded_he: recorded } : {}),
           ...(historyNotice ? { history_notice_he: historyNotice } : {}),
@@ -437,6 +441,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       const agent = await runAgent(
         {
           transcript: agentTranscript(sessionStart.state, parsed.data.transcript),
+          locale,
           session,
           // The HTTP schema has already validated this exact shape. Keep the
           // domain boundary explicit because the remote Zod version infers
@@ -459,7 +464,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       );
 
       if (agent.outcome === 'assistant_unavailable') {
-        out.status(503).json(unavailable());
+        out.status(503).json(unavailable(locale));
         return;
       }
       billable = agent.usage ?? null;
@@ -513,12 +518,12 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         const question = firstCriticalQuestion(clarification);
         await askedByGate(question);
         const events = boundEvents(question
-          ? [...agent.events, clarificationEvent(question)]
+          ? [...agent.events, clarificationEvent(question, locale)]
           : agent.events);
         await remember(agent.messageHe);
         await reply({
           outcome: 'clarification_required',
-          message_he: 'לפני בניית חלופות אני צריך להשלים כמה פרטים אקדמיים חשובים.',
+          message_he: t('לפני בניית חלופות אני צריך להשלים כמה פרטים אקדמיים חשובים.', 'Before building alternatives, I need a few important academic details.'),
           events,
           next_action: 'ask',
           ...(contextUpdate ? { context_update: contextUpdate } : {}),
@@ -552,12 +557,12 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
           const question = firstCriticalQuestion(academicDecision.clarification);
           await askedByGate(question);
           const events = boundEvents(question
-            ? [...agent.events, clarificationEvent(question)]
+            ? [...agent.events, clarificationEvent(question, locale)]
             : agent.events);
           await remember(agent.messageHe);
           await reply({
             outcome: 'clarification_required',
-            message_he: 'הטיוטה מוכנה לבדיקה, אבל חסר עדיין מידע שמונע הצעה סופית.',
+            message_he: t('הטיוטה מוכנה לבדיקה, אבל חסר עדיין מידע שמונע הצעה סופית.', 'The draft is ready to review, but some missing information still prevents a final proposal.'),
             events,
             next_action: 'ask',
             ...(contextUpdate ? { context_update: contextUpdate } : {}),
@@ -686,15 +691,15 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         non_dominated: true,
         composed_utility: 0,
         objective_scores: [],
-        label_he: 'הצעת העוזר',
+        label_he: t('הצעת העוזר', 'Assistant recommendation'),
         // Truthful grade-emphasis note: only when the stated weight actually
         // changed the candidate order in the agent's last build_plan search.
         differences_he: [
           ...(session.candidateSet?.axisRanking?.orderChangedByGrade
-            ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
+            ? [t('דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים', 'Ranked first partly because you emphasized grade average')]
             : []),
           ...(session.candidateSet?.axisRanking?.orderChangedByMarket
-            ? ['דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכה כיוונית — לא נתון שכר/משרות מדויק)']
+            ? [t('דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכה כיוונית — לא נתון שכר/משרות מדויק)', 'Ranked first partly because you emphasized labor-market demand (directional estimate, not exact salary/job data)')]
             : []),
           // שער רוח assessment note on the recommended card: verified paper
           // preference explained; unknown = "אין נתון הערכה", never guessed.
@@ -703,8 +708,8 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
               [...new Set(agentSemesters.flatMap((s) => s.courseIds))]
                 .map((id) => model.profiles.get(id))
                 .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
-                .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
-              model.gatewayAssessmentTypes,
+                .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, courseId: p!.course_id, type: p!.gateway_assessment_type })),
+              model.gatewayAssessmentTypes, locale,
             );
             return gatewayText ? [gatewayText] : [];
           })(),
@@ -735,6 +740,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             objectiveIds: [],
             existingBySemester: existingBasisFor(agentSemesters),
             axisWeights: axisWeightsFromObjectives(session.planning.profile.objectives),
+            locale,
           }), session.alternativeWindow());
           const extras = exposed
             .map((alternative: PlanAlternative) => {
@@ -910,13 +916,13 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         out.status(503).json({
           ok: false,
           code,
-          message_he: 'אחסון התכנון אינו זמין כרגע. נא לנסות שוב מאוחר יותר.',
+          message_he: t('אחסון התכנון אינו זמין כרגע. נא לנסות שוב מאוחר יותר.', 'Planning storage is unavailable. Try again later.'),
         });
         return;
       }
       console.error('[ai/conversation] unexpected error');
-      if (meteringFailed) out.status(503).json({ ok: false, code: 'BILLING_UNAVAILABLE', message_he: 'לא ניתן לאמת קרדיטים כרגע. נא לנסות שוב.' });
-      else out.status(500).json({ ok: false, code: 'INTERNAL_ERROR', message_he: 'אירעה שגיאה פנימית.' });
+      if (meteringFailed) out.status(503).json({ ok: false, code: 'BILLING_UNAVAILABLE', message_he: t('לא ניתן לאמת קרדיטים כרגע. נא לנסות שוב.', 'Could not verify credits right now. Try again.') });
+      else out.status(500).json({ ok: false, code: 'INTERNAL_ERROR', message_he: t('אירעה שגיאה פנימית.', 'An internal error occurred.') });
     } finally {
       // A reply was charged before it was written; empty and failed runs release.
       if (!streamedText && (!replied || !billable)) await meter.release(billable ? 'reply_not_sent' : 'no_reply');

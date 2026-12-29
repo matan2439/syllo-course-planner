@@ -1,5 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import AlternativeBoardSwitcher from './AlternativeBoardSwitcher'
+import { LocaleProvider, LOCALE_STORAGE_KEY } from '../../locale/LocaleProvider'
+jest.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ refreshCreditBalance: jest.fn() }) }))
+beforeEach(() => localStorage.clear())
 
 const alternative = (candidateId: string, labelHe: string) => ({
   candidateId,
@@ -64,4 +67,28 @@ test('card shows numeric grade axis with coverage and labelled directional marke
     .toHaveTextContent('ממוצע ציונים היסטורי משוקלל: 86.7 (על 6 מתוך 9 ש״ש עם נתון)')
   expect(screen.getByRole('radio', { name: /עומס מאוזן/ }))
     .toHaveTextContent('ביקוש בשוק העבודה: גבוה (רובוטיקה) — הערכה כיוונית — לא נתון שכר/משרות מדויק')
+})
+
+test('English selector localizes UI and axis evidence without altering selected plan', () => {
+  localStorage.setItem(LOCALE_STORAGE_KEY, 'en')
+  const onSelect = jest.fn()
+  const alternatives = [
+    { ...alternative('a', 'Balanced'), semesters: [{ semesterId: 'year_3_semester_a', courseIds: ['c-1'] }],
+      axisScores: {
+        grade: { value: 86.67, gradedHours: 6, totalHours: 9, coursesWithData: 2, coursesTotal: 3 },
+        market: { status: 'directional_estimate' as const, level: 'high' as const, areas: ['robotics'], labelHe: 'רובוטיקה' },
+      } },
+    alternative('b', 'Compact'),
+  ]
+  render(<LocaleProvider><AlternativeBoardSwitcher alternatives={alternatives} selectedId="a" onSelect={onSelect} courseNameById={{ 'c-1': 'שם מקורי' }} /></LocaleProvider>)
+  const board = screen.getByTestId('alternative-board-switcher')
+  expect(board).toHaveAttribute('dir', 'ltr')
+  expect(board).toHaveTextContent('Preview only — your board is unchanged')
+  expect(board).toHaveTextContent('Weighted historical grade average: 86.7')
+  expect(board).toHaveTextContent('Labor-market demand: high (robotics) (directional estimate, not exact salary/job data)')
+  expect(board).toHaveTextContent('Year 3 — Semester A')
+  expect(board).toHaveTextContent('c-1')
+  expect(board.textContent).not.toMatch(/[א-ת]/)
+  fireEvent.click(screen.getByRole('radio', { name: /Compact/ }))
+  expect(onSelect).toHaveBeenCalledWith('b')
 })

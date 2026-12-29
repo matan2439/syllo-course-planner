@@ -262,6 +262,7 @@ export default function AcademicAgentConversation({
     try {
       const response = await sendConversationFn({
         program_id: programId,
+        ...(locale === 'en' ? { locale } : {}),
         session_token: sessionToken,
         board_version: boardVersion,
         academic_status_digest: academicStatusDigest,
@@ -431,7 +432,7 @@ export default function AcademicAgentConversation({
             <p className="text-xs text-[var(--text-muted)]">{t('אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.', 'You can start right away — the assistant will build a plan that meets degree rules using sensible defaults. The detailed preferences above are optional and collapsed.')}</p>
             {/* Light intake by default: one prominent skip straight to building.
                 The exact phrase is what the server instructions map to intake_skip. */}
-            <button type="button" disabled={blocked} onClick={() => void submit('רק תבנה לי תוכנית')}
+            <button type="button" disabled={blocked} onClick={() => void submit(t('רק תבנה לי תוכנית', 'Just build the plan'))}
               className="rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
               {t('רק תבנה לי תוכנית', 'Just build me a plan')}
             </button>
@@ -442,7 +443,7 @@ export default function AcademicAgentConversation({
                 { he: 'אני רוצה עד 20 שעות שבועיות בכל סמסטר', en: 'I want up to 20 weekly hours per semester' },
                 { he: 'אילו קורסי בחירה בבקרה ורובוטיקה יש?', en: 'What electives are there in control and robotics?' },
               ].map((prompt) => (
-                <button key={prompt.he} type="button" disabled={blocked} onClick={() => void submit(prompt.he)}
+                <button key={prompt.he} type="button" disabled={blocked} onClick={() => void submit(t(prompt.he, prompt.en))}
                   className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] disabled:opacity-50">
                   {t(prompt.he, prompt.en)}
                 </button>
@@ -539,7 +540,7 @@ export default function AcademicAgentConversation({
         {clarificationEvents.map((event, index) => event.type === 'clarification' ? (
           <section key={`${event.question_he}-${index}`} role="group" aria-label={t('שאלת המשך מהעוזר האקדמי', 'Follow-up question from the academic assistant')} className="mr-8 flex flex-col gap-2">
             {!transcript.some((turn) => turn.role === 'assistant' && turn.text.includes(event.question_he)) && (
-              <p className="text-sm">{locale === 'en' && <span className="block text-xs text-[var(--text-muted)]">Original follow-up (Hebrew)</span>}<bdi lang="he" dir="rtl">{event.question_he}</bdi></p>
+              <p className="text-sm">{locale === 'en' && /[\u0590-\u05ff]/.test(event.question_he) && <span className="block text-xs text-[var(--text-muted)]">Original follow-up (Hebrew)</span>}<bdi dir="auto">{event.question_he}</bdi></p>
             )}
             {courseReview && event.question_id === 'completed_courses' ? (
               <CourseAnswerReview key={courseReview.text} review={courseReview} names={courseNameById ?? {}} scopes={courseScopes}
