@@ -1,0 +1,34 @@
+name: Offline future-tier buffered active-run lifecycle
+on:
+  pull_request:
+    branches: [review/future-tier-wire-pg-dec29]
+    paths:
+      - 'api/billing/future_tier_active_draft.ts'
+      - 'scripts/rehearsals/future_tier_active_draft.sql'
+      - 'scripts/rehearsals/future_tier_active_contract.ts'
+      - '.github/workflows/rehearse-future-tier-active.yml'
+permissions:
+  contents: read
+jobs:
+  private-synthetic-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ed06ae8d1450844bf96dc3846d8d53a94d2ceff0
+          path: .rehearsal-deps/revenue-270
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 95395e09c37d89a8168af43ec8af8051f8ec1c17
+          path: .rehearsal-deps/wire-265
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/future_tier_active_contract.ts
+      - run: node --import tsx scripts/rehearsals/future_tier_active_contract.ts .rehearsal-deps/revenue-270 .rehearsal-deps/wire-265
