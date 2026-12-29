@@ -77,7 +77,7 @@ CREATE OR REPLACE FUNCTION revenue_evidence_private.advance_future_active_run(
 ) RETURNS text LANGUAGE plpgsql SET search_path='' AS $$
 DECLARE b tier_quote_rehearsal.bindings%ROWTYPE; r revenue_evidence_private.future_active_runs%ROWTYPE;
  pol public.provider_budget_policy%ROWTYPE; o public.ai_operations%ROWTYPE; lease timestamptz; done text;
- pending boolean; count_attempts bigint; all_completed boolean; native_exists boolean;
+ pending boolean; count_attempts bigint; all_completed boolean; native_exists boolean; current_backing boolean;
 BEGIN
  IF p_action NOT IN ('open','ready','deliver','abort') OR p_run IS NULL THEN RETURN 'denied'; END IF;
  -- Same policy lock as #265/#351; then payment/account/op/lot; terminal
@@ -128,8 +128,33 @@ BEGIN
   COALESCE(bool_and(state='settled' AND terminal_status='completed'),false)
  INTO count_attempts,pending,all_completed FROM public.provider_reply_attempts WHERE operation_id=p_op;
  SELECT EXISTS(SELECT 1 FROM public.provider_reply_budgets WHERE operation_id=p_op AND run_id=p_run) INTO native_exists;
+ -- Revalidate under the payment/account/lot locks, AFTER any waiter wakes.
+ -- A completed provider round is not a guarantee that the payment or cash
+ -- evidence is still eligible. Before exposing a buffered answer, deny.
+ -- After ready, possible visibility means a financial change goes to
+ -- reconciliation; never auto-consume or auto-release paid rights.
+ SELECT EXISTS(
+   SELECT 1 FROM public.payments p
+   JOIN public.credit_lots l ON l.id=p.lot_id AND l.payment_id=p.id
+   JOIN public.profiles pr ON pr.id=p.user_id
+   JOIN revenue_evidence_private.future_cash_receipts c ON c.payment_id=p.id
+   JOIN LATERAL (SELECT * FROM revenue_evidence_private.observations WHERE payment_id=p.id ORDER BY id DESC LIMIT 1) evidence ON true
+   WHERE p.id=p_payment AND p.lot_id=p_lot AND p.user_id=p_owner AND l.user_id=p_owner
+     AND p.environment='production' AND p.checkout_state='completed' AND p.dispute_state='none'
+     AND p.refunded_amount=0 AND l.source_class='purchased' AND l.state='active'
+     AND l.revoke_pending=0 AND l.credits_reserved>=p_burn
+     AND pr.payment_risk_state='normal' AND NOT pr.billing_exempt
+     AND evidence.status='known' AND evidence.adjustments_complete
+     AND evidence.local_fingerprint=c.local_fingerprint AND evidence.source_digest=c.source_digest
+     AND evidence.capture_started_at>=clock_timestamp()-interval '60 seconds'
+     AND p.updated_at<=evidence.recorded_at
+     AND c.reconciled_at BETWEEN clock_timestamp()-interval '60 seconds' AND clock_timestamp()
+     AND NOT EXISTS(SELECT 1 FROM revenue_evidence_private.future_cash_invalidations i WHERE i.payment_id=p.id)
+     AND NOT EXISTS(SELECT 1 FROM public.payment_adjustments a WHERE a.payment_id=p.id AND a.status NOT IN ('rejected','reversed'))
+     AND NOT EXISTS(SELECT 1 FROM public.billing_alerts a WHERE a.payment_id=p.id AND a.status='open')
+ ) INTO current_backing;
  IF p_action='ready' THEN
-  IF r.state<>'open' OR clock_timestamp()>=r.lease_expires_at OR count_attempts<1 OR pending OR NOT all_completed
+  IF r.state<>'open' OR NOT current_backing OR clock_timestamp()>=r.lease_expires_at OR count_attempts<1 OR pending OR NOT all_completed
     OR p_result_digest IS NULL OR p_result_digest !~ '^[a-f0-9]{64}$'
     OR NOT EXISTS(SELECT 1 FROM public.provider_reply_budgets WHERE operation_id=p_op AND run_id=p_run
       AND closed_at IS NULL AND NOT blocked AND clock_timestamp()<lease_expires_at)
@@ -144,6 +169,10 @@ BEGIN
   IF r.state<>'ready' OR p_result_digest IS DISTINCT FROM r.result_digest OR pending OR NOT all_completed
    OR NOT EXISTS(SELECT 1 FROM public.provider_reply_budgets WHERE operation_id=p_op AND run_id=p_run AND closed_at IS NOT NULL)
   THEN RETURN 'denied'; END IF;
+  IF NOT current_backing THEN
+   UPDATE revenue_evidence_private.future_active_runs SET state='reconcile' WHERE operation_id=p_op;
+   RETURN 'reconcile';
+  END IF;
   UPDATE revenue_evidence_private.future_active_runs SET settlement_open=true WHERE operation_id=p_op;
   SELECT status INTO done FROM tier_quote_rehearsal.settle_bound_quote(p_owner,p_op,p_quote,p_version,p_mode,p_endpoint,p_digest,true);
   IF done<>'delivered' THEN RAISE EXCEPTION 'terminal settlement unconfirmed'; END IF;
