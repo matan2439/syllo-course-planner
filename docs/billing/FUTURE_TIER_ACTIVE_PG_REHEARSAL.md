@@ -1,6 +1,6 @@
 # Independent-session future-tier active-run and terminal delivery review
 
-Test-only donor stacked on exact #353 a9eb1c145f1b8d9be2feaaf9f84c77f79e98ad83.
+Independent-session donor stacked on exact #353 a9eb1c145f1b8d9be2feaaf9f84c77f79e98ad83.
 Original #265 and #270 dependency commits pinned and blob-verified. Actual
 #344, #348, #351, #353 private SQL and synthetic original wire fixture.
 No real bank/provider/customer receipt or actual server/SDK integration.
@@ -20,7 +20,7 @@ visible), deny preparation and allow verified buffered release/revocation;
 after ready possibly visible, retain in reconciliation rather than allow
 automatic debit/release if financial evidence invalidated. Receipt committed
 first remains a single already recorded debit, never replay/erase it.
-If the tests expose a #353 defect, fix only this stacked review donor.
+Initial test-only donor a778908b / CI 52497475012 confirmed an actual lock wait with refund/invalidation first, but returned ready_no_debit instead of denied. Narrow isolated correction on this branch rechecks the locked payment, lot, current matching earned/cash observation and invalidation before ready or matching terminal receipt. After ready, invalidated/unknown backing transitions to reconciliation, retaining rights and expense. No old v2 modification.
 
 Still no inference of application-level completion from one completed
 provider round (tool continuation can remain). Actual runner terminal
