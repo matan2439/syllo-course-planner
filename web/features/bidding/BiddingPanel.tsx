@@ -234,7 +234,7 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
 
     <div className={`${BOX} space-y-3`}>
       <h3 className="font-semibold">{t('3. דירוג בחירות וחלוקת נקודות', '3. Rank choices and allocate points')}</h3>
-      <p className="text-xs text-[var(--text-muted)]">{t('ניקוד 0 מסמן חלופה. מנות חלופיות מדורגות באותה רשימה; שמות הקורסים נשמרים כפי שפורסמו.', 'Zero points marks a fallback. Alternative packets share this priority list; course names retain their published language.')}</p>
+      <p className="text-xs text-[var(--text-muted)]">{t('0 = חלופה, באותו דירוג. השמות כפי שפורסמו.', '0 = fallback, same ranking. Names as published.')}</p>
       <details className="rounded-lg border border-[var(--border)] p-2">
         <summary className="cursor-pointer text-sm font-medium">{t('הוספת קורס או מנה ידנית', 'Add a course or packet manually')}</summary>
       <div className="mt-2 grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
@@ -254,11 +254,11 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
       <h3 className="font-semibold">{t('הצעת חלוקת נקודות', 'Point allocation suggestion')}</h3>
       <details className="rounded-lg border border-[var(--border)] p-2">
         <summary className="cursor-pointer text-sm font-medium">{t('נתונים היסטוריים (אופציונלי)', 'Historical data (optional)')}</summary>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('רק תוצאות משנים קודמות ובהסכמה, באותו קורס/קבוצה, סמסטר ומקצה, עם לפחות 5 משתתפים שונים. קבלה בעבר אינה מבטיחה קבלה כעת.', 'Only consented earlier-year results for the same course/group, semester and round, with at least 5 distinct contributors. Earlier acceptance does not guarantee acceptance now.')}</p>
-      <p className="text-xs text-[var(--text-muted)]">{t('ניקודי קבלה מוצגים רק עם לפחות 5 משתתפים שהתקבלו. ניקוד חסר אינו אפס.', 'Accepted scores appear only with at least 5 accepted contributors. A missing score is not zero.')}</p>
+      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('שנים קודמות בלבד, בהסכמה: אותו קורס/קבוצה, סמסטר ומקצה; 5 משתתפים שונים לפחות. אין הבטחת קבלה.', 'Consented past results: same course/group, semester and round; 5+ distinct contributors. No acceptance guarantee.')}</p>
+      <p className="text-xs text-[var(--text-muted)]">{t('ניקוד קבלה: 5 מתקבלים לפחות. חסר ≠ אפס.', 'Accepted scores: 5+ accepted contributors. Missing ≠ zero.')}</p>
       <button type="button" className={BUTTON} disabled={historyBusy} onClick={() => void load()}>{historyBusy ? t('טוען…', 'Loading…') : t('טעינת סיכומים היסטוריים', 'Load historical summaries')}</button>
       {historySnapshot?.context === context && <div aria-live="polite" className="space-y-2 text-sm">
-        {contextHistory.length === 0 ? <p>{t('אין תוצאות קודמות במצטבר מספיק לבחירות האלה. אפשר להיעזר בסדר העדיפויות ולהריץ תרחישים ידניים.', 'No sufficiently aggregated earlier results for these choices. Use the priority heuristic and manual scenarios.')}</p>
+        {contextHistory.length === 0 ? <p>{t('אין מספיק תוצאות עבר. השתמשו בדירוג ובתרחישים.', 'No sufficiently aggregated earlier results. Use priority and scenarios.')}</p>
           : contextHistory.map(({ entryId, summary }) => <p key={`${entryId}-${summary.academicYear}`}>
             <strong>{draft.entries.find((e) => e.id === entryId)?.label}</strong> · {t('קבוצה/מנה', 'Group/packet')} {summary.group} · {summary.academicYear}–{summary.academicYear + 1} · {t('סמסטר', 'Semester')} {summary.semester} · {t('מקצה', 'Round')} {summary.round}<br />
             {t('משתתפים', 'Contributors')}: {summary.contributors} · {t('קבלות', 'Accepted')}: {summary.acceptedCount} · {t('דחיות עקב ניקוד', 'Point rejections')}: {summary.rejectedCount} · {t('חציון ניקוד בקבלות', 'Median accepted score')}: {summary.acceptedBidMedian ?? '—'} · {t('אחוזון 75 בקבלות', '75th percentile accepted score')}: {summary.acceptedBidP75 ?? '—'}<br />
@@ -269,7 +269,7 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
       </details>
       <div><button type="button" className={PRIMARY} disabled={draft.entries.length === 0} onClick={() => { setProposal(proposeBiddingAllocation(draft, history)); setError('') }}>{t('הצעת הקצאה', 'Suggest allocation')}</button></div>
       {visibleProposal && <div className="space-y-2 text-sm" aria-live="polite">
-        <p>{visibleProposal.method === 'priority' ? t('כלל אצבע לפי עדיפות — אין מספיק היסטוריה תואמת.', 'Priority heuristic — insufficient matching history.') : t('כלל אצבע לפי עדיפות וניקודי קבלה היסטוריים מצטברים.', 'Heuristic using priority and aggregated historical accepted scores.')}</p>
+        <p>{visibleProposal.method === 'priority' ? t('כלל אצבע לפי עדיפות · חסרה היסטוריה תואמת.', 'Priority heuristic · insufficient matching history.') : t('כלל אצבע לפי עדיפות וניקוד עבר מצטבר.', 'Heuristic: priority and aggregate past accepted scores.')}</p>
         <p className="text-xs text-[var(--text-muted)]">{t('זו אינה הסתברות לקבלה.', 'This is not an acceptance probability.')}</p>
         {visibleProposal.feasible ? <><ul className="space-y-1">{visibleProposal.allocations.map((a) => <li key={a.entryId}>{draft.entries.find((e) => e.id === a.entryId)?.label}: {a.points} {t('נקודות', 'points')}</li>)}</ul><button type="button" className={PRIMARY} onClick={() => {
           try { update(applyBiddingAllocation(draft, visibleProposal)); setProposal(null) }
@@ -282,7 +282,7 @@ export function BiddingPanel({ programId, courseOptions, draft, onChange, loadHi
 
     <details className={`${BOX} space-y-3`}>
       <summary className="cursor-pointer font-semibold">{t('תרחיש העברות: מה יקרה אם אדחה?', 'What-if transfers: what if I am rejected?')}</summary>
-      <p className="text-xs text-[var(--text-muted)]">{t('תרחיש בלבד: אינו משנה תוצאות ואינו מנבא ביקוש.', 'Scenario only: it does not change results or predict demand.')}</p>
+      <p className="text-xs text-[var(--text-muted)]">{t('תרחיש בלבד · ללא שינוי תוצאות או תחזית ביקוש.', 'Scenario only · no changed results or demand forecast.')}</p>
       <div className="flex flex-wrap gap-3">{sorted.map((e) => <label key={e.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={assumptions[e.id] === 'rejected'} onChange={(event) => {
         setAssumptions((current) => { const next = { ...current }; if (event.target.checked) next[e.id] = 'rejected'; else delete next[e.id]; return next }); setSimulation(null)
       }} />{t(`להניח דחייה: ${e.label}`, `Assume rejection: ${e.label}`)}</label>)}</div>
@@ -345,7 +345,7 @@ function EntryEditor({ entry, courseOptions, allEntries, transferMode, canMoveUp
         {entry.rejectionReason && !['points', 'closed_group', 'ineligible', 'canceled', 'other_group', 'other'].includes(entry.rejectionReason) && <option value={entry.rejectionReason}>{entry.rejectionReason}</option>}
       </select></Field>}
     </div>
-    <p className="text-xs text-[var(--text-muted)]">{t('ניקוד סופי ממולא רק כשידוע מהתוצאה בפועל, כולל העברות. תרחיש בדיקה אינו ממלא אותו.', 'Enter final points only when known from the actual result, including transfers. A what-if does not fill this field.')}</p>
+    <p className="text-xs text-[var(--text-muted)]">{t('ניקוד סופי: תוצאה בפועל כולל העברות, לא תרחיש.', 'Final points: actual result with transfers, not a scenario.')}</p>
     {entry.kind === 'bundle' && <div className="space-y-2">
       <p className="text-sm font-medium">{t('קורסים וקבוצות במנה', 'Courses and groups in the packet')}</p>
       {entry.members.map((member, index) => <div key={`${member.courseId}-${index}`} className="flex items-center gap-2 text-sm"><span className="me-auto">{courseOptions.find((c) => c.id === member.courseId)?.name ?? member.courseId} · <bdi>{member.courseId} / {member.group || '—'}</bdi></span><button type="button" className={BUTTON} aria-label={t(`הסרת ${member.courseId} מהמנה`, `Remove ${member.courseId} from packet`)} onClick={() => onChange({ members: entry.members.filter((_, i) => i !== index) })}>{t('הסרה', 'Remove')}</button></div>)}

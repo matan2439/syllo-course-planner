@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import DegreeRulesPanel, { currentCourseIdsFromStatus } from './DegreeRulesPanel'
 import { adaptRequirements } from '../../../lib/requirements'
 import mechanicalBoard from '../../../../data/boards/mechanical_engineering_2027.json'
@@ -76,4 +76,21 @@ test('rendered rule rows carry schema classification/severity with unchanged vis
   expect(rows[1]).toHaveAttribute('data-classification', 'unsupported_kind')
   expect(rows[1]).toHaveAttribute('data-severity', 'warning')
   expect(rows[1].querySelector('strong')?.textContent).toBe('קורסים באנגלית · נדרשת בדיקה')
+})
+
+
+test('passed details are collapsible but unresolved rules expose their explanation when rules are opened', () => {
+  const { container } = render(<DegreeRulesPanel semesters={[]}
+    rules={[ruleOf('mutually_exclusive'), ruleOf('language_requirement', { language: 'en', min_courses: 2 })]} />)
+  fireEvent.click(screen.getByText('כללי התואר'))
+  const rows = container.querySelectorAll<HTMLLIElement>('li[data-classification]')
+  const pass = rows[0]
+  const review = rows[1]
+  const disclosure = pass.querySelector('details')!
+  expect(disclosure).not.toHaveAttribute('open')
+  expect(review.querySelector('p')).toBeVisible()
+  expect(review.querySelector('details')).toBeNull()
+  fireEvent.click(within(pass).getByText('פרטים'))
+  expect(disclosure).toHaveAttribute('open')
+  expect(pass.querySelector('p')).toBeVisible()
 })

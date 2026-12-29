@@ -70,7 +70,7 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('סינון מועדי בחינה','Select exam sitting')}>
         {(['a','b','all'] as const).map(r=><button key={r} type="button" aria-pressed={round===r} className="rounded-md border px-3 py-2 text-xs aria-pressed:bg-[var(--purple)]/15" onClick={()=>setRound(r)}>{r==='all'?t('כל המועדים','All sittings'):roundLabel(r)}</button>)}
       </div>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('מועדים חלופיים וקבוצות שונות אינם התחייבות להירשם; בדקו את הקבוצה שלכם. שעות סיום אינן מפורסמות במקור.','Group and alternative sittings are not confirmed enrolments; verify your group. End times are not published by the source.')}</p>
+      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('בדקו את קבוצתכם; מועדים אינם אישור רישום. שעות סיום לא פורסמו.','Verify your group; dates do not confirm enrolment. End times unpublished.')}</p>
       {exams.length===0 && <p role="status" className="mt-3 text-xs">{t('טרם נמצאו מועדים במועד שנבחר.','No published dates found for this sitting.')}</p>}
       {exams.length>0 && <ul className="mt-3 space-y-1.5">{exams.map(e=><li key={examId(e)} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2 text-xs" data-flagged={flagged.has(examId(e))||undefined}>
         <div><span className="font-semibold">{name(e.courseId)}</span> · <bdi>{e.courseId}</bdi><p>{roundLabel(e.kind)} · {t('קבוצות','Groups')} {e.groupIds.join(', ')}</p></div>
