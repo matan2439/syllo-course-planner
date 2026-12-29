@@ -1,0 +1,30 @@
+name: Offline tier quote independent PostgreSQL
+on:
+  pull_request:
+    branches: [review/cumulative-tier-quote-dec29]
+    paths:
+      - 'scripts/rehearsals/tier_quote_atomic_draft.sql'
+      - 'scripts/rehearsals/tier_quote_atomic_pg.ts'
+      - '.github/workflows/rehearse-tier-quote-atomic-pg.yml'
+      - 'api/billing/tier_quote_atomic_adapter_draft.ts'
+permissions:
+  contents: read
+jobs:
+  private-postgres-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/tier_quote_atomic_pg.ts
+      - name: Private temporary PostgreSQL cluster, no DSN
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg="$(find /usr/lib/postgresql -type f -path '*/bin/postgres' | sort -V | tail -n1)"
+          test -x "$pg"
+          node --import tsx scripts/rehearsals/tier_quote_atomic_pg.ts "$(dirname "$pg")"
