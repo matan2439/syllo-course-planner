@@ -108,11 +108,12 @@ export default function AgentPreferencePanel({
                 completed-credit.ts, which shows it on the quota badge. It sits
                 BEFORE the fields it explains, not buried below them. */}
             <section aria-label={t('פטורים', 'Exemptions')} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] p-3 text-xs leading-relaxed">
-              <h4 className="text-xs font-semibold">{t('פטורים', 'Exemptions')}</h4>
+              <details>
+              <summary className="cursor-pointer font-semibold">{t('איך מזינים פטור?', 'How to enter exemptions')}</summary>
               <p className="text-[var(--text-muted)]">
                 {t(
-                  'אין עדיין רישום פטור נפרד בפרופיל. עד שיהיה, כך מייצגים פטור כדי שהמכסה והדרישות לא יטעו:',
-                  'There is no separate exemption record in the profile yet. Until there is, represent an exemption like this so the quota and requirements stay honest:',
+                  'אין עדיין רישום פטור נפרד. הזינו כך:',
+                  'Exemptions are not recorded separately yet. Enter them as follows:',
                 )}
               </p>
               <ul className="flex list-disc flex-col gap-1 ps-4">
@@ -137,6 +138,7 @@ export default function AgentPreferencePanel({
                   )}
                 </li>
               </ul>
+              </details>
             </section>
             <CompletedCoursesPanel
               programId={programId}
@@ -146,7 +148,7 @@ export default function AgentPreferencePanel({
               onChange={updateAcademicStatus}
             />
             <label className={row}>
-              {t('ש״ש שהושלמו מחוץ לרשימה', 'Weekly hours completed outside this list')}
+              {t('סך ש״ש שהושלמו (לא תוספת)', 'Total completed hours (not extra)')}
               <input name="known-completed-hours" aria-label={t('שעות שהושלמו', 'Completed hours')} inputMode="numeric" value={priorHours} placeholder="0"
                 onChange={(e) => { setPriorHours(e.target.value); updatePreferenceVersion() }}
                 className={input} />

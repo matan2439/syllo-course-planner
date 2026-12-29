@@ -78,13 +78,16 @@ export default function DegreeRulesPanel({ rules, requirements, semesters, compl
       {requirements.core.min > 0 && <li>{t(`לפחות ${requirements.core.min} קורסי ליבה`, `At least ${requirements.core.min} core courses`)}</li>}
       {requirements.categories.filter(c => c.minCourses > 0).map(c => <li key={c.id}>{categoryTitle(c.id, c.title, locale)}: {t(`לפחות ${c.minCourses} קורסים`, `at least ${c.minCourses} courses`)}</li>)}
     </ul>}
-    {results.length > 0 && <p className="my-2 text-sm text-[var(--text-muted)]">{t(`${results.filter(r => r.status === 'pass').length}/${results.length} בדיקות הושלמו. אישורים ותנאים אישיים מצריכים בדיקה נוספת.`, `${results.filter(r => r.status === 'pass').length}/${results.length} checks passed. Approvals and personal conditions need further review.`)}</p>}
+    {results.length > 0 && <p className="my-2 text-sm text-[var(--text-muted)]">{t(`${results.filter(r => r.status === 'pass').length}/${results.length} תקינות · אישורים ותנאים אישיים נבדקים בנפרד.`, `${results.filter(r => r.status === 'pass').length}/${results.length} passed · approvals and personal conditions need review.`)}</p>}
     <ul className="space-y-2">{results.map((result, index) => {
       const presentation = degreeRulePresentation(rules[index], result.status, locale)
       return <li key={result.rule_id} className="rounded border border-[var(--border)] p-2 text-sm"
         data-classification={presentation.classification} data-severity={presentation.severity ?? undefined}>
         <strong>{presentation.kindLabel} · {presentation.statusLabel}</strong>
-        <p>{result.explanation}</p>
+        {result.status === 'pass' ? <details className="mt-1">
+          <summary className="cursor-pointer text-xs text-[var(--text-muted)]">{t('פרטים', 'Details')}</summary>
+          <p>{result.explanation}</p>
+        </details> : <p>{result.explanation}</p>}
       </li>
     })}</ul>
   </details>
