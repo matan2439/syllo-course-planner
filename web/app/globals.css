@@ -1008,12 +1008,15 @@ body {
   .planner-board-scroll[data-mobile-overview] { overflow: visible; scroll-snap-type: none; padding: .4rem; }
   .planner-board-scroll[data-mobile-overview] .planner-board-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
   .planner-board-scroll[data-mobile-overview] .planner-companion-board { display: contents; opacity: 1; }
-  .planner-overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
-  .planner-semester-tile { display: flex; flex-direction: column; align-items: stretch; text-align: start; justify-content: center; min-width: 0; min-height: 64px; padding: .3rem .45rem; gap: .1rem; border: 1px solid var(--border); background: var(--surface-panel); border-radius: .6rem; }
+  .planner-overview-year { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: .65rem; }
+  .planner-overview-year-label { font-size: .78rem; font-weight: 800; color: var(--text-muted); margin: 0 .15rem .5rem; }
+  .planner-overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .planner-semester-tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; min-width: 0; min-height: 76px; padding: .6rem .5rem; gap: .2rem; border: 1px solid var(--border); background: var(--surface-panel); color: var(--text); border-radius: .85rem; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+  .planner-semester-tile:hover, .planner-semester-tile:active { border-color: var(--purple); }
   .planner-semester-tile[data-scope="companion"] { border-style: dashed; }
-  .planner-semester-tile strong { font-size: .76rem; line-height: 1.15; }
-  .planner-tile-meta { font-size: .72rem; line-height: 1.2; color: var(--text); font-weight: 650; }
-  .planner-tile-summary { font-size: .68rem; line-height: 1.2; color: var(--text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .planner-semester-tile strong { font-size: .92rem; font-weight: 800; line-height: 1.15; }
+  .planner-tile-credits { font-size: .78rem; line-height: 1.2; color: var(--text-muted); font-weight: 650; }
+  .planner-tile-warning { position: absolute; top: .5rem; inset-inline-end: .5rem; width: .45rem; height: .45rem; border-radius: 999px; background: #f59e0b; }
   .planner-board-scroll[data-mobile-overview=detail] .planner-year-pair { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .planner-board-scroll[data-mobile-overview=detail] .planner-semester-cell { border-inline: 0; }
   .planner-board-scroll[data-mobile-overview=detail] .planner-annual-band { position: static; width: 100%; max-width: none; grid-column: 1; }
