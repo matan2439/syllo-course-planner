@@ -1138,7 +1138,7 @@ describe('committed-course protection: augmentSemesters preserves unmanaged cour
   })
 })
 
-test('a turn that saves preferences receipts what was recorded and discloses unknown history', async () => {
+test.each(['he', 'en'] as const)('a %s turn that saves preferences receipts what was recorded and discloses unknown history', async (locale) => {
   const preferences = { max_weekly_hours: 22 }
   const handler = createConversationHandler({
     resolveModel: () => ({ model: {} as any, name: 'test-model' }),
@@ -1159,16 +1159,16 @@ test('a turn that saves preferences receipts what was recorded and discloses unk
   const res = response()
   await handler({
     method: 'POST', headers: { cookie: `syllo_owner=${'x'.repeat(43)}` },
-    body: { ...validBody, preference_digest: preferenceDigest(preferences) },
+    body: { ...validBody, locale, preference_digest: preferenceDigest(preferences) },
   } as any, res)
 
   expect(res.statusCode).toBe(200)
   expect(res.body.recorded_he).toEqual(expect.arrayContaining([
-    'נרשם: העדפה לכלול את 0542-2400',
-    'נרשם: מגבלת עומס של עד 18 שעות שבועיות',
+    locale === 'en' ? 'Recorded: Prefer to include 0542-2400' : 'נרשם: העדפה לכלול את 0542-2400',
+    locale === 'en' ? 'Recorded: Weekly limit of 18 hours' : 'נרשם: מגבלת עומס של עד 18 שעות שבועיות',
   ]))
-  expect(res.body.history_notice_he).toContain('היסטוריית הקורסים שהושלמו עדיין לא ידועה')
-  expect(res.body.history_notice_he).toContain('התכנון מניח')
+  expect(res.body.history_notice_he).toContain(locale === 'en' ? 'Completed-course history is unknown' : 'היסטוריית הקורסים שהושלמו עדיין לא ידועה')
+  expect(res.body.history_notice_he).toContain(locale === 'en' ? 'planning assumes' : 'התכנון מניח')
   // The new fields are part of the wire contract the client parses.
   expect(conversationResponseSchema.safeParse(res.body).success).toBe(true)
 })
