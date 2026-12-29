@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom'
 import type { RepositoryVM } from '../../../lib/repository'
 import UnifiedPlannerWorkspace from './UnifiedPlannerWorkspace'
 import { OPEN_PROFILE_EVENT } from '../../auth/AccountButton'
+import * as authModule from '../../auth/AuthProvider'
+import { tourOwnerKey } from '../../tour/SiteTour'
 
 // Persistence has its own integration suite; these tests exercise workspace/rail wiring.
 jest.mock('./StudentWorkspaceTools', () => ({ __esModule: true, default: () => null }))
@@ -685,4 +687,33 @@ describe('UnifiedPlannerWorkspace — lazy course catalog', () => {
     expect(await screen.findByTestId('course-repository')).toHaveAttribute('data-total', '2')
     expect(fetchMock.mock.calls.filter(([url]) => url.startsWith('/api/repository/'))).toEqual([['/api/repository/mechanical_engineering_years_1_2_2027']])
   })
+})
+
+test('first authenticated planner visit starts the tour once, not while auth is pending or for guests', () => {
+  const auth: authModule.AuthState = {
+    enabled: true, loading: true, user: null, profile: null, creditBalance: null, hasPurchased: null,
+    refreshCreditBalance: jest.fn(), signIn: async () => null, signUp: async () => ({ error: null, needsConfirmation: false }),
+    requestPasswordReset: async () => null, signInWithGoogle: async () => null, signOut: async () => {},
+    deleteAccount: async () => null, updateProfile: async () => {},
+  }
+  const spy = jest.spyOn(authModule, 'useAuth').mockImplementation(() => auth)
+  try {
+    const { rerender } = renderWorkspace()
+    expect(screen.queryByRole('dialog', { name: 'ברוכים הבאים ל־Syllo' })).toBeNull()
+    auth.loading = false
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.queryByRole('dialog', { name: 'ברוכים הבאים ל־Syllo' })).toBeNull()
+    auth.user = { id: 'owner-a', email: null }
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.getByRole('dialog', { name: 'ברוכים הבאים ל־Syllo' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'דלג' }))
+    expect(localStorage.getItem(tourOwnerKey('owner-a'))).toBe('1')
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.queryByRole('dialog', { name: 'ברוכים הבאים ל־Syllo' })).toBeNull()
+    auth.user = { id: 'owner-b', email: null }
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.getByRole('dialog', { name: 'ברוכים הבאים ל־Syllo' })).toBeInTheDocument()
+  } finally {
+    spy.mockRestore()
+  }
 })
