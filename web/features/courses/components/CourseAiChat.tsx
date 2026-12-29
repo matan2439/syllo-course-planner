@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { useAuth } from '../../auth/AuthProvider'
+import { useLocale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 import { AiAccessNotice, AiPaywall, useAiAccess } from '../../billing/ai_access'
 import type { CourseDetailsVM } from '../../../lib/course-details'
 import { offeringStatus } from '../../../lib/repository'
@@ -97,6 +99,7 @@ export default function CourseAiChat({
   getStudentContext?: () => StudentContext | undefined
   askFn?: typeof streamAskCourse
 }) {
+  const { t, locale } = useLocale()
   const aiAccess = useAiAccess()
   const { refreshCreditBalance } = useAuth()
   const locked = aiAccess !== 'ok'
@@ -135,12 +138,12 @@ export default function CourseAiChat({
   }
 
   const askedAlready = new Set(turns.filter((turn) => turn.role === 'user').map((turn) => turn.content))
-  const chips = (suggestions ?? []).filter((chip) => !askedAlready.has(chip))
+  const chips = (locale === 'en' ? [] : suggestions ?? []).filter((chip) => !askedAlready.has(chip))
 
   return (
     <AiPaywall access={aiAccess}>
     <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
-      <h3 className="text-xs font-semibold">שאלו את העוזר האקדמי על {course.name}</h3>
+      <h3 className="text-xs font-semibold">{t(`שאלו את העוזר האקדמי על ${course.name}`, `Ask the academic assistant about ${courseDisplayName(course, locale)}`)}</h3>
 
       {(pending || turns.length > 0) && (
         <div role="log" aria-live="polite" className="flex flex-col gap-2">
@@ -151,12 +154,12 @@ export default function CourseAiChat({
                 ? 'self-start rounded-lg bg-black/[.04] px-3 py-1.5 text-xs font-semibold text-[var(--text-muted)] dark:bg-white/[.06]'
                 : 'whitespace-pre-wrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm'}
             >
-              {turn.content}
+              <span dir="auto">{turn.content}</span>
             </p>
           ))}
           {pending && (
             <p className="whitespace-pre-wrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm">
-              {answer || <span className="text-[var(--text-muted)]">בודק בסילבוס, בציונים ובתוכנית שלך…</span>}
+              {answer || <span className="text-[var(--text-muted)]">{t('בודק בסילבוס, בציונים ובתוכנית שלך…', 'Checking course sources and your plan…')}</span>}
             </p>
           )}
         </div>
@@ -183,7 +186,7 @@ export default function CourseAiChat({
         onSubmit={(event) => { event.preventDefault(); void ask(draft) }}
         className="flex flex-col gap-2"
       >
-        <label htmlFor="course-ai-chat-input" className="sr-only">שאלה על הקורס</label>
+        <label htmlFor="course-ai-chat-input" className="sr-only">{t('שאלה על הקורס', 'Course question')}</label>
         <textarea
           id="course-ai-chat-input"
           rows={2}
@@ -192,7 +195,7 @@ export default function CourseAiChat({
           onKeyDown={(event) => {
             if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void ask(draft) }
           }}
-          placeholder={turns.length ? 'שאלת המשך…' : 'שאל שאלה על הקורס…'}
+          placeholder={turns.length ? t('שאלת המשך…', 'Follow-up question…') : t('שאל שאלה על הקורס…', 'Ask about this course…')}
           disabled={pending || locked}
           className="w-full resize-y rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
         />
@@ -201,11 +204,11 @@ export default function CourseAiChat({
           disabled={pending || locked || !draft.trim()}
           className="self-end rounded-full bg-[var(--purple-strong)] px-4 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
-          שלח ›
+          {t('שלח ›', 'Send ›')}
         </button>
       </form>
 
-      {error && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{error}</p>}
+      {error && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{locale === 'en' && /[\u0590-\u05ff]/.test(error) ? <><span>Request failed. Source message:</span> <bdi lang="he" dir="rtl">{error}</bdi></> : error}</p>}
     </div>
     </AiPaywall>
   )

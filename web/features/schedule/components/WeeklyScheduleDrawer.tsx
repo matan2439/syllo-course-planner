@@ -25,6 +25,7 @@ import type {
   CourseSearchResponse,
 } from '../../../../shared/planner/schedule'
 import { useLocale, type Locale } from '../../locale/LocaleProvider'
+import { courseDisplayName } from '../../../lib/course-names'
 import { semesterLabel } from '../../locale/semester-label'
 import { weekDayLabel, teachingLabel } from '../../locale/schedule-labels'
 import type { BiddingTimetable } from '../../bidding/timetable-import'
@@ -305,7 +306,7 @@ export default function WeeklyScheduleDrawer({
   }
 
   const courseName = (courseId: string) =>
-    scheduleData?.courses.find((course) => course.courseId === courseId)?.nameHe ?? courseId
+    courseDisplayName({ id: courseId, name: scheduleData?.courses.find((course) => course.courseId === courseId)?.nameHe ?? courseId }, locale)
 
   /** Fill every lecture/recitation choice with the most convenient clash-free week. */
   const pickBestGroups = (keepMyPicks: boolean) => {
@@ -381,7 +382,7 @@ export default function WeeklyScheduleDrawer({
   const blocks: GridBlock[] = allSelectedGroups().flatMap(({ courseId, courseName, group }) =>
     group.slots.map((slot, i) => ({
       key: `${courseId}:${group.groupId}:${i}`,
-      courseId, courseName, groupId: group.groupId, kind: group.kind, slot,
+      courseId, courseName: courseDisplayName({id: courseId, name: courseName}, locale), groupId: group.groupId, kind: group.kind, slot,
     })),
   )
 
@@ -389,7 +390,7 @@ export default function WeeklyScheduleDrawer({
   const biddingRows = allSelectedGroups().map(({ courseId, courseName: name, group }) => ({
     key: `${courseId}:${group.groupId}`,
     courseId,
-    name,
+    name: courseDisplayName({ id: courseId, name }, locale),
     mode: teachingLabel(group.teachingMode || group.kind, locale),
     group: groupLabel(group),
     times: group.slots.map((slot) => `${weekDayLabel(slot.day, locale)} ${slot.start}–${slot.end}`).join(', '),
@@ -492,7 +493,7 @@ export default function WeeklyScheduleDrawer({
           )}
           {courses.filter((course) => course.found && !groupsByChoice(course.groups).some((choices) => choices.length > 1)).map((course) => (
             <p key={course.courseId} className="weekly-auto-course">
-              <strong>{course.nameHe ?? course.courseId}</strong>
+              <strong>{courseName(course.courseId)}</strong>
               <span>{t('נבחר אוטומטית', 'Selected automatically')}</span>
               {course.cYear !== null && course.cYear !== term.year && (
                 <small role="status">{t(`נתוני bid-it הם לשנת ${course.cYear}`, `bid-it data is for ${course.cYear}`)}</small>
@@ -502,7 +503,7 @@ export default function WeeklyScheduleDrawer({
           {coursesWithAlternatives.map((course) => (
             <article key={course.courseId} className="weekly-group-course">
               <div>
-                <h4>{course.nameHe ?? course.courseId}</h4>
+                <h4>{courseName(course.courseId)}</h4>
                 {course.cYear !== null && course.cYear !== term.year && (
                   <p role="status">{t(`נתוני bid-it הם לשנת ${course.cYear}, ולא לשנת ${term.year} שנבחרה`, `bid-it data is for ${course.cYear}; your selected term is ${term.year}`)}</p>
                 )}
@@ -511,7 +512,7 @@ export default function WeeklyScheduleDrawer({
                 <fieldset key={choiceKey(choices[0])} className="weekly-group-options">
                   <legend>{t('בחירת ', 'Choose ')}{teachingLabel(choices[0].teachingMode || choices[0].kind, locale)}</legend>
                   {choices.map((group) => {
-                    const label = `${course.nameHe ?? course.courseId}, ${groupDescription(group, locale)}`
+                    const label = `${courseName(course.courseId)}, ${groupDescription(group, locale)}`
                     return (
                       <label key={group.groupId} className="weekly-group-option">
                         <input
@@ -557,7 +558,7 @@ export default function WeeklyScheduleDrawer({
                 className="weekly-search-result"
                 onClick={() => setExtraCourseIds((previous) => [...new Set([...previous, result.courseId])])}
               >
-                {t(`הוסף ${result.nameHe}`, `Add ${result.nameHe}`)}
+                {t(`הוסף ${result.nameHe}`, `Add ${courseDisplayName({id: result.courseId, name: result.nameHe}, locale)}`)}
               </button>
             ))}
           </details>

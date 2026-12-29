@@ -5,7 +5,7 @@
  * English names where the registrar publishes one, otherwise a translation
  * by the accepted English academic equivalent (never word-for-word).
  * Hebrew stays the default everywhere; English mode shows name_en and
- * falls back to the Hebrew name when no English name is recorded.
+ * uses the course code when no English name is recorded.
  */
 import courseNamesEn from '../../data/official/course_names_en.json'
 
@@ -23,5 +23,5 @@ export function courseDisplayName(
   locale: 'he' | 'en',
 ): string {
   if (locale !== 'en') return course.name
-  return course.nameEn ?? (course.id ? courseNameEn(course.id) : null) ?? course.name
+  return course.nameEn?.trim() || (course.id ? courseNameEn(course.id) : null) || (/[^\u0590-\u05ff]/.test(course.name) && !/[\u0590-\u05ff]/.test(course.name) ? course.name : course.id ? `Course ${course.id}` : 'Course')
 }

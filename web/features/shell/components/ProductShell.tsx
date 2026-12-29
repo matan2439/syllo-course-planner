@@ -10,6 +10,7 @@ import AccountButton from '../../auth/AccountButton'
 import CreditsChip from '../../billing/CreditsChip'
 import PublicSiteFooter from './PublicSiteFooter'
 import { useLocale } from '../../locale/LocaleProvider'
+import LanguageSwitcher from '../../locale/LanguageSwitcher'
 
 /**
  * Shared product frame for planner-facing Next pages: gradient background,
@@ -18,7 +19,9 @@ import { useLocale } from '../../locale/LocaleProvider'
  */
 export default function ProductShell({
   title,
+  titleEn,
   subtitle,
+  subtitleEn,
   width = 'wide',
   programId,
   progress,
@@ -26,7 +29,9 @@ export default function ProductShell({
   children,
 }: {
   title?: string
+  titleEn?: string
   subtitle?: string
+  subtitleEn?: string
   width?: 'wide' | 'narrow' | 'full'
   /** Shows the program chip (links to /programs to switch). */
   programId?: string
@@ -79,6 +84,7 @@ export default function ProductShell({
             {programId && <span id="shell-progress-slot" className="contents" />}
             {programId && <CreditsChip />}
             {progress}
+            <LanguageSwitcher />
             <ThemeToggle />
             <ContrastToggle />
             <AccountButton />
@@ -88,10 +94,10 @@ export default function ProductShell({
         <main className="flex-1 pb-16">
           {title && (
             <div className="rise mb-6">
-              <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+              <h1 className="text-xl font-bold tracking-tight">{locale === 'en' ? titleEn ?? title : title}</h1>
               {subtitle && (
                 <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  {subtitle}
+                  {locale === 'en' ? subtitleEn ?? subtitle : subtitle}
                 </p>
               )}
             </div>

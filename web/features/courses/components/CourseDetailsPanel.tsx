@@ -14,6 +14,7 @@ import { semesterTitleHe } from '../../../lib/planner/board-vm'
 import RepositoryCourseEvidence from './RepositoryCourseEvidence'
 import { useLocale } from '../../locale/LocaleProvider'
 import { courseDisplayName } from '../../../lib/course-names'
+import { semesterLabel } from '../../locale/semester-label'
 
 const SEMESTER_LABELS: Record<string, string> = {
   A: 'סמ׳ א׳',
@@ -46,7 +47,7 @@ export default function CourseDetailsPanel({
   /** Test seam for the insights request. */
   insightsFetch?: CourseInsightsFetch
 }) {
-  const { t, locale } = useLocale()
+  const { t, locale, dir } = useLocale()
   const closeRef = useRef<HTMLButtonElement>(null)
   const insights = useCourseInsights(course?.id ?? null, programId, insightsFetch)
 
@@ -88,8 +89,8 @@ export default function CourseDetailsPanel({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="פרטי קורס"
-        dir="rtl"
+        aria-label={t('פרטי קורס', 'Course details')}
+        dir={dir}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             event.preventDefault()
@@ -113,6 +114,7 @@ export default function CourseDetailsPanel({
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
           <div className="min-w-0">
             <h2 className="text-base font-bold leading-snug">{courseDisplayName(course, locale)}</h2>
+            {locale === 'en' && courseDisplayName(course, locale) === `Course ${course.id}` && <small><OriginalSource value={course.name} /></small>}
             <span
               dir="ltr"
               className="mt-0.5 block font-mono text-[11px] tracking-tight text-[var(--text-muted)]"
@@ -124,7 +126,7 @@ export default function CourseDetailsPanel({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="סגור"
+            aria-label={t('סגור', 'Close')}
             className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 py-1 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
           >
             ✕
@@ -137,44 +139,44 @@ export default function CourseDetailsPanel({
             course.offered.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5">
               {course.weeklyHours != null && (
-                <Badge>{course.weeklyHours} ש״ש</Badge>
+                <Badge>{course.weeklyHours} {t('ש״ש', 'weekly hrs')}</Badge>
               )}
               {course.credits != null && (
-                <Badge>{course.credits} נ״ז</Badge>
+                <Badge>{course.credits} {t('נ״ז', 'credits')}</Badge>
               )}
               {course.offered.map((s) => (
                 <Badge key={s} variant="purple">
-                  {SEMESTER_LABELS[s] ?? semesterTitleHe(s)}
+                  {locale === 'he' ? SEMESTER_LABELS[s] ?? semesterTitleHe(s) : s === 'A' || s === 'B' ? `Semester ${s}` : semesterLabel(s, s, locale)}
                 </Badge>
               ))}
             </div>
           )}
 
           {course.offered.length === 0 && (
-            <Field label="סמסטרי הצעה">
+            <Field label={t('סמסטרי הצעה', 'Offered semesters')}>
               <span className="text-[var(--text-muted)]">
                 {offeringStatus(course) === 'not_offered_this_year'
-                  ? 'הקורס לא מוצע השנה לפי נתוני האוניברסיטה, ולכן אי אפשר לשבץ אותו בלוח. ייתכן שיוצע בשנה אחרת.'
-                  : 'אין נתון רשמי על סמסטר ההצעה של הקורס, ולכן אי אפשר לשבץ אותו בלוח בינתיים.'}
+                  ? t('הקורס לא מוצע השנה לפי נתוני האוניברסיטה, ולכן אי אפשר לשבץ אותו בלוח. ייתכן שיוצע בשנה אחרת.', 'Not offered this year according to the university. Cannot be added; it may be offered another year.')
+                  : t('אין נתון רשמי על סמסטר ההצעה של הקורס, ולכן אי אפשר לשבץ אותו בלוח בינתיים.', 'Offering not verified. Cannot be added yet.')}
               </span>
             </Field>
           )}
 
           {course.category && (
-            <Field label="קטגוריה">
-              <span className="text-[var(--text-muted)]">{course.category}</span>
+            <Field label={t('קטגוריה', 'Category')}>
+              <span className="text-[var(--text-muted)]">{locale === 'en' && /[\u0590-\u05ff]/.test(course.category) ? <OriginalSource value={course.category} /> : course.category}</span>
             </Field>
           )}
 
-          <Field label="דרישות קדם">
+          <Field label={t('דרישות קדם', 'Prerequisites')}>
             {course.prerequisites.length === 0 ? (
               course.prerequisiteStatus === 'verified_none' ? (
-                <span className="text-[var(--text-muted)]">אין דרישות קדם</span>
+                <span className="text-[var(--text-muted)]">{t('אין דרישות קדם', 'No prerequisites')}</span>
               ) : (
-                <span className="text-[var(--text-muted)]">לא ידוע — לא נמצא מידע מאומת על דרישות קדם לקורס זה</span>
+                <span className="text-[var(--text-muted)]">{t('לא ידוע — לא נמצא מידע מאומת על דרישות קדם לקורס זה', 'Unknown — no verified prerequisite information')}</span>
               )
             ) : course.prerequisitesLabel ? (
-              <span className="text-[var(--text-muted)]">{course.prerequisitesLabel}</span>
+              <span className="text-[var(--text-muted)]">{locale === 'en' && /[\u0590-\u05ff]/.test(course.prerequisitesLabel) ? <OriginalSource value={course.prerequisitesLabel} /> : course.prerequisitesLabel}</span>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {course.prerequisites.map((p) => (
@@ -182,7 +184,7 @@ export default function CourseDetailsPanel({
                     key={p.id}
                     className="inline-flex items-center gap-1 rounded-full bg-black/[.04] px-2 py-0.5 text-[11px] text-[var(--text-muted)] dark:bg-white/[.06]"
                   >
-                    {p.name ?? p.id}
+                    {p.name ? courseDisplayName({ id: p.id, name: p.name }, locale) : p.id}
                     {p.name && (
                       <span dir="ltr" className="font-mono opacity-60">
                         {p.id}
@@ -202,7 +204,7 @@ export default function CourseDetailsPanel({
 
           {scopedAssessment && (
             <Field label={t('הערכה במקור הרשמי המקושר', 'Assessment in the linked official source')}>
-              <p className="text-[var(--text-muted)]">{scopedAssessment.assessment_he}</p>
+              <p className="text-[var(--text-muted)]">{locale === 'en' ? <OriginalSource value={scopedAssessment.assessment_he ?? ''} /> : scopedAssessment.assessment_he}</p>
               <p className="text-xs text-[var(--text-muted)]">{t('אין בכך אישור להרכב הציון או לקבוצות אחרות.', 'This does not confirm grading weights or other groups.')}</p>
             </Field>
           )}
@@ -229,11 +231,11 @@ export default function CourseDetailsPanel({
               rel="noreferrer noopener"
               className="text-xs font-medium text-[var(--purple)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
             >
-              סילבוס ↗
+              {t('סילבוס ↗', 'Syllabus ↗')}
             </a>
           ) : (
             <span className="text-xs text-[var(--text-muted)]">
-              אין קישור סילבוס
+              {t('אין קישור סילבוס', 'No syllabus link')}
             </span>
           )}
           <button
@@ -241,13 +243,17 @@ export default function CourseDetailsPanel({
             onClick={onClose}
             className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
           >
-            סגור
+            {t('סגור', 'Close')}
           </button>
         </div>
       </div>
     </div>,
     document.body,
   )
+}
+
+function OriginalSource({ value }: { value: string }) {
+  return <span className="block text-xs"><span className="block">Original source (Hebrew)</span><bdi lang="he" dir="rtl">{value}</bdi></span>
 }
 
 function Field({
