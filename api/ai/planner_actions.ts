@@ -14,7 +14,9 @@ import {
   isFullyPlaced,
   requiredButUnplacedCourseIds,
   requiredCourseSemesterBoundaries,
+  effectiveCategoryProgress,
 } from './planner_goals';
+import { categoryMinimumsMet } from './category_substitution';
 import { isGatewayPlaceholderId } from '../../shared/planner/gateway-placeholder';
 import {
   type ConstraintModel,
@@ -247,10 +249,30 @@ export function enumerateActions(state: PlanState, model: ConstraintModel): Plan
   // very same step. Same exclusion group 4 (degree-hour fill) already
   // applies, for the same reason — group 1b already unconditionally
   // proposes every boundary-respecting option for these ids.
+  // Effective progress includes one-way substitution surplus (CS core ->
+  // elective): a category already satisfied by surplus from-courses must not
+  // be offered more candidates, and once the from-category is satisfied its
+  // remaining courses are genuine fillers for the to-category, so they are
+  // offered here too (while it is unsatisfied they are already offered via
+  // their own category, and offering them twice would crowd the frontier).
+  const categoryProgress = effectiveCategoryProgress(state, model);
   for (const cat of model.categories) {
-    const got = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id)).length;
-    if (got >= cat.required) continue;
-    const eligibleIds = cat.candidateIds.filter(id => consider(id) && !requiredButUnplaced.has(id));
+    const got = categoryProgress.get(cat.id)!;
+    if (got.count >= cat.required
+      && (cat.requiredCredits === undefined || got.credits >= cat.requiredCredits)) continue;
+    const substituteIds = (model.categorySubstitutions ?? [])
+      .filter(s => s.toCategoryId === cat.id)
+      .flatMap(s => {
+        const source = model.categories.find(c => c.id === s.fromCategoryId);
+        const sourceProgress = categoryProgress.get(s.fromCategoryId);
+        return source && sourceProgress && categoryMinimumsMet(
+          sourceProgress.rawCount, sourceProgress.rawCredits,
+          source.required, source.requiredCredits ?? null,
+          source.maxCourses ?? null, source.maxCredits ?? null,
+        ) ? source.candidateIds : [];
+      });
+    const eligibleIds = [...new Set([...cat.candidateIds, ...substituteIds])]
+      .filter(id => consider(id) && !requiredButUnplaced.has(id));
     const isGeneralRequirement = eligibleIds.some(id => model.profiles.get(id)?.does_not_count_as_engineering_elective);
     const candidateIds = isGeneralRequirement
       ? eligibleIds

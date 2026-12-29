@@ -36,6 +36,7 @@ import {
 import { ABSOLUTE_MAX_REASONABLE } from './load_constants';
 import { getLegalSemesters, type CourseLegalityInfo } from './completion_analysis';
 import { classifyVerifiedPrerequisites } from './prerequisite_enforcement';
+import { bestSurplusAllocation, categoryMinimumsMet } from './category_substitution';
 
 export const GOAL_STACK = [
   'degree_completion',
@@ -747,7 +748,18 @@ interface CategoryOrderCache {
   /** A course in two requiring categories: allocation is unresolved, so the bound is 0. */
   overlapping: boolean;
   /** Each requiring category's open candidates in static (hours, id) order. */
-  requiring: Array<{ cat: ConstraintModel['categories'][number]; sorted: string[] }>;
+  requiring: Array<{
+    cat: ConstraintModel['categories'][number];
+    sorted: string[];
+    /**
+     * For a substitution target: own candidates plus the from-category's, in
+     * (hours, id) order. Used only once the from-category is satisfied by
+     * placed courses, when an extra from-course is a genuine surplus filler
+     * for this category and no from-slot remains to double-count it against.
+     */
+    sortedWithSubstitutes?: string[];
+    substituteFromId?: string;
+  }>;
 }
 // Model-static part of the bound (profiles, completion and categories never change
 // during planning), computed once instead of on every scorePlan call in rollouts.
@@ -767,16 +779,28 @@ function categoryOrder(model: ConstraintModel): CategoryOrderCache {
     }
   }
   const hoursOf = (id: string) => model.profiles.get(id)?.hours ?? 0;
+  const openSorted = (ids: readonly string[]) => [...new Set(ids)]
+    .filter(id => !model.completedCourseIds.has(id))
+    .filter(id => !model.currentlyPlannedCourseIds?.has(id))
+    .filter(id => model.profiles.has(id))
+    .sort((a, b) => hoursOf(a) - hoursOf(b) || byId(a, b));
   cached = {
     overlapping,
-    requiring: requiring.map((cat) => ({
-      cat,
-      sorted: cat.candidateIds
-        .filter(id => !model.completedCourseIds.has(id))
-        .filter(id => !model.currentlyPlannedCourseIds?.has(id))
-        .filter(id => model.profiles.has(id))
-        .sort((a, b) => hoursOf(a) - hoursOf(b) || byId(a, b)),
-    })),
+    requiring: requiring.map((cat) => {
+      const substitution = (model.categorySubstitutions ?? [])
+        .find(s => s.toCategoryId === cat.id);
+      const source = substitution
+        ? model.categories.find(c => c.id === substitution.fromCategoryId)
+        : undefined;
+      return {
+        cat,
+        sorted: openSorted(cat.candidateIds),
+        ...(source ? {
+          sortedWithSubstitutes: openSorted([...cat.candidateIds, ...source.candidateIds]),
+          substituteFromId: source.id,
+        } : {}),
+      };
+    }),
   };
   categoryOrderCache.set(model, cached);
   return cached;
@@ -789,9 +813,30 @@ function remainingCategoryHoursLowerBound(state: PlanState, model: ConstraintMod
   const placed = new Set(placedCourseIds(state));
   const alreadyReserved = requiredButUnplacedCourseIds(state, model);
   const hoursOf = (id: string) => model.profiles.get(id)?.hours ?? 0;
+  // Effective progress: slots already filled by substitution surplus need no
+  // reservation. A substitution target's remaining slots may also be filled
+  // by from-category courses once that category is satisfied (surplus), so
+  // its candidate order widens then — and only then, keeping the bound a
+  // true lower bound (no course reserved against two categories at once).
+  const progress = model.categorySubstitutions?.length
+    ? effectiveCategoryProgress(state, model)
+    : null;
   const chosen: string[] = [];
-  for (const { cat, sorted } of order.requiring) {
-    const got = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id)).length;
+  for (const entry of order.requiring) {
+    const { cat } = entry;
+    let sorted = entry.sorted;
+    if (progress && entry.sortedWithSubstitutes && entry.substituteFromId) {
+      const source = model.categories.find(c => c.id === entry.substituteFromId)!;
+      const sourceProgress = progress.get(source.id)!;
+      if (categoryMinimumsMet(
+        sourceProgress.rawCount, sourceProgress.rawCredits,
+        source.required, source.requiredCredits ?? null,
+        source.maxCourses ?? null, source.maxCredits ?? null,
+      )) sorted = entry.sortedWithSubstitutes;
+    }
+    const got = progress
+      ? progress.get(cat.id)!.count
+      : cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id)).length;
     const remaining = Math.max(0, cat.required - got);
     if (remaining === 0) continue;
 
@@ -876,16 +921,96 @@ export function mustIncludeSatisfiedCount(state: PlanState, model: ConstraintMod
   return [...ids].filter(id => isMustIncludeSatisfied(state, model, placed, id)).length;
 }
 
-export function categoriesSatisfied(state: PlanState, model: ConstraintModel): number {
+export interface EffectiveCategoryProgress {
+  /** Placed courses counting toward the category, including substituted surplus. */
+  count: number;
+  /** Credits counting toward the category, including substituted surplus. */
+  credits: number;
+  /** Placed courses from the category's own pool only. */
+  rawCount: number;
+  rawCredits: number;
+  /** Surplus from-category courses allocated here under a one-way substitution. */
+  substitutedCount: number;
+}
+
+/**
+ * Per-category placed progress under the SAME one-way substitution accounting
+ * validate/progress use (category_substitution.ts): surplus placed
+ * from-category courses beyond that category's remaining minimums count
+ * toward the to-category minimums, with the allocation that best satisfies
+ * it. Completed surplus is already inside `cat.required` (academicProgress),
+ * so this counts placed courses only and cannot double-count completion.
+ * Without recorded substitutions every entry is exactly the raw pool count,
+ * so programs that record none (ME/EE live) plan byte-identically.
+ */
+export function effectiveCategoryProgress(
+  state: PlanState,
+  model: ConstraintModel,
+): Map<string, EffectiveCategoryProgress> {
   const placed = new Set(placedCourseIds(state));
-  let n = 0;
+  const hoursOf = (id: string) => model.profiles.get(id)?.hours ?? 0;
+  const progress = new Map<string, EffectiveCategoryProgress>();
+  const placedByCategory = new Map<string, string[]>();
   for (const cat of model.categories) {
     const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
-    const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
-    if (placedCandidates.length >= cat.required
-      && (cat.requiredCredits === undefined || credits >= cat.requiredCredits)
-      && (cat.maxCourses === undefined || placedCandidates.length <= cat.maxCourses)
-      && (cat.maxCredits === undefined || credits <= cat.maxCredits)) n++;
+    placedByCategory.set(cat.id, placedCandidates);
+    const credits = placedCandidates.reduce((sum, id) => sum + hoursOf(id), 0);
+    progress.set(cat.id, {
+      count: placedCandidates.length,
+      credits,
+      rawCount: placedCandidates.length,
+      rawCredits: credits,
+      substitutedCount: 0,
+    });
+  }
+  for (const substitution of model.categorySubstitutions ?? []) {
+    const source = model.categories.find(cat => cat.id === substitution.fromCategoryId);
+    const target = model.categories.find(cat => cat.id === substitution.toCategoryId);
+    const sourceProgress = progress.get(substitution.fromCategoryId);
+    const targetProgress = progress.get(substitution.toCategoryId);
+    if (!source || !target || !sourceProgress || !targetProgress) continue;
+    // Validate's gates, in remaining-requirement terms: the from-category's
+    // own placed courses must meet its remaining minimums (and not exceed a
+    // stated cap), and a to-category already satisfied needs no substitution.
+    if (!categoryMinimumsMet(
+      sourceProgress.rawCount, sourceProgress.rawCredits,
+      source.required, source.requiredCredits ?? null,
+      source.maxCourses ?? null, source.maxCredits ?? null,
+    )) continue;
+    if (categoryMinimumsMet(
+      targetProgress.count, targetProgress.credits,
+      target.required, target.requiredCredits ?? null,
+      target.maxCourses ?? null, target.maxCredits ?? null,
+    )) continue;
+    const allocation = bestSurplusAllocation({
+      sourceIds: placedByCategory.get(source.id) ?? [],
+      hoursOf,
+      sourceMinCount: source.required,
+      sourceMinCredits: source.requiredCredits ?? null,
+      targetCount: targetProgress.count,
+      targetCredits: targetProgress.credits,
+      targetMinCount: target.required,
+      targetMinCredits: target.requiredCredits ?? null,
+      targetMaxCount: target.maxCourses ?? null,
+      targetMaxCredits: target.maxCredits ?? null,
+    });
+    if (!allocation) continue;
+    targetProgress.count += allocation.surplusCount;
+    targetProgress.credits = Math.round((targetProgress.credits + allocation.surplusCredits) * 10) / 10;
+    targetProgress.substitutedCount += allocation.surplusCount;
+  }
+  return progress;
+}
+
+export function categoriesSatisfied(state: PlanState, model: ConstraintModel): number {
+  const progress = effectiveCategoryProgress(state, model);
+  let n = 0;
+  for (const cat of model.categories) {
+    const got = progress.get(cat.id)!;
+    if (categoryMinimumsMet(
+      got.count, got.credits, cat.required, cat.requiredCredits ?? null,
+      cat.maxCourses ?? null, cat.maxCredits ?? null,
+    )) n++;
   }
   return n;
 }
@@ -1158,20 +1283,23 @@ export function assessCompleteness(state: PlanState, model: ConstraintModel): Co
   );
 
   const exceededCategories: string[] = [];
+  // Effective progress includes one-way substitution surplus (CS core ->
+  // elective), so completeness agrees with validate/progress: a plan whose
+  // elective minimum is met by surplus core is not judged incomplete here.
+  const categoryProgress = effectiveCategoryProgress(state, model);
   const unsatisfiedCategories = model.categories
     .filter(cat => {
-      const placedCandidates = cat.candidateIds.filter(id => isFullyPlaced(state, model, placed, id));
-      const credits = placedCandidates.reduce((sum, id) => sum + (model.profiles.get(id)?.hours ?? 0), 0);
+      const got = categoryProgress.get(cat.id)!;
       // A stated cap (max_courses/max_credits) is a hard bound, not a target:
       // exceeding it makes the category unsatisfied however much else is met.
-      if ((cat.maxCourses !== undefined && placedCandidates.length > cat.maxCourses)
-        || (cat.maxCredits !== undefined && credits > cat.maxCredits)) {
+      if ((cat.maxCourses !== undefined && got.count > cat.maxCourses)
+        || (cat.maxCredits !== undefined && got.credits > cat.maxCredits)) {
         exceededCategories.push(cat.id);
         return true;
       }
-      if (placedCandidates.length < cat.required) return true;
+      if (got.count < cat.required) return true;
       // A stated credit minimum (min_credits) must also be met by placed weight.
-      if (cat.requiredCredits !== undefined && cat.requiredCredits > 0 && credits < cat.requiredCredits) {
+      if (cat.requiredCredits !== undefined && cat.requiredCredits > 0 && got.credits < cat.requiredCredits) {
         return true;
       }
       return false;

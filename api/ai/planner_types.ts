@@ -9,6 +9,7 @@ import type { CourseProfile } from './course_profile';
 import type { AcademicProgress } from './academic_progress';
 import type { CourseEvidenceFit } from './course_evidence_scoring';
 import type { DegreeRule } from '../../shared/planner/degree-rules';
+import type { CategorySubstitution } from './category_substitution';
 
 /** An elective/requirement category the plan must satisfy. */
 export interface CategoryReq {
@@ -79,6 +80,16 @@ export interface ConstraintModel {
    * authoritatively recognized completion (see `academicProgress`).
    */
   categories: CategoryReq[];
+  /**
+   * One-way category substitutions recorded as program data (e.g. CS core
+   * instead of CS elective, never the reverse): surplus placed courses from
+   * the from-category, beyond its remaining minimums, count toward the
+   * to-category minimums — the same accounting validate/progress use (see
+   * category_substitution.ts). Completed surplus is already reflected in
+   * `categories[].required` via academicProgress. Absent when the program
+   * records none, so such programs plan exactly as before.
+   */
+  categorySubstitutions?: CategorySubstitution[];
   /**
    * The one authoritative recognition of prior completion this model was built
    * from: which completed courses were recognized, what they credited, which

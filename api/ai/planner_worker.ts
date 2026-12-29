@@ -23,6 +23,7 @@ import {
   degreeHours as computeDegreeHours,
   mandatoryPlaced as computeMandatoryPlaced,
   categoriesSatisfied as computeCategoriesSatisfied,
+  effectiveCategoryProgress,
   incompleteAnnualCourseIds,
   missingMustIncludeCourseIds,
   GOAL_STACK,
@@ -815,9 +816,11 @@ export class PlannerWorker {
       `קורסי חובה: ${g.mandatoryPlaced}/${this.model.requiredMandatoryCourseIds.length}` +
         (g.mandatoryPlaced === this.model.requiredMandatoryCourseIds.length ? ' ✓' : ''),
     );
+    // Effective progress includes one-way substitution surplus (CS core ->
+    // elective), matching the completeness judgment this explanation reports.
+    const categoryProgress = effectiveCategoryProgress(this.state, this.model);
     for (const cat of this.model.categories) {
-      const placed = new Set(placedCourseIds(this.state));
-      const got = cat.candidateIds.filter(id => placed.has(id)).length;
+      const got = categoryProgress.get(cat.id)!.count;
       requirements_he.push(`קטגוריה ${cat.name}: ${Math.min(got, cat.required)}/${cat.required}` + (got >= cat.required ? ' ✓' : ''));
     }
 
