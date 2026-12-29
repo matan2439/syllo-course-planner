@@ -1,0 +1,29 @@
+name: Offline future-tier earned coverage
+on:
+  pull_request:
+    branches: [review/future-tier-meter-boundary-dec29]
+    paths:
+      - 'api/billing/future_tier_earned_draft.ts'
+      - 'scripts/rehearsals/future_tier_earned_draft.sql'
+      - 'scripts/rehearsals/future_tier_earned_contract.ts'
+      - '.github/workflows/rehearse-future-tier-earned.yml'
+permissions:
+  contents: read
+jobs:
+  pinned-actual-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ed06ae8d1450844bf96dc3846d8d53a94d2ceff0
+          path: .rehearsal-deps/revenue-270
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/future_tier_earned_contract.ts
+      - run: node --import tsx scripts/rehearsals/future_tier_earned_contract.ts .rehearsal-deps/revenue-270
