@@ -607,6 +607,21 @@ describe('POST /api/ai/course-planner — context forwarding', () => {
     expect(streamCourseAdvisor.mock.calls[0][0].courseContext).toContain('קורס ייחודי עם מעבדה שבועית');
   });
 
+  it('validates locale and forwards English without changing the source/history', async () => {
+    const { streamCourseAdvisor } = jest.requireMock('../../api/ai/agent/course_advisor');
+    const invalid = makeRes();
+    await handler(makeReq({ ...VALID_BODY, locale: 'fr' }), invalid as any);
+    expect(invalid.status).toHaveBeenCalledWith(400);
+    expect(streamCourseAdvisor).not.toHaveBeenCalled();
+    const source = 'קוד קורס: BETA';
+    const history = [{ role:'user', content:'What is this course?' }, { role:'assistant', content:'A course.' }];
+    const res = makeRes();
+    mockAdvisorOnce(controller=>{controller.enqueue('Check the syllabus.');controller.close()});
+    await handler(makeReq({...VALID_BODY, locale:'en', course_context:source, history}),res as any);
+    expect(streamCourseAdvisor.mock.calls[0][0]).toEqual(expect.objectContaining({locale:'en',courseContext:source,history}));
+    expect(res.write).toHaveBeenCalledWith('Check the syllabus.');
+  });
+
   it('never passes the API key to the advisor', async () => {
     const { streamCourseAdvisor } = jest.requireMock('../../api/ai/agent/course_advisor');
     await handler(makeReq(VALID_BODY), makeRes() as any);

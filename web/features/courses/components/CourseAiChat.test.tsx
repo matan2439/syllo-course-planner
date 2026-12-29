@@ -2,6 +2,7 @@ import { courseInsights } from '../../../../api/ai/course-insights'
 import { summarizeCourseGrades } from '../../../../api/ai/course_insights/grades'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import CourseAiChat, { type CourseAskRequest } from './CourseAiChat'
+import { LocaleProvider, LOCALE_STORAGE_KEY } from '../../locale/LocaleProvider'
 import type { CourseDetailsVM } from '../../../lib/course-details'
 
 const course: CourseDetailsVM = {
@@ -119,4 +120,20 @@ test.each([false, true])('insights chips send a neutral grading question (earlie
   } finally {
     global.fetch = originalFetch
   }
+})
+
+
+test('English course chat forwards locale and retains previous turns on a follow-up', async () => {
+  localStorage.setItem(LOCALE_STORAGE_KEY, 'en')
+  try {
+    const askFn=jest.fn(async (request:CourseAskRequest,onChunk:(chunk:string)=>void)=>onChunk(request.history.length ? 'Check the source.' : 'The offering is unknown.'))
+    render(<LocaleProvider><CourseAiChat programId="p" course={course} suggestions={['מה לומדים?']} askFn={askFn}/></LocaleProvider>)
+    await act(async()=>{fireEvent.click(screen.getByRole('button',{name:/What will I learn in this course/}))})
+    expect(await screen.findByText('The offering is unknown.')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Course question'),{target:{value:'How is it assessed?'}})
+    await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Send ›'}))})
+    expect(await screen.findByText('Check the source.')).toBeInTheDocument()
+    expect(askFn.mock.calls[0][0].locale).toBe('en')
+    expect(askFn.mock.calls[1][0]).toEqual(expect.objectContaining({locale:'en',history:[{role:'user',content:'What will I learn in this course?'},{role:'assistant',content:'The offering is unknown.'}]}))
+  } finally { localStorage.removeItem(LOCALE_STORAGE_KEY) }
 })

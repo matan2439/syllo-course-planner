@@ -26,6 +26,7 @@ export interface StudentContext {
 
 export interface CourseAskRequest {
   question: string
+  locale?: 'he' | 'en'
   course: CourseDetailsVM
   programId: string
   history: ChatTurn[]
@@ -55,6 +56,7 @@ export async function streamAskCourse(request: CourseAskRequest, onChunk: (chunk
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       message: request.question,
+      ...(request.locale ? { locale: request.locale } : {}),
       program_id: request.programId,
       plan_context: request.studentContext?.plan_context ?? { semesters: [] },
       ...(request.studentContext?.preferences ? { preferences: request.studentContext.preferences } : {}),
@@ -121,7 +123,7 @@ export default function CourseAiChat({
     let streamed = ''
     try {
       await askFn(
-        { question, course, programId, history, studentContext: getStudentContext?.() },
+        { question, ...(locale === 'en' ? { locale } : {}), course, programId, history, studentContext: getStudentContext?.() },
         (chunk) => { streamed += chunk; setAnswer(streamed) },
       )
       if (streamed.trim()) setTurns((current) => [...current, { role: 'assistant', content: streamed }])
@@ -138,7 +140,7 @@ export default function CourseAiChat({
   }
 
   const askedAlready = new Set(turns.filter((turn) => turn.role === 'user').map((turn) => turn.content))
-  const chips = (locale === 'en' ? [] : suggestions ?? []).filter((chip) => !askedAlready.has(chip))
+  const chips = (locale === 'en' && suggestions?.length ? ['What will I learn in this course?', 'How is this course assessed?'] : locale === 'en' ? [] : suggestions ?? []).filter((chip) => !askedAlready.has(chip))
 
   return (
     <AiPaywall access={aiAccess}>

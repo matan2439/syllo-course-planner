@@ -10,6 +10,7 @@ import { loadLocalBoardJson } from '../board_loader';
 import { PlanningSession } from './session';
 import { agentModelName, createAgentRunner, createCopilotAgent } from './planner_agent';
 import type { CourseInsightsProvider } from '../course_insights';
+import type { AssistantLocale } from '../../../shared/planner/conversation-wire';
 
 export interface CourseChatTurn {
   role: 'user' | 'assistant';
@@ -18,6 +19,7 @@ export interface CourseChatTurn {
 
 export interface CourseAdvisorInput {
   message: string;
+  locale?: AssistantLocale;
   programId: string;
   planContext: Record<string, unknown>;
   /** The course the panel is showing. */
@@ -67,7 +69,7 @@ export async function streamCourseAdvisor(
       })
     : undefined;
   // No program data → no tools; answer from the course card alone.
-  const agent = session ? createCopilotAgent('course', model) : createCopilotAgent('course', model).clone({ tools: [] });
+  const agent = session ? createCopilotAgent('course', model, input.locale) : createCopilotAgent('course', model, input.locale).clone({ tools: [] });
   const result = await createAgentRunner().run(
     agent,
     courseAdvisorInputItems(input),

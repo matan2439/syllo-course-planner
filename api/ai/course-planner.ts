@@ -1,3 +1,4 @@
+import { assistantLocaleSchema, type AssistantLocale } from '../../shared/planner/conversation-wire';
 /**
  * POST /api/ai/course-planner
  *
@@ -131,6 +132,7 @@ const planContextSchema = z.object({
   .passthrough();
 
 const requestSchema = z.object({
+  locale: assistantLocaleSchema.optional(),
   message:        z.string().min(1, 'message is required').max(2000, 'message too long'),
   program_id:     z.string().min(1, 'program_id is required'),
   plan_context:   planContextSchema,
@@ -235,8 +237,8 @@ export function sendError(
 }
 
 /** Write mock text directly to the response (dev mode, no real model call). */
-async function sendMockStream(res: VercelResponse): Promise<void> {
-  const text =
+async function sendMockStream(res: VercelResponse, locale: AssistantLocale = 'he'): Promise<void> {
+  const text = locale === 'en' ? '[Development mode] Sample AI response — no real model provider is called.\nTest the interface flow without API cost.' :
     '[מצב פיתוח] תשובת AI לדוגמה — אין קריאה לספק מודל אמיתי.\n' +
     'ניתן לבדוק את זרימת ה-UI, ניהול מכסה וטיפול בשגיאות ללא עלויות API.';
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -385,7 +387,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const { message, program_id, plan_context, course_context, course_id, history, preferences, session_token } = parsed.data;
+  const { message, program_id, plan_context, course_context, course_id, history, preferences, session_token, locale } = parsed.data;
 
   console.log('[ai] request started — program_id:', program_id,
     '— session_token present:', !!session_token);
@@ -395,7 +397,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     console.log('[ai] dev mode active — bypass_quota:', isBypassQuota());
 
     if (isBypassQuota()) {
-      await sendMockStream(res);
+      await sendMockStream(res, locale);
       return;
     }
 
@@ -403,7 +405,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     if (!meter) return;
     await meter.deliver({ model: 'dev-mock' });
 
-    await sendMockStream(res);
+    await sendMockStream(res, locale);
     return;
   }
 
@@ -428,6 +430,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   try {
     const advisor = await streamCourseAdvisor({
       message,
+      ...(locale ? { locale } : {}),
       programId: program_id,
       planContext: plan_context as Record<string, unknown>,
       courseContext: course_context,
