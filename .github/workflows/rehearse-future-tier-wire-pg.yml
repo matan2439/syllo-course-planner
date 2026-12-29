@@ -1,0 +1,41 @@
+name: Offline future-tier wire independent PostgreSQL
+on:
+  pull_request:
+    branches: [review/future-tier-wire-claim-dec29]
+    paths:
+      - 'scripts/rehearsals/future_tier_wire_pg.ts'
+      - 'scripts/rehearsals/future_tier_wire_fixture.ts'
+      - 'scripts/rehearsals/future_tier_wire_contract.ts'
+      - '.github/workflows/rehearse-future-tier-wire-pg.yml'
+permissions:
+  contents: read
+jobs:
+  private-postgres-synthetic-wire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ed06ae8d1450844bf96dc3846d8d53a94d2ceff0
+          path: .rehearsal-deps/revenue-270
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 95395e09c37d89a8168af43ec8af8051f8ec1c17
+          path: .rehearsal-deps/wire-265
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/future_tier_wire_contract.ts scripts/rehearsals/future_tier_wire_pg.ts
+      - run: node --import tsx scripts/rehearsals/future_tier_wire_contract.ts .rehearsal-deps/revenue-270 .rehearsal-deps/wire-265
+      - name: Independent private PostgreSQL wire races, no DSN
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg="$(find /usr/lib/postgresql -type f -path '*/bin/postgres' | sort -V | tail -n1)"
+          test -x "$pg"
+          node --import tsx scripts/rehearsals/future_tier_wire_pg.ts "$(dirname "$pg")" .rehearsal-deps/revenue-270 .rehearsal-deps/wire-265
