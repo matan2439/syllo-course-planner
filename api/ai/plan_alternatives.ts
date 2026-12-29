@@ -22,7 +22,8 @@ import { createHash } from 'crypto';
 import type { PlanCandidate } from './candidate_set';
 import type { ConstraintModel } from './planner_types';
 import { placedCourseIds } from './planner_types';
-import { TOPIC_INTEREST_LABELS_HE } from './preference_elicitation';
+import type { AssistantLocale } from '../../shared/planner/conversation-wire';
+import { TOPIC_INTEREST_LABELS_HE, TOPIC_INTEREST_LABELS_EN } from './preference_elicitation';
 import { workloadOf as augmentedWorkloadOf } from './workload';
 import {
   planAxisScores, gradeAxisRankScore, marketAxisRankScore, axisWeightTier,
@@ -198,16 +199,18 @@ function workloadOf(
 }
 
 /** Human wording for an objective, used only when the plan actually leads on it. */
-function objectiveLabelHe(objectiveId: string, topicIds: readonly TopicId[]): string | undefined {
-  if (objectiveId === 'prefer_project_courses') return 'יותר קורסים פרויקטליים';
-  if (objectiveId === 'prefer_laboratory_courses') return 'יותר קורסים עם מעבדה';
+function objectiveLabelHe(objectiveId: string, topicIds: readonly TopicId[], locale: AssistantLocale): string | undefined {
+  const t = (he: string, en: string) => locale === 'en' ? en : he;
+  const topicLabels = locale === 'en' ? TOPIC_INTEREST_LABELS_EN : TOPIC_INTEREST_LABELS_HE;
+  if (objectiveId === 'prefer_project_courses') return t('יותר קורסים פרויקטליים', 'More project courses');
+  if (objectiveId === 'prefer_laboratory_courses') return t('יותר קורסים עם מעבדה', 'More laboratory courses');
   if (objectiveId === 'prefer_topic_alignment') {
-    const names = topicIds.map((t) => TOPIC_INTEREST_LABELS_HE[t]).filter(Boolean);
-    return names.length ? `יותר קורסים בתחום ${names.join(', ')}` : undefined;
+    const names = topicIds.map((t) => topicLabels[t]).filter(Boolean);
+    return names.length ? t(`יותר קורסים בתחום ${names.join(', ')}`, `More courses in ${names.join(', ')}`) : undefined;
   }
   if (objectiveId === 'avoid_topic_exposure') {
-    const names = topicIds.map((t) => TOPIC_INTEREST_LABELS_HE[t]).filter(Boolean);
-    return names.length ? `פחות חשיפה מוכחת לתחום ${names.join(', ')}` : undefined;
+    const names = topicIds.map((t) => topicLabels[t]).filter(Boolean);
+    return names.length ? t(`פחות חשיפה מוכחת לתחום ${names.join(', ')}`, `Less verified exposure to ${names.join(', ')}`) : undefined;
   }
   return undefined;
 }
@@ -226,7 +229,9 @@ function labelFor(
   objectiveIds: string[],
   topicIds: readonly TopicId[],
   used: Set<string>,
+  locale: AssistantLocale,
 ): string {
+  const ordinal = locale === 'en' ? `Alternative ${index + 1}` : `חלופה ${index + 1}`;
   const mine = scores[index] ?? [];
   const leads = objectiveIds
     .map((id, k) => ({ id, k }))
@@ -236,13 +241,13 @@ function labelFor(
     // label that does not distinguish is worse than a neutral one.
     .filter(({ k }) => mine[k] !== undefined && scores.every((other, j) => j === index || mine[k] > (other[k] ?? 0)));
 
-  const names = leads.map(({ id }) => objectiveLabelHe(id, topicIds)).filter((n): n is string => !!n);
+  const names = leads.map(({ id }) => objectiveLabelHe(id, topicIds, locale)).filter((n): n is string => !!n);
   const label = names.length === 1 ? names[0]
-    : names.length > 1 ? `שילוב: ${names.join(' ו')}`
-    : `חלופה ${index + 1}`;
+    : names.length > 1 ? locale === 'en' ? `Combination: ${names.join(' and ')}` : `שילוב: ${names.join(' ו')}`
+    : ordinal;
   // Last resort: never render the same headline twice. The factual differences
   // carry the real distinction in that case.
-  return used.has(label) ? `חלופה ${index + 1}` : label;
+  return used.has(label) ? ordinal : label;
 }
 
 /** Factual differences against the recommended plan — derived, never authored. */
@@ -250,24 +255,27 @@ function computeDifferences(
   candidate: PlanCandidate,
   recommended: PlanCandidate,
   model: ConstraintModel,
-  existingBySemester?: ReadonlyMap<string, readonly string[]>,
+  existingBySemester: ReadonlyMap<string, readonly string[]> | undefined,
+  locale: AssistantLocale,
 ): PlanDifference[] {
   if (candidate.id === recommended.id) return [];
   const diffs: PlanDifference[] = [];
   const mine = coursesOf(candidate);
   const theirs = coursesOf(recommended);
+  const t = (he: string, en: string) => locale === 'en' ? en : he;
   const name = (id: string) => model.profiles.get(id)?.name_he ?? id;
+  const display = (ids: string[]) => locale === 'en' ? ids.join(', ') : ids.map((c) => `${name(c)} (${c})`).join(', ');
 
   const added = mine.filter((c) => !theirs.includes(c));
   const removed = theirs.filter((c) => !mine.includes(c));
   if (added.length) diffs.push({
     kind: 'adds',
-    textHe: `כולל ${added.map((c) => `${name(c)} (${c})`).join(', ')}`,
+    textHe: t(`כולל ${display(added)}`, `Includes ${display(added)}`),
     courseIds: added,
   });
   if (removed.length) diffs.push({
     kind: 'removes',
-    textHe: `לא כולל ${removed.map((c) => `${name(c)} (${c})`).join(', ')}`,
+    textHe: t(`לא כולל ${display(removed)}`, `Excludes ${display(removed)}`),
     courseIds: removed,
   });
 
@@ -279,18 +287,18 @@ function computeDifferences(
     .filter((c) => periodOf(candidate, c) !== periodOf(recommended, c));
   if (moved.length) diffs.push({
     kind: 'moves',
-    textHe: `מיקום שונה בסמסטר: ${moved.map((c) => `${name(c)} (${c})`).join(', ')}`,
+    textHe: t(`מיקום שונה בסמסטר: ${display(moved)}`, `Different semester: ${display(moved)}`),
     courseIds: moved,
   });
 
   const a = workloadOf(candidate, model, existingBySemester);
   const b = workloadOf(recommended, model, existingBySemester);
   if (a.peakHours !== b.peakHours) {
-    const partialNote = a.partial || b.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : '';
-    diffs.push({ kind: 'peak_hours', textHe: `עומס שיא ${a.peakHours} ש״ש לעומת ${b.peakHours} ש״ש${partialNote}` });
+    const partialNote = a.partial || b.partial ? t(' (חלקי — חסרות שעות לחלק מהקורסים)', ' (partial: hours missing for some courses)') : '';
+    diffs.push({ kind: 'peak_hours', textHe: t(`עומס שיא ${a.peakHours} ש״ש לעומת ${b.peakHours} ש״ש${partialNote}`, `Peak load ${a.peakHours} weekly hours versus ${b.peakHours}${partialNote}`) });
   }
   if (a.activePeriods !== b.activePeriods) {
-    diffs.push({ kind: 'active_periods', textHe: `${a.activePeriods} סמסטרים פעילים לעומת ${b.activePeriods}` });
+    diffs.push({ kind: 'active_periods', textHe: t(`${a.activePeriods} סמסטרים פעילים לעומת ${b.activePeriods}`, `${a.activePeriods} active semesters versus ${b.activePeriods}`) });
   }
   return diffs;
 }
@@ -317,6 +325,7 @@ export interface BuildAlternativesInput {
    * order. The market note always carries the directional-estimate label.
    */
   axisWeights?: AxisWeights;
+  locale?: AssistantLocale;
 }
 
 /**
@@ -327,6 +336,9 @@ export interface BuildAlternativesInput {
  * choice would be dishonest.
  */
 export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAlternative[] {
+  const locale = input.locale ?? 'he';
+  const t = (he: string, en: string) => locale === 'en' ? en : he;
+  const disclaimer = t(MARKET_ESTIMATE_DISCLAIMER_HE, 'Directional estimate, not exact salary/job data');
   const max = Math.max(1, input.maxExposed ?? MAX_EXPOSED_ALTERNATIVES);
 
   // 1. Only legal, applyable, non-dominated, DISTINCT plans may be offered.
@@ -397,11 +409,11 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       const leads = ordered.every((other) => other.id === c.id
         || gradeScoreOf(other) === null || mine > gradeScoreOf(other)!);
       return leads && ordered.length > 1
-        ? { kind: 'grade_average', textHe: `דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים (ממוצע היסטורי משוקלל ${mine.toFixed(1)})` }
+        ? { kind: 'grade_average', textHe: t(`דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים (ממוצע היסטורי משוקלל ${mine.toFixed(1)})`, `Ranked first partly because you emphasized grade average (weighted historical average ${mine.toFixed(1)})`) }
         : null;
     }
     return recommendedGrade !== null && mine > recommendedGrade
-      ? { kind: 'grade_average', textHe: `בציר הממוצע שביקשת להדגיש היא מובילה (${mine.toFixed(1)} לעומת ${recommendedGrade.toFixed(1)} במומלצת), אבל הדירוג הכולל שקל גם את שאר האילוצים` }
+      ? { kind: 'grade_average', textHe: t(`בציר הממוצע שביקשת להדגיש היא מובילה (${mine.toFixed(1)} לעומת ${recommendedGrade.toFixed(1)} במומלצת), אבל הדירוג הכולל שקל גם את שאר האילוצים`, `Leads on your grade-average preference (${mine.toFixed(1)} versus ${recommendedGrade.toFixed(1)} for the recommendation), but overall ranking also considered other constraints`) }
       : null;
   };
 
@@ -415,7 +427,7 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
   const marketLevelHe = (c: PlanCandidate) => {
     const market = axisOf(c).market;
     return market.status === 'directional_estimate'
-      ? MARKET_DEMAND_LEVEL_LABELS_HE[market.level] : null;
+      ? (locale === 'en' ? { high: 'high', medium_high: 'medium-high', medium: 'medium' }[market.level] : MARKET_DEMAND_LEVEL_LABELS_HE[market.level]) : null;
   };
   const marketNoteFor = (c: PlanCandidate): PlanDifference | null => {
     if (marketTier === 'off') return null;
@@ -425,11 +437,11 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       const leads = ordered.every((other) => other.id === c.id
         || marketScoreOf(other) === null || mine > marketScoreOf(other)!);
       return leads && ordered.length > 1
-        ? { kind: 'market_demand', textHe: `דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכת ביקוש ${marketLevelHe(c)} — ${MARKET_ESTIMATE_DISCLAIMER_HE})` }
+        ? { kind: 'market_demand', textHe: t(`דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכת ביקוש ${marketLevelHe(c)} — ${MARKET_ESTIMATE_DISCLAIMER_HE})`, `Ranked first partly because you emphasized labor-market demand (estimated demand ${marketLevelHe(c)} — ${disclaimer})`) }
         : null;
     }
     return recommendedMarket !== null && mine > recommendedMarket
-      ? { kind: 'market_demand', textHe: `בציר שוק העבודה שביקשת להדגיש היא מובילה (הערכת ביקוש ${marketLevelHe(c)} לעומת ${marketLevelHe(recommended)} במומלצת — ${MARKET_ESTIMATE_DISCLAIMER_HE}), אבל הדירוג הכולל שקל גם את שאר האילוצים` }
+      ? { kind: 'market_demand', textHe: t(`בציר שוק העבודה שביקשת להדגיש היא מובילה (הערכת ביקוש ${marketLevelHe(c)} לעומת ${marketLevelHe(recommended)} במומלצת — ${MARKET_ESTIMATE_DISCLAIMER_HE}), אבל הדירוג הכולל שקל גם את שאר האילוצים`, `Leads on your labor-market preference (estimated demand ${marketLevelHe(c)} versus ${marketLevelHe(recommended)} for the recommendation — ${disclaimer}), but overall ranking also considered other constraints`) }
       : null;
   };
 
@@ -448,7 +460,7 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
       objectiveId: s.objectiveId, normalized: s.normalized,
     })),
     labelHe: (() => {
-      const label = labelFor(i, scores, input.objectiveIds, topicIds, usedLabels);
+      const label = labelFor(i, scores, input.objectiveIds, topicIds, usedLabels, locale);
       usedLabels.add(label);
       return label;
     })(),
@@ -460,15 +472,15 @@ export function buildPlanAlternatives(input: BuildAlternativesInput): PlanAltern
         [...new Set(coursesOf(c))]
           .map((id) => input.model.profiles.get(id))
           .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
-          .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
-        input.model.gatewayAssessmentTypes,
+          .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, courseId: p!.course_id, type: p!.gateway_assessment_type })),
+        input.model.gatewayAssessmentTypes, locale,
       );
       const marketNote = marketNoteFor(c);
       const diffs = [
         ...(note ? [note] : []),
         ...(marketNote ? [marketNote] : []),
         ...(gatewayText ? [{ kind: 'gateway_assessment' as const, textHe: gatewayText }] : []),
-        ...computeDifferences(c, recommended, input.model, input.existingBySemester),
+        ...computeDifferences(c, recommended, input.model, input.existingBySemester, locale),
       ];
       return { differences: diffs, differencesHe: diffs.map((d) => d.textHe) };
     })(),

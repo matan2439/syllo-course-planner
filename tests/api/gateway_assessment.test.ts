@@ -165,3 +165,11 @@ test('alternative cards carry the שער רוח assessment note', () => {
   const unknown = alternatives.find((a) => !a.recommended)!;
   expect(unknown.differencesHe.some((d) => d.includes('אין נתון הערכה'))).toBe(true);
 });
+
+test('English gateway note distinguishes verified paper and unknown assessment, using course code', () => {
+  expect(gatewayAssessmentNoteHe([
+    { nameHe: 'קורס מטלה', courseId: 'G-PAPER', type: 'paper' },
+    { nameHe: 'קורס לא ידוע', courseId: 'G-UNKNOWN', type: null },
+  ], ['paper'], 'en')).toBe('Gateway courses: G-PAPER — Paper/project without a final exam, as you chose; G-UNKNOWN — No assessment data, so no assessment type was assumed.');
+  expect(gatewayAssessmentNoteHe([{ nameHe: 'שם מקורי', type: null }], undefined, 'en')).toContain('Original: שם מקורי');
+});

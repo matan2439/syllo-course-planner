@@ -143,3 +143,27 @@ test('non-recommended grade leader is named honestly, without claiming it should
   expect(leader.differencesHe[0]).toContain('בציר הממוצע שביקשת להדגיש היא מובילה')
   expect(leader.differencesHe[0]).toContain('הדירוג הכולל שקל גם את שאר האילוצים')
 })
+
+test('English alternatives keep the same identities, scores and ranking while localizing factual notes', () => {
+  const input = alternativesInput({ gradeAverage: 0.9 })
+  const en = buildPlanAlternatives({ ...input, locale: 'en' })
+  const he = buildPlanAlternatives(input)
+  expect(en.map(a => [a.candidateId,a.recommended,a.semesters,a.axisScores])).toEqual(he.map(a => [a.candidateId,a.recommended,a.semesters,a.axisScores]))
+  expect(en[0].labelHe).toBe('Alternative 1')
+  expect(en[0].differencesHe[0]).toContain('weighted historical average 93.0')
+  expect(en[1].differencesHe).toEqual(expect.arrayContaining(['Includes HARD', 'Excludes EASY']))
+  expect(en.flatMap(a => a.differencesHe).join(' ')).not.toMatch(/[א-ת]/)
+})
+
+test('English market ranking retains the directional disclaimer and axis identity', () => {
+  const input = { ...alternativesInput(), axisWeights: { marketDemand: 0.9 },
+    model: { profiles: new Map([
+      ['EASY', { ...profile(93), syllabus_summary_he: 'robotics' }],
+      ['HARD', { ...profile(76), syllabus_summary_he: 'manufacturing' }],
+    ]) } as any }
+  const en = buildPlanAlternatives({ ...input, locale: 'en' })
+  const he = buildPlanAlternatives(input)
+  expect(en.map(a => [a.candidateId, a.axisScores])).toEqual(he.map(a => [a.candidateId, a.axisScores]))
+  expect(en[0].differencesHe.join(' ')).toContain('estimated demand high')
+  expect(en[0].differencesHe.join(' ')).toContain('Directional estimate, not exact salary/job data')
+})

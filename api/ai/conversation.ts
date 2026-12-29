@@ -420,8 +420,9 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             planContext: session.academicStatusChanged ? session.input.planContext : context,
             profile: session.planning.profile as unknown as Record<string, unknown>,
           },
+          locale,
         );
-        const historyNotice = unknownHistoryNoticeHe(effectivePersonal);
+        const historyNotice = unknownHistoryNoticeHe(effectivePersonal, locale);
         return {
           ...(recorded.length ? { recorded_he: recorded } : {}),
           ...(historyNotice ? { history_notice_he: historyNotice } : {}),
@@ -690,15 +691,15 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
         non_dominated: true,
         composed_utility: 0,
         objective_scores: [],
-        label_he: 'הצעת העוזר',
+        label_he: t('הצעת העוזר', 'Assistant recommendation'),
         // Truthful grade-emphasis note: only when the stated weight actually
         // changed the candidate order in the agent's last build_plan search.
         differences_he: [
           ...(session.candidateSet?.axisRanking?.orderChangedByGrade
-            ? ['דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים']
+            ? [t('דורגה ראשונה גם כי ביקשת דגש על ממוצע הציונים', 'Ranked first partly because you emphasized grade average')]
             : []),
           ...(session.candidateSet?.axisRanking?.orderChangedByMarket
-            ? ['דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכה כיוונית — לא נתון שכר/משרות מדויק)']
+            ? [t('דורגה ראשונה גם כי ביקשת דגש על ביקוש בשוק העבודה (הערכה כיוונית — לא נתון שכר/משרות מדויק)', 'Ranked first partly because you emphasized labor-market demand (directional estimate, not exact salary/job data)')]
             : []),
           // שער רוח assessment note on the recommended card: verified paper
           // preference explained; unknown = "אין נתון הערכה", never guessed.
@@ -707,8 +708,8 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
               [...new Set(agentSemesters.flatMap((s) => s.courseIds))]
                 .map((id) => model.profiles.get(id))
                 .filter((p) => p?.category_id === GATEWAY_CATEGORY_ID)
-                .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, type: p!.gateway_assessment_type })),
-              model.gatewayAssessmentTypes,
+                .map((p) => ({ nameHe: p!.name_he ?? p!.course_id, courseId: p!.course_id, type: p!.gateway_assessment_type })),
+              model.gatewayAssessmentTypes, locale,
             );
             return gatewayText ? [gatewayText] : [];
           })(),
@@ -739,6 +740,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
             objectiveIds: [],
             existingBySemester: existingBasisFor(agentSemesters),
             axisWeights: axisWeightsFromObjectives(session.planning.profile.objectives),
+            locale,
           }), session.alternativeWindow());
           const extras = exposed
             .map((alternative: PlanAlternative) => {

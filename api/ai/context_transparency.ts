@@ -15,6 +15,7 @@
  * semester-distribution policy is a real student choice stored under an
  * internal key, so it is named by its effect.
  */
+import type { AssistantLocale } from '../../shared/planner/conversation-wire';
 import { resolveCompletedCourseKnowledge } from './academic_status_knowledge';
 
 type JsonRecord = Record<string, unknown>;
@@ -73,6 +74,28 @@ const MARKET_PREFERENCE_LABELS_HE: Record<string, string> = {
   none: 'בלי שיקול שוק עבודה',
 };
 
+const FOCUS_AREA_LABELS_EN: Record<string, string> = {
+  strength_analysis: 'Strength analysis', finite_elements: 'Finite elements', mechanical_design: 'Mechanical design',
+  heat_transfer: 'Heat transfer', thermal_systems: 'Thermal systems', fluids: 'Fluid mechanics',
+  control_systems: 'Control systems', manufacturing: 'Manufacturing', materials: 'Materials',
+  biomechanics: 'Biomechanics', energy: 'Energy', robotics: 'Robotics', general: 'General',
+  communications: 'Communications', signal_processing: 'Signal processing', ml_ai: 'Machine learning and AI',
+  circuits_electronics: 'Circuits and electronics', electromagnetics: 'Electromagnetics', vlsi: 'VLSI',
+  optics_photonics: 'Optics and photonics', bioelectronics: 'Bioelectronics', quantum_engineering: 'Quantum engineering',
+  energy_power: 'Energy and power', computer_systems: 'Computer systems', algorithms: 'Algorithms',
+  data_structures: 'Data structures', theory_of_computation: 'Theory of computation',
+  software_engineering: 'Software engineering', compilers: 'Compilers', mathematics: 'Mathematics',
+  probability_statistics: 'Probability and statistics',
+};
+const OBJECTIVE_LABELS_EN: Record<string, string> = {
+  specialization: 'Specialization', degree_progress: 'Degree progress', load_balance: 'Load balance',
+  campus_days: 'Campus days', free_days: 'Free days', grade_average: 'Grade average', market_demand: 'Labor-market demand',
+};
+const MARKET_PREFERENCE_LABELS_EN: Record<string, string> = {
+  open_jobs: 'Open jobs', salary: 'Salary', both: 'Open jobs and salary', none: 'No labor-market preference',
+};
+const DAY_LABELS_EN: Record<string,string> = { א: 'Sunday', ב: 'Monday', ג: 'Tuesday', ד: 'Wednesday', ה: 'Thursday', ו: 'Friday', ש: 'Saturday' };
+
 function courseIdsOf(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   const ids: string[] = [];
@@ -90,8 +113,8 @@ function stringsOf(value: unknown): string[] {
 }
 
 /** Few courses are named (the UI expands ids to names); many are counted. */
-function courseListHe(ids: readonly string[]): string {
-  return ids.length <= 4 ? ids.join(', ') : `${ids.length} קורסים`;
+function courseListHe(ids: readonly string[], locale: AssistantLocale): string {
+  return ids.length <= 4 ? ids.join(', ') : locale === 'en' ? `${ids.length} courses` : `${ids.length} קורסים`;
 }
 
 function diff(before: readonly string[], after: readonly string[]): { added: string[]; removed: string[] } {
@@ -119,7 +142,9 @@ export interface ContextSnapshot {
  * student's saved context — empty when nothing user-meaningful changed.
  * Every line starts with "נרשם:" so the UI can render them as receipts.
  */
-export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSnapshot): string[] {
+export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSnapshot, locale: AssistantLocale = 'he'): string[] {
+  const t = (he: string, en: string) => locale === 'en' ? en : he;
+  const original = (value: string) => /[א-ת]/.test(value) ? `Original: ${value}` : value;
   const lines: string[] = [];
   const push = (line: string) => lines.push(line.slice(0, MAX_LINE_CHARS));
 
@@ -127,60 +152,60 @@ export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSn
   const completedBefore = courseIdsOf(before.personalStatus?.completed);
   const completedAfter = courseIdsOf(after.personalStatus?.completed);
   const completed = diff(completedBefore, completedAfter);
-  if (completed.added.length) push(`נרשם: השלמת ${courseListHe(completed.added)}`);
-  if (completed.removed.length) push(`נרשם: בוטל רישום ההשלמה של ${courseListHe(completed.removed)}`);
+  if (completed.added.length) push(t(`נרשם: השלמת ${courseListHe(completed.added, locale)}`, `Recorded: Completed ${courseListHe(completed.added, locale)}`));
+  if (completed.removed.length) push(t(`נרשם: בוטל רישום ההשלמה של ${courseListHe(completed.removed, locale)}`, `Recorded: Removed completion of ${courseListHe(completed.removed, locale)}`));
   const knowledgeBefore = resolveCompletedCourseKnowledge(before.personalStatus).kind;
   const knowledgeAfter = resolveCompletedCourseKnowledge(after.personalStatus).kind;
   if (knowledgeBefore === 'unknown' && knowledgeAfter !== 'unknown' && !completed.added.length && !completed.removed.length) {
     push(completedAfter.length
-      ? `נרשם: רשימת הקורסים שהושלמו אושרה (${completedAfter.length} קורסים)`
-      : 'נרשם: לא הושלמו קורסים עד כה');
+      ? t(`נרשם: רשימת הקורסים שהושלמו אושרה (${completedAfter.length} קורסים)`, `Recorded: Completed-course list confirmed (${completedAfter.length} courses)`)
+      : t('נרשם: לא הושלמו קורסים עד כה', 'Recorded: No completed courses yet'));
   }
   const creditBefore = knownCompletedHours(before.planContext);
   const creditAfter = knownCompletedHours(after.planContext);
   if (creditAfter !== undefined && creditAfter !== (creditBefore ?? 0)) {
-    push(`נרשם: זיכוי השעות מקורסים שהושלמו עודכן ל־${creditAfter} שעות${creditBefore ? ` (היה ${creditBefore})` : ''} — לכן סך שעות התואר עשוי להשתנות`);
+    push(t(`נרשם: זיכוי השעות מקורסים שהושלמו עודכן ל־${creditAfter} שעות${creditBefore ? ` (היה ${creditBefore})` : ''} — לכן סך שעות התואר עשוי להשתנות`, `Recorded: Completed-course credit updated to ${creditAfter} hours${creditBefore ? ` (was ${creditBefore})` : ''}; total degree hours may change`));
   }
   const current = diff(
     courseIdsOf(before.personalStatus?.currently_taking),
     courseIdsOf(after.personalStatus?.currently_taking),
   );
-  if (current.added.length) push(`נרשם: לומד/ת כעת ${courseListHe(current.added)}`);
-  if (current.removed.length) push(`נרשם: כבר לא לומד/ת כעת ${courseListHe(current.removed)}`);
+  if (current.added.length) push(t(`נרשם: לומד/ת כעת ${courseListHe(current.added, locale)}`, `Recorded: Currently taking ${courseListHe(current.added, locale)}`));
+  if (current.removed.length) push(t(`נרשם: כבר לא לומד/ת כעת ${courseListHe(current.removed, locale)}`, `Recorded: No longer taking ${courseListHe(current.removed, locale)}`));
 
   // ── Preferences ──────────────────────────────────────────────────────────
   const prefsBefore = before.preferences ?? {};
   const prefsAfter = after.preferences ?? {};
   const wanted = diff(courseIdsOf(prefsBefore.wanted_course_ids), courseIdsOf(prefsAfter.wanted_course_ids));
-  if (wanted.added.length) push(`נרשם: העדפה לכלול את ${courseListHe(wanted.added)}`);
-  if (wanted.removed.length) push(`נרשם: בוטלה ההעדפה לכלול את ${courseListHe(wanted.removed)}`);
+  if (wanted.added.length) push(t(`נרשם: העדפה לכלול את ${courseListHe(wanted.added, locale)}`, `Recorded: Prefer to include ${courseListHe(wanted.added, locale)}`));
+  if (wanted.removed.length) push(t(`נרשם: בוטלה ההעדפה לכלול את ${courseListHe(wanted.removed, locale)}`, `Recorded: Removed preference to include ${courseListHe(wanted.removed, locale)}`));
   const avoided = diff(courseIdsOf(prefsBefore.disallowed_course_ids), courseIdsOf(prefsAfter.disallowed_course_ids));
-  if (avoided.added.length) push(`נרשם: העדפה להימנע מ־${courseListHe(avoided.added)}`);
-  if (avoided.removed.length) push(`נרשם: בוטלה ההעדפה להימנע מ־${courseListHe(avoided.removed)}`);
+  if (avoided.added.length) push(t(`נרשם: העדפה להימנע מ־${courseListHe(avoided.added, locale)}`, `Recorded: Prefer to avoid ${courseListHe(avoided.added, locale)}`));
+  if (avoided.removed.length) push(t(`נרשם: בוטלה ההעדפה להימנע מ־${courseListHe(avoided.removed, locale)}`, `Recorded: Removed preference to avoid ${courseListHe(avoided.removed, locale)}`));
   if (!avoided.added.length && !avoided.removed.length
     && prefsBefore.disallowed_course_ids === undefined && Array.isArray(prefsAfter.disallowed_course_ids)
     && prefsAfter.disallowed_course_ids.length === 0) {
-    push('נרשם: לא צוינו קורסים להימנע מהם');
+    push(t('נרשם: לא צוינו קורסים להימנע מהם', 'Recorded: No courses to avoid'));
   }
   if (typeof prefsAfter.max_weekly_hours === 'number' && prefsAfter.max_weekly_hours !== prefsBefore.max_weekly_hours) {
-    push(`נרשם: מגבלת עומס של עד ${prefsAfter.max_weekly_hours} שעות שבועיות`);
+    push(t(`נרשם: מגבלת עומס של עד ${prefsAfter.max_weekly_hours} שעות שבועיות`, `Recorded: Weekly limit of ${prefsAfter.max_weekly_hours} hours`));
   }
   const focusBefore = stringsOf(prefsBefore.focus_areas);
   const focusAfter = stringsOf(prefsAfter.focus_areas);
   if (JSON.stringify(focusBefore) !== JSON.stringify(focusAfter) && focusAfter.length) {
-    push(`נרשם: תחומי עניין — ${focusAfter.map((area) => FOCUS_AREA_LABELS_HE[area] ?? area).join(', ')}`);
+    push(t(`נרשם: תחומי עניין — ${focusAfter.map((area) => FOCUS_AREA_LABELS_HE[area] ?? area).join(', ')}`, `Recorded: Interests — ${focusAfter.map((area) => original(FOCUS_AREA_LABELS_EN[area] ?? area)).join(', ')}`));
   }
   const freeBefore = stringsOf(prefsBefore.free_days);
   const freeAfter = stringsOf(prefsAfter.free_days);
   if (JSON.stringify(freeBefore) !== JSON.stringify(freeAfter)) {
-    push(freeAfter.length ? `נרשם: ימים פנויים — ${freeAfter.join(', ')}` : 'נרשם: בוטלו הימים הפנויים');
+    push(freeAfter.length ? t(`נרשם: ימים פנויים — ${freeAfter.join(', ')}`, `Recorded: Free days — ${freeAfter.map((day) => DAY_LABELS_EN[day] ?? original(day)).join(', ')}`) : t('נרשם: בוטלו הימים הפנויים', 'Recorded: Free days cleared'));
   }
   const distribution = prefsAfter.__planner_distribution_policy;
   if (distribution !== prefsBefore.__planner_distribution_policy
     && (distribution === 'balanced' || distribution === 'compact')) {
     push(distribution === 'balanced'
-      ? 'נרשם: העדפה לפיזור מאוזן של העומס בין הסמסטרים'
-      : 'נרשם: העדפה לרכז את הלימודים בפחות סמסטרים');
+      ? t('נרשם: העדפה לפיזור מאוזן של העומס בין הסמסטרים', 'Recorded: Prefer balanced semester workloads')
+      : t('נרשם: העדפה לרכז את הלימודים בפחות סמסטרים', 'Recorded: Prefer fewer semesters'));
   }
   // Any other user-facing preference key that changed gets one generic line —
   // the key name itself is internal and never shown.
@@ -190,7 +215,7 @@ export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSn
   const otherChanged = [...new Set([...Object.keys(prefsBefore), ...Object.keys(prefsAfter)])]
     .some((key) => !namedKeys.has(key) && !key.startsWith('__')
       && JSON.stringify(prefsBefore[key]) !== JSON.stringify(prefsAfter[key]));
-  if (otherChanged) push('נרשם: עדכון העדפות התכנון');
+  if (otherChanged) push(t('נרשם: עדכון העדפות התכנון', 'Recorded: Updated planning preferences'));
 
   // ── Planning-session profile ─────────────────────────────────────────────
   const profileBefore = before.profile ?? {};
@@ -203,7 +228,7 @@ export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSn
   for (const id of Object.keys(OBJECTIVE_LABELS_HE)) {
     const weight = weightOf(profileAfter, id);
     if (weight !== undefined && weight !== weightOf(profileBefore, id)) {
-      push(`נרשם: משקל ״${OBJECTIVE_LABELS_HE[id]}״ בתכנון עודכן ל־${Math.round(weight * 100)}%`);
+      push(t(`נרשם: משקל ״${OBJECTIVE_LABELS_HE[id]}״ בתכנון עודכן ל־${Math.round(weight * 100)}%`, `Recorded: "${OBJECTIVE_LABELS_EN[id]}" planning weight updated to ${Math.round(weight * 100)}%`));
     }
   }
   const directionLabels = (profile: JsonRecord): string[] => (Array.isArray(profile.directions)
@@ -211,12 +236,12 @@ export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSn
     : []);
   const directionsAfter = directionLabels(profileAfter);
   if (JSON.stringify(directionLabels(profileBefore)) !== JSON.stringify(directionsAfter) && directionsAfter.length) {
-    push(`נרשם: כיוון התמחות — ${directionsAfter.join(', ')}`);
+    push(t(`נרשם: כיוון התמחות — ${directionsAfter.join(', ')}`, `Recorded: Specialization direction — ${directionsAfter.map(original).join(', ')}`));
   }
   const marketAfter = profileAfter.market_preference;
   if (typeof marketAfter === 'string' && marketAfter !== profileBefore.market_preference
     && MARKET_PREFERENCE_LABELS_HE[marketAfter]) {
-    push(`נרשם: שיקול שוק העבודה — ${MARKET_PREFERENCE_LABELS_HE[marketAfter]}`);
+    push(t(`נרשם: שיקול שוק העבודה — ${MARKET_PREFERENCE_LABELS_HE[marketAfter]}`, `Recorded: Labor-market preference — ${MARKET_PREFERENCE_LABELS_EN[marketAfter]}`));
   }
 
   return [...new Set(lines)].slice(0, MAX_RECORDED_LINES);
@@ -227,9 +252,15 @@ export function recordedContextLinesHe(before: ContextSnapshot, after: ContextSn
  * completed-course history. Undefined when the history is known (including
  * an explicit "none"), so a confirmed student is never nagged.
  */
-export function unknownHistoryNoticeHe(personalStatus: JsonRecord | undefined): string | undefined {
+export function unknownHistoryNoticeHe(personalStatus: JsonRecord | undefined, locale: AssistantLocale = 'he'): string | undefined {
   if (resolveCompletedCourseKnowledge(personalStatus).kind !== 'unknown') return undefined;
   const recorded = courseIdsOf(personalStatus?.completed).length;
+  if (locale === 'en') {
+    const assumption = recorded > 0
+      ? `Completed-course history is only partly known (${recorded} courses recorded as completed, but the list is unconfirmed), so planning assumes no additional completions`
+      : 'Completed-course history is unknown, so planning assumes no completions beyond the board';
+    return `Note: ${assumption}. Completing this information may change degree hours, prerequisite checks, and suggested courses.`;
+  }
   const assumption = recorded > 0
     ? `היסטוריית הקורסים שהושלמו ידועה רק חלקית (${recorded} קורסים רשומים כמושלמים, אך לא ידוע אם הרשימה מלאה), ולכן התכנון מניח שאין קורסים מושלמים נוספים מעבר לרשומים`
     : 'היסטוריית הקורסים שהושלמו עדיין לא ידועה לנו, ולכן התכנון מניח שלא הושלמו קורסים מעבר למה שכבר מופיע בלוח';
