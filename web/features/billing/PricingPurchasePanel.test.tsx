@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import PricingPurchasePanel from './PricingPurchasePanel'
 import { useAuth } from '../auth/AuthProvider'
+import { LocaleProvider, useLocale } from '../locale/LocaleProvider'
 import { BUY_CREDITS_EVENT, OPEN_ACCOUNT_EVENT } from './ai_access'
 
 jest.mock('../auth/AuthProvider', () => ({ useAuth: jest.fn() }))
@@ -87,4 +88,44 @@ test('payment links require explicit resume for signed-in owner, and do not crea
     expect(resume.cb.mock.calls[0][0].detail).toBe(id)
     expect(buy.cb).not.toHaveBeenCalled()
   }finally{resume.cleanup();buy.cleanup();window.history.replaceState(null,'','/')}
+})
+
+
+test('packages differ only in response balance, with transparent base unit costs and practical fit',async()=>{
+  mockPackages({...live,packages:[]})
+  render(<PricingPurchasePanel/>)
+  await screen.findByText('הרכישה עדיין אינה זמינה.')
+  expect(screen.getByText(/אותו עוזר AI בכל החבילות/)).toBeVisible()
+  const cards=screen.getAllByRole('article')
+  expect(cards).toHaveLength(3)
+  for (const [i,price,count,unit] of [[0,'$6.99','10 תשובות AI','$0.70'],[1,'$9.99','15 תשובות AI','$0.67'],[2,'$12.99','20 תשובות AI','$0.65']] as const) {
+    const card=within(cards[i])
+    expect(card.getByText(price)).toBeVisible()
+    expect(card.getByText(count)).toBeVisible()
+    expect(card.getByText(unit)).toBeVisible()
+    expect(card.getByText('לא זמין לרכישה כרגע')).toBeVisible()
+  }
+  expect(screen.getByText(/אינן מבטיחות תוצאה/)).toBeVisible()
+})
+
+function SwitchLocale() {
+  const {setLocale}=useLocale()
+  return <button onClick={()=>setLocale('en')}>Switch language</button>
+}
+test('English package details and status fully switch together, without changing entitlements',async()=>{
+  mockPackages({...live,packages:[]})
+  try {
+    render(<LocaleProvider><SwitchLocale/><PricingPurchasePanel/></LocaleProvider>)
+    await screen.findByText('הרכישה עדיין אינה זמינה.')
+    fireEvent.click(screen.getByRole('button',{name:'Switch language'}))
+    await screen.findByText('Purchases are not available yet.')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(screen.getByText('Same AI assistant in every package; only the response balance differs.')).toBeVisible()
+    expect(screen.getAllByText('Not available yet')).toHaveLength(3)
+    expect(screen.getByText('10 AI responses')).toBeVisible()
+    expect(screen.getByText('15 AI responses')).toBeVisible()
+    expect(screen.getByText('20 AI responses')).toBeVisible()
+    expect(screen.queryByText('תכנון ממוקד')).toBeNull()
+    expect(screen.getByText(/Examples illustrate possible uses/)).toBeVisible()
+  }finally{localStorage.clear();document.documentElement.dir='rtl';document.documentElement.lang='he'}
 })
