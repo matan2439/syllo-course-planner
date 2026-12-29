@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnHeader from './SemesterColumnHeader'
 import AnnualCourseBand from './AnnualCourseBand'
@@ -61,6 +61,17 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
   onRequestAddCourse?: (semesterId: string) => void
 }) {
   const { t, locale } = useLocale()
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const moveSemester = (direction: number) => {
+    const scroller = scrollRef.current
+    if (!scroller) return
+    const columns = Array.from(scroller.querySelectorAll<HTMLElement>('[data-mobile-semester-heading]'))
+    const rtl = getComputedStyle(scroller).direction === 'rtl'
+    const viewport = scroller.getBoundingClientRect()
+    const distance = (column: HTMLElement) => Math.abs((rtl ? column.getBoundingClientRect().right : column.getBoundingClientRect().left) - (rtl ? viewport.right : viewport.left))
+    const nearest = columns.reduce((best, column, index) => distance(column) < distance(columns[best]) ? index : best, 0)
+    columns[Math.max(0, Math.min(columns.length - 1, nearest + direction))]?.scrollIntoView?.({ block: 'nearest', inline: 'start' })
+  }
   if (board.semesters.length === 0) {
     return <EmptyState>{t('נתוני הלוח לתוכנית זו עדיין לא זמינים כאן', 'Board data for this program is not available yet')}</EmptyState>
   }
@@ -87,7 +98,7 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
             {pair.semesters.map((s, j) => {
               const isLastOverall = pair.start + j === board.semesters.length - 1
               return (
-                <div key={`${s.id}-header`} style={{ gridColumn: j + 1, gridRow: 1 }} className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
+                <div data-mobile-semester-heading key={`${s.id}-header`} style={{ gridColumn: j + 1, gridRow: 1 }} className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
                   <SemesterColumnHeader
                     semester={s}
                     onRemove={!readOnly && onRemoveSemester && removableSemesterIds?.has(s.id) && !mutationPending
@@ -154,12 +165,13 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
       </div>
     )}
     {board.semesters.length > 1 && (
-      <p className="planner-board-scroll-hint">
-        <span aria-hidden="true">⇄</span>
-        {t('החליקו לצדדים כדי לעבור בין הסמסטרים', 'Swipe sideways to move between semesters')}
-      </p>
+      <div className="planner-board-scroll-hint">
+        <button type="button" aria-label={t('סמסטר קודם', 'Previous semester')} onClick={() => moveSemester(-1)}>{t('הקודם', 'Previous')}</button>
+        <span>{t('סמסטרים', 'Semesters')}</span>
+        <button type="button" aria-label={t('סמסטר הבא', 'Next semester')} onClick={() => moveSemester(1)}>{t('הבא', 'Next')}</button>
+      </div>
     )}
-    <div className="planner-board-scroll overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+    <div ref={scrollRef} className="planner-board-scroll overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
     <div
       role="list"
       aria-label={t('לוח סמסטרים', 'Semester board')}
