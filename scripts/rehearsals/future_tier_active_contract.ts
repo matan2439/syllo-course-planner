@@ -67,12 +67,12 @@ async function main(){
  await assert.rejects(()=>settleBoundQuoteDraft(db.sql,f.quote,f.selection,f.operationId,true),/active lifecycle settlement/);
  await assert.rejects(()=>settleBoundQuoteDraft(db.sql,f.quote,f.selection,f.operationId,false),/active lifecycle settlement/);
  const visible:string[]=[],progress=['Checking course context'];
- const a=await stage(f,1);assert.equal(a.tool.name,'course_lookup');assert.deepEqual(visible,[]);
+ const a=await stage(f,1);assert.equal(a.tool.name,'course_lookup');assert.equal(visible.length,0);
  await counts(f,2,0,'open');
  assert.equal(await advance({...f,runId:randomUUID()},'open'),'denied');
  progress.push('Checking tool result');const b=await stage({...f,attemptId:randomUUID()},2);
  const answer=a.text+'\n'+b.text,hash=digest(answer);
- await counts(f,2,0,'open');assert.deepEqual(visible,[]);assert.deepEqual(progress,['Checking course context','Checking tool result']);
+ await counts(f,2,0,'open');assert.equal(visible.length,0);assert.deepEqual(progress,['Checking course context','Checking tool result']);
  assert.equal(await expense(f),485056000);
  assert.equal(await advance(f,'ready',hash),'ready_no_debit');await counts(f,2,0,'ready');
  assert.ok((await db.one<any>('SELECT closed_at FROM provider_reply_budgets WHERE operation_id=$1',[f.operationId])).closed_at);
