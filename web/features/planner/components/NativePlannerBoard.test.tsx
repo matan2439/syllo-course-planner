@@ -700,12 +700,60 @@ test('an empty semester offers an add-course CTA that reports its semester', () 
   render(<NativePlannerBoard board={vmFromPayload(BOARD)} onRequestAddCourse={onRequestAddCourse} />)
   fireEvent.click(screen.getByRole('button', { name: 'הוספת קורס לשנה ג׳ — סמסטר ב׳' }))
   expect(onRequestAddCourse).toHaveBeenCalledWith('year_3_semester_b')
-  // Explicit phone navigation accompanies the swipeable board (CSS hides it wider).
-  expect(screen.getByRole('button', { name: 'סמסטר קודם' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'סמסטר הבא' })).toBeInTheDocument()
 })
 
 test('a read-only board shows no add-course CTA', () => {
   render(<NativePlannerBoard board={vmFromPayload(BOARD)} readOnly onRequestAddCourse={jest.fn()} />)
   expect(screen.queryByRole('button', { name: /הוספת קורס/ })).toBeNull()
+})
+
+test('mobile: all actual semester tiles summarize known hours and open the exact editable semester, then restore focus', () => {
+  const prior = window.matchMedia
+  Object.defineProperty(window, 'matchMedia', { configurable: true, value: jest.fn().mockReturnValue({ matches: true }) })
+  try {
+    const onRemove = jest.fn(), onAdd = jest.fn(), onEdit = jest.fn()
+    const early = vmFromPayload({ ...BOARD, semesters: [
+      { semester_id: 'year_1_semester_a', courses: [{ course_id: 'EARLY', name_he: 'מוקדם', weekly_hours: null, course_type: 'mandatory' }] },
+      { semester_id: 'year_1_semester_b', courses: [] },
+    ] })
+    const { container } = render(<NativePlannerBoard board={vmFromPayload(BOARD)} onRemoveCourse={onRemove} onRequestAddCourse={onAdd}
+      companion={{ placement: 'before', node: <NativePlannerBoard board={early} chrome={false} readOnly onEditWindow={onEdit} /> }} />)
+    const tiles = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-semester-tile]'))
+    expect(tiles.map(t => t.dataset.semesterTile)).toEqual(['year_1_semester_a','year_1_semester_b','year_3_semester_a','year_3_semester_b'])
+    expect(tiles[0]).toHaveTextContent('—')
+    expect(tiles[2]).toHaveTextContent('3.5')
+    fireEvent.click(tiles[2])
+    expect(screen.getByRole('region', {name:'שנה ג׳ — סמסטר א׳'})).toBeVisible()
+    expect(screen.queryByRole('region', {name:'שנה ג׳ — סמסטר ב׳'})).toBeNull()
+    expect(screen.getByRole('button', { name: 'הסר קורס לדוגמה מהלוח' })).toBeVisible()
+    expect(onRemove).not.toHaveBeenCalled()
+    expect(onAdd).not.toHaveBeenCalled()
+    const back = screen.getByRole('button', {name: /כל הסמסטרים/})
+    expect(back).toHaveFocus()
+    fireEvent.click(back)
+    expect(container.querySelector('[data-semester-tile="year_3_semester_a"]')).toHaveFocus()
+    fireEvent.click(container.querySelector('[data-semester-tile="year_1_semester_a"]')!)
+    expect(screen.getByRole('region', {name:'שנה א׳ — סמסטר א׳'})).toBeVisible()
+    expect(screen.queryByRole('button', {name:/הסר מוקדם/})).toBeNull()
+    expect(onEdit).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', {name:'עריכת השנים האלה'}))
+    expect(onEdit).toHaveBeenCalledTimes(1)
+    expect(onRemove).not.toHaveBeenCalled()
+    expect(onAdd).not.toHaveBeenCalled()
+  } finally {
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: prior })
+  }
+})
+
+test('mobile tile preserves warnings alongside projected status', () => {
+  const prior = window.matchMedia
+  Object.defineProperty(window, 'matchMedia', { configurable: true, value: jest.fn().mockReturnValue({ matches: true }) })
+  try {
+    const board = vmFromPayload(BOARD)
+    board.semesters[0].warnings = ['אזהרה']
+    const { container } = render(<NativePlannerBoard board={board} projectedSemesterIds={new Set([board.semesters[0].id])} />)
+    expect(container.querySelector('[data-semester-tile]')).toHaveTextContent('אזהרות · צפי')
+  } finally {
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: prior })
+  }
 })
