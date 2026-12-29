@@ -157,9 +157,9 @@ export default function CurrentPlanSection({
   const badge = <span data-highlight-id="progress" className="inline-flex"><ProgressBadge requirements={requirements} completedHours={completedHours} categoryProgress={categoryProgress} quotaBreakdown={quotaBreakdown} /></span>
   return (
     <section aria-label={t('התוכנית הנוכחית', 'Current plan')}>
-      <div className="mb-3 flex items-baseline justify-between gap-2">
+      <div className="planner-current-heading mb-3 flex items-baseline justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-bold tracking-tight">{t('התוכנית הנוכחית', 'Current plan')}</h2>
+          <h2 className="planner-current-title text-sm font-bold tracking-tight">{t('התוכנית הנוכחית', 'Current plan')}</h2>
           {progressSlot ? createPortal(badge, progressSlot) : badge}
         </div>
         {previewBoard && <span className="text-xs text-[var(--text-muted)]">{t('תצוגה מקדימה של ההצעה: הקורסים שלכם נשארים במקומם, וההצעה מסומנת עליהם — דבר לא משתנה עד לאישור מפורש', 'Preview: your courses stay where they are and the proposal is marked on top — nothing changes until you approve')}</span>}

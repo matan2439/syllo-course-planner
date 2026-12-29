@@ -6,6 +6,8 @@ import type { DegreeRule } from '../../../../shared/planner/degree-rules'
 import type { RequirementsVM } from '../../../lib/requirements'
 import NativePlannerJourney, { type ManualAddIntent } from './NativePlannerJourney'
 import CompanionWindowBoard from './CompanionWindowBoard'
+import { MOBILE_OVERVIEW_EVENT } from './NativePlannerBoard'
+import { useCompactPlanner } from '../hooks/use-compact-planner'
 import { CLOSE_PANELS_EVENT } from '../../billing/ai_access'
 import { AccountPanel, OPEN_PROFILE_EVENT } from '../../auth/AccountButton'
 import ProfileIdentityCard from '../../auth/ProfileIdentityCard'
@@ -89,6 +91,8 @@ export default function UnifiedPlannerWorkspace({
   degreeRequirements?: RequirementsVM | null
 }) {
   const { t, dir, locale } = useLocale()
+  const mobile = useCompactPlanner()
+  const [mobileSetupOpen, setMobileSetupOpen] = useState(false)
   // Profile fact → derived window → the board it plans over and the weekly schedule's four tabs.
   const [currentDegreeYear, setCurrentDegreeYear] = useCurrentDegreeYear()
   // Which years the board shows: one two-year window (editable), or the whole degree, where the
@@ -109,7 +113,7 @@ export default function UnifiedPlannerWorkspace({
   const semesterWindow: SemesterWindow = hasBothWindows && (yearsView === 'early' || yearsView === 'late')
     ? yearsView : semesterWindowForDegreeYear(currentDegreeYear)
   const companionWindow: SemesterWindow = semesterWindow === 'early' ? 'late' : 'early'
-  const companionBoardId = hasBothWindows && yearsView === 'all' ? windowBoards[companionWindow]!.boardId : null
+  const companionBoardId = hasBothWindows && (mobile || yearsView === 'all') ? windowBoards[companionWindow]!.boardId : null
   const companionPlacement = companionWindow === 'early' ? 'before' as const : 'after' as const
   // The board's columns as the journey reports them, including semesters the student added past the window.
   const [semesterCourses, setSemesterCourses] = useState<Array<{ semesterId: string; courseIds: string[] }>>([])
@@ -432,7 +436,7 @@ export default function UnifiedPlannerWorkspace({
 
   const tourSteps: TourStep[] = [
     { prepare: () => { setRailTab(null); setMainTab('board'); setProfileAnchor(null) }, title: ['ברוכים הבאים ל־Syllo', 'Welcome to Syllo'], body: ['תכננו תואר, מערכת שעות ובידינג. אפשר לדלג ולחזור לסיור מהפרופיל.', 'Plan your degree, timetable and bidding. Skip and relaunch anytime from your profile.'] },
-    { target: '.planner-bottom-bar, [data-tour="main-tabs"]', prepare: () => { setMainTab('board'); setRailTab(null) }, title: ['ניווט בין התצוגות', 'Switch views'], body: ['בטלפון משתמשים בסרגל התחתון. בחרו לוח, מערכת, קורסים, עוזר או בידינג.', 'On phones use the bottom bar: Board, Timetable, Courses, Assistant or Bidding.'] },
+    { target: '.planner-bottom-bar, [data-tour="main-tabs"]', prepare: () => { setMainTab('board'); setRailTab(null) }, title: ['ניווט בין התצוגות', 'Switch views'], body: ['בטלפון כפתור השנים במרכז מציג את כל הסמסטרים. בחרו סמסטר לפרטים.', 'On phones the central Years tab shows all semesters. Tap a semester for details.'] },
     { target: '#workspace-panel-journey', title: ['לוח הסמסטרים', 'Semester board'], body: ['בחרו סמסטר להצגת הקורסים, ופתחו קורס לפרטים. כל שינוי נבדק מול דרישות התואר.', 'Choose a semester to see its courses and open a course for details. Changes are checked against degree rules.'] },
     { target: '[data-tour="saved-plans"]', title: ['תוכניות שמורות', 'Saved plans'], body: ['כל מספר הוא חלופה. לחצו + כדי ליצור עותק.', 'Each number is an alternative. Tap + to make a copy.'] },
     { target: '#workspace-panel-courses', prepare: () => setRailTab('courses'), title: ['מאגר הקורסים', 'Course catalog'], body: ['חפשו קורס, פתחו פרטים והוסיפו לסמסטר מתאים.', 'Find a course, open its details and add it to a suitable semester.'] },
@@ -460,8 +464,13 @@ export default function UnifiedPlannerWorkspace({
           plans + years) in the middle; the view switch last, pushed to
           the opposite (inline-end) side. */}
       <div className="planner-mobile-heading">
-        <h2>{railTab === 'courses' ? t('קורסים', 'Courses') : railTab === 'agent' ? t('עוזר AI', 'AI assistant') : t(MAIN_TABS.find(tab => tab.id === mainTab)!.label, MAIN_TAB_EN[mainTab])}</h2>
-        <button type="button" onClick={startTour} aria-label={t('עזרה וסיור באתר', 'Help and site tour')} className="planner-mobile-help">?</button>
+        <h2>{railTab === 'courses' ? t('קורסים', 'Courses') : railTab === 'agent' ? t('עוזר AI', 'AI assistant') : mainTab === 'board' ? t('מפת התואר', 'Degree overview') : t(MAIN_TABS.find(tab => tab.id === mainTab)!.label, MAIN_TAB_EN[mainTab])}</h2>
+        <div className="planner-mobile-heading-actions">
+          {showSetup && mainTab === 'board' && railTab === null && mobile && (
+            <button type="button" className="planner-mobile-setup-toggle" aria-expanded={mobileSetupOpen} aria-controls="planner-initial-setup" onClick={() => setMobileSetupOpen(value => !value)}>{t('הגדרה', 'Set up')} {mobileSetupOpen ? '−' : '+'}</button>
+          )}
+          <button type="button" onClick={startTour} aria-label={t('עזרה וסיור באתר', 'Help and site tour')} className="planner-mobile-help">?</button>
+        </div>
       </div>
       <div className="planner-toolbar">
         <div className="planner-toolbar-actions">
@@ -515,9 +524,9 @@ export default function UnifiedPlannerWorkspace({
           onOpenTimetable={() => { setMainTab('schedule'); setRailTab(null) }} />}
         {mainTab === 'board' && hasBothWindows && (
           <label className="planner-years" data-highlight-id="years-view">
-            <span className="sr-only">{t('שנים מוצגות', 'Years shown')}</span>
-            <select value={yearsView === 'all' ? 'all' : semesterWindow} onChange={(e) => chooseYearsView(e.target.value as YearsView)}>
-              {YEARS_VIEWS.map((view) => <option key={view.id} value={view.id}>{t(view.he, view.en)}</option>)}
+            <span className={mobile ? 'planner-years-edit-label' : 'sr-only'}>{mobile ? t('עריכה:', 'Edit:') : t('שנים מוצגות', 'Years shown')}</span>
+            <select value={!mobile && yearsView === 'all' ? 'all' : semesterWindow} onChange={(e) => chooseYearsView(e.target.value as YearsView)}>
+              {YEARS_VIEWS.filter(view => !mobile || view.id !== 'all').map((view) => <option key={view.id} value={view.id}>{t(view.he, view.en)}</option>)}
             </select>
           </label>
         )}
@@ -546,8 +555,8 @@ export default function UnifiedPlannerWorkspace({
         data-drag-active={activeDrag ? 'true' : 'false'}
       >
         <div className="planner-main min-w-0">
-        {showSetup && mainTab === 'board' && (
-          <section aria-label={t('הגדרה ראשונית', 'Initial setup')} className="planner-setup-card">
+        {showSetup && mainTab === 'board' && (!mobile || mobileSetupOpen) && (
+          <section id="planner-initial-setup" aria-label={t('הגדרה ראשונית', 'Initial setup')} className="planner-setup-card">
             <div className="min-w-0 flex-1 basis-64">
               <h2 className="text-sm font-bold">{t('בואו נתחיל: איפה אתם בתואר?', 'Let’s start: where are you in your degree?')}</h2>
               {/* Exemptions were only explained inside the profile, below the
@@ -591,7 +600,7 @@ export default function UnifiedPlannerWorkspace({
             degreeRequirements={degreeRequirements}
             key={`${boardId}:${owner.epoch}`}
             companion={companionBoardId
-              ? { placement: companionPlacement, node: <CompanionWindowBoard key={`${companionBoardId}:${owner.epoch}`} boardId={companionBoardId} placement={companionPlacement} /> }
+              ? { placement: companionPlacement, node: <CompanionWindowBoard key={`${companionBoardId}:${owner.epoch}`} boardId={companionBoardId} placement={companionPlacement} onEditWindow={() => chooseYearsView(companionWindow)} /> }
               : undefined}
             programId={boardId}
             degreeSemesterIds={degreeSemesterIds}
@@ -771,12 +780,12 @@ export default function UnifiedPlannerWorkspace({
 
       <SiteTour key={ownerId ?? (authLoading ? 'pending' : 'guest')} steps={tourSteps} ownerId={ownerId} autoStart={Boolean(ownerId)} />
 
-      {/* Phones: the four working views one thumb away (the tabs above and the toolbar are for larger screens). */}
+      {/* Phones: the five working views one thumb away (the tabs above and the toolbar are for larger screens). */}
       <nav aria-label={t('ניווט תכנון', 'Planning navigation')} className="planner-bottom-bar">
         {[
-          { key: 'board', label: 'לוח', active: mainTab === 'board' && railTab === null, go: () => { setMainTab('board'); setRailTab(null) } },
           { key: 'schedule', label: 'מערכת', active: mainTab === 'schedule' && railTab === null, go: () => { setMainTab('schedule'); setRailTab(null) } },
           { key: 'courses', label: 'קורסים', active: railTab === 'courses', go: () => setRailTab('courses') },
+          { key: 'board', label: 'שנים', active: mainTab === 'board' && railTab === null, go: () => { setMainTab('board'); setRailTab(null); window.dispatchEvent(new Event(MOBILE_OVERVIEW_EVENT)) } },
           { key: 'agent', label: 'עוזר', active: railTab === 'agent', go: () => setRailTab('agent') },
           { key: 'bidding', label: 'בידינג', active: mainTab === 'bidding' && railTab === null, go: () => { setMainTab('bidding'); setRailTab(null) } },
         ].map((item) => (
@@ -798,7 +807,7 @@ export default function UnifiedPlannerWorkspace({
                 item.key === 'agent' ? <><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></> :
                 <><path d="M5 20V10M12 20V4M19 20v-6"/><path d="M2 10h6M9 4h6M16 14h6"/></>}
             </svg>
-            <span>{t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'Assistant' } as Record<string,string>)[item.key])}</span>
+            <span>{t(item.label, ({ board: 'Years', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'Assistant' } as Record<string,string>)[item.key])}</span>
           </button>
         ))}
       </nav>
