@@ -42,6 +42,10 @@ export type RecomputedRequirements = {
     selected_count: number;
     satisfied: boolean;
     missing_count: number;
+    /** Present only when surplus from-category courses count toward this
+     *  category under a recorded one-way substitution (CS core -> elective). */
+    substituted_courses?: string[];
+    substituted_count?: number;
   }>;
   missing_mandatory_courses: string[];
   missing_required_categories: string[];
@@ -211,6 +215,11 @@ export function recomputeRequirements(
   const categoryResults: RecomputedRequirements['category_results'] = [];
   const missingRequiredCategories: string[] = [];
   let coreSelected = 0;
+  const rawByCategory = new Map<string, {
+    selected: string[]; count: number; unnamed: number; credits: number;
+    minCourses: number; minCredits: number | null;
+    maxCourses: number | null; maxCredits: number | null; satisfied: boolean;
+  }>();
   for (const cat of categories) {
     const minCourses = cat.min_courses ?? 1;
     // A stated credit minimum (min_credits > 0, e.g. CS core 12 ש"ס) is enforced
@@ -264,6 +273,118 @@ export function recomputeRequirements(
       satisfied,
       missing_count: Math.max(0, minCourses - count),
     });
+    rawByCategory.set(cat.category_id, {
+      selected, count, unnamed: effectiveUnnamed(cat), credits: selectedCredits,
+      minCourses, minCredits, maxCourses, maxCredits, satisfied,
+    });
+  }
+
+  // One-way category substitution (spec data, e.g. CS: a core course may
+  // always be taken instead of a CS elective, never the reverse). Mirrors
+  // validate_program_plan: surplus from-category courses beyond that
+  // category's own minimums count toward the to-category minimums, with
+  // the allocation that best satisfies the to-category. The substitution
+  // list rides the categories block on new boards; boards shipped before
+  // it derive the same list from metadata.degree_rules.
+  const substitutions: Array<{ from_category: string; to_category: string }> =
+    Array.isArray(block.category_substitutions) && block.category_substitutions.length
+      ? block.category_substitutions
+      : (Array.isArray(meta.degree_rules) ? meta.degree_rules : [])
+        .filter((rule: any) => rule?.kind === 'prerequisite_substitute'
+          && typeof rule.params?.from_category === 'string'
+          && typeof rule.params?.to_category === 'string'
+          && rule.params.from_category !== rule.params.to_category
+          && rule.params.one_way === true && rule.params.reverse_allowed === false)
+        .map((rule: any) => ({
+          from_category: rule.params.from_category,
+          to_category: rule.params.to_category,
+        }));
+  for (const substitution of substitutions) {
+    const source = rawByCategory.get(substitution.from_category);
+    const target = rawByCategory.get(substitution.to_category);
+    const result = categoryResults.find((r) => r.category_id === substitution.to_category);
+    if (!source || !target || !result || target.satisfied || !source.satisfied) continue;
+    const named = [...source.selected].sort();
+    const hoursOf = (id: string) => {
+      const hours = hoursById.get(id);
+      return typeof hours === 'number' ? hours : 0;
+    };
+    // Exact subset search over the selected from-courses (CS core pool is
+    // 13); beyond that, retain the heaviest courses greedily.
+    let retainedOptions: string[][];
+    if (named.length <= 22) {
+      retainedOptions = Array.from({ length: 1 << named.length }, (_, mask) =>
+        named.filter((_, i) => mask & (1 << i)));
+    } else {
+      const greedy: string[] = [];
+      for (const id of [...named].sort((a, b) => hoursOf(b) - hoursOf(a))) {
+        greedy.push(id);
+        if (greedy.length + source.unnamed >= source.minCourses
+          && (source.minCredits === null
+            || greedy.reduce((sum, c) => sum + hoursOf(c), 0) >= source.minCredits)) break;
+      }
+      retainedOptions = [greedy];
+    }
+    let best: { score: [boolean, number, number, number]; surplus: string[]; surplusUnnamed: number } | null = null;
+    for (const retained of retainedOptions) {
+      const retainedCredits = retained.reduce((sum, c) => sum + hoursOf(c), 0);
+      if (retained.length + source.unnamed < source.minCourses) continue;
+      if (source.minCredits !== null && retainedCredits < source.minCredits) continue;
+      const surplus = named.filter((c) => !retained.includes(c));
+      // Unnamed completed from-courses first fill the retained count; only
+      // the rest is surplus (count only, never credits).
+      const surplusUnnamed = Math.max(0,
+        source.unnamed - Math.max(0, source.minCourses - retained.length));
+      if (!surplus.length && !surplusUnnamed) continue;
+      const effectiveCount = target.count + surplus.length + surplusUnnamed;
+      const effectiveCredits = round1(
+        target.credits + surplus.reduce((sum, c) => sum + hoursOf(c), 0));
+      const satisfied = effectiveCount >= target.minCourses
+        && (target.minCredits === null || effectiveCredits >= target.minCredits)
+        && (target.maxCourses === null || effectiveCount <= target.maxCourses)
+        && (target.maxCredits === null || effectiveCredits <= target.maxCredits);
+      const progress = Math.min(
+        effectiveCount / Math.max(target.minCourses, 1),
+        target.minCredits ? effectiveCredits / target.minCredits : 1,
+        1,
+      );
+      const score: [boolean, number, number, number] =
+        [satisfied, progress, effectiveCredits, effectiveCount];
+      if (!best || score.some((value, i) => value !== best!.score[i]
+        && (value as number) > (best!.score[i] as number)
+        && score.slice(0, i).every((v, j) => v === best!.score[j]))) {
+        best = { score, surplus, surplusUnnamed };
+      }
+    }
+    if (!best) continue;
+    const effectiveCount = target.count + best.surplus.length + best.surplusUnnamed;
+    const effectiveCredits = round1(
+      target.credits + best.surplus.reduce((sum, c) => sum + hoursOf(c), 0));
+    const satisfied = effectiveCount >= target.minCourses
+      && (target.minCredits === null || effectiveCredits >= target.minCredits)
+      && (target.maxCourses === null || effectiveCount <= target.maxCourses)
+      && (target.maxCredits === null || effectiveCredits <= target.maxCredits);
+    result.selected_count = effectiveCount;
+    result.missing_count = Math.max(0, target.minCourses - effectiveCount);
+    if (target.minCredits !== null || target.maxCredits !== null) {
+      result.selected_credits = effectiveCredits;
+    }
+    if (target.minCredits !== null) {
+      result.missing_credits = round1(Math.max(0, target.minCredits - effectiveCredits));
+    }
+    if (target.maxCourses !== null) {
+      result.excess_count = Math.max(0, effectiveCount - target.maxCourses);
+    }
+    if (target.maxCredits !== null) {
+      result.excess_credits = round1(Math.max(0, effectiveCredits - target.maxCredits));
+    }
+    result.substituted_courses = best.surplus;
+    result.substituted_count = best.surplus.length + best.surplusUnnamed;
+    result.satisfied = satisfied;
+    if (satisfied) {
+      const index = missingRequiredCategories.indexOf(substitution.to_category);
+      if (index >= 0) missingRequiredCategories.splice(index, 1);
+    }
   }
 
   // Unnamed completed courses (e.g. "I finished 2 שער רוח courses") count toward the degree total,

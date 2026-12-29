@@ -383,3 +383,69 @@ describe('recomputeRequirements category max_courses/max_credits', () => {
     }
   });
 });
+
+describe('one-way category substitution (CS core -> elective)', () => {
+  const core = [
+    ['0368-3030', 4], ['0368-3049', 4], ['0368-3065', 4],
+    ['0368-3075', 3], ['0368-3077', 3], ['0368-3080', 3],
+  ] as const;
+  const elective = [
+    ['0368-3058', 3], ['0368-3076', 3], ['0368-3087', 3],
+  ] as const;
+  const hours = new Map<string, number>([...core, ...elective]);
+  const boardWith = (extra: Record<string, unknown>) => ({
+    metadata: {
+      program_requirements_validation: { valid: false },
+      completed_course_ids: [],
+      program_repository_courses: [...hours].map(([course_id, weekly_hours]) =>
+        ({ course_id, weekly_hours })),
+      program_requirements_categories: {
+        total_required_hours: 128,
+        core_courses_total_min: 0,
+        mandatory_course_ids: [],
+        categories: [
+          { category_id: 'cs_core', name_he: 'core', min_courses: 3, min_credits: 12,
+            is_core: false, course_ids: core.map(([id]) => id) },
+          { category_id: 'cs_elective', name_he: 'elective', min_courses: 3, min_credits: 9,
+            is_core: false, course_ids: elective.map(([id]) => id) },
+        ],
+        ...extra,
+      },
+      ...(extra.degree_rules ? { degree_rules: extra.degree_rules } : {}),
+    },
+    semesters: [],
+  });
+  const planOf = (ids: string[]) => [{ semesterId: 'year_3_semester_a', courseIds: ids }];
+  const substitution = [{ rule_id: 'core-substitutes-elective-one-way',
+    from_category: 'cs_core', to_category: 'cs_elective' }];
+
+  test('surplus core satisfies elective via the categories block', () => {
+    const r = recomputeRequirements(
+      boardWith({ category_substitutions: substitution }),
+      planOf(core.map(([id]) => id)))!;
+    const result = r.category_results.find((c) => c.category_id === 'cs_elective')!;
+    expect(result).toMatchObject({ satisfied: true, selected_count: 3,
+      selected_credits: 9, substituted_count: 3 });
+    expect(result.substituted_courses).toEqual(['0368-3075', '0368-3077', '0368-3080']);
+    expect(r.missing_required_categories).toEqual([]);
+  });
+
+  test('older boards derive the substitution from degree_rules', () => {
+    const r = recomputeRequirements(boardWith({ degree_rules: [{
+      rule_id: 'core-substitutes-elective-one-way', kind: 'prerequisite_substitute',
+      params: { from_category: 'cs_core', to_category: 'cs_elective',
+        one_way: true, reverse_allowed: false },
+    }] }), planOf(core.map(([id]) => id)))!;
+    expect(r.category_results.find((c) => c.category_id === 'cs_elective')!.satisfied)
+      .toBe(true);
+  });
+
+  test('reverse never counts: elective surplus does not satisfy core', () => {
+    const r = recomputeRequirements(
+      boardWith({ category_substitutions: substitution }),
+      planOf([...elective.map(([id]) => id), '0368-3030', '0368-3049']))!;
+    expect(r.category_results.find((c) => c.category_id === 'cs_core')!.satisfied)
+      .toBe(false);
+    expect(r.missing_required_categories).toContain('cs_core');
+  });
+});

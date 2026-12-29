@@ -44,13 +44,17 @@ EVALUATOR_ENFORCED = {
     "cohort-0368-3569-research-track",
 }
 
-# The six rules that stay unenforced under the waiver: none may be silently
+# Board-enforced: category accounting counts surplus cs_core courses beyond
+# the core minimums toward the cs_elective minimums (one way only), driven
+# by the category_substitutions board field derived from this rule.
+BOARD_ENFORCED = {"core-substitutes-elective-one-way"}
+
+# The five rules that stay unenforced under the waiver: none may be silently
 # flipped to evaluator/board. Each note names why honest enforcement is not
-# possible today (no category-substitution accounting, no language-of-
-# instruction data, admission gate with grades/committee exception, annual
-# span vs single-entry board, no lesson/exam times, no grades/approvals).
+# possible today (no language-of-instruction data, admission gate with
+# grades/committee exception, annual span vs single-entry board, no
+# lesson/exam times, no grades/approvals).
 UNENFORCED_WAIVED = {
-    "core-substitutes-elective-one-way",
     "english-two-courses",
     "year-two-gate",
     "annual-0368-3569",
@@ -77,7 +81,8 @@ def test_enforced_and_waived_rule_sets_are_exact():
         == EVALUATOR_ENFORCED
     assert {rid for rid, r in RULES.items() if r["enforced_by"] == "none"} \
         == UNENFORCED_WAIVED
-    assert not [r for r in RULES.values() if r["enforced_by"] == "board"]
+    assert {rid for rid, r in RULES.items() if r["enforced_by"] == "board"} \
+        == BOARD_ENFORCED
     assert len(RULES) == 12
 
     spec = load_spec(spec_path(get_program("computer_science_2027")))

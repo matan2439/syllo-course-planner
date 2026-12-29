@@ -4852,8 +4852,8 @@
         "tau:7583:2026:rama:12:hesber:1fa57395f65e",
         "tau:7583:2026:rama:13:hesber:03e363edf215"
       ],
-      "enforced_by": "none",
-      "note": "TAU (rama 9/12/13 hesber): a core course may always be taken instead of a CS elective, but not the reverse (ניתן תמיד ללמוד קורסי ליבה במקום בחירה, אך לא להיפך). If a chosen core/math course is 3 ש\"ס, the degree total is completed from elective/core courses. Nothing enforces the one-way substitution: the board checks each category minimum separately (and min_credits is not read by board validation at all), so a plan short on core but long on electives can look complete. Recorded under prerequisite_substitute, the closest existing kind; there is no category-substitution kind yet."
+      "enforced_by": "board",
+      "note": "TAU (rama 9/12/13 hesber): a core course may always be taken instead of a CS elective, but not the reverse (ניתן תמיד ללמוד קורסי ליבה במקום בחירה, אך לא להיפך). If a chosen core/math course is 3 ש\"ס, the degree total is completed from elective/core courses. Enforced by board category accounting (2026-12-29): validate_program_plan and its TypeScript port recomputeRequirements read the substitution from the board field metadata.program_requirements_categories.category_substitutions (derived from this rule; older boards derive it from metadata.degree_rules) and count surplus cs_core courses beyond the core minimums (3 courses / 12 ש\"ס) toward the cs_elective minimums (3 / 9 ש\"ס), choosing the allocation that best satisfies the elective minimums; electives never count toward core. The generic evaluator context still carries no category assignment, so its explanatory needs_review for this kind is unchanged."
     },
     {
       "rule_id": "merhivei-daat-max-one",
