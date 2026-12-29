@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import SiteTour, { startTour, TOUR_DONE_KEY } from './SiteTour'
+import SiteTour, { startTour, TOUR_DONE_KEY, tourOwnerKey } from './SiteTour'
 
 const steps = [
   { title: ['ראשון', 'First'] as [string, string], body: ['א', 'a'] as [string, string] },
@@ -33,4 +33,35 @@ test('Skip and Escape end the tour', () => {
   act(() => startTour())
   fireEvent.click(screen.getByRole('button', { name: 'דלג' }))
   expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('authenticated first visit auto starts, resumes after remount, and remembers completion per account', () => {
+  const first = render(<SiteTour steps={steps} ownerId="owner-a" autoStart />)
+  expect(screen.getByRole('dialog', { name: 'ראשון' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'הבא' }))
+  expect(localStorage.getItem(tourOwnerKey('owner-a'))).toBe('step:1')
+  first.unmount()
+  const resumed = render(<SiteTour steps={steps} ownerId="owner-a" autoStart />)
+  expect(screen.getByRole('dialog', { name: 'שני' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'סיום' }))
+  expect(localStorage.getItem(tourOwnerKey('owner-a'))).toBe('1')
+  resumed.unmount()
+  const completed = render(<SiteTour steps={steps} ownerId="owner-a" autoStart />)
+  expect(screen.queryByRole('dialog')).toBeNull()
+  act(() => startTour())
+  expect(screen.getByRole('dialog', { name: 'ראשון' })).toBeInTheDocument()
+  completed.unmount()
+  render(<SiteTour steps={steps} ownerId="owner-b" autoStart />)
+  expect(screen.getByRole('dialog', { name: 'ראשון' })).toBeInTheDocument()
+})
+
+test('legacy anonymous completion is preserved without attributing it to an account', () => {
+  localStorage.setItem(TOUR_DONE_KEY, '1')
+  const first = render(<SiteTour steps={steps} ownerId="owner-a" autoStart />)
+  expect(screen.getByRole('dialog', { name: 'ראשון' })).toBeInTheDocument()
+  expect(localStorage.getItem(TOUR_DONE_KEY)).toBe('1')
+  expect(localStorage.getItem(tourOwnerKey('owner-a'))).toBe('step:0')
+  first.unmount()
+  render(<SiteTour steps={steps} ownerId="owner-b" autoStart />)
+  expect(screen.getByRole('dialog', { name: 'ראשון' })).toBeInTheDocument()
 })

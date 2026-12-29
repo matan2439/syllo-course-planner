@@ -974,3 +974,36 @@ body {
 :root[data-contrast='high'] .site-tour-spotlight { outline: 3px solid var(--text); }
 /* Dark high contrast: purple fills are light, so their text turns black (≥ 12:1). */
 :root[data-contrast='high'][data-theme='dark'] :is(.planner-setup-primary, .weekly-search-result, .weekly-best-button, .site-tour-primary, .planner-rail-tab[aria-selected='true']) { color: #000; }
+
+/* Clear mobile hierarchy: current view, compact context, and one persistent navigation. */
+.planner-mobile-heading { display: none; }
+@media (max-width: 1023px) {
+  .planner-mobile-workspace { gap: .65rem; }
+  .planner-mobile-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .planner-mobile-heading h2 { font-size: 1.1rem; font-weight: 800; }
+  .planner-mobile-help { width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--border); color: var(--purple-strong); font-weight: 800; }
+  .planner-mobile-workspace[data-mobile-view="courses"] .planner-toolbar,
+  .planner-mobile-workspace[data-mobile-view="agent"] .planner-toolbar { display: none; }
+  .planner-toolbar { gap: .35rem; padding: .35rem .55rem; }
+  .planner-years select { min-height: 44px; }
+  .planner-setup-card { display: grid; gap: .6rem; padding: .8rem; }
+  .planner-setup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .planner-setup-actions button { min-height: 44px; font-size: .8rem; line-height: 1.25; }
+  .planner-setup-actions .planner-setup-primary { grid-column: 1 / -1; }
+  .planner-setup-exemptions summary { cursor: pointer; min-height: 32px; display: list-item; }
+  .planner-bottom-bar { gap: .15rem; padding-inline: .35rem; }
+  .planner-bottom-tab { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .15rem; min-width: 0; min-height: 48px; font-size: .68rem; line-height: 1.15; padding: .25rem .1rem; }
+  .planner-bottom-tab[aria-current="page"] { box-shadow: inset 0 -2px var(--purple-strong); }
+  .planner-rail { height: min(78dvh, calc(100dvh - 9rem)); min-height: 12rem; }
+  .site-tour-card { inset: auto .75rem calc(.5rem + var(--planner-bottom-bar-offset, 0px)) !important; transform: none !important; width: auto; max-height: 65dvh; padding: 1rem; }
+  .site-tour-primary, .site-tour-secondary, .site-tour-skip { min-height: 44px; padding-inline: .75rem; }
+  .site-tour-spotlight { transition: none; }
+}
+@media (max-width: 640px) {
+  .planner-board-scroll-hint { justify-content: space-between; gap: .4rem; }
+  .planner-board-scroll-hint button { min-height: 44px; min-width: 72px; border: 1px solid var(--border); border-radius: .75rem; padding: .25rem .6rem; color: var(--text); font-weight: 700; }
+}
+
+/* The guided tour is a modal: a click on the spotlight must not edit the plan. */
+.site-tour { pointer-events: auto; }
+.planner-mobile-help:focus-visible, .planner-board-scroll-hint button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }

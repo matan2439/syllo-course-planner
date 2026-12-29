@@ -431,24 +431,15 @@ export default function UnifiedPlannerWorkspace({
   }, [railTab])
 
   const tourSteps: TourStep[] = [
-    { title: ['ברוכים הבאים ל־Syllo', 'Welcome to Syllo'], body: ['שתי דקות על כל מה שצריך כדי לתכנן את התואר. אפשר לדלג ולהפעיל שוב מהפרופיל.', 'Two minutes on everything you need to plan your degree. Skip anytime and relaunch it from your profile.'],
-      points: [['תכנון סמסטרים, מערכת שעות ובידינג במקום אחד', 'Semesters, timetable and bidding in one place'], ['עוזר AI שמציע — ואתם מחליטים', 'An AI assistant that proposes — you decide'], ['הכול נשמר אוטומטית', 'Everything saves automatically']] },
-    { target: '[data-tour="main-tabs"]', prepare: () => { setMainTab('board'); setRailTab(null) }, title: ['שלוש תצוגות, תוכנית אחת', 'Three views, one plan'], body: ['עוברים בין התצוגות בסרגל העליון. כולן עובדות על אותה תוכנית.', 'Switch views in the top bar. All of them work on the same plan.'],
-      points: [['לוח סמסטרים — שיבוץ קורסים', 'Semester board — place courses'], ['מערכת שעות — בחירת קבוצות וימים פנויים', 'Timetable — groups and free days'], ['תכנון בידינג — ניקוד ומועדי מבחנים', 'Bidding — points and exam dates']] },
-    { target: '#workspace-panel-journey', title: ['לוח הסמסטרים', 'The semester board'], body: ['כל שינוי נבדק מול דרישות הקדם וחוקי התואר, וההתקדמות בראש העמוד מתעדכנת.', 'Every change is checked against prerequisites and degree rules, and the progress at the top updates.'],
-      points: [['גררו קורס בין סמסטרים או הסירו אותו', 'Drag a course between semesters or remove it'], ['בחרו שנים להצגה: א׳–ב׳, ג׳ ואילך או כל התואר', 'Pick the years to show: 1–2, 3+ or the whole degree'], ['"+" מוסיף סמסטר למי שמאריך את התואר', '"+" adds a semester if you extend your degree']] },
-    { target: '[data-tour="saved-plans"]', title: ['חלופות ממוספרות', 'Numbered alternatives'], body: ['כל מספר הוא תוכנית שמורה משלה — לוח, מערכת ובידינג.', 'Each number is its own saved plan — board, timetable and bidding.'],
-      points: [['"+" יוצר עותק של השילוב הנוכחי', '"+" copies the current combination'], ['"⋯" — הערות, שכפול, השוואה ומחיקה', '"⋯" — notes, duplicate, compare and delete']] },
-    { target: '[data-tour="tools-toggle"]', prepare: () => setRailTab('courses'), title: ['מאגר הקורסים', 'The course catalog'], body: ['חיפוש וסינון לפי קטגוריה, סמסטר, הערכה וטווח ממוצעים.', 'Search and filter by category, semester, assessment and grade range.'],
-      points: [['גררו קורס ללוח או "הוסף לסמסטר"', 'Drag a course to the board or use "Add to semester"'], ['בפרטי הקורס: ציונים, סילבוס והערות של סטודנטים', 'Course details: grades, syllabus and students\' notes'], ['שתפו הערה משלכם באופן אנונימי', 'Share a note of your own anonymously']] },
-    { target: '#workspace-rail', prepare: () => setRailTab('agent'), title: ['עוזר ה־AI', 'The AI assistant'], body: ['ספרו מה חשוב לכם והעוזר יבנה הצעה. ההצעה מוצגת כאן, בצ׳אט, והלוח רק מציג תצוגה מקדימה.', 'Say what matters and the assistant builds a proposal. It appears here in the chat; the board only previews it.'],
-      points: [['השוו בין חלופות לפני שמחליטים', 'Compare alternatives before you decide'], ['"החל תוכנית" שומר; "דחה" משאיר את הלוח כמו שהוא', '"Apply" saves; "Reject" leaves your board as it is'], ['העוזר מוסיף קורסים — הסרה תמיד דורשת אישור שלכם', 'The assistant adds courses — removing always needs your approval']] },
-    { target: '#workspace-panel-weekly', prepare: () => { setRailTab(null); setMainTab('schedule') }, title: ['מערכת שעות', 'The timetable'], body: ['בונים שבוע נוח מהקבוצות של הקורסים בלוח.', 'Build a comfortable week from the groups of your board\'s courses.'],
-      points: [['סמנו ימים פנויים ושעות חסומות', 'Mark free days and busy times'], ['"בחירת הקבוצות הטובות ביותר" בלחיצה', '"Best groups" in one click'], ['הזינו מבחנים וייצאו ליומן', 'Enter exams and export to your calendar']] },
-    { target: '#workspace-panel-bidding', prepare: () => setMainTab('bidding'), title: ['תכנון בידינג', 'Bidding planner'], body: ['מכינים ניקוד להזנה באתר הרשמי ומתעדים תוצאות לכל מקצה.', 'Prepare points for the official site and record results per round.'],
-      points: [['חלוקת תקציב לפי סדר עדיפויות', 'Split your budget by priority'], ['תרחיש "מה יקרה אם אדחה?"', '"What if I am rejected?" scenarios'], ['התנגשויות ומרווחים קצרים בין מבחנים', 'Exam collisions and short gaps']] },
-    { target: '[data-tour="header-tools"]', prepare: () => setMainTab('board'), title: ['הפרופיל שלכם', 'Your profile'], body: ['כפתור הפרופיל פותח חלונית מתחתיו: חשבון, שנה בתואר, קורסים שהשלמתם ופטורים.', 'The profile button opens a panel under it: account, degree year, completed courses and exemptions.'],
-      points: [['ש״ש מחוץ לרשימה ושער רוח נשמרים לכל התואר', 'Outside hours and Shaar Ruach save for the whole degree'], ['מצב יום/לילה, ניגודיות גבוהה ושפה', 'Day/night, high contrast and language']] },
+    { prepare: () => { setRailTab(null); setMainTab('board'); setProfileAnchor(null) }, title: ['ברוכים הבאים ל־Syllo', 'Welcome to Syllo'], body: ['תכננו תואר, מערכת שעות ובידינג. אפשר לדלג ולחזור לסיור מהפרופיל.', 'Plan your degree, timetable and bidding. Skip and relaunch anytime from your profile.'] },
+    { target: '.planner-bottom-bar, [data-tour="main-tabs"]', prepare: () => { setMainTab('board'); setRailTab(null) }, title: ['ניווט בין התצוגות', 'Switch views'], body: ['בטלפון משתמשים בסרגל התחתון. בחרו לוח, מערכת, קורסים, עוזר או בידינג.', 'On phones use the bottom bar: Board, Timetable, Courses, Assistant or Bidding.'] },
+    { target: '#workspace-panel-journey', title: ['לוח הסמסטרים', 'Semester board'], body: ['בחרו סמסטר להצגת הקורסים, ופתחו קורס לפרטים. כל שינוי נבדק מול דרישות התואר.', 'Choose a semester to see its courses and open a course for details. Changes are checked against degree rules.'] },
+    { target: '[data-tour="saved-plans"]', title: ['תוכניות שמורות', 'Saved plans'], body: ['כל מספר הוא חלופה. לחצו + כדי ליצור עותק.', 'Each number is an alternative. Tap + to make a copy.'] },
+    { target: '#workspace-panel-courses', prepare: () => setRailTab('courses'), title: ['מאגר הקורסים', 'Course catalog'], body: ['חפשו קורס, פתחו פרטים והוסיפו לסמסטר מתאים.', 'Find a course, open its details and add it to a suitable semester.'] },
+    { target: '#workspace-panel-agent', prepare: () => setRailTab('agent'), title: ['עוזר ה־AI', 'AI assistant'], body: ['ספרו מה חשוב לכם. בדקו את ההצעה לפני החלתה על הלוח.', 'Tell the assistant what matters. Review its proposal before applying it to the board.'] },
+    { target: '#workspace-panel-weekly', prepare: () => { setRailTab(null); setMainTab('schedule') }, title: ['מערכת שעות', 'Timetable'], body: ['בחרו קבוצות, בדקו התנגשויות והשוו מועדי מבחנים.', 'Choose groups, check conflicts and compare exam dates.'] },
+    { target: '#workspace-panel-bidding', prepare: () => setMainTab('bidding'), title: ['בידינג', 'Bidding'], body: ['תכננו ניקוד ותוצאות לפני ההזנה באתר האוניברסיטה.', 'Plan points and results before entering them on the university site.'] },
+    { target: '[data-tour="profile-button"]', prepare: () => { setRailTab(null); setMainTab('board') }, title: ['הפרופיל שלכם', 'Your profile'], body: ['עדכנו שנה, קורסים שהושלמו ופטורים. כאן אפשר להפעיל את הסיור שוב.', 'Update your year, completed courses and exemptions. Relaunch this tour here.'] },
   ]
 
   return (
@@ -457,7 +448,8 @@ export default function UnifiedPlannerWorkspace({
       role="region"
       aria-label={t('מרחב תכנון מאוחד', 'Unified planning workspace')}
       dir={dir}
-      className="flex flex-col gap-5"
+      className="planner-mobile-workspace flex flex-col gap-5"
+      data-mobile-view={railTab ?? mainTab}
     >
 
       <h1 className="sr-only">{t('מרחב התכנון', 'Planning workspace')}</h1>
@@ -467,6 +459,10 @@ export default function UnifiedPlannerWorkspace({
           (primary), each opening its own panel; plan context (saved
           plans + years) in the middle; the view switch last, pushed to
           the opposite (inline-end) side. */}
+      <div className="planner-mobile-heading">
+        <h2>{railTab === 'courses' ? t('קורסים', 'Courses') : railTab === 'agent' ? t('עוזר AI', 'AI assistant') : t(MAIN_TABS.find(tab => tab.id === mainTab)!.label, MAIN_TAB_EN[mainTab])}</h2>
+        <button type="button" onClick={startTour} aria-label={t('עזרה וסיור באתר', 'Help and site tour')} className="planner-mobile-help">?</button>
+      </div>
       <div className="planner-toolbar">
         <div className="planner-toolbar-actions">
           <button
@@ -558,14 +554,14 @@ export default function UnifiedPlannerWorkspace({
                   fields they describe — a new student never saw them before
                   choosing how to start. Short version here; the full
                   explanation sits at the top of the profile's studies section. */}
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+              <details className="planner-setup-exemptions mt-1 text-xs leading-relaxed text-[var(--text-muted)]"><summary>{t('יש לכם פטור?', 'Have an exemption?')}</summary><p className="mt-1">
                 {t(
                   'יש לכם פטור? פטור מקורס מסמנים כקורס שהושלם, פטור שער רוח מזינים במספר הקורסים שהושלמו, ופטור שעות בלבד (למשל רובר) כוללים בסך הש״ש שהושלמו מחוץ לרשימה — הכול בפרופיל, דרך ״סמנו קורסים ופטורים״.',
                   'Have an exemption? Mark a course exemption as a completed course, enter a Shaar Ruach exemption in the completed-courses count, and include an hours-only exemption (e.g. Rover) in the total weekly hours completed outside the list — all in the profile, via “Mark completed courses & exemptions”.',
                 )}
-              </p>
+              </p></details>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="planner-setup-actions flex flex-wrap gap-2">
               <button type="button" onClick={() => { setCurrentDegreeYear(1); chooseYearsView('early'); finishSetup(); setSkeletonNotice(true) }} className="planner-setup-primary">{t('מתחיל/ה שנה א׳ — הצג שלד שנים א׳–ב׳', 'Starting Year 1 — show the Years 1–2 skeleton')}</button>
               <button type="button" onClick={() => finishSetup('agent')} className="planner-setup-secondary">{t('ספרו לעוזר', 'Tell the assistant')}</button>
               <button type="button" onClick={() => finishSetup('profile')} className="planner-setup-secondary">{t('סמנו קורסים ופטורים', 'Mark completed courses & exemptions')}</button>
@@ -773,15 +769,15 @@ export default function UnifiedPlannerWorkspace({
         <div ref={setProfileSlot} />
       </div>
 
-      <SiteTour steps={tourSteps} />
+      <SiteTour key={ownerId ?? (authLoading ? 'pending' : 'guest')} steps={tourSteps} ownerId={ownerId} autoStart={Boolean(ownerId)} />
 
       {/* Phones: the four working views one thumb away (the tabs above and the toolbar are for larger screens). */}
       <nav aria-label={t('ניווט תכנון', 'Planning navigation')} className="planner-bottom-bar">
         {[
           { key: 'board', label: 'לוח', active: mainTab === 'board' && railTab === null, go: () => { setMainTab('board'); setRailTab(null) } },
           { key: 'schedule', label: 'מערכת', active: mainTab === 'schedule' && railTab === null, go: () => { setMainTab('schedule'); setRailTab(null) } },
-          { key: 'courses', label: 'מאגר', active: railTab === 'courses', go: () => setRailTab('courses') },
-          { key: 'agent', label: 'עוזר AI', active: railTab === 'agent', go: () => setRailTab('agent') },
+          { key: 'courses', label: 'קורסים', active: railTab === 'courses', go: () => setRailTab('courses') },
+          { key: 'agent', label: 'עוזר', active: railTab === 'agent', go: () => setRailTab('agent') },
           { key: 'bidding', label: 'בידינג', active: mainTab === 'bidding' && railTab === null, go: () => { setMainTab('bidding'); setRailTab(null) } },
         ].map((item) => (
           <button
@@ -795,7 +791,14 @@ export default function UnifiedPlannerWorkspace({
             aria-current={item.active ? 'page' : undefined}
             className="planner-bottom-tab"
           >
-            {t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Catalog', agent: 'AI assistant' } as Record<string,string>)[item.key])}
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {item.key === 'board' ? <><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 9h18"/></> :
+                item.key === 'schedule' ? <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M14 14h2M8 18h3"/></> :
+                item.key === 'courses' ? <><rect x="4" y="4" width="6" height="16" rx="1"/><rect x="13" y="4" width="6" height="16" rx="1"/><path d="M7 8h1M16 8h1"/></> :
+                item.key === 'agent' ? <><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></> :
+                <><path d="M5 20V10M12 20V4M19 20v-6"/><path d="M2 10h6M9 4h6M16 14h6"/></>}
+            </svg>
+            <span>{t(item.label, ({ board: 'Board', schedule: 'Timetable', bidding: 'Bidding', courses: 'Courses', agent: 'Assistant' } as Record<string,string>)[item.key])}</span>
           </button>
         ))}
       </nav>

@@ -235,7 +235,7 @@ describe('UnifiedPlannerWorkspace', () => {
     })
     try {
       const { container } = renderWorkspace({ repo: repoWithCourse })
-      fireEvent.click(screen.getByRole('button', { name: 'מאגר', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'קורסים', hidden: true }))
       expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-open', 'true')
       fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה' }))
       expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-open', 'false')
@@ -267,7 +267,7 @@ describe('UnifiedPlannerWorkspace', () => {
       })
       // Start away from the board to prove the add does not switch main tabs.
       fireEvent.click(screen.getByRole('button', { name: 'מערכת', hidden: true }))
-      fireEvent.click(screen.getByRole('button', { name: 'מאגר', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'קורסים', hidden: true }))
       fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
       // Still in the catalog, still on the timetable tab, intent routed.
       expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-tab', 'courses')
@@ -296,7 +296,7 @@ describe('UnifiedPlannerWorkspace', () => {
         repo: repoWithCourse,
         semesterDestinations: [{ id: 'year_3_semester_a', label: 'שנה ג׳ — סמסטר א׳' }],
       })
-      fireEvent.click(screen.getByRole('button', { name: 'מאגר', hidden: true }))
+      fireEvent.click(screen.getByRole('button', { name: 'קורסים', hidden: true }))
       fireEvent.click(screen.getByRole('button', { name: 'בקש הוספה לסמסטר' }))
       expect(container.querySelector('.planner-workbench')).toHaveAttribute('data-rail-tab', 'courses')
       expect(screen.getByText(/נוסף לשנה/)).toBeInTheDocument()
@@ -554,9 +554,9 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     const workbench = container.querySelector('.planner-workbench')!
     const tab = (name: string) => Array.from(bar.querySelectorAll('button')).find((b) => b.textContent === name)!
 
-    fireEvent.click(tab('עוזר AI'))
+    fireEvent.click(tab('עוזר'))
     expect(workbench).toHaveAttribute('data-rail-tab', 'agent')
-    fireEvent.click(tab('מאגר'))
+    fireEvent.click(tab('קורסים'))
     expect(workbench).toHaveAttribute('data-rail-tab', 'courses')
     fireEvent.click(tab('בידינג'))
     expect(workbench).toHaveAttribute('data-rail-open', 'false')
