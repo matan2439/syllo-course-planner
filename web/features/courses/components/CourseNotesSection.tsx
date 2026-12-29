@@ -20,7 +20,7 @@ const KIND_LABELS: Record<CourseNote['kind'], [string, string]> = {
   update: ['עדכון', 'Update'],
 }
 const FIELD = 'w-full rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-sm text-[var(--text)]'
-const BUTTON = 'rounded-md border border-[var(--border)] px-2.5 py-1 text-xs hover:border-[var(--purple)] disabled:opacity-50'
+const BUTTON = 'btn btn-secondary'
 
 type Draft = { id?: string; kind: CourseNote['kind']; lecturer: string; body: string; shared: boolean }
 

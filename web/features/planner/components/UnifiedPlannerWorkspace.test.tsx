@@ -475,12 +475,7 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
   test('the setup card explains exemptions up front, before a new student chooses how to start', () => {
     renderWorkspace()
     const card = screen.getByRole('region', { name: 'הגדרה ראשונית' })
-    // All three routes, in the card itself — not only buried in the profile.
-    expect(card).toHaveTextContent(/יש לכם פטור\?/)
-    expect(card).toHaveTextContent(/פטור מקורס מסמנים כקורס שהושלם/)
-    expect(card).toHaveTextContent(/פטור שער רוח/)
-    expect(card).toHaveTextContent(/פטור שעות בלבד \(למשל רובר\)/)
-    expect(card).toHaveTextContent(/סך הש״ש שהושלמו מחוץ לרשימה/)
+    expect(card).toHaveTextContent(/יש פטור\? מסמנים אותו בפרופיל/)
     // And the entry point names exemptions, opening the profile where they are entered.
     fireEvent.click(screen.getByRole('button', { name: 'סמנו קורסים ופטורים' }))
     expect(screen.getByRole('dialog', { name: 'הפרופיל שלי' })).not.toHaveAttribute('hidden')

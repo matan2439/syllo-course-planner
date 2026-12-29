@@ -429,7 +429,7 @@ export default function AcademicAgentConversation({
               </svg>
             </span>
             <p className="text-sm font-semibold">{t('איך אפשר לעזור בתכנון התואר?', 'How can I help plan your degree?')}</p>
-            <p className="text-xs text-[var(--text-muted)]">{t('אפשר להתחיל מיד — העוזר יבנה תוכנית שעומדת בכללי התואר עם ברירות מחדל סבירות. ההעדפות המפורטות למעלה אופציונליות ומקופלות.', 'You can start right away — the assistant will build a plan that meets degree rules using sensible defaults. The detailed preferences above are optional and collapsed.')}</p>
+            <p className="text-xs text-[var(--text-muted)]">{t('אפשר להתחיל מיד. ההעדפות למעלה אופציונליות.', 'You can start right away. The preferences above are optional.')}</p>
             {/* Light intake by default: one prominent skip straight to building.
                 The exact phrase is what the server instructions map to intake_skip. */}
             <button type="button" disabled={blocked} onClick={() => void submit(t('רק תבנה לי תוכנית', 'Just build the plan'))}

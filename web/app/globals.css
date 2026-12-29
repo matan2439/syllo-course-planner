@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Buttons: one shell. primary/secondary/ghost/icon, 2.25rem, pill. */
+.btn, .planner-rail-tab, .planner-drawer-toggle, .planner-ai-button,
+.planner-setup-primary, .planner-setup-secondary, .planner-setup-dismiss,
+.site-tour-primary, .site-tour-secondary, .weekly-best-button,
+.planner-drawer-close, .planner-years select {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 2.25rem; padding: .45rem 1rem; border-radius: 999px;
+  border: 1px solid transparent; font-size: .82rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, filter .15s ease;
+}
+.btn-primary, .planner-ai-button, .planner-setup-primary, .site-tour-primary, .weekly-best-button { background: var(--purple-strong); color: #fff; }
+.btn-primary:hover, .planner-setup-primary:hover, .site-tour-primary:hover, .weekly-best-button:hover { filter: brightness(1.08); }
+.btn-secondary, .planner-drawer-toggle, .planner-setup-secondary, .site-tour-secondary, .planner-drawer-close, .planner-years select { border-color: var(--border); background: var(--surface); color: var(--text); }
+.btn-secondary:hover, .planner-drawer-toggle:hover, .planner-setup-secondary:hover, .site-tour-secondary:hover { border-color: var(--purple); }
+.btn-ghost, .planner-setup-dismiss, .site-tour-skip { background: transparent; color: var(--text-muted); border-color: transparent; }
+.btn-ghost:hover, .planner-setup-dismiss:hover, .site-tour-skip:hover { color: var(--purple); }
+.btn-icon { width: 2.25rem; padding: 0; flex-shrink: 0; }
+.btn-lg { min-height: 2.75rem; padding: .7rem 2rem; font-size: 1rem; font-weight: 600; }
+.btn:disabled, .site-tour-secondary:disabled { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .planner-rail-tab:focus-visible, .planner-drawer-toggle:focus-visible,
+.planner-ai-button:focus-visible, .planner-setup-primary:focus-visible,
+.planner-setup-secondary:focus-visible, .planner-setup-dismiss:focus-visible,
+.site-tour-primary:focus-visible, .site-tour-secondary:focus-visible,
+.weekly-best-button:focus-visible, .planner-drawer-close:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
 /* ── Design tokens — same palette as the canonical planner theme in
       the retired single-file planner, keyed off the OS scheme here. ── */
 :root {
@@ -300,13 +326,7 @@ body {
   padding: .75rem 1rem;
   border-bottom: 1px solid var(--border);
 }
-.planner-rail-tab {
-  border-radius: 999px;
-  padding: .35rem .8rem;
-  color: var(--text-muted);
-  font-size: .82rem;
-  font-weight: 700;
-}
+.planner-rail-tab { color: var(--text-muted); }
 .planner-rail-tab[aria-selected="true"] {
   background: color-mix(in srgb, var(--purple) 14%, transparent);
   color: var(--purple-strong);
@@ -329,10 +349,7 @@ body {
    opposite the panel actions and the drawer they open. */
 .planner-main-tabs { display: flex; gap: .15rem; padding: .2rem; border: 1px solid var(--border); border-radius: 999px; margin-inline-start: auto; }
 .planner-main-tabs .planner-rail-tab { white-space: nowrap; }
-.planner-years select {
-  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
-  padding: .4rem .8rem; font-size: .82rem; font-weight: 700;
-}
+
 .planner-years select:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 .planner-board-canvas[hidden], .planner-weekly-panel[hidden] { display: none; }
 .planner-rail-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; }
@@ -370,45 +387,17 @@ body {
 .planner-profile-popover[hidden] { display: none; }
 /* While a drag is heading for the board, let hit-testing pass through a floating rail. */
 .planner-workbench[data-drag-active="true"] .planner-rail { pointer-events: none; }
-.planner-drawer-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  padding: .45rem .9rem;
-  color: var(--text);
-  font-size: .82rem;
-  font-weight: 700;
-}
+
 .planner-toolbar .planner-drawer-toggle { flex: 0 0 auto; }
 .planner-drawer-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 /* Visible AI entry point inside the toolbar flow — no floating layer, so it
    keeps the toolbar's --z-toolbar rung and never overlaps the rail/bottom bar.
    Stays visible on phones (only the view switch + tools toggle hide there). */
-.planner-ai-button {
-  display: inline-flex; align-items: center; gap: .4rem; flex: 0 0 auto;
-  border: 1px solid transparent; border-radius: 999px;
-  background: var(--purple-strong); color: #fff;
-  padding: .45rem .95rem; font-size: .82rem; font-weight: 800; white-space: nowrap;
-}
+.planner-ai-button { flex: 0 0 auto; }
 .planner-ai-button:hover { filter: brightness(1.08); }
 .planner-ai-button[aria-expanded="true"] { background: color-mix(in srgb, var(--purple) 18%, transparent); color: var(--purple-strong); border-color: var(--purple); }
 .planner-ai-button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-.planner-drawer-close {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-end;
-  gap: .35rem;
-  border: 1px solid var(--border);
-  border-radius: .7rem;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  padding: .35rem .55rem;
-  color: var(--text-muted);
-  font-size: .78rem;
-  font-weight: 700;
-}
+.planner-drawer-close { align-self: flex-end; color: var(--text-muted); }
 .planner-drawer-close:first-letter { font-size: 1.2rem; line-height: 1; }
 .planner-drawer-close:hover { color: var(--text); border-color: var(--purple); }
 .planner-drawer-close:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
@@ -609,13 +598,7 @@ body {
   border: 1px solid color-mix(in srgb, var(--purple) 30%, var(--border)); border-radius: 1rem;
   background: color-mix(in srgb, var(--purple) 7%, var(--surface));
 }
-.planner-setup-primary, .planner-setup-secondary, .planner-setup-dismiss {
-  border-radius: 999px; padding: .4rem .9rem; font-size: .8rem; font-weight: 700;
-}
-.planner-setup-primary { background: var(--purple-strong); color: #fff; }
-.planner-setup-secondary { border: 1px solid var(--border); background: var(--surface); }
-.planner-setup-dismiss { color: var(--text-muted); }
-.planner-setup-primary:focus-visible, .planner-setup-secondary:focus-visible, .planner-setup-dismiss:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
 /* Confirmation banner after applying the Years 1–2 skeleton (auto-dismisses). */
 .planner-setup-notice {
   display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;
@@ -868,7 +851,7 @@ body {
 .weekly-free-days legend { width: 100%; margin-bottom: .3rem; color: var(--text-muted); font-weight: 750; }
 .weekly-free-days button { min-width: 2.2rem; border: 1px solid var(--border); border-radius: 999px; padding: .25rem .5rem; font-weight: 750; }
 .weekly-free-days button[aria-pressed="true"] { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 16%, var(--surface)); }
-.weekly-best-button { border-radius: .6rem; background: var(--purple); color: white; padding: .5rem .7rem; font-size: .76rem; font-weight: 800; }
+
 .weekly-best-reset { justify-self: start; color: var(--text-muted); font-size: .68rem; text-decoration: underline; }
 .weekly-best-message { margin: 0; font-size: .72rem; line-height: 1.45; }
 .weekly-bidding-list { margin-top: .9rem; border-top: 1px solid var(--border); padding-top: .7rem; font-size: .74rem; }
@@ -967,10 +950,7 @@ body {
 .site-tour-spotlight { position: fixed; border-radius: .75rem; box-shadow: 0 0 0 9999px rgba(10, 8, 25, .55); outline: 2px solid var(--purple); transition: all .2s ease; }
 .site-tour-card { position: fixed; width: min(22rem, calc(100vw - 2rem)); max-height: calc(100dvh - var(--planner-bottom-bar-offset, 0px) - 2rem); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface-panel); color: var(--text); padding: 1rem; box-shadow: var(--shadow-premium); }
 .site-tour-card:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-.site-tour-primary { border-radius: .5rem; background: var(--purple-strong); color: white; padding: .4rem .9rem; font-size: .75rem; font-weight: 700; }
-.site-tour-secondary { border: 1px solid var(--border); border-radius: .5rem; padding: .4rem .8rem; font-size: .75rem; }
-.site-tour-secondary:disabled { opacity: .4; }
-.site-tour-skip { font-size: .72rem; color: var(--text-muted); text-decoration: underline; }
+.site-tour-skip { min-height: 2.25rem; padding: .45rem .5rem; font-size: .82rem; }
 :root[data-contrast='high'] .site-tour-spotlight { outline: 3px solid var(--text); }
 /* Dark high contrast: purple fills are light, so their text turns black (≥ 12:1). */
 :root[data-contrast='high'][data-theme='dark'] :is(.planner-setup-primary, .weekly-search-result, .weekly-best-button, .site-tour-primary, .planner-rail-tab[aria-selected='true']) { color: #000; }

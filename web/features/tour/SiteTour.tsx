@@ -40,10 +40,11 @@ export default function SiteTour({ steps, autoStart = false, ownerId }: { steps:
     window.addEventListener(START_TOUR_EVENT, start)
     if (autoStart) {
       try {
-        const saved = readTourProgress(ownerId)
-        if (saved !== '1') {
-          const resumed = /^step:\d+$/.test(saved ?? '') ? Number(saved!.slice(5)) : 0
-          setIndex(Math.min(resumed, Math.max(0, steps.length - 1)))
+        // First login on this device only. Recorded at start, so later
+        // entries never re-run it, even if the tab closed mid-tour.
+        if (readTourProgress(ownerId) !== '1') {
+          localStorage.setItem(ownerId ? tourOwnerKey(ownerId) : TOUR_DONE_KEY, '1')
+          setIndex(0)
         }
       } catch { /* storage blocked: don't nag */ }
     }
@@ -54,13 +55,6 @@ export default function SiteTour({ steps, autoStart = false, ownerId }: { steps:
     setIndex(null)
     try { localStorage.setItem(ownerId ? tourOwnerKey(ownerId) : TOUR_DONE_KEY, '1') } catch { /* best effort */ }
   }, [ownerId])
-  useEffect(() => {
-    if (index === null || !ownerId) return
-    try {
-      const key = tourOwnerKey(ownerId)
-      if (localStorage.getItem(key) !== '1') localStorage.setItem(key, `step:${index}`)
-    } catch { /* best effort */ }
-  }, [index, ownerId])
 
   const step = index === null ? null : steps[index]
   // The parent rebuilds `steps` on every render; key all effects on the index so a step's

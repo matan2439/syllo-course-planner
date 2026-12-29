@@ -28,7 +28,7 @@ export interface BiddingPanelProps {
 }
 
 const CONTROL = 'min-w-0 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-sm text-[var(--text)]'
-const BUTTON = 'rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium hover:bg-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50'
+const BUTTON = 'btn btn-secondary'
 const PRIMARY = `${BUTTON} bg-[var(--purple-strong)] text-white hover:bg-[var(--purple)]`
 const BOX = 'rounded-xl border border-[var(--border)] p-3'
 const EMPTY_HISTORY: BiddingHistory = { summaries: [], generatedAt: '', minimumContributors: 5 }

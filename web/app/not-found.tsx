@@ -16,7 +16,7 @@ export default function NotFound() {
       <p className="text-sm font-medium text-[var(--text-muted)]">404</p>
       <h1 className="mt-2 text-2xl font-bold tracking-tight">{t('הדף לא נמצא', 'Page not found')}</h1>
       <p className="mt-3 max-w-md text-base leading-relaxed text-[var(--text-muted)]">
-        {t('ייתכן שהקישור שגוי, או שהתוכנית שחיפשת עדיין אינה זמינה ב-Syllo. אפשר לחזור לדף הבית או לבחור תוכנית מהרשימה.', 'The link may be wrong, or the program you were looking for is not available in Syllo yet. You can go back home or choose a program from the list.')}
+        {t('הקישור שגוי, או שהתוכנית עדיין לא זמינה.', 'Wrong link, or the program is not available yet.')}
       </p>
       <div className="mt-7 flex flex-col items-center gap-4">
         <Link
