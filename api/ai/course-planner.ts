@@ -33,6 +33,7 @@ import { z } from 'zod';
 import { streamCourseAdvisor } from './agent/course_advisor';
 import { agentModelName } from './agent/planner_agent';
 import { openMeteredOperation, sendMeterRefusal, type MeteredOperation } from './metering';
+import { handleFutureResultDraft, type ResultAccess } from './durable_terminal_result_draft';
 import type { OperationUsage } from './credits';
 
 // ── Input schema ──────────────────────────────────────────────────────────────
@@ -131,7 +132,7 @@ const planContextSchema = z.object({
   // reach the co-pilot engine unchanged.
   .passthrough();
 
-const requestSchema = z.object({
+export const coursePlannerRequestSchema = z.object({
   locale: assistantLocaleSchema.optional(),
   message:        z.string().min(1, 'message is required').max(2000, 'message too long'),
   program_id:     z.string().min(1, 'program_id is required'),
@@ -362,20 +363,23 @@ async function openMeter(req: VercelRequest, res: VercelResponse, model: string)
 
 // ── Handler ───────────────────────────────────────────────────────────────────
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+/** Review-only read dependency; default deployed handler has no access. */
+export function createCoursePlannerHandler(deps: {futureResultAccess?: ResultAccess} = {}) {
+ return async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   // CORS on every response
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
+  if (req.method === 'GET' && await handleFutureResultDraft(req,res,'course-planner',deps.futureResultAccess)) return;
   if (req.method !== 'POST') {
     sendError(res, 405, 'Method not allowed');
     return;
   }
 
   // req.body is auto-parsed by Vercel Node runtime for application/json requests
-  const parsed = requestSchema.safeParse(req.body);
+  const parsed = coursePlannerRequestSchema.safeParse(req.body);
   if (!parsed.success) {
     // Include safe Zod issue paths/messages — no user data, no secrets
     const issues = parsed.error.issues.map(i => ({
@@ -387,6 +391,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
+  if (await handleFutureResultDraft(req,res,'course-planner',deps.futureResultAccess,parsed.data)) return;
   const { message, program_id, plan_context, course_context, course_id, history, preferences, session_token, locale } = parsed.data;
 
   console.log('[ai] request started — program_id:', program_id,
@@ -459,4 +464,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     // an empty or failed run returns the reserved credit.
     if (!delivered) await meter.release('no_reply');
   }
+};
 }
+export default createCoursePlannerHandler();
