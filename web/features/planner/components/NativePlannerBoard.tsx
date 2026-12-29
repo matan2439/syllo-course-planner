@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnHeader from './SemesterColumnHeader'
 import AnnualCourseBand from './AnnualCourseBand'
@@ -10,6 +10,13 @@ import { annualBandsOf } from '../../../lib/planner/annual-bands'
 import { duplicateCoursePlacements, duplicateCourseWarningHe } from '../../../lib/planner/duplicate-courses'
 import { useLocale } from '../../locale/LocaleProvider'
 import { semesterLabel } from '../../locale/semester-label'
+import { courseDisplayName } from '../../../lib/course-names'
+import { useCompactPlanner } from '../hooks/use-compact-planner'
+import { HIGHLIGHT_EVENT } from '../../../../shared/planner/ui-highlight'
+
+export const MOBILE_OVERVIEW_EVENT = 'syllo:mobile-board-overview'
+type Focus = { scope: 'active' | 'companion'; id: string }
+const MobileBoardContext = createContext<{ focus: Focus | null; select: (focus: Focus) => void } | null>(null)
 
 /**
  * Native semester board for the canonical planner. It renders the shared
@@ -24,7 +31,7 @@ import { semesterLabel } from '../../locale/semester-label'
  * as everything else, instead of a separately-styled block elsewhere on the
  * page. A year-pair with no annual course simply has no row 2.
  */
-export default function NativePlannerBoard({ board, legendCategories = [], onRemoveCourse, onAddCourse, onMoveCourse, onSelectCourse, mutationPending = false, activeDrag, rejectedSemesterId, rejectedDropKey, justPlacedSemesterId, justPlacedKey, onDragStateChange, readOnly = false, editableCourseIds, onAddSemester, removableSemesterIds, onRemoveSemester, chrome = true, companion, projectedSemesterIds, onRequestAddCourse }: {
+export default function NativePlannerBoard({ board, legendCategories = [], onRemoveCourse, onAddCourse, onMoveCourse, onSelectCourse, mutationPending = false, activeDrag, rejectedSemesterId, rejectedDropKey, justPlacedSemesterId, justPlacedKey, onDragStateChange, readOnly = false, editableCourseIds, onAddSemester, removableSemesterIds, onRemoveSemester, chrome = true, companion, projectedSemesterIds, onRequestAddCourse, onEditWindow }: {
   /** Semesters of an academic year whose official timetable is not published: labelled as estimates. */
   projectedSemesterIds?: ReadonlySet<string>
   board: BoardVM
@@ -59,19 +66,57 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
   companion?: { placement: 'before' | 'after'; node: ReactNode }
   /** Opens the course catalog from an empty semester's add-course CTA. */
   onRequestAddCourse?: (semesterId: string) => void
+  /** Explicitly switches the read-only companion to its own editable board. */
+  onEditWindow?: () => void
 }) {
   const { t, locale } = useLocale()
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const moveSemester = (direction: number) => {
-    const scroller = scrollRef.current
-    if (!scroller) return
-    const columns = Array.from(scroller.querySelectorAll<HTMLElement>('[data-mobile-semester-heading]'))
-    const rtl = getComputedStyle(scroller).direction === 'rtl'
-    const viewport = scroller.getBoundingClientRect()
-    const distance = (column: HTMLElement) => Math.abs((rtl ? column.getBoundingClientRect().right : column.getBoundingClientRect().left) - (rtl ? viewport.right : viewport.left))
-    const nearest = columns.reduce((best, column, index) => distance(column) < distance(columns[best]) ? index : best, 0)
-    columns[Math.max(0, Math.min(columns.length - 1, nearest + direction))]?.scrollIntoView?.({ block: 'nearest', inline: 'start' })
+  const mobile = useCompactPlanner()
+  const parent = useContext(MobileBoardContext)
+  const [localFocus, setLocalFocus] = useState<Focus | null>(null)
+  const focus = parent ? parent.focus : localFocus
+  const scope = chrome ? 'active' : 'companion'
+  const rootRef = useRef<HTMLDivElement>(null)
+  const backRef = useRef<HTMLButtonElement>(null)
+  const previousFocus = useRef<Focus | null>(null)
+  const select = (next: Focus) => {
+    if (parent) parent.select(next)
+    else setLocalFocus(next)
   }
+  const back = () => setLocalFocus(null)
+  useEffect(() => {
+    if (!chrome) return
+    if (mobile && localFocus) {
+      previousFocus.current = localFocus
+      backRef.current?.focus()
+      backRef.current?.scrollIntoView?.({ block: 'nearest' })
+    } else if (mobile && previousFocus.current) {
+      const prior = previousFocus.current
+      previousFocus.current = null
+      const tile = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>('[data-semester-tile]') ?? [])
+        .find(el => el.dataset.semesterTile === prior.id && el.dataset.scope === prior.scope)
+      tile?.focus()
+    }
+  }, [chrome, mobile, localFocus])
+  useEffect(() => {
+    if (chrome && localFocus?.scope === 'active' && !board.semesters.some(s => s.id === localFocus.id)) setLocalFocus(null)
+  }, [chrome, localFocus, board])
+  useEffect(() => {
+    if (!chrome) return
+    const reset = () => setLocalFocus(null)
+    window.addEventListener(MOBILE_OVERVIEW_EVENT, reset)
+    return () => window.removeEventListener(MOBILE_OVERVIEW_EVENT, reset)
+  }, [chrome])
+  useEffect(() => {
+    if (!chrome || !mobile) return
+    const reveal = (event: Event) => {
+      const target = String((event as CustomEvent<{target?: string}>).detail?.target ?? '')
+      if (!target.startsWith('course:')) return
+      const semester = board.semesters.find(s => s.courses.some(course => course.id === target.slice(7)))
+      if (semester) setLocalFocus({ scope: 'active', id: semester.id })
+    }
+    window.addEventListener(HIGHLIGHT_EVENT, reveal)
+    return () => window.removeEventListener(HIGHLIGHT_EVENT, reveal)
+  }, [chrome, mobile, board])
   if (board.semesters.length === 0) {
     return <EmptyState>{t('נתוני הלוח לתוכנית זו עדיין לא זמינים כאן', 'Board data for this program is not available yet')}</EmptyState>
   }
@@ -81,8 +126,36 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
     pairs.push({ start: i, semesters: board.semesters.slice(i, i + 2) })
   }
 
+  const overview = mobile && !focus
+  const visiblePairs = mobile && focus
+    ? pairs.filter(pair => focus.scope === scope && pair.semesters.some(s => s.id === focus.id))
+    : pairs
   const columns = <>
-      {pairs.map((pair) => {
+      {overview ? pairs.map(pair => (
+        <div key={pair.start} className="planner-overview-pair">
+          {pair.semesters.map(s => {
+            // Weekly hours are semester placement loads (not degree credits).
+            // Include only known hours; do not hide missing data or count ghost
+            // placements in an AI preview as part of the proposed semester.
+            const courses = s.courses.filter(c => c.diffMarker !== 'removed' && c.diffMarker !== 'moving')
+            const known = courses.filter(c => c.weeklyHours != null)
+            const hours = known.reduce((sum, c) => sum + (c.weeklyHours ?? 0), 0)
+            const partial = known.length !== courses.length
+            const load = partial && !known.length ? '—' : `${partial ? '≥' : ''}${hours}`
+            const projected = projectedSemesterIds?.has(s.id) ?? false
+            const warnings = s.warnings.length || courses.filter(c => c.hasWarnings).length
+            const statuses = [warnings ? t('אזהרות', 'Warnings') : '', projected ? t('צפי', 'Projected') : '', readOnly ? t('לצפייה', 'View only') : ''].filter(Boolean)
+            return <button key={s.id} type="button" className="planner-semester-tile"
+              data-semester-tile={s.id} data-scope={scope}
+              onClick={() => select({scope, id: s.id})}
+              aria-label={`${semesterLabel(s.id, s.title, locale)} · ${courses.length} ${t('קורסים', 'courses')} · ${partial ? t('שעות חלקיות', 'partial hours') : t('שעות שבועיות', 'weekly hours')} ${load}${readOnly ? ' · ' + t('לצפייה', 'View only') : ''}${projected ? ' · ' + t('צפי', 'Projected') : ''}${warnings ? ' · ' + t('אזהרות', 'Warnings') : ''}`}>
+              <strong>{semesterLabel(s.id, s.title, locale)}</strong>
+              <span className="planner-tile-meta">{courses.length} {t('קורסים', 'courses')} · {load} {t('ש״ש', 'hrs/wk')}</span>
+              <span className="planner-tile-summary">{statuses.length ? statuses.join(' · ') : courses[0] ? courseDisplayName(courses[0], locale) : t('אין קורסים', 'No courses')}</span>
+            </button>
+          })}
+        </div>
+      )) : visiblePairs.map((pair) => {
         const band = bandByStartIndex.get(pair.start)
         return (
           <div
@@ -93,12 +166,13 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
             // explicit minimum there: a flex item may otherwise shrink below
             // its grid tracks and paired grids would overlap instead of the
             // outer shell scrolling.
-            className={`planner-year-pair planner-year-pair-${pair.semesters.length} grid shrink-0 flex-1`}
+            className={`planner-year-pair planner-year-pair-${mobile ? 1 : pair.semesters.length} grid shrink-0 flex-1`}
           >
             {pair.semesters.map((s, j) => {
               const isLastOverall = pair.start + j === board.semesters.length - 1
+              if (mobile && focus?.id !== s.id) return null
               return (
-                <div data-mobile-semester-heading key={`${s.id}-header`} style={{ gridColumn: j + 1, gridRow: 1 }} className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
+                <div data-mobile-semester-heading key={`${s.id}-header`} style={{ gridColumn: mobile ? 1 : j + 1, gridRow: 1 }} className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}>
                   <SemesterColumnHeader
                     semester={s}
                     onRemove={!readOnly && onRemoveSemester && removableSemesterIds?.has(s.id) && !mutationPending
@@ -117,12 +191,13 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
             )}
             {pair.semesters.map((s, j) => {
               const isLastOverall = pair.start + j === board.semesters.length - 1
+              if (mobile && focus?.id !== s.id) return null
               return (
               <div
                 role="listitem"
                 key={s.id}
                 className={`planner-semester-cell min-w-0 border-l border-[var(--border)] ${isLastOverall ? 'border-l-0' : ''}`}
-                style={{ gridColumn: j + 1, gridRow: band ? 3 : 2 }}
+                style={{ gridColumn: mobile ? 1 : j + 1, gridRow: band ? 3 : 2 }}
               >
                 <SemesterColumn
                   semester={s} index={pair.start + j} onRemoveCourse={readOnly ? undefined : onRemoveCourse} onAddCourse={readOnly ? undefined : onAddCourse} onMoveCourse={readOnly ? undefined : onMoveCourse}
@@ -147,7 +222,12 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
         )
       })}
   </>
-  if (!chrome) return columns
+  if (!chrome) return <>
+    {mobile && focus?.scope === 'companion' && onEditWindow && (
+      <button type="button" className="planner-overview-edit" onClick={onEditWindow}>{t('עריכת השנים האלה', 'Edit these years')}</button>
+    )}
+    {columns}
+  </>
 
   const duplicates = duplicateCoursePlacements(board)
   return (
@@ -164,22 +244,17 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
         </ul>
       </div>
     )}
-    {board.semesters.length > 1 && (
-      <div className="planner-board-scroll-hint">
-        <button type="button" aria-label={t('סמסטר קודם', 'Previous semester')} onClick={() => moveSemester(-1)}>{t('הקודם', 'Previous')}</button>
-        <span>{t('סמסטרים', 'Semesters')}</span>
-        <button type="button" aria-label={t('סמסטר הבא', 'Next semester')} onClick={() => moveSemester(1)}>{t('הבא', 'Next')}</button>
-      </div>
-    )}
-    <div ref={scrollRef} className="planner-board-scroll overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+    <MobileBoardContext.Provider value={{ focus: localFocus, select: setLocalFocus }}>
+    <div ref={rootRef} className="planner-board-scroll overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]" data-mobile-overview={mobile ? (focus ? 'detail' : 'grid') : undefined}>
+    {mobile && focus && <button type="button" ref={backRef} className="planner-overview-back" onClick={back}>{t('‹ כל הסמסטרים', '‹ All semesters')}</button>}
     <div
-      role="list"
+      role={mobile && !focus ? "group" : "list"}
       aria-label={t('לוח סמסטרים', 'Semester board')}
-      className="flex min-w-full items-start"
+      className="planner-board-columns flex min-w-full items-start"
     >
       {companion?.placement === 'before' && companion.node}
       {columns}
-      {!readOnly && onAddSemester && (
+      {!readOnly && onAddSemester && (!mobile || !focus) && (
         <div className="flex shrink-0 items-start border-s border-[var(--border)] p-2">
           <button
             type="button"
@@ -196,7 +271,8 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
       {companion?.placement === 'after' && companion.node}
     </div>
     </div>
-    <CategoryLegend categories={legendCategories} />
+    </MobileBoardContext.Provider>
+    {(!mobile || focus) && <CategoryLegend categories={legendCategories} />}
     </div>
   )
 }

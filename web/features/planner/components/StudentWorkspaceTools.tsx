@@ -19,6 +19,17 @@ import type { BiddingRoundSnapshot, BiddingRoundTransition } from '../../../../s
 export interface CourseSearchLibrary { searches: readonly SavedCourseSearch[]; ready: boolean; change: (searches: SavedCourseSearch[]) => void }
 const EMPTY_SEARCHES: readonly SavedCourseSearch[] = [];
 const EMPTY_NOTES: readonly CourseNote[] = [];
+type WorkspaceMessage = { he: string; en: string; details?: readonly string[] };
+const MESSAGE = {
+  conflict: { he: 'התוכניות השתנו במכשיר אחר. שמרו עותק של השינויים ורעננו לפני ניסיון נוסף.', en: 'Plans changed on another device. Keep a copy of your changes and reload before retrying.' },
+  signIn: { he: 'יש להתחבר לחשבון כדי לשתף תוצאות.', en: 'Sign in to share results.' },
+  invalid: { he: 'החלופה אינה עומדת בכללים העדכניים. הלוח הפעיל נשמר; עדכנו את החלופה ונסו שוב.', en: 'This alternative fails current rules. Your active board was preserved; update the alternative and retry.' },
+  failed: { he: 'הפעולה לא הושלמה. בדקו את החיבור ונסו שוב; השינויים האחרונים עדיין מוצגים כאן.', en: 'The operation did not finish. Check your connection and retry; your latest changes remain visible here.' },
+  saving: { he: 'שומר…', en: 'Saving…' },
+  loading: { he: 'טוען תוכנית…', en: 'Loading plan…' },
+  noteSharing: { he: 'ההערה נשמרה אצלך, אבל השיתוף לא עודכן. נסו לשמור שוב.', en: 'The note was saved for you, but sharing was not updated. Try saving again.' },
+  noteRemoval: { he: 'לא הצלחנו להסיר את העותק המשותף. נסו שוב.', en: 'Could not remove the shared copy. Try again.' },
+} satisfies Record<string, WorkspaceMessage>;
 const withRounds = (plan: SavedPlan, rounds: BiddingRoundSnapshot[] | undefined): SavedPlan => rounds ? { ...plan, biddingRounds: JSON.parse(JSON.stringify(rounds)) } : plan;
 
 // Ignore object and course ordering when deciding whether a restored combination
@@ -59,12 +70,12 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
   biddingTimetable?: BiddingTimetable | null;
   onOpenTimetable?: () => void;
 }) {
-  const { t, dir } = useLocale();
+  const { t, dir, locale } = useLocale();
   const [data, setData] = useState<ProgramWorkspace>(() => programWorkspaceSchema.parse({}));
   const [loaded, setLoaded] = useState(false);
   const [hydrationReady, setHydrationReady] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState<WorkspaceMessage | null>(null);
   const [failed, setFailed] = useState(false);
   const [conflict, setConflict] = useState(false);
   const ref = useRef({ revision: 0, data, loaded: false });
@@ -83,21 +94,18 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
     const isConflict = err instanceof WorkspaceError && err.code === 'WORKSPACE_VERSION_CONFLICT';
     conflicted.current = isConflict;
     setFailed(true); setConflict(isConflict);
-    setMessage(isConflict
-      ? t('התוכניות השתנו במכשיר אחר. שמרו עותק של השינויים ורעננו לפני ניסיון נוסף.', 'Plans changed on another device. Keep a copy of your changes and reload before retrying.')
-      : err instanceof WorkspaceError && err.code === 'SIGN_IN_REQUIRED'
-        ? t('יש להתחבר לחשבון כדי לשתף תוצאות.', 'Sign in to share results.')
-        : err instanceof WorkspaceError && err.code === 'PLAN_INVALID'
-          ? [t('החלופה אינה עומדת בכללים העדכניים. הלוח הפעיל נשמר; עדכנו את החלופה ונסו שוב.', 'This alternative fails current rules. Your active board was preserved; update the alternative and retry.'), ...err.details].join(' ')
-          : t('הפעולה לא הושלמה. בדקו את החיבור ונסו שוב; השינויים האחרונים עדיין מוצגים כאן.', 'The operation did not finish. Check your connection and retry; your latest changes remain visible here.'));
-  }, [t]);
+    setMessage(isConflict ? MESSAGE.conflict
+      : err instanceof WorkspaceError && err.code === 'SIGN_IN_REQUIRED' ? MESSAGE.signIn
+      : err instanceof WorkspaceError && err.code === 'PLAN_INVALID' ? { ...MESSAGE.invalid, details: err.details }
+      : MESSAGE.failed);
+  }, []);
 
   const load = useCallback(async () => {
     try {
       const result = await loadStudentWorkspace(programId);
       if (!live.current) return;
       initialized.current = false; hydrated.current = false; setHydrationReady(false); pending.current = null; operating.current = false; conflicted.current = false;
-      ref.current = { ...result, loaded: true }; setData(result.data); setLoaded(true); setBusy(false); setFailed(false); setConflict(false); setMessage('');
+      ref.current = { ...result, loaded: true }; setData(result.data); setLoaded(true); setBusy(false); setFailed(false); setConflict(false); setMessage(null);
     } catch (err) { fail(err); }
   }, [programId, fail]);
   useEffect(() => {
@@ -118,18 +126,18 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
         if (!live.current) return;
         ref.current.revision = result.revision;
         setFailed(false);
-        if (ref.current.data === payload) setMessage(''); // saved: no standing label
+        if (ref.current.data === payload) setMessage(null); // saved: no standing label
       } catch (err) { fail(err); throw err; }
       finally { if (live.current && !operating.current) setBusy(false); }
     });
     void queue.current.catch(() => {});
-  }, [programId, fail, t]);
+  }, [programId, fail]);
   const mutate = useCallback((next: ProgramWorkspace, immediate = true) => {
     if (!live.current || !ref.current.loaded || conflicted.current) return;
-    ref.current.data = next; setData(next); setFailed(false); setMessage(t('שומר…', 'Saving…'));
+    ref.current.data = next; setData(next); setFailed(false); setMessage(MESSAGE.saving);
     clearTimeout(timer.current);
     if (immediate) save(); else timer.current = setTimeout(save, 750);
-  }, [save, t]);
+  }, [save]);
   const changeSearches = useCallback((courseSearches: SavedCourseSearch[]) => {
     mutate({ ...ref.current.data, courseSearches });
   }, [mutate]);
@@ -150,15 +158,15 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
     // The shared copy follows the private one; the document stays the author's source of truth.
     const sync = note.visibility === 'community' ? publishCommunityNote(note)
       : existing?.visibility === 'community' ? withdrawCommunityNote(note.id) : null;
-    sync?.catch(() => { if (live.current) setMessage(t('ההערה נשמרה אצלך, אבל השיתוף לא עודכן. נסו לשמור שוב.', 'The note was saved for you, but sharing was not updated. Try saving again.')); });
-  }, [mutate, t]);
+    sync?.catch(() => { if (live.current) setMessage(MESSAGE.noteSharing); });
+  }, [mutate]);
   const removeNote = useCallback((id: string) => {
     const drop = () => mutate({ ...ref.current.data, courseNotes: (ref.current.data.courseNotes ?? []).filter((note) => note.id !== id) });
     // A shared note is withdrawn first, so a failure leaves it in place to retry.
     if ((ref.current.data.courseNotes ?? []).find((note) => note.id === id)?.visibility !== 'community') { drop(); return; }
     withdrawCommunityNote(id).then(() => { if (live.current) drop(); },
-      () => { if (live.current) setMessage(t('לא הצלחנו להסיר את העותק המשותף. נסו שוב.', 'Could not remove the shared copy. Try again.')); });
-  }, [mutate, t]);
+      () => { if (live.current) setMessage(MESSAGE.noteRemoval); });
+  }, [mutate]);
   useEffect(() => {
     onNotesLibrary?.({ notes, ready: loaded && !conflict, save: saveNote, remove: removeNote });
   }, [notes, loaded, conflict, saveNote, removeNote, onNotesLibrary]);
@@ -194,14 +202,14 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
       onRestored(restored.weeklySchedule);
       // The restore is complete only when BOTH parent props contain the target.
       // Keep editing and autosave paused while React remounts the live board.
-      setMessage(t('טוען תוכנית…', 'Loading plan…')); setFailed(false);
+      setMessage(MESSAGE.loading); setFailed(false);
     } catch (err) {
       if (err instanceof WorkspaceError) retryRestore.current = null;
       failedRestore.current = { plan, initial }; pending.current = null; operating.current = false;
       if (live.current) setBusy(false);
       fail(err);
     }
-  }, [snapshot, save, prepareRestore, programId, onRestored, t, fail, mutate]);
+  }, [snapshot, save, prepareRestore, programId, onRestored, fail, mutate]);
 
   useEffect(() => {
     if (!loaded || !snapshot || conflicted.current) return;
@@ -215,7 +223,7 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
         plans: ref.current.data.plans.filter((plan) => plan.id !== switching.deleteId).map((plan) => switching.initial && plan.id === switching.plan.id && !matches(plan, snapshot, weeklySchedule)
           ? { ...withRounds(captureSavedPlan(plan.id, plan.name, snapshot, weeklySchedule, switching.plan.bidding ?? ref.current.data.bidding), switching.plan.biddingRounds), notes: plan.notes, createdAt: plan.createdAt } : plan) };
       if (stable(next) !== stable(ref.current.data)) mutate(next);
-      else setMessage('');
+      else setMessage(null);
       return;
     }
     if (!initialized.current) {
@@ -299,7 +307,8 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
       </fieldset>
     </div>, biddingTarget)}
     {(message || !loaded) && <p aria-live="polite" className={`text-xs ${failed ? 'text-red-600 dark:text-red-300' : 'text-[var(--text-muted)]'}`}>
-      {message || t('טעינת תוכניות אישיות…', 'Loading personal plans…')}
+      {message ? t(message.he, message.en) : t('טעינת תוכניות אישיות…', 'Loading personal plans…')}
+      {message?.details?.map((detail, index) => <span key={index}> {locale === 'en' && /[א-ת]/.test(detail) ? <>{'Original: '}<bdi dir="rtl">{detail}</bdi></> : <bdi>{detail}</bdi>}</span>)}
       {failed && !conflict && <button type="button" className="ms-2 underline" onClick={() => { const retry = failedRestore.current; if (retry) void restore(retry.plan, retry.initial); else if (loaded) save(); else void load(); }}>{t('נסה שוב', 'Retry')}</button>}
       {conflict && <span className="ms-2 inline-flex flex-wrap gap-2">
         <button type="button" className="underline" onClick={() => {

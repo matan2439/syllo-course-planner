@@ -553,6 +553,7 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
   test('the phone bottom bar reaches the working views and the header event opens the profile', () => {
     const { container } = renderWorkspace()
     const bar = screen.getByRole('navigation', { name: 'ניווט תכנון' })
+    expect(Array.from(bar.querySelectorAll('button')).map(button => button.dataset.view)).toEqual(['schedule','courses','board','agent','bidding'])
     const workbench = container.querySelector('.planner-workbench')!
     const tab = (name: string) => Array.from(bar.querySelectorAll('button')).find((b) => b.textContent === name)!
 
@@ -580,9 +581,9 @@ describe('UnifiedPlannerWorkspace — first visit and phones', () => {
     expect(workbench).toHaveAttribute('data-rail-open', 'false')
     expect(document.getElementById('workspace-panel-weekly')).not.toHaveAttribute('hidden')
     expect(tab('מערכת')).toHaveAttribute('aria-current', 'page')
-    fireEvent.click(tab('לוח'))
+    fireEvent.click(tab('שנים'))
     expect(document.getElementById('workspace-panel-journey')).not.toHaveAttribute('hidden')
-    expect(tab('לוח')).toHaveAttribute('aria-current', 'page')
+    expect(tab('שנים')).toHaveAttribute('aria-current', 'page')
   })
 })
 
