@@ -19,6 +19,8 @@ import {
   snapshot,
 } from '../planner_tools';
 import { cloneState, placedCourseIds, semesterOf } from '../planner_types';
+import { effectiveCategoryProgress } from '../planner_goals';
+import { categoryMinimumsMet } from '../category_substitution';
 import { validateCandidate } from '../planner_validate';
 import { DeterministicWhatIfSimulationCapability } from '../what_if_simulation';
 import { generateCandidateSet, selectCandidate } from '../candidate_set';
@@ -320,6 +322,7 @@ export function buildAgentTools() {
         const done = (id: string) => placed.has(id) || model.completedCourseIds.has(id)
           || (model.currentlyPlannedCourseIds?.has(id) ?? false);
         const state = session.worker.getState();
+        const progress = effectiveCategoryProgress(plan, model);
         return grounded({
           degree_hours_required: model.degreeRequiredHours,
           degree_hours_current: state.degreeHours,
@@ -327,14 +330,29 @@ export function buildAgentTools() {
           missing_mandatory: model.requiredMandatoryCourseIds.filter((id) => !done(id))
             .map((id) => ({ course_id: id, name_he: nameOf(session, id) })),
           categories: model.categories.map((category) => {
-            const counted = category.candidateIds.filter(done).length;
+            // One-way substitution surplus (CS core -> elective) counts too,
+            // matching assessCompleteness; completed surplus is already
+            // inside category.required, placed surplus comes from here.
+            const counted = category.candidateIds.filter(done).length
+              + (progress.get(category.id)?.substitutedCount ?? 0);
+            const substituteIds = (model.categorySubstitutions ?? [])
+              .filter((s) => s.toCategoryId === category.id)
+              .flatMap((s) => {
+                const source = model.categories.find((c) => c.id === s.fromCategoryId);
+                const sourceProgress = progress.get(s.fromCategoryId);
+                return source && sourceProgress && categoryMinimumsMet(
+                  sourceProgress.rawCount, sourceProgress.rawCredits,
+                  source.required, source.requiredCredits ?? null,
+                  source.maxCourses ?? null, source.maxCredits ?? null,
+                ) ? source.candidateIds : [];
+              });
             return {
               category_id: category.id,
               name_he: category.name,
               required_courses: category.required,
               counted_courses: counted,
               remaining_courses: Math.max(0, category.required - counted),
-              eligible_candidates: category.candidateIds
+              eligible_candidates: [...new Set([...category.candidateIds, ...substituteIds])]
                 .filter((id) => !done(id) && !model.disallowedCourseIds.has(id))
                 .slice(0, 15)
                 .map((id) => ({ course_id: id, name_he: nameOf(session, id) })),

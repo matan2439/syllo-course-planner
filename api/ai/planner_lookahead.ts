@@ -15,7 +15,8 @@
  *    myopic one.
  */
 
-import { scorePlan, compareScore, applyMutation, degreeHours as computeDegreeHours } from './planner_goals';
+import { scorePlan, compareScore, applyMutation, degreeHours as computeDegreeHours, effectiveCategoryProgress } from './planner_goals';
+import { categoryMinimumsMet } from './category_substitution';
 import { enumerateActions, legalSemestersFor, isExcluded } from './planner_actions';
 import { validatePlanState } from './planner_validate';
 import type { PlanValidationContext } from './plan_validation';
@@ -59,10 +60,26 @@ export function projectFeasibility(state: PlanState, model: ConstraintModel): Fe
   }
 
   // categories: each unmet category must retain ≥1 placeable, eligible candidate.
+  // Effective progress includes one-way substitution surplus (CS core ->
+  // elective), and a satisfied from-category's remaining courses are
+  // placeable fillers for the to-category.
+  const categoryProgress = effectiveCategoryProgress(state, model);
   for (const cat of model.categories) {
-    const got = cat.candidateIds.filter(id => placed.has(id)).length;
-    if (got >= cat.required) continue;
-    const placeable = cat.candidateIds.some(
+    const got = categoryProgress.get(cat.id)!;
+    if (got.count >= cat.required
+      && (cat.requiredCredits === undefined || got.credits >= cat.requiredCredits)) continue;
+    const substituteIds = (model.categorySubstitutions ?? [])
+      .filter(s => s.toCategoryId === cat.id)
+      .flatMap(s => {
+        const source = model.categories.find(c => c.id === s.fromCategoryId);
+        const sourceProgress = categoryProgress.get(s.fromCategoryId);
+        return source && sourceProgress && categoryMinimumsMet(
+          sourceProgress.rawCount, sourceProgress.rawCredits,
+          source.required, source.requiredCredits ?? null,
+          source.maxCourses ?? null, source.maxCredits ?? null,
+        ) ? source.candidateIds : [];
+      });
+    const placeable = [...new Set([...cat.candidateIds, ...substituteIds])].some(
       id => !placed.has(id) && !model.completedCourseIds.has(id) && !isExcluded(model, id) &&
         hasFittingLegalSemester(state, model, id),
     );
