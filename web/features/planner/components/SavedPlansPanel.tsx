@@ -13,7 +13,7 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
   onRestore: (plan: SavedPlan) => void; onDelete: (plan: SavedPlan) => void;
   onDuplicate: (plan: SavedPlan) => void;
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const active = plans.find((plan) => plan.id === activePlanId);
   const [name, setName] = useState(active?.name ?? '');
   const [compared, setCompared] = useState<string[]>([]);
@@ -36,6 +36,10 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', onKey); };
   }, []);
   const closeActions = () => { if (actionsRef.current) actionsRef.current.open = false; };
+  // Older saved plans have no provenance flag: even 'תוכנית 1' might be a
+  // deliberately chosen user name. Never infer or rewrite its identity.
+  const isOriginal = (value: string) => locale === 'en' && /[א-ת]/.test(value);
+  const displayName = (value: string) => isOriginal(value) ? `Original: ${value}` : value;
   const rename = () => {
     if (active && name.trim() && name.trim() !== active.name) onChange({ ...active, name: name.trim() });
     else setName(active?.name ?? '');
@@ -47,7 +51,7 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
   return <section data-tour="saved-plans" data-highlight-id="saved-plans" aria-label={t('התוכניות השמורות שלי', 'My saved plans')} className="min-w-0 space-y-2">
     <div className="flex flex-wrap items-center gap-2">
       <div role="group" aria-label={t('בחירת תוכנית', 'Choose a plan')} className="flex max-w-full flex-wrap gap-1.5">
-        {plans.map((plan, index) => <button key={plan.id} type="button" aria-label={t(`תוכנית ${index + 1}: ${plan.name}`, `Plan ${index + 1}: ${plan.name}`)} title={plan.name}
+        {plans.map((plan, index) => <button key={plan.id} type="button" aria-label={t(`תוכנית ${index + 1}: ${plan.name}`, `Plan ${index + 1}: ${displayName(plan.name)}`)} title={displayName(plan.name)}
           aria-pressed={plan.id === activePlanId} disabled={busy || !ready} onClick={() => { if (plan.id !== activePlanId) onRestore(plan); }}
           className={`h-9 w-9 shrink-0 rounded-md border text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50 ${plan.id === activePlanId ? 'border-[var(--purple)] bg-[var(--purple)] text-white' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--purple)]'}`}>{index + 1}</button>)}
         <button type="button" aria-label={t('הוסף תוכנית', 'Add a plan')} title={t('עותק חדש של השילוב הנוכחי', 'New copy of the current combination')}
@@ -55,7 +59,8 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
           disabled={!ready || busy || plans.length >= 30} onClick={() => onCreate(t(`תוכנית ${plans.length + 1}`, `Plan ${plans.length + 1}`))}>+</button>
       </div>
       {active && <form className="min-w-0 flex-1 sm:max-w-80" onSubmit={(event) => { event.preventDefault(); rename(); }}>
-        <input aria-label={t('שם התוכנית הפעילה', 'Active plan name')} title={name} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} onBlur={rename}
+        {isOriginal(active.name) && <span id="active-plan-original-label" className="block text-[10px] text-[var(--text-muted)]">Original name</span>}
+        <input dir="auto" aria-describedby={isOriginal(active.name) ? 'active-plan-original-label' : undefined} aria-label={t('שם התוכנית הפעילה', 'Active plan name')} title={displayName(name)} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} onBlur={rename}
           disabled={busy || !ready} className="w-full min-w-28 overflow-hidden text-ellipsis whitespace-nowrap rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium hover:border-[var(--border)] focus:border-[var(--purple)] focus:outline-none disabled:opacity-50" />
       </form>}
       {active && <details ref={actionsRef} className="relative">
@@ -73,7 +78,7 @@ export default function SavedPlansPanel({ plans, activePlanId, ready, busy, cour
       className="block w-full rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-sm" onBlur={(event) => { if (event.target.value !== active.notes) onChange({ ...active, notes: event.target.value }); }} /></label>}
     {active && deleting && <div className="flex flex-wrap items-center gap-2 text-xs"><span>{t('למחוק את התוכנית?', 'Delete this plan?')}</span><button type="button" className={button} disabled={busy} onClick={() => { onDelete(active); setDeleting(false); }}>{t('אישור מחיקה', 'Confirm deletion')}</button><button type="button" className={button} onClick={() => setDeleting(false)}>{t('ביטול', 'Cancel')}</button></div>}
     {open === 'compare' && plans.length > 1 && <div className="text-xs text-[var(--text-muted)]">
-      <div className="flex flex-wrap gap-3">{plans.map((plan, index) => <label key={plan.id} className="flex items-center gap-1"><input type="checkbox" checked={compared.includes(plan.id)} disabled={!compared.includes(plan.id) && compared.length >= 2} onChange={(event) => setCompared((old) => event.target.checked ? [...old, plan.id] : old.filter((id) => id !== plan.id))} />{index + 1}. {plan.name}</label>)}</div>
+      <div className="flex flex-wrap gap-3">{plans.map((plan, index) => <label key={plan.id} className="flex items-center gap-1"><input type="checkbox" checked={compared.includes(plan.id)} disabled={!compared.includes(plan.id) && compared.length >= 2} onChange={(event) => setCompared((old) => event.target.checked ? [...old, plan.id] : old.filter((id) => id !== plan.id))} />{index + 1}. {isOriginal(plan.name) && 'Original: '}<bdi>{plan.name}</bdi></label>)}</div>
       {diff && <div className="mt-3 space-y-1"><p>{t('נוספו', 'Added')}: {names(diff.added)}</p><p>{t('הוסרו', 'Removed')}: {names(diff.removed)}</p><p>{t('הועברו בין סמסטרים', 'Moved between semesters')}: {names(diff.moved)}</p><p>{t('בחירות קבוצות ששונו', 'Changed group choices')}: {diff.changedGroups.length}</p></div>}
     </div>}
   </section>;
