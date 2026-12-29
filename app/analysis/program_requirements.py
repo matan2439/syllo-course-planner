@@ -267,6 +267,40 @@ def resolve_category_course_ids(cat: dict[str, Any]) -> list[str]:
     return ids
 
 
+def category_substitution_rules(
+    program_requirements: dict[str, Any],
+) -> list[dict[str, str]]:
+    """One-way category substitutions recorded as spec data (CS core -> elective).
+
+    A ``prerequisite_substitute`` rule whose params name distinct
+    ``from_category``/``to_category`` with ``one_way`` true and
+    ``reverse_allowed`` false: surplus courses of the from-category, beyond
+    its own minimums, count toward the to-category minimums. The reverse
+    never counts. Programs without such a rule (ME/EE live) get an empty
+    list and validate exactly as before.
+    """
+    rules = program_requirements.get("course_rules")
+    if not isinstance(rules, list):
+        return []
+    substitutions = []
+    for rule in rules:
+        if not isinstance(rule, dict) or rule.get("kind") != "prerequisite_substitute":
+            continue
+        params = rule.get("params") if isinstance(rule.get("params"), dict) else {}
+        from_category = params.get("from_category")
+        to_category = params.get("to_category")
+        if (isinstance(from_category, str) and isinstance(to_category, str)
+                and from_category and to_category and from_category != to_category
+                and params.get("one_way") is True
+                and params.get("reverse_allowed") is False):
+            substitutions.append({
+                "rule_id": str(rule.get("rule_id", "")),
+                "from_category": from_category,
+                "to_category": to_category,
+            })
+    return substitutions
+
+
 def get_program_categories_for_frontend(
     program_requirements: dict[str, Any],
 ) -> dict[str, Any]:
@@ -317,6 +351,11 @@ def get_program_categories_for_frontend(
     }
     if reqs.get("group_minimums"):
         result["group_minimums"] = dict(reqs["group_minimums"])
+    # Only when the program records a one-way category substitution (CS):
+    # ME/EE blocks stay byte-identical.
+    substitutions = category_substitution_rules(program_requirements)
+    if substitutions:
+        result["category_substitutions"] = substitutions
     return result
 
 
@@ -449,6 +488,7 @@ def validate_program_plan(
 
     core_selected = 0
     core_total_min = reqs.get("core_courses_total_min")
+    raw_by_category: dict[str, dict[str, Any]] = {}
 
     for cat in all_cats:
         cat_id    = cat.get("category_id", "")
@@ -508,6 +548,109 @@ def validate_program_plan(
             "satisfied":       satisfied,
             "missing_count":   max(0, min_c - count),
         })
+        raw_by_category[cat_id] = {
+            "selected": selected, "count": count, "credits": selected_credits,
+            "min_courses": min_c, "min_credits": min_credits,
+            "max_courses": max_courses, "max_credits": max_credits,
+            "needs_review": needs_rev, "satisfied": satisfied,
+        }
+
+    # One-way category substitution (spec data, e.g. CS: a core course may
+    # always be taken instead of a CS elective, never the reverse). Surplus
+    # from-category courses beyond that category's own minimums count toward
+    # the to-category minimums; the allocation that best satisfies the
+    # to-category wins, so a 3 ש"ס core course is never retained where a
+    # 4 ש"ס one is needed to reach the core credit minimum. Applied only
+    # when the to-category is not already satisfied on its own courses.
+    for substitution in category_substitution_rules(program_requirements):
+        source = raw_by_category.get(substitution["from_category"])
+        target = raw_by_category.get(substitution["to_category"])
+        if not source or not target or target["satisfied"] or not source["satisfied"]:
+            continue
+        result = next((r for r in category_results
+                       if r["category_id"] == substitution["to_category"]), None)
+        if result is None:
+            continue
+        named = sorted(source["selected"])
+        best: tuple[tuple, list[str]] | None = None
+        # Exact subset search over the selected from-courses (CS core pool
+        # is 13); beyond that, retain the heaviest courses greedily.
+        if len(named) <= 22:
+            retained_options = (
+                [named[i] for i in range(len(named)) if mask & (1 << i)]
+                for mask in range(1 << len(named))
+            )
+        else:
+            greedy: list[str] = []
+            for cid in sorted(named, key=lambda c: -hours_by_id.get(c, 0.0)):
+                greedy.append(cid)
+                if (len(greedy) >= source["min_courses"]
+                        and (source["min_credits"] is None
+                             or sum(hours_by_id.get(c, 0.0) for c in greedy)
+                             >= source["min_credits"])):
+                    break
+            retained_options = iter([greedy])
+        for retained in retained_options:
+            retained_credits = sum(hours_by_id.get(c, 0.0) for c in retained)
+            if len(retained) < source["min_courses"]:
+                continue
+            if (source["min_credits"] is not None
+                    and retained_credits < source["min_credits"]):
+                continue
+            surplus = [c for c in named if c not in retained]
+            if not surplus:
+                continue
+            effective_count = target["count"] + len(surplus)
+            effective_credits = round(
+                target["credits"] + sum(hours_by_id.get(c, 0.0) for c in surplus), 1)
+            satisfied = (
+                effective_count >= target["min_courses"]
+                and (target["min_credits"] is None
+                     or effective_credits >= target["min_credits"])
+                and (target["max_courses"] is None
+                     or effective_count <= target["max_courses"])
+                and (target["max_credits"] is None
+                     or effective_credits <= target["max_credits"]))
+            progress = min(
+                effective_count / max(target["min_courses"], 1),
+                effective_credits / target["min_credits"]
+                if target["min_credits"] else 1.0,
+                1.0,
+            )
+            score = (satisfied, progress, effective_credits, effective_count)
+            if best is None or score > best[0]:
+                best = (score, surplus)
+        if best is None:
+            continue
+        surplus = best[1]
+        effective_count = target["count"] + len(surplus)
+        effective_credits = round(
+            target["credits"] + sum(hours_by_id.get(c, 0.0) for c in surplus), 1)
+        satisfied = (
+            effective_count >= target["min_courses"]
+            and (target["min_credits"] is None
+                 or effective_credits >= target["min_credits"])
+            and (target["max_courses"] is None
+                 or effective_count <= target["max_courses"])
+            and (target["max_credits"] is None
+                 or effective_credits <= target["max_credits"]))
+        result["selected_count"] = effective_count
+        result["missing_count"] = max(0, target["min_courses"] - effective_count)
+        if target["min_credits"] is not None or target["max_credits"] is not None:
+            result["selected_credits"] = effective_credits
+        if target["min_credits"] is not None:
+            result["missing_credits"] = round(
+                max(0.0, target["min_credits"] - effective_credits), 1)
+        if target["max_courses"] is not None:
+            result["excess_count"] = max(0, effective_count - target["max_courses"])
+        if target["max_credits"] is not None:
+            result["excess_credits"] = round(
+                max(0.0, effective_credits - target["max_credits"]), 1)
+        result["substituted_courses"] = surplus
+        result["substituted_count"] = len(surplus)
+        result["satisfied"] = satisfied
+        if satisfied and substitution["to_category"] in missing_required_categories:
+            missing_required_categories.remove(substitution["to_category"])
 
     # Core-total validation (≥ core_courses_total_min across fluids+solids+systems)
     core_satisfied: bool | None = None
