@@ -50,7 +50,7 @@ describe('/programs', () => {
     // Biomedical family card stays visible, marked unavailable, not a link.
     expect(screen.getByText('מגמה בהנדסה ביו-רפואית')).toBeInTheDocument()
     expect(
-      screen.getByText(/הנתונים של תוכנית זו עדיין אינם זמינים/),
+      screen.getByText(/התוכנית עדיין לא זמינה לתכנון/),
     ).toBeInTheDocument()
     // Mechanical 2025 archive version is named, marked unavailable, unlinked.
     expect(screen.getByText('גרסה קודמת · 2025 — לא זמינה כרגע')).toBeInTheDocument()

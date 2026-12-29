@@ -432,7 +432,7 @@ export default function AcademicAgentConversation({
             <p className="text-xs text-[var(--text-muted)]">{t('אפשר להתחיל מיד. ההעדפות למעלה אופציונליות.', 'You can start right away. The preferences above are optional.')}</p>
             {/* Light intake by default: one prominent skip straight to building.
                 The exact phrase is what the server instructions map to intake_skip. */}
-            <button type="button" disabled={blocked} onClick={() => void submit(t('רק תבנה לי תוכנית', 'Just build the plan'))}
+            <button type="button" disabled={blocked} onClick={() => void submit('רק תבנה לי תוכנית')}
               className="rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
               {t('רק תבנה לי תוכנית', 'Just build me a plan')}
             </button>
