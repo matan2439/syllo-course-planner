@@ -27,7 +27,6 @@ export default function UniversityPicker({ universities }: { universities: reado
                   {/* eslint-disable-next-line @next/next/no-img-element -- a static brand tile */}
                   {university.logo ? <img src={university.logo} alt="" width={64} height={64} className="h-16 w-16" /> : <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-xl bg-[var(--surface-2)] text-3xl">🎓</span>}
                   <span className="text-sm font-bold">{locale === 'en' ? university.nameEn : university.nameHe}</span>
-                  <span className="text-xs text-[var(--text-muted)]">{locale === 'en' ? university.nameHe : university.nameEn}</span>
                 </Link>
               </li>
             ))}

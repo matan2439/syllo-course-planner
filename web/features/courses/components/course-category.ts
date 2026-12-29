@@ -99,7 +99,7 @@ const CATEGORY_TITLE_EN: Readonly<Record<string, string>> = {
   vlsi: 'VLSI integrated circuits track',
 }
 
-/** Category title in the active locale; unknown ids keep the shipped Hebrew label. */
+/** Category title in the active locale; unknown Hebrew titles are identified by a neutral category code in English. */
 export function categoryTitle(categoryId: string, hebrewTitle: string, locale: 'he' | 'en'): string {
-  return locale === 'en' ? CATEGORY_TITLE_EN[categoryId] ?? hebrewTitle : hebrewTitle
+  return locale === 'en' ? CATEGORY_TITLE_EN[categoryId] ?? (/[\u0590-\u05ff]/.test(hebrewTitle) ? (categoryId ? `Category (${categoryId})` : 'Category') : hebrewTitle) : hebrewTitle
 }

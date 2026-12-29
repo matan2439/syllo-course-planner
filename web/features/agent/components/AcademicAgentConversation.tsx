@@ -321,7 +321,7 @@ export default function AcademicAgentConversation({
         setContextConflict(true)
         if (caught.code === 'ACADEMIC_CONTEXT_MISSING') onAcademicContextMissing?.()
       } else if (caught instanceof ConversationRefusedError) {
-        setError(`${caught.messageHe} ${t('הלוח הנוכחי לא השתנה.', "Your current board hasn't changed.")}`)
+        setError(locale === 'en' ? `Request failed. Your current board hasn't changed. (Original error: ${caught.messageHe})` : `${caught.messageHe} הלוח הנוכחי לא השתנה.`)
       } else {
         setError(t('שליחת ההודעה נכשלה. הלוח הנוכחי לא השתנה.', "Sending the message failed. Your current board hasn't changed."))
       }
@@ -474,7 +474,7 @@ export default function AcademicAgentConversation({
                   </ul>
                 </details>
               )}
-              <div><span className="sr-only">{t('העוזר: ', 'Assistant: ')}</span><ChatText text={turn.text} /></div>
+              <div><span className="sr-only">{t('העוזר: ', 'Assistant: ')}</span><div dir="auto">{locale === 'en' && /[\u0590-\u05ff]/.test(turn.text) && <span lang="en" dir="ltr" className="block text-xs text-[var(--text-muted)]">Original assistant response (Hebrew)</span>}<ChatText text={turn.text} /></div></div>
               {(turnMeta[index]?.recorded?.length ?? 0) > 0 && (
                 <ul data-testid="academic-agent-recorded" aria-label={t('מה נרשם מהשיחה', 'Recorded from the conversation')} className="flex flex-col gap-0.5 text-xs text-[var(--text-muted)]">
                   {turnMeta[index].recorded!.map((line) => (
@@ -539,7 +539,7 @@ export default function AcademicAgentConversation({
         {clarificationEvents.map((event, index) => event.type === 'clarification' ? (
           <section key={`${event.question_he}-${index}`} role="group" aria-label={t('שאלת המשך מהעוזר האקדמי', 'Follow-up question from the academic assistant')} className="mr-8 flex flex-col gap-2">
             {!transcript.some((turn) => turn.role === 'assistant' && turn.text.includes(event.question_he)) && (
-              <p className="text-sm">{event.question_he}</p>
+              <p className="text-sm">{locale === 'en' && <span className="block text-xs text-[var(--text-muted)]">Original follow-up (Hebrew)</span>}<bdi lang="he" dir="rtl">{event.question_he}</bdi></p>
             )}
             {courseReview && event.question_id === 'completed_courses' ? (
               <CourseAnswerReview key={courseReview.text} review={courseReview} names={courseNameById ?? {}} scopes={courseScopes}
@@ -570,7 +570,7 @@ export default function AcademicAgentConversation({
                     }}
                     className="rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {DEGREE_YEAR_LABELS[year]}
+                    {t(DEGREE_YEAR_LABELS[year], `Year ${year}`)}
                   </button>
                 ))}
               </div>
@@ -591,7 +591,7 @@ export default function AcademicAgentConversation({
                       : undefined)}
                     className="rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {option}
+                    <bdi dir="auto">{option}</bdi>
                   </button>
                 ))}
               </div>

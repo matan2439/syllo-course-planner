@@ -13,8 +13,8 @@ describe('course English names', () => {
     expect(courseDisplayName(course, 'en')).toMatch(/Control/)
   })
 
-  test('unknown course falls back to Hebrew name', () => {
-    expect(courseDisplayName({ id: '9999-9999', name: 'קורס' }, 'en')).toBe('קורס')
+  test('unknown translation falls back to neutral code', () => {
+    expect(courseDisplayName({ id: '9999-9999', name: 'קורס' }, 'en')).toBe('Course 9999-9999')
   })
 
   test('catalog search matches English and Hebrew names', () => {
