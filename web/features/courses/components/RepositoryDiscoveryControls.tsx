@@ -5,6 +5,7 @@ import { HIGHLIGHT_EVENT } from '../../../../shared/planner/ui-highlight'
 import type { AssessmentKind, RepositoryVM } from '../../../lib/repository'
 import { filterRepository, type RepositoryFilters, type RepositorySort } from '../../../lib/repository-filters'
 import { useLocale } from '../../locale/LocaleProvider'
+import { categoryTitle } from './course-category'
 
 const ASSESSMENTS: Array<[AssessmentKind, string, string]> = [
   ['exam', 'בחינה', 'Exam'], ['take_home', 'בחינת בית', 'Take-home exam'],
@@ -74,7 +75,7 @@ function Facet({ title, count = 0, open = false, target, children }: { title: st
 }
 
 export default function RepositoryDiscoveryControls({ repo, filters, onChange, query = '', favoriteIds = [], savedSearchControls }: ControlsProps & { query?: string; favoriteIds?: readonly string[]; savedSearchControls?: ReactNode }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const panelId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [expanded, setExpanded] = useState(false)
@@ -111,7 +112,7 @@ export default function RepositoryDiscoveryControls({ repo, filters, onChange, q
       <div className="repository-filter-heading items-center justify-between gap-2 py-3 text-sm font-semibold [@container_course-repository_(min-width:42rem)]:!flex"><span>{t('סינון קורסים', 'Filter courses')}</span><span className="text-xs font-normal text-[var(--text-muted)]">{activeCount || ''}</span></div>
       {savedSearchControls}
       <Facet target="filter:category" title={t('קטגוריה', 'Category')} count={filters.categoryIds?.length} open>
-        <div className="max-h-60 overflow-y-auto">{repo.categories.map((category) => <div key={category.id}>{choice(category.title, filters.categoryIds?.includes(category.id) ?? false, () => update({ categoryIds: toggle(filters.categoryIds, category.id) }), categoryCounts.get(category.id) ?? 0)}</div>)}</div>
+        <div className="max-h-60 overflow-y-auto">{repo.categories.map((category) => <div key={category.id}>{choice(categoryTitle(category.id, category.title, locale), filters.categoryIds?.includes(category.id) ?? false, () => update({ categoryIds: toggle(filters.categoryIds, category.id) }), categoryCounts.get(category.id) ?? 0)}</div>)}</div>
       </Facet>
       <Facet target="filter:semester" title={t('סמסטר מוצע', 'Offered semester')} count={filters.semesters?.length} open>
         {SEMESTERS.map(([value, he, en]) => <div key={value}>{choice(t(he, en), filters.semesters?.includes(value) ?? false, () => update({ semesters: toggle(filters.semesters, value) }), count({ semesters: [value] }))}</div>)}

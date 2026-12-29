@@ -48,6 +48,11 @@ test('the profile documents how to represent exemptions (course, שער רוח, 
     />,
   )
   const section = screen.getByRole('region', { name: 'פטורים' })
+  const disclosure = within(section).getByText('איך מזינים פטור?').closest('details')!
+  expect(disclosure).not.toHaveAttribute('open')
+  expect(screen.getByText('סך ש״ש שהושלמו (לא תוספת)')).toBeVisible()
+  fireEvent.click(within(section).getByText('איך מזינים פטור?'))
+  expect(disclosure).toHaveAttribute('open')
   // Course exemption -> mark the course as completed.
   expect(within(section).getByText(/פטור מקורס ספציפי/)).toBeTruthy()
   // שער רוח exemption -> the completed-count input covers it.

@@ -4,11 +4,11 @@ import Link from 'next/link'
 import { useLocale } from '../../locale/LocaleProvider'
 
 const LINKS = [
-  { href: '/product', label: 'המוצר / Product', short: 'על המוצר', en: 'Product' },
-  { href: '/pricing', label: 'חבילות ומחירים / Pricing', short: 'מחירים', en: 'Plans and pricing' },
-  { href: '/terms', label: 'תנאי שימוש / Terms', short: 'תנאי שימוש', en: 'Terms of use' },
-  { href: '/privacy', label: 'מדיניות פרטיות / Privacy', short: 'פרטיות', en: 'Privacy policy' },
-  { href: '/refund-policy', label: 'מדיניות החזרים / Refunds', short: 'החזרים', en: 'Refund policy' },
+  { href: '/product', label: 'המוצר', short: 'על המוצר', en: 'Product' },
+  { href: '/pricing', label: 'חבילות ומחירים', short: 'מחירים', en: 'Plans and pricing' },
+  { href: '/terms', label: 'תנאי שימוש', short: 'תנאי שימוש', en: 'Terms of use' },
+  { href: '/privacy', label: 'מדיניות פרטיות', short: 'פרטיות', en: 'Privacy policy' },
+  { href: '/refund-policy', label: 'מדיניות החזרים', short: 'החזרים', en: 'Refund policy' },
   { href: '/contact', label: 'יצירת קשר', short: 'יצירת קשר', en: 'Contact' },
 ] as const
 

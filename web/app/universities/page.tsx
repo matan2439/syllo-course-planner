@@ -13,7 +13,7 @@ export default function UniversitiesPage() {
     redirect(`/programs?university=${onlyUniversity.id}`)
   }
   return (
-    <ProductShell title="בחירת מוסד לימודים" subtitle="באיזו אוניברסיטה אתם לומדים?" width="narrow">
+    <ProductShell title="בחירת מוסד לימודים" titleEn="Choose an institution" subtitle="באיזו אוניברסיטה אתם לומדים?" subtitleEn="Where do you study?" width="narrow">
       <UniversityPicker universities={UNIVERSITIES} />
     </ProductShell>
   )

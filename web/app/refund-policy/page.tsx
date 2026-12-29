@@ -1,4 +1,5 @@
 import ProductShell from '../../features/shell/components/ProductShell'
+import OriginalHebrewDocument from '../../features/locale/OriginalHebrewDocument'
 import { LEGAL_VERSIONS, REFUND_POLICY_HE } from '../../../shared/billing/legal_versions'
 
 export const metadata = { title: 'מדיניות החזרים — Syllo' }
@@ -6,8 +7,8 @@ export const metadata = { title: 'מדיניות החזרים — Syllo' }
 // REQUIRES LEGAL REVIEW: the text is a versioned draft in shared/billing/legal_versions.ts.
 export default function RefundPolicyPage() {
   return (
-    <ProductShell title="מדיניות החזרים" subtitle={`גרסה: ${LEGAL_VERSIONS.refundPolicy}`} width="narrow">
-      <div className="space-y-6 text-sm leading-relaxed">
+    <ProductShell title="מדיניות החזרים" titleEn="Refund policy" subtitle={`גרסה: ${LEGAL_VERSIONS.refundPolicy}`} subtitleEn={`Version: ${LEGAL_VERSIONS.refundPolicy}`} width="narrow">
+      <OriginalHebrewDocument><div className="space-y-6 text-sm leading-relaxed">
         <p className="text-[var(--text-muted)]">
           קרדיטים של Syllo נרכשים בתשלום חד-פעמי דרך Paddle. העמוד מסביר איך מבקשים החזר ומה קורה אחרי שהבקשה נשלחת.
         </p>
@@ -19,7 +20,7 @@ export default function RefundPolicyPage() {
             </ul>
           </section>
         ))}
-      </div>
+      </div></OriginalHebrewDocument>
     </ProductShell>
   )
 }

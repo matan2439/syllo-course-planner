@@ -59,11 +59,10 @@ test('switching language persists immediately and survives a provider remount', 
   expect(document.documentElement).toHaveAttribute('dir', 'rtl')
 })
 
-test('profile language buttons remain reachable when authentication is unconfigured', () => {
-  render(<LocaleProvider><AccountButton /><Probe /></LocaleProvider>)
-  fireEvent.click(screen.getByRole('button', { name: 'הפרופיל שלי' }))
+test('header language buttons do not require opening the profile or authentication', () => {
+  render(<LocaleProvider><LanguageSwitcher /><AccountButton /><Probe /></LocaleProvider>)
   fireEvent.click(screen.getByRole('button', { name: 'English' }))
-  expect(screen.getByRole('dialog', { name: 'My profile' })).toBeInTheDocument()
+  expect(screen.queryByRole('dialog', { name: 'My profile' })).not.toBeInTheDocument()
   expect(screen.getByTestId('locale')).toHaveTextContent('en|ltr|Planning')
 })
 

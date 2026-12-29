@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function ProductPage() {
   return (
-    <ProductShell title="Syllo — תוכנה דיגיטלית לתכנון לימודים" subtitle="קורסים, סמסטרים ועוזר AI במרחב אחד" width="narrow">
+    <ProductShell title="Syllo — תוכנה דיגיטלית לתכנון לימודים" titleEn="Syllo — academic planning software" subtitle="קורסים, סמסטרים ועוזר AI במרחב אחד" subtitleEn="Courses, semesters and an AI assistant in one workspace" width="narrow">
       <ProductOverview />
     </ProductShell>
   )

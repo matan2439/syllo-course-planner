@@ -98,7 +98,7 @@ test('the board and its semesters expose accessible labels (RTL Hebrew)', () => 
 
 test('informational course cards are not focusable — no fake interactivity (Slice 1)', () => {
   const { container } = render(<NativePlannerBoard board={vmFromPayload(BOARD)} />)
-  expect(container.querySelectorAll('a, button, [tabindex]').length).toBe(0)
+  expect(container.querySelectorAll('.planner-board-scroll a, .planner-board-scroll button, .planner-board-scroll [tabindex]').length).toBe(0)
 })
 
 test('an entirely empty board renders the truthful board-unavailable state', () => {
@@ -700,8 +700,9 @@ test('an empty semester offers an add-course CTA that reports its semester', () 
   render(<NativePlannerBoard board={vmFromPayload(BOARD)} onRequestAddCourse={onRequestAddCourse} />)
   fireEvent.click(screen.getByRole('button', { name: 'הוספת קורס לשנה ג׳ — סמסטר ב׳' }))
   expect(onRequestAddCourse).toHaveBeenCalledWith('year_3_semester_b')
-  // The swipe hint is rendered for the phone layout (CSS hides it wider).
-  expect(screen.getByText('החליקו לצדדים כדי לעבור בין הסמסטרים')).toBeInTheDocument()
+  // Explicit phone navigation accompanies the swipeable board (CSS hides it wider).
+  expect(screen.getByRole('button', { name: 'סמסטר קודם' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'סמסטר הבא' })).toBeInTheDocument()
 })
 
 test('a read-only board shows no add-course CTA', () => {

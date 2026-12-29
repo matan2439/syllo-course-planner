@@ -6,7 +6,6 @@ import { useAuth } from './AuthProvider'
 import BuyCredits from '../billing/BuyCredits'
 import { BUY_CREDITS_UNAVAILABLE_HE, OPEN_ACCOUNT_EVENT, creditsPurchaseAvailable, openBuyCredits } from '../billing/ai_access'
 import { useLocale } from '../locale/LocaleProvider'
-import LanguageSwitcher from '../locale/LanguageSwitcher'
 import { startTour } from '../tour/SiteTour'
 import { Avatar } from './ProfileIdentityCard'
 import { useProfileIdentity } from './profile-identity'
@@ -38,7 +37,7 @@ export function requestProfilePanel(): boolean {
   return typeof window !== 'undefined' && !window.dispatchEvent(new CustomEvent(OPEN_PROFILE_EVENT, { cancelable: true }))
 }
 
-/** Account, credits, language and sign-in — the one account surface, rendered in the header popover or the planner's profile panel. */
+/** Account, credits and sign-in — the one account surface, rendered in the header popover or the planner's profile panel. */
 export function AccountPanel({ onDone = () => undefined, showTour = false }: { onDone?: () => void; showTour?: boolean }) {
   const auth = useAuth()
   const { locale, dir, t } = useLocale()
@@ -83,9 +82,9 @@ export function AccountPanel({ onDone = () => undefined, showTour = false }: { o
   const messageText = message ? t(message, AUTH_ERRORS_EN[message] ?? 'The action failed. Try again.') : null
   return (
     <div dir={dir}>
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><LanguageSwitcher />
-      {showTour && <button type="button" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]" onClick={() => { onDone(); startTour() }}>{t('סיור באתר', 'Site tour')}</button>}
-    </div>
+    {showTour && <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      { <button type="button" className="text-xs text-[var(--text-muted)] underline hover:text-[var(--purple)]" onClick={() => { onDone(); startTour() }}>{t('סיור באתר', 'Site tour')}</button>}
+    </div>}
     {!accountAvailable ? <p className="text-xs text-[var(--text-muted)]">{t('אפשר לתכנן ולבחור שפה גם בלי להתחבר.', 'You can plan and choose a language without signing in.')}</p> : user ? (
       <div className="space-y-3">
         <p className="break-all text-[var(--text)]">{user.email}</p>
@@ -187,7 +186,7 @@ export function AccountPanel({ onDone = () => undefined, showTour = false }: { o
 
 /**
  * Header account entry point. Accounts are for persistence only: the planner works
- * signed out. The profile entry also keeps language controls available without auth.
+ * signed out. Language controls live in the shared header.
  */
 export default function AccountButton() {
   const auth = useAuth()

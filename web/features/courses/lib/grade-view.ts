@@ -3,7 +3,8 @@ import type { CourseGradeSummary, GradeBin, TermStats } from '../../../../api/ai
 const TERM_HE: Record<string, string> = { a: 'סמ׳ א׳', b: 'סמ׳ ב׳', summer: 'קיץ' }
 
 /** "2026 סמ׳ א׳" — the year as the grade source labels it. */
-export function termLabel(term: Pick<TermStats, 'year' | 'term'>): string {
+export function termLabel(term: Pick<TermStats, 'year' | 'term'>, locale: 'he' | 'en' = 'he'): string {
+  if (locale === 'en') return `${term.year} ${({ a: 'Semester A', b: 'Semester B', summer: 'Summer' } as Record<string, string>)[term.term] ?? term.term}`
   return `${term.year} ${TERM_HE[term.term] ?? term.term}`
 }
 
