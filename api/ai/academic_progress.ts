@@ -45,6 +45,10 @@
  * program model is the only thing another degree needs.
  */
 import { createHash } from 'crypto';
+import {
+  bestSurplusAllocation,
+  type CategorySubstitution,
+} from './category_substitution';
 
 /** One category as the PROGRAM declares it. */
 export interface ProgramCategoryRequirement {
@@ -93,6 +97,15 @@ export interface CategoryProgress {
   requiredCredits?: number;
   /** Credits still to supply from identified completions (unnamed counts have no known weight). */
   remainingCredits?: number;
+  /**
+   * Completed from-category courses counted toward this category under a
+   * recorded one-way substitution (see category_substitution.ts). Present
+   * only when a substitution actually allocated surplus here; these ids are
+   * NOT in `satisfiedBy`, which stays this category's own pool only.
+   */
+  substitutedBy?: string[];
+  /** Substituted courses in total, including unnamed surplus (count only). */
+  substitutedCount?: number;
 }
 
 /** A completed course's proven contribution to prerequisite eligibility. */
@@ -161,6 +174,14 @@ export interface ComputeAcademicProgressInput {
    * never appear in `satisfiedBy`, which stays identified-courses only.
    */
   unidentifiedCompletedByCategory?: Readonly<Record<string, number>>;
+  /**
+   * One-way category substitutions the program records as data (e.g. CS core
+   * instead of CS elective). Surplus completed from-category courses beyond
+   * that category's own minimums reduce the to-category's remaining
+   * requirement, exactly as validate/progress count them. Absent = none,
+   * and recognition is byte-identical to before.
+   */
+  categorySubstitutions?: readonly CategorySubstitution[];
 }
 
 const sha16 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex').slice(0, 16);
@@ -257,6 +278,51 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
     };
   });
 
+  // One-way category substitution over COMPLETED courses: surplus recognized
+  // from-category completions beyond that category's own minimums count
+  // toward the to-category, so `remainingRequired`/`remainingCredits` agree
+  // with validate/progress instead of buying the to-category a second time.
+  // Only recognized completions participate — an ambiguous course (claimed
+  // by two pools) is in neither `satisfiedBy`, so it can never manufacture
+  // surplus here. Placed (not yet completed) surplus is planner_goals' side
+  // of the same accounting.
+  for (const substitution of input.categorySubstitutions ?? []) {
+    const sourceReq = requiring.find((c) => c.categoryId === substitution.fromCategoryId);
+    const targetReq = requiring.find((c) => c.categoryId === substitution.toCategoryId);
+    const source = categories.find((c) => c.categoryId === substitution.fromCategoryId);
+    const target = categories.find((c) => c.categoryId === substitution.toCategoryId);
+    if (!sourceReq || !targetReq || !source || !target) continue;
+    // Validate's gates: the from-category must itself be satisfied, and a
+    // to-category already satisfied needs no substitution.
+    if (source.remainingRequired > 0 || (source.remainingCredits ?? 0) > 0) continue;
+    if (target.remainingRequired === 0 && (target.remainingCredits ?? 0) === 0) continue;
+    const targetUnnamed = input.unidentifiedCompletedByCategory?.[target.categoryId] ?? 0;
+    const targetCredits = target.satisfiedBy
+      .reduce((sum, id) => sum + (hoursOfCompleted.get(id) ?? 0), 0);
+    const allocation = bestSurplusAllocation({
+      sourceIds: source.satisfiedBy,
+      hoursOf: (id) => hoursOfCompleted.get(id) ?? 0,
+      sourceUnnamed: input.unidentifiedCompletedByCategory?.[source.categoryId] ?? 0,
+      sourceMinCount: sourceReq.minCourses,
+      sourceMinCredits: typeof sourceReq.minCredits === 'number' && sourceReq.minCredits > 0
+        ? sourceReq.minCredits : null,
+      targetCount: target.satisfiedBy.length + targetUnnamed + (target.substitutedCount ?? 0),
+      targetCredits: targetCredits
+        + (target.substitutedBy ?? []).reduce((sum, id) => sum + (hoursOfCompleted.get(id) ?? 0), 0),
+      targetMinCount: targetReq.minCourses,
+      targetMinCredits: typeof targetReq.minCredits === 'number' && targetReq.minCredits > 0
+        ? targetReq.minCredits : null,
+    });
+    if (!allocation) continue;
+    target.substitutedBy = [...(target.substitutedBy ?? []), ...allocation.surplusIds].sort();
+    target.substitutedCount = (target.substitutedCount ?? 0) + allocation.surplusCount;
+    target.remainingRequired = Math.max(0, target.remainingRequired - allocation.surplusCount);
+    if (target.remainingCredits !== undefined) {
+      target.remainingCredits = Math.max(
+        0, Math.round((target.remainingCredits - allocation.surplusCredits) * 10) / 10);
+    }
+  }
+
   const byStatus = (s: RecognitionStatus) =>
     perCourse.filter((c) => c.status === s).map((c) => c.courseId).sort();
 
@@ -323,7 +389,7 @@ export function computeAcademicProgress(input: ComputeAcademicProgressInput): Ac
     unresolved: progress.unresolvedCourseIds,
     ambiguous: progress.ambiguousCourseIds,
     hours: progress.recognizedHours,
-    categories: progress.categories.map((c) => [c.categoryId, c.required, c.remainingRequired, c.satisfiedBy, c.requiredCredits ?? null, c.remainingCredits ?? null]),
+    categories: progress.categories.map((c) => [c.categoryId, c.required, c.remainingRequired, c.satisfiedBy, c.requiredCredits ?? null, c.remainingCredits ?? null, c.substitutedBy ?? null, c.substitutedCount ?? null]),
     prerequisiteContributions: progress.prerequisiteContributions,
     conflictingPrerequisiteCourseIds: progress.conflictingPrerequisiteCourseIds,
   });
@@ -377,6 +443,14 @@ export function describeAcademicProgress(progress: AcademicProgress): AcademicPr
   const explanationHe: string[] = [];
 
   for (const cat of progress.categories) {
+    if (cat.substitutedCount) {
+      const courses = (cat.substitutedBy ?? []).join(', ');
+      explanationHe.push(
+        courses
+          ? `הקורסים שהשלמת (${courses}) הוכרו במקום דרישת "${cat.name}" לפי כלל ההחלפה החד-כיווני של התוכנית.`
+          : `${cat.substitutedCount} קורסים שהשלמת הוכרו במקום דרישת "${cat.name}" לפי כלל ההחלפה החד-כיווני של התוכנית.`,
+      );
+    }
     if (!cat.satisfiedBy.length) continue;
     const courses = cat.satisfiedBy.join(', ');
     explanationHe.push(

@@ -61,6 +61,7 @@ import {
   scorePlan,
   compareScore,
   assessCompleteness,
+  effectiveCategoryProgress,
 } from './planner_goals';
 import { enumerateActions, isExcluded, addCourseActionsFor, isMovable, legalSemestersFor } from './planner_actions';
 import { checkAndEnsureSession, incrementCreditsUsed, logUsageEvent } from './_quota';
@@ -1380,9 +1381,18 @@ export function toProposal(
     placed: model.requiredMandatoryCourseIds.filter(id => placed.has(id)).length,
     satisfied: model.requiredMandatoryCourseIds.every(id => placed.has(id)),
   });
+  // Effective progress includes one-way substitution surplus (CS core ->
+  // elective), so this status cannot contradict assessCompleteness above.
+  const categoryProgress = effectiveCategoryProgress(finalState, model);
   for (const cat of model.categories) {
-    const p = cat.candidateIds.filter(id => placed.has(id)).length;
-    requirements_status.push({ name: cat.name, required: cat.required, placed: Math.min(p, cat.required), satisfied: p >= cat.required });
+    const got = categoryProgress.get(cat.id)!;
+    requirements_status.push({
+      name: cat.name,
+      required: cat.required,
+      placed: Math.min(got.count, cat.required),
+      satisfied: got.count >= cat.required
+        && (cat.requiredCredits === undefined || got.credits >= cat.requiredCredits),
+    });
   }
 
   // Search, validation and response shaping now consume the same model-level

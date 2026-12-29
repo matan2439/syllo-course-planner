@@ -27,6 +27,7 @@ import { DEGREE_REQUIRED_HOURS } from './completion_analysis';
 import { HARD_LOAD_CAP, DEFAULT_MAX_HOURS_PER_SEMESTER, SOFT_LOAD_MAX, ABSOLUTE_MAX_REASONABLE } from './load_constants';
 import { type ConstraintModel, type CategoryReq, type PlanState, type DistributionPolicy, emptyState } from './planner_types';
 import { computeAcademicProgress, type AcademicProgress } from './academic_progress';
+import { deriveCategorySubstitutions } from './category_substitution';
 import { MAX_DEGREE_YEAR } from '../../shared/planner/window_board';
 
 export interface BuildModelOptions {
@@ -201,7 +202,14 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
    * pools, and credits only from the catalog record. A title, a syllabus topic
    * or an aggregate hours figure can never produce a contribution.
    */
+  // One-way category substitutions recorded as program data (CS core ->
+  // elective): completed surplus reduces the to-category's remaining
+  // requirement inside computeAcademicProgress; placed surplus is counted
+  // by planner_goals from this same list on the model.
+  const categorySubstitutions = deriveCategorySubstitutions(
+    catMeta, boardJson?.metadata?.degree_rules);
   const academicProgress: AcademicProgress = computeAcademicProgress({
+    categorySubstitutions,
     completedCourseIds: [...reportedCompletedCourseIds],
     catalogHours: new Map([...profiles].map(([id, p]) => [id, p.hours ?? null])),
     requirements: ((catMeta?.categories ?? []) as any[]).map(c => ({
@@ -264,6 +272,15 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
         (opts.completedCountByCategory?.[c.category_id] ?? 0) - completedInPool.length);
       const completedCredits = completedInPool
         .reduce((sum, id) => sum + (profiles.get(id)?.hours ?? profiles.get(normalizeCourseIdLikePython(id))?.hours ?? 0), 0);
+      // Completed surplus allocated to this category under a one-way
+      // substitution already reduced `required` (via academicProgress); it
+      // consumes the remaining cap allowance the same way a completed
+      // in-pool course does, matching validate's effective-count cap check.
+      const substituted = academicProgress.categories
+        .find(cat => cat.categoryId === c.category_id);
+      const substitutedCount = substituted?.substitutedCount ?? 0;
+      const substitutedCredits = (substituted?.substitutedBy ?? [])
+        .reduce((sum, id) => sum + (profiles.get(id)?.hours ?? 0), 0);
       return {
         id: c.category_id,
         name: c.name_he ?? c.category_id,
@@ -272,10 +289,10 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
           ? { requiredCredits: remainingCreditsByCategory.get(c.category_id) ?? Number(c.min_credits) }
           : {}),
         ...(maxCourses !== undefined
-          ? { maxCourses: Math.max(0, Math.floor(maxCourses) - completedInPool.length - unnamed) }
+          ? { maxCourses: Math.max(0, Math.floor(maxCourses) - completedInPool.length - unnamed - substitutedCount) }
           : {}),
         ...(maxCredits !== undefined
-          ? { maxCredits: Math.max(0, Math.round((maxCredits - completedCredits) * 10) / 10) }
+          ? { maxCredits: Math.max(0, Math.round((maxCredits - completedCredits - substitutedCredits) * 10) / 10) }
           : {}),
         candidateIds,
       };
@@ -324,6 +341,7 @@ export function buildConstraintModel(boardJson: any, opts: BuildModelOptions = {
     ...(Object.keys(inProgressHomeSemesters).length ? { inProgressHomeSemesters } : {}),
     requiredMandatoryCourseIds,
     categories,
+    ...(categorySubstitutions.length ? { categorySubstitutions } : {}),
     academicProgress,
     degreeRequiredHours,
     priorHours,
