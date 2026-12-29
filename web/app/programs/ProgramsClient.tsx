@@ -61,7 +61,7 @@ function ProgramFamilyCard({
       {status === 'draft' && available && (
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
           {t(
-            'התוכנית פתוחה לתכנון, אך חלק מכללי התואר עדיין אינם נבדקים אוטומטית — יש לאמת את העמידה בדרישות מול הידיעון.',
+            'חלק מהכללים לא נבדקים אוטומטית — אמתו מול הידיעון.',
             'This program is open for planning, but some degree rules are not checked automatically yet — verify requirements against the official catalog.',
           )}
         </p>
@@ -73,7 +73,7 @@ function ProgramFamilyCard({
       ) : (
         <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
           {t(
-            'הנתונים של תוכנית זו עדיין אינם זמינים ב-Syllo, ולכן אי אפשר לפתוח אותה לתכנון כרגע.',
+            'התוכנית עדיין לא זמינה לתכנון.',
             'Data for this program is not available in Syllo yet, so it cannot be opened for planning right now.',
           )}
         </p>

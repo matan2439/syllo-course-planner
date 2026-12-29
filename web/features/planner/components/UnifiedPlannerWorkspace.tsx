@@ -196,12 +196,12 @@ export default function UnifiedPlannerWorkspace({
   }, [])
   const [mainTab, setMainTab] = useState<MainTab>('board')
   // First-visit setup card: shown until the student acts on it or dismisses it (remembered per program).
-  const setupKey = `syllo_setup_done_${programId}`
+  const setupKey = 'syllo_setup_done'
   const [showSetup, setShowSetup] = useState(false)
   useEffect(() => {
     try {
       localStorage.setItem(LAST_PROGRAM_KEY, programId) // lets the landing page resume this plan
-      setShowSetup(localStorage.getItem(setupKey) !== '1')
+      setShowSetup(localStorage.getItem(setupKey) !== '1' && localStorage.getItem(`syllo_setup_done_${programId}`) !== '1')
     } catch { /* storage unavailable: no card, no memory */ }
   }, [programId, setupKey])
   // Signed in: the program is part of the account profile too (resumes on any device).
@@ -556,8 +556,8 @@ export default function UnifiedPlannerWorkspace({
                   explanation sits at the top of the profile's studies section. */}
               <details className="planner-setup-exemptions mt-1 text-xs leading-relaxed text-[var(--text-muted)]"><summary>{t('יש לכם פטור?', 'Have an exemption?')}</summary><p className="mt-1">
                 {t(
-                  'יש לכם פטור? פטור מקורס מסמנים כקורס שהושלם, פטור שער רוח מזינים במספר הקורסים שהושלמו, ופטור שעות בלבד (למשל רובר) כוללים בסך הש״ש שהושלמו מחוץ לרשימה — הכול בפרופיל, דרך ״סמנו קורסים ופטורים״.',
-                  'Have an exemption? Mark a course exemption as a completed course, enter a Shaar Ruach exemption in the completed-courses count, and include an hours-only exemption (e.g. Rover) in the total weekly hours completed outside the list — all in the profile, via “Mark completed courses & exemptions”.',
+                  'יש פטור? מסמנים אותו בפרופיל, דרך ״סמנו קורסים ופטורים״.',
+                  'Have an exemption? Mark it in your profile, via “Mark completed courses & exemptions”.',
                 )}
               </p></details>
             </div>
@@ -572,7 +572,7 @@ export default function UnifiedPlannerWorkspace({
         )}
         {skeletonNotice && mainTab === 'board' && (
           <p role="status" className="planner-setup-notice">
-            <span>{t('מוצג שלד שנים א׳–ב׳ — קורסי החובה של השנתיים הראשונות כבר על הלוח. אפשר לערוך, להוסיף קורסים, או לעבור לתצוגת כל התואר.', 'Showing the Years 1–2 skeleton — the first two years’ mandatory courses are on the board. You can edit, add courses, or switch to the whole-degree view.')}</span>
+            <span>{t('מוצג שלד שנים א׳–ב׳. אפשר לערוך או לעבור לכל התואר.', 'Showing the Years 1–2 skeleton. Edit it, or switch to the whole degree.')}</span>
             <button type="button" aria-label={t('סגירת האישור', 'Dismiss confirmation')} onClick={() => setSkeletonNotice(false)}>✕</button>
           </p>
         )}

@@ -7,7 +7,7 @@ import { weekDayLabel } from '../locale/schedule-labels'
 import { type BiddingTimetable, timetableImport } from './timetable-import'
 import type { BiddingDraft } from '../../../shared/planner/bidding'
 
-const BUTTON = 'rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium hover:bg-[var(--surface)] disabled:opacity-50'
+const BUTTON = 'btn btn-secondary'
 export default function BiddingTimetablePreview({ timetable, draft, onOpenTimetable, onImport, onImportPacket }: {
   timetable: BiddingTimetable | null; draft: BiddingDraft; onOpenTimetable?: () => void; onImport: () => void; onImportPacket: () => void
 }) {

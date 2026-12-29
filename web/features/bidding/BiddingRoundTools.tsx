@@ -5,7 +5,7 @@ import { archiveBiddingRound, prepareNextBiddingRound, type BiddingRoundSnapshot
 import { uuidv4 } from '../../lib/ai-session-token'
 import { useLocale } from '../locale/LocaleProvider'
 
-const BUTTON = 'rounded-md border border-[var(--border)] px-2.5 py-1.5 text-xs hover:border-[var(--purple)] disabled:opacity-50'
+const BUTTON = 'btn btn-secondary'
 export default function BiddingRoundTools({ draft, snapshots, onChange, onSnapshot, onTransition }: {
   draft: BiddingDraft; snapshots: readonly BiddingRoundSnapshot[]; onChange: (draft: BiddingDraft) => void
   onSnapshot?: (snapshot: BiddingRoundSnapshot) => void

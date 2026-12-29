@@ -7,10 +7,8 @@ import { LAST_PROGRAM_KEY } from '../last-program'
 import { useAuth } from '../../auth/AuthProvider'
 import { useLocale } from '../../locale/LocaleProvider'
 
-const PRIMARY =
-  'inline-flex min-h-11 items-center rounded-full bg-[var(--purple-strong)] px-8 py-3.5 text-base font-semibold text-white shadow-[var(--shadow-premium)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--purple)]'
-const SECONDARY =
-  'inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--purple)]'
+const PRIMARY = 'btn btn-primary btn-lg shadow-[var(--shadow-premium)] transition-transform duration-200 hover:-translate-y-0.5'
+const SECONDARY = 'btn btn-ghost'
 
 /** Landing calls to action. A returning student (a remembered program) goes straight back to their plan. */
 export default function LandingCtas() {
