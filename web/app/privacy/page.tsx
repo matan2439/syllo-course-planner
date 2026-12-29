@@ -1,4 +1,5 @@
 import ProductShell from '../../features/shell/components/ProductShell'
+import OriginalHebrewDocument from '../../features/locale/OriginalHebrewDocument'
 
 export const metadata = { title: 'מדיניות פרטיות — Syllo' }
 
@@ -46,8 +47,8 @@ const SECTIONS: Array<{ title: string; items: string[] }> = [
 
 export default function PrivacyPage() {
   return (
-    <ProductShell title="מדיניות פרטיות" subtitle="עודכן לאחרונה: 17 בנובמבר 2026" width="narrow">
-      <div className="space-y-6 text-sm leading-relaxed">
+    <ProductShell title="מדיניות פרטיות" titleEn="Privacy policy" subtitle="עודכן לאחרונה: 17 בנובמבר 2026" subtitleEn="Last updated: 17 November 2026" width="narrow">
+      <OriginalHebrewDocument><div className="space-y-6 text-sm leading-relaxed">
         <p className="text-[var(--text-muted)]">
           Syllo הוא כלי לתכנון לימודים לסטודנטים באוניברסיטת תל אביב. העמוד מסביר איזה מידע נשמר, למה, ואיך מוחקים אותו.
         </p>
@@ -59,7 +60,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
         ))}
-      </div>
+      </div></OriginalHebrewDocument>
     </ProductShell>
   )
 }

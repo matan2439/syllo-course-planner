@@ -1,3 +1,4 @@
+import type { AssistantLocale } from '../../shared/planner/conversation-wire';
 /**
  * שער רוח final-assessment type — the student may prefer an exam, a take-home exam or a
  * paper/project. Classified from the official syllabus assessment line (its leading
@@ -77,6 +78,7 @@ export function gatewayPaperPreferenceFitById(
 
 export interface GatewayNoteCourse {
   nameHe: string;
+  courseId?: string;
   type: GatewayAssessmentType | null | undefined;
 }
 
@@ -89,10 +91,20 @@ export interface GatewayNoteCourse {
 export function gatewayAssessmentNoteHe(
   courses: readonly GatewayNoteCourse[],
   explicitTypes: readonly string[] | undefined,
+  locale: AssistantLocale = 'he',
 ): string | null {
   if (!courses.length) return null;
   const explicit = explicitTypes?.length ? new Set(explicitTypes) : null;
-  const parts = courses.map(({ nameHe, type }) => {
+  const parts = courses.map(({ nameHe, courseId, type }) => {
+    if (locale === 'en') {
+      const name = courseId ?? (/[א-ת]/.test(nameHe) ? `Original: ${nameHe}` : nameHe);
+      if (type === 'paper') return explicit?.has('paper')
+        ? `${name} — Paper/project without a final exam, as you chose`
+        : `${name} — Paper/project without a final exam (assessment record); preferred as a soft default, which you may change`;
+      if (type === 'final_exam') return `${name} — Final exam, according to the assessment record`;
+      if (type === 'home_exam') return `${name} — Take-home exam, according to the assessment record`;
+      return `${name} — No assessment data, so no assessment type was assumed`;
+    }
     if (type === 'paper') {
       return explicit?.has('paper')
         ? `${nameHe} — מטלת סיום בעבודה/פרויקט בלי מבחן סופי, לפי בחירתך`
@@ -102,5 +114,5 @@ export function gatewayAssessmentNoteHe(
     if (type === 'home_exam') return `${nameHe} — ההערכה היא בחינת בית לפי נתון ההערכה`;
     return `${nameHe} — אין נתון הערכה, ולכן לא הונח סוג ההערכה`;
   });
-  return `שער רוח: ${parts.join('; ')}.`;
+  return `${locale === 'en' ? 'Gateway courses' : 'שער רוח'}: ${parts.join('; ')}.`;
 }

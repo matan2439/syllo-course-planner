@@ -39,7 +39,12 @@ export const conversationTurnSchema = z.object({
   text: boundedText,
 }).strict()
 
+export const assistantLocaleSchema = z.enum(['he', 'en'])
+export type AssistantLocale = z.infer<typeof assistantLocaleSchema>
+
 export const conversationRequestSchema = z.object({
+  /** Presentation only: legacy callers omit this and receive Hebrew. */
+  locale: assistantLocaleSchema.optional(),
   program_id: z.string().trim().min(1).max(128),
   session_token: z.string().uuid(),
   board_version: z.string().trim().min(1).max(256).nullable(),

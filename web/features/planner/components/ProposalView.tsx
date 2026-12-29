@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import { useLocale } from '../../locale/LocaleProvider'
+import { semesterLabel } from '../../locale/semester-label'
 import type { GeneratedPlanModel } from '../../../../shared/planner/model'
 import { Badge } from '../../../components/ui'
 import type { buildDraftVM } from '../../../lib/planner/draft-vm'
@@ -10,6 +12,20 @@ import { semesterTitleHe } from '../../../lib/planner/board-vm'
 import { AGENT_OUTCOME_LABEL_HE, STALE_MESSAGE_HE } from '../constants'
 import type { StaleReason } from '../types'
 
+const OUTCOME_EN: Record<string,string> = {
+  clarification_required: 'More information is required before applying',
+  validation_failed: 'Conflicting data must be checked before applying',
+  infeasible: 'No valid plan meets your selected requirements — cannot apply',
+  blocked: 'Proposal blocked — cannot apply',
+  error: 'Internal error — cannot apply',
+}
+const STALE_EN: Record<StaleReason,string> = {
+  catalog: 'The catalog changed since planning. Rebuild before applying.',
+  status: 'Your completed-course status changed. Rebuild before applying.',
+  preferences: 'Your preferences changed. Rebuild before applying.',
+  manual: 'The board was manually edited. Rebuild before applying.',
+  board: 'The board was updated elsewhere. Rebuild before applying.',
+}
 type Alternatives = NonNullable<GeneratedPlanModel['alternatives']>
 
 /**
@@ -50,6 +66,12 @@ export default function ProposalView({
   /** Degree quota (e.g. 185 ש״ש) the validated total is measured against. */
   degreeRequiredHours?: number | null
 }) {
+  const { t, locale, dir } = useLocale()
+  const original = (value: string) => locale === 'en' && /[א-ת]/.test(value) ? `Original: ${value}` : value
+  const courseLabel = (id: string, name?: string | null) => {
+    const display = courseNameById?.[id] ?? name
+    return locale === 'en' && /[א-ת]/.test(display ?? '') ? id : display ?? id
+  }
   const [confirmingRemoval, setConfirmingRemoval] = useState(false)
   const bySemester = draft.semesters
     .map((semester) => ({ ...semester, changed: semester.courses.filter((course) => course.marker !== 'unchanged') }))
@@ -69,17 +91,17 @@ export default function ProposalView({
   // the sticky apply/reject row are clearly viewable; the chat still shrinks
   // (min-h-0) and its composer stays reachable under the transcript.
   return (
-    <section id="plan-proposal" data-highlight-id="proposal" aria-label="טיוטת תוכנית" className="planner-proposal-panel flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
+    <section id="plan-proposal" dir={dir} data-highlight-id="proposal" aria-label={t('טיוטת תוכנית', 'Draft plan')} className="planner-proposal-panel flex max-h-[45dvh] shrink-0 scroll-mt-24 flex-col gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
       <header className="flex flex-col gap-1.5">
-        <h2 className="text-sm font-bold tracking-tight">הצעת תוכנית</h2>
-        <div aria-label="סיכום ההצעה" className="flex flex-wrap gap-1.5 text-xs">
-          <Chip tone="good">+{added} נוספו</Chip>
-          {removed.length > 0 && <Chip tone="bad">−{removed.length} הוסרו</Chip>}
-          {typeof totalHours === 'number' && totalHours > 0 && <Chip>{totalHours} ש״ש בלוח אחרי ההצעה{totalPartial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''}</Chip>}
+        <h2 className="text-sm font-bold tracking-tight">{t('הצעת תוכנית', 'Plan proposal')}</h2>
+        <div aria-label={t('סיכום ההצעה', 'Proposal summary')} className="flex flex-wrap gap-1.5 text-xs">
+          <Chip tone="good">+{added} {t('נוספו', 'added')}</Chip>
+          {removed.length > 0 && <Chip tone="bad">−{removed.length} {t('הוסרו', 'removed')}</Chip>}
+          {typeof totalHours === 'number' && totalHours > 0 && <Chip>{totalHours} {t('ש״ש בלוח אחרי ההצעה', 'weekly hours on board after proposal')}{totalPartial ? t(' (חלקי — חסרות שעות לחלק מהקורסים)', ' (partial: missing hours for some courses)') : ''}</Chip>}
           {typeof degreeHours === 'number' && Number.isFinite(degreeHours) && typeof degreeRequiredHours === 'number' && degreeRequiredHours > 0 && (
             degreeHours > degreeRequiredHours
-              ? <Chip tone="bad">סה״כ לתואר אחרי ההצעה: {degreeHours}/{degreeRequiredHours} ש״ש — חריגה של {Math.round((degreeHours - degreeRequiredHours) * 10) / 10} ש״ש מעל המכסה</Chip>
-              : <Chip tone="good">סה״כ לתואר אחרי ההצעה: {degreeHours}/{degreeRequiredHours} ש״ש{degreeHours < degreeRequiredHours ? ` — נותרו ${Math.round((degreeRequiredHours - degreeHours) * 10) / 10} ש״ש עד המכסה` : ' — בדיוק במכסה'}</Chip>
+              ? <Chip tone="bad">{t('סה״כ לתואר אחרי ההצעה:', 'Degree total after proposal:')} {degreeHours}/{degreeRequiredHours} {t('ש״ש — חריגה של', 'hours — exceeds quota by')} {Math.round((degreeHours - degreeRequiredHours) * 10) / 10} {t('ש״ש מעל המכסה', 'hours')}</Chip>
+              : <Chip tone="good">{t('סה״כ לתואר אחרי ההצעה:', 'Degree total after proposal:')} {degreeHours}/{degreeRequiredHours} {t('ש״ש', 'hours')}{degreeHours < degreeRequiredHours ? t(` — נותרו ${Math.round((degreeRequiredHours - degreeHours) * 10) / 10} ש״ש עד המכסה`, ` — ${Math.round((degreeRequiredHours - degreeHours) * 10) / 10} hours remaining`) : t(' — בדיוק במכסה', ' — exactly at quota')}</Chip>
           )}
         </div>
       </header>
@@ -90,61 +112,61 @@ export default function ProposalView({
       )}
 
       {unresolvedConflictsHe.length > 0 && (
-        <div role="alert" aria-label="התנגשות שלא נפתרה" className="rounded-xl border border-amber-500/60 bg-amber-500/10 px-3 py-2">
-          <p className="font-bold text-amber-800 dark:text-amber-200">תוכנית חלקית — לא תקינה במלואה</p>
-          <p className="mt-0.5 text-xs text-[var(--text-muted)]">שאר הקורסים תוכננו סביב הקורס הבעייתי. הוא נשאר במקומו עד שתחליטו.</p>
+        <div role="alert" aria-label={t('התנגשות שלא נפתרה', 'Unresolved conflict')} className="rounded-xl border border-amber-500/60 bg-amber-500/10 px-3 py-2">
+          <p className="font-bold text-amber-800 dark:text-amber-200">{t('תוכנית חלקית — לא תקינה במלואה', 'Partial plan — not fully valid')}</p>
+          <p className="mt-0.5 text-xs text-[var(--text-muted)]">{t('שאר הקורסים תוכננו סביב הקורס הבעייתי. הוא נשאר במקומו עד שתחליטו.', 'Other courses were planned around the affected course. It stays in place until you decide.')}</p>
           <ul className="mt-1.5 flex flex-col gap-1 text-xs">
-            {unresolvedConflictsHe.map((line) => <li key={line}>{line}</li>)}
+            {unresolvedConflictsHe.map((line) => <li key={line}>{original(line)}</li>)}
           </ul>
         </div>
       )}
       {projectedPlacements.length > 0 && (
-        <div role="note" aria-label="זמינות צפויה" className="rounded-xl border border-sky-500/50 bg-sky-500/10 px-3 py-2 text-xs">
-          <p className="font-semibold">{PROJECTED_NOTE_HE}</p>
+        <div role="note" aria-label={t('זמינות צפויה', 'Projected availability')} className="rounded-xl border border-sky-500/50 bg-sky-500/10 px-3 py-2 text-xs">
+          <p className="font-semibold">{t(PROJECTED_NOTE_HE, 'Course availability for this year is projected only — the official timetable is not yet published and may change.')}</p>
           <ul className="mt-1 flex flex-col gap-0.5 text-[var(--text-muted)]">
             {projectedPlacements.slice(0, 12).map((item) => (
               <li key={`${item.courseId}|${item.semesterId}`}>
-                {courseNameById?.[item.courseId] ?? item.courseId} · {semesterTitleHe(item.semesterId)} — {item.status === 'projected' ? 'צפוי' : 'אין מידע מספיק'}
+                {courseLabel(item.courseId)} · {original(semesterLabel(item.semesterId, semesterTitleHe(item.semesterId), locale))} — {item.status === 'projected' ? t('צפוי', 'Projected') : t('אין מידע מספיק', 'Insufficient information')}
               </li>
             ))}
-            {projectedPlacements.length > 12 && <li>ועוד {projectedPlacements.length - 12}</li>}
+            {projectedPlacements.length > 12 && <li>{t('ועוד', 'And')} {projectedPlacements.length - 12}{locale === 'en' ? ' more' : ''}</li>}
           </ul>
         </div>
       )}
-      {draft.blocked && <div><Badge variant="warn">הצעה חסומה — לא ניתן להחיל</Badge></div>}
+      {draft.blocked && <div><Badge variant="warn">{t('הצעה חסומה — לא ניתן להחיל', 'Proposal blocked — cannot apply')}</Badge></div>}
       {draft.agentOutcome && draft.agentOutcome !== 'proposal' && !draft.blocked && (
-        <div><Badge variant="warn">{AGENT_OUTCOME_LABEL_HE[draft.agentOutcome]}</Badge></div>
+        <div><Badge variant="warn">{locale === 'en' ? OUTCOME_EN[draft.agentOutcome] : AGENT_OUTCOME_LABEL_HE[draft.agentOutcome]}</Badge></div>
       )}
       {draft.agentOutcome && (
         <AgentOutcomeDetails outcome={draft.agentOutcome} clarificationItems={draft.agentClarificationItems}
-          validationFindings={draft.agentValidationFindings} errors={draft.errors} />
+          validationFindings={draft.agentValidationFindings} errors={draft.errors.map(original)} />
       )}
-      {staleReason && <p role="note" className="text-amber-700 dark:text-amber-300">{STALE_MESSAGE_HE[staleReason]}</p>}
+      {staleReason && <p role="note" className="text-amber-700 dark:text-amber-300">{locale === 'en' ? STALE_EN[staleReason] : STALE_MESSAGE_HE[staleReason]}</p>}
       {draft.errors.length > 0 && (
-        <ul aria-label="שגיאות" className="flex flex-col gap-1 text-red-700 dark:text-red-300">
-          {draft.errors.map((e, i) => <li key={i}>{e}</li>)}
+        <ul aria-label={t('שגיאות', 'Errors')} className="flex flex-col gap-1 text-red-700 dark:text-red-300">
+          {draft.errors.map((e, i) => <li key={i}>{original(e)}</li>)}
         </ul>
       )}
 
       {/* What changes, semester by semester (the board above shows the same preview). */}
-      <div aria-label="שינויים בהצעה" className="flex flex-col gap-2">
+      <div aria-label={t('שינויים בהצעה', 'Proposed changes')} className="flex flex-col gap-2">
         {bySemester.length === 0 && removed.length === 0
-          ? <p className="text-[var(--text-muted)]">ההצעה זהה לתוכנית הנוכחית.</p>
+          ? <p className="text-[var(--text-muted)]">{t('ההצעה זהה לתוכנית הנוכחית.', 'The proposal matches your current plan.')}</p>
           : bySemester.map((semester) => {
             const load = loadOf(semester.id)
             return (
               <div key={semester.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-xs font-bold">{semester.title}</h3>
+                  <h3 className="text-xs font-bold">{original(semesterLabel(semester.id, semester.title, locale))}</h3>
                   {load && <span className={`text-xs ${load.overHardCap ? 'text-red-600 dark:text-red-300' : load.overUserCap ? 'text-amber-600 dark:text-amber-300' : 'text-[var(--text-muted)]'}`}>
-                    {load.hours} ש״ש{load.partial ? ' (חלקי — חסרות שעות לחלק מהקורסים)' : ''}{load.overHardCap ? ' · מעל התקרה המוחלטת' : load.overUserCap ? ' · מעל התקרה שהגדרת' : ''}</span>}
+                    {load.hours} {t('ש״ש', 'weekly hours')}{load.partial ? t(' (חלקי — חסרות שעות לחלק מהקורסים)', ' (partial: missing hours for some courses)') : ''}{load.overHardCap ? t(' · מעל התקרה המוחלטת', ' · Above hard cap') : load.overUserCap ? t(' · מעל התקרה שהגדרת', ' · Above your cap') : ''}</span>}
                 </div>
                 <ul className="mt-1 flex flex-col gap-0.5">
                   {semester.changed.map((course) => (
                     <li key={course.id} className="flex gap-1.5">
                       <span aria-hidden="true" className={course.marker === 'new' ? 'text-emerald-600' : 'text-amber-600'}>{course.marker === 'new' ? '+' : '↔'}</span>
-                      <span>{course.nameHe ?? course.id}</span>
-                      <span className="sr-only">{course.marker === 'new' ? '(חדש)' : '(הועבר)'}</span>
+                      <span>{locale === 'en' ? courseLabel(course.id, course.nameHe) : course.nameHe ?? course.id}</span>
+                      <span className="sr-only">{course.marker === 'new' ? t('(חדש)', '(New)') : t('(הועבר)', '(Moved)')}</span>
                     </li>
                   ))}
                 </ul>
@@ -152,10 +174,10 @@ export default function ProposalView({
             )
           })}
         {removed.length > 0 && (
-          <div aria-label="קורסים שהוסרו" className="rounded-xl border border-red-500/40 bg-red-500/5 px-3 py-2">
-            <h3 className="text-xs font-bold text-red-700 dark:text-red-300">יוסרו מהלוח שלך</h3>
+          <div aria-label={t('קורסים שהוסרו', 'Removed courses')} className="rounded-xl border border-red-500/40 bg-red-500/5 px-3 py-2">
+            <h3 className="text-xs font-bold text-red-700 dark:text-red-300">{t('יוסרו מהלוח שלך', 'Will be removed from your board')}</h3>
             <ul className="mt-1 flex flex-col gap-0.5">
-              {removed.map((course) => <li key={course.id} className="flex gap-1.5"><span aria-hidden="true" className="text-red-600">−</span>{course.nameHe ?? course.id}</li>)}
+              {removed.map((course) => <li key={course.id} className="flex gap-1.5"><span aria-hidden="true" className="text-red-600">−</span>{locale === 'en' ? courseLabel(course.id, course.nameHe) : course.nameHe ?? course.id}</li>)}
             </ul>
           </div>
         )}
@@ -163,39 +185,39 @@ export default function ProposalView({
 
       {(explanation || draft.groundedExplanationHe || draft.warningsHe.length > 0) && (
         <details className="rounded-xl border border-[var(--border)] px-3 py-2">
-          <summary className="cursor-pointer text-xs font-semibold">למה התוכנית הזו</summary>
+          <summary className="cursor-pointer text-xs font-semibold">{t('למה התוכנית הזו', 'Why this plan')}</summary>
           <div className="mt-2 flex flex-col gap-2">
             {explanation && (
-              <section aria-label="מה נלקח מהבקשה" className="flex flex-col gap-0.5">
-                {intentOutcome!.honored.map((t, i) => <p key={`h${i}`} className="text-emerald-700 dark:text-emerald-300">✓ {t}</p>)}
-                {intentOutcome!.partiallyHonored.map((t, i) => <p key={`p${i}`} className="text-amber-700 dark:text-amber-300">◐ {t}</p>)}
-                {intentOutcome!.unmet.map((t, i) => <p key={`u${i}`} className="text-red-700 dark:text-red-300">✕ {t}</p>)}
-                {intentOutcome!.notesHe.map((t, i) => <p key={`n${i}`} className="text-[var(--text-muted)]">• {t}</p>)}
+              <section aria-label={t('מה נלקח מהבקשה', 'What your request influenced')} className="flex flex-col gap-0.5">
+                {intentOutcome!.honored.map((t, i) => <p key={`h${i}`} className="text-emerald-700 dark:text-emerald-300">✓ {original(t)}</p>)}
+                {intentOutcome!.partiallyHonored.map((t, i) => <p key={`p${i}`} className="text-amber-700 dark:text-amber-300">◐ {original(t)}</p>)}
+                {intentOutcome!.unmet.map((t, i) => <p key={`u${i}`} className="text-red-700 dark:text-red-300">✕ {original(t)}</p>)}
+                {intentOutcome!.notesHe.map((t, i) => <p key={`n${i}`} className="text-[var(--text-muted)]">• {original(t)}</p>)}
               </section>
             )}
             {draft.groundedExplanationHe && (
-              <GroundedExplanation explanationHe={draft.groundedExplanationHe} sources={draft.groundedSources ?? []}
+              <GroundedExplanation explanationHe={original(draft.groundedExplanationHe)} sources={draft.groundedSources ?? []}
                 {...(draft.groundedCoverage ? { coverage: draft.groundedCoverage } : {})}
                 objectiveKind={draft.groundedObjective === 'prefer_topic_alignment' ? 'topic' : 'delivery'} />
             )}
             {draft.warningsHe.length > 0 && (
-              <ul aria-label="אזהרות" className="flex flex-col gap-1 text-[var(--text-muted)]">{draft.warningsHe.map((w, i) => <li key={i}>{w}</li>)}</ul>
+              <ul aria-label={t('אזהרות', 'Warnings')} className="flex flex-col gap-1 text-[var(--text-muted)]">{draft.warningsHe.map((w, i) => <li key={i}>{original(w)}</li>)}</ul>
             )}
           </div>
         </details>
       )}
 
-      {applying && <p role="status" aria-live="polite" className="text-[var(--text-muted)]">מחיל את התוכנית…</p>}
+      {applying && <p role="status" aria-live="polite" className="text-[var(--text-muted)]">{t('מחיל את התוכנית…', 'Applying plan…')}</p>}
       {/* The server refused, in its own words; the committed board is unchanged. */}
-      {applyError && <p role="alert" className="rounded-lg border border-red-500/40 px-3 py-2 text-red-700 dark:text-red-300">{applyError}</p>}
+      {applyError && <p role="alert" className="rounded-lg border border-red-500/40 px-3 py-2 text-red-700 dark:text-red-300">{original(applyError)}</p>}
 
       {confirmingRemoval ? (
-        <div role="group" aria-label="אישור הסרת קורסים" className="flex flex-col gap-2 rounded-xl border border-red-500/40 p-3">
-          <p>ההחלה תסיר {removed.length} קורסים מהלוח שלך. להמשיך?</p>
+        <div role="group" aria-label={t('אישור הסרת קורסים', 'Confirm course removal')} className="flex flex-col gap-2 rounded-xl border border-red-500/40 p-3">
+          <p>{t(`ההחלה תסיר ${removed.length} קורסים מהלוח שלך. להמשיך?`, `Applying will remove ${removed.length} ${removed.length === 1 ? 'course' : 'courses'} from your board. Continue?`)}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => { setConfirmingRemoval(false); onApply({ confirmRemovals: true }) }} disabled={!canApply}
-              className="rounded-full bg-red-600 px-4 py-2 font-semibold text-white disabled:opacity-50">כן, להסיר ולהחיל</button>
-            <button type="button" onClick={() => setConfirmingRemoval(false)} className="rounded-full border border-[var(--border)] px-4 py-2">ביטול</button>
+              className="rounded-full bg-red-600 px-4 py-2 font-semibold text-white disabled:opacity-50">{t('כן, להסיר ולהחיל', 'Yes, remove and apply')}</button>
+            <button type="button" onClick={() => setConfirmingRemoval(false)} className="rounded-full border border-[var(--border)] px-4 py-2">{t('ביטול', 'Cancel')}</button>
           </div>
         </div>
       ) : (
@@ -204,11 +226,11 @@ export default function ProposalView({
         <div className="sticky bottom-0 flex flex-wrap gap-2 bg-[var(--surface-panel)] py-2">
           {/* The label stays STABLE while a request is in flight; `disabled` + `aria-busy` carry the state. */}
           <button type="button" onClick={() => (removed.length > 0 ? setConfirmingRemoval(true) : onApply())} disabled={!canApply} aria-busy={applying || undefined}
-            title={canApply ? undefined : 'לא ניתן להחיל הצעה חסומה, שגויה או מיושנת'}
+            title={canApply ? undefined : t('לא ניתן להחיל הצעה חסומה, שגויה או מיושנת', 'Cannot apply a blocked, invalid, or outdated proposal')}
             className="flex-1 rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">
-            החל תוכנית
+            {t('החל תוכנית', 'Apply plan')}
           </button>
-          <button type="button" onClick={onReject} className="rounded-full border border-[var(--border)] px-5 py-2 font-medium">דחה</button>
+          <button type="button" onClick={onReject} className="rounded-full border border-[var(--border)] px-5 py-2 font-medium">{t('דחה', 'Reject')}</button>
         </div>
       )}
     </section>

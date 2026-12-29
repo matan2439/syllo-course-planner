@@ -968,3 +968,40 @@ describe('context-sensitive intake: soft preferences and multi-turn state', () =
     expect(session.isNewPlanningSession()).toBe(false)
   })
 })
+
+
+test('selected English locale reaches the actual model instructions and preserves typed clarification', async () => {
+  const model = new FakeAgentModel([[{ tool: 'ask_student', args: { question_he: 'What is your weekly hours limit?', options_he: ['18','22'], question_id: 'max_weekly_hours', asks_preferred_courses: null } }]])
+  const result = await runPlannerAgent({ transcript: [
+    {role:'user', text:'I like control engineering'},
+    {role:'assistant', text:'What is your preferred workload?'},
+    {role:'user', text:'I want to plan next year'},
+  ], session: await newSession(), locale: 'en' }, {model})
+  expect(model.requests[0].systemInstructions).toContain('natural, concise English')
+  expect(model.requests[0].systemInstructions).toContain('Do not change tool IDs')
+  expect(JSON.stringify(model.requests[0].input)).toContain('I like control engineering')
+  expect(result.events).toContainEqual(expect.objectContaining({type:'clarification',question_id:'max_weekly_hours',question_he:'What is your weekly hours limit?',options_he:['18','22']}))
+  expect(result.messageHe).toBe('What is your weekly hours limit?')
+})
+
+test('English course advisor retains read-only tools, original source focus, and follow-up history', async () => {
+  const model = new FakeAgentModel([[{text:'Assessment is not yet verified. Check the original syllabus.'}]])
+  const advisor = await streamCourseAdvisor({message:'How is it assessed?', programId: PROGRAM_ID, planContext, courseId:'BETA', courseContext:'קוד קורס: BETA', history:[{role:'user',content:'What is BETA?'},{role:'assistant',content:'A course.'}], locale:'en'}, {model,insights:fakeInsights})
+  const reader=advisor.textStream.getReader(); let text=''
+  for(let item=await reader.read();!item.done;item=await reader.read()) text+=item.value
+  await advisor.completed
+  expect(text).toBe('Assessment is not yet verified. Check the original syllabus.')
+  expect(model.requests[0].systemInstructions).toContain('natural, concise English')
+  expect(model.requests[0].systemInstructions).toContain('original Hebrew quote')
+  expect(JSON.stringify(model.requests[0].input)).toContain('קוד קורס: BETA')
+  expect(JSON.stringify(model.requests[0].input)).toContain('What is BETA?')
+  expect((model.requests[0].tools??[]).map((t:any)=>t.name).sort()).toEqual([...READ_ONLY_AGENT_TOOLS].sort())
+})
+
+test('legacy planner prompt and deterministic outage remain Hebrew; English outage is localized', async () => {
+  const model=new FakeAgentModel([[{text:'תשובה'}]])
+  await runPlannerAgent({transcript,session:await newSession()},{model})
+  expect(model.requests[0].systemInstructions).toContain('Always talk to the student in natural, concise Hebrew.')
+  const english=await runPlannerAgent({transcript,session:await newSession(),locale:'en'},{model:new FailingAgentModel()})
+  expect(english.messageHe).toBe('The academic assistant is unavailable right now. Your board has not changed.')
+})

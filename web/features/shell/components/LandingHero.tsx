@@ -16,7 +16,7 @@ export default function LandingHero() {
         {t('תכנון לימודים, פשוט יותר.', 'Simpler academic planning.')}
       </h1>
       <p className="rise rise-1 mt-3 max-w-md text-balance text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-        {t('בחרו קורסים, בדקו את דרישות התואר ובנו תוכנית לימודים בעזרת AI.', 'Choose courses, check degree requirements and build your study plan with AI.')}
+        {t('קורסים, דרישות התואר ותכנון בעזרת AI.', 'Courses, degree requirements and AI planning.')}
       </p>
       <div className="rise rise-2 mt-8 flex flex-col items-center gap-1.5 sm:mt-10">
         <LandingCtas />

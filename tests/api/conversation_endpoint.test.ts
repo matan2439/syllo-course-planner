@@ -1138,7 +1138,7 @@ describe('committed-course protection: augmentSemesters preserves unmanaged cour
   })
 })
 
-test('a turn that saves preferences receipts what was recorded and discloses unknown history', async () => {
+test.each(['he', 'en'] as const)('a %s turn that saves preferences receipts what was recorded and discloses unknown history', async (locale) => {
   const preferences = { max_weekly_hours: 22 }
   const handler = createConversationHandler({
     resolveModel: () => ({ model: {} as any, name: 'test-model' }),
@@ -1159,16 +1159,16 @@ test('a turn that saves preferences receipts what was recorded and discloses unk
   const res = response()
   await handler({
     method: 'POST', headers: { cookie: `syllo_owner=${'x'.repeat(43)}` },
-    body: { ...validBody, preference_digest: preferenceDigest(preferences) },
+    body: { ...validBody, locale, preference_digest: preferenceDigest(preferences) },
   } as any, res)
 
   expect(res.statusCode).toBe(200)
   expect(res.body.recorded_he).toEqual(expect.arrayContaining([
-    'נרשם: העדפה לכלול את 0542-2400',
-    'נרשם: מגבלת עומס של עד 18 שעות שבועיות',
+    locale === 'en' ? 'Recorded: Prefer to include 0542-2400' : 'נרשם: העדפה לכלול את 0542-2400',
+    locale === 'en' ? 'Recorded: Weekly limit of 18 hours' : 'נרשם: מגבלת עומס של עד 18 שעות שבועיות',
   ]))
-  expect(res.body.history_notice_he).toContain('היסטוריית הקורסים שהושלמו עדיין לא ידועה')
-  expect(res.body.history_notice_he).toContain('התכנון מניח')
+  expect(res.body.history_notice_he).toContain(locale === 'en' ? 'Completed-course history is unknown' : 'היסטוריית הקורסים שהושלמו עדיין לא ידועה')
+  expect(res.body.history_notice_he).toContain(locale === 'en' ? 'planning assumes' : 'התכנון מניח')
   // The new fields are part of the wire contract the client parses.
   expect(conversationResponseSchema.safeParse(res.body).success).toBe(true)
 })
@@ -1197,4 +1197,49 @@ test('known history gets no notice, and a turn that saves nothing gets no receip
   expect(res.statusCode).toBe(200)
   expect(res.body).not.toHaveProperty('recorded_he')
   expect(res.body).not.toHaveProperty('history_notice_he')
+})
+
+
+test('English locale passes strict request validation; unsupported locale fails before model selection', async () => {
+  const resolveModel=jest.fn(()=>null)
+  const handler=createConversationHandler({resolveModel})
+  const invalid=response()
+  await handler({method:'POST',body:{...validBody,locale:'fr'}} as any,invalid)
+  expect(invalid.statusCode).toBe(400)
+  expect(resolveModel).not.toHaveBeenCalled()
+  const english=response()
+  await handler({method:'POST',body:{...validBody,locale:'en'}} as any,english)
+  expect(english.statusCode).toBe(503)
+  expect(english.body.message_he).toBe('The academic assistant is unavailable right now.')
+  expect(conversationResponseSchema.safeParse(english.body).success).toBe(true)
+})
+
+test('route forwards selected locale and unchanged history/preferences to injected planner model', async () => {
+  const prefs={max_weekly_hours:21,disallowed_course_ids:[]}
+  const runAgent=jest.fn(async (input:any)=>({
+    outcome:'conversation',nextAction:'ask',
+    messageHe:input.locale==='en'?'Which electives interest you?':'אילו קורסי בחירה מעניינים אותך?',
+    events:[{type:'clarification',question_id:'track_or_focus',answer_type:'text',question_he:input.locale==='en'?'Which electives interest you?':'אילו קורסי בחירה מעניינים אותך?'}],
+  } as any))
+  const putProposal=jest.fn()
+  const handler=createConversationHandler({
+    resolveModel:()=>({model:{} as any,name:'mock'}),
+    openMeter:async()=>({funding:'credits',deliver:async()=>{},release:async()=>{}} as any),
+    loadBoard:async()=>null,
+    loadAcademicContext:async()=>({ownerId:'server-owner',programId:validBody.program_id,digest:validBody.academic_status_digest,personalStatus:{completed:[],completed_knowledge:{status:'known',provenance:'explicit_user'}},planContext:{},preferences:prefs,updatedAt:1}),
+    loadProgramBoard:()=>({semesters:[],metadata:{}}),runAgent,putProposal,sessionStore:null,
+  })
+  for (const locale of ['en','he',undefined]) {
+    const res=response()
+    const history=[{role:'user',text:'I prefer 21 hours.'},{role:'assistant',text:'Understood.'},{role:'user',text:'What comes next?'}]
+    await handler({method:'POST',headers:{cookie:`syllo_owner=${'x'.repeat(43)}`},body:{...validBody,preference_digest:preferenceDigest(prefs),transcript:history,...(locale?{locale}:{})}} as any,res)
+    expect(res.statusCode).toBe(200)
+    expect(conversationResponseSchema.safeParse(res.body).success).toBe(true)
+    const call=runAgent.mock.calls.at(-1)![0]
+    expect(call.locale).toBe(locale??'he')
+    expect(call.transcript).toEqual(history)
+    expect(call.session.preferences.max_weekly_hours).toBe(21)
+    expect(res.body.message_he).toBe(locale==='en'?'Which electives interest you?':'אילו קורסי בחירה מעניינים אותך?')
+  }
+  expect(putProposal).not.toHaveBeenCalled()
 })

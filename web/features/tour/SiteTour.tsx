@@ -6,6 +6,12 @@ import { useLocale } from '../locale/LocaleProvider'
 /** Anyone (e.g. the profile menu) can relaunch the tour with this event. */
 export const START_TOUR_EVENT = 'syllo:start-tour'
 export const TOUR_DONE_KEY = 'syllo_tour_done'
+export const tourOwnerKey = (ownerId: string) => `${TOUR_DONE_KEY}:account:${ownerId}`
+function readTourProgress(ownerId: string | null | undefined) {
+  // Legacy anonymous completion is not attributable to an account. Leave
+  // it intact, while ensuring another account never inherits that flag.
+  return localStorage.getItem(ownerId ? tourOwnerKey(ownerId) : TOUR_DONE_KEY)
+}
 export const startTour = () => window.dispatchEvent(new Event(START_TOUR_EVENT))
 
 export type TourStep = {
@@ -23,7 +29,7 @@ export type TourStep = {
  * A lightweight custom tour: a spotlight cut-out around the target, a card with Back/Next/Skip,
  * RTL-aware (logical positioning) and keyboard-operable. Completion (finish or skip) is remembered.
  */
-export default function SiteTour({ steps, autoStart = false }: { steps: readonly TourStep[]; autoStart?: boolean }) {
+export default function SiteTour({ steps, autoStart = false, ownerId }: { steps: readonly TourStep[]; autoStart?: boolean; ownerId?: string | null }) {
   const { t, dir } = useLocale()
   const [index, setIndex] = useState<number | null>(null)
   const [rect, setRect] = useState<DOMRect | null>(null)
@@ -32,16 +38,29 @@ export default function SiteTour({ steps, autoStart = false }: { steps: readonly
   useEffect(() => {
     const start = () => setIndex(0)
     window.addEventListener(START_TOUR_EVENT, start)
-    let seen = true
-    try { seen = localStorage.getItem(TOUR_DONE_KEY) === '1' } catch { /* storage blocked: don't nag */ }
-    if (autoStart && !seen) setIndex(0)
+    if (autoStart) {
+      try {
+        const saved = readTourProgress(ownerId)
+        if (saved !== '1') {
+          const resumed = /^step:\d+$/.test(saved ?? '') ? Number(saved!.slice(5)) : 0
+          setIndex(Math.min(resumed, Math.max(0, steps.length - 1)))
+        }
+      } catch { /* storage blocked: don't nag */ }
+    }
     return () => window.removeEventListener(START_TOUR_EVENT, start)
-  }, [autoStart])
+  }, [autoStart, ownerId, steps.length])
 
   const finish = useCallback(() => {
     setIndex(null)
-    try { localStorage.setItem(TOUR_DONE_KEY, '1') } catch { /* best effort */ }
-  }, [])
+    try { localStorage.setItem(ownerId ? tourOwnerKey(ownerId) : TOUR_DONE_KEY, '1') } catch { /* best effort */ }
+  }, [ownerId])
+  useEffect(() => {
+    if (index === null || !ownerId) return
+    try {
+      const key = tourOwnerKey(ownerId)
+      if (localStorage.getItem(key) !== '1') localStorage.setItem(key, `step:${index}`)
+    } catch { /* best effort */ }
+  }, [index, ownerId])
 
   const step = index === null ? null : steps[index]
   // The parent rebuilds `steps` on every render; key all effects on the index so a step's
@@ -49,23 +68,26 @@ export default function SiteTour({ steps, autoStart = false }: { steps: readonly
   const stepRef = useRef(step)
   stepRef.current = step
   const target = step?.target
+  const visibleTarget = useCallback(() => target
+    ? Array.from(document.querySelectorAll<HTMLElement>(target)).find(el => el.offsetParent !== null || (el.getClientRects().length > 0 && getComputedStyle(el).position === 'fixed'))
+    : undefined, [target])
   const measure = useCallback(() => {
-    const el = target ? document.querySelector<HTMLElement>(target) : null
-    const next = el && el.offsetParent !== null ? el.getBoundingClientRect() : null
+    const el = visibleTarget()
+    const next = el ? el.getBoundingClientRect() : null
     setRect((old) => old && next && old.top === next.top && old.left === next.left && old.width === next.width && old.height === next.height ? old : next)
-  }, [target])
+  }, [visibleTarget])
 
   useEffect(() => {
     if (index === null) return
     stepRef.current?.prepare?.()
     // A timer, not rAF: rAF is paused in background tabs. Lets a tab switch render first.
     const timer = setTimeout(() => {
-      if (target) document.querySelector<HTMLElement>(target)?.scrollIntoView?.({ block: 'center' })
+      visibleTarget()?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
       measure()
       cardRef.current?.focus()
     }, 50)
     return () => clearTimeout(timer)
-  }, [index, target, measure])
+  }, [index, visibleTarget, measure])
 
   useEffect(() => {
     if (index === null) return
@@ -104,7 +126,15 @@ export default function SiteTour({ steps, autoStart = false }: { steps: readonly
         className="site-tour-card"
         style={cardStyle}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') finish()
+          if (e.key === 'Tab') {
+            const buttons = Array.from(cardRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') ?? [])
+            const first = buttons[0], lastButton = buttons[buttons.length - 1]
+            if (e.shiftKey && (document.activeElement === first || document.activeElement === cardRef.current)) {
+              e.preventDefault(); lastButton?.focus()
+            } else if (!e.shiftKey && document.activeElement === lastButton) {
+              e.preventDefault(); first?.focus()
+            }
+          } else if (e.key === 'Escape') finish()
           else if (e.key === forward && !last) setIndex(index + 1)
           else if (e.key === back && index > 0) setIndex(index - 1)
         }}

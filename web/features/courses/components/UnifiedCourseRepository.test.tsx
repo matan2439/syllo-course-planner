@@ -2,6 +2,7 @@ import { act, fireEvent, render, renderHook, screen, within } from '@testing-lib
 import { HIGHLIGHT_EVENT } from '../../../../shared/planner/ui-highlight'
 import type { RepositoryVM } from '../../../lib/repository'
 import UnifiedCourseRepository from './UnifiedCourseRepository'
+import { courseDisplayName } from '../../../lib/course-names'
 import { LocaleProvider } from '../../locale/LocaleProvider'
 import * as Auth from '../../auth/AuthProvider'
 
@@ -110,13 +111,14 @@ describe('UnifiedCourseRepository', () => {
     expect(screen.getByRole('button', { name: 'הסרת בקרה מודרנית מהמועדפים' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  test('uses English controls and direction while preserving original catalog titles', () => {
+  test('uses English controls and direction with translated name or neutral code', () => {
     localStorage.setItem('tau_locale', 'en')
     render(<LocaleProvider><UnifiedCourseRepository repo={repo} selectedCourseIds={[]} onRequestAdd={jest.fn()} /></LocaleProvider>)
     expect(screen.getByRole('region', { name: 'Course repository' })).toHaveAttribute('dir', 'ltr')
     fireEvent.click(screen.getByRole('button', { name: 'Filter courses' }))
     expect(screen.getByRole('button', { name: 'Clear filters' })).toBeInTheDocument()
-    expect(screen.getByText('בקרה מודרנית')).toBeInTheDocument()
+    expect(screen.getByText(courseDisplayName(repo.categories[0].courses[0], 'en'))).toBeInTheDocument()
+    expect(screen.queryByText('בקרה מודרנית')).not.toBeInTheDocument()
   })
 
   test('searches by Hebrew name, id and category using the real repository projection', () => {

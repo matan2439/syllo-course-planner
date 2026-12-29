@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import ProductShell from '../../features/shell/components/ProductShell'
+import OriginalHebrewDocument from '../../features/locale/OriginalHebrewDocument'
 import { PUBLIC_SITE } from '../../lib/public-site'
 import { LEGAL_VERSIONS } from '../../../shared/billing/legal_versions'
 
@@ -8,8 +9,8 @@ export const metadata = { title: 'תנאי שימוש — Syllo' }
 // Initial supplier-terms draft. Review before launch; does not alter refund rights.
 export default function TermsPage() {
   return (
-    <ProductShell title="תנאי שימוש" subtitle={`טיוטה לעיון — ${LEGAL_VERSIONS.supplierTerms}`} width="narrow">
-      <div className="max-w-2xl space-y-7 text-sm leading-relaxed">
+    <ProductShell title="תנאי שימוש" titleEn="Terms of use" subtitle={`טיוטה לעיון — ${LEGAL_VERSIONS.supplierTerms}`} subtitleEn={`Draft for review — ${LEGAL_VERSIONS.supplierTerms}`} width="narrow">
+      <OriginalHebrewDocument><div className="max-w-2xl space-y-7 text-sm leading-relaxed">
         <aside className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
           <h2 className="font-bold">תנאים בהכנה לקראת פתיחת השירות לתשלום</h2>
           <p className="mt-2 text-[var(--text-muted)]">זהו נוסח טיוטה שטרם הושלם ואושר משפטית. הוא אינו אישור לפתיחת מכירות. לפני השקת השירות בתשלום יפורסם הנוסח המאושר.</p>
@@ -38,7 +39,7 @@ export default function TermsPage() {
           <h2 className="text-base font-bold">פרטיות ויצירת קשר</h2>
           <p>המידע שנשמר והשימוש בו מתוארים ב<Link href="/privacy" className="text-[var(--purple)] underline underline-offset-4">מדיניות הפרטיות</Link>. לשאלות על החשבון, השירות או פרטיות אפשר לפנות דרך <Link href="/contact" className="text-[var(--purple)] underline underline-offset-4">עמוד יצירת הקשר</Link>.</p>
         </section>
-      </div>
+      </div></OriginalHebrewDocument>
     </ProductShell>
   )
 }
