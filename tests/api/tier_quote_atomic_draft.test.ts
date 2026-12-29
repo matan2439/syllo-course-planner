@@ -1,4 +1,15 @@
 /** Uses real billing schema + review-only draft in isolated PGlite, one connection. */
+jest.mock('../../api/ai/agent/course_advisor', () => ({streamCourseAdvisor:jest.fn()}));
+jest.mock('../../api/ai/metering', () => ({
+  ...jest.requireActual('../../api/ai/metering'),
+  openMeteredOperation:jest.fn(async()=>({refused:'unavailable'})),
+}));
+import courseHandler from '../../api/ai/course-planner';
+import {createConversationHandler} from '../../api/ai/conversation';
+import {openMeteredOperation} from '../../api/ai/metering';
+import {streamCourseAdvisor} from '../../api/ai/agent/course_advisor';
+import {createFutureTierRehearsalMeter,type DraftMeterDeps} from '../../api/billing/tier_quote_meter_draft';
+
 import fs from 'fs';
 import path from 'path';
 import { randomUUID } from 'crypto';
@@ -163,4 +174,86 @@ test('refund pending hold uses existing revocation semantics; released credits r
  expect(await settle(q,selection,'refund-hold',false)).toBe('released');
  expect(await getCreditBalance(db.sql,f.user)).toBe(0);
  expect((await lotSummary(db.sql,f.user))[0]).toMatchObject({revoked:15,reserved:0,unused:0,consumed:0});
+});
+
+// Actual controller entry-point tests, not a simulated provider transport.
+// No paid model may be constructed or invoked; the model object is a stub and
+// both agent dispatch callsites are spies. Never install this adapter.
+const runAgent=jest.fn();
+function mockReply(){
+ return {statusCode:200,body:undefined as unknown,
+  status(code:number){this.statusCode=code;return this;},
+  json(body:unknown){this.body=body;return this;},setHeader(){}};
+}
+async function throughController(
+ f:Awaited<ReturnType<typeof fixture>>, t:Awaited<ReturnType<typeof quote>>,
+ endpoint: 'conversation'|'course-planner', overrides:Partial<DraftMeterDeps>={},
+ raw:Record<string,unknown>={},
+){
+ const onUncertain=jest.fn();
+ const adapter=createFutureTierRehearsalMeter({rehearseAccountingOnly:true,sql:db.sql,
+  verifyUser:async()=>f.user,trustedContext:async()=>({quote:t.q,selection:t.selection}),onUncertain,...overrides});
+ const session_token=randomUUID(),program_id='mechanical_engineering_2027';
+ const req={method:'POST',headers:{accept:'application/x-ndjson'},body:endpoint==='conversation'
+   ?{program_id,session_token,board_version:null,academic_status_digest:'as_4',preference_digest:'pref_4',transcript:[{role:'user',text:'Synthetic'}],...raw}
+   :{program_id,session_token,message:'Synthetic',plan_context:{semesters:[]},...raw}};
+ const res=mockReply(),old={...process.env};
+ try{
+   process.env.VERCEL_ENV='production';process.env.AI_AGENT_MODEL=model;
+   process.env.OPENAI_API_KEY='synthetic-no-network';
+   delete process.env.AI_DEV_MODE; delete process.env.AI_BYPASS_QUOTA;
+   runAgent.mockClear();jest.mocked(streamCourseAdvisor).mockClear();
+   jest.mocked(openMeteredOperation).mockImplementation(adapter);
+   if(endpoint==='conversation')await createConversationHandler({
+       resolveModel:()=>({model:{} as any,name:model}),openMeter:adapter,runAgent:runAgent as any,
+   })(req as any,res as any);
+   else await courseHandler(req as any,res as any);
+   expect(runAgent).not.toHaveBeenCalled();
+   expect(streamCourseAdvisor).not.toHaveBeenCalled();
+ }finally{process.env=old;}
+ return {res,onUncertain};
+}
+
+test.each(['conversation','course-planner'] as const)('actual %s controller refuses accounting-only reservation, releases exact unstarted lot without debit',async(endpoint)=>{
+ const f=await fixture(),t=await quote(f,endpoint==='conversation'?'semester_plan':'course_advice');
+ const r=await throughController(f,t,endpoint);
+ expect(r.res.statusCode).toBe(503);expect(r.onUncertain).not.toHaveBeenCalled();
+ expect(await db.rows(`SELECT o.state,o.credits,b.mode,b.endpoint,b.lot_id::text,b.payment_id::text
+    FROM ai_operations o JOIN tier_quote_rehearsal.bindings b USING(operation_id) WHERE b.quote_id=$1`,[t.q.id]))
+   .toEqual([{state:'released',credits:t.q.credits,mode:t.q.mode,endpoint,lot_id:t.q.lotId,payment_id:t.q.paymentId}]);
+ expect((await lotSummary(db.sql,f.user))[0]).toMatchObject({reserved:0,consumed:0,unused:15});
+ expect((await throughController(f,t,endpoint)).res.statusCode).toBe(503);
+ expect(await db.rows('SELECT 1 FROM tier_quote_rehearsal.bindings WHERE quote_id=$1',[t.q.id])).toHaveLength(1);
+});
+test('actual controller default off, unknown context, owner mismatch, forged lot, mode, route and stale quote deny before provider or debit',async()=>{
+ const f=await fixture(),t=await quote(f),other=await fixture(),expired=await quote(f,'semester_plan',true);
+ const cases: [typeof t,Partial<DraftMeterDeps>][]=[
+  [t,{rehearseAccountingOnly:undefined}],
+  [t,{trustedContext:async()=>null}],
+  [t,{verifyUser:async()=>other.user}],
+  [{...t,q:{...t.q,lotId:other.grant.lotId}},{}],
+  [{...t,q:{...t.q,paymentId:other.grant.paymentId}},{}],
+  [{...t,selection:{...t.selection,requestedMode:'degree_scenario'}},{}],
+  [expired,{}],
+ ];
+ for(const [context,overrides] of cases)expect((await throughController(f,context,'conversation',overrides)).res.statusCode).toBe(503);
+ expect((await throughController(f,t,'course-planner')).res.statusCode).toBe(503);
+ expect((await throughController(f,t,'course-planner',{trustedContext:async()=>null},{mode:'course_advice',quote_id:t.q.id})).res.statusCode).toBe(503);
+ expect(await db.rows('SELECT 1 FROM tier_quote_rehearsal.bindings WHERE owner_id=$1',[f.user])).toEqual([]);
+ expect((await lotSummary(db.sql,f.user))[0]).toMatchObject({reserved:0,consumed:0,unused:15});
+});
+test.each(['reserve','release'] as const)('actual controller lost %s acknowledgement retains uncertainty and never retries provider or reservation',async(phase)=>{
+ const f=await fixture(),t=await quote(f);
+ const sql={unsafe:async(q:string,p?:readonly unknown[])=>{
+   const rows=await db.sql.unsafe(q,p);
+   if(q.includes(phase==='reserve'?'reserve_bound_quote':'settle_bound_quote'))throw Error('lost ack after commit');
+   return rows;
+ }};
+ const r=await throughController(f,t,'conversation',{sql});
+ expect(r.res.statusCode).toBe(503);expect(r.onUncertain).toHaveBeenCalledTimes(1);
+ const [op,uncertainPhase]=r.onUncertain.mock.calls[0];expect(uncertainPhase).toBe(phase);
+ expect(await db.rows('SELECT operation_id,state FROM ai_operations WHERE operation_id=$1',[op])).toEqual([{operation_id:op,state:phase==='reserve'?'reserved':'released'}]);
+ expect((await lotSummary(db.sql,f.user))[0]).toMatchObject({reserved:phase==='reserve'?2:0,consumed:0,unused:phase==='reserve'?13:15});
+ expect((await throughController(f,t,'conversation')).res.statusCode).toBe(503);
+ expect(await db.rows('SELECT 1 FROM tier_quote_rehearsal.bindings WHERE quote_id=$1',[t.q.id])).toHaveLength(1);
 });
