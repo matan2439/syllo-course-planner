@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor, act } from '@testing-library/react';
 import StudentWorkspaceTools from './StudentWorkspaceTools';
+import { LocaleProvider, LOCALE_STORAGE_KEY, useLocale } from '../../locale/LocaleProvider';
+jest.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 import { programWorkspaceSchema, EMPTY_WEEKLY_SCHEDULE } from '../../../../shared/planner/student-workspace';
 import { createEmptyBiddingDraft } from '../../../../shared/planner/bidding';
 import * as client from '../lib/student-workspace-client';
@@ -11,6 +13,7 @@ const snapshot = { version: 'bv_1', catalogVersion: 'catalog_1', semesters: [{ s
 const plan = (id: string, course: string) => ({ id, name: course, notes: '', catalogVersion: 'catalog_1', createdAt: 1, updatedAt: 1, semesters: [{ semesterId: 'A', courseIds: [course] }], weeklySchedule: EMPTY_WEEKLY_SCHEDULE });
 beforeEach(() => {
   jest.clearAllMocks();
+  localStorage.clear();
   (client.loadStudentWorkspace as jest.Mock).mockResolvedValue({ revision: 0, data: programWorkspaceSchema.parse({}) });
   (client.saveStudentWorkspace as jest.Mock).mockImplementation(async (_program, revision, data) => ({ revision: revision + 1, data }));
 });
@@ -215,4 +218,35 @@ test('timetable import through the bidding portal saves only the active plan and
     expect(saved.plans[0].weeklySchedule).toEqual(EMPTY_WEEKLY_SCHEDULE);
     expect(saved.bidding).toEqual(saved.plans[0].bidding);
   } finally { view.unmount(); target.remove(); }
+});
+
+function LanguageSwitch() {
+  const { setLocale } = useLocale();
+  return <button onClick={() => setLocale('en')}>Switch to English</button>;
+}
+
+test('English first plan and a subsequent new slot have English names in the mocked save payload', async () => {
+  localStorage.setItem(LOCALE_STORAGE_KEY, 'en');
+  render(<LocaleProvider><StudentWorkspaceTools {...props()} /></LocaleProvider>);
+  await screen.findByRole('button', { name: 'Plan 1: Plan 1' });
+  await waitFor(() => expect(client.saveStudentWorkspace).toHaveBeenCalledTimes(1));
+  expect((client.saveStudentWorkspace as jest.Mock).mock.calls[0][2].plans[0].name).toBe('Plan 1');
+  fireEvent.click(screen.getByRole('button', { name: 'Add a plan' }));
+  await waitFor(() => expect(client.saveStudentWorkspace).toHaveBeenCalledTimes(2));
+  expect((client.saveStudentWorkspace as jest.Mock).mock.calls[1][2].plans.map((p: any) => p.name)).toEqual(['Plan 1', 'Plan 2']);
+});
+
+test('blocked initial write error switches language in place while unsaved name remains unchanged', async () => {
+  (client.saveStudentWorkspace as jest.Mock).mockRejectedValueOnce(new Error('blocked test write'));
+  render(<LocaleProvider><LanguageSwitch /><StudentWorkspaceTools {...props()} /></LocaleProvider>);
+  await screen.findByText(/הפעולה לא הושלמה/);
+  await waitFor(() => expect(screen.getByLabelText('שם התוכנית הפעילה')).toHaveValue('תוכנית 1'));
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
+  expect(screen.getByText(/The operation did not finish/)).toBeInTheDocument();
+  expect(screen.queryByText(/הפעולה לא הושלמה/)).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  expect(screen.getByLabelText('Active plan name')).toHaveValue('תוכנית 1');
+  expect(screen.getByText('Original name')).toBeInTheDocument();
+  expect(client.saveStudentWorkspace).toHaveBeenCalledTimes(1);
+  expect(client.restoreStudentPlan).not.toHaveBeenCalled();
 });
