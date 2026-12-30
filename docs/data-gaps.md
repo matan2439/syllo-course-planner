@@ -270,3 +270,19 @@ Earlier group-01 semester-A mismatches were resolved only with independently
 verified exact semester-B alternative lecture groups, not by transferring
 group-01 values. The archived EE curation is unchanged. Board placements,
 requirements, hours, filters and release flags are unchanged.
+
+## Repository assessment sweep 2026-12-29 (launch gate item 1)
+
+All 74 unique repository courses without `syllabus_assessment_he` across the
+ME (39), EE (57) and CS (13) boards were checked against official IMS sources
+for 2026: course-search page for the running groups, then every group's
+syllabus page through the existing parser. Closed 2, both CS, from a published
+non-01 group (group 01 unpublished): 0366-2123 (group 04) and 0366-2132
+(group 03), verbatim "Final Exam Students may be required to submit additional
+assignments Full requirements as stated in full syllabus" — CS is now 132/143.
+The remaining 72 are pinned exact-set with reasons in
+`tests/test_repository_assessment_gaps.py`: 38 not offered in 2026 (IMS:
+"אין נתונים מתאימים", including the 33 shared שער רוח courses and 0542-4275,
+which the facts snapshot still lists as offered) and 34 offered but with
+"טרם פורסם הסילבוס" on every group's page. Nothing was inferred or taken from
+a previous year; re-check the unpublished set in a few weeks, not daily.

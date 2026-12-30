@@ -129,15 +129,18 @@ def test_early_board_carries_only_early_window_rules():
 
 # Repository courses with no syllabus_assessment_he after the 2026-12-28 IMS
 # fetch of all 143 repository courses (official 2026 syllabus pages through
-# the existing parser): 130 carry assessment text read from the page, these
-# 13 have none to read -- 3 verified not offered in תשפ"ז (0368-3090,
-# 0368-3429, 0368-3568; IMS search + prerequisite catalog agree) and 10
-# offered courses whose official syllabus page carries no assessment text.
-# Nothing is inferred from a course name or type.
+# the existing parser), shrunk 2026-12-29 when a per-group sweep closed
+# 0366-2123 (group 04) and 0366-2132 (group 03) from their published group
+# syllabi: 132 carry assessment text read from the page, these 11 have none
+# to read -- 3 verified not offered in תשפ"ז (0368-3090, 0368-3429, 0368-3568;
+# IMS search + prerequisite catalog agree) and 8 offered courses whose every
+# group's official syllabus page is still unpublished ("טרם פורסם הסילבוס").
+# Nothing is inferred from a course name or type. Cross-program pin with
+# reasons: tests/test_repository_assessment_gaps.py.
 KNOWN_REPOSITORY_WITHOUT_ASSESSMENT = {
-    "0366-2123", "0366-2132", "0368-3090", "0368-3173", "0368-3407",
-    "0368-3410", "0368-3417", "0368-3429", "0368-3568", "0368-3569",
-    "0368-4097", "0368-4210", "0671-2126",
+    "0368-3090", "0368-3173", "0368-3407", "0368-3410", "0368-3417",
+    "0368-3429", "0368-3568", "0368-3569", "0368-4097", "0368-4210",
+    "0671-2126",
 }
 
 
