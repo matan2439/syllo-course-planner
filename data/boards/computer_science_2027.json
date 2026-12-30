@@ -3430,9 +3430,9 @@
         "program_category_name_he": "קורסי בחירה במתמטיקה",
         "source": "program_json",
         "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662123&year=2026",
-        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366212301&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366212304&year=2026",
         "syllabus_links": [
-          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366212301&year=2026"
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366212304&year=2026"
         ],
         "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
@@ -3470,6 +3470,8 @@
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662123&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366212306",
         "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2123-06.html",
+        "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366212304&year=2026",
         "name_en": "Theory of Functions of a Complex Variable 1"
       },
       {
@@ -3485,9 +3487,9 @@
         "program_category_name_he": "קורסי בחירה במתמטיקה",
         "source": "program_json",
         "course_details_url": "https://ims.tau.ac.il/tal/kr/search_l.aspx?course_num=03662132&year=2026",
-        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213201&year=2026",
+        "syllabus_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213203&year=2026",
         "syllabus_links": [
-          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213201&year=2026"
+          "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213203&year=2026"
         ],
         "detail_source_type": "tau_program_expanded_row",
         "official_details_available": true,
@@ -3525,6 +3527,8 @@
         "prerequisites_url": "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03662132&kv=06&sem=20261",
         "moodle_url": "https://moodle.tau.ac.il/course/view.php?id=0366213206",
         "mailing_list_url": "http://listserv.tau.ac.il/archives/0366-2132-06.html",
+        "syllabus_assessment_he": "Final Exam Students may be required to submit additional assignments Full requirements as stated in full syllabus",
+        "syllabus_source_url": "https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0366213203&year=2026",
         "name_en": "Group Theory"
       },
       {
@@ -8825,7 +8829,7 @@
         "note": "TAU faculty regulations (read 2026-12-27 as pdf:* evidence): registration for a course is conditional on its prerequisites and on year-progression requirements; a student whose prerequisite grade is not yet published may register conditionally only with teaching-committee approval, and the committee decides how studies continue when prerequisite duties are unfulfilled. Prerequisite records themselves are ingested for all 162 universe courses; the planner models neither grades nor committee approvals, so this policy is recorded and shown as not yet enforced, like the live degrees' prerequisite policies."
       }
     ],
-    "board_data_version": "19c91b4b52476838"
+    "board_data_version": "98d694d12a831e83"
   },
   "summary": {
     "total_courses": 1,
