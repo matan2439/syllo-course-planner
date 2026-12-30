@@ -1,4 +1,4 @@
-jest.mock('../../api/ai/board_loader', () => ({ loadLocalBoardJson: jest.fn(() => BOARD) }));
+jest.mock('../../api/ai/board_loader', () => ({ loadLocalBoardJson: jest.fn((programId: string) => programId === PROGRAM ? BOARD : ANNUAL_BOARD) }));
 import handler from '../../api/ai/student-workspace';
 import { getAcademicContextStore, getBoardRepository, resetApplyRuntime } from '../../api/ai/apply_runtime';
 import { MemoryStudentWorkspaceStore, installStudentWorkspaceStoreForTests } from '../../api/ai/student_workspace_store';
@@ -140,4 +140,59 @@ test('profile studies are one document per program, owner scoped, CAS protected 
   expect((await call('POST', { scope: 'studies', program_id: PROGRAM, expected_revision: 1, data: { ...data, extra: 1 } })).statusCode).toBe(400);
   // The board's plans document is a separate scope.
   expect((await call('GET', null, OWNER, { scope: 'program', program_id: PROGRAM })).body.data.plans).toEqual([]);
+});
+
+
+const CS = 'computer_science_2027', B = 'year_3_semester_b', HELD = '0368-3569';
+const ANNUAL_BOARD = { semesters: [{ semester_id: A, courses: [] }, { semester_id: B, courses: [] }], metadata: {
+  ...BOARD.metadata,
+  program_repository_courses: [...BOARD.metadata.program_repository_courses,
+    { course_id: HELD, name_he: 'סדנת מחקר', weekly_hours: 5, placement_policy: 'elective',
+      offered_semesters: [A, B], effective_allowed_semesters: [A, B], prerequisites: [], is_mandatory: false }],
+} };
+describe('annual CS hold on authoritative saved-plan restore', () => {
+  async function fixture(programId: string, before: string[] | null, nextA: string[], nextB: string[]) {
+    const repo = getBoardRepository();
+    await getAcademicContextStore().put({ ownerId: OWNER, programId, digest: 'as_current',
+      personalStatus: {}, planContext: { semesters: [], personal_status: {} }, preferences: {} });
+    if (before) await repo.commit({ ownerId: OWNER, programId, expectedVersion: null,
+      semesters: [{ semesterId: A, courseIds: before }, { semesterId: B, courseIds: [] }],
+      proposalId: 'historic_fixture', candidateId: 'historic', idempotencyKey: 'historic_seed' });
+    const saved = { ...plan, semesters: [{ semesterId: A, courseIds: nextA }, { semesterId: B, courseIds: nextB }] };
+    await store.save(OWNER, `program:${programId}`, 0, { plans: [saved] });
+    const prior = await repo.load(OWNER, programId);
+    const result = await call('POST', { action: 'restore', program_id: programId, plan_id: saved.id,
+      expected_board_version: prior?.version ?? null, idempotency_key: 'restore_annual_guard' });
+    return { prior, result, current: await repo.load(OWNER, programId),
+      saved: (await store.load(OWNER, `program:${programId}`))?.data };
+  }
+  test.each<[string[] | null, string[], string[]]>([
+    [null, [HELD], []],
+    [[], [], [HELD]],
+    [[HELD], [], [HELD]],
+  ])('rejects new or moved home without rewriting committed or saved plan (%j → %j/%j)', async (before, a, b) => {
+    const { prior, result, current, saved } = await fixture(CS, before, a, b);
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ code: 'PLAN_INVALID' });
+    expect(result.body.details.join(' ')).toContain('סדנה שנתית הדורשת בדיקה ידנית');
+    expect(current).toEqual(prior);
+    expect(saved).toMatchObject({ plans: [{ semesters: [{ semesterId: A, courseIds: a }, { semesterId: B, courseIds: b }] }] });
+  });
+  test('retains committed held home with warning and allows unrelated addition', async () => {
+    const { result, current } = await fixture(CS, [HELD], [HELD, 'C1'], []);
+    expect(result.statusCode).toBe(200);
+    expect(result.body.warnings.join(' ')).toContain('סדנה שנתית הדורשת בדיקה ידנית');
+    expect(current?.semesters).toEqual([{ semesterId: A, courseIds: [HELD, 'C1'].sort() }, { semesterId: B, courseIds: [] }]);
+  });
+  test('allows explicit saved-plan removal', async () => {
+    const { result, current } = await fixture(CS, [HELD], ['C1'], []);
+    expect(result.statusCode).toBe(200);
+    expect(current?.semesters.flatMap(s => s.courseIds)).toEqual(['C1']);
+  });
+  test.each(['computer_science_2028', 'test_program_other_2027'])('other scope permits ordinary restore (%s)', async programId => {
+    const { result, current } = await fixture(programId, null, [HELD], []);
+    expect(result.statusCode).toBe(200);
+    expect(current?.semesters.flatMap(s => s.courseIds)).toContain(HELD);
+    expect(result.body.warnings.join(' ')).not.toContain('סדנה שנתית הדורשת בדיקה ידנית');
+  });
 });

@@ -4,6 +4,7 @@ import type {
   AuthoritativeApplyStore,
 } from '../authoritative_apply_store';
 import type { CommittedBoard } from '../board_repository';
+import { newAnnualPlacementReviewErrors } from '../planner_types';
 import { ownerStorageKey } from '../owner_key';
 
 type ApplyRow = Record<string, unknown>;
@@ -167,6 +168,13 @@ export class PostgresAuthoritativeApplyStore implements AuthoritativeApplyStore 
           reason: 'BOARD_VERSION_CONFLICT',
           board: boards.length === 0 ? null : committedBoardFromRow(boards[0], input.ownerId),
         };
+      }
+
+      // Check raw candidate homes against the locked committed version, even
+      // if a stale candidate's unknown semester vanished during model projection.
+      const currentSemesters = boards.length === 0 ? [] : committedBoardFromRow(boards[0], input.ownerId).semesters;
+      if (newAnnualPlacementReviewErrors(input.programId, currentSemesters, storedSemesters).length) {
+        return { ok: false, reason: 'CANDIDATE_NOT_APPLYABLE' };
       }
 
       const nextVersionNumber = (versionNumber(currentVersion) ?? 0) + 1;

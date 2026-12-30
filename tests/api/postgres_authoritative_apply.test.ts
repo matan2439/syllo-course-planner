@@ -1,5 +1,5 @@
 import {
-  PostgresAuthoritativeApplyStore,
+  PostgresAuthoritativeApplyStore, candidateIdentity,
   type PlannerAtomicApplySql,
   type PlannerAtomicApplyTransaction,
 } from '../../api/ai/postgres/postgres_authoritative_apply_store';
@@ -211,5 +211,50 @@ describe('PostgresAuthoritativeApplyStore', () => {
       ...inputOverride,
     })).resolves.toMatchObject({ ok: false, reason });
     expect(sql.writes).toEqual([]);
+  });
+});
+
+
+describe('annual CS hold at locked authoritative write boundary', () => {
+  const held = '0368-3569', cs = 'computer_science_2027';
+  const A = 'year_3_semester_a', B = 'year_3_semester_b';
+  async function fixture(programId: string, before: string[] | null, nextA: string[], nextB: string[], semesterB = B) {
+    const sql = new AtomicApplySqlDouble();
+    const candidate = [{ semesterId: A, courseIds: nextA }, { semesterId: semesterB, courseIds: nextB }];
+    const version = before ? 'bv_1' : null;
+    sql.proposal = { ...sql.proposal!, program_id: programId, base_board_version: version };
+    sql.candidate = { ...sql.candidate!, semesters_json: candidate, normalized_identity: candidateIdentity(candidate) };
+    if (before) sql.board = { program_id: programId, version_number: 1,
+      semesters_json: [{ semesterId: A, courseIds: before }, { semesterId: B, courseIds: [] }],
+      updated_at: new Date(1_799_999_900_000) };
+    const prior = structuredClone(sql.board);
+    // Simulate stale or incomplete semantic validation returning success:
+    // the raw locked delta must still enforce this temporary hold.
+    const result = await new PostgresAuthoritativeApplyStore(sql).apply({
+      ...request(), programId, expectedBoardVersion: version,
+    });
+    expect(sql.board).toEqual(prior);
+    return { result, writes: sql.writes };
+  }
+  test.each<[string[] | null, string[], string[], string]>([
+    [null, [held], [], B],
+    [[], [], [held], 'invented_semester'],
+    [[held], [], [held], B],
+    [[held], [held, held], [], B],
+  ])('rejects unsupported raw candidate without a board/receipt write (%j → %j/%j %s)', async (before, a, b, semester) => {
+    const { result, writes } = await fixture(cs, before, a, b, semester);
+    expect(result).toEqual({ ok: false, reason: 'CANDIDATE_NOT_APPLYABLE' });
+    expect(writes).toEqual([]);
+  });
+  test.each<[string[], string[]]>([[[held, 'C1'], []], [['C1'], []]])('allows retained home plus unrelated edit or removal', async (a, b) => {
+    const { result, writes } = await fixture(cs, [held], a, b);
+    expect(result).toMatchObject({ ok: true, board: { version: 'bv_2',
+      semesters: [{ semesterId: A, courseIds: [...a].sort() }, { semesterId: B, courseIds: b }] } });
+    expect(writes).toEqual(['board', 'receipt']);
+  });
+  test.each(['computer_science_2028', 'other_program_2027'])('other scope remains unaffected (%s)', async programId => {
+    const { result, writes } = await fixture(programId, null, [held], []);
+    expect(result).toMatchObject({ ok: true, board: { version: 'bv_1' } });
+    expect(writes).toEqual(['board', 'receipt']);
   });
 });
