@@ -11,6 +11,53 @@ import type { CourseEvidenceFit } from './course_evidence_scoring';
 import type { DegreeRule } from '../../shared/planner/degree-rules';
 import type { CategorySubstitution } from './category_substitution';
 
+/**
+ * Temporary fail-closed placement hold for TAU CS 2026/27. Official TCID
+ * 7583 lists 0368-3569 as one annual research workshop (A workshop, B lab),
+ * not independently selectable half-year courses. Until the planner models
+ * the annual pair and distinct loads, do not make new placements. This is
+ * not an inference of enrollment eligibility or a generic annual rule.
+ */
+const ANNUAL_REVIEW_PROGRAM = 'computer_science';
+const ANNUAL_REVIEW_YEAR = '2027';
+const ANNUAL_REVIEW_COURSE = '0368-3569';
+
+export function requiresAnnualPlacementReview(model: Pick<ConstraintModel, 'programId' | 'catalogYear'>, courseId: string): boolean {
+  return model.programId === ANNUAL_REVIEW_PROGRAM
+    && String(model.catalogYear) === ANNUAL_REVIEW_YEAR
+    && courseId === ANNUAL_REVIEW_COURSE;
+}
+
+export function annualPlacementReviewMessage(courseId: string, semesterId: string): string {
+  return `קורס ${courseId} הוא סדנה שנתית הדורשת בדיקה ידנית לפני שיבוץ (${semesterId}).`;
+}
+
+/** Commit-time hold for the same exact program/course. Compare raw homes
+ * (before any projection or deduplication) against the committed board.
+ * Removing or retaining an old occurrence is allowed; a new home or extra
+ * occurrence is not. Other programs/years retain their existing semantics. */
+export function newAnnualPlacementReviewErrors(
+  programId: string,
+  before: readonly { semesterId: string; courseIds: readonly string[] }[],
+  next: readonly { semesterId: string; courseIds: readonly string[] }[],
+): string[] {
+  if (programId !== `${ANNUAL_REVIEW_PROGRAM}_${ANNUAL_REVIEW_YEAR}`) return [];
+  const previous = new Map<string, number>();
+  for (const semester of before) for (const id of semester.courseIds) {
+    if (id === ANNUAL_REVIEW_COURSE) {
+      previous.set(semester.semesterId, (previous.get(semester.semesterId) ?? 0) + 1);
+    }
+  }
+  const errors: string[] = [];
+  for (const semester of next) for (const id of semester.courseIds) {
+    if (id !== ANNUAL_REVIEW_COURSE) continue;
+    const count = previous.get(semester.semesterId) ?? 0;
+    if (count > 0) previous.set(semester.semesterId, count - 1);
+    else errors.push(annualPlacementReviewMessage(id, semester.semesterId));
+  }
+  return errors;
+}
+
 /** An elective/requirement category the plan must satisfy. */
 export interface CategoryReq {
   id: string;

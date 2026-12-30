@@ -32,6 +32,7 @@ import type { CommittedBoard } from './board_repository';
 import { validateAuthoritativeCandidate } from './authoritative_candidate_validation';
 import { loadLocalBoardJson } from './board_loader';
 import { addedSemesterIds } from './planner_model';
+import { newAnnualPlacementReviewErrors } from './planner_types';
 import { loadBoardWithAddedSemesters } from './student_semesters';
 
 /** An Apply replaces placements, not the semester columns the student added: their empty ones stay. */
@@ -336,6 +337,12 @@ async function handle(req: VercelRequest, res: VercelResponse): Promise<void> {
         : {}),
     });
     return;
+  }
+
+  // The local memory/file adapter lacks the durable transaction's raw delta guard.
+  // Recheck this exact placement hold before CAS; unrelated courses are unchanged.
+  if (newAnnualPlacementReviewErrors(request.program_id, currentBoard?.semesters ?? [], verdict.candidate.semesters).length) {
+    reject(res, 'CANDIDATE_NOT_APPLYABLE'); return;
   }
 
   const commit = await repo.commit({

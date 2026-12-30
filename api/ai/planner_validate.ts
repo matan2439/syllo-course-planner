@@ -9,7 +9,7 @@
 
 import { validatePlanProposal, type PlanValidationContext, type PlanProposal } from './plan_validation';
 import { getLegalSemesters, type CourseLegalityInfo } from './completion_analysis';
-import { type ConstraintModel, type PlanState, placedCourseIds } from './planner_types';
+import { type ConstraintModel, type PlanState, placedCourseIds, requiresAnnualPlacementReview, annualPlacementReviewMessage } from './planner_types';
 import { assessCompleteness, missingMustIncludeCourseIds } from './planner_goals';
 import { evaluateDegreeRules, type DegreeRule, type DegreeRuleResult } from '../../shared/planner/degree-rules';
 import {
@@ -141,6 +141,15 @@ export function validatePlanState(
     requirements_status: [],
   };
   const res = validatePlanProposal(proposal, ctx ?? buildValidationContext(model, pinnedHome));
+  // Keep a semester-specific stable issue so manual/authoritative incremental
+  // validation can preserve an existing draft yet reject a new placement or move.
+  for (const semester of proposal.semesters) {
+    for (const id of semester.course_ids) {
+      if (requiresAnnualPlacementReview(model, id)) {
+        res.errors.push(annualPlacementReviewMessage(id, semester.semester_id));
+      }
+    }
+  }
   // Verified official prerequisites (AND/OR) block NEW AI proposals only.
   // Manual editing builds models without the flag and is unchanged; a
   // violation inherited from the baseline board / official skeleton, or one

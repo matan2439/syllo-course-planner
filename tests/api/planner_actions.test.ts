@@ -2,7 +2,7 @@
  * Tests for api/ai/planner_actions.ts — enumerateActions action space.
  */
 
-import { enumerateActions } from '../../api/ai/planner_actions';
+import { enumerateActions, addCourseActionsFor, isMovable, legalSemestersFor } from '../../api/ai/planner_actions';
 import { requiredButUnplacedCourseIds } from '../../api/ai/planner_goals';
 import { PlannerWorker } from '../../api/ai/planner_worker';
 import { type ConstraintModel, emptyState } from '../../api/ai/planner_types';
@@ -488,5 +488,25 @@ describe('requiredButUnplacedCourseIds — wanted chain is opt-in only (issue #7
     expect([...requiredButUnplacedCourseIds(state, m)]).toEqual([]);
     expect([...requiredButUnplacedCourseIds(state, m, { includeWantedCoursePrereqChain: true })].sort())
       .toEqual(['PREREQ', 'WANTED']);
+  });
+});
+
+describe('TAU CS 2026/27 annual research workshop placement hold', () => {
+  const id = '0368-3569';
+  const model = baseModel({
+    programId: 'computer_science', catalogYear: 2027,
+    profiles: new Map([[id, profile(id, { hours: 5, offered_semesters: ['A', 'B'] })]]),
+    wantedCourseIds: new Set([id]),
+  });
+  it('does not offer new independent semester actions or move', () => {
+    expect(legalSemestersFor(model, id)).toEqual([]);
+    expect(addCourseActionsFor(model, id)).toEqual([]);
+    expect(isMovable(model, id)).toBe(false);
+    expect(enumerateActions(emptyState(SEMS), model)
+      .filter(a => a.type === 'ADD_COURSE' && a.courseId === id)).toEqual([]);
+  });
+  it('does not alter other program years', () => {
+    expect(addCourseActionsFor({ ...model, catalogYear: 2028 }, id).length).toBeGreaterThan(0);
+    expect(addCourseActionsFor({ ...model, programId: 'other' }, id).length).toBeGreaterThan(0);
   });
 });

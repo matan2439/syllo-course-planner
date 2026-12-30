@@ -4,6 +4,7 @@ import type { CommittedBoard } from './board_repository';
 import { buildModel } from './generate-plan';
 import { validatePlanState } from './planner_validate';
 import { manualBoardValidationContext } from './manual_board_validation';
+import { newAnnualPlacementReviewErrors } from './planner_types';
 import { withCommittedColumns } from './planner_model';
 
 /** Restoring a saved draft is navigation, not academic approval. Keep structural
@@ -13,7 +14,9 @@ export function validateSavedPlan(plan: SavedPlan, boardJson: any, context: Acad
   // The saved plan's own columns (including any semesters it added) are the ones it restores.
   const model = buildModel(boardJson, withCommittedColumns(boardJson, context.planContext, plan.semesters.map((s) => s.semesterId)), preferences, programId);
   const known = new Set(model.knownSemesterIds);
-  const errors: string[] = [];
+  // Restore is allowed to preserve historic warnings, but it commits a new
+  // board version. An unsupported annual placement cannot enter via a draft.
+  const errors = newAnnualPlacementReviewErrors(programId, current?.semesters ?? [], plan.semesters);
   const academicWarnings: string[] = [];
   const seen = new Set<string>();
   const courseHomes = new Map<string, string[]>();

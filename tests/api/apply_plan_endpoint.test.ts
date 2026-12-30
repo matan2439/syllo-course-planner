@@ -21,7 +21,7 @@ jest.mock('../../api/ai/evidence_loader', () => ({
 import generateHandler from '../../api/ai/generate-plan';
 import applyHandler from '../../api/ai/apply-plan';
 import { randomUUID } from 'crypto';
-import { getBoardRepository, getProposalStore, resetApplyRuntime } from '../../api/ai/apply_runtime';
+import { academicStatusDigest, getBoardRepository, getProposalStore, resetApplyRuntime } from '../../api/ai/apply_runtime';
 import { SESSION_COOKIE } from '../../api/ai/session_owner';
 import type { SyllabusDocument } from '../../api/ai/syllabus_source';
 
@@ -491,5 +491,48 @@ describe('S2 — sessions are isolated', () => {
   test('the response discloses which storage kind is actually in use', async () => {
     const res = await loadBoard(OWNER);
     expect(['memory', 'file']).toContain(res._body.storage);
+  });
+});
+
+
+describe('annual CS hold on local authoritative Apply', () => {
+  const held = '0368-3569', cs = 'computer_science_2027';
+  async function fixture(programId: string, before: string[] | null, nextA: string[], nextB: string[], semesterB = SEM_B) {
+    const repo = getBoardRepository();
+    if (before) await repo.commit({ ownerId: OWNER, programId, expectedVersion: null,
+      semesters: [{ semesterId: SEM_A, courseIds: before }, { semesterId: SEM_B, courseIds: [] }],
+      proposalId: 'historic_fixture', candidateId: 'historic', idempotencyKey: 'historic_seed' });
+    const prior = await repo.load(OWNER, programId);
+    const now = Date.now();
+    const candidate = { candidateId: 'annual_fixture', valid: true, applyable: true, recommended: true,
+      normalizedIdentity: 'legacy_proof', semesters: [{ semesterId: SEM_A, courseIds: nextA }, { semesterId: semesterB, courseIds: nextB }] };
+    const proposal = { proposalId: 'prop_annual_fixture', ownerId: OWNER, programId,
+      createdAt: now, expiresAt: now + 60000, baseBoardVersion: prior?.version ?? null, profileVersion: 3,
+      academicStatusDigest: academicStatusDigest(ACADEMIC_STATUS), constraintFingerprint: 'historic',
+      snapshotId: 'snapshot', candidates: [candidate], recommendedCandidateId: candidate.candidateId, outcome: 'proposal', applyEligible: true };
+    await getProposalStore().put(proposal);
+    const result = await apply(OWNER, applyBody(proposal, candidate.candidateId, { program_id: programId, confirm_removals: true }));
+    return { prior, result, current: await repo.load(OWNER, programId) };
+  }
+  test.each<[string[] | null, string[], string[], string]>([
+    [null, [held], [], SEM_B],
+    [[], [], [held], 'invented_semester'],
+    [[held], [], [held], SEM_B],
+    [[held], [held, held], [], SEM_B],
+  ])('rejects unsupported raw candidate homes without writes (%j → %j/%j %s)', async (before, a, b, semester) => {
+    const { prior, result, current } = await fixture(cs, before, a, b, semester);
+    expect(result.statusCode).toBe(409);
+    expect(result._body.code).toBe('CANDIDATE_NOT_APPLYABLE');
+    expect(current).toEqual(prior);
+  });
+  test.each<[string[], string[]]>([[[held, 'E1'], []], [['E1'], []]])('allows retained home plus edit or explicit removal', async (a, b) => {
+    const { result, current } = await fixture(cs, [held], a, b);
+    expect(result.statusCode).toBe(200);
+    expect(current?.semesters.flatMap(s => s.courseIds).sort()).toEqual([...a, ...b].sort());
+  });
+  test.each(['computer_science_2028', 'other_program_2027'])('other scope retains ordinary Apply (%s)', async programId => {
+    const { result, current } = await fixture(programId, null, [held], []);
+    expect(result.statusCode).toBe(200);
+    expect(current?.semesters.flatMap(s => s.courseIds)).toContain(held);
   });
 });

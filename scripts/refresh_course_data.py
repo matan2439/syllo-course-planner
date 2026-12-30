@@ -373,7 +373,18 @@ def apply(board: dict, facts: dict, year: int) -> int:
             first = "1" if "A" in off["offered_semesters"] else "2"
             for key in ("exam_url", "prerequisites_url"):
                 if c.get(key):
-                    c[key] = re.sub(r"sem=\d{5}", f"sem={year}{first}", c[key])
+                    # Preserve the verified annual enrollment-period link for
+                    # this exact 2026 TAU CS offering, not its A/B projection.
+                    if (year == 2026 and c.get("course_id") == "0368-3569"
+                            and off.get("url") == SCHEDULE_URL.format(year=2026, tcid="7583")
+                            and key == "prerequisites_url"
+                            and c[key] in (
+                                "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683569&kv=03&sem=20261",
+                                "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683569&kv=03&sem=20260",
+                            )):
+                        c[key] = c[key].replace("sem=20261", "sem=20260")
+                    else:
+                        c[key] = re.sub(r"sem=\d{5}", f"sem={year}{first}", c[key])
             eff = effective_semesters(c, off["offered_semesters"], board_semesters)
             if c.get("placement_policy") not in ("fixed", "annual") and not is_annual(c):
                 c["effective_allowed_semesters"] = eff or None
