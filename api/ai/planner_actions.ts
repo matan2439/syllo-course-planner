@@ -24,6 +24,7 @@ import {
   type PlannerMutation,
   placedCourseIds,
   semesterOf,
+  requiresAnnualPlacementReview,
 } from './planner_types';
 
 /**
@@ -47,7 +48,7 @@ export function isExcluded(model: ConstraintModel, id: string): boolean {
 }
 
 export function isMovable(model: ConstraintModel, id: string): boolean {
-  if (model.pinnedCourseIds.has(id)) return false;
+  if (requiresAnnualPlacementReview(model, id) || model.pinnedCourseIds.has(id)) return false;
   const p = model.profiles.get(id);
   if (!p) return false;
   // Annual (year-long) courses occupy every spanned semester together and are
@@ -60,6 +61,7 @@ export function isMovable(model: ConstraintModel, id: string): boolean {
 }
 
 export function legalSemestersFor(model: ConstraintModel, id: string): string[] {
+  if (requiresAnnualPlacementReview(model, id)) return [];
   const p = model.profiles.get(id);
   if (!p) return model.knownSemesterIds;
   const { semesters } = getLegalSemesters(p as CourseLegalityInfo, model.knownSemesterIds);
@@ -89,6 +91,7 @@ export function legalSemestersFor(model: ConstraintModel, id: string): string[] 
  * `annualSpansFor`'s "stay silent when not confident" rule.
  */
 export function addCourseActionsFor(model: ConstraintModel, id: string): PlannerMutation[] {
+  if (requiresAnnualPlacementReview(model, id)) return [];
   const p = model.profiles.get(id);
   if (p?.is_annual) {
     let spans: string[] | null = p.spans_semesters?.length ? p.spans_semesters : null;

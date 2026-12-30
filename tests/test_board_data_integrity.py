@@ -58,3 +58,27 @@ def test_not_offered_courses_have_no_legal_semester():
                 assert loc == "pool", c["course_id"]
                 assert not c.get("offered_semesters"), c["course_id"]
                 assert not c.get("effective_allowed_semesters"), c["course_id"]
+
+
+def test_cs_annual_research_workshop_links_are_scoped_and_regeneration_safe():
+    from refresh_course_data import apply, SCHEDULE_URL
+
+    cs = get_program("computer_science_2027")
+    course_id = "0368-3569"
+    exact = "https://ims.tau.ac.il/tal/kr/Drishot_L.aspx?kurs=03683569&kv=03&sem=20260"
+    for path in program_boards(cs):
+        board = json.loads(path.read_text(encoding="utf-8"))
+        records = [c for _, c in board_courses(board) if c["course_id"] == course_id]
+        assert records
+        assert all(c["prerequisites_url"] == exact for c in records)
+        for c in records:
+            c["prerequisites_url"] = exact.replace("20260", "20261")
+        facts = load_program_facts(cs.source_year, cs.source_ids["tcid"])
+        apply(board, {course_id: facts[course_id]}, cs.source_year)
+        assert all(c["prerequisites_url"] == exact for c in records)
+        assert all(c["offered_semesters"] == ["A", "B"] for c in records)
+        # An unrelated program timetable must not inherit this CS exception.
+        other = dict(facts[course_id])
+        other["offering"] = {**other["offering"], "url": SCHEDULE_URL.format(year=2026, tcid="8031")}
+        apply(board, {course_id: other}, cs.source_year)
+        assert all(c["prerequisites_url"] == exact.replace("20260", "20261") for c in records)

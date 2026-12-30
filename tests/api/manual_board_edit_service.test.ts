@@ -263,3 +263,52 @@ describe('R2 — authoritative manual move preparation', () => {
     })).toEqual(expect.objectContaining({ ok: false, code: 'PLAN_INVALID' }));
   });
 });
+
+describe('TAU CS annual research workshop — temporary placement hold', () => {
+  const id = '0368-3569';
+  const program = 'computer_science_2027';
+  const board = { ...BOARD, metadata: { ...BOARD.metadata,
+    program_repository_courses: [...BOARD.metadata.program_repository_courses,
+      course(id, { offered_semesters: ['A', 'B'], effective_allowed_semesters: [A, B] })],
+  } };
+  const ctx = { ...context, programId: program };
+  const committed = { ownerId: ctx.ownerId, programId: program, version: 'bv_1', updatedAt: 1,
+    semesters: [{ semesterId: A, courseIds: [id] }, { semesterId: B, courseIds: [] }],
+  };
+
+  test.each([A, B])('rejects a new half-year add (%s) with review explanation', semester => {
+    const result = prepareManualCourseAdd({ boardJson: board, context: ctx, currentBoard: null,
+      request: { ...request(id, semester), program_id: program } });
+    expect(result).toEqual(expect.objectContaining({ ok: false, code: 'PLAN_INVALID' }));
+    expect((result as { details?: string[] }).details?.join(' ')).toContain('סדנה שנתית הדורשת בדיקה ידנית');
+  });
+
+  test('leaves historic placement intact after unrelated add; permits explicit removal', () => {
+    const previous = JSON.stringify(committed);
+    const result = prepareManualCourseAdd({ boardJson: board, context: ctx, currentBoard: committed,
+      request: { ...request('BASE', B), program_id: program, expected_board_version: 'bv_1' } });
+    expect(result).toEqual({ ok: true, semesters: [
+      { semesterId: A, courseIds: [id] }, { semesterId: B, courseIds: ['BASE'] },
+    ] });
+    const remove = prepareManualCourseRemove({ boardJson: board, context: ctx, currentBoard: committed,
+      request: { operation: 'remove_course', program_id: program, expected_board_version: 'bv_1',
+        operation_id: 'remove_0123456789abcdef', course_id: id, academic_status_digest: 'as_current' } });
+    expect(remove).toEqual({ ok: true, semesters: [
+      { semesterId: A, courseIds: [] }, { semesterId: B, courseIds: [] },
+    ] });
+    expect(JSON.stringify(committed)).toBe(previous);
+  });
+
+  test('rejects moving a historic placement to another half', () => {
+    const result = prepareManualCourseMove({ boardJson: board, context: ctx, currentBoard: committed,
+      request: { operation: 'move_course', program_id: program, expected_board_version: 'bv_1',
+        operation_id: 'move_0123456789abcdef', course_id: id, semester_id: B, academic_status_digest: 'as_current' } });
+    expect(result).toEqual(expect.objectContaining({ ok: false, code: 'PLAN_INVALID' }));
+    expect((result as { details?: string[] }).details?.join(' ')).toContain('סדנה שנתית הדורשת בדיקה ידנית');
+  });
+
+  test.each(['computer_science_2028', PROGRAM])('other program versions retain ordinary placement behavior (%s)', other => {
+    expect(prepareManualCourseAdd({ boardJson: board, context: { ...ctx, programId: other }, currentBoard: null,
+      request: { ...request(id), program_id: other } })).toEqual(expect.objectContaining({ ok: true }));
+  });
+});

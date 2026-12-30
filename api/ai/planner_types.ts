@@ -11,6 +11,19 @@ import type { CourseEvidenceFit } from './course_evidence_scoring';
 import type { DegreeRule } from '../../shared/planner/degree-rules';
 import type { CategorySubstitution } from './category_substitution';
 
+/**
+ * Temporary fail-closed placement hold for TAU CS 2026/27. Official TCID
+ * 7583 lists 0368-3569 as one annual research workshop (A workshop, B lab),
+ * not independently selectable half-year courses. Until the planner models
+ * the annual pair and distinct loads, do not make new placements. This is
+ * not an inference of enrollment eligibility or a generic annual rule.
+ */
+export function requiresAnnualPlacementReview(model: Pick<ConstraintModel, 'programId' | 'catalogYear'>, courseId: string): boolean {
+  return model.programId === 'computer_science'
+    && String(model.catalogYear) === '2027'
+    && courseId === '0368-3569';
+}
+
 /** An elective/requirement category the plan must satisfy. */
 export interface CategoryReq {
   id: string;
