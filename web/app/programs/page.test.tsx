@@ -21,6 +21,24 @@ describe('/programs', () => {
     expect(links.some((href) => href?.includes('2025'))).toBe(false)
   })
 
+  it('lists available programs before unavailable ones', async () => {
+    render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
+
+    // The unavailable biomedical card stays visible, but must not sit
+    // between the live degrees (single-column mobile pushes EE/CS down).
+    const headings = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((h) => h.textContent)
+    expect(headings).toEqual([
+      'הנדסה מכנית',
+      'תוכנית חד-חוגית בהנדסת חשמל',
+      'תוכנית חד-חוגית במדעי המחשב',
+      'הנדסה מכנית',
+    ])
+    // The last card is the unavailable biomedical family.
+    expect(screen.getByText('מגמה בהנדסה ביו-רפואית')).toBeInTheDocument()
+  })
+
   it('does not badge a "current program" for a visitor without one', async () => {
     render(await ProgramsPage({ searchParams: Promise.resolve({}) }))
     expect(screen.queryByText('תוכנית נוכחית')).not.toBeInTheDocument()
