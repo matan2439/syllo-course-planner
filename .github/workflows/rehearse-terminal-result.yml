@@ -1,0 +1,41 @@
+name: Offline durable terminal recovery actual controllers
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api/ai/durable_terminal_result_draft.ts'
+      - 'api/ai/conversation.ts'
+      - 'api/ai/course-planner.ts'
+      - 'scripts/rehearsals/future_terminal_result_draft.sql'
+      - 'scripts/rehearsals/future_terminal_recovery_contract.ts'
+      - '.github/workflows/rehearse-terminal-result.yml'
+permissions:
+  contents: read
+jobs:
+  private-terminal-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ed06ae8d1450844bf96dc3846d8d53a94d2ceff0
+          path: .rehearsal-deps/revenue-270
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 95395e09c37d89a8168af43ec8af8051f8ec1c17
+          path: .rehearsal-deps/wire-265
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 86959e5541634da6f3c26614c8f1ad3effc43a40
+          path: .rehearsal-deps/future-354
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --skipLibCheck --resolveJsonModule --esModuleInterop --module CommonJS --moduleResolution node --target ES2020 --strict scripts/rehearsals/future_terminal_recovery_contract.ts
+      - run: node --import tsx scripts/rehearsals/future_terminal_recovery_contract.ts .rehearsal-deps/revenue-270 .rehearsal-deps/wire-265 .rehearsal-deps/future-354

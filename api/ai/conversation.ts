@@ -8,6 +8,7 @@ import {
 } from '../../shared/planner/conversation-wire';
 import type { Model } from '@openai/agents';
 import { openMeteredOperation, sendMeterRefusal } from './metering';
+import { handleFutureResultDraft, type ResultAccess } from './durable_terminal_result_draft';
 import type { OperationUsage } from './credits';
 import { PlanningSession } from './agent/session';
 import {
@@ -75,6 +76,8 @@ function defaultResolveModel(): AgentModelConfig | null {
 type ConversationEndpointDeps = {
   resolveModel?: () => AgentModelConfig | null;
   openMeter?: typeof openMeteredOperation;
+  /** Review-only read access; never provided by the default deployed handler. */
+  futureResultAccess?: ResultAccess;
   loadBoard?: (ownerId: string, programId: string) => Promise<CommittedBoard | null>;
   loadAcademicContext?: (ownerId: string, programId: string) => Promise<AcademicContextRecord | null>;
   loadProgramBoard?: (programId: string) => unknown | null;
@@ -187,6 +190,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
     res.setHeader('Cache-Control', 'no-store');
     // Continuing a conversation: the page asks for its session on load, and clears it on "new conversation".
     // Neither runs a model, so neither costs credits.
+    if (req.method === 'GET' && await handleFutureResultDraft(req,res,'conversation',deps.futureResultAccess)) return;
     if (req.method === 'GET' || req.method === 'DELETE') {
       const programId = String(((req.query as Record<string, unknown> | undefined)?.program_id) ?? '').trim();
       if (!programId || programId.length > 128) {
@@ -223,6 +227,7 @@ export function createConversationHandler(deps: ConversationEndpointDeps = {}) {
       return;
     }
 
+    if (await handleFutureResultDraft(req,res,'conversation',deps.futureResultAccess,parsed.data)) return;
     const locale = parsed.data.locale ?? 'he';
     const t = (he: string, en: string) => locale === 'en' ? en : he;
     const modelConfig = resolveModel();
