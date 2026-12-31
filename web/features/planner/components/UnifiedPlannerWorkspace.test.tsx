@@ -713,3 +713,36 @@ test('first authenticated planner visit starts the tour once, not while auth is 
     spy.mockRestore()
   }
 })
+
+test('setup card completion is per account: a new account on a shared device gets clean onboarding', () => {
+  // Legacy flags from a previous user/guest on this device, tour already seen.
+  localStorage.setItem('syllo_setup_done', '1')
+  localStorage.setItem('syllo_setup_done_mechanical_engineering_2027', '1')
+  localStorage.setItem(tourOwnerKey('owner-a'), '1')
+  localStorage.setItem(tourOwnerKey('owner-b'), '1')
+  const auth: authModule.AuthState = {
+    enabled: true, loading: true, user: null, profile: null, creditBalance: null, hasPurchased: null,
+    refreshCreditBalance: jest.fn(), signIn: async () => null, signUp: async () => ({ error: null, needsConfirmation: false }),
+    requestPasswordReset: async () => null, signInWithGoogle: async () => null, signOut: async () => {},
+    deleteAccount: async () => null, updateProfile: async () => {},
+  }
+  const spy = jest.spyOn(authModule, 'useAuth').mockImplementation(() => auth)
+  try {
+    const { rerender } = renderWorkspace()
+    expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull() // auth pending: no flash
+    auth.loading = false
+    auth.user = { id: 'owner-a', email: null }
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.getByRole('region', { name: 'הגדרה ראשונית' })).toBeInTheDocument() // legacy flags are not owner-a's
+    fireEvent.click(screen.getByRole('button', { name: 'לא עכשיו' }))
+    expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull()
+    expect(localStorage.getItem('syllo_setup_done:account:owner-a')).toBe('1')
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.queryByRole('region', { name: 'הגדרה ראשונית' })).toBeNull() // owner-a: stays gone
+    auth.user = { id: 'owner-b', email: null }
+    rerender(<UnifiedPlannerWorkspace programId="mechanical_engineering_2027" repo={repo} />)
+    expect(screen.getByRole('region', { name: 'הגדרה ראשונית' })).toBeInTheDocument() // owner-b: clean onboarding
+  } finally {
+    spy.mockRestore()
+  }
+})
