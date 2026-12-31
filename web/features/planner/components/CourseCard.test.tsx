@@ -43,3 +43,21 @@ test('a placed mandatory course can be removed from the board', () => {
   fireEvent.click(screen.getByRole('button', { name: /הסר מכניקת מוצקים מהלוח/ }))
   expect(onRemove).toHaveBeenCalledWith('M-2')
 })
+
+test('remove and move controls are 44px touch targets (the only remove/move path on phones, where drag does not work)', () => {
+  const onMove = jest.fn()
+  render(<CourseCard course={{
+    id: 'M-3', name: 'תרמודינמיקה', weeklyHours: 4, type: 'mandatory', difficulty: null,
+    syllabusUrl: null, hasWarnings: false,
+    offeredSemesters: ['year_2_semester_a', 'year_2_semester_b'],
+  }} onRemove={jest.fn()} onMove={onMove} moveDestinations={[
+    { semesterId: 'year_2_semester_b', label: 'שנה ב׳ — סמסטר ב׳' },
+  ]} />)
+  // min-h-11 is Tailwind's 2.75rem = 44px, matching the phone bottom bar.
+  expect(screen.getByRole('button', { name: /הסר תרמודינמיקה מהלוח/ })).toHaveClass('min-h-11')
+  const moveButton = screen.getByRole('button', { name: /העבר תרמודינמיקה אל/ })
+  expect(moveButton).toHaveClass('min-h-11')
+  expect(screen.getByText(/אפשרויות העברה עבור תרמודינמיקה/)).toHaveClass('py-3.5')
+  fireEvent.click(moveButton)
+  expect(onMove).toHaveBeenCalledWith('M-3', 'year_2_semester_b')
+})
