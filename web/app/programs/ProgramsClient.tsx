@@ -149,14 +149,24 @@ export default function ProgramsClient({
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {families.length === 0 && <p role="status">{t('עדיין אין תוכניות זמינות במוסד הזה.', 'No programs are available at this institution yet.')}</p>}
-        {families.map((f, i) => (
-          <ProgramFamilyCard
-            key={f.id}
-            family={f}
-            currentId={currentId}
-            index={i}
-          />
-        ))}
+        {/* Available programs first (stable within each group): an
+            unavailable family must not push live degrees below it,
+            especially in the single-column mobile layout. Unavailable
+            cards stay visible after the available ones. */}
+        {[...families]
+          .sort(
+            (a, b) =>
+              Number(b.defaultProgram.available) -
+              Number(a.defaultProgram.available),
+          )
+          .map((f, i) => (
+            <ProgramFamilyCard
+              key={f.id}
+              family={f}
+              currentId={currentId}
+              index={i}
+            />
+          ))}
       </div>
     </ProductShell>
   )
