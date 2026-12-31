@@ -1,0 +1,1146 @@
+{
+  "program_id": "computer_engineering_2027",
+  "institution": "tau",
+  "source_year": 2026,
+  "total_required_credits": 180,
+  "degree_years": 4,
+  "catalog_year_policy": "start_year",
+  "mandatory_courses": [
+    {
+      "course_id": "0509-1117",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1118",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1724",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1746",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1118",
+      "year": 1,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1745",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1747",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1829",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-1834",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1105",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-1119",
+      "year": 1,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2801",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0509-2843",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2832",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3561",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2157",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2158",
+      "year": 2,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-2835",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2160",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2161",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2200",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3514",
+      "year": 2,
+      "semester": "B",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-2162",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0368-3235",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-3594",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    },
+    {
+      "course_id": "0512-4400",
+      "year": 3,
+      "semester": "A",
+      "placement_rule": "fixed_semester"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "late_network_required",
+      "name_he": "רשתות תקשורת מחשבים — חובה בסמסטרים 6–8",
+      "min_courses": 1,
+      "min_credits": null,
+      "course_ids": [
+        "0368-3030"
+      ]
+    },
+    {
+      "category_id": "logic_original_option",
+      "name_he": "לוגיקה — קורס מקורי או חלופה שטרם אומתה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0368-2170"
+      ]
+    },
+    {
+      "category_id": "cs_seminar",
+      "name_he": "סמינר מדעי המחשב",
+      "min_courses": 1,
+      "min_credits": null,
+      "course_ids": [
+        "0368-3088",
+        "0368-3339",
+        "0368-3354",
+        "0368-3383",
+        "0368-3407",
+        "0368-3410",
+        "0368-3414",
+        "0368-3415",
+        "0368-3422",
+        "0368-3423",
+        "0368-3426",
+        "0368-3427",
+        "0368-3428",
+        "0368-3429",
+        "0368-3713",
+        "0368-4097",
+        "0368-4152",
+        "0368-4189",
+        "0368-4210",
+        "0368-4233",
+        "0368-4240",
+        "0368-4247",
+        "0368-4275",
+        "0368-4290",
+        "0368-4291"
+      ]
+    },
+    {
+      "category_id": "cs_core",
+      "name_he": "ליבה במדעי המחשב — מכסת 8 ש״ס וחלופות בבדיקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0368-3049",
+        "0368-3065",
+        "0368-3075",
+        "0368-3077",
+        "0368-3080",
+        "0368-3102",
+        "0368-3133",
+        "0368-3168",
+        "0368-3173",
+        "0368-3175",
+        "0368-3236",
+        "0368-3241",
+        "0368-3273"
+      ]
+    },
+    {
+      "category_id": "cs_electives",
+      "name_he": "קורסי בחירה במדעי המחשב — מכסה בבדיקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0366-3036",
+        "0366-3267",
+        "0368-3058",
+        "0368-3076",
+        "0368-3087",
+        "0368-3090",
+        "0368-3091",
+        "0368-3092",
+        "0368-3094",
+        "0368-3095",
+        "0368-3096",
+        "0368-3123",
+        "0368-3245",
+        "0368-3274",
+        "0368-3276",
+        "0368-3319",
+        "0368-3417",
+        "0368-4075",
+        "0368-4178",
+        "0368-4179",
+        "0368-4183",
+        "0368-4238",
+        "0368-4246",
+        "0368-4263",
+        "0368-4264",
+        "0368-4266",
+        "0368-4288",
+        "0368-4474",
+        "0368-4479"
+      ]
+    },
+    {
+      "category_id": "engineering_project",
+      "name_he": "פרויקט הנדסה — מסלול חלופי לסדנה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4000",
+        "0512-4001"
+      ]
+    },
+    {
+      "category_id": "cs_workshop",
+      "name_he": "סדנה במדעי המחשב — חלופה לפרויקט",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0368-3200",
+        "0368-3506",
+        "0368-3525",
+        "0368-3528",
+        "0368-3535",
+        "0368-3538",
+        "0368-3544",
+        "0368-3548",
+        "0368-3557",
+        "0368-3560",
+        "0368-3563",
+        "0368-3564",
+        "0368-3565",
+        "0368-3566",
+        "0368-3568"
+      ]
+    },
+    {
+      "category_id": "signal_track",
+      "name_he": "מסלול אותות — 3 קורסים",
+      "min_courses": 3,
+      "min_credits": null,
+      "course_ids": [
+        "0509-2844",
+        "0512-2532",
+        "0512-3543",
+        "0512-4161",
+        "0512-4200"
+      ]
+    },
+    {
+      "category_id": "physical_track",
+      "name_he": "מסלול פיזיקליים — 2 קורסים",
+      "min_courses": 2,
+      "min_credits": null,
+      "course_ids": [
+        "0512-2508",
+        "0512-2525",
+        "0512-2830",
+        "0512-3513"
+      ]
+    },
+    {
+      "category_id": "comm_alternative",
+      "name_he": "תקשורת מחשבים — חלופה לרשתות, שיוך בבדיקה",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4462"
+      ]
+    },
+    {
+      "category_id": "electrical_free_pool",
+      "name_he": "בחירה חופשית בהנדסת חשמל — רשימת מועמדים",
+      "min_courses": 0,
+      "min_credits": null,
+      "course_ids": [
+        "0512-4009",
+        "0512-4100",
+        "0512-4125",
+        "0512-4138",
+        "0512-4162",
+        "0512-4163",
+        "0512-4164",
+        "0512-4165",
+        "0512-4261",
+        "0512-4262",
+        "0512-4263",
+        "0512-4265",
+        "0512-4266",
+        "0512-4295",
+        "0512-4296",
+        "0512-4300",
+        "0512-4360",
+        "0512-4362",
+        "0512-4364",
+        "0512-4365",
+        "0512-4402",
+        "0512-4461",
+        "0512-4502",
+        "0512-4503",
+        "0512-4504",
+        "0512-4505",
+        "0512-4506",
+        "0512-4507",
+        "0512-4510",
+        "0512-4601",
+        "0512-4602",
+        "0512-4603",
+        "0512-4605",
+        "0512-4652",
+        "0512-4660",
+        "0512-4670",
+        "0512-4700",
+        "0512-4702",
+        "0512-4703",
+        "0512-4704",
+        "0512-4705",
+        "0512-4706",
+        "0512-4707",
+        "0512-4711",
+        "0512-4800",
+        "0512-4802",
+        "0512-4804",
+        "0512-4820",
+        "0512-4861",
+        "0512-4862"
+      ]
+    }
+  ],
+  "group_minimums": {},
+  "general_requirement": {
+    "category_id": "shaar_ruach",
+    "name_he": "שני קורסי שאר רוח (4 ש״ס)",
+    "min_courses": 2,
+    "credits_required": 4,
+    "course_ids": [],
+    "needs_review": true
+  },
+  "double_counting": "forbidden",
+  "ui": {
+    "validate_course_rules": true
+  },
+  "legacy": {},
+  "coverage": {
+    "tau:8031:2026:detached:listing:1/7:0509-1117:1": {
+      "mapped_to": "mandatory_courses[0509-1117]"
+    },
+    "tau:8031:2026:detached:listing:1/7:0509-1118:2": {
+      "mapped_to": "mandatory_courses[0509-1118]"
+    },
+    "tau:8031:2026:detached:listing:1/7:0509-1724:3": {
+      "mapped_to": "mandatory_courses[0509-1724]"
+    },
+    "tau:8031:2026:detached:listing:1/7:0509-1746:4": {
+      "mapped_to": "mandatory_courses[0509-1746]"
+    },
+    "tau:8031:2026:detached:listing:1/7:0368-1118:5": {
+      "mapped_to": "mandatory_courses[0368-1118]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0509-1745:6": {
+      "mapped_to": "mandatory_courses[0509-1745]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0509-1747:7": {
+      "mapped_to": "mandatory_courses[0509-1747]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0509-1829:8": {
+      "mapped_to": "mandatory_courses[0509-1829]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0509-1834:9": {
+      "mapped_to": "mandatory_courses[0509-1834]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0368-1105:10": {
+      "mapped_to": "mandatory_courses[0368-1105]"
+    },
+    "tau:8031:2026:detached:listing:1/8:0368-1119:11": {
+      "mapped_to": "mandatory_courses[0368-1119]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0509-2801:12": {
+      "mapped_to": "mandatory_courses[0509-2801]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0509-2843:13": {
+      "mapped_to": "mandatory_courses[0509-2843]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0512-2832:14": {
+      "mapped_to": "mandatory_courses[0512-2832]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0512-3561:15": {
+      "mapped_to": "mandatory_courses[0512-3561]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0368-2157:16": {
+      "mapped_to": "mandatory_courses[0368-2157]"
+    },
+    "tau:8031:2026:detached:listing:2/9:0368-2158:17": {
+      "mapped_to": "mandatory_courses[0368-2158]"
+    },
+    "tau:8031:2026:detached:listing:2/10:0512-2835:18": {
+      "mapped_to": "mandatory_courses[0512-2835]"
+    },
+    "tau:8031:2026:detached:listing:2/10:0368-2160:19": {
+      "mapped_to": "mandatory_courses[0368-2160]"
+    },
+    "tau:8031:2026:detached:listing:2/10:0368-2161:20": {
+      "mapped_to": "mandatory_courses[0368-2161]"
+    },
+    "tau:8031:2026:detached:listing:2/10:0368-2200:21": {
+      "mapped_to": "mandatory_courses[0368-2200]"
+    },
+    "tau:8031:2026:detached:listing:2/10:0512-3514:22": {
+      "mapped_to": "mandatory_courses[0512-3514]"
+    },
+    "tau:8031:2026:detached:listing:3/11:0368-2162:23": {
+      "mapped_to": "mandatory_courses[0368-2162]"
+    },
+    "tau:8031:2026:detached:listing:3/11:0368-3235:24": {
+      "mapped_to": "mandatory_courses[0368-3235]"
+    },
+    "tau:8031:2026:detached:listing:3/11:0512-3594:25": {
+      "mapped_to": "mandatory_courses[0512-3594]"
+    },
+    "tau:8031:2026:detached:listing:3/11:0512-4400:26": {
+      "mapped_to": "mandatory_courses[0512-4400]"
+    },
+    "tau:8031:2026:detached:listing:37/38:0512-4001:27": {
+      "mapped_to": "categories[engineering_project]"
+    },
+    "tau:8031:2026:detached:listing:37/38:0512-4000:28": {
+      "mapped_to": "categories[engineering_project]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3200:29": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3506:30": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3525:31": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3528:32": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3535:33": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3538:34": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3544:35": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3548:36": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3557:37": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3560:38": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3563:39": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3564:40": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3565:41": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3566:42": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:37/31/16:0368-3568:43": {
+      "mapped_to": "categories[cs_workshop]"
+    },
+    "tau:8031:2026:detached:listing:4/10:0368-2170:45": {
+      "mapped_to": "categories[logic_original_option]"
+    },
+    "tau:8031:2026:detached:listing:4/10:0368-3030:46": {
+      "mapped_to": "categories[late_network_required]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3088:47": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3339:48": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3354:49": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3383:50": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3407:51": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3410:52": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3414:53": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3415:54": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3422:55": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3423:56": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3426:57": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3427:58": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3428:59": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3429:60": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-3713:61": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4097:62": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4152:63": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4189:64": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4210:65": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4233:66": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4240:67": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4247:68": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4275:69": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4290:70": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/12:0368-4291:71": {
+      "mapped_to": "categories[cs_seminar]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3049:72": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3065:73": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3075:74": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3077:75": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3080:76": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3102:77": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3133:78": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3168:79": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3173:80": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3175:81": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3236:82": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3241:83": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/13:0368-3273:84": {
+      "mapped_to": "categories[cs_core]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0366-3036:85": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0366-3267:86": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3058:87": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3076:88": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3087:89": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3090:90": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3091:91": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3092:92": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3094:93": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3095:94": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3096:95": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3123:96": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3245:97": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3274:98": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3276:99": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3319:100": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-3417:101": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4075:102": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4178:103": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4179:104": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4183:105": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4238:106": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4246:107": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4263:108": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4264:109": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4266:110": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4288:111": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4474:112": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:4/14:0368-4479:113": {
+      "mapped_to": "categories[cs_electives]"
+    },
+    "tau:8031:2026:detached:listing:5/16:0512-4462:115": {
+      "mapped_to": "categories[comm_alternative]"
+    },
+    "tau:8031:2026:detached:listing:5/17:0512-4200:116": {
+      "mapped_to": "categories[signal_track]"
+    },
+    "tau:8031:2026:detached:listing:5/17:0509-2844:117": {
+      "mapped_to": "categories[signal_track]"
+    },
+    "tau:8031:2026:detached:listing:5/17:0512-2532:118": {
+      "mapped_to": "categories[signal_track]"
+    },
+    "tau:8031:2026:detached:listing:5/17:0512-3543:119": {
+      "mapped_to": "categories[signal_track]"
+    },
+    "tau:8031:2026:detached:listing:5/17:0512-4100:120": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/17:0512-4161:121": {
+      "mapped_to": "categories[signal_track]"
+    },
+    "tau:8031:2026:detached:listing:5/15:0512-2508:122": {
+      "mapped_to": "categories[physical_track]"
+    },
+    "tau:8031:2026:detached:listing:5/15:0512-2525:123": {
+      "mapped_to": "categories[physical_track]"
+    },
+    "tau:8031:2026:detached:listing:5/15:0512-2830:124": {
+      "mapped_to": "categories[physical_track]"
+    },
+    "tau:8031:2026:detached:listing:5/15:0512-3513:125": {
+      "mapped_to": "categories[physical_track]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4100:129": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4162:131": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4163:132": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4164:133": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4602:135": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0510-7400:136": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4009:137": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/18:0512-4652:138": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4261:142": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4162:143": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4262:144": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4263:145": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4603:147": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4295:149": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/19:0512-4296:150": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4163:154": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4262:155": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4402:158": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4461:159": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4009:161": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0510-7438:162": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4703:163": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0510-7400:165": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/20:0512-4493:166": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/21:0512-4300:168": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/21:0512-4360:169": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/21:0512-4362:171": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/21:0512-4364:172": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/21:0512-4365:173": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4362:176": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4502:177": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4503:178": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4504:179": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4505:180": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4506:181": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4507:182": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4631:183": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/22:0512-4510:184": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4601:185": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4602:186": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4603:187": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4660:188": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4670:189": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4704:190": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4862:191": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0510-7650:193": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/23:0512-4605:194": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4631:195": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4165:197": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4601:198": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4700:199": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4702:200": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4704:201": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4705:202": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4710:203": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4802:204": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/24:0512-4803:205": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4800:206": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4802:207": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4803:208": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4804:209": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4861:210": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/25:0512-4862:211": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/26:0555-4551:212": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/26:0512-4601:213": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/26:0512-4262:215": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/26:0512-4138:218": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0512-4262:222": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0512-4263:223": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0512-4265:225": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0512-4266:226": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0512-4360:227": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/44:0510-6404:230": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/40:0512-4125:235": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/40:0512-4804:236": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4711:237": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4164:238": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4652:240": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4703:241": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4706:242": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4707:243": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/43:0512-4710:244": {
+      "not_planning_rule": "Source row hidden or cancelled, retained for audit but not a candidate."
+    },
+    "tau:8031:2026:detached:listing:5/39/27:0512-4700:252": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/41:0512-4820:253": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:listing:5/39/41:0512-4125:254": {
+      "mapped_to": "categories[electrical_free_pool]"
+    },
+    "tau:8031:2026:detached:summary:180": {
+      "mapped_to": "total_required_credits"
+    }
+  },
+  "source_conflicts": [
+    {
+      "course_id": "0512-4264",
+      "description": "Explicit course prohibition despite five visible general track listings. Excluded from every candidate pool.",
+      "sources": [
+        "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8031"
+      ]
+    },
+    {
+      "course_id": "0368-3030",
+      "description": "Appears both in flexible mandatory CS and a one-of-two communications choice. Allocation/counting not inferred; selectable once only.",
+      "sources": [
+        "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8031"
+      ]
+    },
+    {
+      "course_id": "0512-4000",
+      "description": "Project phase B row lists 4 semester hours / 6 weighted credits; project subsection displays 0–4 weighted and combined section 4–5. No weighted quota inferred.",
+      "sources": [
+        "https://www.tau.ac.il/study-program?safa=1&shana=2026&tab=programStudy&tcid=8031"
+      ]
+    }
+  ],
+  "course_rules": [],
+  "known_gaps": [
+    {
+      "gap_id": "capstone-disjunction",
+      "description": "Engineering project phases A+B OR one CS workshop; source does not set fixed term in combined pathway; generic min count cannot encode two-phase-vs-one alternative. Need exact approved start/sequence, no inferred placement. Workshop 0368-3569 has annual-only 20260 timetable group; generic A/B term representation cannot safely place it yet.",
+      "source_ids": [
+        "tau:8031:2026:detached:section:37",
+        "tau:8031:2026:detached:section:37/38",
+        "tau:8031:2026:detached:section:37/31/16"
+      ]
+    },
+    {
+      "gap_id": "late-cs-logic-substitution",
+      "description": "Flexible semesters 6–8: networking required, logic may be replaced by a CS core or graduate course; 3-hour replacement requires topping up CS electives. Need allocation and unambiguous graduate eligibility; no fixed semester fabricated.",
+      "source_ids": [
+        "tau:8031:2026:detached:section:4",
+        "tau:8031:2026:detached:section:4/10",
+        "tau:8031:2026:detached:section:4/13",
+        "tau:8031:2026:detached:section:4/14"
+      ]
+    },
+    {
+      "gap_id": "cs-core-elective-hour-allocation",
+      "description": "Source displays 8 semester hours CS core and 6 electives. Core courses may substitute for elective, not reverse; 3-hour courses require total-hour completion. Exact distinct allocation and minimum counts need validation; no overlapping credit counted.",
+      "source_ids": [
+        "tau:8031:2026:detached:section:4",
+        "tau:8031:2026:detached:section:4/13",
+        "tau:8031:2026:detached:section:4/14"
+      ]
+    },
+    {
+      "gap_id": "communication-cross-credit",
+      "description": "At least six engineering track courses: signals 3, physical 2, communication 1 from 2. Networks 0368-3030 also required in CS; allocation to respective school vs separate slot needs faculty confirmation. No extra mandatory 0512-4462 invented.",
+      "source_ids": [
+        "tau:8031:2026:detached:section:5",
+        "tau:8031:2026:detached:section:5/16",
+        "tau:8031:2026:detached:section:4/10"
+      ]
+    },
+    {
+      "gap_id": "free-elective-and-advanced-lab",
+      "description": "Free engineering selection printed as 0512-4xxx plus 0509-2846; many visible track items outside that range, held. Exactly one advanced lab but no dedicated eligible advanced-lab list in combined handbook; workshop lab hours, image processing lab component, mandatory physics/electronics lab not inferred eligible. Need official lab pool and allowed-semester interpretation (engineering terms 4–8, not only years 3–4).",
+      "source_ids": [
+        "tau:8031:2026:detached:section:5",
+        "tau:8031:2026:detached:section:5/39"
+      ]
+    },
+    {
+      "gap_id": "whole-degree-hour-metric",
+      "description": "Degree minimum 180 semester hours, not weighted credits; first 26 fixed courses 112 semester /106 weighted. Phase B inconsistency and late-block ranges prevent full weighted quota inference. Existing schema retains legacy total_required_credits=180 solely consumed as total_required_hours; must not certify weighted quota.",
+      "source_ids": [
+        "tau:8031:2026:detached:summary:180",
+        "tau:8031:2026:detached:section:1",
+        "tau:8031:2026:detached:section:2",
+        "tau:8031:2026:detached:section:3",
+        "tau:8031:2026:detached:section:4",
+        "tau:8031:2026:detached:section:37",
+        "tau:8031:2026:detached:section:5"
+      ]
+    },
+    {
+      "gap_id": "humanities-eligibility",
+      "description": "Two current Sha'ar Ruach courses, 4 semester hours; recommended years 2 and 4. No concrete course pool verified for combined degree or personal eligibility; not copied from EE or CS.",
+      "source_ids": [
+        "tau:8031:2026:detached:section:6"
+      ]
+    },
+    {
+      "gap_id": "faculty-regulations-and-source-refresh",
+      "description": "Four years, annual transition average 70 plus satisfactory status and two faculties' regulations. Bidding through appropriate secretariat; actual prerequisite/graduate capacity, syllabus/assessment/exam rules and 14 missing course offerings require current official group-level evidence. No guessed not-offered.",
+      "source_ids": [
+        "tau:8031:2026:detached:summary:180",
+        "tau:8031:2026:detached:section:2/10",
+        "tau:8031:2026:detached:section:4/12",
+        "tau:8031:2026:detached:section:37/31/16"
+      ]
+    }
+  ]
+}
