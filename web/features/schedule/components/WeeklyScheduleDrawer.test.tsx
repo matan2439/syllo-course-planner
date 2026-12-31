@@ -304,3 +304,67 @@ test('picks the most convenient groups, honors free days, and lists them for bid
   expect(await screen.findByText(/לא ניתן לפנות את הימים שבחרתם בגלל: אבטחה ובטיחות/)).toBeInTheDocument()
   expect(JSON.parse(window.localStorage.getItem('tau_weekly_schedule:mechanical_engineering_2027')!).freeDays).toEqual(['א'])
 })
+
+test('same havura/time options expose distinct source group IDs and rooms without changing selected or export identity', async () => {
+  const group = { groupId: '07', havura: 'E', kind: 'משנית', teachingMode: 'מעבדה',
+    lecturer: "פרופ' יורם קוזק", room: 'הנדסת תוכנה 008',
+    slots: [{ day: 'א', start: '12:00', end: '14:00' }] }
+  const onBiddingTimetableChange = jest.fn()
+  const fetchScheduleGroupsFn = jest.fn().mockResolvedValue(groupsResponse({
+    courses: [{
+      courseId: '0542-1510', nameHe: 'גרפיקה הנדסית', cYear: 2026, found: true, incompleteData: false,
+      groups: [
+        group,
+        { ...group, groupId: '11', room: 'הנדסת תוכנה 010' },
+        // Synthetic multi-meeting option, to exercise complete meeting labels.
+        { ...group, groupId: '13', slots: [...group.slots, { day: 'ג', start: '08:00', end: '10:00' }] },
+      ],
+    }],
+  }))
+  renderDrawer({ fetchScheduleGroupsFn, onBiddingTimetableChange,
+    semesterCourses: [{ semesterId: DESTINATIONS[0].id, courseIds: ['0542-1510'] }] })
+  const first = await screen.findByRole('radio', { name: /קבוצה E.*07.*008.*12:00–14:00/ })
+  const second = screen.getByRole('radio', { name: /קבוצה E.*11.*010.*12:00–14:00/ })
+  expect(screen.getByRole('radio', { name: /קבוצה E.*13.*12:00–14:00.*08:00–10:00/ })).toBeInTheDocument()
+  fireEvent.click(first)
+  await waitFor(() => expect(onBiddingTimetableChange).toHaveBeenLastCalledWith(expect.objectContaining({
+    rows: [expect.objectContaining({ courseId: '0542-1510', groupId: '07', group: 'E' })],
+  })))
+  expect(first).toBeChecked()
+  fireEvent.click(second)
+  await waitFor(() => expect(onBiddingTimetableChange).toHaveBeenLastCalledWith(expect.objectContaining({
+    rows: [expect.objectContaining({ courseId: '0542-1510', groupId: '11', group: 'E' })],
+  })))
+  expect(second).toBeChecked()
+  expect(first).not.toBeChecked()
+})
+
+test('official dates reach the bidding view even when the separate bid-it lookup fails', async () => {
+  const fetchScheduleGroupsFn = jest.fn().mockRejectedValue(new Error('offline'))
+  const onOfficialExamViewChange = jest.fn()
+  const fetchOfficialExamDatesFn = jest.fn().mockImplementation(async (_program, term, ids: string[]) => ({
+    institution: 'tau', ...term, checkedAt: '2026-12-31T08:00:00Z',
+    courses: ids.map((courseId, index) => ({
+      courseId, sourceUrl: 'https://ims.tau.ac.il/tal/kr/search_l.aspx', status: 'published',
+      exams: [{ courseId, groupIds: ['01'], kind: 'a', date: index ? '2027-02-08' : '2027-02-07',
+        start: index ? '09:00' : '14:00', sourceUrls: ['https://ims.tau.ac.il/tal/kr/Bhina_L.aspx'] }],
+    })),
+  }))
+  renderDrawer({ fetchScheduleGroupsFn, fetchOfficialExamDatesFn, onOfficialExamViewChange })
+  expect(await screen.findByText(/טעינת נתוני השעות נכשלה/)).toBeInTheDocument()
+  expect(await screen.findByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
+  await waitFor(() => expect(onOfficialExamViewChange).toHaveBeenLastCalledWith(expect.objectContaining({
+    status: 'ready', semesterId: DESTINATIONS[0].id,
+    data: expect.objectContaining({ courses: expect.arrayContaining([
+      expect.objectContaining({ courseId: '0542-2400' }),
+      expect.objectContaining({ courseId: '0512-4266' }),
+    ]) }),
+  })))
+  expect(fetchOfficialExamDatesFn).toHaveBeenCalledTimes(1)
+  fireEvent.click(screen.getByRole('tab',{name: DESTINATIONS[1].label}))
+  await waitFor(()=>expect(onOfficialExamViewChange).toHaveBeenLastCalledWith(expect.objectContaining({
+    status:'empty',semesterId:DESTINATIONS[1].id,data:null,
+  })))
+  expect(screen.queryByText('19 שעות בין זמני ההתחלה')).toBeNull()
+  expect(fetchOfficialExamDatesFn).toHaveBeenCalledTimes(1)
+})
