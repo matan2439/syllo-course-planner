@@ -1,5 +1,5 @@
 import { render,screen,fireEvent,waitFor,within,act } from '@testing-library/react'
-import OfficialExamsPanel, { OfficialExamCalendar, officialExamBoardView, useOfficialExamView } from './OfficialExamsPanel'
+import OfficialExamsPanel, { OfficialExamCalendar, officialExamBoardView, useOfficialExamView, type OfficialExamView } from './OfficialExamsPanel'
 import { LocaleProvider, LOCALE_STORAGE_KEY } from '../../locale/LocaleProvider'
 import type { OfficialExamResponse } from '../../../../shared/planner/official-exams'
 const courses=[{courseId:'0542-4220',name:'תנודות'},{courseId:'0542-4123',name:'מעבר חום'}]
@@ -151,4 +151,16 @@ test('shared query rejects late responses and same-term owner-scope changes', as
   expect(screen.getByText(/בודק מועדים רשמיים/)).toBeInTheDocument()
   await act(async()=>newResolve(timedResponse('14:00','09:00')))
   expect(await screen.findByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
+})
+
+test('placeholder-only board stays unqueryable even when an exploratory course has official dates', ()=>{
+  const extra = courses[0]
+  const placeholder = {courseId:'unfilled-elective',name:'Elective placeholder'}
+  const view: OfficialExamView = {programId:'mechanical_engineering_2027',term,semesterId:'year_3_semester_a',
+    courses:[placeholder,extra],status:'ready',data:{...response,courses:[response.courses[0]]},refresh:jest.fn()}
+  const board = officialExamBoardView(view,[placeholder.courseId])
+  expect(board.status).toBe('empty')
+  expect(board.courses).toEqual([placeholder])
+  expect(board.data).toBeNull()
+  expect(officialExamBoardView(view,[]).courses).toEqual([])
 })

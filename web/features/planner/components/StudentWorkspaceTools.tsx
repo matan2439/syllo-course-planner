@@ -304,7 +304,7 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
                 {t(`טיוטת הבידינג: ${data.bidding.academicYear}/${data.bidding.academicYear+1} · סמסטר ${data.bidding.semester===1?'א׳':'ב׳'}. הבחינות להלן שייכות לסמסטר המוצג במערכת השבועית, לא לטיוטה.`,
                   `Bidding draft: ${data.bidding.academicYear}/${data.bidding.academicYear+1} · Semester ${data.bidding.semester===1?'A':'B'}. The dates below belong to the timetable semester, not this draft.`)}
               </p>}
-            {officialExamView.status==='empty' ? <p className="text-xs text-[var(--text-muted)]">{t('אין קורסים משובצים בסמסטר זה.', 'No courses placed in this semester.')}</p>
+            {officialExamView.status==='empty' ? <p className="text-xs text-[var(--text-muted)]">{(officialExamView.courses.length ? t('אין קורסים שניתן לבדוק עבורם בחינות רשמיות.', 'No courses with verifiable official exam lookup.') : t('אין קורסים משובצים בסמסטר זה.', 'No courses placed in this semester.'))}</p>
               : officialExamView.status==='unsupported' ? <p className="text-xs text-[var(--text-muted)]">{t('אין כרגע מקור בחינות רשמי לתוכנית זו.', 'No official exam source for this program yet.')}</p>
                 : <OfficialExamCalendar key={`${officialExamView.programId}:${officialExamView.semesterId}:${officialExamView.term.year}:${officialExamView.term.semester}`} view={officialExamView} minGapDays={weeklySchedule.examGapDays} showCalendar={false} />}
           </>}

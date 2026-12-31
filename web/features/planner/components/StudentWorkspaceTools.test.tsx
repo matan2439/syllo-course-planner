@@ -284,5 +284,15 @@ test('bidding portal shows official scoped dates separately from manual dates an
     expect(official.queryByText('19 שעות בין זמני ההתחלה')).toBeNull()
     expect(official.getByText(/בודק מועדים רשמיים/)).toBeInTheDocument()
     expect(client.saveStudentWorkspace).not.toHaveBeenCalled()
+    view.rerender(<StudentWorkspaceTools {...props()} biddingTarget={target} officialExamView={{
+      ...officialView,status:'empty',data:null,courses:[{courseId:'unfilled-elective',name:'Elective placeholder'}],
+    }}/>)
+    expect(official.getByText('אין קורסים שניתן לבדוק עבורם בחינות רשמיות.')).toBeInTheDocument()
+    expect(official.queryByText('אין קורסים משובצים בסמסטר זה.')).toBeNull()
+    view.rerender(<StudentWorkspaceTools {...props()} biddingTarget={target} officialExamView={{
+      ...officialView,status:'empty',data:null,courses:[],
+    }}/>)
+    expect(official.getByText('אין קורסים משובצים בסמסטר זה.')).toBeInTheDocument()
+    expect(client.saveStudentWorkspace).not.toHaveBeenCalled()
   } finally {view.unmount();target.remove()}
 })

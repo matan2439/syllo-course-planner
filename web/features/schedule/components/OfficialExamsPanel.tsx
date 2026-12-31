@@ -60,8 +60,9 @@ export function useOfficialExamView({ programId, term, semesterId, courses, fetc
 export function officialExamBoardView(view: OfficialExamView, boardCourseIds: readonly string[]): OfficialExamView {
   const ids = new Set(boardCourseIds)
   const courses = view.courses.filter(c=>ids.has(c.courseId))
-  return {...view,courses,status:courses.length?view.status:'empty',
-    data:courses.length&&view.data?{...view.data,courses:view.data.courses.filter(c=>ids.has(c.courseId))}:null}
+  const hasQueryableCourse = courses.some(c=>/^\d{4}-\d{4}$/.test(c.courseId))
+  return {...view,courses,status:hasQueryableCourse?view.status:'empty',
+    data:hasQueryableCourse&&view.data?{...view.data,courses:view.data.courses.filter(c=>ids.has(c.courseId))}:null}
 }
 
 /** Standalone caller compatibility; the planner uses the shared hook + presenter. */
