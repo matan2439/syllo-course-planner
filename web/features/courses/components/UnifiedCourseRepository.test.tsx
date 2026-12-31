@@ -161,7 +161,6 @@ describe('UnifiedCourseRepository', () => {
     expect(onRequestAdd).toHaveBeenCalledTimes(1)
   })
 
-
   test('preferred semester (from an empty column) is first and highlighted', () => {
     const both: RepositoryVM = { totalCourses: 1, categories: [{ id: 'x', title: 'קטגוריה', courses: [
       { id: '0000-0001', name: 'קורס דו־סמסטרי', weeklyHours: 3, offered: ['A', 'B'], difficulty: null, syllabusUrl: null },
