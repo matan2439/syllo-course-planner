@@ -31,6 +31,7 @@ export default function UnifiedCourseRepository({
   onSwitchToCompanion,
   companionYearsLabel,
   semesterDestinations = [],
+  preferredSemesterId,
   onRequestAdd,
   onRequestDetails,
   onDragStateChange,
@@ -48,6 +49,8 @@ export default function UnifiedCourseRepository({
   onSwitchToCompanion?: () => void
   companionYearsLabel?: string
   semesterDestinations?: readonly SemesterDestination[]
+  /** Semester the student came from (e.g. an empty column's add button): listed first and highlighted. */
+  preferredSemesterId?: string | null
   onRequestAdd: (courseId: string, semesterId?: string) => void
   onRequestDetails?: (course: CourseDetailsVM) => void
   onDragStateChange?: (drag: PlannerDragPayload | null) => void
@@ -289,13 +292,16 @@ export default function UnifiedCourseRepository({
                           {t('הוסף לסמסטר…', 'Add to semester…')}
                         </summary>
                         <div className="mt-2 flex flex-col gap-1">
-                          {destinations.map((destination) => (
+                          {[...destinations].sort((a, b) => Number(b.id === preferredSemesterId) - Number(a.id === preferredSemesterId)).map((destination) => (
                             <button
                               key={destination.id}
                               type="button"
                               aria-label={t(`הוסף את ${courseDisplayName(course, locale)} אל ${destination.label}`, `Add ${courseDisplayName(course, locale)} to ${destination.label}`)}
                               onClick={() => onRequestAdd(course.id, destination.id)}
-                              className="rounded-lg border border-[var(--border)] px-2 py-1.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                              data-preferred-destination={destination.id === preferredSemesterId || undefined}
+                              className={destination.id === preferredSemesterId
+                                ? "rounded-lg border border-[var(--purple)] bg-[var(--purple-strong)] px-2 py-1.5 text-start text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                                : "rounded-lg border border-[var(--border)] px-2 py-1.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"}
                             >
                               {destination.label}
                             </button>

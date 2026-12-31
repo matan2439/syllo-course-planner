@@ -161,6 +161,18 @@ describe('UnifiedCourseRepository', () => {
     expect(onRequestAdd).toHaveBeenCalledTimes(1)
   })
 
+  test('preferred semester (from an empty column) is first and highlighted', () => {
+    const both: RepositoryVM = { totalCourses: 1, categories: [{ id: 'x', title: 'קטגוריה', courses: [
+      { id: '0000-0001', name: 'קורס דו־סמסטרי', weeklyHours: 3, offered: ['A', 'B'], difficulty: null, syllabusUrl: null },
+    ] }] }
+    render(<UnifiedCourseRepository repo={both} selectedCourseIds={[]} semesterDestinations={semesterDestinations} preferredSemesterId="year_3_semester_b" onRequestAdd={jest.fn()} />)
+    const buttons = screen.getAllByRole('button', { name: /הוסף את קורס דו־סמסטרי אל/ })
+    expect(buttons).toHaveLength(2)
+    expect(buttons[0]).toHaveAttribute('data-preferred-destination', 'true')
+    expect(buttons[0]).toHaveAccessibleName('הוסף את קורס דו־סמסטרי אל שנה ג׳ — סמסטר ב׳')
+    expect(buttons[1]).not.toHaveAttribute('data-preferred-destination')
+  })
+
   test('writes a typed repository drag payload with offered semester restrictions', () => {
     const transfer = {
       values: new Map<string, string>(),
