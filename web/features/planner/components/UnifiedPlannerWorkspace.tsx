@@ -199,15 +199,9 @@ export default function UnifiedPlannerWorkspace({
       : { top, end: 16 })
   }, [])
   const [mainTab, setMainTab] = useState<MainTab>('board')
-  // First-visit setup card: shown until the student acts on it or dismisses it (remembered per program).
-  const setupKey = 'syllo_setup_done'
-  const [showSetup, setShowSetup] = useState(false)
   useEffect(() => {
-    try {
-      localStorage.setItem(LAST_PROGRAM_KEY, programId) // lets the landing page resume this plan
-      setShowSetup(localStorage.getItem(setupKey) !== '1' && localStorage.getItem(`syllo_setup_done_${programId}`) !== '1')
-    } catch { /* storage unavailable: no card, no memory */ }
-  }, [programId, setupKey])
+    try { localStorage.setItem(LAST_PROGRAM_KEY, programId) } catch { /* storage unavailable */ } // lets the landing page resume this plan
+  }, [programId])
   // Signed in: the program is part of the account profile too (resumes on any device).
   const { profile, updateProfile, user, loading: authLoading } = useAuth()
   // The planner's board, planning context, and co-pilot digests all belong to one owner
@@ -221,6 +215,21 @@ export default function UnifiedPlannerWorkspace({
     setOwner({ id: ownerId, epoch: owner.id === undefined ? owner.epoch : owner.epoch + 1 })
   }
   const reloadForOwner = () => setOwner((current) => ({ ...current, epoch: current.epoch + 1 }))
+  // First-visit setup card: shown until the student acts on it or dismisses
+  // it. Completion is remembered per account, like the tour: the legacy
+  // global/per-program flags are not attributable to an account, so a new
+  // account on a shared device still gets its own clean onboarding, while
+  // guests keep honoring those legacy flags. While auth is pending the
+  // card stays hidden rather than flashing for a returning account.
+  const setupKey = ownerId ? `syllo_setup_done:account:${ownerId}` : 'syllo_setup_done'
+  const [showSetup, setShowSetup] = useState(false)
+  useEffect(() => {
+    if (ownerId === undefined) { setShowSetup(false); return }
+    try {
+      setShowSetup(localStorage.getItem(setupKey) !== '1'
+        && (ownerId !== null || localStorage.getItem(`syllo_setup_done_${programId}`) !== '1'))
+    } catch { setShowSetup(false) /* storage unavailable: no card, no memory */ }
+  }, [programId, ownerId, setupKey])
   const scopeKey = `${boardId}:${ownerId === undefined ? 'pending' : ownerId ?? 'guest'}`
   const [searchLibrary, setSearchLibrary] = useState<{ scope: string; value: CourseSearchLibrary } | null>(null)
   const onSearchLibrary = useCallback((value: CourseSearchLibrary | null) => {
