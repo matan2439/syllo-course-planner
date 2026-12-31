@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import type { SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleGrid, { type GridBlock } from './WeeklyScheduleGrid'
 import ScheduleOptions from './ScheduleOptions'
-import OfficialExamsPanel from './OfficialExamsPanel'
+import { OfficialExamCalendar, officialExamBoardView, useOfficialExamView, type OfficialExamView } from './OfficialExamsPanel'
+import { fetchOfficialExamDates } from '../../../lib/planner/official-exams-client'
 import { busyTimesForSemester, groupBusyConflicts } from '../../../../shared/planner/student-schedule-tools'
 import { fetchScheduleGroups, fetchCourseSearch } from '../../../lib/planner/schedule-client'
 import {
@@ -45,13 +46,20 @@ function automaticGroupIds(groups: readonly ScheduleGroup[]): string[] {
 }
 
 function groupDescription(group: ScheduleGroup, locale: Locale): string {
-  const slot = group.slots[0]
-  if (locale === 'en') return slot
-    ? `${teachingLabel(group.kind, locale)} · Group ${groupLabel(group)} · ${weekDayLabel(slot.day, locale)} ${slot.start}–${slot.end}`
-    : `${teachingLabel(group.kind, locale)} · Group ${groupLabel(group)} · No meeting times`
-  return slot
-    ? `${group.kind} · קבוצה ${groupLabel(group)} · יום ${slot.day} ${slot.start}–${slot.end}`
-    : `${group.kind} · קבוצה ${groupLabel(group)} · ללא שעות`
+  const english = locale === 'en'
+  // havura is the existing bidding label, not a unique teaching-group id.
+  // Keep the source identity visible even when multiple options share a label/time.
+  const label = groupLabel(group)
+  const identity = `${english ? 'Group' : 'קבוצה'} ${label}${
+    label !== group.groupId ? ` · ${english ? 'ID' : 'מס׳'} ${group.groupId}` : ''
+  }`
+  const room = group.room ? `${english ? 'Room (source)' : 'חדר (מקור)'}: ${group.room}` : ''
+  const times = group.slots.map(slot =>
+    `${english ? weekDayLabel(slot.day, locale) : `יום ${slot.day}`} ${slot.start}–${slot.end}`,
+  ).join('; ')
+  return [teachingLabel(group.kind, locale), group.teachingMode && group.teachingMode !== group.kind
+    ? teachingLabel(group.teachingMode, locale) : '', identity, room,
+    times || (english ? 'No meeting times' : 'ללא שעות')].filter(Boolean).join(' · ')
 }
 
 export default function WeeklyScheduleDrawer({
@@ -65,6 +73,10 @@ export default function WeeklyScheduleDrawer({
   initialState,
   onStateChange,
   onBiddingTimetableChange,
+  onOfficialExamViewChange,
+  fetchOfficialExamDatesFn = fetchOfficialExamDates,
+  officialExamScope,
+  officialExamScopeReady = true,
 }: {
   programId: string
   semesterDestinations: readonly SemesterDestination[]
@@ -77,6 +89,11 @@ export default function WeeklyScheduleDrawer({
   initialState?: WeeklyScheduleState
   onStateChange?: (state: WeeklyScheduleState) => void
   onBiddingTimetableChange?: (value: BiddingTimetable | null) => void
+  /** Derived view only. Independent of bid-it and never saved into manual exams. */
+  onOfficialExamViewChange?: (value: OfficialExamView) => void
+  fetchOfficialExamDatesFn?: typeof fetchOfficialExamDates
+  officialExamScope?: string
+  officialExamScopeReady?: boolean
 }) {
   const { locale, dir, t } = useLocale()
   const defaultMapping = useMemo(
@@ -128,6 +145,17 @@ export default function WeeklyScheduleDrawer({
   // Never publish selected groups from a response belonging to the previous term/course list.
   const requestKey = `${activeSemesterId}:${term.year}:${term.semester}:${candidateCourseIdsKey}`
   const scheduleData = scheduleResult?.key === requestKey ? scheduleResult.data : null
+  const officialCourses = useMemo(() => candidateCourseIds.map(courseId => ({
+    courseId, name: courseDisplayName({id: courseId, name: scheduleData?.courses.find(c => c.courseId === courseId)?.nameHe ?? courseId}, locale),
+  })), [candidateCourseIds, scheduleData, locale])
+  const officialView = useOfficialExamView({programId, term, semesterId: activeSemesterId,
+    courses: officialCourses, fetchDates: fetchOfficialExamDatesFn, scopeIdentity: officialExamScope, enabled: officialExamScopeReady})
+  const biddingOfficialView = useMemo(() => officialExamBoardView(officialView, boardCourseIds),
+    [officialView, boardCourseIds])
+  // Publish the new scoped view before paint, including loading/empty states:
+  // a prior semester's successful dates must not linger in the bidding portal.
+  useLayoutEffect(() => { onOfficialExamViewChange?.(biddingOfficialView) },
+    [biddingOfficialView, onOfficialExamViewChange])
   const biddingTimetable = useMemo<BiddingTimetable | null>(() => {
     if (!scheduleData || scheduleData.semester !== term.semester) return null
     const selected = scheduleData.courses.filter(course => boardCourseIds.includes(course.courseId) && course.found).flatMap(course => {
@@ -435,8 +463,7 @@ export default function WeeklyScheduleDrawer({
       <div className="weekly-schedule-layout">
         <section className="weekly-schedule-grid-panel" aria-label={t('לוח שעות', 'Timetable grid')}>
           <WeeklyScheduleGrid blocks={blocks} />
-          <OfficialExamsPanel programId={programId} term={term} semesterId={activeSemesterId}
-            courses={candidateCourseIds.map(courseId => ({ courseId, name: courseName(courseId) }))} minGapDays={state.examGapDays}/>
+          <OfficialExamCalendar view={officialView} minGapDays={state.examGapDays}/>
           {fetchError && <p role="alert" className="weekly-schedule-alert">{t(...fetchError)}</p>}
           {conflictMessage && <p role="alert" className="weekly-schedule-alert">{t(...conflictMessage)}</p>}
           {biddingRows.length > 0 && (

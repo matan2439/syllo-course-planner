@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ExamOverview from '../../schedule/components/ExamOverview';
+import { OfficialExamCalendar, type OfficialExamView } from '../../schedule/components/OfficialExamsPanel';
 import { semesterTitleHe } from '../../../lib/planner/board-vm';
 import { programWorkspaceSchema, type CompletedStudies, type ProgramWorkspace, type SavedPlan, type SavedWeeklySchedule } from '../../../../shared/planner/student-workspace';
 import { useLocale } from '../../locale/LocaleProvider';
@@ -57,7 +58,7 @@ const weeklyLanded = (target: SavedWeeklySchedule, live: SavedWeeklySchedule) =>
 /** Saved profile facts for the journey's "my studies" fields; `save` autosaves (debounced). */
 export interface CompletedStudiesStore { value: CompletedStudies | null; ready: boolean; save: (value: CompletedStudies) => void }
 
-export default function StudentWorkspaceTools({ programId, snapshot, weeklySchedule, onRestored, onWeeklyHydrated, prepareRestore, onSearchLibrary, onNotesLibrary, onStudiesStore, biddingTarget, biddingTimetable, onOpenTimetable }: {
+export default function StudentWorkspaceTools({ programId, snapshot, weeklySchedule, onRestored, onWeeklyHydrated, prepareRestore, onSearchLibrary, onNotesLibrary, onStudiesStore, biddingTarget, biddingTimetable, officialExamView, onOpenTimetable }: {
   programId: string; snapshot: BoardSnapshot | null; weeklySchedule: SavedWeeklySchedule;
   onRestored: (weekly: SavedWeeklySchedule) => void;
   onWeeklyHydrated?: (weekly: SavedWeeklySchedule) => void;
@@ -68,6 +69,7 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
   /** The workspace's bidding tab: the planner renders there (it owns the bidding data here). */
   biddingTarget?: HTMLElement | null;
   biddingTimetable?: BiddingTimetable | null;
+  officialExamView?: OfficialExamView | null;
   onOpenTimetable?: () => void;
 }) {
   const { t, dir, locale } = useLocale();
@@ -292,8 +294,24 @@ export default function StudentWorkspaceTools({ programId, snapshot, weeklySched
       onDuplicate={(plan) => create(`${plan.name.slice(0, 65)} ${t('(עותק)', '(copy)')}`)}
       onDelete={(plan) => { const next = ref.current.data.plans.find((item) => item.id !== plan.id); if (next) void restore(next, false, plan.id); }} />
     {biddingTarget && createPortal(<div dir={dir} className="space-y-4">
-      <section aria-label={t('מבחנים בתוכנית', 'Exams in this plan')} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-        <h3 className="mb-2 text-sm font-semibold">{t('מועדי מבחנים', 'Exam dates')}</h3>
+      <section aria-label={t('בחינות רשמיות לתכנון בידינג', 'Official exams for bidding')} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+        <h3 className="mb-2 text-sm font-semibold">{t('בחינות מהמערכת השבועית', 'Timetable exam dates')}</h3>
+        {!officialExamView ? <p className="text-xs text-[var(--text-muted)]">{t('ממתין לסמסטר במערכת השבועית.', 'Waiting for the timetable semester.')}</p>
+          : <>
+            {(officialExamView.status==='empty' || officialExamView.status==='unsupported') && <p className="text-xs text-[var(--text-muted)]">{officialExamView.term.year}/{officialExamView.term.year+1} · {officialExamView.term.semester===1?t('סמסטר א׳','Semester A'):t('סמסטר ב׳','Semester B')}</p>}
+            {(data.bidding.academicYear !== officialExamView.term.year || data.bidding.semester !== officialExamView.term.semester) &&
+              <p role="status" className="text-xs text-amber-700 dark:text-amber-300">
+                {t(`טיוטת הבידינג: ${data.bidding.academicYear}/${data.bidding.academicYear+1} · סמסטר ${data.bidding.semester===1?'א׳':'ב׳'}. הבחינות להלן שייכות לסמסטר המוצג במערכת השבועית, לא לטיוטה.`,
+                  `Bidding draft: ${data.bidding.academicYear}/${data.bidding.academicYear+1} · Semester ${data.bidding.semester===1?'A':'B'}. The dates below belong to the timetable semester, not this draft.`)}
+              </p>}
+            {officialExamView.status==='empty' ? <p className="text-xs text-[var(--text-muted)]">{(officialExamView.courses.length ? t('אין קורסים שניתן לבדוק עבורם בחינות רשמיות.', 'No courses with verifiable official exam lookup.') : t('אין קורסים משובצים בסמסטר זה.', 'No courses placed in this semester.'))}</p>
+              : officialExamView.status==='unsupported' ? <p className="text-xs text-[var(--text-muted)]">{t('אין כרגע מקור בחינות רשמי לתוכנית זו.', 'No official exam source for this program yet.')}</p>
+                : <OfficialExamCalendar key={`${officialExamView.programId}:${officialExamView.semesterId}:${officialExamView.term.year}:${officialExamView.term.semester}`} view={officialExamView} minGapDays={weeklySchedule.examGapDays} showCalendar={false} />}
+          </>}
+        {onOpenTimetable && <button type="button" className="mt-1 text-xs underline" onClick={onOpenTimetable}>{t('בחירת סמסטר במערכת השבועית', 'Choose timetable semester')}</button>}
+      </section>
+      <section aria-label={t('מבחנים שהוזנו ידנית בתוכנית', 'Manually entered exams in this plan')} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+        <h3 className="mb-2 text-sm font-semibold">{t('מבחנים — הזנה ידנית', 'Exams — manual dates')}</h3>
         <ExamOverview exams={weeklySchedule.exams ?? []} semesterId={null} minGapDays={weeklySchedule.examGapDays}
           courseName={(id) => snapshot?.courseNames[id] ?? id} semesterLabel={semesterTitleHe} />
       </section>

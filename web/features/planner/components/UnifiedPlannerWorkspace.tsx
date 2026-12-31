@@ -16,6 +16,7 @@ import { CourseNotesContext, type CourseNotesLibrary } from '../../courses/compo
 import SiteTour, { startTour, type TourStep } from '../../tour/SiteTour'
 import UnifiedCourseRepository, { type SemesterDestination } from '../../courses/components/UnifiedCourseRepository'
 import WeeklyScheduleDrawer from '../../schedule/components/WeeklyScheduleDrawer'
+import type { OfficialExamView } from '../../schedule/components/OfficialExamsPanel'
 import type { BiddingTimetable } from '../../bidding/timetable-import'
 import type { PlannerDragPayload } from '../../../lib/planner/drag-payload'
 import { LAST_PROGRAM_KEY } from '../../shell/last-program'
@@ -248,6 +249,19 @@ export default function UnifiedPlannerWorkspace({
   const [capturedWeekly, setCapturedWeekly] = useState<{ scope: string; value: SavedWeeklySchedule } | null>(null)
   const [restoredWeekly, setRestoredWeekly] = useState<{ scope: string; value: SavedWeeklySchedule; epoch: number } | null>(null)
   const [capturedBiddingTimetable, setCapturedBiddingTimetable] = useState<{ scope: string; value: BiddingTimetable } | null>(null)
+  const officialExamScope = `${scopeKey}:${owner.epoch}:${restoredWeekly?.scope === scopeKey ? restoredWeekly.epoch : 0}`
+  const [capturedOfficialExams, setCapturedOfficialExams] = useState<{ scope: string; value: OfficialExamView } | null>(null)
+  const onOfficialExamViewChange = useCallback((value: OfficialExamView) => {
+    setCapturedOfficialExams(previous => previous?.scope === officialExamScope && previous.value === value
+      ? previous : { scope: officialExamScope, value })
+  }, [officialExamScope])
+  const officialView = capturedOfficialExams?.scope === officialExamScope && capturedOfficialExams.value.programId === programId
+    ? capturedOfficialExams.value : null
+  const officialBoardIds = semesterCourses.find(s => s.semesterId === officialView?.semesterId)?.courseIds ?? []
+  const officialBoardMatches = officialView && [...new Set(officialBoardIds)].sort().join(',') ===
+    [...new Set(officialView.courses.map(c => c.courseId))].sort().join(',')
+  const officialExamScopeReady = capturedBoard?.scope === scopeKey
+  const currentOfficialView = officialExamScopeReady && officialBoardMatches ? officialView : null
   const onBiddingTimetableChange = useCallback((value: BiddingTimetable | null) => {
     setCapturedBiddingTimetable(previous => value ? { scope: scopeKey, value } : previous?.scope === scopeKey ? null : previous)
   }, [scopeKey])
@@ -266,12 +280,14 @@ export default function UnifiedPlannerWorkspace({
   const onPlanRestored = useCallback((value: SavedWeeklySchedule) => {
     setCapturedBoard(null)
     setCapturedBiddingTimetable(null)
+    setCapturedOfficialExams(null)
     setCapturedWeekly({ scope: scopeKey, value })
     setRestoredWeekly((old) => ({ scope: scopeKey, value, epoch: (old?.epoch ?? 0) + 1 }))
     setOwner((current) => ({ ...current, epoch: current.epoch + 1 }))
   }, [scopeKey])
   const onWeeklyHydrated = useCallback((value: SavedWeeklySchedule) => {
     setCapturedBiddingTimetable(null)
+    setCapturedOfficialExams(null)
     setCapturedWeekly({ scope: scopeKey, value })
     setRestoredWeekly((old) => ({ scope: scopeKey, value, epoch: (old?.epoch ?? 0) + 1 }))
   }, [scopeKey])
@@ -521,6 +537,7 @@ export default function UnifiedPlannerWorkspace({
           onRestored={onPlanRestored} onWeeklyHydrated={onWeeklyHydrated} onSearchLibrary={onSearchLibrary} onNotesLibrary={onNotesLibrary} onStudiesStore={onStudiesStore}
           biddingTarget={biddingSlot}
           biddingTimetable={capturedBiddingTimetable?.scope === scopeKey ? capturedBiddingTimetable.value : null}
+          officialExamView={currentOfficialView}
           onOpenTimetable={() => { setMainTab('schedule'); setRailTab(null) }} />}
         {mainTab === 'board' && hasBothWindows && (
           <label className="planner-years" data-highlight-id="years-view">
@@ -641,6 +658,9 @@ export default function UnifiedPlannerWorkspace({
             initialState={restoredWeekly?.scope === scopeKey ? restoredWeekly.value : undefined}
             onStateChange={onWeeklyState}
             onBiddingTimetableChange={onBiddingTimetableChange}
+            onOfficialExamViewChange={onOfficialExamViewChange}
+            officialExamScope={officialExamScope}
+            officialExamScopeReady={officialExamScopeReady}
             currentDegreeYear={currentDegreeYear}
             semesterDestinations={scheduleSemesters.map((s) => ({ ...s, label: semesterLabel(s.id, s.label, locale) }))}
             semesterCourses={semesterCourses}
