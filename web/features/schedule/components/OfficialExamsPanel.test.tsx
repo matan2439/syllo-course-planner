@@ -1,5 +1,5 @@
-import { render,screen,fireEvent,waitFor } from '@testing-library/react'
-import OfficialExamsPanel from './OfficialExamsPanel'
+import { render,screen,fireEvent,waitFor,within,act } from '@testing-library/react'
+import OfficialExamsPanel, { OfficialExamCalendar, officialExamBoardView, useOfficialExamView } from './OfficialExamsPanel'
 import { LocaleProvider, LOCALE_STORAGE_KEY } from '../../locale/LocaleProvider'
 import type { OfficialExamResponse } from '../../../../shared/planner/official-exams'
 const courses=[{courseId:'0542-4220',name:'תנודות'},{courseId:'0542-4123',name:'מעבר חום'}]
@@ -103,4 +103,52 @@ test('round switching recalculates the two published times instead of carrying a
   fireEvent.click(screen.getByRole('button',{name:'מועד ב׳'}))
   expect(screen.getByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
   expect(screen.queryByText('24 שעות בין זמני ההתחלה')).not.toBeInTheDocument()
+})
+
+test('two read-only calendar presenters share one query, board-only bidding dates and refresh', async()=>{
+  const extra = {courseId:'0542-1510',name:'Exploratory course'}
+  const allCourses = [...courses, extra]
+  const extraResponse: OfficialExamResponse = {...response,courses:[...response.courses,{
+    courseId:extra.courseId,sourceUrl:'https://ims.tau.ac.il/tal/kr/search_l.aspx?year=2026',status:'not_published',exams:[],
+  }]}
+  const f = jest.fn().mockResolvedValue(extraResponse)
+  function Linked({ bidding }: { bidding: boolean }) {
+    const view=useOfficialExamView({programId:'mechanical_engineering_2027',term,semesterId:'year_3_semester_a',
+      courses:allCourses,fetchDates:f})
+    return <><div aria-label="weekly" hidden={bidding}><OfficialExamCalendar view={view}/></div>
+      <div aria-label="bidding" hidden={!bidding}><OfficialExamCalendar view={officialExamBoardView(view,courses.map(c=>c.courseId))} showCalendar={false}/></div></>
+  }
+  const {rerender}=render(<Linked bidding={false}/>)
+  const weekly=within(screen.getByLabelText('weekly'))
+  expect(await weekly.findByText(/יום אחד בין התאריכים/)).toBeInTheDocument()
+  expect(weekly.getByText(/1 קורסים עם מידע חסר/)).toBeInTheDocument()
+  rerender(<Linked bidding/>)
+  const bidding=within(screen.getByLabelText('bidding'))
+  expect(bidding.getByText(/יום אחד בין התאריכים/)).toBeInTheDocument()
+  expect(bidding.queryByText(/קורסים עם מידע חסר/)).toBeNull()
+  expect(bidding.queryByRole('grid')).toBeNull()
+  expect(f).toHaveBeenCalledTimes(1)
+  fireEvent.click(bidding.getByRole('button',{name:'רענון מועדים'}))
+  await waitFor(()=>expect(f).toHaveBeenCalledTimes(2))
+  expect(await bidding.findByText(/יום אחד בין התאריכים/)).toBeInTheDocument()
+})
+
+test('shared query rejects late responses and same-term owner-scope changes', async()=>{
+  let oldResolve!: (value: OfficialExamResponse)=>void
+  let newResolve!: (value: OfficialExamResponse)=>void
+  const f=jest.fn().mockImplementationOnce(()=>new Promise(resolve=>{oldResolve=resolve}))
+    .mockImplementationOnce(()=>new Promise(resolve=>{newResolve=resolve}))
+  function Linked({ scope }: { scope: string }) {
+    const view=useOfficialExamView({programId:'mechanical_engineering_2027',term,semesterId:'year_3_semester_a',
+      courses,fetchDates:f,scopeIdentity:scope})
+    return <OfficialExamCalendar view={view}/>
+  }
+  const {rerender}=render(<Linked scope="guest"/>)
+  rerender(<Linked scope="new-owner:1"/>)
+  await waitFor(()=>expect(f).toHaveBeenCalledTimes(2))
+  await act(async()=>oldResolve(response))
+  expect(screen.queryByText(/יום אחד בין התאריכים/)).toBeNull()
+  expect(screen.getByText(/בודק מועדים רשמיים/)).toBeInTheDocument()
+  await act(async()=>newResolve(timedResponse('14:00','09:00')))
+  expect(await screen.findByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
 })

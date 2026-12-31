@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor, act } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, act, within } from '@testing-library/react';
 import StudentWorkspaceTools from './StudentWorkspaceTools';
+import type { OfficialExamView } from '../../schedule/components/OfficialExamsPanel';
 import { LocaleProvider, LOCALE_STORAGE_KEY, useLocale } from '../../locale/LocaleProvider';
 jest.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 import { programWorkspaceSchema, EMPTY_WEEKLY_SCHEDULE } from '../../../../shared/planner/student-workspace';
@@ -250,3 +251,38 @@ test('blocked initial write error switches language in place while unsaved name 
   expect(client.saveStudentWorkspace).toHaveBeenCalledTimes(1);
   expect(client.restoreStudentPlan).not.toHaveBeenCalled();
 });
+
+test('bidding portal shows official scoped dates separately from manual dates and labels mismatched round, without writing them', async () => {
+  const original = {...createEmptyBiddingDraft(2025), semester: 2 as const}
+  const existing = {...plan('plan_11111111','C1'),bidding: original}
+  const data = programWorkspaceSchema.parse({plans:[existing],activePlanId:existing.id,bidding:original})
+  ;(client.loadStudentWorkspace as jest.Mock).mockResolvedValue({revision:1,data})
+  const target = document.createElement('div'); document.body.appendChild(target)
+  const refresh = jest.fn()
+  const officialView: OfficialExamView = {
+    programId:'mechanical_engineering_2027',semesterId:'year_1_semester_a',term:{year:2026,semester:1},
+    status:'ready',refresh,courses:[{courseId:'0542-1510',name:'גרפיקה הנדסית'},{courseId:'0512-4266',name:'בטיחות'}],
+    data:{institution:'tau',year:2026,semester:1,checkedAt:'2026-12-31T08:00:00Z',courses:[
+      {courseId:'0542-1510',sourceUrl:'https://ims.tau.ac.il/tal/kr/search_l.aspx',status:'published',
+        exams:[{courseId:'0542-1510',groupIds:['01'],kind:'a',date:'2027-02-07',start:'14:00',sourceUrls:['https://ims.tau.ac.il/tal/kr/Bhina_L.aspx']}]},
+      {courseId:'0512-4266',sourceUrl:'https://ims.tau.ac.il/tal/kr/search_l.aspx',status:'published',
+        exams:[{courseId:'0512-4266',groupIds:['01'],kind:'a',date:'2027-02-08',start:'09:00',sourceUrls:['https://ims.tau.ac.il/tal/kr/Bhina_L.aspx']}]},
+    ]},
+  }
+  const view=render(<StudentWorkspaceTools {...props()} biddingTarget={target} officialExamView={officialView}/>)
+  try {
+    await waitFor(()=>expect(screen.getByText(/טיוטת הבידינג: 2025\/2026/)).toBeInTheDocument())
+    const official=within(screen.getByRole('region',{name:'בחינות רשמיות לתכנון בידינג'}))
+    const manual=within(screen.getByRole('region',{name:'מבחנים שהוזנו ידנית בתוכנית'}))
+    expect(official.getByText('19 שעות בין זמני ההתחלה')).toBeInTheDocument()
+    expect(official.getByText(/2026\/2027.*סמסטר א׳/)).toBeInTheDocument()
+    expect(manual.getByText('לא הוזנו מבחנים.')).toBeInTheDocument()
+    fireEvent.click(official.getByRole('button',{name:'רענון מועדים'}))
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(client.saveStudentWorkspace).not.toHaveBeenCalled()
+    view.rerender(<StudentWorkspaceTools {...props()} biddingTarget={target} officialExamView={{...officialView,status:'loading',data:null}}/>)
+    expect(official.queryByText('19 שעות בין זמני ההתחלה')).toBeNull()
+    expect(official.getByText(/בודק מועדים רשמיים/)).toBeInTheDocument()
+    expect(client.saveStudentWorkspace).not.toHaveBeenCalled()
+  } finally {view.unmount();target.remove()}
+})

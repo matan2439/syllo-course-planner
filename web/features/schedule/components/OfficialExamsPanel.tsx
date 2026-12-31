@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { SemesterTerm } from '../../../../shared/planner/schedule'
 import type { OfficialExam, OfficialExamResponse } from '../../../../shared/planner/official-exams'
 import { examWarnings, DEFAULT_EXAM_GAP_DAYS } from '../../../../shared/planner/student-schedule-tools'
@@ -9,35 +9,74 @@ import { fetchOfficialExamDates } from '../../../lib/planner/official-exams-clie
 import { formatOfficialStartGap, officialExamStartGapMinutes, officialExamStartMinute } from '../../../lib/planner/official-exam-gaps'
 import { useLocale } from '../../locale/LocaleProvider'
 
-type Course = { courseId: string; name: string }
+export type OfficialExamCourse = { courseId: string; name: string }
 type Round = 'a' | 'b' | 'all'
+export type OfficialExamView = {
+  programId: string; term: SemesterTerm; semesterId: string; courses: readonly OfficialExamCourse[];
+  status: 'unsupported' | 'empty' | 'loading' | 'error' | 'ready';
+  data: OfficialExamResponse | null;
+  refresh: () => void;
+}
+type QueryProps = {
+  programId: string; term: SemesterTerm; semesterId: string; courses: readonly OfficialExamCourse[];
+  minGapDays?: number; fetchDates?: typeof fetchOfficialExamDates; scopeIdentity?: string; enabled?: boolean;
+}
 
-export default function OfficialExamsPanel({ programId, term, semesterId, courses, minGapDays = DEFAULT_EXAM_GAP_DAYS,
-  fetchDates = fetchOfficialExamDates }: {
-  programId: string; term: SemesterTerm; semesterId: string; courses: readonly Course[];
-  minGapDays?: number; fetchDates?: typeof fetchOfficialExamDates;
-}) {
-  const {t, locale} = useLocale()
+/** One instance in the mounted timetable; both tabs consume its read-only result. */
+export function useOfficialExamView({ programId, term, semesterId, courses, fetchDates = fetchOfficialExamDates, scopeIdentity = '', enabled = true }: QueryProps): OfficialExamView {
   const supported = getProgramEntry(programIdOfBoard(programId))?.institution === 'tau'
   const ids = [...new Set(courses.map(c=>c.courseId).filter(id=>/^\d{4}-\d{4}$/.test(id)))].sort()
-  const key = [programId, term.year,term.semester,semesterId,ids.join(',')].join('|')
   const [result,setResult] = useState<{ key: string; data: OfficialExamResponse | null; error: boolean } | null>(null)
   const [refresh,setRefresh] = useState(0)
-  const [round,setRound] = useState<Round>('a')
-  const [showMissing,setShowMissing] = useState(false)
+  const key = [scopeIdentity,programId, term.year,term.semester,semesterId,ids.join(','),refresh].join('|')
+  const refreshDates = useCallback(() => { setResult(null); setRefresh(n=>n+1) }, [])
   useEffect(()=>{
     let active = true
     setResult(null)
-    if (supported && ids.length) {
-      fetchDates(programId,term,ids).then(data=>{if(active)setResult({key,data,error:false})},
-        ()=>{if(active)setResult({key,data:null,error:true})})
+    if (enabled && supported && ids.length) {
+      fetchDates(programId,term,ids).then(data=>{
+        // The client validates all requested identities; retain this boundary at the view too.
+        if (!active) return
+        const valid = data.institution === 'tau' && data.year === term.year && data.semester === term.semester
+          && data.courses.map(c=>c.courseId).sort().join(',') === ids.join(',')
+          && data.courses.every(c=>c.exams.every(e=>e.courseId===c.courseId))
+        setResult({key,data:valid?data:null,error:!valid})
+      },()=>{if(active)setResult({key,data:null,error:true})})
     }
     return ()=>{active=false}
     // The key explicitly captures the course set, semester and academic year.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[key,supported,refresh,fetchDates])
+  },[key,enabled,supported,refresh,fetchDates])
   const current = result?.key===key?result:null
-  const data = current?.data
+  const status = !supported ? 'unsupported' : !enabled ? 'loading' : !ids.length ? 'empty'
+    : current?.error ? 'error' : current?.data ? 'ready' : 'loading'
+  const data = status==='ready'?current?.data??null:null
+  const {year,semester} = term
+  return useMemo(() => ({programId,term:{year,semester},semesterId,courses,status,data,refresh:refreshDates}),
+    [programId,year,semester,semesterId,courses,status,data,refreshDates])
+}
+
+/** Board-only projection. Exploratory extra timetable courses are not bidding plan courses. */
+export function officialExamBoardView(view: OfficialExamView, boardCourseIds: readonly string[]): OfficialExamView {
+  const ids = new Set(boardCourseIds)
+  const courses = view.courses.filter(c=>ids.has(c.courseId))
+  return {...view,courses,status:courses.length?view.status:'empty',
+    data:courses.length&&view.data?{...view.data,courses:view.data.courses.filter(c=>ids.has(c.courseId))}:null}
+}
+
+/** Standalone caller compatibility; the planner uses the shared hook + presenter. */
+export default function OfficialExamsPanel(props: QueryProps) {
+  const view = useOfficialExamView(props)
+  return <OfficialExamCalendar view={view} minGapDays={props.minGapDays} />
+}
+
+export function OfficialExamCalendar({ view, minGapDays = DEFAULT_EXAM_GAP_DAYS, showCalendar = true }: {
+  view: OfficialExamView; minGapDays?: number; showCalendar?: boolean;
+}) {
+  const {t, locale} = useLocale()
+  const {term,semesterId,courses,status,data} = view
+  const [round,setRound] = useState<Round>('a')
+  const [showMissing,setShowMissing] = useState(false)
   const name = (id: string)=> courses.find(c=>c.courseId===id)?.name ?? id
   const examId = (e: OfficialExam) => [e.courseId,e.kind,e.date,e.start ?? '',e.groupIds.join(',')].join(':')
   const exams = (data?.courses.flatMap(c=>c.exams)??[]).filter(e=>round==='all'||e.kind===round)
@@ -57,20 +96,20 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
     if (exams.filter(e=>e.courseId===exam.courseId).length<=1) return courseName
     return `${courseName} (${roundLabel(exam.kind)}, ${t('קבוצות','Groups')} ${exam.groupIds.join(', ')}, ${dateLabel(exam.date)} ${exam.start??t('שעה לא ידועה','Time unknown')})`
   }
-  if (!supported || !courses.length) return null
+  if (status==='unsupported' || status==='empty') return null
   return <section className="my-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3" aria-label={t('לוח בחינות רשמי','Official exam calendar')}>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div><h3 className="text-sm font-bold">{t('לוח בחינות לסמסטר','Semester exam calendar')}</h3>
         <p className="text-xs text-[var(--text-muted)]">{term.year}/{term.year+1} · {term.semester===1?t('סמסטר א׳','Semester A'):t('סמסטר ב׳','Semester B')} · {t('מקור: אוניברסיטת תל אביב','Source: Tel Aviv University')}</p></div>
-      <button type="button" className="rounded-lg border px-3 py-2 text-xs" onClick={()=>setRefresh(n=>n+1)}>{t('רענון מועדים','Refresh dates')}</button>
+      <button type="button" className="rounded-lg border px-3 py-2 text-xs" onClick={view.refresh}>{t('רענון מועדים','Refresh dates')}</button>
     </div>
-    {!current && ids.length>0 && <p role="status" className="mt-3 text-xs">{t('בודק מועדים רשמיים לקורסים…','Checking official course exam dates…')}</p>}
-    {current?.error && <p role="status" className="mt-3 text-xs">{t('לא ניתן לטעון כרגע את המועדים הרשמיים. אפשר לנסות שוב.','Official dates could not be loaded. Try again.')}</p>}
+    {status==='loading' && <p role="status" className="mt-3 text-xs">{t('בודק מועדים רשמיים לקורסים…','Checking official course exam dates…')}</p>}
+    {status==='error' && <p role="status" className="mt-3 text-xs">{t('לא ניתן לטעון כרגע את המועדים הרשמיים. אפשר לנסות שוב.','Official dates could not be loaded. Try again.')}</p>}
     {data && <>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('סינון מועדי בחינה','Select exam sitting')}>
         {(['a','b','all'] as const).map(r=><button key={r} type="button" aria-pressed={round===r} className="rounded-md border px-3 py-2 text-xs aria-pressed:bg-[var(--purple)]/15" onClick={()=>setRound(r)}>{r==='all'?t('כל המועדים','All sittings'):roundLabel(r)}</button>)}
       </div>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('בדקו את קבוצתכם; מועדים אינם אישור רישום. שעות סיום לא פורסמו.','Verify your group; dates do not confirm enrolment. End times unpublished.')}</p>
+      <p className="mt-2 text-xs text-[var(--text-muted)]">{t('בדקו את קבוצתכם; מוצגות חלופות אפשריות, לא אישור רישום. שעות סיום לא פורסמו.','Verify your group; possible alternatives, not confirmed enrolment. End times unpublished.')}</p>
       {exams.length===0 && <p role="status" className="mt-3 text-xs">{t('טרם נמצאו מועדים במועד שנבחר.','No published dates found for this sitting.')}</p>}
       {exams.length>0 && <ul className="mt-3 space-y-1.5">{exams.map(e=><li key={examId(e)} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2 text-xs" data-flagged={flagged.has(examId(e))||undefined}>
         <div><span className="font-semibold">{name(e.courseId)}</span> · <bdi>{e.courseId}</bdi><p>{roundLabel(e.kind)} · {t('קבוצות','Groups')} {e.groupIds.join(', ')}</p></div>
@@ -88,7 +127,7 @@ export default function OfficialExamsPanel({ programId, term, semesterId, course
           <span className="block text-[var(--text-muted)]">{exactGap}</span>
         </p>
       })}
-      {months.length>0 && <div className="mt-3">
+      {showCalendar && months.length>0 && <div className="mt-3">
         <div className="flex flex-wrap gap-1">{months.map(m=><button key={m} type="button" className="rounded-md border px-2 py-1 text-xs" aria-pressed={m===activeMonth} onClick={()=>setMonth(m)}>{new Date(m+'-01T00:00:00Z').toLocaleDateString(locale==='he'?'he-IL':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</button>)}</div>
         {activeMonth && <div className="mt-2 grid grid-cols-7 gap-px rounded-md border bg-[var(--border)]" role="grid" aria-label={t('תצוגת בחינות חודשית','Monthly exam calendar')}>
           {(locale==='he'?['א','ב','ג','ד','ה','ו','ש']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).map(d=><div key={d} role="columnheader" className="bg-[var(--surface)] p-1 text-center text-xs">{d}</div>)}
