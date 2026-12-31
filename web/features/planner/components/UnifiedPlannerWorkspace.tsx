@@ -334,6 +334,9 @@ export default function UnifiedPlannerWorkspace({
   // the catalog to keep picking, so the placement is confirmed inline at the
   // top of the courses panel instead of by jumping to the board.
   const [catalogAddNotice, setCatalogAddNotice] = useState<{ courseName: string; semesterLabel: string } | null>(null)
+  // Semester whose empty-column add button opened the catalog, so its
+  // destination is first/highlighted there instead of a fresh choice.
+  const [catalogTargetSemesterId, setCatalogTargetSemesterId] = useState<string | null>(null)
   const [committedCourseIds, setCommittedCourseIds] = useState<readonly string[]>(selectedCourseIds)
   const [activeDrag, setActiveDrag] = useState<PlannerDragPayload | null>(null)
   // The assistant lives in the journey (it owns the planning state) and renders into this slot.
@@ -385,6 +388,7 @@ export default function UnifiedPlannerWorkspace({
 
   const closeRail = () => {
     const openPanel = railTab
+    setCatalogTargetSemesterId(null)
     setCatalogAddNotice(null) // a stale "added" banner must not greet the next catalog open
     setRailTab(null)
     if (window.matchMedia?.('(max-width: 1023px)').matches) {
@@ -649,7 +653,7 @@ export default function UnifiedPlannerWorkspace({
             onCurrentDegreeYearChange={setCurrentDegreeYear}
             activeDrag={activeDrag}
             onDragStateChange={setActiveDrag}
-            onRequestAddCourse={() => setRailTab('courses')}
+            onRequestAddCourse={(semesterId) => { setCatalogTargetSemesterId(semesterId); setRailTab('courses') }}
           />
         </div>
 
@@ -774,6 +778,7 @@ export default function UnifiedPlannerWorkspace({
               programId={boardId}
               selectedCourseIds={committedCourseIds}
               semesterDestinations={semesterDestinations}
+              preferredSemesterId={catalogTargetSemesterId}
               onRequestAdd={requestAdd}
               onDragStateChange={setActiveDrag}
             />}
