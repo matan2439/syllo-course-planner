@@ -10,7 +10,6 @@ import { annualBandsOf } from '../../../lib/planner/annual-bands'
 import { duplicateCoursePlacements, duplicateCourseWarningHe } from '../../../lib/planner/duplicate-courses'
 import { useLocale } from '../../locale/LocaleProvider'
 import { semesterLabel } from '../../locale/semester-label'
-import { courseDisplayName } from '../../../lib/course-names'
 import { useCompactPlanner } from '../hooks/use-compact-planner'
 import { HIGHLIGHT_EVENT } from '../../../../shared/planner/ui-highlight'
 
@@ -131,31 +130,36 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
     ? pairs.filter(pair => focus.scope === scope && pair.semesters.some(s => s.id === focus.id))
     : pairs
   const columns = <>
-      {overview ? pairs.map(pair => (
-        <div key={pair.start} className="planner-overview-pair">
+      {overview ? pairs.map(pair => {
+        const firstLabel = semesterLabel(pair.semesters[0].id, pair.semesters[0].title, locale)
+        const yearLabel = firstLabel.split(' — ')[0]
+        return (
+        <section key={pair.start} className="planner-overview-year" aria-label={yearLabel}>
+          <h3 className="planner-overview-year-label">{yearLabel}</h3>
+          <div className="planner-overview-pair">
           {pair.semesters.map(s => {
-            // Weekly hours are semester placement loads (not degree credits).
-            // Include only known hours; do not hide missing data or count ghost
-            // placements in an AI preview as part of the proposed semester.
             const courses = s.courses.filter(c => c.diffMarker !== 'removed' && c.diffMarker !== 'moving')
             const known = courses.filter(c => c.weeklyHours != null)
-            const hours = known.reduce((sum, c) => sum + (c.weeklyHours ?? 0), 0)
+            const credits = known.reduce((sum, c) => sum + (c.weeklyHours ?? 0), 0)
             const partial = known.length !== courses.length
-            const load = partial && !known.length ? '—' : `${partial ? '≥' : ''}${hours}`
+            const load = partial && !known.length ? '—' : `${partial ? '≥' : ''}${credits}`
             const projected = projectedSemesterIds?.has(s.id) ?? false
             const warnings = s.warnings.length || courses.filter(c => c.hasWarnings).length
-            const statuses = [warnings ? t('אזהרות', 'Warnings') : '', projected ? t('צפי', 'Projected') : '', readOnly ? t('לצפייה', 'View only') : ''].filter(Boolean)
+            const fullLabel = semesterLabel(s.id, s.title, locale)
+            const shortLabel = fullLabel.split(' — ')[1] ?? fullLabel
             return <button key={s.id} type="button" className="planner-semester-tile"
               data-semester-tile={s.id} data-scope={scope}
               onClick={() => select({scope, id: s.id})}
-              aria-label={`${semesterLabel(s.id, s.title, locale)} · ${courses.length} ${t('קורסים', 'courses')} · ${partial ? t('שעות חלקיות', 'partial hours') : t('שעות שבועיות', 'weekly hours')} ${load}${readOnly ? ' · ' + t('לצפייה', 'View only') : ''}${projected ? ' · ' + t('צפי', 'Projected') : ''}${warnings ? ' · ' + t('אזהרות', 'Warnings') : ''}`}>
-              <strong>{semesterLabel(s.id, s.title, locale)}</strong>
-              <span className="planner-tile-meta">{courses.length} {t('קורסים', 'courses')} · {load} {t('ש״ש', 'hrs/wk')}</span>
-              <span className="planner-tile-summary">{statuses.length ? statuses.join(' · ') : courses[0] ? courseDisplayName(courses[0], locale) : t('אין קורסים', 'No courses')}</span>
+              aria-label={`${fullLabel} · ${load} ${t('נק״ז', 'credits')}${readOnly ? ' · ' + t('לצפייה', 'View only') : ''}${projected ? ' · ' + t('צפי', 'Projected') : ''}${warnings ? ' · ' + t('אזהרות', 'Warnings') : ''}`}>
+              <strong>{shortLabel}</strong>
+              <span className="planner-tile-credits">{load} {t('נק״ז', 'credits')}</span>
+              {warnings > 0 && <span className="planner-tile-warning" aria-hidden="true" />}
             </button>
           })}
-        </div>
-      )) : visiblePairs.map((pair) => {
+          </div>
+        </section>
+        )
+      }) : visiblePairs.map((pair) => {
         const band = bandByStartIndex.get(pair.start)
         return (
           <div

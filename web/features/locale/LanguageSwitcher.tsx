@@ -13,11 +13,11 @@ export default function LanguageSwitcher() {
           : t('השפה נשמרה במכשיר.', 'Language saved on this device.')
   return (
     <div className="relative inline-flex shrink-0 items-center" data-language-control>
-      <div role="group" aria-label={t('שפת הממשק', 'Interface language')} dir="ltr" className="inline-flex items-center gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-0.5">
+      <div role="group" aria-label={t('שפת הממשק', 'Interface language')} dir="ltr" className="inline-flex items-center gap-2">
         {(['he', 'en'] as const).map((choice) => (
           <button key={choice} type="button" lang={choice} dir={choice === 'he' ? 'rtl' : 'ltr'}
             aria-pressed={locale === choice} onClick={() => setLocale(choice)}
-            className={`min-h-11 min-w-11 rounded-lg px-3 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)] ${locale === choice ? 'bg-[var(--purple-strong)] text-white' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]'}`}>
+            className={locale === choice ? 'btn btn-primary' : 'btn btn-secondary'}>
             {choice === 'he' ? 'עברית' : 'English'}
           </button>
         ))}

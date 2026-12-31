@@ -745,14 +745,20 @@ test('mobile: all actual semester tiles summarize known hours and open the exact
   }
 })
 
-test('mobile tile preserves warnings alongside projected status', () => {
+test('mobile tile keeps warnings/projected in its label, year envelope, no course-name text', () => {
   const prior = window.matchMedia
   Object.defineProperty(window, 'matchMedia', { configurable: true, value: jest.fn().mockReturnValue({ matches: true }) })
   try {
     const board = vmFromPayload(BOARD)
     board.semesters[0].warnings = ['אזהרה']
     const { container } = render(<NativePlannerBoard board={board} projectedSemesterIds={new Set([board.semesters[0].id])} />)
-    expect(container.querySelector('[data-semester-tile]')).toHaveTextContent('אזהרות · צפי')
+    const tile = container.querySelector('[data-semester-tile]')!
+    expect(tile.getAttribute('aria-label')).toContain('אזהרות')
+    expect(tile.getAttribute('aria-label')).toContain('צפי')
+    expect(tile).toHaveTextContent('סמסטר א׳')
+    expect(tile).toHaveTextContent('נק״ז')
+    expect(tile.textContent).not.toContain('קורס לדוגמה')
+    expect(container.querySelector('.planner-overview-year-label')).toHaveTextContent('שנה ג׳')
   } finally {
     Object.defineProperty(window, 'matchMedia', { configurable: true, value: prior })
   }
