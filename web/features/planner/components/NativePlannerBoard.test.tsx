@@ -720,8 +720,12 @@ test('mobile: all actual semester tiles summarize known hours and open the exact
       companion={{ placement: 'before', node: <NativePlannerBoard board={early} chrome={false} readOnly onEditWindow={onEdit} /> }} />)
     const tiles = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-semester-tile]'))
     expect(tiles.map(t => t.dataset.semesterTile)).toEqual(['year_1_semester_a','year_1_semester_b','year_3_semester_a','year_3_semester_b'])
-    expect(tiles[0]).toHaveTextContent('—')
-    expect(tiles[2]).toHaveTextContent('3.5')
+    expect(tiles[0]).toHaveTextContent('— ש״ש')
+    expect(tiles[0]).toHaveAccessibleName(/שעות שבועיות אינן ידועות/)
+    expect(tiles[0]).toHaveTextContent('לצפייה')
+    expect(tiles[2]).toHaveTextContent('3.5 ש״ש')
+    expect(tiles[2]).toHaveAccessibleName(/3\.5 שעות שבועיות/)
+    expect(tiles[2]).not.toHaveTextContent('נק״ז')
     fireEvent.click(tiles[2])
     expect(screen.getByRole('region', {name:'שנה ג׳ — סמסטר א׳'})).toBeVisible()
     expect(screen.queryByRole('region', {name:'שנה ג׳ — סמסטר ב׳'})).toBeNull()
@@ -756,9 +760,31 @@ test('mobile tile keeps warnings/projected in its label, year envelope, no cours
     expect(tile.getAttribute('aria-label')).toContain('אזהרות')
     expect(tile.getAttribute('aria-label')).toContain('צפי')
     expect(tile).toHaveTextContent('סמסטר א׳')
-    expect(tile).toHaveTextContent('נק״ז')
+    expect(tile).toHaveTextContent('ש״ש')
+    expect(tile).not.toHaveTextContent('נק״ז')
+    expect(tile).toHaveTextContent('צפי')
+    expect(tile.querySelector('.planner-tile-warning')).not.toBeNull()
     expect(tile.textContent).not.toContain('קורס לדוגמה')
     expect(container.querySelector('.planner-overview-year-label')).toHaveTextContent('שנה ג׳')
+  } finally {
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: prior })
+  }
+})
+
+test('mobile mixed known and unknown placement hours are a lower bound, not credits', () => {
+  const prior = window.matchMedia
+  Object.defineProperty(window, 'matchMedia', { configurable: true, value: jest.fn().mockReturnValue({ matches: true }) })
+  try {
+    const board = vmFromPayload({ ...BOARD, semesters: [
+      { ...BOARD.semesters[0], courses: [...BOARD.semesters[0].courses, { course_id: 'U-1', name_he: 'לא ידוע', weekly_hours: null, course_type: 'mandatory', is_mandatory: true }] },
+      BOARD.semesters[1],
+    ] })
+    const { container } = render(<NativePlannerBoard board={board} />)
+    const tile = container.querySelector('[data-semester-tile="year_3_semester_a"]')!
+    expect(tile).toHaveTextContent('≥3.5 ש״ש')
+    expect(tile).toHaveAccessibleName(/לפחות 3\.5 שעות שבועיות; חלק מהשעות אינן ידועות/)
+    expect(tile).toHaveTextContent('חלקי')
+    expect(container.querySelector('[data-semester-tile="year_3_semester_b"]')).toHaveTextContent('0 ש״ש')
   } finally {
     Object.defineProperty(window, 'matchMedia', { configurable: true, value: prior })
   }

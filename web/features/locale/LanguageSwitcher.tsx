@@ -17,7 +17,7 @@ export default function LanguageSwitcher() {
         {(['he', 'en'] as const).map((choice) => (
           <button key={choice} type="button" lang={choice} dir={choice === 'he' ? 'rtl' : 'ltr'}
             aria-pressed={locale === choice} onClick={() => setLocale(choice)}
-            className={locale === choice ? 'btn btn-primary' : 'btn btn-secondary'}>
+            className={`btn language-switcher-button ${locale === choice ? 'btn-primary' : 'btn-secondary'}`}>
             {choice === 'he' ? 'עברית' : 'English'}
           </button>
         ))}

@@ -140,19 +140,25 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
           {pair.semesters.map(s => {
             const courses = s.courses.filter(c => c.diffMarker !== 'removed' && c.diffMarker !== 'moving')
             const known = courses.filter(c => c.weeklyHours != null)
-            const credits = known.reduce((sum, c) => sum + (c.weeklyHours ?? 0), 0)
+            // Weekly placement hours are not weighted degree credits.
+            const hours = known.reduce((sum, c) => sum + (c.weeklyHours ?? 0), 0)
             const partial = known.length !== courses.length
-            const load = partial && !known.length ? '—' : `${partial ? '≥' : ''}${credits}`
+            const load = partial && !known.length ? '—' : `${partial ? '≥' : ''}${hours}`
+            const accessibleLoad = partial
+              ? (known.length ? t(`לפחות ${hours} שעות שבועיות; חלק מהשעות אינן ידועות`, `At least ${hours} weekly hours; some hours are unknown`) : t('שעות שבועיות אינן ידועות', 'Weekly hours unknown'))
+              : t(`${hours} שעות שבועיות`, `${hours} weekly hours`)
             const projected = projectedSemesterIds?.has(s.id) ?? false
             const warnings = s.warnings.length || courses.filter(c => c.hasWarnings).length
             const fullLabel = semesterLabel(s.id, s.title, locale)
             const shortLabel = fullLabel.split(' — ')[1] ?? fullLabel
+            const statuses = [partial ? t('חלקי', 'Partial') : '', projected ? t('צפי', 'Projected') : '', readOnly ? t('לצפייה', 'View only') : ''].filter(Boolean)
             return <button key={s.id} type="button" className="planner-semester-tile"
               data-semester-tile={s.id} data-scope={scope}
               onClick={() => select({scope, id: s.id})}
-              aria-label={`${fullLabel} · ${load} ${t('נק״ז', 'credits')}${readOnly ? ' · ' + t('לצפייה', 'View only') : ''}${projected ? ' · ' + t('צפי', 'Projected') : ''}${warnings ? ' · ' + t('אזהרות', 'Warnings') : ''}`}>
+              aria-label={`${fullLabel} · ${accessibleLoad}${readOnly ? ' · ' + t('לצפייה', 'View only') : ''}${projected ? ' · ' + t('צפי', 'Projected') : ''}${warnings ? ' · ' + t('אזהרות', 'Warnings') : ''}`}>
               <strong>{shortLabel}</strong>
-              <span className="planner-tile-credits">{load} {t('נק״ז', 'credits')}</span>
+              <span className="planner-tile-hours">{load} {t('ש״ש', 'hrs/wk')}</span>
+              {statuses.length > 0 && <span className="planner-tile-status" aria-hidden="true">{statuses.join(' · ')}</span>}
               {warnings > 0 && <span className="planner-tile-warning" aria-hidden="true" />}
             </button>
           })}

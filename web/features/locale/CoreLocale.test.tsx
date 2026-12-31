@@ -55,6 +55,9 @@ test('language segment stays visible and independent in all palette modes, witho
   delete document.documentElement.dataset.contrast
   render(<LocaleProvider><ProductShell programId="mechanical_engineering_2027"><p>Content</p></ProductShell></LocaleProvider>)
   expect(screen.getAllByRole('button', { name: 'English' })).toHaveLength(1)
+  expect(screen.getByRole('group', { name: 'שפת הממשק' })).toHaveAttribute('dir', 'ltr')
+  expect(screen.getByRole('button', { name: 'English' })).toHaveClass('language-switcher-button')
+  expect(screen.getByRole('button', { name: 'עברית' })).toHaveClass('language-switcher-button')
   fireEvent.click(screen.getByRole('button', { name: 'English' }))
   expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('group', { name: 'Interface language' })).toHaveAttribute('dir', 'ltr')
