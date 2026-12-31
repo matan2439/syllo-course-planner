@@ -142,7 +142,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
             href={course.syllabusUrl}
             target="_blank"
             rel="noreferrer"
-            className="opacity-70 transition-[opacity,color] duration-150 hover:text-[var(--purple)] hover:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+            className="-my-2 inline-block px-1 py-2 opacity-70 transition-[opacity,color] duration-150 hover:text-[var(--purple)] hover:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
           >
             {t('סילבוס ↗', 'Syllabus ↗')}
           </a>
@@ -167,14 +167,17 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
           disabled={mutationPending}
           aria-label={t(`הסר ${courseDisplayName(course, locale)} מהלוח`, `Remove ${courseDisplayName(course, locale)} from board`)}
           onClick={() => onRemove(course.id)}
-          className="mt-2 min-h-9 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
+          // min-h-11 = 44px touch target, the phone standard used by the
+          // bottom bar/catalog notice; on touch this button (and the move
+          // chips below) is the only remove/move path — HTML5 drag is not.
+          className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
         >
           {t('הסר מהלוח', 'Remove from board')}
         </button>
       )}
       {onMove && availableMoveDestinations && availableMoveDestinations.length > 0 && (
         <details className="mt-2 text-xs">
-          <summary className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+          <summary className="cursor-pointer py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
             {t(`אפשרויות העברה עבור ${courseDisplayName(course, locale)}`, `Move options for ${courseDisplayName(course, locale)}`)}
           </summary>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -185,7 +188,7 @@ export default function CourseCard({ course, onRemove, onMove, onSelect, moveDes
                 disabled={mutationPending}
                 aria-label={t(`העבר ${courseDisplayName(course, locale)} אל ${destination.label}`, `Move ${courseDisplayName(course, locale)} to ${destination.label}`)}
                 onClick={() => onMove(course.id, destination.semesterId)}
-                className="rounded-full border border-[var(--border)] px-2.5 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border)] px-3.5 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:opacity-50"
               >
                 {destination.label}
               </button>
