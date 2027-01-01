@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import WeeklyScheduleGrid from '../schedule/components/WeeklyScheduleGrid'
 import { useLocale } from '../locale/LocaleProvider'
+import { courseDisplayName } from '../../lib/course-names'
 import { weekDayLabel } from '../locale/schedule-labels'
 import { type BiddingTimetable, timetableImport } from './timetable-import'
 import type { BiddingDraft } from '../../../shared/planner/bidding'
@@ -14,8 +15,9 @@ export default function BiddingTimetablePreview({ timetable, draft, onOpenTimeta
   const { t, locale } = useLocale()
   const [gridOpen, setGridOpen] = useState(false)
   const preview = timetable ? timetableImport(draft, timetable) : null
+  const displayName = (row: BiddingTimetable['rows'][number]) => courseDisplayName({ id: row.courseId, name: row.name }, locale)
   const blocks = (timetable?.rows ?? []).flatMap(row => row.slots.map((slot, i) => ({
-    key: `${row.courseId}:${row.groupId}:${i}`, courseId: row.courseId, courseName: row.name,
+    key: `${row.courseId}:${row.groupId}:${i}`, courseId: row.courseId, courseName: displayName(row),
     groupId: row.groupId, kind: row.kind, slot,
   })))
   return <section className="min-w-0 space-y-3 rounded-xl border border-[var(--border)] p-3" aria-label={t('מערכת השעות לבידינג', 'Timetable for bidding')}>
@@ -28,7 +30,9 @@ export default function BiddingTimetablePreview({ timetable, draft, onOpenTimeta
     {!timetable || !timetable.rows.length ? <p className="text-sm text-[var(--text-muted)]">{t('בחרו סמסטר וקבוצות במערכת השעות. הבחירות יופיעו כאן בלי להזין שוב את הקורסים.', 'Choose a semester and groups in the timetable. Your selections will appear here without re-entering courses.')}</p> : <>
       <ul className="grid gap-2 text-sm sm:grid-cols-2" aria-label={t('קבוצות שנבחרו במערכת', 'Selected timetable groups')}>
         {timetable.rows.map(row => <li className="min-w-0 rounded-lg bg-[var(--surface)] p-2" key={`${row.courseId}:${row.groupId}`}>
-          <strong>{row.name}</strong> · <bdi>{row.courseId}</bdi><br />
+          <strong>{displayName(row)}</strong> · <bdi>{row.courseId}</bdi><br />
+          {locale === 'en' && /[\u0590-\u05ff]/.test(row.name) && displayName(row) === `Course ${row.courseId}` &&
+            <div className="text-xs text-[var(--text-muted)]">{t('שם מקורי', 'Original name')}: <bdi dir="rtl">{row.name}</bdi></div>}
           {t('קבוצה', 'Group')} <bdi>{row.group}</bdi> · {row.slots.map(slot => `${weekDayLabel(slot.day, locale)} ${slot.start}–${slot.end}`).join(', ')}
           {row.sourceYear !== timetable.term.year && <p className="text-xs text-amber-700 dark:text-amber-300">{t('שנת המקור אינה תואמת — לא תועתק לטיוטה.', 'Source year does not match — not imported.')}</p>}
         </li>)}
