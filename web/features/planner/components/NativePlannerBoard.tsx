@@ -272,7 +272,7 @@ export default function NativePlannerBoard({ board, legendCategories = [], onRem
             disabled={mutationPending}
             aria-label={t('הוספת סמסטר', 'Add semester')}
             title={t('הוספת סמסטר אחרי האחרון — למי שמאריך את התואר', 'Add a semester after the last one — for longer degrees')}
-            className="grid h-9 w-9 place-items-center rounded-lg border-2 border-dashed border-[var(--border)] text-lg font-bold text-[var(--text-muted)] hover:border-[var(--purple)] hover:text-[var(--text)] disabled:opacity-50"
+            className="grid h-11 w-11 place-items-center rounded-lg border-2 border-dashed border-[var(--border)] text-lg font-bold text-[var(--text-muted)] hover:border-[var(--purple)] hover:text-[var(--text)] disabled:opacity-50"
           >
             +
           </button>

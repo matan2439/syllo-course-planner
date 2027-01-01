@@ -637,7 +637,11 @@ test('added semesters: the board offers adding one, and removal only where allow
   const board = vmFromPayload({ ...BOARD, semesters: [...BOARD.semesters, { semester_id: 'year_4_semester_a', courses: [] }] })
   render(<NativePlannerBoard board={board} onAddSemester={onAdd}
     removableSemesterIds={new Set(['year_4_semester_a'])} onRemoveSemester={onRemoveSemester} />)
-  fireEvent.click(screen.getByRole('button', { name: /הוספת סמסטר/ }))
+  const addSemester = screen.getByRole('button', { name: /הוספת סמסטר/ })
+  // 44px touch target, like the other planner controls on mobile.
+  expect(addSemester.className).toContain('h-11')
+  expect(addSemester.className).toContain('w-11')
+  fireEvent.click(addSemester)
   expect(onAdd).toHaveBeenCalledTimes(1)
   // Only the empty added column offers removal; the board's own empty column does not.
   const remove = screen.getAllByRole('button', { name: /^הסרת / })
