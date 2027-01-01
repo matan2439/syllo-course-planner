@@ -6,7 +6,8 @@ the resolved offering are read through one program's ``tcid``, so they are kept 
 
     course_id -> {"ims": {...}, "programs": {tcid: {"program": {...} | None,
                                                    "timetable": [...] | None,
-                                                   "offering": {...}}}}
+                                                   "offering": {...},
+                                                   "enrollment_evidence": {...} | None}}}
 
 Readers work on one program's flat view (``program_view``):
 
@@ -19,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OFFICIAL_DIR = ROOT / "data" / "official"
-PROGRAM_SCOPED = ("program", "timetable", "offering")
+PROGRAM_SCOPED = ("program", "timetable", "offering", "enrollment_evidence")
 
 
 def facts_path(year: int, official_dir: Path | None = None) -> Path:
