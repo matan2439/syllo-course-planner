@@ -173,6 +173,23 @@ describe('UnifiedCourseRepository', () => {
     expect(buttons[1]).not.toHaveAttribute('data-preferred-destination')
   })
 
+  test('catalog card controls are 44px touch targets (no drag on touch)', () => {
+    render(<UnifiedCourseRepository repo={repo} selectedCourseIds={[]} semesterDestinations={semesterDestinations} onRequestAdd={jest.fn()} />)
+    // min-h-11 = 44px, the standard placed-course cards already use.
+    const star = screen.getByRole('button', { name: 'שמירת תכן תרמי מתקדם במועדפים' })
+    expect(star.className).toContain('min-h-11')
+    expect(star.className).toContain('min-w-11')
+    expect(screen.getByRole('button', { name: 'פרטים על תכן תרמי מתקדם' }).className).toContain('min-h-11')
+    const summary = screen.getAllByText('הוסף לסמסטר…')[0]
+    expect(summary.tagName).toBe('SUMMARY')
+    expect(summary.className).toContain('min-h-11')
+    for (const destination of screen.getAllByRole('button', { name: /הוסף את תכן תרמי מתקדם אל/ })) {
+      expect(destination.className).toContain('min-h-11')
+    }
+    const compare = screen.getByRole('checkbox', { name: 'השוואת תכן תרמי מתקדם' })
+    expect(compare.closest('label')?.className).toContain('min-h-11')
+  })
+
   test('writes a typed repository drag payload with offered semester restrictions', () => {
     const transfer = {
       values: new Map<string, string>(),
