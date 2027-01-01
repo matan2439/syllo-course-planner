@@ -235,7 +235,7 @@ export default function UnifiedCourseRepository({
                   <div>
                     <div className="flex items-start justify-between gap-2">
                     <h4 className="text-sm font-semibold leading-6">{course.isPlaceholder ? t(course.name, `Shaar Ruach course — not chosen yet (placeholder ${(course.name.match(/\d+/) ?? [''])[0]})`) : courseDisplayName(course, locale)}</h4>
-                    <button type="button" disabled={authLoading} aria-pressed={favorites.includes(course.id)} aria-label={favorites.includes(course.id) ? t(`הסרת ${courseDisplayName(course, locale)} מהמועדפים`, `Remove ${courseDisplayName(course, locale)} from favorites`) : t(`שמירת ${courseDisplayName(course, locale)} במועדפים`, `Save ${courseDisplayName(course, locale)} to favorites`)} onClick={() => toggleFavorite(course.id)} className="shrink-0 rounded-md px-1.5 py-0.5 text-lg leading-6 text-[var(--text-muted)] aria-pressed:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{favorites.includes(course.id) ? '★' : '☆'}</button>
+                    <button type="button" disabled={authLoading} aria-pressed={favorites.includes(course.id)} aria-label={favorites.includes(course.id) ? t(`הסרת ${courseDisplayName(course, locale)} מהמועדפים`, `Remove ${courseDisplayName(course, locale)} from favorites`) : t(`שמירת ${courseDisplayName(course, locale)} במועדפים`, `Save ${courseDisplayName(course, locale)} to favorites`)} onClick={() => toggleFavorite(course.id)} className="-my-2 -me-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-lg leading-6 text-[var(--text-muted)] aria-pressed:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">{favorites.includes(course.id) ? '★' : '☆'}</button>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {course.weeklyHours != null && <Badge>{course.weeklyHours} {t('ש״ש', 'weekly hrs')}</Badge>}
@@ -251,6 +251,8 @@ export default function UnifiedCourseRepository({
                     </div>
                     <div className="mt-2"><RepositoryCourseEvidence course={course} /></div>
                   </div>
+                  {/* min-h-11 = 44px touch targets (same standard as placed-course cards):
+                      on touch there is no drag, these controls are the only add path. */}
                   <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-2.5">
                     {draggable && (
                       <span
@@ -267,14 +269,14 @@ export default function UnifiedCourseRepository({
                       type="button"
                       aria-label={t(`פרטים על ${courseDisplayName(course, locale)}`, `Details about ${courseDisplayName(course, locale)}`)}
                       onClick={() => showDetails(course, categoryTitle(category.id, category.title, locale))}
-                      className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                     >
                       {t('פרטים', 'Details')}
                     </button>
                     {!active ? (
                       <button type="button" onClick={onSwitchToCompanion} disabled={!onSwitchToCompanion}
                         aria-label={t(`עברו לשנים המתאימות לקורס ${courseDisplayName(course, locale)}`, `Switch to the appropriate years for ${courseDisplayName(course, locale)}`)}
-                        className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+                        className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
                         {t(`מעבר לשנים ${companionYearsLabel ?? ''}`, `Switch to ${companionYearsLabel ?? 'other years'}`)}
                       </button>
                     ) : onBoard ? (
@@ -282,13 +284,13 @@ export default function UnifiedCourseRepository({
                         type="button"
                         disabled
                         aria-label={t(`${courseDisplayName(course, locale)} כבר נמצא בלוח`, `${courseDisplayName(course, locale)} is already on the board`)}
-                        className="rounded-full bg-[var(--purple-strong)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--purple-strong)] px-3.5 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {t('כבר בלוח', 'On board')}
                       </button>
                     ) : destinations.length > 0 ? (
                       <details className="relative">
-                        <summary className="cursor-pointer list-none rounded-full bg-[var(--purple-strong)] px-3 py-1.5 text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]">
+                        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full bg-[var(--purple-strong)] px-3.5 py-1.5 text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]">
                           {t('הוסף לסמסטר…', 'Add to semester…')}
                         </summary>
                         <div className="mt-2 flex flex-col gap-1">
@@ -300,8 +302,8 @@ export default function UnifiedCourseRepository({
                               onClick={() => onRequestAdd(course.id, destination.id)}
                               data-preferred-destination={destination.id === preferredSemesterId || undefined}
                               className={destination.id === preferredSemesterId
-                                ? "rounded-lg border border-[var(--purple)] bg-[var(--purple-strong)] px-2 py-1.5 text-start text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
-                                : "rounded-lg border border-[var(--border)] px-2 py-1.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"}
+                                ? "flex min-h-11 items-center rounded-lg border border-[var(--purple)] bg-[var(--purple-strong)] px-2.5 py-1.5 text-start text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                                : "flex min-h-11 items-center rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]"}
                             >
                               {destination.label}
                             </button>
@@ -313,7 +315,7 @@ export default function UnifiedCourseRepository({
                         {noSemesterLabel(course)}
                       </span>
                     )}
-                    <label className="ms-auto flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]"><input type="checkbox" className="accent-[var(--purple-strong)]" aria-label={t(`השוואת ${courseDisplayName(course, locale)}`, `Compare ${courseDisplayName(course, locale)}`)} checked={compareIds.includes(course.id)} disabled={!compareIds.includes(course.id) && compareIds.length >= 4} onChange={() => setComparison({ scope, ids: compareIds.includes(course.id) ? compareIds.filter((id) => id !== course.id) : [...compareIds, course.id] })} />{t('השוואה', 'Compare')}</label>
+                    <label className="ms-auto flex min-h-11 cursor-pointer items-center gap-1.5 px-1 text-[11px] text-[var(--text-muted)]"><input type="checkbox" className="h-5 w-5 shrink-0 accent-[var(--purple-strong)]" aria-label={t(`השוואת ${courseDisplayName(course, locale)}`, `Compare ${courseDisplayName(course, locale)}`)} checked={compareIds.includes(course.id)} disabled={!compareIds.includes(course.id) && compareIds.length >= 4} onChange={() => setComparison({ scope, ids: compareIds.includes(course.id) ? compareIds.filter((id) => id !== course.id) : [...compareIds, course.id] })} />{t('השוואה', 'Compare')}</label>
                   </div>
                 </Card>
                 </div>
