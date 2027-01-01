@@ -34,6 +34,7 @@ row/timetable never replaces a fact the snapshot already holds.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -47,8 +48,9 @@ from app.parsing.course_search_parser import parse_course_search_result  # noqa:
 from app.scraping.tau_client import build_course_search_url, fetch_url  # noqa: E402
 from app.scraping.tau_program_scraper import fetch_program_data, fetch_schedule_data  # noqa: E402
 
-from app.degrees.facts import facts_path, load_stored, program_view  # noqa: E402
+from app.degrees.facts import PROGRAM_SCOPED, facts_path, load_stored, program_view  # noqa: E402
 from app.degrees.registry import ProgramEntry, get_program  # noqa: E402
+from app.parsing.tau_enrollment_evidence import source_offering  # noqa: E402
 
 # Nothing here resolves a program at import: every reader takes the program's ProgramEntry
 # (or its tcid). The CLI default program lives only in main().
@@ -189,6 +191,14 @@ def timetable_semesters(kurs: dict) -> list[str]:
     return sorted(out)
 
 
+class TimetableProjection(dict):
+    """Legacy course -> A/B mapping with additive evidence from the same response."""
+
+    def __init__(self, offered, evidence):
+        super().__init__(offered)
+        self.enrollment_evidence = evidence
+
+
 def read_timetable(year: int, offline: bool, live: bool, tcid: str) -> dict[str, list[str]]:
     """course_id -> offered semesters from the program's official timetable."""
     cache = ROOT / "data" / "raw_html" / f"tau_schedule_{tcid}_{year}.json"
@@ -199,9 +209,13 @@ def read_timetable(year: int, offline: bool, live: bool, tcid: str) -> dict[str,
         body = json.loads(body)
 
     out: dict[str, list[str]] = {}
+    rows: dict[str, list[dict]] = {}
 
     def walk(node: dict) -> None:
         for k in node.get("kurs") or []:
+            raw_id = k.get("kursshow") or k.get("kursid") or ""
+            if isinstance(raw_id, str) and re.fullmatch(r"\d{4}-?\d{4}", raw_id):
+                rows.setdefault(dashed(raw_id), []).append(k)
             sems = timetable_semesters(k)
             if sems:
                 cid = dashed(k.get("kursshow") or k.get("kursid") or "")
@@ -214,7 +228,13 @@ def read_timetable(year: int, offline: bool, live: bool, tcid: str) -> dict[str,
     if not out:
         raise RuntimeError(f"ydmaarechet returned no timetable for tcid={tcid} shana={year} "
                            f"(fetch failed or empty): refusing to write degraded facts")
-    return out
+    # A hash of the decoded response, not a fresh-fetch timestamp (it may be cached).
+    digest = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False,
+                                       separators=(",", ":")).encode("utf-8")).hexdigest()
+    evidence = {cid: {**source_offering(observations, tcid=str(tcid), year=year, course_id=cid),
+                      "response_sha256": digest}
+                for cid, observations in rows.items()}
+    return TimetableProjection(out, evidence)
 
 
 def resolve_offering(ims: dict, timetable: list[str] | None, year: int, tcid: str) -> dict:
@@ -263,6 +283,11 @@ def official_facts(course_ids: list[str], year: int, offline: bool, live: bool, 
         facts[cid] = {"ims": ims, "program": program.get(cid), "timetable": timetable.get(cid),
                       "offering": resolve_offering(ims, timetable.get(cid), year, tcid),
                       SOURCES_READ: sources_read}
+        evidence = getattr(timetable, "enrollment_evidence", None)
+        if evidence is not None and (cid in evidence or cid not in timetable):
+            # A successful source read establishes explicit absence; no-cache or
+            # legacy/mock readers provide no evidence and must not erase old facts.
+            facts[cid]["enrollment_evidence"] = evidence.get(cid)
     return facts
 
 
@@ -532,12 +557,20 @@ def merge_fact(old: dict | None, new: dict, year: int, tcid: str) -> dict:
         ims = {**ims, "syllabus_assessment_he": old["ims"]["syllabus_assessment_he"]}
     keep = lambda k: new[k] if new[k] is not None or authoritative else old.get(k)  # noqa: E731
     program, timetable = keep("program"), keep("timetable")
+    # An older caller or missing cache must not erase evidence. Present but
+    # conflicting observations are kept as needs_review rather than claiming
+    # the previous snapshot is current. Explicit absence needs a full read.
+    if "enrollment_evidence" not in new or (new["enrollment_evidence"] is None and not authoritative):
+        if "enrollment_evidence" in old:
+            new["enrollment_evidence"] = old["enrollment_evidence"]
+        else:
+            new.pop("enrollment_evidence", None)
     if ims is new["ims"] and program is new["program"] and timetable is new["timetable"]:
         return new
     offering = resolve_offering(ims, timetable, year, tcid)
     if offering["status"] == "unknown" and old.get("offering"):
         offering = old["offering"]
-    return {"ims": ims, "program": program, "timetable": timetable, "offering": offering}
+    return {**new, "ims": ims, "program": program, "timetable": timetable, "offering": offering}
 
 
 def write_facts(facts: dict, year: int, tcid: str, path: Path | None = None,
@@ -558,7 +591,7 @@ def write_facts(facts: dict, year: int, tcid: str, path: Path | None = None,
         fact = merge_fact(old, new, year, tcid)
         entry = stored.setdefault(cid, {"ims": None, "programs": {}})
         entry["ims"] = fact["ims"]
-        entry.setdefault("programs", {})[tcid] = {k: fact[k] for k in ("program", "timetable", "offering")}
+        entry.setdefault("programs", {})[tcid] = {k: fact[k] for k in PROGRAM_SCOPED if k in fact}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(stored, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
     return path
