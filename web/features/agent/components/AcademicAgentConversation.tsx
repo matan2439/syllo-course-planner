@@ -379,7 +379,7 @@ export default function AcademicAgentConversation({
         </div>
         {transcript.length > 0 && (
           <button type="button" onClick={restartConversation} disabled={pending}
-            className="rounded-full px-3 py-1 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--purple)]/10 hover:text-[var(--purple)] disabled:opacity-50">
+            className="inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--purple)]/10 hover:text-[var(--purple)] disabled:opacity-50">
             {t('＋ שיחה חדשה', '＋ New conversation')}
           </button>
         )}
@@ -433,7 +433,7 @@ export default function AcademicAgentConversation({
             {/* Light intake by default: one prominent skip straight to building.
                 The exact phrase is what the server instructions map to intake_skip. */}
             <button type="button" disabled={blocked} onClick={() => void submit(t('רק תבנה לי תוכנית', 'Just build the plan'))}
-              className="rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+              className="inline-flex min-h-11 items-center rounded-full bg-[var(--purple-strong)] px-5 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
               {t('רק תבנה לי תוכנית', 'Just build me a plan')}
             </button>
             <div className="flex flex-wrap justify-center gap-2">
@@ -444,7 +444,7 @@ export default function AcademicAgentConversation({
                 { he: 'אילו קורסי בחירה בבקרה ורובוטיקה יש?', en: 'What electives are there in control and robotics?' },
               ].map((prompt) => (
                 <button key={prompt.he} type="button" disabled={blocked} onClick={() => void submit(t(prompt.he, prompt.en))}
-                  className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] disabled:opacity-50">
+                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] disabled:opacity-50">
                   {t(prompt.he, prompt.en)}
                 </button>
               ))}
@@ -492,7 +492,7 @@ export default function AcademicAgentConversation({
                 <div role="group" aria-label={t('הצגה על המסך', 'Show on screen')} className="flex flex-wrap gap-1.5">
                   {turnMeta[index].highlights!.map((item) => (
                     <button key={item.target} type="button" onClick={() => void highlightElement(item.target)}
-                      className="max-w-full truncate rounded-full border border-[var(--purple)]/50 px-3 py-1 text-xs text-[var(--purple-strong)] transition-colors hover:bg-[var(--purple)]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
+                      className="min-h-11 max-w-full truncate rounded-full border border-[var(--purple)]/50 px-3 py-1 text-xs text-[var(--purple-strong)] transition-colors hover:bg-[var(--purple)]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]">
                       <span aria-hidden="true">◎ </span>{t(`הצג במסך: ${item.label_he}`, `Show on screen: ${item.label_he}`)}
                     </button>
                   ))}
@@ -569,7 +569,7 @@ export default function AcademicAgentConversation({
                       onCurrentDegreeYearChange?.(year)
                       void submit(DEGREE_YEAR_LABELS[year], undefined, { degreeYear: year })
                     }}
-                    className="rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {t(DEGREE_YEAR_LABELS[year], `Year ${year}`)}
                   </button>
@@ -590,7 +590,7 @@ export default function AcademicAgentConversation({
                             : event.answer_type === 'number' ? Number(option) : option,
                         }
                       : undefined)}
-                    className="rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center rounded-full border border-[var(--purple)]/50 px-3.5 py-1.5 text-sm transition-colors hover:bg-[var(--purple)]/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <bdi dir="auto">{option}</bdi>
                   </button>
@@ -638,7 +638,7 @@ export default function AcademicAgentConversation({
             className="max-h-40 min-h-[1.5rem] flex-1 resize-none bg-transparent text-sm leading-6 outline-none placeholder:text-[var(--text-muted)]"
           />
           <button type="submit" aria-label={t('שלח לעוזר', 'Send to assistant')} disabled={blocked || !draft.trim()}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--purple-strong)] text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--purple-strong)] text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
             <span aria-hidden="true" className="text-base leading-none">↑</span>
           </button>
         </div>
@@ -646,13 +646,13 @@ export default function AcademicAgentConversation({
           <div className="mt-2 flex flex-wrap justify-end gap-2">
             {canOfferBuild && (
               <button type="button" disabled={blocked} onClick={() => void submit('בנה לי חלופות חוקיות')}
-                className="rounded-full border border-[var(--purple)]/60 px-4 py-1.5 text-xs font-semibold text-[var(--purple)] hover:bg-[var(--purple)]/10 disabled:opacity-50">
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--purple)]/60 px-4 py-1.5 text-xs font-semibold text-[var(--purple)] hover:bg-[var(--purple)]/10 disabled:opacity-50">
                 {t('בנה חלופות', 'Build alternatives')}
               </button>
             )}
             {contextConflict && (
               <button type="button" onClick={restartConversation}
-                className="rounded-full border border-red-500/40 px-4 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300">
+                className="inline-flex min-h-11 items-center rounded-full border border-red-500/40 px-4 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300">
                 {t('התחל שיחה חדשה', 'Start a new conversation')}
               </button>
             )}

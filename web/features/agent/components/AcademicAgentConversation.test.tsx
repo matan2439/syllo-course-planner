@@ -20,6 +20,45 @@ test('light intake: "רק תבנה לי תוכנית" is the prominent first act
   expect(send.mock.calls[0][0].transcript).toEqual([{ role: 'user', text: 'רק תבנה לי תוכנית' }])
 })
 
+test('assistant drawer controls are 44px touch targets on mobile', async () => {
+  const sendConversation = jest.fn()
+    .mockResolvedValueOnce({
+      outcome: 'conversation',
+      message_he: 'כדי להתאים את החלופה, מה חשוב יותר?',
+      next_action: 'ask',
+      events: [{
+        type: 'clarification',
+        question_he: 'מה חשוב יותר בסמסטר הקרוב?',
+        options_he: ['שבוע קל יותר', 'לסיים מוקדם יותר'],
+      }],
+    } satisfies ConversationResponse)
+    .mockResolvedValueOnce({
+      outcome: 'conversation',
+      message_he: 'יש לי מספיק מידע כדי להכין חלופות.',
+      next_action: 'offer_build',
+      events: [],
+    } satisfies ConversationResponse)
+  render(<AcademicAgentConversation {...requestContext} sendConversationFn={sendConversation} />)
+
+  // Composer send button: 44x44, not 32x32.
+  const sendButton = screen.getByRole('button', { name: 'שלח לעוזר' })
+  expect(sendButton.className).toContain('h-11')
+  expect(sendButton.className).toContain('w-11')
+  // Empty-state primary action and starter prompt chips.
+  expect(screen.getByRole('button', { name: 'רק תבנה לי תוכנית' }).className).toContain('min-h-11')
+  expect(screen.getByRole('button', { name: 'מה עוד חסר לי כדי לסיים את התואר?' }).className).toContain('min-h-11')
+
+  fireEvent.change(screen.getByRole('textbox', { name: 'הודעה לעוזר האקדמי' }), { target: { value: 'אני מתלבט' } })
+  fireEvent.click(sendButton)
+  // Header new-conversation button and clarification option chips.
+  expect((await screen.findByRole('button', { name: /שיחה חדשה/ })).className).toContain('min-h-11')
+  const option = await screen.findByRole('button', { name: 'שבוע קל יותר' })
+  expect(option.className).toContain('min-h-11')
+
+  fireEvent.click(option)
+  expect((await screen.findByRole('button', { name: 'בנה חלופות' })).className).toContain('min-h-11')
+})
+
 test('an edited academic context retires an old Build offer without losing the transcript', async () => {
   let finish!: (response: ConversationResponse) => void
   const send = () => new Promise<ConversationResponse>((resolve) => { finish = resolve })
