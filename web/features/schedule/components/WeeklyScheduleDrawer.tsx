@@ -28,7 +28,7 @@ import type {
 import { useLocale, type Locale } from '../../locale/LocaleProvider'
 import { courseDisplayName } from '../../../lib/course-names'
 import { semesterLabel } from '../../locale/semester-label'
-import { weekDayLabel, teachingLabel } from '../../locale/schedule-labels'
+import { weekDayLabel, teachingLabel, sourceMeetingLabel } from '../../locale/schedule-labels'
 import type { BiddingTimetable } from '../../bidding/timetable-import'
 
 interface SemesterCourses {
@@ -421,7 +421,9 @@ export default function WeeklyScheduleDrawer({
     name: courseDisplayName({ id: courseId, name }, locale),
     mode: teachingLabel(group.teachingMode || group.kind, locale),
     group: groupLabel(group),
+    groupId: group.groupId,
     times: group.slots.map((slot) => `${weekDayLabel(slot.day, locale)} ${slot.start}–${slot.end}`).join(', '),
+    displayTimes: sourceMeetingLabel(group.slots, locale),
   }))
   const copyBiddingList = () => {
     const text = biddingRows.map((row) => `${row.courseId} ${row.name} · ${row.mode} · ${t('קבוצה', 'Group')} ${row.group} · ${row.times}`).join('\n')
@@ -481,8 +483,8 @@ export default function WeeklyScheduleDrawer({
                     <tr key={row.key}>
                       <td><span dir="ltr">{row.courseId}</span> {row.name}</td>
                       <td>{row.mode}</td>
-                      <td>{row.group}</td>
-                      <td>{row.times}</td>
+                      <td><bdi>{row.group}</bdi>{row.groupId && row.groupId !== row.group && <> · {t('מס׳ מקור', 'Source ID')} <bdi>{row.groupId}</bdi></>}</td>
+                      <td>{row.displayTimes}</td>
                     </tr>
                   ))}
                 </tbody>
