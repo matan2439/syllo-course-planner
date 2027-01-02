@@ -4,7 +4,7 @@ import { useState } from 'react'
 import WeeklyScheduleGrid from '../schedule/components/WeeklyScheduleGrid'
 import { useLocale } from '../locale/LocaleProvider'
 import { courseDisplayName } from '../../lib/course-names'
-import { weekDayLabel } from '../locale/schedule-labels'
+import { sourceMeetingLabel } from '../locale/schedule-labels'
 import { type BiddingTimetable, timetableImport } from './timetable-import'
 import type { BiddingDraft } from '../../../shared/planner/bidding'
 
@@ -33,7 +33,7 @@ export default function BiddingTimetablePreview({ timetable, draft, onOpenTimeta
           <strong>{displayName(row)}</strong> · <bdi>{row.courseId}</bdi><br />
           {locale === 'en' && /[\u0590-\u05ff]/.test(row.name) && displayName(row) === `Course ${row.courseId}` &&
             <div className="text-xs text-[var(--text-muted)]">{t('שם מקורי', 'Original name')}: <bdi dir="rtl">{row.name}</bdi></div>}
-          {t('קבוצה', 'Group')} <bdi>{row.group}</bdi> · {row.slots.map(slot => `${weekDayLabel(slot.day, locale)} ${slot.start}–${slot.end}`).join(', ')}
+          {t('קבוצה', 'Group')} <bdi>{row.group}</bdi>{row.groupId && row.groupId !== row.group && <> · {t('מס׳ מקור', 'Source ID')} <bdi>{row.groupId}</bdi></>} · {sourceMeetingLabel(row.slots, locale)}
           {row.sourceYear !== timetable.term.year && <p className="text-xs text-amber-700 dark:text-amber-300">{t('שנת המקור אינה תואמת — לא תועתק לטיוטה.', 'Source year does not match — not imported.')}</p>}
         </li>)}
       </ul>

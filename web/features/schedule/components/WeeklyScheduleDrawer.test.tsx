@@ -331,12 +331,47 @@ test('same havura/time options expose distinct source group IDs and rooms withou
     rows: [expect.objectContaining({ courseId: '0542-1510', groupId: '07', group: 'E' })],
   })))
   expect(first).toBeChecked()
+  const bidding = screen.getByRole('region', { name: 'רשימה לבידינג' })
+  expect(bidding).toHaveTextContent('E · מס׳ מקור 07')
   fireEvent.click(second)
   await waitFor(() => expect(onBiddingTimetableChange).toHaveBeenLastCalledWith(expect.objectContaining({
     rows: [expect.objectContaining({ courseId: '0542-1510', groupId: '11', group: 'E' })],
   })))
   expect(second).toBeChecked()
   expect(first).not.toBeChecked()
+  expect(bidding).toHaveTextContent('E · מס׳ מקור 11')
+  expect(bidding).not.toHaveTextContent('E · מס׳ מקור 07')
+  const descriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  const writeText = jest.fn().mockResolvedValue(undefined)
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'העתק' }))
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('0542-1510 גרפיקה הנדסית · מעבדה · קבוצה E · א 12:00–14:00'))
+    expect(await screen.findByRole('button', { name: 'הועתק' })).toBeInTheDocument()
+  } finally {
+    if (descriptor) Object.defineProperty(navigator, 'clipboard', descriptor)
+    else Reflect.deleteProperty(navigator, 'clipboard')
+  }
+})
+
+test('weekly bidding table labels the source placeholder without changing raw copy', async () => {
+  const group = { ...groupsResponse().courses[0].groups[0], slots: [{ day: '---', start: '---', end: '---' }] }
+  const fetchScheduleGroupsFn = jest.fn().mockResolvedValue(groupsResponse({ courses: [{ ...groupsResponse().courses[0], groups: [group] }] }))
+  renderDrawer({ fetchScheduleGroupsFn })
+  const bidding = await screen.findByRole('region', { name: 'רשימה לבידינג' })
+  expect(bidding).toHaveTextContent('A · מס׳ מקור 01')
+  expect(bidding).toHaveTextContent('אין שעת מפגש במקור')
+  const descriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  const writeText = jest.fn().mockResolvedValue(undefined)
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'העתק' }))
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('0542-2400 תכן מכני (1) · שיעור ותרגיל · קבוצה A · --- ---–---'))
+    expect(await screen.findByRole('button', { name: 'הועתק' })).toBeInTheDocument()
+  } finally {
+    if (descriptor) Object.defineProperty(navigator, 'clipboard', descriptor)
+    else Reflect.deleteProperty(navigator, 'clipboard')
+  }
 })
 
 test('official dates reach the bidding view even when the separate bid-it lookup fails', async () => {
