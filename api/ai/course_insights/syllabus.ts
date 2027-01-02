@@ -13,7 +13,7 @@ import {
 import type { CourseInsightConfig } from './config';
 import type { HttpFetcher } from './http';
 import { TtlCache } from './http';
-import type { AssessmentScope, BoardSyllabus, CourseSyllabus, LiveSyllabus } from './types';
+import type { AssessmentScope, BoardSyllabus, CourseSyllabus, LiveSyllabus, TeachingScope } from './types';
 
 export type { BoardSyllabus, CourseSyllabus, LiveSyllabus } from './types';
 
@@ -50,6 +50,45 @@ function verifiedAssessmentScope(raw: any, url: string | null): AssessmentScope 
   return { academic_year: scope.academic_year, semester: scope.semester, group: scope.group }
 }
 
+/** Accept an explicitly reviewed source record only at the matching board section.
+ * The PDF filename may be shared (k00) across groups: the verified linking section
+ * URL supplies group identity. Never mine a topic exclusion from generic prose. */
+function verifiedTeachingScope(scope: any, courseId: string, url: string | null): TeachingScope | null {
+  if (!scope || !url || scope.section_url !== url ||
+      !/^\d{4}-\d{4}$/.test(courseId) ||
+      scope.course_id !== courseId || !Number.isInteger(scope.academic_year) ||
+      scope.academic_year < 2000 || !['A', 'B'].includes(scope.semester) ||
+      typeof scope.group !== 'string' || !/^\d{2}$/.test(scope.group) ||
+      !Number.isInteger(scope.page) || scope.page < 1) return null
+  const topics = (value: unknown): string[] | null =>
+    Array.isArray(value) && value.length <= 20 &&
+    value.every(v => typeof v === 'string' && v.trim() && v.length <= 160)
+      ? [...new Set(value.map(v => v.trim()))] : null
+  const excluded = topics(scope.excluded_topics_he), reduced = topics(scope.reduced_topics_he)
+  if (!excluded || !reduced || (!excluded.length && !reduced.length) ||
+      excluded.some(v => reduced.includes(v))) return null
+  try {
+    const section = new URL(url), doc = new URL(scope.document_url)
+    const key = courseId.replace('-', '')
+    if (section.origin !== 'https://ims.tau.ac.il' ||
+        section.pathname.toLowerCase() !== '/tal/syllabus/syllabus_l.aspx' ||
+        section.searchParams.get('course') !== key + scope.group ||
+        section.searchParams.get('year') !== String(scope.academic_year) ||
+        doc.origin !== section.origin ||
+        doc.pathname.toLowerCase() !== '/tal/scans/syllabus_download.aspx' ||
+        doc.searchParams.get('kurs') !== key ||
+        !new RegExp('^kr_syllabus_s' + scope.academic_year +
+          (scope.semester === 'A' ? '1' : '2') + '_k(?:00|' + scope.group + ')_v[0-9]+\\.pdf$')
+          .test(doc.searchParams.get('syllabus') ?? '') ||
+        doc.hash !== '#page=' + scope.page) return null
+  } catch { return null }
+  return { course_id: scope.course_id, academic_year: scope.academic_year,
+    semester: scope.semester, group: scope.group, section_url: url,
+    document_url: scope.document_url, page: scope.page,
+    excluded_topics_he: excluded, reduced_topics_he: reduced, exam_scope_status: 'unknown',
+    interpretation: 'For this exact source section (not proof that the student is in that group or term), explicit teaching exclusions override the generic outline. Reduced topics have unspecified coverage; do not infer which subtopics were omitted. Teaching scope is not an exam announcement; verify current exam instructions before making claims about examination coverage.' }
+}
+
 export function boardSyllabusOf(raw: any): BoardSyllabus {
   const url = text(raw?.syllabus_url) ?? text(raw?.syllabus_source_url)
   const scope = verifiedAssessmentScope(raw, url)
@@ -80,9 +119,20 @@ function urlParts(url: string): { course: string; year: number } | null {
 export class SyllabusReader {
   private readonly cache = new TtlCache<{ live: LiveSyllabus | null; reason: string | null }>();
 
-  constructor(private readonly fetcher: HttpFetcher, private readonly config: CourseInsightConfig['syllabus']) {}
+  constructor(private readonly fetcher: HttpFetcher, private readonly config: CourseInsightConfig['syllabus'],
+    /** Server-owned reviewed evidence only; never populated from a request or a board. */
+    private readonly reviewedTeachingEvidence: readonly unknown[] = []) {}
 
   async read(courseId: string, board: BoardSyllabus): Promise<CourseSyllabus> {
+    // A board field cannot mint trusted evidence, even if its URL and identity
+    // look valid. Admit only an explicitly reviewed server-side record.
+    const { teaching_scope: _discard, ...unscoped } = board;
+    board = unscoped;
+    const reviewed = this.reviewedTeachingEvidence
+      .map(record => verifiedTeachingScope(record, courseId, board.url))
+      .filter((record): record is TeachingScope => record !== null);
+    // Multiple competing reviewed records for one section need review.
+    if (reviewed.length === 1) board = { ...board, teaching_scope: reviewed[0] };
     const parts = board.url ? urlParts(board.url) : null;
     if (!this.config.enabled || !board.url || !parts) {
       return {

@@ -304,3 +304,48 @@ test('the provider merges every enabled source for a board course id', async () 
   const summary = await provider.grades('0542-4010')
   expect(summary.terms.map((t) => `${t.year}${t.term}`)).toEqual(['2026a', '2021a', '2017a'])
 })
+
+// Reduced, manually verified official TAU section/PDF evidence (Jan 1 2027), not a live fetch.
+// The generic description includes springs. PDF p2 explicitly excludes springs/rivets
+// from teaching, and reduces unspecified clutch/transmission/bolt coverage.
+test('reviewed PDF teaching exception follows exact offering through SyllabusReader, never exam scope', async () => {
+  const url = 'https://ims.tau.ac.il/Tal/Syllabus/Syllabus_L.aspx?course=0542240001&year=2026'
+  const document = 'https://ims.tau.ac.il/Tal/Scans/Syllabus_Download.aspx?dt=01012027145953&kurs=05422400&syllabus=kr_syllabus_s20261_k00_v00.pdf#page=2'
+  const scope = { course_id: '0542-2400', academic_year: 2026, semester: 'A', group: '01',
+    section_url: url, document_url: document, page: 2,
+    excluded_topics_he: ['קפיצים', 'מסמרות'], reduced_topics_he: ['מצמדים', 'ממסרות מכניות', 'ברגים'] }
+  const raw = { course_id: scope.course_id, syllabus_url: url, syllabus_source_url: url,
+    syllabus_summary_he: 'תוכן הקורס הכללי כולל לימוד קפיצים לצד שיטות תכן מכני וממסרות מכניות.',
+    syllabus_topics_he: ['קפיצים', 'ברגים'], syllabus_teaching_scope: scope }
+  const fetcher = jest.fn()
+  const offline = { enabled: false, lookback_years: 0, ttl_seconds: 1, timeout_ms: 1 }
+  const reader = new SyllabusReader(fetcher, offline, [scope])
+  const result = await reader.read(scope.course_id, boardSyllabusOf(raw))
+  expect(result.board.topics_he).toContain('קפיצים') // generic outline retained, not rewritten
+  expect(result.board.teaching_scope).toEqual(expect.objectContaining({
+    ...scope, exam_scope_status: 'unknown', interpretation: expect.stringContaining('override the generic outline')
+  }))
+  expect(result.board.teaching_scope?.interpretation).toContain('not an exam announcement')
+  expect(result.board.teaching_scope?.interpretation).toContain('do not infer which subtopics')
+  for (const mismatch of [
+    { ...scope, group: '02' }, { ...scope, academic_year: 2025 }, { ...scope, semester: 'B' },
+    { ...scope, page: 1 }, { ...scope, course_id: '0542-2500' },
+    { ...scope, document_url: document.replace('ims.tau.ac.il', 'example.org') },
+  ]) {
+    const invalid = new SyllabusReader(fetcher, offline, [mismatch])
+    expect((await invalid.read(scope.course_id, boardSyllabusOf(raw))).board.teaching_scope).toBeUndefined()
+  }
+  for (const sectionUrl of [url.replace('2026','2025'), url.replace('0542240001','0542240002')]) {
+    expect((await reader.read(scope.course_id, boardSyllabusOf({ ...raw, syllabus_url: sectionUrl,
+      syllabus_source_url: sectionUrl }))).board.teaching_scope).toBeUndefined()
+  }
+  expect((await reader.read('0542-2500', boardSyllabusOf(raw))).board.teaching_scope).toBeUndefined()
+  expect(result.board.teaching_scope?.interpretation).toContain('not proof that the student is in that group or term')
+  const noReviewedRecord = new SyllabusReader(fetcher, offline)
+  // Exact syntactically valid raw data and a forged typed board cannot create evidence.
+  expect(boardSyllabusOf(raw).teaching_scope).toBeUndefined()
+  expect((await noReviewedRecord.read(scope.course_id, { ...boardSyllabusOf(raw), teaching_scope: result.board.teaching_scope })).board.teaching_scope).toBeUndefined()
+  const conflicting = new SyllabusReader(fetcher, offline, [scope, { ...scope, excluded_topics_he: ['ריתוך'] }])
+  expect((await conflicting.read(scope.course_id, boardSyllabusOf(raw))).board.teaching_scope).toBeUndefined()
+  expect(fetcher).not.toHaveBeenCalled()
+})

@@ -57,12 +57,28 @@ export interface AssessmentScope {
   group: string;
 }
 
+/** Reviewed teaching-plan note from a detailed official PDF; not exam coverage. */
+export interface TeachingScope {
+  course_id: string;
+  academic_year: number;
+  semester: 'A' | 'B';
+  group: string;
+  section_url: string;
+  document_url: string;
+  page: number;
+  excluded_topics_he: string[];
+  reduced_topics_he: string[];
+  exam_scope_status: 'unknown';
+  interpretation: string;
+}
+
 export interface BoardSyllabus {
   url: string | null;
   summary_he: string | null;
   topics_he: string[];
   assessment_he: string | null;
   assessment_scope?: AssessmentScope;
+  teaching_scope?: TeachingScope;
   structure_he: string | null;
   prerequisites_he: string[];
   complexity_notes_he: string[];
