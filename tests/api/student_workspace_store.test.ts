@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { PGlite } from '@electric-sql/pglite';
-import { getStudentWorkspaceStore, installStudentWorkspaceStoreForTests, MemoryStudentWorkspaceStore, PostgresStudentWorkspaceStore } from '../../api/ai/student_workspace_store';
+import { getStudentWorkspaceStore, installStudentWorkspaceStoreForTests, MemoryStudentWorkspaceStore, PostgresStudentWorkspaceStore, storageErrorCategory } from '../../api/ai/student_workspace_store';
 import { aggregateBiddingHistory } from '../../api/ai/student_bidding_history';
 import { programWorkspaceSchema } from '../../shared/planner/student-workspace';
 
@@ -163,5 +163,61 @@ describe('consented bidding history', () => {
     expect(await store.observations('p', 2026, 1, 1)).toHaveLength(1);
     await store.replaceObservations('auth:u', 'p', 2025, 1, 1, []);
     expect(await store.observations('p', 2026, 1, 1)).toHaveLength(0);
+  });
+});
+
+describe('transient storage failures (XX000 from the pooler)', () => {
+  const failing = (code: string, message = 'internal error') => Object.assign(new Error(message), { code });
+  beforeEach(() => { jest.spyOn(console, 'warn').mockImplementation(() => {}); });
+  afterEach(() => { jest.restoreAllMocks(); });
+
+  test('retries a read once after XX000 and then succeeds', async () => {
+    const unsafe = jest.fn()
+      .mockRejectedValueOnce(failing('XX000'))
+      .mockResolvedValueOnce([{ revision: 3, payload_json: preferences }]);
+    const store = new PostgresStudentWorkspaceStore({ unsafe, begin: jest.fn() });
+    expect(await store.load('owner', 'preferences')).toEqual({ revision: 3, data: preferences });
+    expect(unsafe).toHaveBeenCalledTimes(2);
+  });
+
+  test('does not retry schema errors', async () => {
+    const unsafe = jest.fn().mockRejectedValue(failing('42P01', 'relation does not exist'));
+    const store = new PostgresStudentWorkspaceStore({ unsafe, begin: jest.fn() });
+    await expect(store.load('owner', 'preferences')).rejects.toMatchObject({ code: '42P01' });
+    expect(unsafe).toHaveBeenCalledTimes(1);
+  });
+
+  test('a save whose write landed before the connection dropped is success, not a conflict', async () => {
+    const data = { locale: 'he', nested: { b: 2, a: 1 } };
+    const unsafe = jest.fn()
+      .mockRejectedValueOnce(failing('XX000')) // first attempt: write may have committed
+      .mockResolvedValueOnce([]) // retry: ON CONFLICT DO NOTHING, no row returned
+      .mockResolvedValueOnce([{ revision: 1, payload_json: { nested: { a: 1, b: 2 }, locale: 'he' } }]); // load: same document, jsonb key order
+    const store = new PostgresStudentWorkspaceStore({ unsafe, begin: jest.fn() });
+    expect(await store.save('owner', 'preferences', 0, data)).toMatchObject({ ok: true, revision: 1 });
+  });
+
+  test('a save conflicting with different stored data still conflicts', async () => {
+    const unsafe = jest.fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([{ revision: 1, payload_json: { locale: 'en' } }]);
+    const store = new PostgresStudentWorkspaceStore({ unsafe, begin: jest.fn() });
+    expect(await store.save('owner', 'preferences', 0, preferences)).toEqual({ ok: false, revision: 1 });
+  });
+
+  test('retries a whole transaction once after XX000', async () => {
+    const tx = { unsafe: jest.fn().mockResolvedValue([]) };
+    const begin = jest.fn()
+      .mockRejectedValueOnce(failing('XX000'))
+      .mockImplementationOnce(async (fn: (t: typeof tx) => Promise<unknown>) => fn(tx));
+    const store = new PostgresStudentWorkspaceStore({ unsafe: jest.fn(), begin });
+    await store.withdrawObservations('auth:00000000-0000-4000-8000-000000000001', 'p');
+    expect(begin).toHaveBeenCalledTimes(2);
+  });
+
+  test('error category is log-safe and never echoes the raw message', () => {
+    expect(storageErrorCategory(failing('XX000', 'FATAL: MaxClientsInSessionMode: max clients reached'))).toBe('pool_exhausted');
+    expect(storageErrorCategory(failing('XX000', 'prepared statement "s1" does not exist'))).toBe('prepared_statement');
+    expect(storageErrorCategory(failing('23505', 'duplicate key value violates unique constraint, owner_hash=secret-value'))).toBe('other');
   });
 });
