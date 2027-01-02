@@ -33,7 +33,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? t('מעבר למצב יום', 'Switch to light mode') : t('מעבר למצב לילה', 'Switch to dark mode')}
       title={dark ? t('מצב יום', 'Light mode') : t('מצב לילה', 'Dark mode')}
-      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
     >
       {/* Inline SVG, not a sun/moon text glyph: those codepoints are
           missing from the UI font stack and render as an empty rectangle. */}
@@ -71,7 +71,7 @@ export function ContrastToggle() {
       aria-pressed={high}
       aria-label={t('ניגודיות גבוהה', 'High contrast')}
       title={t('ניגודיות גבוהה', 'High contrast')}
-      className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
     >
       {/* Inline SVG, not a half-circle text glyph (missing from the font). */}
       <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" className="shrink-0">

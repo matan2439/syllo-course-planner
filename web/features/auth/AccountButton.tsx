@@ -12,7 +12,7 @@ import { useProfileIdentity } from './profile-identity'
 import { useDismissOnOutside } from '../shell/use-dismiss-on-outside'
 
 const CHIP =
-  'rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]'
+  'inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--purple)]/50 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]'
 const FIELD =
   'w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--purple)]'
 const PRIMARY =
@@ -225,7 +225,7 @@ export default function AccountButton() {
       {user ? (
         <button
           type="button"
-          className={CHIP + ' flex h-[30px] w-[30px] items-center justify-center !px-0 !py-0'}
+          className={CHIP + ' flex h-11 w-11 items-center justify-center !px-0 !py-0'}
           aria-expanded={open}
           aria-label={t('החשבון שלי', 'My account')}
           title={user.email ?? t('החשבון שלי', 'My account')}
