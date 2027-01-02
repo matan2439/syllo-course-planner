@@ -75,7 +75,7 @@ export default function ProductShell({
               <Link
                 href={`/programs${query}`}
                 aria-label={t(`תוכנית: ${programLabel}. החלפת תוכנית`, `Program: ${programLabel}. Change program`)}
-                className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--purple)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--purple)]"
               >
                 {programLabel} <span aria-hidden="true">▾</span>
               </Link>
