@@ -5,7 +5,7 @@ import { completedStudiesSchema, preferencesSchema, programIdSchema, programWork
 import { validateBiddingDraft, biddingBundleSignature } from '../../shared/planner/bidding';
 import { resolveRequestOwner } from './auth_session';
 import { readAnonymousOwner, appendSetCookie, serializeSessionCookie, isWellFormedOwnerId } from './session_owner';
-import { getStudentWorkspaceStore } from './student_workspace_store';
+import { getStudentWorkspaceStore, storageErrorCategory } from './student_workspace_store';
 import { aggregateBiddingHistory, type ObservationInput } from './student_bidding_history';
 import { ensurePlannerStorageReady, getAcademicContextStore, getBoardRepository } from './apply_runtime';
 import { loadLocalBoardJson } from './board_loader';
@@ -189,7 +189,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     res.status(200).json(result);
   } catch (err) {
     const code = (err as { code?: string })?.code;
-    if (code !== '42P01' && code !== '42703') console.error('[student-workspace] storage operation failed', typeof code === 'string' && /^[A-Z0-9_]{1,40}$/.test(code) ? code : 'UNKNOWN');
+    // Code + coarse category only: the raw message can embed stored values.
+    if (code !== '42P01' && code !== '42703') console.error('[student-workspace] storage operation failed', typeof code === 'string' && /^[A-Z0-9_]{1,40}$/.test(code) ? code : 'UNKNOWN', storageErrorCategory(err));
     error(res, 503, code === '42P01' || code === '42703' ? 'WORKSPACE_SCHEMA_MISMATCH' : 'WORKSPACE_UNAVAILABLE');
   }
 }

@@ -107,8 +107,62 @@ export interface WorkspaceSql extends SqlBoundary { begin<T>(fn: (tx: SqlBoundar
 const userId = (owner: string) => /^auth:([0-9a-f-]{36})$/i.exec(owner)?.[1] ?? null;
 const document = (row: Row): WorkspaceDocument => ({ revision: Number(row.revision), data: row.payload_json });
 
+/**
+ * Transient storage failures worth one retry: XX000 is Postgres' internal_error,
+ * which the Supabase pooler also returns for connection/pool failures, alongside
+ * the 08xxx connection class, admin/crash shutdown and too-many-connections.
+ * Schema errors (42P01/42703) and constraint violations are never retried.
+ */
+const TRANSIENT_STORAGE_CODES = new Set([
+  'XX000', '08000', '08001', '08003', '08004', '08006', '08007',
+  '57P01', '57P02', '57P03', '53300',
+  'CONNECTION_CLOSED', 'CONNECTION_DESTROYED', 'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EPIPE',
+]);
+/**
+ * A coarse, log-safe category for a storage error. The raw message is never
+ * logged: Postgres messages/details can embed stored values (e.g. owner hashes).
+ */
+export function storageErrorCategory(err: unknown): string {
+  const message = err instanceof Error ? err.message : '';
+  if (/max ?clients|too many clients|remaining connection slots/i.test(message)) return 'pool_exhausted';
+  if (/prepared statement/i.test(message)) return 'prepared_statement';
+  if (/tenant/i.test(message)) return 'tenant_not_found';
+  if (/\bssl\b|\btls\b/i.test(message)) return 'ssl';
+  if (/terminat|shutdown|restart/i.test(message)) return 'terminating';
+  if (/timeout|timed out/i.test(message)) return 'timeout';
+  if (/connection|connect|socket|econn|epipe/i.test(message)) return 'connection';
+  return 'other';
+}
+async function withTransientRetry<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation();
+  } catch (err) {
+    const code = (err as { code?: unknown })?.code;
+    if (typeof code !== 'string' || !TRANSIENT_STORAGE_CODES.has(code)) throw err;
+    console.warn('[student-workspace] transient storage error, retrying once', code, storageErrorCategory(err));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    return operation();
+  }
+}
+/** Key-order-insensitive JSON, for comparing a stored jsonb payload with the intended one. */
+const canonicalJson = (value: unknown): string => JSON.stringify(value, (_key, nested) => (
+  nested && typeof nested === 'object' && !Array.isArray(nested)
+    ? Object.fromEntries(Object.entries(nested).sort(([a], [b]) => (a < b ? -1 : 1)))
+    : nested
+)) ?? 'null';
+
 export class PostgresStudentWorkspaceStore implements StudentWorkspaceStore {
-  constructor(private sql: WorkspaceSql) {}
+  private sql: WorkspaceSql;
+  constructor(sql: WorkspaceSql) {
+    // Every top-level unsafe() here is a single atomic statement and every
+    // begin() is a single transaction, so one retry after a transient pooler
+    // failure cannot partially apply a write. Statements inside a transaction
+    // are deliberately not wrapped: an aborted transaction restarts as a whole.
+    this.sql = {
+      unsafe: (query, parameters) => withTransientRetry(() => sql.unsafe(query, parameters)),
+      begin: (fn) => withTransientRetry(() => sql.begin(fn)),
+    };
+  }
   async load(owner: string, scope: string) {
     const rows = await this.sql.unsafe('SELECT revision, payload_json FROM student_workspace_documents WHERE owner_hash=$1 AND scope_key=$2', [ownerStorageKey(owner), scope]);
     return rows.length ? document(rows[0]) : null;
@@ -120,7 +174,15 @@ export class PostgresStudentWorkspaceStore implements StudentWorkspaceStore {
           VALUES($1,$2,$3,1,$4::text::jsonb) ON CONFLICT(owner_hash,scope_key) DO NOTHING RETURNING revision,payload_json`, [hash, scope, userId(owner), JSON.stringify(data)])
       : await this.sql.unsafe(`UPDATE student_workspace_documents SET payload_json=$3::text::jsonb,revision=revision+1,updated_at=now()
           WHERE owner_hash=$1 AND scope_key=$2 AND revision=$4 RETURNING revision,payload_json`, [hash, scope, JSON.stringify(data), expected]);
-    if (!rows.length) return { ok: false, revision: (await this.load(owner, scope))?.revision ?? 0 };
+    if (!rows.length) {
+      const existing = await this.load(owner, scope);
+      // A retry after an ambiguous commit (connection lost after the write
+      // landed) finds its own document already stored; identical data from
+      // another writer is the same desired state. Both are success, not a
+      // version conflict.
+      if (existing && canonicalJson(existing.data) === canonicalJson(data)) return { ok: true, ...existing };
+      return { ok: false, revision: existing?.revision ?? 0 };
+    }
     return { ok: true, ...document(rows[0]) };
   }
   async adopt(from: string, to: string) {
